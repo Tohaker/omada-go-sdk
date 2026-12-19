@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Port** | **int32** |  | 
-**SwitchMac** | **string** |  | 
+**Port** | **int32** | Port number whose counters are to be cleared. Required. | 
+**SwitchMac** | **string** | MAC address of the switch to which the port belongs. Required. | 
 
 ## Methods
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &AutoAuthenticationConfigDTO{}
 
 // AutoAuthenticationConfigDTO struct for AutoAuthenticationConfigDTO
 type AutoAuthenticationConfigDTO struct {
-	// Auto authentication status should be a value as follows:ENABLE,DISABLE
+	// Auto authentication status should be a value as follows:ENABLE,DISABLE.
 	AutoAuthenticationStatus string `json:"autoAuthenticationStatus"`
 }
 

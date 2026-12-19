@@ -29,12 +29,13 @@ type OswStackVO struct {
 	BlockNum *int32 `json:"blockNum,omitempty"`
 	// Clients
 	Clients *int32 `json:"clients,omitempty"`
+	// Stack description.
 	Description *string `json:"description,omitempty"`
 	// List of members that have been detected by the stack
 	DetectedMember []OswStackMemberVO `json:"detectedMember,omitempty"`
 	// Number of devices
 	DevicesNum *int32 `json:"devicesNum,omitempty"`
-	// Expiration time
+	// Expiration time. Unit: millisecond.
 	DueTime *int64 `json:"dueTime,omitempty"`
 	// The number of milliseconds from the current time to the expiration time
 	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`
@@ -54,7 +55,9 @@ type OswStackVO struct {
 	Loop *string `json:"loop,omitempty"`
 	// Loopback Num
 	LoopbackNum *int32 `json:"loopbackNum,omitempty"`
+	// Mac Delay
 	MacDelay *MacDelayVO `json:"macDelay,omitempty"`
+	// Mad Setting
 	MadSetting *MadSettingVO `json:"madSetting,omitempty"`
 	// Marks whether the master device of the stack system is activated
 	MasterDeviceActive *bool `json:"masterDeviceActive,omitempty"`
@@ -66,6 +69,7 @@ type OswStackVO struct {
 	Name string `json:"name"`
 	// Indicates whether an upgrade is required
 	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
+	// Switch qos config
 	QosConfig *OswQosConfigVO `json:"qosConfig,omitempty"`
 	// Site ID
 	SiteId *string `json:"siteId,omitempty"`
@@ -73,6 +77,7 @@ type OswStackVO struct {
 	SiteName *string `json:"siteName,omitempty"`
 	// Stack Status should be a value as follows: 0: normal; 1: abnormal; 2: stack not ready
 	Status *int32 `json:"status,omitempty"`
+	// Indicates whether the stack supports virtual MAC delay.
 	SupportMacDelay *bool `json:"supportMacDelay,omitempty"`
 	// Tag
 	Tag *string `json:"tag,omitempty"`

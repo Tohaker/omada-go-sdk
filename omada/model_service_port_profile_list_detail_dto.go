@@ -19,21 +19,21 @@ import (
 // checks if the ServicePortProfileListDetailDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ServicePortProfileListDetailDTO{}
 
-// ServicePortProfileListDetailDTO Content
+// ServicePortProfileListDetailDTO struct for ServicePortProfileListDetailDTO
 type ServicePortProfileListDetailDTO struct {
-	// The admin status  
+	// Admin status should be a value as follows: DISABLE; ENABLE.
 	AdminStatus string `json:"adminStatus"`
-	// The creation mode 
+	// Creation mode should be a value as follows: MANUAL; AUTO.
 	CreationMode string `json:"creationMode"`
 	// The description should be 1-32 characters, including uppercase and lowercase letters, numbers, and underscores.
 	Description string `json:"description"`
 	// Number of service ports. The entriesNumber should be within the range of 0 to 127.
 	EntriesNumber int32 `json:"entriesNumber"`
-	// The Ether Type value 
+	// Ether type should be a value as follows: NONE; IPV4OE; IPV6OE; PPPOE.
 	EtherType string `json:"etherType"`
 	// The value of the GEM ID. The gemId should be within the range of 1-1023
 	GemId int32 `json:"gemId"`
-	// Indicate whether the profile has been used 
+	// In use should be a value as follows: DISABLE; ENABLE.
 	InUse string `json:"inUse"`
 	// The inboundTrafficProfileId should be within the range of 1 to 1023 (Traffic profiles that already exist on the system). Using -1 means that the item is not configured, and is displayed as --.
 	InboundTrafficProfileId int32 `json:"inboundTrafficProfileId"`
@@ -47,11 +47,11 @@ type ServicePortProfileListDetailDTO struct {
 	ServicePortId string `json:"servicePortId"`
 	// Service template ID. The servicePortProfileId should be within the range of 1 to 127.
 	ServicePortProfileId string `json:"servicePortProfileId"`
-	// The statistic performance 
+	// Statistic performance should be a value as follows: DISABLE; ENABLE.
 	StatisticPerformance string `json:"statisticPerformance"`
 	// The value of the SVLAN. The svlan should be within the range of 1 to 4094.
 	Svlan int32 `json:"svlan"`
-	// TAG Action 
+	// Tag action should be a value as follows: DEFAULT; TRANSPARENT; TRANSLATE; TRANSLATE_AND_ADD; ADD_DOUBLE.
 	TagAction string `json:"tagAction"`
 	// The value of the User VLAN. The userVlan should be within the range of 1 to 4094.
 	UserVlan int32 `json:"userVlan"`

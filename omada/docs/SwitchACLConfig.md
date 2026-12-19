@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **Description** | **string** | ACL rule description, description should contain 1 to 512 characters. | 
 **DestinationIds** | Pointer to **[]string** | Source IDs, which depends on destinationType, for example: if destinationType is network, destinationIds should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
 **DestinationType** | **int32** | DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group | 
-**EtherType** | [**SwitchACLEtherTypeEntity**](SwitchACLEtherTypeEntity.md) |  | 
+**EtherType** | [**SwitchACLEtherTypeEntity**](SwitchACLEtherTypeEntity.md) | Ethertype(4-hex number; 0-9，A-F) is only editable when the Source Type and Destination Type are both selected as MAC Group in the Rule. | 
 **NetworkId** | Pointer to **string** | Only for bindingType VLAN | [optional] 
 **Policy** | **int32** | Policy should be a value as follows: 0: drop; 1: allow; | 
-**Protocols** | **[]int32** | For the values of protocols, refer to section 5.5 of the Open API Access Guide. | 
+**Protocols** | **[]int32** | For the values of protocols, refer to section 7.5 of the OpenAPI Access Guide. | 
 **SourceIds** | **[]string** | Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | 
 **SourceType** | **int32** | SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group | 
 **Status** | **bool** | Status should be a value as follows: 0: disable; 1: enable | 

@@ -19,7 +19,7 @@ import (
 // checks if the FreeAuthClientPolicyOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FreeAuthClientPolicyOpenApiVO{}
 
-// FreeAuthClientPolicyOpenApiVO List of Free-Authentication Client Policy
+// FreeAuthClientPolicyOpenApiVO struct for FreeAuthClientPolicyOpenApiVO
 type FreeAuthClientPolicyOpenApiVO struct {
 	// Free auth client IP Address
 	ClientIp *string `json:"clientIp,omitempty"`

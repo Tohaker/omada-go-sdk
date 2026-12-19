@@ -17,10 +17,8 @@ import (
 // checks if the OswVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswVO{}
 
-// OswVO Detected Switches
+// OswVO struct for OswVO
 type OswVO struct {
-	// \"Site of the device\"
-	Site *string `json:"Site,omitempty"`
 	// Mark whether the device is activated: When license (specific to cloud base) is false, the status column shows the pre-bound status. When it is true or null, the status column displays as it originally did.
 	Active *bool `json:"active,omitempty"`
 	// Whether the device is added in advanced.
@@ -29,12 +27,16 @@ type OswVO struct {
 	Address *string `json:"address,omitempty"`
 	// Adopt fail reason should be a value as follows: -1:adopt timeout;-2:user/password error
 	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
+	// Time when the device was adopted.
+	AdoptedTime *int64 `json:"adoptedTime,omitempty"`
 	// Block information
 	Block *string `json:"block,omitempty"`
 	// Block Num
 	BlockNum *int32 `json:"blockNum,omitempty"`
 	// Category of license.When activating in bulk for the pro site, the front end can only select the same type for bulk activation.
 	Category *string `json:"category,omitempty"`
+	// List of child devices of this device.
+	ChildrenList []DeviceVO `json:"childrenList,omitempty"`
 	// Number of clients.
 	ClientNum *int32 `json:"clientNum,omitempty"`
 	// Is it an combined gateway?
@@ -51,11 +53,22 @@ type OswVO struct {
 	CustomId *string `json:"customId,omitempty"`
 	// Customer name displayed in MSP mode
 	CustomName *string `json:"customName,omitempty"`
+	// Whether the data is read from the database.
+	DataFromDb *bool `json:"dataFromDb,omitempty"`
 	// Stack port aggregation group default link speed capability
 	DefaultGroupSpeedCap []int32 `json:"defaultGroupSpeedCap,omitempty"`
+	// Device description.
 	Description *string `json:"description,omitempty"`
+	// Device ID.
+	DeviceId *int64 `json:"deviceId,omitempty"`
+	// Unique key of the device.
+	DeviceKey *string `json:"deviceKey,omitempty"`
 	// Device type should be a value as follows:0:advanced,1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
+	// Preset DHCP options supported by the switch.
+	DhcpPresetOptions []DhcpOptionAppVO `json:"dhcpPresetOptions,omitempty"`
+	// Maximum number of DHCP ranges per VLAN interface
+	DhcpRangePoolSize *int32 `json:"dhcpRangePoolSize,omitempty"`
 	// Real-time total downstream traffic (bytes).
 	Download *int64 `json:"download,omitempty"`
 	// Expire timestamp of license(cloud base exclusive)
@@ -72,14 +85,17 @@ type OswVO struct {
 	Eost *int64 `json:"eost,omitempty"`
 	// Whether it is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// Whether the device is a factory device.
+	Factory *bool `json:"factory,omitempty"`
 	// FanStatus should be a value as follows: 0: normal; 1: fault; 2: no fan
 	FanStatus *int32 `json:"fanStatus,omitempty"`
+	// Functions that need to be restricted under the current power supply mode.
 	FeatureLimit *ApFeatureLimitVO `json:"featureLimit,omitempty"`
 	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	// Whether the device is downloading firmware
 	FwDownload *bool `json:"fwDownload,omitempty"`
-	// 1~3: poor; 4~7: fair; 0: no data; 8~10 good.
+	// -4: calculating; -3: disconnected; -2: no managed; -1~0: no data; 1~3: poor; 4~7: fair; 8~10 good.
 	HealthScore *int32 `json:"healthScore,omitempty"`
 	// The time of healthScore
 	HealthScoreTime *int64 `json:"healthScoreTime,omitempty"`
@@ -93,9 +109,11 @@ type OswVO struct {
 	Ip *string `json:"ip,omitempty"`
 	// Whether it is LTE Backup
 	Ippt *bool `json:"ippt,omitempty"`
+	// Whether the device is pre-configured in IPPT mode.
 	IpptPreconfig *bool `json:"ipptPreconfig,omitempty"`
 	// Ipv6 address List
 	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Capability of lag
 	LagCap *LagCapVO `json:"lagCap,omitempty"`
 	// Last active time.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
@@ -103,7 +121,6 @@ type OswVO struct {
 	LatestVersion *string `json:"latestVersion,omitempty"`
 	// License status should be a value as follows:0: unActive 1: Unbind 2: Expired 3: active If there is a value and it is not 3, display the Active button. license (specific to cloud base).
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
-	LicenseStatusStr *string `json:"licenseStatusStr,omitempty"`
 	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
 	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
 	// Link speed
@@ -114,13 +131,18 @@ type OswVO struct {
 	LocatingPorts []int32 `json:"locatingPorts,omitempty"`
 	// Locating switch standard ports, effective when parameter[locateEnable] is true and device is a member of stack
 	LocatingStandardPorts []string `json:"locatingStandardPorts,omitempty"`
+	// Device location information on the map; null indicates unplaced.
 	Location *LocationVO `json:"location,omitempty"`
+	// The long-term status of a device refers to the statuses in DeviceStatusEnum other than the device's transitional status
+	LongTermStatus *int32 `json:"longTermStatus,omitempty"`
 	// Set of loop port
 	Loop *string `json:"loop,omitempty"`
 	// Number of loops
 	LoopbackNum *int32 `json:"loopbackNum,omitempty"`
 	// Mac address
 	Mac *string `json:"mac,omitempty"`
+	// The maximum length of the Custom DHCP Option String supported by the device
+	MaxCustomDhcpOptionStringLength *int32 `json:"maxCustomDhcpOptionStringLength,omitempty"`
 	// Max DHCP relay server num
 	MaxRelayServerNum *int32 `json:"maxRelayServerNum,omitempty"`
 	// The maximum number of stacking port aggregation groups that can be configured
@@ -129,6 +151,7 @@ type OswVO struct {
 	MaxStackUnitNumber *int32 `json:"maxStackUnitNumber,omitempty"`
 	// Memory utilization
 	MemUtil *int32 `json:"memUtil,omitempty"`
+	// MLAG message. Only present when the device is an MLAG member.
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 	// Model, such as EAP225.
 	Model *string `json:"model,omitempty"`
@@ -148,6 +171,11 @@ type OswVO struct {
 	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
 	// Device online upgrade status should be a value as follows: 0:IDLE,1:DOWNLOADING,2:UPGRADING
 	OnlineUpgradeStatus *int32 `json:"onlineUpgradeStatus,omitempty"`
+	// Switch port real-time performance and PoE statistics.
+	OswPortsSettings []OswPortsSettingCountersVO `json:"oswPortsSettings,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
+	// Packet capture status of the device. Default is 0.
 	PackageCaptureStatus *int32 `json:"packageCaptureStatus,omitempty"`
 	// PoE remaining power
 	PoeRemain *float64 `json:"poeRemain,omitempty"`
@@ -157,37 +185,51 @@ type OswVO struct {
 	PoeTotalPower *float64 `json:"poeTotalPower,omitempty"`
 	// Ports
 	Ports []OswStackMemberPortVO `json:"ports,omitempty"`
+	// Custom tip shown when the device power supply is insufficient.
+	PowerInsufficientTips *string `json:"powerInsufficientTips,omitempty"`
 	// AP power mode.The power supply types are as follows: 0: DC power supply 1: 802.3bt power supply 2: 802.3at power supply 3: 802.3af power supply 4: Switch power supply (display restart)
 	PowerMode *int32 `json:"powerMode,omitempty"`
 	// Indicating the power supply modes for AP devices across frequency bands, with array indices corresponding to the frequency bands: 0: 2.4G 1: 5G/5G1 2: 5G2 3: 6G. The corresponding values for power supply modes are: 0: Normal operation 1: Power limited 2: Frequency band disabled
 	PowerModeList []int32 `json:"powerModeList,omitempty"`
+	// Device overall power status: 0 sufficient, 1 insufficient.
+	PowerStatus *int32 `json:"powerStatus,omitempty"`
 	// When the pre-added devices cannot properly pass through, an error will be returned.
 	PreConfigErrorCode *int32 `json:"preConfigErrorCode,omitempty"`
 	// When retrying the path through, if there is a value, the front end will display a retry button. The types are: 1:Requires password input.2: No password input needed.
 	PreConfigRetryType *int32 `json:"preConfigRetryType,omitempty"`
 	// Stack member priority
 	Priority *int32 `json:"priority,omitempty"`
-	// profiles
+	// Port profiles of the switch. The map key is the LAN profile name, and the map value is the comma-separated port names that use this profile.
 	Profiles *map[string]string `json:"profiles,omitempty"`
 	// Public ip address
 	PublicIp *string `json:"publicIp,omitempty"`
+	// Information about the device replacement settings.
 	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
+	// Indicates whether the device supports reset button
+	ResetButtonSupport *bool `json:"resetButtonSupport,omitempty"`
 	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
 	// Indicates whether the switch supports rpvst
 	RpvstExtendSupport *bool `json:"rpvstExtendSupport,omitempty"`
 	// The number of RPVST instances
 	RpvstInsNum *int32 `json:"rpvstInsNum,omitempty"`
+	// Receive rate
+	RxRate *int64 `json:"rxRate,omitempty"`
+	// SDM template information.
 	Sdm *OswSdmTemplateVO `json:"sdm,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// \"Site of the device\"
+	Site *string `json:"site,omitempty"`
 	// Site name
 	SiteName *string `json:"siteName,omitempty"`
 	// SN code of device
 	Sn *string `json:"sn,omitempty"`
 	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
+	// Stack message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
+	// Stack port capability. The map key is the device MAC address; the map value is the list of standard stack ports of that device.
 	StackPortCap *map[string][]string `json:"stackPortCap,omitempty"`
 	// Ports capability that support configuration as stack port
 	StackPortConfigCaps []OswStackPortCapVO `json:"stackPortConfigCaps,omitempty"`
@@ -195,7 +237,7 @@ type OswVO struct {
 	StackPorts []OswStackPortGroupVO `json:"stackPorts,omitempty"`
 	// Stack support ports
 	StackSupportPorts []OswStandPortVO `json:"stackSupportPorts,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
@@ -219,12 +261,21 @@ type OswVO struct {
 	SupportDomainPing *bool `json:"supportDomainPing,omitempty"`
 	// Indicates whether the switch supports tracerouting domain
 	SupportDomainTraceRoute *bool `json:"supportDomainTraceRoute,omitempty"`
+	// Whether the device firmware support health, only for easy switch device
+	SupportEsHealth *bool `json:"supportEsHealth,omitempty"`
 	// Indicates whether the switch supports mstp
 	SupportExtendStp *bool `json:"supportExtendStp,omitempty"`
+	// Indicates whether the switch supports getting interface information
+	SupportGetInterfaceInfo *bool `json:"supportGetInterfaceInfo,omitempty"`
+	// Indicates whether the switch supports getting the OSPF neighbor table.
 	SupportGetOspfNeighborTable *bool `json:"supportGetOspfNeighborTable,omitempty"`
+	// Whether the device firmware support health
+	SupportHealth *bool `json:"supportHealth,omitempty"`
+	// Whether the device supports IPPT mode.
 	SupportIppt *bool `json:"supportIppt,omitempty"`
 	// Indicates whether the switch supports Jumbo
 	SupportJumbo *bool `json:"supportJumbo,omitempty"`
+	// Indicates whether the switch supports virtual MAC delay.
 	SupportMacDelay *bool `json:"supportMacDelay,omitempty"`
 	// Indicates whether the switch supports power alert
 	SupportPowerAlert *bool `json:"supportPowerAlert,omitempty"`
@@ -242,12 +293,20 @@ type OswVO struct {
 	SupportStp *bool `json:"supportStp,omitempty"`
 	// Whether the device supports returning TPCL resource information
 	SupportTpclResInfo *bool `json:"supportTpclResInfo,omitempty"`
+	// Indicates whether the switch supports IPv6 on VLAN interfaces.
+	SupportVlanIfIpv6 *bool `json:"supportVlanIfIpv6,omitempty"`
 	// Indicates whether the switch supports Vrf
 	SupportVrf *bool `json:"supportVrf,omitempty"`
 	// Whether the device can be adopted by the site.
 	SwitchConsistent *bool `json:"switchConsistent,omitempty"`
 	// Device tag name
 	TagName *string `json:"tagName,omitempty"`
+	// Device tag name list
+	TagNameList []string `json:"tagNameList,omitempty"`
+	// Indicates whether the device supports Bluetooth button
+	TapViewSupport *bool `json:"tapViewSupport,omitempty"`
+	// Transmit rate
+	TxRate *int64 `json:"txRate,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
 	// Unit
@@ -288,38 +347,6 @@ func NewOswVO() *OswVO {
 func NewOswVOWithDefaults() *OswVO {
 	this := OswVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -450,6 +477,38 @@ func (o *OswVO) SetAdoptFailType(v int32) {
 	o.AdoptFailType = &v
 }
 
+// GetAdoptedTime returns the AdoptedTime field value if set, zero value otherwise.
+func (o *OswVO) GetAdoptedTime() int64 {
+	if o == nil || IsNil(o.AdoptedTime) {
+		var ret int64
+		return ret
+	}
+	return *o.AdoptedTime
+}
+
+// GetAdoptedTimeOk returns a tuple with the AdoptedTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetAdoptedTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.AdoptedTime) {
+		return nil, false
+	}
+	return o.AdoptedTime, true
+}
+
+// HasAdoptedTime returns a boolean if a field has been set.
+func (o *OswVO) HasAdoptedTime() bool {
+	if o != nil && !IsNil(o.AdoptedTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptedTime gets a reference to the given int64 and assigns it to the AdoptedTime field.
+func (o *OswVO) SetAdoptedTime(v int64) {
+	o.AdoptedTime = &v
+}
+
 // GetBlock returns the Block field value if set, zero value otherwise.
 func (o *OswVO) GetBlock() string {
 	if o == nil || IsNil(o.Block) {
@@ -544,6 +603,38 @@ func (o *OswVO) HasCategory() bool {
 // SetCategory gets a reference to the given string and assigns it to the Category field.
 func (o *OswVO) SetCategory(v string) {
 	o.Category = &v
+}
+
+// GetChildrenList returns the ChildrenList field value if set, zero value otherwise.
+func (o *OswVO) GetChildrenList() []DeviceVO {
+	if o == nil || IsNil(o.ChildrenList) {
+		var ret []DeviceVO
+		return ret
+	}
+	return o.ChildrenList
+}
+
+// GetChildrenListOk returns a tuple with the ChildrenList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetChildrenListOk() ([]DeviceVO, bool) {
+	if o == nil || IsNil(o.ChildrenList) {
+		return nil, false
+	}
+	return o.ChildrenList, true
+}
+
+// HasChildrenList returns a boolean if a field has been set.
+func (o *OswVO) HasChildrenList() bool {
+	if o != nil && !IsNil(o.ChildrenList) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildrenList gets a reference to the given []DeviceVO and assigns it to the ChildrenList field.
+func (o *OswVO) SetChildrenList(v []DeviceVO) {
+	o.ChildrenList = v
 }
 
 // GetClientNum returns the ClientNum field value if set, zero value otherwise.
@@ -802,6 +893,38 @@ func (o *OswVO) SetCustomName(v string) {
 	o.CustomName = &v
 }
 
+// GetDataFromDb returns the DataFromDb field value if set, zero value otherwise.
+func (o *OswVO) GetDataFromDb() bool {
+	if o == nil || IsNil(o.DataFromDb) {
+		var ret bool
+		return ret
+	}
+	return *o.DataFromDb
+}
+
+// GetDataFromDbOk returns a tuple with the DataFromDb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetDataFromDbOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataFromDb) {
+		return nil, false
+	}
+	return o.DataFromDb, true
+}
+
+// HasDataFromDb returns a boolean if a field has been set.
+func (o *OswVO) HasDataFromDb() bool {
+	if o != nil && !IsNil(o.DataFromDb) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataFromDb gets a reference to the given bool and assigns it to the DataFromDb field.
+func (o *OswVO) SetDataFromDb(v bool) {
+	o.DataFromDb = &v
+}
+
 // GetDefaultGroupSpeedCap returns the DefaultGroupSpeedCap field value if set, zero value otherwise.
 func (o *OswVO) GetDefaultGroupSpeedCap() []int32 {
 	if o == nil || IsNil(o.DefaultGroupSpeedCap) {
@@ -866,6 +989,70 @@ func (o *OswVO) SetDescription(v string) {
 	o.Description = &v
 }
 
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise.
+func (o *OswVO) GetDeviceId() int64 {
+	if o == nil || IsNil(o.DeviceId) {
+		var ret int64
+		return ret
+	}
+	return *o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetDeviceIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeviceId) {
+		return nil, false
+	}
+	return o.DeviceId, true
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *OswVO) HasDeviceId() bool {
+	if o != nil && !IsNil(o.DeviceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given int64 and assigns it to the DeviceId field.
+func (o *OswVO) SetDeviceId(v int64) {
+	o.DeviceId = &v
+}
+
+// GetDeviceKey returns the DeviceKey field value if set, zero value otherwise.
+func (o *OswVO) GetDeviceKey() string {
+	if o == nil || IsNil(o.DeviceKey) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceKey
+}
+
+// GetDeviceKeyOk returns a tuple with the DeviceKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetDeviceKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.DeviceKey) {
+		return nil, false
+	}
+	return o.DeviceKey, true
+}
+
+// HasDeviceKey returns a boolean if a field has been set.
+func (o *OswVO) HasDeviceKey() bool {
+	if o != nil && !IsNil(o.DeviceKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceKey gets a reference to the given string and assigns it to the DeviceKey field.
+func (o *OswVO) SetDeviceKey(v string) {
+	o.DeviceKey = &v
+}
+
 // GetDeviceSeriesType returns the DeviceSeriesType field value if set, zero value otherwise.
 func (o *OswVO) GetDeviceSeriesType() int32 {
 	if o == nil || IsNil(o.DeviceSeriesType) {
@@ -896,6 +1083,70 @@ func (o *OswVO) HasDeviceSeriesType() bool {
 // SetDeviceSeriesType gets a reference to the given int32 and assigns it to the DeviceSeriesType field.
 func (o *OswVO) SetDeviceSeriesType(v int32) {
 	o.DeviceSeriesType = &v
+}
+
+// GetDhcpPresetOptions returns the DhcpPresetOptions field value if set, zero value otherwise.
+func (o *OswVO) GetDhcpPresetOptions() []DhcpOptionAppVO {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		var ret []DhcpOptionAppVO
+		return ret
+	}
+	return o.DhcpPresetOptions
+}
+
+// GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetDhcpPresetOptionsOk() ([]DhcpOptionAppVO, bool) {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		return nil, false
+	}
+	return o.DhcpPresetOptions, true
+}
+
+// HasDhcpPresetOptions returns a boolean if a field has been set.
+func (o *OswVO) HasDhcpPresetOptions() bool {
+	if o != nil && !IsNil(o.DhcpPresetOptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpPresetOptions gets a reference to the given []DhcpOptionAppVO and assigns it to the DhcpPresetOptions field.
+func (o *OswVO) SetDhcpPresetOptions(v []DhcpOptionAppVO) {
+	o.DhcpPresetOptions = v
+}
+
+// GetDhcpRangePoolSize returns the DhcpRangePoolSize field value if set, zero value otherwise.
+func (o *OswVO) GetDhcpRangePoolSize() int32 {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		var ret int32
+		return ret
+	}
+	return *o.DhcpRangePoolSize
+}
+
+// GetDhcpRangePoolSizeOk returns a tuple with the DhcpRangePoolSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetDhcpRangePoolSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		return nil, false
+	}
+	return o.DhcpRangePoolSize, true
+}
+
+// HasDhcpRangePoolSize returns a boolean if a field has been set.
+func (o *OswVO) HasDhcpRangePoolSize() bool {
+	if o != nil && !IsNil(o.DhcpRangePoolSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpRangePoolSize gets a reference to the given int32 and assigns it to the DhcpRangePoolSize field.
+func (o *OswVO) SetDhcpRangePoolSize(v int32) {
+	o.DhcpRangePoolSize = &v
 }
 
 // GetDownload returns the Download field value if set, zero value otherwise.
@@ -1152,6 +1403,38 @@ func (o *OswVO) HasEs() bool {
 // SetEs gets a reference to the given bool and assigns it to the Es field.
 func (o *OswVO) SetEs(v bool) {
 	o.Es = &v
+}
+
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *OswVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *OswVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *OswVO) SetFactory(v bool) {
+	o.Factory = &v
 }
 
 // GetFanStatus returns the FanStatus field value if set, zero value otherwise.
@@ -1698,38 +1981,6 @@ func (o *OswVO) SetLicenseStatus(v int32) {
 	o.LicenseStatus = &v
 }
 
-// GetLicenseStatusStr returns the LicenseStatusStr field value if set, zero value otherwise.
-func (o *OswVO) GetLicenseStatusStr() string {
-	if o == nil || IsNil(o.LicenseStatusStr) {
-		var ret string
-		return ret
-	}
-	return *o.LicenseStatusStr
-}
-
-// GetLicenseStatusStrOk returns a tuple with the LicenseStatusStr field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswVO) GetLicenseStatusStrOk() (*string, bool) {
-	if o == nil || IsNil(o.LicenseStatusStr) {
-		return nil, false
-	}
-	return o.LicenseStatusStr, true
-}
-
-// HasLicenseStatusStr returns a boolean if a field has been set.
-func (o *OswVO) HasLicenseStatusStr() bool {
-	if o != nil && !IsNil(o.LicenseStatusStr) {
-		return true
-	}
-
-	return false
-}
-
-// SetLicenseStatusStr gets a reference to the given string and assigns it to the LicenseStatusStr field.
-func (o *OswVO) SetLicenseStatusStr(v string) {
-	o.LicenseStatusStr = &v
-}
-
 // GetLicenseUnbindingLimit returns the LicenseUnbindingLimit field value if set, zero value otherwise.
 func (o *OswVO) GetLicenseUnbindingLimit() int32 {
 	if o == nil || IsNil(o.LicenseUnbindingLimit) {
@@ -1922,6 +2173,38 @@ func (o *OswVO) SetLocation(v LocationVO) {
 	o.Location = &v
 }
 
+// GetLongTermStatus returns the LongTermStatus field value if set, zero value otherwise.
+func (o *OswVO) GetLongTermStatus() int32 {
+	if o == nil || IsNil(o.LongTermStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.LongTermStatus
+}
+
+// GetLongTermStatusOk returns a tuple with the LongTermStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetLongTermStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.LongTermStatus) {
+		return nil, false
+	}
+	return o.LongTermStatus, true
+}
+
+// HasLongTermStatus returns a boolean if a field has been set.
+func (o *OswVO) HasLongTermStatus() bool {
+	if o != nil && !IsNil(o.LongTermStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetLongTermStatus gets a reference to the given int32 and assigns it to the LongTermStatus field.
+func (o *OswVO) SetLongTermStatus(v int32) {
+	o.LongTermStatus = &v
+}
+
 // GetLoop returns the Loop field value if set, zero value otherwise.
 func (o *OswVO) GetLoop() string {
 	if o == nil || IsNil(o.Loop) {
@@ -2016,6 +2299,38 @@ func (o *OswVO) HasMac() bool {
 // SetMac gets a reference to the given string and assigns it to the Mac field.
 func (o *OswVO) SetMac(v string) {
 	o.Mac = &v
+}
+
+// GetMaxCustomDhcpOptionStringLength returns the MaxCustomDhcpOptionStringLength field value if set, zero value otherwise.
+func (o *OswVO) GetMaxCustomDhcpOptionStringLength() int32 {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCustomDhcpOptionStringLength
+}
+
+// GetMaxCustomDhcpOptionStringLengthOk returns a tuple with the MaxCustomDhcpOptionStringLength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetMaxCustomDhcpOptionStringLengthOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return nil, false
+	}
+	return o.MaxCustomDhcpOptionStringLength, true
+}
+
+// HasMaxCustomDhcpOptionStringLength returns a boolean if a field has been set.
+func (o *OswVO) HasMaxCustomDhcpOptionStringLength() bool {
+	if o != nil && !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCustomDhcpOptionStringLength gets a reference to the given int32 and assigns it to the MaxCustomDhcpOptionStringLength field.
+func (o *OswVO) SetMaxCustomDhcpOptionStringLength(v int32) {
+	o.MaxCustomDhcpOptionStringLength = &v
 }
 
 // GetMaxRelayServerNum returns the MaxRelayServerNum field value if set, zero value otherwise.
@@ -2466,6 +2781,70 @@ func (o *OswVO) SetOnlineUpgradeStatus(v int32) {
 	o.OnlineUpgradeStatus = &v
 }
 
+// GetOswPortsSettings returns the OswPortsSettings field value if set, zero value otherwise.
+func (o *OswVO) GetOswPortsSettings() []OswPortsSettingCountersVO {
+	if o == nil || IsNil(o.OswPortsSettings) {
+		var ret []OswPortsSettingCountersVO
+		return ret
+	}
+	return o.OswPortsSettings
+}
+
+// GetOswPortsSettingsOk returns a tuple with the OswPortsSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetOswPortsSettingsOk() ([]OswPortsSettingCountersVO, bool) {
+	if o == nil || IsNil(o.OswPortsSettings) {
+		return nil, false
+	}
+	return o.OswPortsSettings, true
+}
+
+// HasOswPortsSettings returns a boolean if a field has been set.
+func (o *OswVO) HasOswPortsSettings() bool {
+	if o != nil && !IsNil(o.OswPortsSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetOswPortsSettings gets a reference to the given []OswPortsSettingCountersVO and assigns it to the OswPortsSettings field.
+func (o *OswVO) SetOswPortsSettings(v []OswPortsSettingCountersVO) {
+	o.OswPortsSettings = v
+}
+
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *OswVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *OswVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *OswVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
+}
+
 // GetPackageCaptureStatus returns the PackageCaptureStatus field value if set, zero value otherwise.
 func (o *OswVO) GetPackageCaptureStatus() int32 {
 	if o == nil || IsNil(o.PackageCaptureStatus) {
@@ -2626,6 +3005,38 @@ func (o *OswVO) SetPorts(v []OswStackMemberPortVO) {
 	o.Ports = v
 }
 
+// GetPowerInsufficientTips returns the PowerInsufficientTips field value if set, zero value otherwise.
+func (o *OswVO) GetPowerInsufficientTips() string {
+	if o == nil || IsNil(o.PowerInsufficientTips) {
+		var ret string
+		return ret
+	}
+	return *o.PowerInsufficientTips
+}
+
+// GetPowerInsufficientTipsOk returns a tuple with the PowerInsufficientTips field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetPowerInsufficientTipsOk() (*string, bool) {
+	if o == nil || IsNil(o.PowerInsufficientTips) {
+		return nil, false
+	}
+	return o.PowerInsufficientTips, true
+}
+
+// HasPowerInsufficientTips returns a boolean if a field has been set.
+func (o *OswVO) HasPowerInsufficientTips() bool {
+	if o != nil && !IsNil(o.PowerInsufficientTips) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerInsufficientTips gets a reference to the given string and assigns it to the PowerInsufficientTips field.
+func (o *OswVO) SetPowerInsufficientTips(v string) {
+	o.PowerInsufficientTips = &v
+}
+
 // GetPowerMode returns the PowerMode field value if set, zero value otherwise.
 func (o *OswVO) GetPowerMode() int32 {
 	if o == nil || IsNil(o.PowerMode) {
@@ -2688,6 +3099,38 @@ func (o *OswVO) HasPowerModeList() bool {
 // SetPowerModeList gets a reference to the given []int32 and assigns it to the PowerModeList field.
 func (o *OswVO) SetPowerModeList(v []int32) {
 	o.PowerModeList = v
+}
+
+// GetPowerStatus returns the PowerStatus field value if set, zero value otherwise.
+func (o *OswVO) GetPowerStatus() int32 {
+	if o == nil || IsNil(o.PowerStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.PowerStatus
+}
+
+// GetPowerStatusOk returns a tuple with the PowerStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetPowerStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.PowerStatus) {
+		return nil, false
+	}
+	return o.PowerStatus, true
+}
+
+// HasPowerStatus returns a boolean if a field has been set.
+func (o *OswVO) HasPowerStatus() bool {
+	if o != nil && !IsNil(o.PowerStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerStatus gets a reference to the given int32 and assigns it to the PowerStatus field.
+func (o *OswVO) SetPowerStatus(v int32) {
+	o.PowerStatus = &v
 }
 
 // GetPreConfigErrorCode returns the PreConfigErrorCode field value if set, zero value otherwise.
@@ -2882,6 +3325,38 @@ func (o *OswVO) SetReplaceDeviceInfo(v DeviceReplaceSettingVO) {
 	o.ReplaceDeviceInfo = &v
 }
 
+// GetResetButtonSupport returns the ResetButtonSupport field value if set, zero value otherwise.
+func (o *OswVO) GetResetButtonSupport() bool {
+	if o == nil || IsNil(o.ResetButtonSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.ResetButtonSupport
+}
+
+// GetResetButtonSupportOk returns a tuple with the ResetButtonSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetResetButtonSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.ResetButtonSupport) {
+		return nil, false
+	}
+	return o.ResetButtonSupport, true
+}
+
+// HasResetButtonSupport returns a boolean if a field has been set.
+func (o *OswVO) HasResetButtonSupport() bool {
+	if o != nil && !IsNil(o.ResetButtonSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetResetButtonSupport gets a reference to the given bool and assigns it to the ResetButtonSupport field.
+func (o *OswVO) SetResetButtonSupport(v bool) {
+	o.ResetButtonSupport = &v
+}
+
 // GetResource returns the Resource field value if set, zero value otherwise.
 func (o *OswVO) GetResource() int32 {
 	if o == nil || IsNil(o.Resource) {
@@ -2978,6 +3453,38 @@ func (o *OswVO) SetRpvstInsNum(v int32) {
 	o.RpvstInsNum = &v
 }
 
+// GetRxRate returns the RxRate field value if set, zero value otherwise.
+func (o *OswVO) GetRxRate() int64 {
+	if o == nil || IsNil(o.RxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.RxRate
+}
+
+// GetRxRateOk returns a tuple with the RxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetRxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxRate) {
+		return nil, false
+	}
+	return o.RxRate, true
+}
+
+// HasRxRate returns a boolean if a field has been set.
+func (o *OswVO) HasRxRate() bool {
+	if o != nil && !IsNil(o.RxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxRate gets a reference to the given int64 and assigns it to the RxRate field.
+func (o *OswVO) SetRxRate(v int64) {
+	o.RxRate = &v
+}
+
 // GetSdm returns the Sdm field value if set, zero value otherwise.
 func (o *OswVO) GetSdm() OswSdmTemplateVO {
 	if o == nil || IsNil(o.Sdm) {
@@ -3040,6 +3547,38 @@ func (o *OswVO) HasShowModel() bool {
 // SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
 func (o *OswVO) SetShowModel(v string) {
 	o.ShowModel = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswVO) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetSiteName returns the SiteName field value if set, zero value otherwise.
@@ -3682,6 +4221,38 @@ func (o *OswVO) SetSupportDomainTraceRoute(v bool) {
 	o.SupportDomainTraceRoute = &v
 }
 
+// GetSupportEsHealth returns the SupportEsHealth field value if set, zero value otherwise.
+func (o *OswVO) GetSupportEsHealth() bool {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportEsHealth
+}
+
+// GetSupportEsHealthOk returns a tuple with the SupportEsHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetSupportEsHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		return nil, false
+	}
+	return o.SupportEsHealth, true
+}
+
+// HasSupportEsHealth returns a boolean if a field has been set.
+func (o *OswVO) HasSupportEsHealth() bool {
+	if o != nil && !IsNil(o.SupportEsHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportEsHealth gets a reference to the given bool and assigns it to the SupportEsHealth field.
+func (o *OswVO) SetSupportEsHealth(v bool) {
+	o.SupportEsHealth = &v
+}
+
 // GetSupportExtendStp returns the SupportExtendStp field value if set, zero value otherwise.
 func (o *OswVO) GetSupportExtendStp() bool {
 	if o == nil || IsNil(o.SupportExtendStp) {
@@ -3714,6 +4285,38 @@ func (o *OswVO) SetSupportExtendStp(v bool) {
 	o.SupportExtendStp = &v
 }
 
+// GetSupportGetInterfaceInfo returns the SupportGetInterfaceInfo field value if set, zero value otherwise.
+func (o *OswVO) GetSupportGetInterfaceInfo() bool {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportGetInterfaceInfo
+}
+
+// GetSupportGetInterfaceInfoOk returns a tuple with the SupportGetInterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetSupportGetInterfaceInfoOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		return nil, false
+	}
+	return o.SupportGetInterfaceInfo, true
+}
+
+// HasSupportGetInterfaceInfo returns a boolean if a field has been set.
+func (o *OswVO) HasSupportGetInterfaceInfo() bool {
+	if o != nil && !IsNil(o.SupportGetInterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportGetInterfaceInfo gets a reference to the given bool and assigns it to the SupportGetInterfaceInfo field.
+func (o *OswVO) SetSupportGetInterfaceInfo(v bool) {
+	o.SupportGetInterfaceInfo = &v
+}
+
 // GetSupportGetOspfNeighborTable returns the SupportGetOspfNeighborTable field value if set, zero value otherwise.
 func (o *OswVO) GetSupportGetOspfNeighborTable() bool {
 	if o == nil || IsNil(o.SupportGetOspfNeighborTable) {
@@ -3744,6 +4347,38 @@ func (o *OswVO) HasSupportGetOspfNeighborTable() bool {
 // SetSupportGetOspfNeighborTable gets a reference to the given bool and assigns it to the SupportGetOspfNeighborTable field.
 func (o *OswVO) SetSupportGetOspfNeighborTable(v bool) {
 	o.SupportGetOspfNeighborTable = &v
+}
+
+// GetSupportHealth returns the SupportHealth field value if set, zero value otherwise.
+func (o *OswVO) GetSupportHealth() bool {
+	if o == nil || IsNil(o.SupportHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHealth
+}
+
+// GetSupportHealthOk returns a tuple with the SupportHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetSupportHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHealth) {
+		return nil, false
+	}
+	return o.SupportHealth, true
+}
+
+// HasSupportHealth returns a boolean if a field has been set.
+func (o *OswVO) HasSupportHealth() bool {
+	if o != nil && !IsNil(o.SupportHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHealth gets a reference to the given bool and assigns it to the SupportHealth field.
+func (o *OswVO) SetSupportHealth(v bool) {
+	o.SupportHealth = &v
 }
 
 // GetSupportIppt returns the SupportIppt field value if set, zero value otherwise.
@@ -4098,6 +4733,38 @@ func (o *OswVO) SetSupportTpclResInfo(v bool) {
 	o.SupportTpclResInfo = &v
 }
 
+// GetSupportVlanIfIpv6 returns the SupportVlanIfIpv6 field value if set, zero value otherwise.
+func (o *OswVO) GetSupportVlanIfIpv6() bool {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportVlanIfIpv6
+}
+
+// GetSupportVlanIfIpv6Ok returns a tuple with the SupportVlanIfIpv6 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetSupportVlanIfIpv6Ok() (*bool, bool) {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		return nil, false
+	}
+	return o.SupportVlanIfIpv6, true
+}
+
+// HasSupportVlanIfIpv6 returns a boolean if a field has been set.
+func (o *OswVO) HasSupportVlanIfIpv6() bool {
+	if o != nil && !IsNil(o.SupportVlanIfIpv6) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportVlanIfIpv6 gets a reference to the given bool and assigns it to the SupportVlanIfIpv6 field.
+func (o *OswVO) SetSupportVlanIfIpv6(v bool) {
+	o.SupportVlanIfIpv6 = &v
+}
+
 // GetSupportVrf returns the SupportVrf field value if set, zero value otherwise.
 func (o *OswVO) GetSupportVrf() bool {
 	if o == nil || IsNil(o.SupportVrf) {
@@ -4192,6 +4859,102 @@ func (o *OswVO) HasTagName() bool {
 // SetTagName gets a reference to the given string and assigns it to the TagName field.
 func (o *OswVO) SetTagName(v string) {
 	o.TagName = &v
+}
+
+// GetTagNameList returns the TagNameList field value if set, zero value otherwise.
+func (o *OswVO) GetTagNameList() []string {
+	if o == nil || IsNil(o.TagNameList) {
+		var ret []string
+		return ret
+	}
+	return o.TagNameList
+}
+
+// GetTagNameListOk returns a tuple with the TagNameList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetTagNameListOk() ([]string, bool) {
+	if o == nil || IsNil(o.TagNameList) {
+		return nil, false
+	}
+	return o.TagNameList, true
+}
+
+// HasTagNameList returns a boolean if a field has been set.
+func (o *OswVO) HasTagNameList() bool {
+	if o != nil && !IsNil(o.TagNameList) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagNameList gets a reference to the given []string and assigns it to the TagNameList field.
+func (o *OswVO) SetTagNameList(v []string) {
+	o.TagNameList = v
+}
+
+// GetTapViewSupport returns the TapViewSupport field value if set, zero value otherwise.
+func (o *OswVO) GetTapViewSupport() bool {
+	if o == nil || IsNil(o.TapViewSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.TapViewSupport
+}
+
+// GetTapViewSupportOk returns a tuple with the TapViewSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetTapViewSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.TapViewSupport) {
+		return nil, false
+	}
+	return o.TapViewSupport, true
+}
+
+// HasTapViewSupport returns a boolean if a field has been set.
+func (o *OswVO) HasTapViewSupport() bool {
+	if o != nil && !IsNil(o.TapViewSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetTapViewSupport gets a reference to the given bool and assigns it to the TapViewSupport field.
+func (o *OswVO) SetTapViewSupport(v bool) {
+	o.TapViewSupport = &v
+}
+
+// GetTxRate returns the TxRate field value if set, zero value otherwise.
+func (o *OswVO) GetTxRate() int64 {
+	if o == nil || IsNil(o.TxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.TxRate
+}
+
+// GetTxRateOk returns a tuple with the TxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswVO) GetTxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxRate) {
+		return nil, false
+	}
+	return o.TxRate, true
+}
+
+// HasTxRate returns a boolean if a field has been set.
+func (o *OswVO) HasTxRate() bool {
+	if o != nil && !IsNil(o.TxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRate gets a reference to the given int64 and assigns it to the TxRate field.
+func (o *OswVO) SetTxRate(v int64) {
+	o.TxRate = &v
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
@@ -4533,9 +5296,6 @@ func (o OswVO) MarshalJSON() ([]byte, error) {
 
 func (o OswVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
@@ -4548,6 +5308,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AdoptFailType) {
 		toSerialize["adoptFailType"] = o.AdoptFailType
 	}
+	if !IsNil(o.AdoptedTime) {
+		toSerialize["adoptedTime"] = o.AdoptedTime
+	}
 	if !IsNil(o.Block) {
 		toSerialize["block"] = o.Block
 	}
@@ -4556,6 +5319,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
+	}
+	if !IsNil(o.ChildrenList) {
+		toSerialize["childrenList"] = o.ChildrenList
 	}
 	if !IsNil(o.ClientNum) {
 		toSerialize["clientNum"] = o.ClientNum
@@ -4581,14 +5347,29 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CustomName) {
 		toSerialize["customName"] = o.CustomName
 	}
+	if !IsNil(o.DataFromDb) {
+		toSerialize["dataFromDb"] = o.DataFromDb
+	}
 	if !IsNil(o.DefaultGroupSpeedCap) {
 		toSerialize["defaultGroupSpeedCap"] = o.DefaultGroupSpeedCap
 	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+	if !IsNil(o.DeviceId) {
+		toSerialize["deviceId"] = o.DeviceId
+	}
+	if !IsNil(o.DeviceKey) {
+		toSerialize["deviceKey"] = o.DeviceKey
+	}
 	if !IsNil(o.DeviceSeriesType) {
 		toSerialize["deviceSeriesType"] = o.DeviceSeriesType
+	}
+	if !IsNil(o.DhcpPresetOptions) {
+		toSerialize["dhcpPresetOptions"] = o.DhcpPresetOptions
+	}
+	if !IsNil(o.DhcpRangePoolSize) {
+		toSerialize["dhcpRangePoolSize"] = o.DhcpRangePoolSize
 	}
 	if !IsNil(o.Download) {
 		toSerialize["download"] = o.Download
@@ -4613,6 +5394,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
+	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
 	}
 	if !IsNil(o.FanStatus) {
 		toSerialize["fanStatus"] = o.FanStatus
@@ -4665,9 +5449,6 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LicenseStatus) {
 		toSerialize["licenseStatus"] = o.LicenseStatus
 	}
-	if !IsNil(o.LicenseStatusStr) {
-		toSerialize["licenseStatusStr"] = o.LicenseStatusStr
-	}
 	if !IsNil(o.LicenseUnbindingLimit) {
 		toSerialize["licenseUnbindingLimit"] = o.LicenseUnbindingLimit
 	}
@@ -4686,6 +5467,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Location) {
 		toSerialize["location"] = o.Location
 	}
+	if !IsNil(o.LongTermStatus) {
+		toSerialize["longTermStatus"] = o.LongTermStatus
+	}
 	if !IsNil(o.Loop) {
 		toSerialize["loop"] = o.Loop
 	}
@@ -4694,6 +5478,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
+	}
+	if !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		toSerialize["maxCustomDhcpOptionStringLength"] = o.MaxCustomDhcpOptionStringLength
 	}
 	if !IsNil(o.MaxRelayServerNum) {
 		toSerialize["maxRelayServerNum"] = o.MaxRelayServerNum
@@ -4737,6 +5524,12 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OnlineUpgradeStatus) {
 		toSerialize["onlineUpgradeStatus"] = o.OnlineUpgradeStatus
 	}
+	if !IsNil(o.OswPortsSettings) {
+		toSerialize["oswPortsSettings"] = o.OswPortsSettings
+	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
+	}
 	if !IsNil(o.PackageCaptureStatus) {
 		toSerialize["packageCaptureStatus"] = o.PackageCaptureStatus
 	}
@@ -4752,11 +5545,17 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
 	}
+	if !IsNil(o.PowerInsufficientTips) {
+		toSerialize["powerInsufficientTips"] = o.PowerInsufficientTips
+	}
 	if !IsNil(o.PowerMode) {
 		toSerialize["powerMode"] = o.PowerMode
 	}
 	if !IsNil(o.PowerModeList) {
 		toSerialize["powerModeList"] = o.PowerModeList
+	}
+	if !IsNil(o.PowerStatus) {
+		toSerialize["powerStatus"] = o.PowerStatus
 	}
 	if !IsNil(o.PreConfigErrorCode) {
 		toSerialize["preConfigErrorCode"] = o.PreConfigErrorCode
@@ -4776,6 +5575,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReplaceDeviceInfo) {
 		toSerialize["replaceDeviceInfo"] = o.ReplaceDeviceInfo
 	}
+	if !IsNil(o.ResetButtonSupport) {
+		toSerialize["resetButtonSupport"] = o.ResetButtonSupport
+	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
 	}
@@ -4785,11 +5587,17 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RpvstInsNum) {
 		toSerialize["rpvstInsNum"] = o.RpvstInsNum
 	}
+	if !IsNil(o.RxRate) {
+		toSerialize["rxRate"] = o.RxRate
+	}
 	if !IsNil(o.Sdm) {
 		toSerialize["sdm"] = o.Sdm
 	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.SiteName) {
 		toSerialize["siteName"] = o.SiteName
@@ -4851,11 +5659,20 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportDomainTraceRoute) {
 		toSerialize["supportDomainTraceRoute"] = o.SupportDomainTraceRoute
 	}
+	if !IsNil(o.SupportEsHealth) {
+		toSerialize["supportEsHealth"] = o.SupportEsHealth
+	}
 	if !IsNil(o.SupportExtendStp) {
 		toSerialize["supportExtendStp"] = o.SupportExtendStp
 	}
+	if !IsNil(o.SupportGetInterfaceInfo) {
+		toSerialize["supportGetInterfaceInfo"] = o.SupportGetInterfaceInfo
+	}
 	if !IsNil(o.SupportGetOspfNeighborTable) {
 		toSerialize["supportGetOspfNeighborTable"] = o.SupportGetOspfNeighborTable
+	}
+	if !IsNil(o.SupportHealth) {
+		toSerialize["supportHealth"] = o.SupportHealth
 	}
 	if !IsNil(o.SupportIppt) {
 		toSerialize["supportIppt"] = o.SupportIppt
@@ -4890,6 +5707,9 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportTpclResInfo) {
 		toSerialize["supportTpclResInfo"] = o.SupportTpclResInfo
 	}
+	if !IsNil(o.SupportVlanIfIpv6) {
+		toSerialize["supportVlanIfIpv6"] = o.SupportVlanIfIpv6
+	}
 	if !IsNil(o.SupportVrf) {
 		toSerialize["supportVrf"] = o.SupportVrf
 	}
@@ -4898,6 +5718,15 @@ func (o OswVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TagName) {
 		toSerialize["tagName"] = o.TagName
+	}
+	if !IsNil(o.TagNameList) {
+		toSerialize["tagNameList"] = o.TagNameList
+	}
+	if !IsNil(o.TapViewSupport) {
+		toSerialize["tapViewSupport"] = o.TapViewSupport
+	}
+	if !IsNil(o.TxRate) {
+		toSerialize["txRate"] = o.TxRate
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

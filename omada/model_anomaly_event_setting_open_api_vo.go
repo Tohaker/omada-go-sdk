@@ -19,17 +19,21 @@ var _ MappedNullable = &AnomalyEventSettingOpenApiVO{}
 
 // AnomalyEventSettingOpenApiVO struct for AnomalyEventSettingOpenApiVO
 type AnomalyEventSettingOpenApiVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode *string `json:"anomalyCode,omitempty"`
 	// Anomaly event category, it should be a value as follows:11:Access, 12:Authentication, 13:Roaming, 14:Wireless Network, 15:Wired Network, 16:Link, 17:WAN and Services, 18:Device Status, 19:Security, example: 11 Or 12,13,14
 	Category *int32 `json:"category,omitempty"`
 	// Whether to detect anomaly events
 	Enable *bool `json:"enable,omitempty"`
+	// Number of ignored clients in the per-MAC ignore list
+	IgnoredClientCount *int32 `json:"ignoredClientCount,omitempty"`
+	// Number of ignored devices in the per-MAC ignore list
+	IgnoredDeviceCount *int32 `json:"ignoredDeviceCount,omitempty"`
 	// Anomaly event level, it should be a value as follows: 0:Critical, 1:Error, 2:Warning, 3: Info
 	Level *int32 `json:"level,omitempty"`
 	// Device type
 	ObjectType *string `json:"objectType,omitempty"`
-	// For the values of Anomaly event params, refer to section 5.7.2.1 of the Open API Access
+	// The map key is the anomaly event parameter name, and the map value is the parameter value. For the value range of each parameter, refer to section 7.7.2.1 of the OpenAPI Access Guide.
 	Params *map[string]int32 `json:"params,omitempty"`
 }
 
@@ -146,6 +150,70 @@ func (o *AnomalyEventSettingOpenApiVO) SetEnable(v bool) {
 	o.Enable = &v
 }
 
+// GetIgnoredClientCount returns the IgnoredClientCount field value if set, zero value otherwise.
+func (o *AnomalyEventSettingOpenApiVO) GetIgnoredClientCount() int32 {
+	if o == nil || IsNil(o.IgnoredClientCount) {
+		var ret int32
+		return ret
+	}
+	return *o.IgnoredClientCount
+}
+
+// GetIgnoredClientCountOk returns a tuple with the IgnoredClientCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyEventSettingOpenApiVO) GetIgnoredClientCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.IgnoredClientCount) {
+		return nil, false
+	}
+	return o.IgnoredClientCount, true
+}
+
+// HasIgnoredClientCount returns a boolean if a field has been set.
+func (o *AnomalyEventSettingOpenApiVO) HasIgnoredClientCount() bool {
+	if o != nil && !IsNil(o.IgnoredClientCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetIgnoredClientCount gets a reference to the given int32 and assigns it to the IgnoredClientCount field.
+func (o *AnomalyEventSettingOpenApiVO) SetIgnoredClientCount(v int32) {
+	o.IgnoredClientCount = &v
+}
+
+// GetIgnoredDeviceCount returns the IgnoredDeviceCount field value if set, zero value otherwise.
+func (o *AnomalyEventSettingOpenApiVO) GetIgnoredDeviceCount() int32 {
+	if o == nil || IsNil(o.IgnoredDeviceCount) {
+		var ret int32
+		return ret
+	}
+	return *o.IgnoredDeviceCount
+}
+
+// GetIgnoredDeviceCountOk returns a tuple with the IgnoredDeviceCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyEventSettingOpenApiVO) GetIgnoredDeviceCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.IgnoredDeviceCount) {
+		return nil, false
+	}
+	return o.IgnoredDeviceCount, true
+}
+
+// HasIgnoredDeviceCount returns a boolean if a field has been set.
+func (o *AnomalyEventSettingOpenApiVO) HasIgnoredDeviceCount() bool {
+	if o != nil && !IsNil(o.IgnoredDeviceCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetIgnoredDeviceCount gets a reference to the given int32 and assigns it to the IgnoredDeviceCount field.
+func (o *AnomalyEventSettingOpenApiVO) SetIgnoredDeviceCount(v int32) {
+	o.IgnoredDeviceCount = &v
+}
+
 // GetLevel returns the Level field value if set, zero value otherwise.
 func (o *AnomalyEventSettingOpenApiVO) GetLevel() int32 {
 	if o == nil || IsNil(o.Level) {
@@ -260,6 +328,12 @@ func (o AnomalyEventSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Enable) {
 		toSerialize["enable"] = o.Enable
+	}
+	if !IsNil(o.IgnoredClientCount) {
+		toSerialize["ignoredClientCount"] = o.IgnoredClientCount
+	}
+	if !IsNil(o.IgnoredDeviceCount) {
+		toSerialize["ignoredDeviceCount"] = o.IgnoredDeviceCount
 	}
 	if !IsNil(o.Level) {
 		toSerialize["level"] = o.Level

@@ -19,25 +19,45 @@ var _ MappedNullable = &WirelessRouterMiscVO{}
 
 // WirelessRouterMiscVO struct for WirelessRouterMiscVO
 type WirelessRouterMiscVO struct {
+	// Channel limit mode: mode 1 for EAP225-Outdoor(EU) 1.0
 	ChannelLimitMode *int32 `json:"channelLimitMode,omitempty"`
+	// Customized region setting
 	CustomizeRegion *int32 `json:"customizeRegion,omitempty"`
+	// Maximum transmit power for 2.4GHz band
 	MaxPower2G *int32 `json:"maxPower2G,omitempty"`
+	// Maximum transmit power for 5GHz band
 	MaxPower5G *int32 `json:"maxPower5G,omitempty"`
+	// Maximum transmit power for secondary 5GHz band
 	MaxPower5G2 *int32 `json:"maxPower5G2,omitempty"`
+	// Maximum transmit power for 6GHz band
 	MaxPower6G *int32 `json:"maxPower6G,omitempty"`
+	// Minimum transmit power for 2.4GHz band
 	MinPower2G *int32 `json:"minPower2G,omitempty"`
+	// Minimum transmit power for 5GHz band
 	MinPower5G *int32 `json:"minPower5G,omitempty"`
+	// Minimum transmit power for secondary 5GHz band
 	MinPower5G2 *int32 `json:"minPower5G2,omitempty"`
+	// Minimum transmit power for 6GHz band
 	MinPower6G *int32 `json:"minPower6G,omitempty"`
+	// Whether 802.11ac standard is supported
 	Support11ac *bool `json:"support11ac,omitempty"`
+	// Whether 2.4GHz band is supported
 	Support2g *bool `json:"support2g,omitempty"`
+	// Whether 5GHz band is supported
 	Support5g *bool `json:"support5g,omitempty"`
+	// Whether secondary 5GHz band is supported
 	Support5g2 *bool `json:"support5g2,omitempty"`
+	// Whether 6GHz band is supported
 	Support6g *bool `json:"support6g,omitempty"`
+	// Whether channel limit feature is supported
 	SupportChannelLimit *bool `json:"supportChannelLimit,omitempty"`
+	// DFS capability mask: bit0=BAND2 support, bit1=BAND3 support, bit2=weather radar support
 	SupportDfs *int32 `json:"supportDfs,omitempty"`
+	// Whether LAG (Link Aggregation) is supported
 	SupportLag *bool `json:"supportLag,omitempty"`
+	// Mesh support version: 0 or null means not supported, others indicate mesh version
 	SupportMesh *int32 `json:"supportMesh,omitempty"`
+	// Roaming support: 0/null=not supported, 1=version 1 supported
 	SupportRoaming *int32 `json:"supportRoaming,omitempty"`
 }
 

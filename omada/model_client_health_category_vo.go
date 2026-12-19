@@ -17,9 +17,11 @@ import (
 // checks if the ClientHealthCategoryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientHealthCategoryVO{}
 
-// ClientHealthCategoryVO Wired client health
+// ClientHealthCategoryVO struct for ClientHealthCategoryVO
 type ClientHealthCategoryVO struct {
+	// Health distribution
 	Health *HealthDistributionVO `json:"health,omitempty"`
+	// Incident statistics
 	Incident *IncidentVO `json:"incident,omitempty"`
 }
 

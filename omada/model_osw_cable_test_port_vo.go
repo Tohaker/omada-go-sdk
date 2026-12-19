@@ -37,7 +37,10 @@ type OswCableTestPortVO struct {
 	Port *int32 `json:"port,omitempty"`
 	// Only valid when editEnable is false.It indicates why the port can not run cable test. Each item should be a value as follows: -1:uplink port. -2:disabled port. -3:SFP port. -4:console port. -5:USB port. -5:Stack port
 	Reasons []int32 `json:"reasons,omitempty"`
+	// Standard port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
+	// Port link status, 0: disconnected; 1: connected.
+	Status *int32 `json:"status,omitempty"`
 	// Port type, it should be a value as follows: 1: Copper, 2: Combo, 3: SFP
 	Type *int32 `json:"type,omitempty"`
 }
@@ -379,6 +382,38 @@ func (o *OswCableTestPortVO) SetStandardPort(v OswStandPortVO) {
 	o.StandardPort = &v
 }
 
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *OswCableTestPortVO) GetStatus() int32 {
+	if o == nil || IsNil(o.Status) {
+		var ret int32
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswCableTestPortVO) GetStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.Status) {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *OswCableTestPortVO) HasStatus() bool {
+	if o != nil && !IsNil(o.Status) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given int32 and assigns it to the Status field.
+func (o *OswCableTestPortVO) SetStatus(v int32) {
+	o.Status = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *OswCableTestPortVO) GetType() int32 {
 	if o == nil || IsNil(o.Type) {
@@ -450,6 +485,9 @@ func (o OswCableTestPortVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.StandardPort) {
 		toSerialize["standardPort"] = o.StandardPort
+	}
+	if !IsNil(o.Status) {
+		toSerialize["status"] = o.Status
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

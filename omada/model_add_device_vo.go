@@ -17,8 +17,9 @@ import (
 // checks if the AddDeviceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AddDeviceVO{}
 
-// AddDeviceVO Add devices list
+// AddDeviceVO struct for AddDeviceVO
 type AddDeviceVO struct {
+	// Device key. It should contains 20 hexadecimal characters with separator '-'.
 	DeviceKey *string `json:"deviceKey,omitempty"`
 	// Device name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`

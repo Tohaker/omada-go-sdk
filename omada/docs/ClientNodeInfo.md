@@ -16,9 +16,10 @@ Name | Type | Description | Notes
 **Manager** | Pointer to **bool** | Whether it is the device currently accessing the Controller itself. | [optional] 
 **Model** | Pointer to **string** | Model of client device. | [optional] 
 **Name** | Pointer to **string** | Client name. | [optional] 
-**UpApInfo** | Pointer to [**UplinkAPInfo**](UplinkAPInfo.md) |  | [optional] 
+**UpApInfo** | Pointer to [**UplinkAPInfo**](UplinkAPInfo.md) | Uplink AP info, exists when parameter [upDeviceType] is 0. | [optional] 
 **UpDeviceType** | Pointer to **int32** | Uplink device type, 0: AP; 1: Switch; 2: Gateway. | [optional] 
-**UpOswInfo** | Pointer to [**UplinkSwitchInfo**](UplinkSwitchInfo.md) |  | [optional] 
+**UpOsgInfo** | Pointer to [**UplinkGatewayWiredInfo**](UplinkGatewayWiredInfo.md) | Uplink gateway wired info, exists when parameter [upDeviceType] is 2. | [optional] 
+**UpOswInfo** | Pointer to [**UplinkSwitchInfo**](UplinkSwitchInfo.md) | Uplink switch info, exists when parameter [upDeviceType] is 1. | [optional] 
 **Wireless** | Pointer to **bool** | true: Wireless client;  false: Not wireless client | [optional] 
 
 ## Methods
@@ -389,6 +390,31 @@ SetUpDeviceType sets UpDeviceType field to given value.
 `func (o *ClientNodeInfo) HasUpDeviceType() bool`
 
 HasUpDeviceType returns a boolean if a field has been set.
+
+### GetUpOsgInfo
+
+`func (o *ClientNodeInfo) GetUpOsgInfo() UplinkGatewayWiredInfo`
+
+GetUpOsgInfo returns the UpOsgInfo field if non-nil, zero value otherwise.
+
+### GetUpOsgInfoOk
+
+`func (o *ClientNodeInfo) GetUpOsgInfoOk() (*UplinkGatewayWiredInfo, bool)`
+
+GetUpOsgInfoOk returns a tuple with the UpOsgInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpOsgInfo
+
+`func (o *ClientNodeInfo) SetUpOsgInfo(v UplinkGatewayWiredInfo)`
+
+SetUpOsgInfo sets UpOsgInfo field to given value.
+
+### HasUpOsgInfo
+
+`func (o *ClientNodeInfo) HasUpOsgInfo() bool`
+
+HasUpOsgInfo returns a boolean if a field has been set.
 
 ### GetUpOswInfo
 

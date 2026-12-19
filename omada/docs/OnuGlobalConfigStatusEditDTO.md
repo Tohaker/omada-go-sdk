@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OnuIsolation** | **string** | Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE | 
+**OnuIsolation** | **string** | Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE. | 
 
 ## Methods
 

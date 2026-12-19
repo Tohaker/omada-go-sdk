@@ -19,9 +19,11 @@ var _ MappedNullable = &TopologyV3OpenApiVO{}
 
 // TopologyV3OpenApiVO struct for TopologyV3OpenApiVO
 type TopologyV3OpenApiVO struct {
+	// Topology Health Status
 	HealthStat *TopologyOpenApiHealthStatusVO `json:"healthStat,omitempty"`
-	// Last Update Time
+	// Last Update Time. Unit: second.
 	LastUpdateTime *int64 `json:"lastUpdateTime,omitempty"`
+	// Topology Related Status
 	Status *TopologyOpenApiStatusVO `json:"status,omitempty"`
 	// Topology Nodes
 	TopologyArray []TopologyV3OpenApiNodeVO `json:"topologyArray,omitempty"`

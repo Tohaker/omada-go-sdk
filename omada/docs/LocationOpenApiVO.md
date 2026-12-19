@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Index** | **int32** | Location index | 
-**IspInfo** | Pointer to [**[]IspOpenApiVO**](IspOpenApiVO.md) | ISP info in the location, including index and name | [optional] 
+**IspInLocation** | Pointer to [**[]IspOpenApiVO**](IspOpenApiVO.md) | ISP info in the location, including index and name | [optional] 
 **Name** | **string** | Location name | 
 
 ## Methods
@@ -47,30 +47,30 @@ and a boolean to check if the value has been set.
 SetIndex sets Index field to given value.
 
 
-### GetIspInfo
+### GetIspInLocation
 
-`func (o *LocationOpenApiVO) GetIspInfo() []IspOpenApiVO`
+`func (o *LocationOpenApiVO) GetIspInLocation() []IspOpenApiVO`
 
-GetIspInfo returns the IspInfo field if non-nil, zero value otherwise.
+GetIspInLocation returns the IspInLocation field if non-nil, zero value otherwise.
 
-### GetIspInfoOk
+### GetIspInLocationOk
 
-`func (o *LocationOpenApiVO) GetIspInfoOk() (*[]IspOpenApiVO, bool)`
+`func (o *LocationOpenApiVO) GetIspInLocationOk() (*[]IspOpenApiVO, bool)`
 
-GetIspInfoOk returns a tuple with the IspInfo field if it's non-nil, zero value otherwise
+GetIspInLocationOk returns a tuple with the IspInLocation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIspInfo
+### SetIspInLocation
 
-`func (o *LocationOpenApiVO) SetIspInfo(v []IspOpenApiVO)`
+`func (o *LocationOpenApiVO) SetIspInLocation(v []IspOpenApiVO)`
 
-SetIspInfo sets IspInfo field to given value.
+SetIspInLocation sets IspInLocation field to given value.
 
-### HasIspInfo
+### HasIspInLocation
 
-`func (o *LocationOpenApiVO) HasIspInfo() bool`
+`func (o *LocationOpenApiVO) HasIspInLocation() bool`
 
-HasIspInfo returns a boolean if a field has been set.
+HasIspInLocation returns a boolean if a field has been set.
 
 ### GetName
 

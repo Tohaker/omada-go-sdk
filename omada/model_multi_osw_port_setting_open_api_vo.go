@@ -21,11 +21,11 @@ var _ MappedNullable = &MultiOswPortSettingOpenApiVO{}
 
 // MultiOswPortSettingOpenApiVO struct for MultiOswPortSettingOpenApiVO
 type MultiOswPortSettingOpenApiVO struct {
-	// Filter conditions in the form of Map.It is effected when [selectAll] is 'true', filter key is the filter field and the value is the filter content.Filter fields include: [connectedStatus], [networkMode], [poeDisplayType], [linkSpeed], [duplex],[switchMac], [switchStatusCategory], [switchSupportPoe], [nativeNetworkId], [networkTagsSetting], [profileId], [operation], [tagIds].
+	// Filter conditions used when selectAll is true. The map key is the filter field (for example connectedStatus, networkMode, linkSpeed, or switchMac), and the map value is the filter content.
 	Filters map[string]map[string]interface{} `json:"filters,omitempty"`
 	// Native Network Bridge Vlan.
 	NativeBridgeVlan *int32 `json:"nativeBridgeVlan,omitempty"`
-	// Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks.
+	// Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. Use \"none\" for no native network.
 	NativeNetworkId *string `json:"nativeNetworkId,omitempty"`
 	// Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom
 	NetworkTagsSetting *int32 `json:"networkTagsSetting,omitempty"`
@@ -41,21 +41,21 @@ type MultiOswPortSettingOpenApiVO struct {
 	SelectAll bool `json:"selectAll"`
 	// Switch List with port and LAG info
 	SwitchList []OswPortLagListVO `json:"switchList"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Tag ID List
 	TagIds []string `json:"tagIds,omitempty"`
-	// Tag Network IDs
+	// Tag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty.
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
-	// Untag Network IDs
+	// Untag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty.
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
 	// Voice Network Bridge Vlan
 	VoiceBridgeVlan *int32 `json:"voiceBridgeVlan,omitempty"`
 	// Indicates whether voice network is enabled
 	VoiceNetworkEnable *bool `json:"voiceNetworkEnable,omitempty"`
-	// Voice Network ID
+	// Voice Network ID. Required when voiceNetworkEnable is true.
 	VoiceNetworkId *string `json:"voiceNetworkId,omitempty"`
 }
 

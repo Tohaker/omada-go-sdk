@@ -17,11 +17,13 @@ import (
 // checks if the OswStackMemberPortCapAndStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberPortCapAndStatusVO{}
 
-// OswStackMemberPortCapAndStatusVO Port Information
+// OswStackMemberPortCapAndStatusVO struct for OswStackMemberPortCapAndStatusVO
 type OswStackMemberPortCapAndStatusVO struct {
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
 	// Stack Support
 	StackSupport *bool `json:"stackSupport,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 }
 

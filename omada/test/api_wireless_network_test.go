@@ -52,6 +52,21 @@ func Test_omada_WirelessNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WirelessNetworkAPIService CountWlansV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.CountWlansV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WirelessNetworkAPIService CreateApGroup", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -76,6 +91,21 @@ func Test_omada_WirelessNetworkAPIService(t *testing.T) {
 		var wlanId string
 
 		resp, httpRes, err := apiClient.WirelessNetworkAPI.CreateSsid(context.Background(), omadacId, siteId, wlanId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WirelessNetworkAPIService CreateSsidOperationV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.CreateSsidOperationV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -239,6 +269,21 @@ func Test_omada_WirelessNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WirelessNetworkAPIService GetGridWlanGroupByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.GetGridWlanGroupByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WirelessNetworkAPIService GetSiteApExist6G", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -318,14 +363,14 @@ func Test_omada_WirelessNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WirelessNetworkAPIService GetSsidsBySite", func(t *testing.T) {
+	t.Run("Test WirelessNetworkAPIService GetSsidListV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.WirelessNetworkAPI.GetSsidsBySite(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.GetSsidListV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -349,14 +394,45 @@ func Test_omada_WirelessNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WirelessNetworkAPIService GetWlanGroupList", func(t *testing.T) {
+	t.Run("Test WirelessNetworkAPIService GetWlanGroupByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var wlanId string
+
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.GetWlanGroupByVersionHeader(context.Background(), omadacId, siteId, wlanId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WirelessNetworkAPIService ListGatewaySsid", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.WirelessNetworkAPI.GetWlanGroupList(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.ListGatewaySsid(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WirelessNetworkAPIService ModifySiteWirelessFeaturePingPangEnable", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WirelessNetworkAPI.ModifySiteWirelessFeaturePingPangEnable(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

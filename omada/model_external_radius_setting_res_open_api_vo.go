@@ -17,7 +17,7 @@ import (
 // checks if the ExternalRadiusSettingResOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ExternalRadiusSettingResOpenApiVO{}
 
-// ExternalRadiusSettingResOpenApiVO External RADIUS Portal setting, required when [authType] is 2.
+// ExternalRadiusSettingResOpenApiVO struct for ExternalRadiusSettingResOpenApiVO
 type ExternalRadiusSettingResOpenApiVO struct {
 	// RADIUS auth mode, should be a value as follows: 1: PAP; 2: CHAP
 	AuthMode *int32 `json:"authMode,omitempty"`

@@ -19,12 +19,30 @@ var _ MappedNullable = &OsgCapVO{}
 
 // OsgCapVO struct for OsgCapVO
 type OsgCapVO struct {
+	// Whether cable test is supported
+	CableTestSupport *bool `json:"cableTestSupport,omitempty"`
+	// Whether full sync button is clickable
 	NeedFullSync *bool `json:"needFullSync,omitempty"`
+	// Whether storm rate mode is supported
+	StormRateModeSupport *bool `json:"stormRateModeSupport,omitempty"`
+	// Whether ARP table can be obtained from Gateway
+	SupportArpTable *bool `json:"supportArpTable,omitempty"`
+	// Whether ARP table can be obtained from Gateway via GET
 	SupportArpTableGet *bool `json:"supportArpTableGet,omitempty"`
+	// Whether client port information is displayed in detail page
 	SupportClientPortInfo *bool `json:"supportClientPortInfo,omitempty"`
+	// Whether device supports configuration synchronization
 	SupportConfigSync *bool `json:"supportConfigSync,omitempty"`
+	// Whether DHCP client can be obtained from Gateway
 	SupportDhcpClient *bool `json:"supportDhcpClient,omitempty"`
+	// Whether hardware offload can be enabled with DPI
+	SupportHwOffloadWithDpiEnable *bool `json:"supportHwOffloadWithDpiEnable,omitempty"`
+	// Whether hardware offload can be enabled with IPS
+	SupportHwOffloadWithIpsEnable *bool `json:"supportHwOffloadWithIpsEnable,omitempty"`
+	// Whether device supports show running config
 	SupportRunningConfig *bool `json:"supportRunningConfig,omitempty"`
+	// Whether tagged network is supported
+	SupportTagNetwork *bool `json:"supportTagNetwork,omitempty"`
 }
 
 // NewOsgCapVO instantiates a new OsgCapVO object
@@ -42,6 +60,38 @@ func NewOsgCapVO() *OsgCapVO {
 func NewOsgCapVOWithDefaults() *OsgCapVO {
 	this := OsgCapVO{}
 	return &this
+}
+
+// GetCableTestSupport returns the CableTestSupport field value if set, zero value otherwise.
+func (o *OsgCapVO) GetCableTestSupport() bool {
+	if o == nil || IsNil(o.CableTestSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.CableTestSupport
+}
+
+// GetCableTestSupportOk returns a tuple with the CableTestSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetCableTestSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.CableTestSupport) {
+		return nil, false
+	}
+	return o.CableTestSupport, true
+}
+
+// HasCableTestSupport returns a boolean if a field has been set.
+func (o *OsgCapVO) HasCableTestSupport() bool {
+	if o != nil && !IsNil(o.CableTestSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetCableTestSupport gets a reference to the given bool and assigns it to the CableTestSupport field.
+func (o *OsgCapVO) SetCableTestSupport(v bool) {
+	o.CableTestSupport = &v
 }
 
 // GetNeedFullSync returns the NeedFullSync field value if set, zero value otherwise.
@@ -74,6 +124,70 @@ func (o *OsgCapVO) HasNeedFullSync() bool {
 // SetNeedFullSync gets a reference to the given bool and assigns it to the NeedFullSync field.
 func (o *OsgCapVO) SetNeedFullSync(v bool) {
 	o.NeedFullSync = &v
+}
+
+// GetStormRateModeSupport returns the StormRateModeSupport field value if set, zero value otherwise.
+func (o *OsgCapVO) GetStormRateModeSupport() bool {
+	if o == nil || IsNil(o.StormRateModeSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.StormRateModeSupport
+}
+
+// GetStormRateModeSupportOk returns a tuple with the StormRateModeSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetStormRateModeSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.StormRateModeSupport) {
+		return nil, false
+	}
+	return o.StormRateModeSupport, true
+}
+
+// HasStormRateModeSupport returns a boolean if a field has been set.
+func (o *OsgCapVO) HasStormRateModeSupport() bool {
+	if o != nil && !IsNil(o.StormRateModeSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetStormRateModeSupport gets a reference to the given bool and assigns it to the StormRateModeSupport field.
+func (o *OsgCapVO) SetStormRateModeSupport(v bool) {
+	o.StormRateModeSupport = &v
+}
+
+// GetSupportArpTable returns the SupportArpTable field value if set, zero value otherwise.
+func (o *OsgCapVO) GetSupportArpTable() bool {
+	if o == nil || IsNil(o.SupportArpTable) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportArpTable
+}
+
+// GetSupportArpTableOk returns a tuple with the SupportArpTable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetSupportArpTableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportArpTable) {
+		return nil, false
+	}
+	return o.SupportArpTable, true
+}
+
+// HasSupportArpTable returns a boolean if a field has been set.
+func (o *OsgCapVO) HasSupportArpTable() bool {
+	if o != nil && !IsNil(o.SupportArpTable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportArpTable gets a reference to the given bool and assigns it to the SupportArpTable field.
+func (o *OsgCapVO) SetSupportArpTable(v bool) {
+	o.SupportArpTable = &v
 }
 
 // GetSupportArpTableGet returns the SupportArpTableGet field value if set, zero value otherwise.
@@ -204,6 +318,70 @@ func (o *OsgCapVO) SetSupportDhcpClient(v bool) {
 	o.SupportDhcpClient = &v
 }
 
+// GetSupportHwOffloadWithDpiEnable returns the SupportHwOffloadWithDpiEnable field value if set, zero value otherwise.
+func (o *OsgCapVO) GetSupportHwOffloadWithDpiEnable() bool {
+	if o == nil || IsNil(o.SupportHwOffloadWithDpiEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHwOffloadWithDpiEnable
+}
+
+// GetSupportHwOffloadWithDpiEnableOk returns a tuple with the SupportHwOffloadWithDpiEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetSupportHwOffloadWithDpiEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHwOffloadWithDpiEnable) {
+		return nil, false
+	}
+	return o.SupportHwOffloadWithDpiEnable, true
+}
+
+// HasSupportHwOffloadWithDpiEnable returns a boolean if a field has been set.
+func (o *OsgCapVO) HasSupportHwOffloadWithDpiEnable() bool {
+	if o != nil && !IsNil(o.SupportHwOffloadWithDpiEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHwOffloadWithDpiEnable gets a reference to the given bool and assigns it to the SupportHwOffloadWithDpiEnable field.
+func (o *OsgCapVO) SetSupportHwOffloadWithDpiEnable(v bool) {
+	o.SupportHwOffloadWithDpiEnable = &v
+}
+
+// GetSupportHwOffloadWithIpsEnable returns the SupportHwOffloadWithIpsEnable field value if set, zero value otherwise.
+func (o *OsgCapVO) GetSupportHwOffloadWithIpsEnable() bool {
+	if o == nil || IsNil(o.SupportHwOffloadWithIpsEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHwOffloadWithIpsEnable
+}
+
+// GetSupportHwOffloadWithIpsEnableOk returns a tuple with the SupportHwOffloadWithIpsEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetSupportHwOffloadWithIpsEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHwOffloadWithIpsEnable) {
+		return nil, false
+	}
+	return o.SupportHwOffloadWithIpsEnable, true
+}
+
+// HasSupportHwOffloadWithIpsEnable returns a boolean if a field has been set.
+func (o *OsgCapVO) HasSupportHwOffloadWithIpsEnable() bool {
+	if o != nil && !IsNil(o.SupportHwOffloadWithIpsEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHwOffloadWithIpsEnable gets a reference to the given bool and assigns it to the SupportHwOffloadWithIpsEnable field.
+func (o *OsgCapVO) SetSupportHwOffloadWithIpsEnable(v bool) {
+	o.SupportHwOffloadWithIpsEnable = &v
+}
+
 // GetSupportRunningConfig returns the SupportRunningConfig field value if set, zero value otherwise.
 func (o *OsgCapVO) GetSupportRunningConfig() bool {
 	if o == nil || IsNil(o.SupportRunningConfig) {
@@ -236,6 +414,38 @@ func (o *OsgCapVO) SetSupportRunningConfig(v bool) {
 	o.SupportRunningConfig = &v
 }
 
+// GetSupportTagNetwork returns the SupportTagNetwork field value if set, zero value otherwise.
+func (o *OsgCapVO) GetSupportTagNetwork() bool {
+	if o == nil || IsNil(o.SupportTagNetwork) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportTagNetwork
+}
+
+// GetSupportTagNetworkOk returns a tuple with the SupportTagNetwork field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgCapVO) GetSupportTagNetworkOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportTagNetwork) {
+		return nil, false
+	}
+	return o.SupportTagNetwork, true
+}
+
+// HasSupportTagNetwork returns a boolean if a field has been set.
+func (o *OsgCapVO) HasSupportTagNetwork() bool {
+	if o != nil && !IsNil(o.SupportTagNetwork) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportTagNetwork gets a reference to the given bool and assigns it to the SupportTagNetwork field.
+func (o *OsgCapVO) SetSupportTagNetwork(v bool) {
+	o.SupportTagNetwork = &v
+}
+
 func (o OsgCapVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -246,8 +456,17 @@ func (o OsgCapVO) MarshalJSON() ([]byte, error) {
 
 func (o OsgCapVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CableTestSupport) {
+		toSerialize["cableTestSupport"] = o.CableTestSupport
+	}
 	if !IsNil(o.NeedFullSync) {
 		toSerialize["needFullSync"] = o.NeedFullSync
+	}
+	if !IsNil(o.StormRateModeSupport) {
+		toSerialize["stormRateModeSupport"] = o.StormRateModeSupport
+	}
+	if !IsNil(o.SupportArpTable) {
+		toSerialize["supportArpTable"] = o.SupportArpTable
 	}
 	if !IsNil(o.SupportArpTableGet) {
 		toSerialize["supportArpTableGet"] = o.SupportArpTableGet
@@ -261,8 +480,17 @@ func (o OsgCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportDhcpClient) {
 		toSerialize["supportDhcpClient"] = o.SupportDhcpClient
 	}
+	if !IsNil(o.SupportHwOffloadWithDpiEnable) {
+		toSerialize["supportHwOffloadWithDpiEnable"] = o.SupportHwOffloadWithDpiEnable
+	}
+	if !IsNil(o.SupportHwOffloadWithIpsEnable) {
+		toSerialize["supportHwOffloadWithIpsEnable"] = o.SupportHwOffloadWithIpsEnable
+	}
 	if !IsNil(o.SupportRunningConfig) {
 		toSerialize["supportRunningConfig"] = o.SupportRunningConfig
+	}
+	if !IsNil(o.SupportTagNetwork) {
+		toSerialize["supportTagNetwork"] = o.SupportTagNetwork
 	}
 	return toSerialize, nil
 }

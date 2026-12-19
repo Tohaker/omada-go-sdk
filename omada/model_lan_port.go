@@ -17,21 +17,21 @@ import (
 // checks if the LanPort type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanPort{}
 
-// LanPort Gateway Lan Port List
+// LanPort struct for LanPort
 type LanPort struct {
-	// Duplex
+	// Duplex mode: 0 for auto, 1 for half duplex, and 2 for full duplex. The value is 0 when the port is disconnected.
 	Duplex *int32 `json:"duplex,omitempty"`
-	// Port Internet State
+	// WAN-only. Internet connection state: 0 for offline, 1 for online, 2 for connecting, and 3 for disconnecting.
 	InternetState *int32 `json:"internetState,omitempty"`
-	// Link Speed
+	// Negotiated link speed: 0 for auto, 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, 4 for 2.5 Gbps, and 5 for 10 Gbps. The value is 0 when the port is disconnected.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
-	// Port Name
+	// Port name.
 	Name *string `json:"name,omitempty"`
-	// Port Online Detection
+	// WAN-only. Online detection status: 0 for offline and 1 for online.
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
-	// Port Id
+	// Port ID.
 	Port *string `json:"port,omitempty"`
-	// Port Status
+	// Port status: 0 for disconnected and 1 for connected.
 	Status *int32 `json:"status,omitempty"`
 }
 

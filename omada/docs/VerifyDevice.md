@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MonitorDevice** | Pointer to [**MonitorDevice**](MonitorDevice.md) |  | [optional] 
+**MonitorDevice** | Pointer to [**MonitorDevice**](MonitorDevice.md) | The device to be verified whether it can be monitored | [optional] 
 
 ## Methods
 

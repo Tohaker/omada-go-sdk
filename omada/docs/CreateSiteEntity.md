@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Address** | Pointer to **string** | Address of the site | [optional] 
-**DeviceAccountSetting** | [**DeviceAccountSettingOpenApiVO**](DeviceAccountSettingOpenApiVO.md) |  | 
+**DeviceAccountSetting** | [**DeviceAccountSettingOpenApiVO**](DeviceAccountSettingOpenApiVO.md) | Device Account settings. Required. | 
 **Latitude** | Pointer to **float64** | Latitude of the site should be within the range of -90 - 90. | [optional] 
 **Longitude** | Pointer to **float64** | Longitude of the site should be within the range of -180 - 180. | [optional] 
-**Name** | **string** | Name of the site should contain 1 to 64 characters. | 
-**Region** | **string** | Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \&quot;United States\&quot; for the United States of America. | 
-**Scenario** | **string** | For the values of the scenario of the site, refer to result of the interface for Get scenario list. | 
-**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches | [optional] 
-**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches | [optional] 
+**Name** | **string** | Name of the site should contain 1 to 64 characters. Required. | 
+**Region** | **string** | Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \&quot;United States\&quot; for the United States of America. Required. | 
+**Scenario** | **string** | For the values of the scenario of the site, refer to result of the interface for Get scenario list. Required. | 
+**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches. true: supported; false: not supported. | [optional] 
+**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches. true: supported; false: not supported. | [optional] 
 **TagIds** | Pointer to **[]string** | Site tag ID, Site tag ID can be created using \&quot;Create new site tag\&quot; interface, and site tag ID can be obtained from \&quot;Get site tag list\&quot; interface | [optional] 
-**TimeZone** | **string** | For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide. | 
+**TimeZone** | **string** | For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide. Required. | 
 **Type** | Pointer to **int32** | Type of the site should be 0 or 1, and 0 means basic site, 1 means pro site. | [optional] 
 
 ## Methods

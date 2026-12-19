@@ -19,7 +19,7 @@ import (
 // checks if the OswStackUnitVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackUnitVO{}
 
-// OswStackUnitVO Unit List
+// OswStackUnitVO struct for OswStackUnitVO
 type OswStackUnitVO struct {
 	// Device mac
 	Mac string `json:"mac"`

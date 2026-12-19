@@ -33,7 +33,7 @@ type CheckWanLanStatusOpenApiVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// NetworkComptent
 	NetworkComptent *int32 `json:"networkComptent,omitempty"`
-	// The map of port name, key: \"port ID\", value: \"port name\"
+	// Port name mapping. The map key is the port ID, and the map value is the port name.
 	PortName *map[string]string `json:"portName,omitempty"`
 	// PreOSGModel
 	PreOsgModel *int32 `json:"preOsgModel,omitempty"`

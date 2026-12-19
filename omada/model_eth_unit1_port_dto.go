@@ -19,19 +19,27 @@ import (
 // checks if the EthUnit1PortDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EthUnit1PortDTO{}
 
-// EthUnit1PortDTO Eth unit1 port list
+// EthUnit1PortDTO struct for EthUnit1PortDTO
 type EthUnit1PortDTO struct {
 	Description *string `json:"description,omitempty"`
+	// Port duplex negotiation mode. Duplex should be a value as follows: AUTO: auto negotiation; HALF: half duplex; FULL: full duplex.
 	Duplex *string `json:"duplex,omitempty"`
+	// Actual port duplex mode. DuplexLink is a value as follows: AUTO: auto negotiation; HALF: half duplex; FULL: full duplex.
 	DuplexLink *string `json:"duplexLink,omitempty"`
+	// Whether to enable flow control of the port. FlowControl should be a value as follows: DISABLE; ENABLE.
 	FlowControl *string `json:"flowControl,omitempty"`
+	Inactive *bool `json:"inactive,omitempty"`
 	Lag *string `json:"lag,omitempty"`
+	// Port link status. LinkStatus is a value as follows: LINK_DOWN: the port is disconnected; LINK_UP: the port is connected.
 	LinkStatus *string `json:"linkStatus,omitempty"`
+	// Port media type. MediaType is a value as follows: FIBER: fiber; COPPER: copper.
 	MediaType *string `json:"mediaType,omitempty"`
 	Port string `json:"port"`
+	PortGroup *string `json:"portGroup,omitempty"`
 	Speed *int32 `json:"speed,omitempty"`
 	SpeedLink *int32 `json:"speedLink,omitempty"`
 	SpeedMax *int32 `json:"speedMax,omitempty"`
+	// Whether to enable the port. Status should be a value as follows: DISABLE; ENABLE.
 	Status *string `json:"status,omitempty"`
 	Type *string `json:"type,omitempty"`
 }
@@ -184,6 +192,38 @@ func (o *EthUnit1PortDTO) SetFlowControl(v string) {
 	o.FlowControl = &v
 }
 
+// GetInactive returns the Inactive field value if set, zero value otherwise.
+func (o *EthUnit1PortDTO) GetInactive() bool {
+	if o == nil || IsNil(o.Inactive) {
+		var ret bool
+		return ret
+	}
+	return *o.Inactive
+}
+
+// GetInactiveOk returns a tuple with the Inactive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EthUnit1PortDTO) GetInactiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.Inactive) {
+		return nil, false
+	}
+	return o.Inactive, true
+}
+
+// HasInactive returns a boolean if a field has been set.
+func (o *EthUnit1PortDTO) HasInactive() bool {
+	if o != nil && !IsNil(o.Inactive) {
+		return true
+	}
+
+	return false
+}
+
+// SetInactive gets a reference to the given bool and assigns it to the Inactive field.
+func (o *EthUnit1PortDTO) SetInactive(v bool) {
+	o.Inactive = &v
+}
+
 // GetLag returns the Lag field value if set, zero value otherwise.
 func (o *EthUnit1PortDTO) GetLag() string {
 	if o == nil || IsNil(o.Lag) {
@@ -302,6 +342,38 @@ func (o *EthUnit1PortDTO) GetPortOk() (*string, bool) {
 // SetPort sets field value
 func (o *EthUnit1PortDTO) SetPort(v string) {
 	o.Port = v
+}
+
+// GetPortGroup returns the PortGroup field value if set, zero value otherwise.
+func (o *EthUnit1PortDTO) GetPortGroup() string {
+	if o == nil || IsNil(o.PortGroup) {
+		var ret string
+		return ret
+	}
+	return *o.PortGroup
+}
+
+// GetPortGroupOk returns a tuple with the PortGroup field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EthUnit1PortDTO) GetPortGroupOk() (*string, bool) {
+	if o == nil || IsNil(o.PortGroup) {
+		return nil, false
+	}
+	return o.PortGroup, true
+}
+
+// HasPortGroup returns a boolean if a field has been set.
+func (o *EthUnit1PortDTO) HasPortGroup() bool {
+	if o != nil && !IsNil(o.PortGroup) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortGroup gets a reference to the given string and assigns it to the PortGroup field.
+func (o *EthUnit1PortDTO) SetPortGroup(v string) {
+	o.PortGroup = &v
 }
 
 // GetSpeed returns the Speed field value if set, zero value otherwise.
@@ -486,6 +558,9 @@ func (o EthUnit1PortDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FlowControl) {
 		toSerialize["flowControl"] = o.FlowControl
 	}
+	if !IsNil(o.Inactive) {
+		toSerialize["inactive"] = o.Inactive
+	}
 	if !IsNil(o.Lag) {
 		toSerialize["lag"] = o.Lag
 	}
@@ -496,6 +571,9 @@ func (o EthUnit1PortDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["mediaType"] = o.MediaType
 	}
 	toSerialize["port"] = o.Port
+	if !IsNil(o.PortGroup) {
+		toSerialize["portGroup"] = o.PortGroup
+	}
 	if !IsNil(o.Speed) {
 		toSerialize["speed"] = o.Speed
 	}

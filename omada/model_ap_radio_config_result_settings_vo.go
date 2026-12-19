@@ -17,14 +17,21 @@ import (
 // checks if the ApRadioConfigResultSettingsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApRadioConfigResultSettingsVO{}
 
-// ApRadioConfigResultSettingsVO ap radio config result detail setting.
+// ApRadioConfigResultSettingsVO struct for ApRadioConfigResultSettingsVO
 type ApRadioConfigResultSettingsVO struct {
-	ChannelSetting *ApConfigResultBaseSettingVO `json:"channel setting,omitempty"`
+	// channel range setting config result
 	ChannelRangeSetting *ApConfigResultBaseSettingVO `json:"channelRangeSetting,omitempty"`
+	// channel setting config result
+	ChannelSetting *ApConfigResultBaseSettingVO `json:"channelSetting,omitempty"`
+	// channel width setting config result
 	ChannelWidthSetting *ApConfigResultBaseSettingVO `json:"channelWidthSetting,omitempty"`
-	FreqSetting *ApConfigResultBaseSettingVO `json:"freq setting,omitempty"`
+	// Freq setting config result
+	FreqSetting *ApConfigResultBaseSettingVO `json:"freqSetting,omitempty"`
+	// status setting config result
 	StatusSetting *ApConfigResultBaseSettingVO `json:"statusSetting,omitempty"`
+	// tx power setting config result
 	TxPowerSetting *ApConfigResultBaseSettingVO `json:"txPowerSetting,omitempty"`
+	// wireless mode setting config result
 	WirelessModeSetting *ApConfigResultBaseSettingVO `json:"wirelessModeSetting,omitempty"`
 }
 
@@ -43,38 +50,6 @@ func NewApRadioConfigResultSettingsVO() *ApRadioConfigResultSettingsVO {
 func NewApRadioConfigResultSettingsVOWithDefaults() *ApRadioConfigResultSettingsVO {
 	this := ApRadioConfigResultSettingsVO{}
 	return &this
-}
-
-// GetChannelSetting returns the ChannelSetting field value if set, zero value otherwise.
-func (o *ApRadioConfigResultSettingsVO) GetChannelSetting() ApConfigResultBaseSettingVO {
-	if o == nil || IsNil(o.ChannelSetting) {
-		var ret ApConfigResultBaseSettingVO
-		return ret
-	}
-	return *o.ChannelSetting
-}
-
-// GetChannelSettingOk returns a tuple with the ChannelSetting field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApRadioConfigResultSettingsVO) GetChannelSettingOk() (*ApConfigResultBaseSettingVO, bool) {
-	if o == nil || IsNil(o.ChannelSetting) {
-		return nil, false
-	}
-	return o.ChannelSetting, true
-}
-
-// HasChannelSetting returns a boolean if a field has been set.
-func (o *ApRadioConfigResultSettingsVO) HasChannelSetting() bool {
-	if o != nil && !IsNil(o.ChannelSetting) {
-		return true
-	}
-
-	return false
-}
-
-// SetChannelSetting gets a reference to the given ApConfigResultBaseSettingVO and assigns it to the ChannelSetting field.
-func (o *ApRadioConfigResultSettingsVO) SetChannelSetting(v ApConfigResultBaseSettingVO) {
-	o.ChannelSetting = &v
 }
 
 // GetChannelRangeSetting returns the ChannelRangeSetting field value if set, zero value otherwise.
@@ -107,6 +82,38 @@ func (o *ApRadioConfigResultSettingsVO) HasChannelRangeSetting() bool {
 // SetChannelRangeSetting gets a reference to the given ApConfigResultBaseSettingVO and assigns it to the ChannelRangeSetting field.
 func (o *ApRadioConfigResultSettingsVO) SetChannelRangeSetting(v ApConfigResultBaseSettingVO) {
 	o.ChannelRangeSetting = &v
+}
+
+// GetChannelSetting returns the ChannelSetting field value if set, zero value otherwise.
+func (o *ApRadioConfigResultSettingsVO) GetChannelSetting() ApConfigResultBaseSettingVO {
+	if o == nil || IsNil(o.ChannelSetting) {
+		var ret ApConfigResultBaseSettingVO
+		return ret
+	}
+	return *o.ChannelSetting
+}
+
+// GetChannelSettingOk returns a tuple with the ChannelSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApRadioConfigResultSettingsVO) GetChannelSettingOk() (*ApConfigResultBaseSettingVO, bool) {
+	if o == nil || IsNil(o.ChannelSetting) {
+		return nil, false
+	}
+	return o.ChannelSetting, true
+}
+
+// HasChannelSetting returns a boolean if a field has been set.
+func (o *ApRadioConfigResultSettingsVO) HasChannelSetting() bool {
+	if o != nil && !IsNil(o.ChannelSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetChannelSetting gets a reference to the given ApConfigResultBaseSettingVO and assigns it to the ChannelSetting field.
+func (o *ApRadioConfigResultSettingsVO) SetChannelSetting(v ApConfigResultBaseSettingVO) {
+	o.ChannelSetting = &v
 }
 
 // GetChannelWidthSetting returns the ChannelWidthSetting field value if set, zero value otherwise.
@@ -279,17 +286,17 @@ func (o ApRadioConfigResultSettingsVO) MarshalJSON() ([]byte, error) {
 
 func (o ApRadioConfigResultSettingsVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ChannelSetting) {
-		toSerialize["channel setting"] = o.ChannelSetting
-	}
 	if !IsNil(o.ChannelRangeSetting) {
 		toSerialize["channelRangeSetting"] = o.ChannelRangeSetting
+	}
+	if !IsNil(o.ChannelSetting) {
+		toSerialize["channelSetting"] = o.ChannelSetting
 	}
 	if !IsNil(o.ChannelWidthSetting) {
 		toSerialize["channelWidthSetting"] = o.ChannelWidthSetting
 	}
 	if !IsNil(o.FreqSetting) {
-		toSerialize["freq setting"] = o.FreqSetting
+		toSerialize["freqSetting"] = o.FreqSetting
 	}
 	if !IsNil(o.StatusSetting) {
 		toSerialize["statusSetting"] = o.StatusSetting

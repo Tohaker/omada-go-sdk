@@ -17,9 +17,12 @@ import (
 // checks if the ApRssiLedSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApRssiLedSettingVO{}
 
-// ApRssiLedSettingVO Rssi Led Setting.
+// ApRssiLedSettingVO struct for ApRssiLedSettingVO
 type ApRssiLedSettingVO struct {
-	// Led Name.
+	// Led Name, unified primary ID
+	Id *string `json:"id,omitempty"`
+	// Led Name, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	LedId *string `json:"ledId,omitempty"`
 	// Rssi threshold.
 	Threshold *int32 `json:"threshold,omitempty"`
@@ -42,7 +45,40 @@ func NewApRssiLedSettingVOWithDefaults() *ApRssiLedSettingVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApRssiLedSettingVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApRssiLedSettingVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApRssiLedSettingVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *ApRssiLedSettingVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetLedId returns the LedId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApRssiLedSettingVO) GetLedId() string {
 	if o == nil || IsNil(o.LedId) {
 		var ret string
@@ -53,6 +89,7 @@ func (o *ApRssiLedSettingVO) GetLedId() string {
 
 // GetLedIdOk returns a tuple with the LedId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApRssiLedSettingVO) GetLedIdOk() (*string, bool) {
 	if o == nil || IsNil(o.LedId) {
 		return nil, false
@@ -70,6 +107,7 @@ func (o *ApRssiLedSettingVO) HasLedId() bool {
 }
 
 // SetLedId gets a reference to the given string and assigns it to the LedId field.
+// Deprecated
 func (o *ApRssiLedSettingVO) SetLedId(v string) {
 	o.LedId = &v
 }
@@ -116,6 +154,9 @@ func (o ApRssiLedSettingVO) MarshalJSON() ([]byte, error) {
 
 func (o ApRssiLedSettingVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LedId) {
 		toSerialize["ledId"] = o.LedId
 	}

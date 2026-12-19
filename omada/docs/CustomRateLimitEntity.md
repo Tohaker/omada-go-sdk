@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DownEnable** | Pointer to **bool** | Down limit enable | [optional] 
-**DownLimit** | Pointer to **int32** | Down limit should be within the range of 1–1024. | [optional] 
+**DownLimit** | Pointer to **int32** | Down limit should be within the range of 1-10485760 when downUnit is Kbps, or 1-10240 when downUnit is Mbps. | [optional] 
 **DownUnit** | Pointer to **int32** | Down limit unit should be a value as follows: 1: Kbps; 2: Mbps | [optional] 
 **UpEnable** | Pointer to **bool** | Up limit enable | [optional] 
-**UpLimit** | Pointer to **int32** | Up limit should be within the range of 1–1024. | [optional] 
+**UpLimit** | Pointer to **int32** | Up limit should be within the range of 1-10485760 when upUnit is Kbps, or 1-10240 when upUnit is Mbps. | [optional] 
 **UpUnit** | Pointer to **int32** | Up limit unit should be a value as follows: 1: Kbps; 2: Mbps | [optional] 
 
 ## Methods

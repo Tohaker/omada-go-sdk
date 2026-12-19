@@ -51,29 +51,17 @@ type APIClient struct {
 
 	ACLAPI ACLAPI
 
-	ACLTemplateAPI ACLTemplateAPI
+	APAPI APAPI
 
 	AccessControlAPI AccessControlAPI
 
-	AccessControlTemplateAPI AccessControlTemplateAPI
-
-	ApAPI ApAPI
-
 	ApplicationControlAPI ApplicationControlAPI
-
-	ArpDetectionAPI ArpDetectionAPI
 
 	AttackDefenseAPI AttackDefenseAPI
 
-	AttackDefenseTemplateAPI AttackDefenseTemplateAPI
-
 	AuditLogAPI AuditLogAPI
 
-	AuditLogTemplateAPI AuditLogTemplateAPI
-
 	AuthenticationAPI AuthenticationAPI
-
-	AuthenticationTemplateAPI AuthenticationTemplateAPI
 
 	AuthorizeAPI AuthorizeAPI
 
@@ -85,21 +73,15 @@ type APIClient struct {
 
 	BandwidthControlAPI BandwidthControlAPI
 
-	BandwidthControlTemplateAPI BandwidthControlTemplateAPI
-
 	BatchOpenAPIAPI BatchOpenAPIAPI
 
 	BluetoothAPI BluetoothAPI
 
-	BluetoothTemplateAPI BluetoothTemplateAPI
-
 	CLIAPI CLIAPI
 
-	CLITemplateAPI CLITemplateAPI
+	CableTestAPI CableTestAPI
 
-	CertProfilesAPI CertProfilesAPI
-
-	CertProfilesTemplateAPI CertProfilesTemplateAPI
+	CertificateProfileAPI CertificateProfileAPI
 
 	ClientAPI ClientAPI
 
@@ -107,17 +89,13 @@ type APIClient struct {
 
 	CloudUserAPI CloudUserAPI
 
-	ClusterAPI ClusterAPI
+	ContentFilteringAPI ContentFilteringAPI
 
 	ControllerSettingsAPI ControllerSettingsAPI
-
-	CustomerAPI CustomerAPI
 
 	DHCPReservationAPI DHCPReservationAPI
 
 	DNSAPI DNSAPI
-
-	DNSTemplateAPI DNSTemplateAPI
 
 	DashboardAPI DashboardAPI
 
@@ -135,19 +113,15 @@ type APIClient struct {
 
 	FirewallAPI FirewallAPI
 
-	FirewallTemplateAPI FirewallTemplateAPI
-
 	FirmwareAPI FirmwareAPI
+
+	FirmwareTasksAPI FirmwareTasksAPI
 
 	FormAuthDataAPI FormAuthDataAPI
 
 	GatewayAPI GatewayAPI
 
-	GatewayQOSTemplateAPI GatewayQOSTemplateAPI
-
 	GatewayQoSAPI GatewayQoSAPI
-
-	GatewayTemplateAPI GatewayTemplateAPI
 
 	GlobalDashboardOverviewAPI GlobalDashboardOverviewAPI
 
@@ -161,17 +135,11 @@ type APIClient struct {
 
 	IDSIPSAPI IDSIPSAPI
 
-	IDSIPSTemplateAPI IDSIPSTemplateAPI
+	IMPBAPI IMPBAPI
 
 	IPMACBindingAPI IPMACBindingAPI
 
-	IPMACBindingTemplateAPI IPMACBindingTemplateAPI
-
 	IPTVAPI IPTVAPI
-
-	IPTVTemplateAPI IPTVTemplateAPI
-
-	IncidentTemplateAPI IncidentTemplateAPI
 
 	IncidentsAPI IncidentsAPI
 
@@ -183,55 +151,23 @@ type APIClient struct {
 
 	LanMulticastAPI LanMulticastAPI
 
-	LanMulticastTemplateAPI LanMulticastTemplateAPI
-
-	LicenseAPI LicenseAPI
-
 	LocalUserAPI LocalUserAPI
 
 	LogAPI LogAPI
 
-	LogTemplateAPI LogTemplateAPI
-
 	MACFilteringAPI MACFilteringAPI
-
-	MACFilteringTemplateAPI MACFilteringTemplateAPI
 
 	MDNSAPI MDNSAPI
 
-	MDNSTemplateAPI MDNSTemplateAPI
-
-	MSPBatchOpenAPIAPI MSPBatchOpenAPIAPI
-
-	MSPDeviceAPI MSPDeviceAPI
-
-	MSPHistoryDataRetentionAPI MSPHistoryDataRetentionAPI
-
-	MSPSSOAPI MSPSSOAPI
-
-	MSPSiteAPI MSPSiteAPI
-
-	MSPUserAndRoleAPI MSPUserAndRoleAPI
-
 	MlagAPI MlagAPI
 
-	MspLicenseAPI MspLicenseAPI
-
-	MspLogAPI MspLogAPI
-
-	MspOswPortLayoutAPI MspOswPortLayoutAPI
-
-	MspSettingAPI MspSettingAPI
-
-	MspWebhookSettingAPI MspWebhookSettingAPI
-
 	NATAPI NATAPI
-
-	NATTemplateAPI NATTemplateAPI
 
 	NetworkAnalyzeAPI NetworkAnalyzeAPI
 
 	NetworkReportAPI NetworkReportAPI
+
+	NovaVPNAPI NovaVPNAPI
 
 	OLTAPI OLTAPI
 
@@ -265,13 +201,9 @@ type APIClient struct {
 
 	OUIBasedVLANAPI OUIBasedVLANAPI
 
-	OUIBasedVLANTemplateAPI OUIBasedVLANTemplateAPI
-
 	OswPortLayoutAPI OswPortLayoutAPI
 
 	ProfilesAPI ProfilesAPI
-
-	ProfilesTemplateAPI ProfilesTemplateAPI
 
 	QuickActionAPI QuickActionAPI
 
@@ -281,23 +213,15 @@ type APIClient struct {
 
 	RoutingAPI RoutingAPI
 
-	RoutingTemplateAPI RoutingTemplateAPI
-
 	RrmAPI RrmAPI
 
 	SDWANAPI SDWANAPI
 
 	SIMAPI SIMAPI
 
-	SIMTemplateAPI SIMTemplateAPI
-
 	SNMPAPI SNMPAPI
 
-	SNMPTemplateAPI SNMPTemplateAPI
-
 	SSHAPI SSHAPI
-
-	SSHTemplateAPI SSHTemplateAPI
 
 	SSLVPNAPI SSLVPNAPI
 
@@ -305,21 +229,13 @@ type APIClient struct {
 
 	ScheduleAPI ScheduleAPI
 
-	ScheduleTemplateAPI ScheduleTemplateAPI
-
-	ServiceTemplateAPI ServiceTemplateAPI
+	ScreenSettingAPI ScreenSettingAPI
 
 	SessionLimitAPI SessionLimitAPI
-
-	SessionLimitTemplateAPI SessionLimitTemplateAPI
 
 	SiteAPI SiteAPI
 
 	SiteConfigurationAPI SiteConfigurationAPI
-
-	SiteTemplateAPI SiteTemplateAPI
-
-	SiteTemplateConfigurationAPI SiteTemplateConfigurationAPI
 
 	StackAPI StackAPI
 
@@ -327,9 +243,7 @@ type APIClient struct {
 
 	SwitchAPI SwitchAPI
 
-	SwitchQoSAPI SwitchQoSAPI
-
-	SwitchTemplateAPI SwitchTemplateAPI
+	SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI
 
 	SystemSettingsAPI SystemSettingsAPI
 
@@ -339,12 +253,6 @@ type APIClient struct {
 
 	UPnPAPI UPnPAPI
 
-	UPnPTemplateAPI UPnPTemplateAPI
-
-	URLFilteringAPI URLFilteringAPI
-
-	URLFilteringTemplateAPI URLFilteringTemplateAPI
-
 	UserAndRoleAPI UserAndRoleAPI
 
 	VPNAPI VPNAPI
@@ -352,8 +260,6 @@ type APIClient struct {
 	VRRPAPI VRRPAPI
 
 	VoIPAPI VoIPAPI
-
-	VoIPTemplateAPI VoIPTemplateAPI
 
 	VoucherAPI VoucherAPI
 
@@ -365,17 +271,11 @@ type APIClient struct {
 
 	WiredNetworkAPI WiredNetworkAPI
 
-	WiredNetworkTemplateAPI WiredNetworkTemplateAPI
-
 	WireguardVPNAPI WireguardVPNAPI
 
 	WirelessIDSIPSAPI WirelessIDSIPSAPI
 
-	WirelessIDSIPSTemplateAPI WirelessIDSIPSTemplateAPI
-
 	WirelessNetworkAPI WirelessNetworkAPI
-
-	WirelessNetworkTemplateAPI WirelessNetworkTemplateAPI
 }
 
 type service struct {
@@ -384,51 +284,52 @@ type service struct {
 
 // NewAPIClient creates a new API client. Requires a userAgent string describing your application.
 // optionally a custom http.Client to allow for advanced features such as caching.
+//
+// When no http.Client is supplied, the client follows redirects like
+// http.DefaultClient does, but a redirect that leaves the origin (scheme, host
+// and port) of the original request is followed without the client's
+// credentials: the API keys of this API, Authorization, Cookie and the
+// configured DefaultHeader values are removed from the redirected request,
+// as is the Referer naming the previous URL.
+// Supply an http.Client with its own CheckRedirect to use another policy.
 func NewAPIClient(cfg *Configuration) *APIClient {
-	if cfg.HTTPClient == nil {
-		cfg.HTTPClient = http.DefaultClient
-	}
-
 	c := &APIClient{}
 	c.cfg = cfg
 	c.common.client = c
 
+	if cfg.HTTPClient == nil {
+		// Start from http.DefaultClient so that a Transport, Jar or Timeout set
+		// on it process-wide is kept; only the redirect policy differs.
+		httpClient := *http.DefaultClient
+		httpClient.CheckRedirect = c.checkRedirect
+		cfg.HTTPClient = &httpClient
+	}
+
 	// API Services
 	c.ACLAPI = (*ACLAPIService)(&c.common)
-	c.ACLTemplateAPI = (*ACLTemplateAPIService)(&c.common)
+	c.APAPI = (*APAPIService)(&c.common)
 	c.AccessControlAPI = (*AccessControlAPIService)(&c.common)
-	c.AccessControlTemplateAPI = (*AccessControlTemplateAPIService)(&c.common)
-	c.ApAPI = (*ApAPIService)(&c.common)
 	c.ApplicationControlAPI = (*ApplicationControlAPIService)(&c.common)
-	c.ArpDetectionAPI = (*ArpDetectionAPIService)(&c.common)
 	c.AttackDefenseAPI = (*AttackDefenseAPIService)(&c.common)
-	c.AttackDefenseTemplateAPI = (*AttackDefenseTemplateAPIService)(&c.common)
 	c.AuditLogAPI = (*AuditLogAPIService)(&c.common)
-	c.AuditLogTemplateAPI = (*AuditLogTemplateAPIService)(&c.common)
 	c.AuthenticationAPI = (*AuthenticationAPIService)(&c.common)
-	c.AuthenticationTemplateAPI = (*AuthenticationTemplateAPIService)(&c.common)
 	c.AuthorizeAPI = (*AuthorizeAPIService)(&c.common)
 	c.AuthorizedClientAPI = (*AuthorizedClientAPIService)(&c.common)
 	c.BackupAndRestoreAPI = (*BackupAndRestoreAPIService)(&c.common)
 	c.BackupScheduleAPI = (*BackupScheduleAPIService)(&c.common)
 	c.BandwidthControlAPI = (*BandwidthControlAPIService)(&c.common)
-	c.BandwidthControlTemplateAPI = (*BandwidthControlTemplateAPIService)(&c.common)
 	c.BatchOpenAPIAPI = (*BatchOpenAPIAPIService)(&c.common)
 	c.BluetoothAPI = (*BluetoothAPIService)(&c.common)
-	c.BluetoothTemplateAPI = (*BluetoothTemplateAPIService)(&c.common)
 	c.CLIAPI = (*CLIAPIService)(&c.common)
-	c.CLITemplateAPI = (*CLITemplateAPIService)(&c.common)
-	c.CertProfilesAPI = (*CertProfilesAPIService)(&c.common)
-	c.CertProfilesTemplateAPI = (*CertProfilesTemplateAPIService)(&c.common)
+	c.CableTestAPI = (*CableTestAPIService)(&c.common)
+	c.CertificateProfileAPI = (*CertificateProfileAPIService)(&c.common)
 	c.ClientAPI = (*ClientAPIService)(&c.common)
 	c.ClientInsightAPI = (*ClientInsightAPIService)(&c.common)
 	c.CloudUserAPI = (*CloudUserAPIService)(&c.common)
-	c.ClusterAPI = (*ClusterAPIService)(&c.common)
+	c.ContentFilteringAPI = (*ContentFilteringAPIService)(&c.common)
 	c.ControllerSettingsAPI = (*ControllerSettingsAPIService)(&c.common)
-	c.CustomerAPI = (*CustomerAPIService)(&c.common)
 	c.DHCPReservationAPI = (*DHCPReservationAPIService)(&c.common)
 	c.DNSAPI = (*DNSAPIService)(&c.common)
-	c.DNSTemplateAPI = (*DNSTemplateAPIService)(&c.common)
 	c.DashboardAPI = (*DashboardAPIService)(&c.common)
 	c.DataExportAPI = (*DataExportAPIService)(&c.common)
 	c.DeviceAPI = (*DeviceAPIService)(&c.common)
@@ -437,55 +338,34 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DisableNatAPI = (*DisableNatAPIService)(&c.common)
 	c.EoGRETunnelAPI = (*EoGRETunnelAPIService)(&c.common)
 	c.FirewallAPI = (*FirewallAPIService)(&c.common)
-	c.FirewallTemplateAPI = (*FirewallTemplateAPIService)(&c.common)
 	c.FirmwareAPI = (*FirmwareAPIService)(&c.common)
+	c.FirmwareTasksAPI = (*FirmwareTasksAPIService)(&c.common)
 	c.FormAuthDataAPI = (*FormAuthDataAPIService)(&c.common)
 	c.GatewayAPI = (*GatewayAPIService)(&c.common)
-	c.GatewayQOSTemplateAPI = (*GatewayQOSTemplateAPIService)(&c.common)
 	c.GatewayQoSAPI = (*GatewayQoSAPIService)(&c.common)
-	c.GatewayTemplateAPI = (*GatewayTemplateAPIService)(&c.common)
 	c.GlobalDashboardOverviewAPI = (*GlobalDashboardOverviewAPIService)(&c.common)
 	c.GlobalSecurityAPI = (*GlobalSecurityAPIService)(&c.common)
 	c.HealthAPI = (*HealthAPIService)(&c.common)
 	c.HistoryDataRetentionAPI = (*HistoryDataRetentionAPIService)(&c.common)
 	c.HotspotOperatorsAPI = (*HotspotOperatorsAPIService)(&c.common)
 	c.IDSIPSAPI = (*IDSIPSAPIService)(&c.common)
-	c.IDSIPSTemplateAPI = (*IDSIPSTemplateAPIService)(&c.common)
+	c.IMPBAPI = (*IMPBAPIService)(&c.common)
 	c.IPMACBindingAPI = (*IPMACBindingAPIService)(&c.common)
-	c.IPMACBindingTemplateAPI = (*IPMACBindingTemplateAPIService)(&c.common)
 	c.IPTVAPI = (*IPTVAPIService)(&c.common)
-	c.IPTVTemplateAPI = (*IPTVTemplateAPIService)(&c.common)
-	c.IncidentTemplateAPI = (*IncidentTemplateAPIService)(&c.common)
 	c.IncidentsAPI = (*IncidentsAPIService)(&c.common)
 	c.InsightAPI = (*InsightAPIService)(&c.common)
 	c.IntelliRecoverClientAPI = (*IntelliRecoverClientAPIService)(&c.common)
 	c.IntelliRecoverDeviceAPI = (*IntelliRecoverDeviceAPIService)(&c.common)
 	c.LanMulticastAPI = (*LanMulticastAPIService)(&c.common)
-	c.LanMulticastTemplateAPI = (*LanMulticastTemplateAPIService)(&c.common)
-	c.LicenseAPI = (*LicenseAPIService)(&c.common)
 	c.LocalUserAPI = (*LocalUserAPIService)(&c.common)
 	c.LogAPI = (*LogAPIService)(&c.common)
-	c.LogTemplateAPI = (*LogTemplateAPIService)(&c.common)
 	c.MACFilteringAPI = (*MACFilteringAPIService)(&c.common)
-	c.MACFilteringTemplateAPI = (*MACFilteringTemplateAPIService)(&c.common)
 	c.MDNSAPI = (*MDNSAPIService)(&c.common)
-	c.MDNSTemplateAPI = (*MDNSTemplateAPIService)(&c.common)
-	c.MSPBatchOpenAPIAPI = (*MSPBatchOpenAPIAPIService)(&c.common)
-	c.MSPDeviceAPI = (*MSPDeviceAPIService)(&c.common)
-	c.MSPHistoryDataRetentionAPI = (*MSPHistoryDataRetentionAPIService)(&c.common)
-	c.MSPSSOAPI = (*MSPSSOAPIService)(&c.common)
-	c.MSPSiteAPI = (*MSPSiteAPIService)(&c.common)
-	c.MSPUserAndRoleAPI = (*MSPUserAndRoleAPIService)(&c.common)
 	c.MlagAPI = (*MlagAPIService)(&c.common)
-	c.MspLicenseAPI = (*MspLicenseAPIService)(&c.common)
-	c.MspLogAPI = (*MspLogAPIService)(&c.common)
-	c.MspOswPortLayoutAPI = (*MspOswPortLayoutAPIService)(&c.common)
-	c.MspSettingAPI = (*MspSettingAPIService)(&c.common)
-	c.MspWebhookSettingAPI = (*MspWebhookSettingAPIService)(&c.common)
 	c.NATAPI = (*NATAPIService)(&c.common)
-	c.NATTemplateAPI = (*NATTemplateAPIService)(&c.common)
 	c.NetworkAnalyzeAPI = (*NetworkAnalyzeAPIService)(&c.common)
 	c.NetworkReportAPI = (*NetworkReportAPIService)(&c.common)
+	c.NovaVPNAPI = (*NovaVPNAPIService)(&c.common)
 	c.OLTAPI = (*OLTAPIService)(&c.common)
 	c.OLTDBAAPI = (*OLTDBAAPIService)(&c.common)
 	c.OLTGemMappingAPI = (*OLTGemMappingAPIService)(&c.common)
@@ -502,64 +382,169 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.OLTTrafficProfileAPI = (*OLTTrafficProfileAPIService)(&c.common)
 	c.OSPFAPI = (*OSPFAPIService)(&c.common)
 	c.OUIBasedVLANAPI = (*OUIBasedVLANAPIService)(&c.common)
-	c.OUIBasedVLANTemplateAPI = (*OUIBasedVLANTemplateAPIService)(&c.common)
 	c.OswPortLayoutAPI = (*OswPortLayoutAPIService)(&c.common)
 	c.ProfilesAPI = (*ProfilesAPIService)(&c.common)
-	c.ProfilesTemplateAPI = (*ProfilesTemplateAPIService)(&c.common)
 	c.QuickActionAPI = (*QuickActionAPIService)(&c.common)
 	c.RemoteAccessAPI = (*RemoteAccessAPIService)(&c.common)
 	c.ReportV2API = (*ReportV2APIService)(&c.common)
 	c.RoutingAPI = (*RoutingAPIService)(&c.common)
-	c.RoutingTemplateAPI = (*RoutingTemplateAPIService)(&c.common)
 	c.RrmAPI = (*RrmAPIService)(&c.common)
 	c.SDWANAPI = (*SDWANAPIService)(&c.common)
 	c.SIMAPI = (*SIMAPIService)(&c.common)
-	c.SIMTemplateAPI = (*SIMTemplateAPIService)(&c.common)
 	c.SNMPAPI = (*SNMPAPIService)(&c.common)
-	c.SNMPTemplateAPI = (*SNMPTemplateAPIService)(&c.common)
 	c.SSHAPI = (*SSHAPIService)(&c.common)
-	c.SSHTemplateAPI = (*SSHTemplateAPIService)(&c.common)
 	c.SSLVPNAPI = (*SSLVPNAPIService)(&c.common)
 	c.SSOAPI = (*SSOAPIService)(&c.common)
 	c.ScheduleAPI = (*ScheduleAPIService)(&c.common)
-	c.ScheduleTemplateAPI = (*ScheduleTemplateAPIService)(&c.common)
-	c.ServiceTemplateAPI = (*ServiceTemplateAPIService)(&c.common)
+	c.ScreenSettingAPI = (*ScreenSettingAPIService)(&c.common)
 	c.SessionLimitAPI = (*SessionLimitAPIService)(&c.common)
-	c.SessionLimitTemplateAPI = (*SessionLimitTemplateAPIService)(&c.common)
 	c.SiteAPI = (*SiteAPIService)(&c.common)
 	c.SiteConfigurationAPI = (*SiteConfigurationAPIService)(&c.common)
-	c.SiteTemplateAPI = (*SiteTemplateAPIService)(&c.common)
-	c.SiteTemplateConfigurationAPI = (*SiteTemplateConfigurationAPIService)(&c.common)
 	c.StackAPI = (*StackAPIService)(&c.common)
 	c.StatisticAPI = (*StatisticAPIService)(&c.common)
 	c.SwitchAPI = (*SwitchAPIService)(&c.common)
-	c.SwitchQoSAPI = (*SwitchQoSAPIService)(&c.common)
-	c.SwitchTemplateAPI = (*SwitchTemplateAPIService)(&c.common)
+	c.SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI = (*SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPIService)(&c.common)
 	c.SystemSettingsAPI = (*SystemSettingsAPIService)(&c.common)
 	c.ThreatManagementAPI = (*ThreatManagementAPIService)(&c.common)
 	c.TopologyAPI = (*TopologyAPIService)(&c.common)
 	c.UPnPAPI = (*UPnPAPIService)(&c.common)
-	c.UPnPTemplateAPI = (*UPnPTemplateAPIService)(&c.common)
-	c.URLFilteringAPI = (*URLFilteringAPIService)(&c.common)
-	c.URLFilteringTemplateAPI = (*URLFilteringTemplateAPIService)(&c.common)
 	c.UserAndRoleAPI = (*UserAndRoleAPIService)(&c.common)
 	c.VPNAPI = (*VPNAPIService)(&c.common)
 	c.VRRPAPI = (*VRRPAPIService)(&c.common)
 	c.VoIPAPI = (*VoIPAPIService)(&c.common)
-	c.VoIPTemplateAPI = (*VoIPTemplateAPIService)(&c.common)
 	c.VoucherAPI = (*VoucherAPIService)(&c.common)
 	c.WLANOptimizationAPI = (*WLANOptimizationAPIService)(&c.common)
 	c.WebhookSettingAPI = (*WebhookSettingAPIService)(&c.common)
 	c.WiFiCallingTrafficAPI = (*WiFiCallingTrafficAPIService)(&c.common)
 	c.WiredNetworkAPI = (*WiredNetworkAPIService)(&c.common)
-	c.WiredNetworkTemplateAPI = (*WiredNetworkTemplateAPIService)(&c.common)
 	c.WireguardVPNAPI = (*WireguardVPNAPIService)(&c.common)
 	c.WirelessIDSIPSAPI = (*WirelessIDSIPSAPIService)(&c.common)
-	c.WirelessIDSIPSTemplateAPI = (*WirelessIDSIPSTemplateAPIService)(&c.common)
 	c.WirelessNetworkAPI = (*WirelessNetworkAPIService)(&c.common)
-	c.WirelessNetworkTemplateAPI = (*WirelessNetworkTemplateAPIService)(&c.common)
 
 	return c
+}
+
+// credentialHeaders are the request headers that carry this client's
+// credentials. They do not follow a redirect to another origin.
+var credentialHeaders = []string{"Authorization", "Cookie", "Authorization"}
+
+// credentialQueryParams are the query parameters that carry this client's
+// credentials. They do not follow a redirect to another origin.
+var credentialQueryParams = []string{ }
+
+// checkRedirect is the redirect policy of the http.Client built by NewAPIClient
+// when none is supplied. It keeps net/http's limit of 10 redirects and lets a
+// redirect within the origin of the original request through unchanged. A
+// redirect to another origin is still followed, but without the credentials
+// this client adds to every request. net/http drops Authorization on a
+// cross-host redirect by itself; it knows nothing about API keys sent in other
+// headers or in the query, nor about the configured default headers, and the
+// Referer it adds names the previous URL, query string included.
+func (c *APIClient) checkRedirect(req *http.Request, via []*http.Request) error {
+	if len(via) >= 10 {
+		return errors.New("stopped after 10 redirects")
+	}
+	if !leftOrigin(via, req) {
+		return nil
+	}
+	for _, name := range credentialHeaders {
+		deleteHeader(req.Header, name)
+	}
+	for name := range c.cfg.DefaultHeader {
+		deleteHeader(req.Header, name)
+	}
+	// net/http fills in Referer with the previous request's URL, query string
+	// included, before it calls this policy; on another origin it would carry
+	// a credential query parameter along.
+	deleteHeader(req.Header, "Referer")
+	deleteQueryParams(req.URL, credentialQueryParams)
+	return nil
+}
+
+// leftOrigin reports whether req, or any redirect before it, is on another
+// origin than the original request. net/http rebuilds every redirected
+// request from the original one, so once a chain has left the origin the
+// credentials must stay off even on a hop that comes back, as net/http does
+// for Authorization since CVE-2024-45336.
+func leftOrigin(via []*http.Request, req *http.Request) bool {
+	origin := via[0].URL
+	for _, hop := range via[1:] {
+		if !sameOrigin(origin, hop.URL) {
+			return true
+		}
+	}
+	return !sameOrigin(origin, req.URL)
+}
+
+// deleteHeader removes every entry of h whose name equals name ignoring
+// case. Header.Del removes the canonical spelling only; a name that reached
+// the request in another spelling would survive it.
+func deleteHeader(h http.Header, name string) {
+	for key := range h {
+		if strings.EqualFold(key, name) {
+			delete(h, key)
+		}
+	}
+}
+
+// deleteQueryParams removes the named query parameters, compared ignoring
+// case, from the raw query. The other segments are kept byte for byte and in
+// order, so a signed or pre-signed URL keeps its exact encoding, and a segment
+// that url.ParseQuery would reject is left alone rather than dropped.
+func deleteQueryParams(u *url.URL, names []string) {
+	if len(names) == 0 || u.RawQuery == "" {
+		return
+	}
+	parts := strings.Split(u.RawQuery, "&")
+	kept := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if isCredentialQueryParam(part, names) {
+			continue
+		}
+		kept = append(kept, part)
+	}
+	if len(kept) != len(parts) {
+		u.RawQuery = strings.Join(kept, "&")
+	}
+}
+
+// isCredentialQueryParam reports whether a raw key=value segment names one of
+// the credential parameters. The key is compared decoded, as the server reads
+// it, and as given when it does not decode.
+func isCredentialQueryParam(segment string, names []string) bool {
+	key := segment
+	if i := strings.IndexByte(segment, '='); i >= 0 {
+		key = segment[:i]
+	}
+	if decoded, err := url.QueryUnescape(key); err == nil {
+		key = decoded
+	}
+	for _, name := range names {
+		if strings.EqualFold(key, name) {
+			return true
+		}
+	}
+	return false
+}
+
+// sameOrigin reports whether two URLs share scheme, host and effective port.
+func sameOrigin(a, b *url.URL) bool {
+	return strings.EqualFold(a.Scheme, b.Scheme) &&
+		strings.EqualFold(a.Hostname(), b.Hostname()) &&
+		portOrDefault(a) == portOrDefault(b)
+}
+
+func portOrDefault(u *url.URL) string {
+	if port := u.Port(); port != "" {
+		return port
+	}
+	switch strings.ToLower(u.Scheme) {
+	case "http":
+		return "80"
+	case "https":
+		return "443"
+	}
+	return ""
 }
 
 func atoi(in string) (int, error) {
@@ -668,10 +653,14 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 				for i:=0;i<lenIndValue;i++ {
 					var arrayValue = indValue.Index(i)
 					var keyPrefixForCollectionType = keyPrefix
+					var styleForElement = style
 					if style == "deepObject" {
 						keyPrefixForCollectionType = keyPrefix + "[" + strconv.Itoa(i) + "]"
+					} else if style == "form" {
+						// only the parameter's own map is flattened; a map inside an array keeps its bracketed path
+						styleForElement = ""
 					}
-					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForCollectionType, arrayValue.Interface(), style, collectionType)
+					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForCollectionType, arrayValue.Interface(), styleForElement, collectionType)
 				}
 				return
 
@@ -683,13 +672,36 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 				iter := indValue.MapRange()
 				for iter.Next() {
 					k,v := iter.Key(), iter.Value()
-					parameterAddToHeaderOrQuery(headerOrQueryParams, fmt.Sprintf("%s[%s]", keyPrefix, k.String()), v.Interface(), style, collectionType)
+					var keyPrefixForMapEntry = fmt.Sprintf("%s[%s]", keyPrefix, k.String())
+					var styleForMapEntry = style
+					if style == "form" {
+						// form style: one query parameter per entry, keyed by the property name; anything nested keeps its bracketed path
+						keyPrefixForMapEntry = k.String()
+						styleForMapEntry = ""
+						// a nil entry, or a nil item of a list entry, is left out rather than sent as "null"
+						entry, ok := parameterValueIndirect(v)
+						if !ok {
+							continue
+						}
+						if entry.Kind() == reflect.Slice {
+							for i := 0; i < entry.Len(); i++ {
+								if element, ok := parameterValueIndirect(entry.Index(i)); ok {
+									parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForMapEntry, element.Interface(), styleForMapEntry, collectionType)
+								}
+							}
+							continue
+						}
+					}
+					parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefixForMapEntry, v.Interface(), styleForMapEntry, collectionType)
 				}
 				return
 
 			case reflect.Interface:
 				fallthrough
 			case reflect.Ptr:
+				if v.IsNil() {
+					return
+				}
 				parameterAddToHeaderOrQuery(headerOrQueryParams, keyPrefix, v.Elem().Interface(), style, collectionType)
 				return
 
@@ -722,6 +734,18 @@ func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix stri
 			valuesMap[keyPrefix] = value
 			break
 	}
+}
+
+// parameterValueIndirect unwraps interfaces and pointers down to the value they hold,
+// reporting false when that value is nil
+func parameterValueIndirect(v reflect.Value) (reflect.Value, bool) {
+	for v.Kind() == reflect.Interface || v.Kind() == reflect.Ptr {
+		if v.IsNil() {
+			return v, false
+		}
+		v = v.Elem()
+	}
+	return v, v.IsValid()
 }
 
 // helper for converting interface{} parameters to json strings
@@ -921,6 +945,15 @@ func (c *APIClient) decode(v interface{}, b []byte, contentType string) (err err
 	}
 	if s, ok := v.(*string); ok {
 		*s = string(b)
+		return nil
+	}
+	if r, ok := v.(*io.Reader); ok {
+		*r = bytes.NewReader(b)
+		return nil
+	}
+	// Must stay before the JSON branch: json.Unmarshal would base64-decode into *[]byte.
+	if p, ok := v.(*[]byte); ok {
+		*p = b
 		return nil
 	}
 	if f, ok := v.(*os.File); ok {

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RemoteLog** | Pointer to [**RemoteLogSettingVO**](RemoteLogSettingVO.md) |  | [optional] 
+**RemoteLog** | Pointer to [**RemoteLogSettingVO**](RemoteLogSettingVO.md) | Site remote logging. | [optional] 
 
 ## Methods
 

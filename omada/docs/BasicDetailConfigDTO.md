@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveStatus** | Pointer to **string** | Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and carrying services. INACTIVE: ONU is in an inactive state, possibly due to unactivated configuration, being offline, configuration failure, or mismatched configuration. | [optional] 
-**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE | [optional] 
+**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE. | [optional] 
 **ConfigStatus** | Pointer to **string** | Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU. | [optional] 
 **EquipmentId** | **string** | ONT device ID should contain 1 to 20 characters in ASCII code from \\x21 to \\x7e. | 
 **HardwareVersion** | Pointer to **string** | Hardware version of the ONU, hardwareVersion should contain 1 to 20 characters, including uppercase and lowercase letters, numbers, and the symbols -@_:/.  | [optional] 
 **LineProfile** | Pointer to **string** | LineProfile is displayed in the format id(name) | [optional] 
 **MacAddress** | Pointer to **string** | Mac address of ONU | [optional] 
 **MatchStatus** | Pointer to **string** | Match status should be a value as follows:MATCH: ONU hardware capabilities are consistent with the bound service template.MISMATCH: ONU hardware capabilities are inconsistent with the bound service template. | [optional] 
-**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING | [optional] 
+**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING. | [optional] 
 **OnlineTime** | Pointer to **string** | Duration of ONU registration and online status, format: hh:mm:ss. | [optional] 
 **OnuDescription** | Pointer to **string** | ONU description.onuDescription should contain 0 to 32 characters, including uppercase and lowercase letters, numbers, and the symbols -@_:/.  | [optional] 
 **OnuDistance** | Pointer to **int32** | Distance between ONU and OLT should be within the range of  0 to 20,000 m | [optional] 

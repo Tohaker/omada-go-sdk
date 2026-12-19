@@ -17,19 +17,31 @@ import (
 // checks if the WanDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanDetailVO{}
 
-// WanDetailVO Gateway wan port detail list
+// WanDetailVO struct for WanDetailVO
 type WanDetailVO struct {
+	// Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// WAN IP address.
 	Ip *string `json:"ip,omitempty"`
+	// Average WAN latency, in ms.
 	Latency *int32 `json:"latency,omitempty"`
+	// WAN packet loss rate, in percent.
 	Loss *float64 `json:"loss,omitempty"`
+	// WAN port name.
 	Name *string `json:"name,omitempty"`
+	// WAN port Id.
 	Port *int32 `json:"port,omitempty"`
+	// WAN connection method.
 	Proto *int32 `json:"proto,omitempty"`
+	// WAN upstream total data, in bytes.
 	Rx *int64 `json:"rx,omitempty"`
+	// WAN upstream real-time rate, in Kbps.
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Port speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5Gbps; 5: 10Gbps.
 	Speed *int32 `json:"speed,omitempty"`
+	// WAN downstream total data, in bytes.
 	Tx *int64 `json:"tx,omitempty"`
+	// WAN downstream real-time rate, in Kbps.
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 

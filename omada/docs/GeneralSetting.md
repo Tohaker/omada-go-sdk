@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dst** | Pointer to [**DstOpenApiVO**](DstOpenApiVO.md) |  | [optional] 
+**Dst** | Pointer to [**DstOpenApiVO**](DstOpenApiVO.md) | Daylight Saving Time | [optional] 
 **Name** | **string** | General setting name should be visible ASCII, between 1 and 32 characters. | 
 **Region** | **string** | Country/Region of the controller | 
-**TimeZone** | **string** | For the values of timeZone, refer to section 5.1 of the Open API Access Guide. | 
+**TimeZone** | **string** | For the values of timeZone, refer to section 7.1 of the OpenAPI Access Guide. | 
 
 ## Methods
 

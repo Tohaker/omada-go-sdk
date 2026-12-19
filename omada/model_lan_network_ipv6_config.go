@@ -19,16 +19,21 @@ import (
 // checks if the LanNetworkIPV6Config type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanNetworkIPV6Config{}
 
-// LanNetworkIPV6Config LAN network IPv6 config
+// LanNetworkIPV6Config struct for LanNetworkIPV6Config
 type LanNetworkIPV6Config struct {
+	// Dhcpv6 Setting
 	Dhcpv6 *Dhcpv6Setting `json:"dhcpv6,omitempty"`
 	// IPv6 enable should be a value as follows: 0: Disable (Default); 1: Enable
 	Enable int32 `json:"enable"`
+	// Lan network proto: Pass-Through mode
 	Passthrough *LanNetworkProtoPassThroughMode `json:"passthrough,omitempty"`
 	// The IPv6 Connection Type of LAN port. Proto should be a value as follows:  0: \"none\" (Default); 1: \"DHCPv6\"; 2: \"SLAAC+Stateless DHCP\"; 3: \"SLAAC+RDNSS\"; 4: \"passthrough\"
 	Proto int32 `json:"proto"`
+	// Ra Setting
 	Ra *RaSetting `json:"ra,omitempty"`
+	// Lan network proto: SLAAC+Stateless DHCP mode or SLAAC+RDNSS mode
 	Rdnss *LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode `json:"rdnss,omitempty"`
+	// Lan network proto: SLAAC+Stateless DHCP mode or SLAAC+RDNSS mode
 	Slaac *LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode `json:"slaac,omitempty"`
 }
 

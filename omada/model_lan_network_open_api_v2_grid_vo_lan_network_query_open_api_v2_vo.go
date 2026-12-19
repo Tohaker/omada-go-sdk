@@ -23,6 +23,7 @@ type LanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []LanNetworkQueryOpenApiV2VO `json:"data,omitempty"`
 	// The size of DHCP range pool supported by the lan network DHCP.
 	DhcpRangePoolSize *int32 `json:"dhcpRangePoolSize,omitempty"`

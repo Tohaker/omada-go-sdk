@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **FailBackTime** | Pointer to **int32** | FailBackTime of the ipsec fail over. | [optional] 
 **Id** | Pointer to **string** | ID of the ipsec fail over. | [optional] 
 **Name** | Pointer to **string** | Name of the ipsec fail over. | [optional] 
-**Primary** | Pointer to [**IPsecInfoOpenApiVO**](IPsecInfoOpenApiVO.md) |  | [optional] 
+**Primary** | Pointer to [**IPsecInfoOpenApiVO**](IPsecInfoOpenApiVO.md) | Primary of the ipsec fail over. | [optional] 
 
 ## Methods
 

@@ -25,7 +25,7 @@ type TrafficProfileDTO struct {
 	CbsValue *int32 `json:"cbsValue,omitempty"`
 	// CirValue should be within the range of 128 to 10240000
 	CirValue *int32 `json:"cirValue,omitempty"`
-	// Inner priority type of the traffic profile,innerPriority should be a value as follows ASSIGNED, NONE, USER_COS, USER_INNER_COS
+	// Inner priority type of the traffic profile. Inner priority should be a value as follows: ASSIGNED, NONE, USER_COS, USER_INNER_COS.
 	InnerPriority string `json:"innerPriority"`
 	// Inner priority value of the traffic profile.InnerPriorityValue should be within the range of 0 to 7
 	InnerPriorityValue *int32 `json:"innerPriorityValue,omitempty"`
@@ -37,9 +37,9 @@ type TrafficProfileDTO struct {
 	PbsValue *int32 `json:"pbsValue,omitempty"`
 	// PirValue should be within the range of 128 to 10240000
 	PirValue *int32 `json:"pirValue,omitempty"`
-	// Priority type of the traffic profile.Priority should be a value as follows:ASSIGNED,USER_COS
+	// Priority type of the traffic profile. Priority should be a value as follows: ASSIGNED, USER_COS.
 	Priority string `json:"priority"`
-	// Traffic priority policy should be a value as follows:LOCAL_SETTING, TAG_IN_PACKAGE, TAG_IN_INGRESS_PACKAGE
+	// Traffic priority policy should be a value as follows: LOCAL_SETTING, TAG_IN_PACKAGE, TAG_IN_INGRESS_PACKAGE.
 	PriorityPolicy string `json:"priorityPolicy"`
 	// Priority value of the traffic profile.PriorityValue should be within the range of 0 to 7
 	PriorityValue int32 `json:"priorityValue"`

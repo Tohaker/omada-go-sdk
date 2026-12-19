@@ -25,6 +25,7 @@ type OsgLtePinOpenApiVO struct {
 	NewPinCode *string `json:"newPinCode,omitempty"`
 	// PIN code.
 	PinCode *string `json:"pinCode,omitempty"`
+	// PIN settings.
 	PinSetting *OsgLtePinSettingOpenApiVO `json:"pinSetting,omitempty"`
 	// PUK code.
 	PukCode *string `json:"pukCode,omitempty"`

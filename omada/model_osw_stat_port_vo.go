@@ -17,16 +17,19 @@ import (
 // checks if the OswStatPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatPortVO{}
 
-// OswStatPortVO Ports information
+// OswStatPortVO struct for OswStatPortVO
 type OswStatPortVO struct {
+	// Whether the port is configured as an M-LAG DAD link. true: configured; false: not configured.
 	ConfigMlagDad *bool `json:"configMlagDad,omitempty"`
-	// Standard port information
+	// Whether the port is configured as an M-LAG peer link. true: configured; false: not configured.
 	ConfigMlagPeerLink *bool `json:"configMlagPeerLink,omitempty"`
 	// Indicates whether the current port is configured as a stack port (joined a stack aggregation group)
 	ConfigStack *bool `json:"configStack,omitempty"`
 	// Whether the port is disabled
 	Disable *bool `json:"disable,omitempty"`
+	// Downlink device of the port. If multiple devices are connected, the first one is returned.
 	Downlink *OswStatDownLinkVO `json:"downlink,omitempty"`
+	// Whether the port is configured as a stack MAD port. true: configured; false: not configured.
 	MadUsed *bool `json:"madUsed,omitempty"`
 	// Max speed supported by the port
 	MaxSpeed *int32 `json:"maxSpeed,omitempty"`
@@ -34,9 +37,11 @@ type OswStatPortVO struct {
 	Name *string `json:"name,omitempty"`
 	// Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING
 	Operation *string `json:"operation,omitempty"`
+	// Standard port information (unit/slot/port) of the port.
 	OswStandPort *OswStandPortVO `json:"oswStandPort,omitempty"`
 	// Port id
 	Port *int32 `json:"port,omitempty"`
+	// Port Status
 	PortStatus *OswStatPortStatusVO `json:"portStatus,omitempty"`
 	// Number of the stacking port aggregation group to join
 	StackPortsGroupIndex *int32 `json:"stackPortsGroupIndex,omitempty"`

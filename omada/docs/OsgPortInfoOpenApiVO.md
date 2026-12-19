@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **PreOsgModelName** | Pointer to **string** | preconfigured gateway model name | [optional] 
 **RealOsgModel** | Pointer to **string** | real gateway model | [optional] 
 **TargetModels** | Pointer to **[]int32** | target gateway models when gateway change | [optional] 
-**WanLanPortSettings** | Pointer to [**[]WanLanPortSettingOpenApiVO**](WanLanPortSettingOpenApiVO.md) |  | [optional] 
+**WanLanPortSettings** | Pointer to [**[]WanLanPortSettingOpenApiVO**](WanLanPortSettingOpenApiVO.md) | The WAN/LAN port settings of the gateway. | [optional] 
 **WanPortNum** | Pointer to **int32** | custom wan port num | [optional] 
 
 ## Methods

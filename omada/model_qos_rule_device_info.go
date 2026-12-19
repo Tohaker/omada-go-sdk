@@ -17,7 +17,7 @@ import (
 // checks if the QosRuleDeviceInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QosRuleDeviceInfo{}
 
-// QosRuleDeviceInfo List of device information for which QoS rules have been successfully issued.
+// QosRuleDeviceInfo struct for QosRuleDeviceInfo
 type QosRuleDeviceInfo struct {
 	// The code of the device's response after the QoS rules are issued.
 	ErrCode *int32 `json:"errCode,omitempty"`

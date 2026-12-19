@@ -17,7 +17,7 @@ import (
 // checks if the AuthInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuthInfoOpenApiVO{}
 
-// AuthInfoOpenApiVO Client portal authentication information
+// AuthInfoOpenApiVO struct for AuthInfoOpenApiVO
 type AuthInfoOpenApiVO struct {
 	// Auth type should be a value as follows: 0: No Auth; 1: Simple Password; 2: External Radius; 3: Voucher; 4: External Portal Server; 5: Local User; 6: SMS; 7: Facebook; 8: Hotspot Radius; 9: Mac Auth (with fail over); 10: Admin auth; 12: Form auth; 15: LDAP
 	AuthType *int32 `json:"authType,omitempty"`

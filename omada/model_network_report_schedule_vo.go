@@ -21,19 +21,33 @@ var _ MappedNullable = &NetworkReportScheduleVO{}
 
 // NetworkReportScheduleVO struct for NetworkReportScheduleVO
 type NetworkReportScheduleVO struct {
+	// Report cards
 	Cards *string `json:"cards,omitempty"`
+	// Day of month for timingType 3 (Monthly) or 4 (Yearly). Range: 1-31.
 	DayOfMonth *int32 `json:"dayOfMonth,omitempty"`
+	// Day of week for timingType 2 (Weekly). 0: Sunday through 6: Saturday.
 	DayOfWeek *int32 `json:"dayOfWeek,omitempty"`
+	// Recipient email list. Required when enable is true; can be omitted when enable is false.
 	EmailList []string `json:"emailList,omitempty"`
+	// Whether scheduled report generation and delivery is enabled
 	Enable bool `json:"enable"`
+	// Hour of day in the controller timezone. Range: 0-23. Required when enable is true.
 	Hour *int32 `json:"hour,omitempty"`
+	// Minute of hour. Range: 0-59. Required when enable is true.
 	Minute *int32 `json:"minute,omitempty"`
+	// Month of year for timingType 4 (Yearly). Range: 1-12.
 	MonthOfYear *int32 `json:"monthOfYear,omitempty"`
+	// Report name
 	ReportName *string `json:"reportName,omitempty"`
+	// Report format. 0: PDF, 1: CSV.
 	ReportType *int32 `json:"reportType,omitempty"`
+	// Report tab. 0: Summary, 1: Wireless Summary, 2: Wired Summary, 3: Wireless Devices, 4: Wired Devices, 5: SSID, 6: Client, 7: Application. 100 is a compatibility value with no corresponding tab; use null for multi-tab reports.
 	Tab *int32 `json:"tab,omitempty"`
+	// Report tab ID list
 	TabIdList []string `json:"tabIdList,omitempty"`
+	// Scheduled report time as a Unix timestamp in milliseconds. Used when timingType is 5 (Later Send).
 	Time *int64 `json:"time,omitempty"`
+	// Schedule frequency. 1: Daily, 2: Weekly, 3: Monthly, 4: Yearly, 5: Later Send. Required when enable is true.
 	TimingType *int32 `json:"timingType,omitempty"`
 }
 

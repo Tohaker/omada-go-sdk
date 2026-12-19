@@ -17,7 +17,7 @@ import (
 // checks if the PortBandwidthVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortBandwidthVO{}
 
-// PortBandwidthVO Set port bandwidth info list.
+// PortBandwidthVO struct for PortBandwidthVO
 type PortBandwidthVO struct {
 	// Port uuid.
 	PortUuid *string `json:"portUuid,omitempty"`

@@ -21,11 +21,14 @@ var _ MappedNullable = &RuleResultEntity{}
 type RuleResultEntity struct {
 	// Application list
 	Applications []ApplicationEntity `json:"applications,omitempty"`
+	// The unique identifier of the created rule.
+	Id *int32 `json:"id,omitempty"`
 	// Enable qos. true:enable / false:disable
 	Qos *bool `json:"qos,omitempty"`
 	// Qos class category
 	QosClass *int32 `json:"qosClass,omitempty"`
-	// Rule ID
+	// Rule ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	RuleId *int32 `json:"ruleId,omitempty"`
 	// Rule name
 	RuleName *string `json:"ruleName,omitempty"`
@@ -80,6 +83,38 @@ func (o *RuleResultEntity) HasApplications() bool {
 // SetApplications gets a reference to the given []ApplicationEntity and assigns it to the Applications field.
 func (o *RuleResultEntity) SetApplications(v []ApplicationEntity) {
 	o.Applications = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RuleResultEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleResultEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RuleResultEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *RuleResultEntity) SetId(v int32) {
+	o.Id = &v
 }
 
 // GetQos returns the Qos field value if set, zero value otherwise.
@@ -147,6 +182,7 @@ func (o *RuleResultEntity) SetQosClass(v int32) {
 }
 
 // GetRuleId returns the RuleId field value if set, zero value otherwise.
+// Deprecated
 func (o *RuleResultEntity) GetRuleId() int32 {
 	if o == nil || IsNil(o.RuleId) {
 		var ret int32
@@ -157,6 +193,7 @@ func (o *RuleResultEntity) GetRuleId() int32 {
 
 // GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RuleResultEntity) GetRuleIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.RuleId) {
 		return nil, false
@@ -174,6 +211,7 @@ func (o *RuleResultEntity) HasRuleId() bool {
 }
 
 // SetRuleId gets a reference to the given int32 and assigns it to the RuleId field.
+// Deprecated
 func (o *RuleResultEntity) SetRuleId(v int32) {
 	o.RuleId = &v
 }
@@ -254,6 +292,9 @@ func (o RuleResultEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Applications) {
 		toSerialize["applications"] = o.Applications
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Qos) {
 		toSerialize["qos"] = o.Qos

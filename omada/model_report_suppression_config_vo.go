@@ -17,7 +17,7 @@ import (
 // checks if the ReportSuppressionConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ReportSuppressionConfigVO{}
 
-// ReportSuppressionConfigVO reportSuppressionExceptDevice
+// ReportSuppressionConfigVO struct for ReportSuppressionConfigVO
 type ReportSuppressionConfigVO struct {
 	// report suppression except device list
 	DeviceList []MulticastExceptDeviceVO `json:"deviceList,omitempty"`

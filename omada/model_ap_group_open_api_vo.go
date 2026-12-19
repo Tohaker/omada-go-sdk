@@ -23,11 +23,11 @@ type ApGroupOpenApiVO struct {
 	ApNum *int64 `json:"apNum,omitempty"`
 	// AP group ID
 	Id *string `json:"id,omitempty"`
-	// ap group name should contain 1 to 128 characters.
+	// AP group name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`
-	// Whether it is the default ap group
+	// Whether it is the default AP group. true: default AP group; false: non-default AP group.
 	Primary *bool `json:"primary,omitempty"`
-	// Number of SSID remaining bindings for this group,  0:2g, 1:5g, 2:6g
+	// Number of remaining SSID bindings for each band in this group. The map key is the band (2.4GHz, 5GHz, 6GHz, or mlo), and the map value is the number of remaining bindings.
 	RemainingBinding *map[string]int32 `json:"remainingBinding,omitempty"`
 	// SSID name list bound to this group
 	SsidNameList []string `json:"ssidNameList,omitempty"`

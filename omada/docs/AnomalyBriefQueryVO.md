@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | **string** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | 
-**Object** | **[]string** |  | 
+**AnomalyCode** | **string** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | 
+**Object** | **[]string** | Names of the objects involved in the incident, including devices or clients | 
 
 ## Methods
 

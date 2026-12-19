@@ -26,6 +26,8 @@ type SelectVoucherGroupOpenApiVO struct {
 	// Fuzzy query parameters, support field: voucher group name, voucher code
 	SearchKey *string `json:"searchKey,omitempty"`
 	// End timestamp filter query parameters, unit: MS
+	TimeEnd *int64 `json:"timeEnd,omitempty"`
+	// Start timestamp filter query parameters, unit: MS
 	TimeStart *int64 `json:"timeStart,omitempty"`
 	// Select type. It should be a value as follows: 0: Represents selecting all voucher groups, this selection does not pass parameter [groupIds]. 1: Parameter [groupIds] includes the IDs of the voucher groups to be selected. 2: Parameter [groupIds] includes the IDs of the voucher groups not to be selected
 	Type int32 `json:"type"`
@@ -115,6 +117,38 @@ func (o *SelectVoucherGroupOpenApiVO) SetSearchKey(v string) {
 	o.SearchKey = &v
 }
 
+// GetTimeEnd returns the TimeEnd field value if set, zero value otherwise.
+func (o *SelectVoucherGroupOpenApiVO) GetTimeEnd() int64 {
+	if o == nil || IsNil(o.TimeEnd) {
+		var ret int64
+		return ret
+	}
+	return *o.TimeEnd
+}
+
+// GetTimeEndOk returns a tuple with the TimeEnd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectVoucherGroupOpenApiVO) GetTimeEndOk() (*int64, bool) {
+	if o == nil || IsNil(o.TimeEnd) {
+		return nil, false
+	}
+	return o.TimeEnd, true
+}
+
+// HasTimeEnd returns a boolean if a field has been set.
+func (o *SelectVoucherGroupOpenApiVO) HasTimeEnd() bool {
+	if o != nil && !IsNil(o.TimeEnd) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeEnd gets a reference to the given int64 and assigns it to the TimeEnd field.
+func (o *SelectVoucherGroupOpenApiVO) SetTimeEnd(v int64) {
+	o.TimeEnd = &v
+}
+
 // GetTimeStart returns the TimeStart field value if set, zero value otherwise.
 func (o *SelectVoucherGroupOpenApiVO) GetTimeStart() int64 {
 	if o == nil || IsNil(o.TimeStart) {
@@ -186,6 +220,9 @@ func (o SelectVoucherGroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SearchKey) {
 		toSerialize["searchKey"] = o.SearchKey
+	}
+	if !IsNil(o.TimeEnd) {
+		toSerialize["timeEnd"] = o.TimeEnd
 	}
 	if !IsNil(o.TimeStart) {
 		toSerialize["timeStart"] = o.TimeStart

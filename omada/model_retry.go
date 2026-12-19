@@ -17,7 +17,7 @@ import (
 // checks if the Retry type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Retry{}
 
-// Retry AP retries timing list
+// Retry struct for Retry
 type Retry struct {
 	// AP re-contracting rate within one hour
 	RetryRate *float64 `json:"retryRate,omitempty"`

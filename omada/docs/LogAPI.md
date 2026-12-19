@@ -1,9 +1,13 @@
 # LogAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchDeleteAlertLogsForGlobal**](LogAPI.md#batchdeletealertlogsforglobal) | **Post** /openapi/v1/{omadacId}/logs/alerts/batch-delete | Batch delete global alert log
+[**BatchDeleteAlertLogsForSite**](LogAPI.md#batchdeletealertlogsforsite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts/batch-delete | Batch delete site alert log
+[**BatchDeleteEventLogsForGlobal**](LogAPI.md#batchdeleteeventlogsforglobal) | **Post** /openapi/v1/{omadacId}/logs/events/batch-delete | Batch delete global event log
+[**BatchDeleteEventLogsForSite**](LogAPI.md#batchdeleteeventlogsforsite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/logs/events/batch-delete | Batch delete site event log
 [**DeleteAlertLogsForGlobal**](LogAPI.md#deletealertlogsforglobal) | **Delete** /openapi/v1/{omadacId}/logs/alerts/delete | Delete global alert log
 [**DeleteAlertLogsForSite**](LogAPI.md#deletealertlogsforsite) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts/delete | Delete site alert log
 [**DeleteEventLogsForGlobal**](LogAPI.md#deleteeventlogsforglobal) | **Delete** /openapi/v1/{omadacId}/logs/events/delete | Delete global event log
@@ -11,22 +15,320 @@ Method | HTTP request | Description
 [**ExportLogListForGlobal**](LogAPI.md#exportloglistforglobal) | **Post** /openapi/v1/{omadacId}/logs/export | Export log list in global view
 [**GetAlertLogsForGlobal**](LogAPI.md#getalertlogsforglobal) | **Get** /openapi/v1/{omadacId}/logs/alerts | Get global alert log list
 [**GetAlertLogsForSite**](LogAPI.md#getalertlogsforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts | Get site alert log list
+[**GetEventDeviceCountForGlobal**](LogAPI.md#geteventdevicecountforglobal) | **Get** /openapi/v1/{omadacId}/logs/events/device/count | Get global Device-tab event log count
+[**GetEventDeviceCountForSite**](LogAPI.md#geteventdevicecountforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/events/device/count | Get site Device-tab event log count
 [**GetEventLogsForGlobal**](LogAPI.md#geteventlogsforglobal) | **Get** /openapi/v1/{omadacId}/logs/events | Get global event log list
-[**GetEventLogsForSite**](LogAPI.md#geteventlogsforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/events | Get site event log list
-[**GetLogSettingForGlobal**](LogAPI.md#getlogsettingforglobal) | **Get** /openapi/v1/{omadacId}/log-notification | Get global log notification
+[**GetEventLogsForSiteV2ByVersionHeader**](LogAPI.md#geteventlogsforsitev2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/events | Get site event log list V2
+[**GetEventSystemCountForGlobal**](LogAPI.md#geteventsystemcountforglobal) | **Get** /openapi/v1/{omadacId}/logs/events/system/count | Get global System-tab event log count
+[**GetEventSystemCountForSite**](LogAPI.md#geteventsystemcountforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/events/system/count | Get site System-tab event log count
 [**GetLogSettingForGlobalV2**](LogAPI.md#getlogsettingforglobalv2) | **Get** /openapi/v2/{omadacId}/log-notification | Get global log notification v2
-[**GetLogSettingForSite**](LogAPI.md#getlogsettingforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification | Get site log notification
+[**GetLogSettingForGlobalV2ByVersionHeader**](LogAPI.md#getlogsettingforglobalv2byversionheader) | **Get** /openapi/v1/{omadacId}/log-notification | Get global log notification V2
 [**GetLogSettingForSiteV2**](LogAPI.md#getlogsettingforsitev2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/site/log-notification | Get site log notification v2
+[**GetLogSettingForSiteV2ByVersionHeader**](LogAPI.md#getlogsettingforsitev2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification | Get site log notification V2
 [**GetRemoteLoggingSettingTip**](LogAPI.md#getremoteloggingsettingtip) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/remote-logging/tip | Get site remote logging setting tip
 [**GetRemoteLoggingTip**](LogAPI.md#getremoteloggingtip) | **Get** /openapi/v1/{omadacId}/global/controller/setting/syslog/tip | Get customer remote logging tip
-[**ModifyLogSettingGlobal**](LogAPI.md#modifylogsettingglobal) | **Patch** /openapi/v1/{omadacId}/log-notification | Modify global log notification
 [**ModifyLogSettingGlobalV2**](LogAPI.md#modifylogsettingglobalv2) | **Patch** /openapi/v2/{omadacId}/log-notification | Modify global log notification v2
-[**ModifyLogSettingSite**](LogAPI.md#modifylogsettingsite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification | Modify site log notification
+[**ModifyLogSettingGlobalV2ByVersionHeader**](LogAPI.md#modifylogsettingglobalv2byversionheader) | **Patch** /openapi/v1/{omadacId}/log-notification | Modify global log notification V2
 [**ModifyLogSettingSiteV2**](LogAPI.md#modifylogsettingsitev2) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/site/log-notification | Modify site log notification v2
+[**ModifyLogSettingSiteV2ByVersionHeader**](LogAPI.md#modifylogsettingsitev2byversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/site/log-notification | Modify site log notification V2
 [**ResetLogSettingGlobal**](LogAPI.md#resetlogsettingglobal) | **Post** /openapi/v1/{omadacId}/reset/log-notification | Reset global log notification
 [**ResetLogSettingSite**](LogAPI.md#resetlogsettingsite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/site/reset/log-notification | Reset site log notification
 [**ResolveAlertForSite**](LogAPI.md#resolvealertforsite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/logs/alerts/resolve | Resolve site alert log
 
+
+
+## BatchDeleteAlertLogsForGlobal
+
+> OperationResponseWithoutResult BatchDeleteAlertLogsForGlobal(ctx, omadacId).DeleteGlobalAlertLogListOpenApiVO(deleteGlobalAlertLogListOpenApiVO).Execute()
+
+Batch delete global alert log
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	deleteGlobalAlertLogListOpenApiVO := *openapiclient.NewDeleteGlobalAlertLogListOpenApiVO(int64(123), "SelectType_example", int64(123)) // DeleteGlobalAlertLogListOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.BatchDeleteAlertLogsForGlobal(context.Background(), omadacId).DeleteGlobalAlertLogListOpenApiVO(deleteGlobalAlertLogListOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.BatchDeleteAlertLogsForGlobal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteAlertLogsForGlobal`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.BatchDeleteAlertLogsForGlobal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteAlertLogsForGlobalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **deleteGlobalAlertLogListOpenApiVO** | [**DeleteGlobalAlertLogListOpenApiVO**](DeleteGlobalAlertLogListOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteAlertLogsForSite
+
+> OperationResponseWithoutResult BatchDeleteAlertLogsForSite(ctx, omadacId, siteId).DeleteSiteAlertLogListOpenApiVO(deleteSiteAlertLogListOpenApiVO).Execute()
+
+Batch delete site alert log
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteSiteAlertLogListOpenApiVO := *openapiclient.NewDeleteSiteAlertLogListOpenApiVO(int64(123), "SelectType_example", int64(123)) // DeleteSiteAlertLogListOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.BatchDeleteAlertLogsForSite(context.Background(), omadacId, siteId).DeleteSiteAlertLogListOpenApiVO(deleteSiteAlertLogListOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.BatchDeleteAlertLogsForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteAlertLogsForSite`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.BatchDeleteAlertLogsForSite`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteAlertLogsForSiteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteSiteAlertLogListOpenApiVO** | [**DeleteSiteAlertLogListOpenApiVO**](DeleteSiteAlertLogListOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteEventLogsForGlobal
+
+> OperationResponseWithoutResult BatchDeleteEventLogsForGlobal(ctx, omadacId).DeleteGlobalEventLogListOpenApiVO(deleteGlobalEventLogListOpenApiVO).Execute()
+
+Batch delete global event log
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	deleteGlobalEventLogListOpenApiVO := *openapiclient.NewDeleteGlobalEventLogListOpenApiVO(int64(123), "SelectType_example", int64(123)) // DeleteGlobalEventLogListOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.BatchDeleteEventLogsForGlobal(context.Background(), omadacId).DeleteGlobalEventLogListOpenApiVO(deleteGlobalEventLogListOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.BatchDeleteEventLogsForGlobal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteEventLogsForGlobal`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.BatchDeleteEventLogsForGlobal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteEventLogsForGlobalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **deleteGlobalEventLogListOpenApiVO** | [**DeleteGlobalEventLogListOpenApiVO**](DeleteGlobalEventLogListOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteEventLogsForSite
+
+> OperationResponseWithoutResult BatchDeleteEventLogsForSite(ctx, omadacId, siteId).DeleteSiteEventLogListOpenApiVO(deleteSiteEventLogListOpenApiVO).Execute()
+
+Batch delete site event log
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteSiteEventLogListOpenApiVO := *openapiclient.NewDeleteSiteEventLogListOpenApiVO(int64(123), "SelectType_example", int64(123)) // DeleteSiteEventLogListOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.BatchDeleteEventLogsForSite(context.Background(), omadacId, siteId).DeleteSiteEventLogListOpenApiVO(deleteSiteEventLogListOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.BatchDeleteEventLogsForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteEventLogsForSite`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.BatchDeleteEventLogsForSite`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteEventLogsForSiteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteSiteEventLogListOpenApiVO** | [**DeleteSiteEventLogListOpenApiVO**](DeleteSiteEventLogListOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## DeleteAlertLogsForGlobal
@@ -397,7 +699,7 @@ Name | Type | Description  | Notes
 
 ## GetAlertLogsForGlobal
 
-> OperationResponseAlertLogGridVOAlertLogOpenApiVO GetAlertLogsForGlobal(ctx, omadacId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
+> OperationResponseAlertLogGridVOAlertLogOpenApiVO GetAlertLogsForGlobal(ctx, omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
 
 Get global alert log list
 
@@ -417,16 +719,16 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field 1679297710438
-	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field 1681889710438
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	filtersModule := "filtersModule_example" // string | Filter query parameters, support field module, it should be a value as follows: System, Device (optional)
 	filtersResolved := true // bool | Filter query parameters, support field resolved, it should be a value as follows: true, false (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetAlertLogsForGlobal(context.Background(), omadacId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
+	resp, r, err := apiClient.LogAPI.GetAlertLogsForGlobal(context.Background(), omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetAlertLogsForGlobal``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -452,10 +754,10 @@ Other parameters are passed through a pointer to a apiGetAlertLogsForGlobalReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100) | 
- **filtersTimeStart** | **int64** | Filter query parameters, support field 1679297710438 | 
- **filtersTimeEnd** | **int64** | Filter query parameters, support field 1681889710438 | 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **filtersModule** | **string** | Filter query parameters, support field module, it should be a value as follows: System, Device | 
  **filtersResolved** | **bool** | Filter query parameters, support field resolved, it should be a value as follows: true, false | 
 
@@ -479,7 +781,7 @@ Name | Type | Description  | Notes
 
 ## GetAlertLogsForSite
 
-> OperationResponseAlertLogGridVOAlertLogOpenApiVO GetAlertLogsForSite(ctx, omadacId, siteId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
+> OperationResponseAlertLogGridVOAlertLogOpenApiVO GetAlertLogsForSite(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).FiltersResolved(filtersResolved).FiltersKey(filtersKey).Execute()
 
 Get site alert log list
 
@@ -500,16 +802,17 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field 1679297710438
-	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field 1681889710438
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	filtersModule := "filtersModule_example" // string | Filter query parameters, support field module, it should be a value as follows: System, Device, Client (optional)
 	filtersResolved := true // bool | Filter query parameters, support field resolved, it should be a value as follows: true, false (optional)
+	filtersKey := "filtersKey_example" // string | Filter query parameters, support field key, example: DEV_DISCONN (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetAlertLogsForSite(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).FiltersResolved(filtersResolved).Execute()
+	resp, r, err := apiClient.LogAPI.GetAlertLogsForSite(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).FiltersResolved(filtersResolved).FiltersKey(filtersKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetAlertLogsForSite``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -537,12 +840,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100) | 
- **filtersTimeStart** | **int64** | Filter query parameters, support field 1679297710438 | 
- **filtersTimeEnd** | **int64** | Filter query parameters, support field 1681889710438 | 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **filtersModule** | **string** | Filter query parameters, support field module, it should be a value as follows: System, Device, Client | 
  **filtersResolved** | **bool** | Filter query parameters, support field resolved, it should be a value as follows: true, false | 
+ **filtersKey** | **string** | Filter query parameters, support field key, example: DEV_DISCONN | 
 
 ### Return type
 
@@ -562,9 +866,164 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetEventDeviceCountForGlobal
+
+> OperationResponseLong GetEventDeviceCountForGlobal(ctx, omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+
+Get global Device-tab event log count
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	filtersKey := "filtersKey_example" // string | Filter query parameters, support field key, example: DEV_DISCONN (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.GetEventDeviceCountForGlobal(context.Background(), omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventDeviceCountForGlobal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEventDeviceCountForGlobal`: OperationResponseLong
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventDeviceCountForGlobal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEventDeviceCountForGlobalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **filtersKey** | **string** | Filter query parameters, support field key, example: DEV_DISCONN | 
+
+### Return type
+
+[**OperationResponseLong**](OperationResponseLong.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetEventDeviceCountForSite
+
+> OperationResponseLong GetEventDeviceCountForSite(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+
+Get site Device-tab event log count
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	filtersKey := "filtersKey_example" // string | Filter query parameters, support field key, example: DEV_DISCONN (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.GetEventDeviceCountForSite(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventDeviceCountForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEventDeviceCountForSite`: OperationResponseLong
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventDeviceCountForSite`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEventDeviceCountForSiteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **filtersKey** | **string** | Filter query parameters, support field key, example: DEV_DISCONN | 
+
+### Return type
+
+[**OperationResponseLong**](OperationResponseLong.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetEventLogsForGlobal
 
-> OperationResponseEventLogGridVOEventLogOpenApiVO GetEventLogsForGlobal(ctx, omadacId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).Execute()
+> OperationResponseEventLogGridVOEventLogOpenApiVO GetEventLogsForGlobal(ctx, omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).Execute()
 
 Get global event log list
 
@@ -584,15 +1043,15 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field 1679297710438
-	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field 1681889710438
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	filtersModule := "filtersModule_example" // string | Filter query parameters, support field module, it should be a value as follows: System, Device (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetEventLogsForGlobal(context.Background(), omadacId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).Execute()
+	resp, r, err := apiClient.LogAPI.GetEventLogsForGlobal(context.Background(), omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).FiltersModule(filtersModule).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventLogsForGlobal``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -618,10 +1077,10 @@ Other parameters are passed through a pointer to a apiGetEventLogsForGlobalReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100) | 
- **filtersTimeStart** | **int64** | Filter query parameters, support field 1679297710438 | 
- **filtersTimeEnd** | **int64** | Filter query parameters, support field 1681889710438 | 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **filtersModule** | **string** | Filter query parameters, support field module, it should be a value as follows: System, Device | 
 
 ### Return type
@@ -642,11 +1101,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetEventLogsForSite
+## GetEventLogsForSiteV2ByVersionHeader
 
-> OperationResponseEventLogGridVOEventLogOpenApiVO GetEventLogsForSite(ctx, omadacId, siteId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).Execute()
+> OperationResponseEventLogGridVOEventLogOpenApiVO GetEventLogsForSiteV2ByVersionHeader(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
 
-Get site event log list
+Get site event log list V2
 
 
 
@@ -665,21 +1124,22 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field 1679297710438
-	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field 1681889710438
-	filtersModule := "filtersModule_example" // string | Filter query parameters, support field module, it should be a value as follows: System, Device, Client (optional)
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	filtersModule := "filtersModule_example" // string | Filter query parameters, support field module, it should be a value as follows: System, Device, Client
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetEventLogsForSite(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).Execute()
+	resp, r, err := apiClient.LogAPI.GetEventLogsForSiteV2ByVersionHeader(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersModule(filtersModule).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventLogsForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventLogsForSiteV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetEventLogsForSite`: OperationResponseEventLogGridVOEventLogOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventLogsForSite`: %v\n", resp)
+	// response from `GetEventLogsForSiteV2ByVersionHeader`: OperationResponseEventLogGridVOEventLogOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventLogsForSiteV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -694,18 +1154,19 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetEventLogsForSiteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetEventLogsForSiteV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100) | 
- **filtersTimeStart** | **int64** | Filter query parameters, support field 1679297710438 | 
- **filtersTimeEnd** | **int64** | Filter query parameters, support field 1681889710438 | 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
  **filtersModule** | **string** | Filter query parameters, support field module, it should be a value as follows: System, Device, Client | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -725,11 +1186,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetLogSettingForGlobal
+## GetEventSystemCountForGlobal
 
-> OperationResponseLogNotificationSettingOpenApiVO GetLogSettingForGlobal(ctx, omadacId).Execute()
+> OperationResponseLong GetEventSystemCountForGlobal(ctx, omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
 
-Get global log notification
+Get global System-tab event log count
 
 
 
@@ -747,16 +1208,19 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	filtersKey := "filtersKey_example" // string | Filter query parameters, support field key, example: DEV_DISCONN (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetLogSettingForGlobal(context.Background(), omadacId).Execute()
+	resp, r, err := apiClient.LogAPI.GetEventSystemCountForGlobal(context.Background(), omadacId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForGlobal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventSystemCountForGlobal``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLogSettingForGlobal`: OperationResponseLogNotificationSettingOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForGlobal`: %v\n", resp)
+	// response from `GetEventSystemCountForGlobal`: OperationResponseLong
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventSystemCountForGlobal`: %v\n", resp)
 }
 ```
 
@@ -770,16 +1234,98 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetLogSettingForGlobalRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetEventSystemCountForGlobalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **filtersKey** | **string** | Filter query parameters, support field key, example: DEV_DISCONN | 
+
+### Return type
+
+[**OperationResponseLong**](OperationResponseLong.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetEventSystemCountForSite
+
+> OperationResponseLong GetEventSystemCountForSite(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+
+Get site System-tab event log count
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms).
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms).
+	filtersKey := "filtersKey_example" // string | Filter query parameters, support field key, example: DEV_DISCONN (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.GetEventSystemCountForSite(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).FiltersKey(filtersKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetEventSystemCountForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEventSystemCountForSite`: OperationResponseLong
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetEventSystemCountForSite`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEventSystemCountForSiteRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
+ **filtersKey** | **string** | Filter query parameters, support field key, example: DEV_DISCONN | 
+
 ### Return type
 
-[**OperationResponseLogNotificationSettingOpenApiVO**](OperationResponseLogNotificationSettingOpenApiVO.md)
+[**OperationResponseLong**](OperationResponseLong.md)
 
 ### Authorization
 
@@ -797,7 +1343,7 @@ Name | Type | Description  | Notes
 
 ## GetLogSettingForGlobalV2
 
-> OperationResponseLogNotificationSettingOpenApiVO GetLogSettingForGlobalV2(ctx, omadacId).Execute()
+> OperationResponseLogNotificationSettingOpenApiV2VO GetLogSettingForGlobalV2(ctx, omadacId).Execute()
 
 Get global log notification v2
 
@@ -825,7 +1371,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForGlobalV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLogSettingForGlobalV2`: OperationResponseLogNotificationSettingOpenApiVO
+	// response from `GetLogSettingForGlobalV2`: OperationResponseLogNotificationSettingOpenApiV2VO
 	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForGlobalV2`: %v\n", resp)
 }
 ```
@@ -849,7 +1395,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseLogNotificationSettingOpenApiVO**](OperationResponseLogNotificationSettingOpenApiVO.md)
+[**OperationResponseLogNotificationSettingOpenApiV2VO**](OperationResponseLogNotificationSettingOpenApiV2VO.md)
 
 ### Authorization
 
@@ -865,11 +1411,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetLogSettingForSite
+## GetLogSettingForGlobalV2ByVersionHeader
 
-> OperationResponseLogNotificationSettingOpenApiVO GetLogSettingForSite(ctx, omadacId, siteId).Execute()
+> OperationResponseLogNotificationSettingOpenApiV2VO GetLogSettingForGlobalV2ByVersionHeader(ctx, omadacId).ApiVersion(apiVersion).Execute()
 
-Get site log notification
+Get global log notification V2
 
 
 
@@ -887,17 +1433,17 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.GetLogSettingForSite(context.Background(), omadacId, siteId).Execute()
+	resp, r, err := apiClient.LogAPI.GetLogSettingForGlobalV2ByVersionHeader(context.Background(), omadacId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForGlobalV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLogSettingForSite`: OperationResponseLogNotificationSettingOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForSite`: %v\n", resp)
+	// response from `GetLogSettingForGlobalV2ByVersionHeader`: OperationResponseLogNotificationSettingOpenApiV2VO
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForGlobalV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -908,21 +1454,20 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetLogSettingForSiteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetLogSettingForGlobalV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
-
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
-[**OperationResponseLogNotificationSettingOpenApiVO**](OperationResponseLogNotificationSettingOpenApiVO.md)
+[**OperationResponseLogNotificationSettingOpenApiV2VO**](OperationResponseLogNotificationSettingOpenApiV2VO.md)
 
 ### Authorization
 
@@ -940,7 +1485,7 @@ Name | Type | Description  | Notes
 
 ## GetLogSettingForSiteV2
 
-> OperationResponseLogNotificationSettingOpenApiVO GetLogSettingForSiteV2(ctx, omadacId, siteId).Execute()
+> OperationResponseLogNotificationSettingOpenApiV2VO GetLogSettingForSiteV2(ctx, omadacId, siteId).Execute()
 
 Get site log notification v2
 
@@ -969,7 +1514,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForSiteV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLogSettingForSiteV2`: OperationResponseLogNotificationSettingOpenApiVO
+	// response from `GetLogSettingForSiteV2`: OperationResponseLogNotificationSettingOpenApiV2VO
 	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForSiteV2`: %v\n", resp)
 }
 ```
@@ -995,7 +1540,82 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseLogNotificationSettingOpenApiVO**](OperationResponseLogNotificationSettingOpenApiVO.md)
+[**OperationResponseLogNotificationSettingOpenApiV2VO**](OperationResponseLogNotificationSettingOpenApiV2VO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetLogSettingForSiteV2ByVersionHeader
+
+> OperationResponseLogNotificationSettingOpenApiV2VO GetLogSettingForSiteV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Execute()
+
+Get site log notification V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.GetLogSettingForSiteV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.GetLogSettingForSiteV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLogSettingForSiteV2ByVersionHeader`: OperationResponseLogNotificationSettingOpenApiV2VO
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.GetLogSettingForSiteV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLogSettingForSiteV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseLogNotificationSettingOpenApiV2VO**](OperationResponseLogNotificationSettingOpenApiV2VO.md)
 
 ### Authorization
 
@@ -1033,7 +1653,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1054,7 +1674,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1154,78 +1774,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyLogSettingGlobal
-
-> OperationResponseWithoutResult ModifyLogSettingGlobal(ctx, omadacId).LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO).Execute()
-
-Modify global log notification
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	logNotificationSettingEditOpenApiVO := *openapiclient.NewLogNotificationSettingEditOpenApiVO([]openapiclient.LogNotificationEditOpenApiVO{*openapiclient.NewLogNotificationEditOpenApiVO(false, true, true, "LOGIN_OK")}) // LogNotificationSettingEditOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.ModifyLogSettingGlobal(context.Background(), omadacId).LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.ModifyLogSettingGlobal``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyLogSettingGlobal`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `LogAPI.ModifyLogSettingGlobal`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyLogSettingGlobalRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **logNotificationSettingEditOpenApiVO** | [**LogNotificationSettingEditOpenApiVO**](LogNotificationSettingEditOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ModifyLogSettingGlobalV2
 
 > OperationResponseWithoutResult ModifyLogSettingGlobalV2(ctx, omadacId).LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO).Execute()
@@ -1298,11 +1846,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyLogSettingSite
+## ModifyLogSettingGlobalV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifyLogSettingSite(ctx, omadacId, siteId).LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyLogSettingGlobalV2ByVersionHeader(ctx, omadacId).ApiVersion(apiVersion).LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO).Execute()
 
-Modify site log notification
+Modify global log notification V2
 
 
 
@@ -1320,18 +1868,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	logNotificationSettingEditOpenApiVO := *openapiclient.NewLogNotificationSettingEditOpenApiVO([]openapiclient.LogNotificationEditOpenApiVO{*openapiclient.NewLogNotificationEditOpenApiVO(false, true, true, "LOGIN_OK")}) // LogNotificationSettingEditOpenApiVO | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LogAPI.ModifyLogSettingSite(context.Background(), omadacId, siteId).LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO).Execute()
+	resp, r, err := apiClient.LogAPI.ModifyLogSettingGlobalV2ByVersionHeader(context.Background(), omadacId).ApiVersion(apiVersion).LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.ModifyLogSettingSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.ModifyLogSettingGlobalV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyLogSettingSite`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `LogAPI.ModifyLogSettingSite`: %v\n", resp)
+	// response from `ModifyLogSettingGlobalV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.ModifyLogSettingGlobalV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1342,18 +1890,17 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyLogSettingSiteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyLogSettingGlobalV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
-
- **logNotificationSettingEditOpenApiVO** | [**LogNotificationSettingEditOpenApiVO**](LogNotificationSettingEditOpenApiVO.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **logNotificationSettingEditOpenApiV2VO** | [**LogNotificationSettingEditOpenApiV2VO**](LogNotificationSettingEditOpenApiV2VO.md) |  | 
 
 ### Return type
 
@@ -1428,6 +1975,83 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **logNotificationSettingEditOpenApiV2VO** | [**LogNotificationSettingEditOpenApiV2VO**](LogNotificationSettingEditOpenApiV2VO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyLogSettingSiteV2ByVersionHeader
+
+> OperationResponseWithoutResult ModifyLogSettingSiteV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO).Execute()
+
+Modify site log notification V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LogAPI.ModifyLogSettingSiteV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LogAPI.ModifyLogSettingSiteV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyLogSettingSiteV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LogAPI.ModifyLogSettingSiteV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyLogSettingSiteV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **logNotificationSettingEditOpenApiV2VO** | [**LogNotificationSettingEditOpenApiV2VO**](LogNotificationSettingEditOpenApiV2VO.md) |  | 
 
 ### Return type

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Instances** | Pointer to [**[]OswStpInstance**](OswStpInstance.md) | Instances | [optional] 
-**Region** | Pointer to [**OswStpRegion**](OswStpRegion.md) |  | [optional] 
+**Region** | Pointer to [**OswStpRegion**](OswStpRegion.md) | Region | [optional] 
 
 ## Methods
 

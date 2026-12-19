@@ -1,21 +1,100 @@
 # FormAuthDataAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchDeleteSelectedFormAuthResults**](FormAuthDataAPI.md#batchdeleteselectedformauthresults) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId}/auth-results/batch-delete | Batch delete selected authentication survey results for given surveyId
 [**CreateAuthForm**](FormAuthDataAPI.md#createauthform) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys | Create a new authentication survey
 [**DeleteAuthForm**](FormAuthDataAPI.md#deleteauthform) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId} | Delete an existing authentication survey
 [**DeleteFormAuthResult**](FormAuthDataAPI.md#deleteformauthresult) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/auth-results/{surveyResultId} | Delete an authentication survey result for given surveyResultId
 [**DeleteSelectedFormAuthResult**](FormAuthDataAPI.md#deleteselectedformauthresult) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId}/auth-results | Delete selected authentication survey results for given surveyId
-[**ExportAuthForms**](FormAuthDataAPI.md#exportauthforms) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/form-auths/{formId}/export | Export the Form Authentication Result List
+[**ExportAuthForms**](FormAuthDataAPI.md#exportauthforms) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/form-auths/{formId}/export | Export the Form authentication result list
 [**GetAuthForm**](FormAuthDataAPI.md#getauthform) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId} | Get an authentication survey for given surveyId
 [**GetAuthForms**](FormAuthDataAPI.md#getauthforms) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys | Get authentication survey list
 [**GetFormAuthResult**](FormAuthDataAPI.md#getformauthresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/auth-results/{surveyResultId} | Get an authentication survey result for given surveyResultId
 [**GetFormAuthResults**](FormAuthDataAPI.md#getformauthresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId}/auth-results | Get authentication result lists for given survey
-[**GetGridFormAuthResults**](FormAuthDataAPI.md#getgridformauthresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/form-auths/{formId}/auth-results | Get Form Authentication Result
+[**GetGridFormAuthResults**](FormAuthDataAPI.md#getgridformauthresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/form-auths/{formId}/auth-results | Get Form authentication result
 [**ModifyAuthForm**](FormAuthDataAPI.md#modifyauthform) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId} | Modify an authentication survey for given surveyId
 
+
+
+## BatchDeleteSelectedFormAuthResults
+
+> OperationResponseWithoutResult BatchDeleteSelectedFormAuthResults(ctx, omadacId, siteId, surveyId).FormAuthResultSelector(formAuthResultSelector).Execute()
+
+Batch delete selected authentication survey results for given surveyId
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	surveyId := "surveyId_example" // string | Auth survey ID
+	formAuthResultSelector := *openapiclient.NewFormAuthResultSelector("Type_example") // FormAuthResultSelector | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.FormAuthDataAPI.BatchDeleteSelectedFormAuthResults(context.Background(), omadacId, siteId, surveyId).FormAuthResultSelector(formAuthResultSelector).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `FormAuthDataAPI.BatchDeleteSelectedFormAuthResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteSelectedFormAuthResults`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `FormAuthDataAPI.BatchDeleteSelectedFormAuthResults`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**surveyId** | **string** | Auth survey ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteSelectedFormAuthResultsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **formAuthResultSelector** | [**FormAuthResultSelector**](FormAuthResultSelector.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## CreateAuthForm
@@ -268,7 +347,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	surveyId := "surveyId_example" // string | Survey authentication ID
+	surveyId := "surveyId_example" // string | Auth survey ID
 	formAuthResultSelector := *openapiclient.NewFormAuthResultSelector("Type_example") // FormAuthResultSelector | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -291,7 +370,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**surveyId** | **string** | Survey authentication ID | 
+**surveyId** | **string** | Auth survey ID | 
 
 ### Other Parameters
 
@@ -325,9 +404,9 @@ Name | Type | Description  | Notes
 
 ## ExportAuthForms
 
-> map[string]interface{} ExportAuthForms(ctx, omadacId, siteId, formId).ExportFormVO(exportFormVO).Execute()
+> OperationResponseWithoutResult ExportAuthForms(ctx, omadacId, siteId, formId).Execute()
 
-Export the Form Authentication Result List
+Export the Form authentication result list
 
 
 
@@ -347,16 +426,15 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	formId := "formId_example" // string | Form auth Id.
-	exportFormVO := *openapiclient.NewExportFormOpenApiVO("Ids_example", "Type_example") // ExportFormOpenApiVO | Export Form Parameters
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.FormAuthDataAPI.ExportAuthForms(context.Background(), omadacId, siteId, formId).ExportFormVO(exportFormVO).Execute()
+	resp, r, err := apiClient.FormAuthDataAPI.ExportAuthForms(context.Background(), omadacId, siteId, formId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FormAuthDataAPI.ExportAuthForms``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ExportAuthForms`: map[string]interface{}
+	// response from `ExportAuthForms`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `FormAuthDataAPI.ExportAuthForms`: %v\n", resp)
 }
 ```
@@ -381,11 +459,10 @@ Name | Type | Description  | Notes
 
 
 
- **exportFormVO** | [**ExportFormOpenApiVO**](ExportFormOpenApiVO.md) | Export Form Parameters | 
 
 ### Return type
 
-**map[string]interface{}**
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -394,7 +471,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: */*
+- **Accept**: application/json, application/octet-stream
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -656,8 +733,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	surveyId := "surveyId_example" // string | Auth survey ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsFormAuth := "sortsFormAuth_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -692,8 +769,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsFormAuth** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
 ### Return type
@@ -716,9 +793,9 @@ Name | Type | Description  | Notes
 
 ## GetGridFormAuthResults
 
-> OperationResponse GetGridFormAuthResults(ctx, omadacId, siteId, formId).QueryDataVO(queryDataVO).Execute()
+> OperationResponseGridVOFormAuthResultOpenApiVO GetGridFormAuthResults(ctx, omadacId, siteId, formId).Page(page).PageSize(pageSize).Execute()
 
-Get Form Authentication Result
+Get Form authentication result
 
 
 
@@ -738,16 +815,17 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	formId := "formId_example" // string | Form auth Id.
-	queryDataVO := *openapiclient.NewOpenApiQueryDataVO(int32(123), int32(123)) // OpenApiQueryDataVO | Query Data
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.FormAuthDataAPI.GetGridFormAuthResults(context.Background(), omadacId, siteId, formId).QueryDataVO(queryDataVO).Execute()
+	resp, r, err := apiClient.FormAuthDataAPI.GetGridFormAuthResults(context.Background(), omadacId, siteId, formId).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FormAuthDataAPI.GetGridFormAuthResults``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridFormAuthResults`: OperationResponse
+	// response from `GetGridFormAuthResults`: OperationResponseGridVOFormAuthResultOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `FormAuthDataAPI.GetGridFormAuthResults`: %v\n", resp)
 }
 ```
@@ -772,11 +850,12 @@ Name | Type | Description  | Notes
 
 
 
- **queryDataVO** | [**OpenApiQueryDataVO**](OpenApiQueryDataVO.md) | Query Data | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseGridVOFormAuthResultOpenApiVO**](OperationResponseGridVOFormAuthResultOpenApiVO.md)
 
 ### Authorization
 
@@ -815,7 +894,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	surveyId := "surveyId_example" // string | Survey authentication ID
+	surveyId := "surveyId_example" // string | Auth survey ID
 	createFormAuthOpenApiVO := *openapiclient.NewCreateFormAuthOpenApiVO(*openapiclient.NewAuthTimeOpenApiVO(int32(123)), []openapiclient.FormAuthCardOpenApiVO{*openapiclient.NewFormAuthCardOpenApiVO([]string{"Choices_example"}, false, "Title_example", int32(123))}, "Name_example", "Note_example", false, "Title_example") // CreateFormAuthOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -838,7 +917,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**surveyId** | **string** | Survey authentication ID | 
+**surveyId** | **string** | Auth survey ID | 
 
 ### Other Parameters
 

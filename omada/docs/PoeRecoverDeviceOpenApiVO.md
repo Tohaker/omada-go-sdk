@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FailPorts** | Pointer to **map[string]string** | List of ports that PoE recovery failed. | [optional] 
+**FailPorts** | Pointer to **map[string]string** | Ports that failed PoE recovery. The map key is the failed port, and the map value is the failure description. | [optional] 
 **Mac** | Pointer to **string** | Device MAC address. | [optional] 
 **SelectPorts** | Pointer to **[]string** | The selected ports for poe recover. | [optional] 
 **Status** | Pointer to **int32** | Device status: 0 - success, 1 - failed. | [optional] 

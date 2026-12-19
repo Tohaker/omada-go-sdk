@@ -17,7 +17,7 @@ import (
 // checks if the ConnFailureApVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ConnFailureApVO{}
 
-// ConnFailureApVO Top AP by connection failure on 6G band
+// ConnFailureApVO struct for ConnFailureApVO
 type ConnFailureApVO struct {
 	// Device name
 	Device *string `json:"device,omitempty"`

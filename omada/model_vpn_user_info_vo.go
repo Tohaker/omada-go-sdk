@@ -19,6 +19,7 @@ var _ MappedNullable = &VpnUserInfoVO{}
 
 // VpnUserInfoVO struct for VpnUserInfoVO
 type VpnUserInfoVO struct {
+	// Availability of the SSL VPN user. true: available; false: expired or unavailable.
 	Available *bool `json:"available,omitempty"`
 	// Client mode should be a value as follows: 0: Client-To-Site, 1: Site-To-Site.
 	ClientMode *int32 `json:"clientMode,omitempty"`
@@ -26,12 +27,13 @@ type VpnUserInfoVO struct {
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`
 	// Group ID of the SSL VPN user. User group can be created using 'Create SSL VPN user group' interface, and User Group ID can be obtained from 'Get user group list for SSL VPN server' interface.
 	GroupId *string `json:"groupId,omitempty"`
+	// Group name of the SSL VPN user.
 	GroupName *string `json:"groupName,omitempty"`
 	// ID of the VPN user.
 	Id *string `json:"id,omitempty"`
 	// Local IP of the VPN user.
 	LocalIp *string `json:"localIp,omitempty"`
-	// Max connections should be within the range of 1–100.
+	// Max connections of the VPN user.
 	MaxConnections *int32 `json:"maxConnections,omitempty"`
 	// Password of the VPN user.
 	Password *string `json:"password,omitempty"`
@@ -41,7 +43,7 @@ type VpnUserInfoVO struct {
 	ServerNames *string `json:"serverNames,omitempty"`
 	// Servers of the VPN user. Server can be created using 'Create client-to-site VPN server' interface, and server ID can be obtained from 'Get client-to-site VPN server list' interface.
 	Servers []string `json:"servers,omitempty"`
-	// Status of the SSL VPN user.
+	// Status of the SSL VPN user. true: enabled; false: disabled.
 	Status *bool `json:"status,omitempty"`
 	// User remote subnets of the VPN user.
 	UserRemoteSubnets []IPSubnetsVO `json:"userRemoteSubnets,omitempty"`

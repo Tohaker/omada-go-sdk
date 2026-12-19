@@ -17,7 +17,7 @@ import (
 // checks if the CciTrendItemOpenApiOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CciTrendItemOpenApiOpenApiVO{}
 
-// CciTrendItemOpenApiOpenApiVO The trend of CCI metrics displayed on the WIFI Dashboard page.
+// CciTrendItemOpenApiOpenApiVO struct for CciTrendItemOpenApiOpenApiVO
 type CciTrendItemOpenApiOpenApiVO struct {
 	// The number of moderate Interference Ap.
 	ModerateInterferenceApNum *int32 `json:"moderateInterferenceApNum,omitempty"`

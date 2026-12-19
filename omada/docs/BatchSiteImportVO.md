@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FileServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | 
-**SiteImportConfigList** | [**[]SiteImportOpenApiVO**](SiteImportOpenApiVO.md) | Site import config list. max size 300. | 
+**FileServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. Required. | 
+**SiteImportConfigList** | [**[]SiteImportOpenApiVO**](SiteImportOpenApiVO.md) | Site import config list. max size 300. Required. | 
 
 ## Methods
 

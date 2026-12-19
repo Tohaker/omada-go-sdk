@@ -17,7 +17,7 @@ import (
 // checks if the TimeFloatValueItemVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimeFloatValueItemVO{}
 
-// TimeFloatValueItemVO List of common dimension float value
+// TimeFloatValueItemVO struct for TimeFloatValueItemVO
 type TimeFloatValueItemVO struct {
 	// Value corresponding to time
 	PastNum *float32 `json:"pastNum,omitempty"`

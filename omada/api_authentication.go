@@ -26,7 +26,7 @@ type AuthenticationAPI interface {
 	/*
 	AddPortal Add portal
 
-	Add new portal<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Add new portal<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -42,7 +42,7 @@ type AuthenticationAPI interface {
 	/*
 	DeletePortal Delete portal
 
-	Delete portal setting with the given portalId<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Delete portal setting with the given portalId<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -59,7 +59,7 @@ type AuthenticationAPI interface {
 	/*
 	GetEapDot1xCandidates Get site EAP 802.1x setting candidates
 
-	Get EAP 802.1x setting candidates of the site with the given omadacId and siteId. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get EAP 802.1x setting candidates of the site with the given omadacId and siteId. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,9 +73,9 @@ type AuthenticationAPI interface {
 	GetEapDot1xCandidatesExecute(r AuthenticationAPIGetEapDot1xCandidatesRequest) (*OperationResponseListDot1xEapInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetEapDot1xSetting Get site eap 802.1x setting
+	GetEapDot1xSetting Get site EAP 802.1x setting
 
-	Get eap 802.1x setting of the site with the given omadacId and siteId.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get EAP 802.1x setting of the site with the given omadacId and siteId.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,7 +89,7 @@ type AuthenticationAPI interface {
 	GetEapDot1xSettingExecute(r AuthenticationAPIGetEapDot1xSettingRequest) (*OperationResponseDot1xBasicInfoEapOpenApiVO, *http.Response, error)
 
 	/*
-	GetGlobalPortalDomainSetting Get Portal Domain
+	GetGlobalPortalDomainSetting Get portal domain
 
 	Get portal domain setting with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
 
@@ -105,9 +105,9 @@ type AuthenticationAPI interface {
 	GetGlobalPortalDomainSettingExecute(r AuthenticationAPIGetGlobalPortalDomainSettingRequest) (*OperationResponseGlobalPortalDomainOpenApiVO, *http.Response, error)
 
 	/*
-	GetMacAuthSetting1 Get site MAC-Based Authentication info
+	GetMacAuthSetting1 Get site MAC-Based authentication info
 
-	Get MAC-Based Authentication setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get MAC-Based Authentication setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,9 +121,9 @@ type AuthenticationAPI interface {
 	GetMacAuthSetting1Execute(r AuthenticationAPIGetMacAuthSetting1Request) (*OperationResponseMacAuthOpenApiVO, *http.Response, error)
 
 	/*
-	GetMacAuthSsids1 Get ssids that support MAC auth
+	GetMacAuthSsids1 Get SSIDs that support MAC auth
 
-	Get ssid list that support MAC-Based Authentication with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get SSID list that support MAC-Based Authentication with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,9 +137,26 @@ type AuthenticationAPI interface {
 	GetMacAuthSsids1Execute(r AuthenticationAPIGetMacAuthSsids1Request) (*OperationResponseListWlanSimpleOpenApiVO, *http.Response, error)
 
 	/*
-	GetPortalCandidates Get portal SSIDs and networks
+	GetOswSelectableInterfaces Get selectable VLAN interfaces for site switch 802.1X settings
 
-	Get SSIDs and network of the portals<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the selectable VLAN interfaces for switch 802.1X settings in the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@return AuthenticationAPIGetOswSelectableInterfacesRequest
+	*/
+	GetOswSelectableInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string) AuthenticationAPIGetOswSelectableInterfacesRequest
+
+	// GetOswSelectableInterfacesExecute executes the request
+	//  @return OperationResponseListVlanInterfaceVO
+	GetOswSelectableInterfacesExecute(r AuthenticationAPIGetOswSelectableInterfacesRequest) (*OperationResponseListVlanInterfaceVO, *http.Response, error)
+
+	/*
+	GetPortalCandidates Query portal SSIDs and networks
+
+	Get SSIDs and network of the portals<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,7 +172,7 @@ type AuthenticationAPI interface {
 	/*
 	GetPortalCustomization Get portal customization
 
-	Get portal customization information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get portal customization information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -172,7 +189,7 @@ type AuthenticationAPI interface {
 	/*
 	GetPortalDetail Get portal detail
 
-	Get portal detail information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get portal detail information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -189,7 +206,7 @@ type AuthenticationAPI interface {
 	/*
 	GetPortalList Get portal list in a site
 
-	Get portal list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get portal list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,7 +222,7 @@ type AuthenticationAPI interface {
 	/*
 	GetPortalListWithLogoutEnabled Gets a list of logout enabled portals on the site
 
-	Gets a list of logout enabled portals on the site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Gets a list of logout enabled portals on the site<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -221,7 +238,7 @@ type AuthenticationAPI interface {
 	/*
 	GetSwitchDot1xCandidates Get site switch 802.1x setting candidates
 
-	Get switch 802.1x setting candidates of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get switch 802.1x setting candidates of the site with the given omadacId and siteId. It displays the configuration at the device level.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -237,7 +254,7 @@ type AuthenticationAPI interface {
 	/*
 	GetSwitchDot1xSetting Get site switch 802.1x setting
 
-	Get switch 802.1x setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get switch 802.1x setting of the site with the given omadacId and siteId. It displays the configuration at the global level.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -253,7 +270,7 @@ type AuthenticationAPI interface {
 	/*
 	ModifyPortal Modify portal
 
-	Modify the portal with the portal ID<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Modify the portal with the portal ID<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -270,7 +287,7 @@ type AuthenticationAPI interface {
 	/*
 	UpdateEapDot1xSetting Modify site EAP 802.1x setting
 
-	Modify EAP 802.1x setting of the site with the given parameters.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Modify EAP 802.1x setting of the site with the given parameters.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -284,9 +301,9 @@ type AuthenticationAPI interface {
 	UpdateEapDot1xSettingExecute(r AuthenticationAPIUpdateEapDot1xSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateMacAuthSetting1 Update site MAC-Based Authentication info
+	UpdateMacAuthSetting1 Update site MAC-Based authentication info
 
-	Update MAC-Based Authentication setting info of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Update MAC-Based Authentication setting info of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -302,7 +319,7 @@ type AuthenticationAPI interface {
 	/*
 	UpdateSwitchDot1xSetting Modify site switch 802.1x setting
 
-	Modify switch 802.1x setting of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39700  -  Switch does not exist
+	Modify switch 802.1x setting of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -318,7 +335,7 @@ type AuthenticationAPI interface {
 	/*
 	UploadPortalPage Import portal page
 
-	Import portal page<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Import portal page<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -334,7 +351,7 @@ type AuthenticationAPI interface {
 	/*
 	UploadPortalPic Upload portal picture
 
-	Upload portal picture<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Upload portal picture. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -371,7 +388,7 @@ func (r AuthenticationAPIAddPortalRequest) Execute() (*OperationResponseWithoutR
 /*
 AddPortal Add portal
 
-Add new portal<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Add new portal<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -498,7 +515,7 @@ func (r AuthenticationAPIDeletePortalRequest) Execute() (*OperationResponseWitho
 /*
 DeletePortal Delete portal
 
-Delete portal setting with the given portalId<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Delete portal setting with the given portalId<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -622,7 +639,7 @@ func (r AuthenticationAPIGetEapDot1xCandidatesRequest) Execute() (*OperationResp
 /*
 GetEapDot1xCandidates Get site EAP 802.1x setting candidates
 
-Get EAP 802.1x setting candidates of the site with the given omadacId and siteId. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get EAP 802.1x setting candidates of the site with the given omadacId and siteId. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -741,9 +758,9 @@ func (r AuthenticationAPIGetEapDot1xSettingRequest) Execute() (*OperationRespons
 }
 
 /*
-GetEapDot1xSetting Get site eap 802.1x setting
+GetEapDot1xSetting Get site EAP 802.1x setting
 
-Get eap 802.1x setting of the site with the given omadacId and siteId.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get EAP 802.1x setting of the site with the given omadacId and siteId.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -862,7 +879,7 @@ func (r AuthenticationAPIGetGlobalPortalDomainSettingRequest) Execute() (*Operat
 }
 
 /*
-GetGlobalPortalDomainSetting Get Portal Domain
+GetGlobalPortalDomainSetting Get portal domain
 
 Get portal domain setting with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
 
@@ -983,9 +1000,9 @@ func (r AuthenticationAPIGetMacAuthSetting1Request) Execute() (*OperationRespons
 }
 
 /*
-GetMacAuthSetting1 Get site MAC-Based Authentication info
+GetMacAuthSetting1 Get site MAC-Based authentication info
 
-Get MAC-Based Authentication setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get MAC-Based Authentication setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1104,9 +1121,9 @@ func (r AuthenticationAPIGetMacAuthSsids1Request) Execute() (*OperationResponseL
 }
 
 /*
-GetMacAuthSsids1 Get ssids that support MAC auth
+GetMacAuthSsids1 Get SSIDs that support MAC auth
 
-Get ssid list that support MAC-Based Authentication with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get SSID list that support MAC-Based Authentication with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1213,6 +1230,141 @@ func (a *AuthenticationAPIService) GetMacAuthSsids1Execute(r AuthenticationAPIGe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AuthenticationAPIGetOswSelectableInterfacesRequest struct {
+	ctx context.Context
+	ApiService AuthenticationAPI
+	omadacId string
+	siteId string
+	switchMac string
+	vrfId *string
+}
+
+// VRF ID
+func (r AuthenticationAPIGetOswSelectableInterfacesRequest) VrfId(vrfId string) AuthenticationAPIGetOswSelectableInterfacesRequest {
+	r.vrfId = &vrfId
+	return r
+}
+
+func (r AuthenticationAPIGetOswSelectableInterfacesRequest) Execute() (*OperationResponseListVlanInterfaceVO, *http.Response, error) {
+	return r.ApiService.GetOswSelectableInterfacesExecute(r)
+}
+
+/*
+GetOswSelectableInterfaces Get selectable VLAN interfaces for site switch 802.1X settings
+
+Get the selectable VLAN interfaces for switch 802.1X settings in the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @return AuthenticationAPIGetOswSelectableInterfacesRequest
+*/
+func (a *AuthenticationAPIService) GetOswSelectableInterfaces(ctx context.Context, omadacId string, siteId string, switchMac string) AuthenticationAPIGetOswSelectableInterfacesRequest {
+	return AuthenticationAPIGetOswSelectableInterfacesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListVlanInterfaceVO
+func (a *AuthenticationAPIService) GetOswSelectableInterfacesExecute(r AuthenticationAPIGetOswSelectableInterfacesRequest) (*OperationResponseListVlanInterfaceVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListVlanInterfaceVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthenticationAPIService.GetOswSelectableInterfaces")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dot1x/selectable-interfaces/{switchMac}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.vrfId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "vrfId", r.vrfId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AuthenticationAPIGetPortalCandidatesRequest struct {
 	ctx context.Context
 	ApiService AuthenticationAPI
@@ -1231,9 +1383,9 @@ func (r AuthenticationAPIGetPortalCandidatesRequest) Execute() (*OperationRespon
 }
 
 /*
-GetPortalCandidates Get portal SSIDs and networks
+GetPortalCandidates Query portal SSIDs and networks
 
-Get SSIDs and network of the portals<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSIDs and network of the portals<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1360,7 +1512,7 @@ func (r AuthenticationAPIGetPortalCustomizationRequest) Execute() (*OperationRes
 /*
 GetPortalCustomization Get portal customization
 
-Get portal customization information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get portal customization information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1485,7 +1637,7 @@ func (r AuthenticationAPIGetPortalDetailRequest) Execute() (*OperationResponsePo
 /*
 GetPortalDetail Get portal detail
 
-Get portal detail information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get portal detail information with the given omadacId, siteId and portalId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1609,7 +1761,7 @@ func (r AuthenticationAPIGetPortalListRequest) Execute() (*OperationResponseList
 /*
 GetPortalList Get portal list in a site
 
-Get portal list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get portal list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1730,7 +1882,7 @@ func (r AuthenticationAPIGetPortalListWithLogoutEnabledRequest) Execute() (*Oper
 /*
 GetPortalListWithLogoutEnabled Gets a list of logout enabled portals on the site
 
-Gets a list of logout enabled portals on the site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Gets a list of logout enabled portals on the site<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1851,7 +2003,7 @@ func (r AuthenticationAPIGetSwitchDot1xCandidatesRequest) Execute() (*OperationR
 /*
 GetSwitchDot1xCandidates Get site switch 802.1x setting candidates
 
-Get switch 802.1x setting candidates of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get switch 802.1x setting candidates of the site with the given omadacId and siteId. It displays the configuration at the device level.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1972,7 +2124,7 @@ func (r AuthenticationAPIGetSwitchDot1xSettingRequest) Execute() (*OperationResp
 /*
 GetSwitchDot1xSetting Get site switch 802.1x setting
 
-Get switch 802.1x setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get switch 802.1x setting of the site with the given omadacId and siteId. It displays the configuration at the global level.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2100,7 +2252,7 @@ func (r AuthenticationAPIModifyPortalRequest) Execute() (*OperationResponseWitho
 /*
 ModifyPortal Modify portal
 
-Modify the portal with the portal ID<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Modify the portal with the portal ID<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2235,7 +2387,7 @@ func (r AuthenticationAPIUpdateEapDot1xSettingRequest) Execute() (*OperationResp
 /*
 UpdateEapDot1xSetting Modify site EAP 802.1x setting
 
-Modify EAP 802.1x setting of the site with the given parameters.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Modify EAP 802.1x setting of the site with the given parameters.MAB is enabled by default.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2365,9 +2517,9 @@ func (r AuthenticationAPIUpdateMacAuthSetting1Request) Execute() (*OperationResp
 }
 
 /*
-UpdateMacAuthSetting1 Update site MAC-Based Authentication info
+UpdateMacAuthSetting1 Update site MAC-Based authentication info
 
-Update MAC-Based Authentication setting info of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Update MAC-Based Authentication setting info of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2499,7 +2651,7 @@ func (r AuthenticationAPIUpdateSwitchDot1xSettingRequest) Execute() (*OperationR
 /*
 UpdateSwitchDot1xSetting Modify site switch 802.1x setting
 
-Modify switch 802.1x setting of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39700  -  Switch does not exist
+Modify switch 802.1x setting of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2632,7 +2784,7 @@ func (r AuthenticationAPIUploadPortalPageRequest) Execute() (*OperationResponseI
 /*
 UploadPortalPage Import portal page
 
-Import portal page<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Import portal page<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2785,7 +2937,7 @@ func (r AuthenticationAPIUploadPortalPicRequest) Execute() (*OperationResponsePo
 /*
 UploadPortalPic Upload portal picture
 
-Upload portal picture<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Upload portal picture. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

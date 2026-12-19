@@ -19,7 +19,7 @@ var _ MappedNullable = &ApExist6GOpenApiVO{}
 
 // ApExist6GOpenApiVO struct for ApExist6GOpenApiVO
 type ApExist6GOpenApiVO struct {
-	// The site exists 6G ap
+	// Whether the site has a 6G AP. true: a 6G AP exists; false: no 6G AP exists.
 	Exist6GAp *bool `json:"exist6GAp,omitempty"`
 }
 

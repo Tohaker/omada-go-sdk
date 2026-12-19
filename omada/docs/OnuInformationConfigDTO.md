@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveStatus** | Pointer to **string** | Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and carrying services. INACTIVE: ONU is in an inactive state, possibly due to unactivated configuration, being offline, configuration failure, or mismatched configuration. | [optional] 
-**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE | [optional] 
+**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE. | [optional] 
 **ConfigStatus** | Pointer to **string** | Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU. | [optional] 
 **EquipmentId** | Pointer to **string** | Matched ONU device ID, equipmentId should contain 1 to 20 characters in ASCII code from \\x21 to \\x7e. | [optional] 
 **HardwareVersion** | Pointer to **string** | Hardware version of the ONU, hardwareVersion should contain 1 to 20 characters, including uppercase and lowercase letters, numbers, and the symbols -@_:/.  | [optional] 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **LineProfile** | Pointer to **string** | Line profile.Display in the format: Line_Profile_Name + Line_Profile_ID. | [optional] 
 **MacAddress** | Pointer to **string** | Mac address of ONU | [optional] 
 **MatchStatus** | Pointer to **string** | Match status should be a value as follows:MATCH: ONU hardware capabilities are consistent with the bound service template.MISMATCH: ONU hardware capabilities are inconsistent with the bound service template. | [optional] 
-**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE | [optional] 
+**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE. | [optional] 
 **OnuDescription** | Pointer to **string** | Description of ONU.OnuDescription should be 1-32 characters, including letters, numbers, and symbols (-@_:/.). | [optional] 
 **OnuId** | Pointer to **int32** | Onu Id should be within the range of 0 to 127 | [optional] 
 **PonPortId** | Pointer to **int32** | PON port ID of the registered and online ONT | [optional] 
@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **ServicePortProfile** | Pointer to **string** | Service port profile.Display in the format: Service_Port_Profile_Name + Service_Port_Profile_ID. | [optional] 
 **ServiceProfile** | Pointer to **string** | Service profile.Display in the format: Service_Profile_Name + Service_Profile_ID. | [optional] 
 **SoftWareVersion** | Pointer to **string** |  | [optional] 
-**SoftwareVersion** | Pointer to [**OnuInformationConfigDTO**](OnuInformationConfigDTO.md) |  | [optional] 
+**SoftwareVersion** | Pointer to [**OnuInformationConfigDTO**](OnuInformationConfigDTO.md) | Software version should contain 1 to 14 ASCII characters. | [optional] 
 **TransmittedOpticalPower** | Pointer to **string** | ONU&#39;s transmission power, in dBm. | [optional] 
 
 ## Methods

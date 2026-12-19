@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Available** | Pointer to **int32** | Available number of the SSL VPN user | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]SslVpnUserEntity**](SslVpnUserEntity.md) |  | [optional] 
+**Data** | Pointer to [**[]SslVpnUserEntity**](SslVpnUserEntity.md) | Items on the current page. | [optional] 
 **Expired** | Pointer to **int32** | Expired number of the SSL VPN user | [optional] 
-**SslVpnMaxConUserNum** | Pointer to **int32** |  | [optional] 
+**SslVpnMaxConUserNum** | Pointer to **int32** | Maximum number of concurrent SSL VPN users supported. | [optional] 
 **Total** | Pointer to **int32** | Total number of the SSL VPN user | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 

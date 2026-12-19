@@ -52,21 +52,6 @@ func Test_omada_ACLAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ACLAPIService ClearOsgAclHitCounts", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ACLAPI.ClearOsgAclHitCounts(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test ACLAPIService ClearOsgHitCounts", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -233,6 +218,21 @@ func Test_omada_ACLAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ACLAPIService GetOswAclSelectableNetworks", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ACLAPI.GetOswAclSelectableNetworks(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ACLAPIService ModifyAclConfigTypeSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -272,6 +272,36 @@ func Test_omada_ACLAPIService(t *testing.T) {
 		var aclId string
 
 		resp, httpRes, err := apiClient.ACLAPI.ModifyEapAcl(context.Background(), omadacId, siteId, aclId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ACLAPIService ModifyGatewayAclIndex", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ACLAPI.ModifyGatewayAclIndex(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ACLAPIService ModifyGatewayCustomAclIndex", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ACLAPI.ModifyGatewayCustomAclIndex(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

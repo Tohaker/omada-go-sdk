@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Roaming** | [**RoamingOpenApiVO**](RoamingOpenApiVO.md) |  | 
+**Roaming** | [**RoamingOpenApiVO**](RoamingOpenApiVO.md) | Site roaming. Required. | 
 
 ## Methods
 

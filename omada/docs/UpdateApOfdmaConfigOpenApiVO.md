@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OfdmaEnable2g** | Pointer to **bool** | Advanced feature OFDMA 2G config status. True: enable, false: disable. | [optional] 
-**OfdmaEnable5g** | Pointer to **bool** | Advanced feature OFDMA 5G1 config status. True: enable, false: disable. | [optional] 
+**OfdmaEnable5g** | Pointer to **bool** | Advanced feature OFDMA 5G config status. True: enable, false: disable. | [optional] 
+**OfdmaEnable5g1** | Pointer to **bool** | Advanced feature OFDMA 5G1 config status. True: enable, false: disable. | [optional] 
 **OfdmaEnable5g2** | Pointer to **bool** | Advanced feature OFDMA 5G2 config status. True: enable, false: disable. | [optional] 
 **OfdmaEnable6g** | Pointer to **bool** | Advanced feature OFDMA 6G config status. True: enable, false: disable. | [optional] 
 
@@ -77,6 +78,31 @@ SetOfdmaEnable5g sets OfdmaEnable5g field to given value.
 `func (o *UpdateApOfdmaConfigOpenApiVO) HasOfdmaEnable5g() bool`
 
 HasOfdmaEnable5g returns a boolean if a field has been set.
+
+### GetOfdmaEnable5g1
+
+`func (o *UpdateApOfdmaConfigOpenApiVO) GetOfdmaEnable5g1() bool`
+
+GetOfdmaEnable5g1 returns the OfdmaEnable5g1 field if non-nil, zero value otherwise.
+
+### GetOfdmaEnable5g1Ok
+
+`func (o *UpdateApOfdmaConfigOpenApiVO) GetOfdmaEnable5g1Ok() (*bool, bool)`
+
+GetOfdmaEnable5g1Ok returns a tuple with the OfdmaEnable5g1 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfdmaEnable5g1
+
+`func (o *UpdateApOfdmaConfigOpenApiVO) SetOfdmaEnable5g1(v bool)`
+
+SetOfdmaEnable5g1 sets OfdmaEnable5g1 field to given value.
+
+### HasOfdmaEnable5g1
+
+`func (o *UpdateApOfdmaConfigOpenApiVO) HasOfdmaEnable5g1() bool`
+
+HasOfdmaEnable5g1 returns a boolean if a field has been set.
 
 ### GetOfdmaEnable5g2
 

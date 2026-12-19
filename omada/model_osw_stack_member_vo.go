@@ -19,10 +19,12 @@ import (
 // checks if the OswStackMemberVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberVO{}
 
-// OswStackMemberVO Stack member list
+// OswStackMemberVO struct for OswStackMemberVO
 type OswStackMemberVO struct {
 	// Indicates whether the device is activated
 	Active *bool `json:"active,omitempty"`
+	// Whether the device is added in advanced.
+	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
 	// Block port
 	Block *string `json:"block,omitempty"`
 	// Number of blocks
@@ -31,6 +33,7 @@ type OswStackMemberVO struct {
 	Category *string `json:"category,omitempty"`
 	// Compatible Type
 	Compatible *int32 `json:"compatible,omitempty"`
+	// Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0
 	CompoundModel *string `json:"compoundModel,omitempty"`
 	// Real-time CPU usage
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
@@ -40,7 +43,7 @@ type OswStackMemberVO struct {
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Downlink Omada device list
 	DownlinkList []OswDownlinkVO `json:"downlinkList,omitempty"`
-	// Expiration time
+	// Expiration time. Unit: millisecond.
 	DueTime *int64 `json:"dueTime,omitempty"`
 	// The number of milliseconds from the current time to the expiration time
 	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`
@@ -69,7 +72,7 @@ type OswStackMemberVO struct {
 	// The maximum unit number supported by the device, starting from 1
 	MaxStackUnitNumber *int32 `json:"maxStackUnitNumber,omitempty"`
 	// Real-time memory usage
-	MemUitl *int32 `json:"memUitl,omitempty"`
+	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Stack Member Status should be a value as follows: 0: master; 1: slaver; 2: notInitial; 3: licenseOverdue; 4: licenseUnactive
 	MemberStatus *int32 `json:"memberStatus,omitempty"`
 	// Member Model
@@ -96,6 +99,7 @@ type OswStackMemberVO struct {
 	Priority int32 `json:"priority"`
 	// ShowModel
 	ShowModel *string `json:"showModel,omitempty"`
+	// Stack port capability. The map key is the device MAC address; the map value is the list of standard stack ports of that device.
 	StackPortCap *map[string][]string `json:"stackPortCap,omitempty"`
 	// Ports capability that support configuration as stack port
 	StackPortConfigCaps []OswStackPortCapVO `json:"stackPortConfigCaps,omitempty"`
@@ -103,6 +107,7 @@ type OswStackMemberVO struct {
 	StackPorts []OswStackPortGroupVO `json:"stackPorts"`
 	// Device Status
 	Status *int32 `json:"status,omitempty"`
+	// Category of the actual device status.
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
 	// Indicates whether the member device supports configuring the link speed of the stack port aggregation group
 	SupportStackGroupSpeed *bool `json:"supportStackGroupSpeed,omitempty"`
@@ -110,6 +115,7 @@ type OswStackMemberVO struct {
 	Type *string `json:"type,omitempty"`
 	// Unit number of the local stacking system of the device
 	Unit int32 `json:"unit"`
+	// Uplink Omada device
 	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 	// Uptime
 	Uptime *string `json:"uptime,omitempty"`
@@ -170,6 +176,38 @@ func (o *OswStackMemberVO) HasActive() bool {
 // SetActive gets a reference to the given bool and assigns it to the Active field.
 func (o *OswStackMemberVO) SetActive(v bool) {
 	o.Active = &v
+}
+
+// GetAddedInAdvanced returns the AddedInAdvanced field value if set, zero value otherwise.
+func (o *OswStackMemberVO) GetAddedInAdvanced() bool {
+	if o == nil || IsNil(o.AddedInAdvanced) {
+		var ret bool
+		return ret
+	}
+	return *o.AddedInAdvanced
+}
+
+// GetAddedInAdvancedOk returns a tuple with the AddedInAdvanced field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackMemberVO) GetAddedInAdvancedOk() (*bool, bool) {
+	if o == nil || IsNil(o.AddedInAdvanced) {
+		return nil, false
+	}
+	return o.AddedInAdvanced, true
+}
+
+// HasAddedInAdvanced returns a boolean if a field has been set.
+func (o *OswStackMemberVO) HasAddedInAdvanced() bool {
+	if o != nil && !IsNil(o.AddedInAdvanced) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddedInAdvanced gets a reference to the given bool and assigns it to the AddedInAdvanced field.
+func (o *OswStackMemberVO) SetAddedInAdvanced(v bool) {
+	o.AddedInAdvanced = &v
 }
 
 // GetBlock returns the Block field value if set, zero value otherwise.
@@ -900,36 +938,36 @@ func (o *OswStackMemberVO) SetMaxStackUnitNumber(v int32) {
 	o.MaxStackUnitNumber = &v
 }
 
-// GetMemUitl returns the MemUitl field value if set, zero value otherwise.
-func (o *OswStackMemberVO) GetMemUitl() int32 {
-	if o == nil || IsNil(o.MemUitl) {
+// GetMemUtil returns the MemUtil field value if set, zero value otherwise.
+func (o *OswStackMemberVO) GetMemUtil() int32 {
+	if o == nil || IsNil(o.MemUtil) {
 		var ret int32
 		return ret
 	}
-	return *o.MemUitl
+	return *o.MemUtil
 }
 
-// GetMemUitlOk returns a tuple with the MemUitl field value if set, nil otherwise
+// GetMemUtilOk returns a tuple with the MemUtil field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswStackMemberVO) GetMemUitlOk() (*int32, bool) {
-	if o == nil || IsNil(o.MemUitl) {
+func (o *OswStackMemberVO) GetMemUtilOk() (*int32, bool) {
+	if o == nil || IsNil(o.MemUtil) {
 		return nil, false
 	}
-	return o.MemUitl, true
+	return o.MemUtil, true
 }
 
-// HasMemUitl returns a boolean if a field has been set.
-func (o *OswStackMemberVO) HasMemUitl() bool {
-	if o != nil && !IsNil(o.MemUitl) {
+// HasMemUtil returns a boolean if a field has been set.
+func (o *OswStackMemberVO) HasMemUtil() bool {
+	if o != nil && !IsNil(o.MemUtil) {
 		return true
 	}
 
 	return false
 }
 
-// SetMemUitl gets a reference to the given int32 and assigns it to the MemUitl field.
-func (o *OswStackMemberVO) SetMemUitl(v int32) {
-	o.MemUitl = &v
+// SetMemUtil gets a reference to the given int32 and assigns it to the MemUtil field.
+func (o *OswStackMemberVO) SetMemUtil(v int32) {
+	o.MemUtil = &v
 }
 
 // GetMemberStatus returns the MemberStatus field value if set, zero value otherwise.
@@ -1689,6 +1727,9 @@ func (o OswStackMemberVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
+	if !IsNil(o.AddedInAdvanced) {
+		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
+	}
 	if !IsNil(o.Block) {
 		toSerialize["block"] = o.Block
 	}
@@ -1756,8 +1797,8 @@ func (o OswStackMemberVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MaxStackUnitNumber) {
 		toSerialize["maxStackUnitNumber"] = o.MaxStackUnitNumber
 	}
-	if !IsNil(o.MemUitl) {
-		toSerialize["memUitl"] = o.MemUitl
+	if !IsNil(o.MemUtil) {
+		toSerialize["memUtil"] = o.MemUtil
 	}
 	if !IsNil(o.MemberStatus) {
 		toSerialize["memberStatus"] = o.MemberStatus

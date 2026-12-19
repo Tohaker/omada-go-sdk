@@ -19,7 +19,7 @@ import (
 // checks if the OswStandPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStandPortVO{}
 
-// OswStandPortVO Stack port aggregation group member port
+// OswStandPortVO struct for OswStandPortVO
 type OswStandPortVO struct {
 	// Port
 	Port int32 `json:"port"`

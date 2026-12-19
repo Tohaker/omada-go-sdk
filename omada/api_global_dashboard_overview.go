@@ -25,7 +25,7 @@ type GlobalDashboardOverviewAPI interface {
 	/*
 	GetGernalSettings1 Get global dashboard overview
 
-	global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+	global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -54,7 +54,7 @@ func (r GlobalDashboardOverviewAPIGetGernalSettings1Request) Execute() (*Operati
 /*
 GetGernalSettings1 Get global dashboard overview
 
-global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+global dashboard overview.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

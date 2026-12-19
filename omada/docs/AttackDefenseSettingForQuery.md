@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **LargePingThreshold** | Pointer to **int32** | Block Large Ping Threshold of the attack defense setting, Value is between 28 and 65535. | [optional] 
 **PingDeathEnable** | Pointer to **bool** | Block ping of death of the attack defense setting. | [optional] 
 **PingWanEnable** | Pointer to **bool** | Block ping from WAN of the attack defense setting. | [optional] 
-**SpecifiedOption** | Pointer to [**SpecifiedOptionOpenApiVO**](SpecifiedOptionOpenApiVO.md) |  | [optional] 
+**SpecifiedOption** | Pointer to [**SpecifiedOptionOpenApiVO**](SpecifiedOptionOpenApiVO.md) | Specified option of the attack defense setting. | [optional] 
 **SpecifiedOptionEnable** | Pointer to **bool** | Block packets with specified options of the attack defense setting. | [optional] 
 **SupportIcmpTimestampRequestReject** | Pointer to **bool** | Whether ICMP Timestamp Request is supported of the attack defense setting. | [optional] 
 **SupportLargePingThreshold** | Pointer to **bool** | Whether custom Block Large Ping Threshold of the attack defense is supported. | [optional] 

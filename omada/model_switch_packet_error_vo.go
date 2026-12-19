@@ -17,7 +17,7 @@ import (
 // checks if the SwitchPacketErrorVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchPacketErrorVO{}
 
-// SwitchPacketErrorVO Top switches by packet error
+// SwitchPacketErrorVO struct for SwitchPacketErrorVO
 type SwitchPacketErrorVO struct {
 	// Device name
 	Device *string `json:"device,omitempty"`

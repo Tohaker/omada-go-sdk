@@ -22,15 +22,30 @@ func Test_omada_LocalUserAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test LocalUserAPIService BatchDeleteLocalUsers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LocalUserAPI.BatchDeleteLocalUsers(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test LocalUserAPIService ClearLocalUserDynamicMac", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var localUserId string
 
-		resp, httpRes, err := apiClient.LocalUserAPI.ClearLocalUserDynamicMac(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.LocalUserAPI.ClearLocalUserDynamicMac(context.Background(), omadacId, siteId, localUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,9 +74,9 @@ func Test_omada_LocalUserAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var localUserId string
 
-		resp, httpRes, err := apiClient.LocalUserAPI.DeleteLocalUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.LocalUserAPI.DeleteLocalUser(context.Background(), omadacId, siteId, localUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -105,9 +120,9 @@ func Test_omada_LocalUserAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var localUserId string
 
-		resp, httpRes, err := apiClient.LocalUserAPI.GetLocalUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.LocalUserAPI.GetLocalUser(context.Background(), omadacId, siteId, localUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -136,9 +151,9 @@ func Test_omada_LocalUserAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var localUserId string
 
-		resp, httpRes, err := apiClient.LocalUserAPI.ModifyLocalUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.LocalUserAPI.ModifyLocalUser(context.Background(), omadacId, siteId, localUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

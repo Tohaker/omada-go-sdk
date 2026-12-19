@@ -19,8 +19,11 @@ var _ MappedNullable = &HotspotStatisticVO{}
 
 // HotspotStatisticVO struct for HotspotStatisticVO
 type HotspotStatisticVO struct {
+	// Distribution of authentication counts by authentication type.
 	AuthTypeDistribution *AuthTypeDistributionVO `json:"authTypeDistribution,omitempty"`
+	// Distribution of authentication counts by hotspot authentication subtype.
 	HotspotDistribution *HotspotTypeDistributionVO `json:"hotspotDistribution,omitempty"`
+	// Time-series list of recently authenticated client counts.
 	LastConnection []AuthedClientNumVO `json:"lastConnection,omitempty"`
 }
 

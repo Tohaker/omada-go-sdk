@@ -4,17 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CountryList** | Pointer to **[]string** | Country list. [type] value of 5 is required. For the values of countryList, refer to &#39;Country Name&#39; section 5.4.1 of the Open API Access Guide | [optional] 
+**CountryList** | Pointer to **[]string** | Country list. [type] value of 5 is required. For the values of countryList, refer to &#39;Country Name&#39; section 7.4.1 of the OpenAPI Access Guide | [optional] 
 **Description** | Pointer to **string** | Description should contain 1 to 256 characters. [type] value of 5 is required | [optional] 
 **DomainNamePort** | Pointer to [**[]DomainOpenApiVO**](DomainOpenApiVO.md) | Domain info. Handle situations where there are ports, [type] value of 7 is required | [optional] 
 **IpList** | Pointer to [**[]IPSubnetsOpenApiVO**](IPSubnetsOpenApiVO.md) | IP subnet info list. [type] value of 0 or 1 is required | [optional] 
 **Ipv6List** | Pointer to [**[]IPv6SubnetsOpenApiVO**](IPv6SubnetsOpenApiVO.md) | IPv6 subnet info list. [type] value of 3 or 4 is required | [optional] 
 **MacAddressList** | Pointer to [**[]CreateMacAddressOpenApiVO**](CreateMacAddressOpenApiVO.md) | MAC address list. [type] value of 2 is required | [optional] 
 **Name** | **string** | Group profile name. Name should contain 1 to 64 characters | 
+**OuiList** | Pointer to [**[]OUIAndDescription**](OUIAndDescription.md) | Oui list. [type] values of 8 is required | [optional] 
 **PortList** | Pointer to **[]string** | Port list. [portType] value of 0 is required. PortList should be within the range of 0-65535, e.g. 80 or 80-100 | [optional] 
 **PortMaskList** | Pointer to [**[]PortMaskOpenApiVO**](PortMaskOpenApiVO.md) | Port mask list. [portType] value of 1 is required | [optional] 
 **PortType** | Pointer to **int32** | Port type, portType should be a value as follows: 0: port range 1: port mask. [type] value of 1 or 4 is required | [optional] 
-**Type** | **int32** | Type of group profile, type should be a value as follows: 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group; | 
+**Type** | **int32** | Type of group profile, type should be a value as follows: 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group; 8:OUI Group; 9:Domain No-Port Group; | 
 
 ## Methods
 
@@ -204,6 +205,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetOuiList
+
+`func (o *CreateGroupOpenApiVO) GetOuiList() []OUIAndDescription`
+
+GetOuiList returns the OuiList field if non-nil, zero value otherwise.
+
+### GetOuiListOk
+
+`func (o *CreateGroupOpenApiVO) GetOuiListOk() (*[]OUIAndDescription, bool)`
+
+GetOuiListOk returns a tuple with the OuiList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOuiList
+
+`func (o *CreateGroupOpenApiVO) SetOuiList(v []OUIAndDescription)`
+
+SetOuiList sets OuiList field to given value.
+
+### HasOuiList
+
+`func (o *CreateGroupOpenApiVO) HasOuiList() bool`
+
+HasOuiList returns a boolean if a field has been set.
 
 ### GetPortList
 

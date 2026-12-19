@@ -33,20 +33,23 @@ type VirtualWanIpv4PppoeOpenApiVO struct {
 	IpFromIsp string `json:"ipFromIsp"`
 	// IP address.
 	Ipaddr *string `json:"ipaddr,omitempty"`
+	// Secondary IPv4 connection configuration for PPPoE.
 	Ipv4Connection2 VirtualWanIpv4Connection2OpenApiVO `json:"ipv4Connection2"`
 	// Connection Mode. Parameter [linkType] should be as follows: auto: Connect Automatically; demand: Connect Manually; time: Time-based.
 	LinkType string `json:"linkType"`
-	// Parameter [mru] should be a value between 576 and 1492
+	// Parameter [mru] should be a value between 576 and 1540. Values greater than 1492 require the device to support extendedFrame (jumbo frame).
 	Mru int32 `json:"mru"`
+	// MSS clamping mode. 0: Disable; 1: Auto; 2: Custom.
 	MssClampingType int32 `json:"mssClampingType"`
+	// Custom MSS clamping value. Required when [mssClampingType] is 2. Range: 536-1500.
 	MssClampingValue *int32 `json:"mssClampingValue,omitempty"`
-	// Parameter [mtu] should be a value between 576 and 1492
+	// Parameter [mtu] should be a value between 576 and 1540. Values greater than 1492 require the device to support extendedFrame (jumbo frame).
 	Mtu int32 `json:"mtu"`
 	// Subnet mask.
 	Netmask *string `json:"netmask,omitempty"`
 	// Password. Parameter [password] should contain 1 to 255 ASCII characters.
 	Password string `json:"password"`
-	// It is required when [linkType] is auto. Unit: Second
+	// It is required when [linkType] is auto. Unit: second. Unit: millisecond.
 	RedialInterval int32 `json:"redialInterval"`
 	// Service name. Keep parameter [service] blank unless your ISP requires you to configure it.
 	Service *string `json:"service,omitempty"`

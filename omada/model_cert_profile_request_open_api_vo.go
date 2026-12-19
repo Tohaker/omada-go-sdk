@@ -25,15 +25,15 @@ type CertProfileRequestOpenApiVO struct {
 	CaCertFileId *string `json:"caCertFileId,omitempty"`
 	// Client certificate file id, it's obtained from the interface 'uploadClientCertFile'; When type = 1, Parameter [clientCertFileId] should not be null.
 	ClientCertFileId *string `json:"clientCertFileId,omitempty"`
-	// Cert profile format, format should be a value as follows: 0: X509; 1: DER.
+	// Cert profile format, format should be a value as follows: 0: X509; 1: DER. Required.
 	Format int32 `json:"format"`
-	// Cert profile name, name should contain 1 to 64 characters.
+	// Cert profile name, name should contain 1 to 64 characters. Required.
 	Name string `json:"name"`
 	// Client private key file id, it's obtained from the interface 'UploadClientPrivateKeyFile'; When type = 1, Parameter [privateKeyFileId] should not be null.
 	PrivateKeyFileId *string `json:"privateKeyFileId,omitempty"`
 	// Client private key password; When type = 1, Parameter [privateKeyPassword] is an optional input.
 	PrivateKeyPassword *string `json:"privateKeyPassword,omitempty"`
-	// Cert profile type, type should be a value as follows: 0: CA Cert; 1: Client Cert..
+	// Cert profile type, type should be a value as follows: 0: CA Cert; 1: Client Cert. Required.
 	Type int32 `json:"type"`
 }
 

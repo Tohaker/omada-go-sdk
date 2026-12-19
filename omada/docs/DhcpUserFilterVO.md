@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **NetId** | Pointer to **string** | Lan Network IDs | [optional] 
 **SearchKey** | Pointer to **string** | Search Key | [optional] 
 **SelectIps** | **[]string** | Selected Ips | 
-**SelectMacs** | [**BatchSelectMacsVO**](BatchSelectMacsVO.md) |  | 
+**SelectMacs** | [**BatchSelectMacsVO**](BatchSelectMacsVO.md) | Selected Macs | 
 **ServerMac** | Pointer to **string** | Dhcp Server Macs | [optional] 
 **ServerStackId** | Pointer to **string** | Dhcp Server StackIds | [optional] 
-**Sorts** | Pointer to **map[string]string** | Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc. | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc). | [optional] 
 **Type** | Pointer to **string** | Filter Type of Dhcp User: \&quot;device\&quot;, \&quot;client\&quot; or \&quot;device, client\&quot; | [optional] 
 
 ## Methods

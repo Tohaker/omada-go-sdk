@@ -23,6 +23,8 @@ type BatchAdoptDeviceRequest struct {
 	Macs []string `json:"macs,omitempty"`
 	// Adopt device password. It should contain 1 to 64 characters.
 	Password *string `json:"password,omitempty"`
+	// selectType should be a value as follows: ALL, INCLUDE, EXCLUDE, DEFAULT.
+	SelectType *int32 `json:"selectType,omitempty"`
 	// Adopt device username. It should contain 1 to 64 characters.
 	Username *string `json:"username,omitempty"`
 }
@@ -108,6 +110,38 @@ func (o *BatchAdoptDeviceRequest) SetPassword(v string) {
 	o.Password = &v
 }
 
+// GetSelectType returns the SelectType field value if set, zero value otherwise.
+func (o *BatchAdoptDeviceRequest) GetSelectType() int32 {
+	if o == nil || IsNil(o.SelectType) {
+		var ret int32
+		return ret
+	}
+	return *o.SelectType
+}
+
+// GetSelectTypeOk returns a tuple with the SelectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BatchAdoptDeviceRequest) GetSelectTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.SelectType) {
+		return nil, false
+	}
+	return o.SelectType, true
+}
+
+// HasSelectType returns a boolean if a field has been set.
+func (o *BatchAdoptDeviceRequest) HasSelectType() bool {
+	if o != nil && !IsNil(o.SelectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSelectType gets a reference to the given int32 and assigns it to the SelectType field.
+func (o *BatchAdoptDeviceRequest) SetSelectType(v int32) {
+	o.SelectType = &v
+}
+
 // GetUsername returns the Username field value if set, zero value otherwise.
 func (o *BatchAdoptDeviceRequest) GetUsername() string {
 	if o == nil || IsNil(o.Username) {
@@ -155,6 +189,9 @@ func (o BatchAdoptDeviceRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password
+	}
+	if !IsNil(o.SelectType) {
+		toSerialize["selectType"] = o.SelectType
 	}
 	if !IsNil(o.Username) {
 		toSerialize["username"] = o.Username

@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateGroupOpenApiVO{}
 
 // CreateGroupOpenApiVO struct for CreateGroupOpenApiVO
 type CreateGroupOpenApiVO struct {
-	// Country list. [type] value of 5 is required. For the values of countryList, refer to 'Country Name' section 5.4.1 of the Open API Access Guide
+	// Country list. [type] value of 5 is required. For the values of countryList, refer to 'Country Name' section 7.4.1 of the OpenAPI Access Guide
 	CountryList []string `json:"countryList,omitempty"`
 	// Description should contain 1 to 256 characters. [type] value of 5 is required
 	Description *string `json:"description,omitempty"`
@@ -35,13 +35,15 @@ type CreateGroupOpenApiVO struct {
 	MacAddressList []CreateMacAddressOpenApiVO `json:"macAddressList,omitempty"`
 	// Group profile name. Name should contain 1 to 64 characters
 	Name string `json:"name"`
+	// Oui list. [type] values of 8 is required
+	OuiList []OUIAndDescription `json:"ouiList,omitempty"`
 	// Port list. [portType] value of 0 is required. PortList should be within the range of 0-65535, e.g. 80 or 80-100
 	PortList []string `json:"portList,omitempty"`
 	// Port mask list. [portType] value of 1 is required
 	PortMaskList []PortMaskOpenApiVO `json:"portMaskList,omitempty"`
 	// Port type, portType should be a value as follows: 0: port range 1: port mask. [type] value of 1 or 4 is required
 	PortType *int32 `json:"portType,omitempty"`
-	// Type of group profile, type should be a value as follows: 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group;
+	// Type of group profile, type should be a value as follows: 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group; 8:OUI Group; 9:Domain No-Port Group;
 	Type int32 `json:"type"`
 }
 
@@ -282,6 +284,38 @@ func (o *CreateGroupOpenApiVO) SetName(v string) {
 	o.Name = v
 }
 
+// GetOuiList returns the OuiList field value if set, zero value otherwise.
+func (o *CreateGroupOpenApiVO) GetOuiList() []OUIAndDescription {
+	if o == nil || IsNil(o.OuiList) {
+		var ret []OUIAndDescription
+		return ret
+	}
+	return o.OuiList
+}
+
+// GetOuiListOk returns a tuple with the OuiList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGroupOpenApiVO) GetOuiListOk() ([]OUIAndDescription, bool) {
+	if o == nil || IsNil(o.OuiList) {
+		return nil, false
+	}
+	return o.OuiList, true
+}
+
+// HasOuiList returns a boolean if a field has been set.
+func (o *CreateGroupOpenApiVO) HasOuiList() bool {
+	if o != nil && !IsNil(o.OuiList) {
+		return true
+	}
+
+	return false
+}
+
+// SetOuiList gets a reference to the given []OUIAndDescription and assigns it to the OuiList field.
+func (o *CreateGroupOpenApiVO) SetOuiList(v []OUIAndDescription) {
+	o.OuiList = v
+}
+
 // GetPortList returns the PortList field value if set, zero value otherwise.
 func (o *CreateGroupOpenApiVO) GetPortList() []string {
 	if o == nil || IsNil(o.PortList) {
@@ -431,6 +465,9 @@ func (o CreateGroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["macAddressList"] = o.MacAddressList
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.OuiList) {
+		toSerialize["ouiList"] = o.OuiList
+	}
 	if !IsNil(o.PortList) {
 		toSerialize["portList"] = o.PortList
 	}

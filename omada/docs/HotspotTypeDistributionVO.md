@@ -4,12 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Form** | Pointer to **int32** |  | [optional] 
-**HotspotRadius** | Pointer to **int32** |  | [optional] 
-**LocalUser** | Pointer to **int32** |  | [optional] 
-**Sms** | Pointer to **int32** |  | [optional] 
-**Total** | Pointer to **int32** |  | [optional] 
-**Voucher** | Pointer to **int32** |  | [optional] 
+**Email** | Pointer to **int32** | Number of email authentications. | [optional] 
+**Form** | Pointer to **int32** | Number of form authentications. | [optional] 
+**HotspotRadius** | Pointer to **int32** | Number of Hotspot RADIUS authentications. | [optional] 
+**LocalUser** | Pointer to **int32** | Number of local user authentications. | [optional] 
+**Sms** | Pointer to **int32** | Number of SMS authentications. | [optional] 
+**Total** | Pointer to **int32** | Total number of hotspot authentications. | [optional] 
+**Voucher** | Pointer to **int32** | Number of Voucher authentications. | [optional] 
 
 ## Methods
 
@@ -29,6 +30,31 @@ will change when the set of required properties is changed
 NewHotspotTypeDistributionVOWithDefaults instantiates a new HotspotTypeDistributionVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetEmail
+
+`func (o *HotspotTypeDistributionVO) GetEmail() int32`
+
+GetEmail returns the Email field if non-nil, zero value otherwise.
+
+### GetEmailOk
+
+`func (o *HotspotTypeDistributionVO) GetEmailOk() (*int32, bool)`
+
+GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmail
+
+`func (o *HotspotTypeDistributionVO) SetEmail(v int32)`
+
+SetEmail sets Email field to given value.
+
+### HasEmail
+
+`func (o *HotspotTypeDistributionVO) HasEmail() bool`
+
+HasEmail returns a boolean if a field has been set.
 
 ### GetForm
 

@@ -17,9 +17,9 @@ import (
 // checks if the SsidMacFilterOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidMacFilterOpenApiVO{}
 
-// SsidMacFilterOpenApiVO SSID MAC Filter config.
+// SsidMacFilterOpenApiVO struct for SsidMacFilterOpenApiVO
 type SsidMacFilterOpenApiVO struct {
-	// SSID MAC Filter global config status. True: enable, false: disable.
+	// SSID MAC Filter global config status. true: enabled; false: disabled.
 	MacFilterEnable *bool `json:"macFilterEnable,omitempty"`
 	// This field represents MAC Group Profile ID. MAC Group Profile can be created using Create a new group profile interface, and MAC Group Profile ID can be obtained from Get group profile list by type interface.
 	MacFilterId *string `json:"macFilterId,omitempty"`

@@ -5,9 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Applications** | Pointer to [**[]ApplicationEntity**](ApplicationEntity.md) | Application list | [optional] 
+**Id** | Pointer to **int32** | The unique identifier of the created rule. | [optional] 
 **Qos** | Pointer to **bool** | Enable qos. true:enable / false:disable | [optional] 
 **QosClass** | Pointer to **int32** | Qos class category | [optional] 
-**RuleId** | Pointer to **int32** | Rule ID | [optional] 
+**RuleId** | Pointer to **int32** | Rule ID. This field will be removed in a future release; use id instead. | [optional] 
 **RuleName** | Pointer to **string** | Rule name | [optional] 
 **Schedule** | Pointer to **string** | Schedule profile ID | [optional] 
 
@@ -54,6 +55,31 @@ SetApplications sets Applications field to given value.
 `func (o *RuleResultEntity) HasApplications() bool`
 
 HasApplications returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RuleResultEntity) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RuleResultEntity) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RuleResultEntity) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RuleResultEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetQos
 

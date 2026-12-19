@@ -23,6 +23,7 @@ type ProfilesBindedDeviceInfo struct {
 	DeviceMac *string `json:"deviceMac,omitempty"`
 	// Device name.
 	DeviceName *string `json:"deviceName,omitempty"`
+	// Device ID.
 	Id *string `json:"id,omitempty"`
 	// Device model name
 	Model *string `json:"model,omitempty"`

@@ -9,16 +9,18 @@ Name | Type | Description | Notes
 **Ip** | Pointer to **string** | Device IP | [optional] 
 **Ipv6List** | Pointer to **[]string** | Device IPv6 | [optional] 
 **Mac** | Pointer to **string** | Device MAC, e.g. 00-00-FF-FF-0C-E9 | [optional] 
-**MemoryUtil** | Pointer to **int32** | Device memory util(like 50 means 50% memory util) | [optional] 
-**Model** | Pointer to **string** | Device model | [optional] 
+**MemUtil** | Pointer to **int32** | Device memory util(like 50 means 50% memory util) | [optional] 
 **Name** | Pointer to **string** | Device name | [optional] 
+**RxRate** | Pointer to **int32** | Device rx rate(unit:bps) | [optional] 
+**ShowModel** | Pointer to **string** | Device model | [optional] 
 **Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected; 1:Disconnected(Migrating); 10:Provisioning; 11:Configuring; 12:Upgrading; 13:Rebooting; 14:Connected; 15:Connected(Wireless); 16:Connected(Migrating); 17:Connected(Wireless,Migrating); 20:Pending; 21:Pending(Wireless); 22:Adopting; 23:Adopting(Wireless); 24:Adopt Failed; 25:Adopt Failed(Wireless); 26:Managed By Others; 27:Managed By Others(Wireless); 30:Heartbeat Missed; 31:Heartbeat Missed(Wireless); 32:Heartbeat Missed(Migrating); 33:Heartbeat Missed(Wireless,Migrating); 40:Isolated; 41:Isolated(Migrating); 50:Slice Configuring | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status, statusCategory should be a value as follows: 0:Disconnected; 1:Connected; 2:Pending; 3:Heartbeat Missed; 4:Isolated | [optional] 
+**TxRate** | Pointer to **int32** | Device tx rate(unit:bps) | [optional] 
 **Type** | Pointer to **string** | Device type | [optional] 
-**UptimeLong** | Pointer to **int64** | Device uptime(unit:second) | [optional] 
-**WirelessUplinkInfo** | Pointer to [**ApWirelessUplink**](ApWirelessUplink.md) |  | [optional] 
+**UptimeLong** | Pointer to **int64** | Device uptime duration, unit: second. | [optional] 
 **WirelessLinked** | Pointer to **bool** | Whether AP is wireless linked | [optional] 
-**WlanGroupId** | Pointer to **string** | WLAN group ID | [optional] 
+**WirelessUplink** | Pointer to [**ApWirelessUplink**](ApWirelessUplink.md) | Wireless uplink info | [optional] 
+**WlanId** | Pointer to **string** | WLAN group ID | [optional] 
 
 ## Methods
 
@@ -164,55 +166,30 @@ SetMac sets Mac field to given value.
 
 HasMac returns a boolean if a field has been set.
 
-### GetMemoryUtil
+### GetMemUtil
 
-`func (o *ApOverviewInfo) GetMemoryUtil() int32`
+`func (o *ApOverviewInfo) GetMemUtil() int32`
 
-GetMemoryUtil returns the MemoryUtil field if non-nil, zero value otherwise.
+GetMemUtil returns the MemUtil field if non-nil, zero value otherwise.
 
-### GetMemoryUtilOk
+### GetMemUtilOk
 
-`func (o *ApOverviewInfo) GetMemoryUtilOk() (*int32, bool)`
+`func (o *ApOverviewInfo) GetMemUtilOk() (*int32, bool)`
 
-GetMemoryUtilOk returns a tuple with the MemoryUtil field if it's non-nil, zero value otherwise
+GetMemUtilOk returns a tuple with the MemUtil field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemoryUtil
+### SetMemUtil
 
-`func (o *ApOverviewInfo) SetMemoryUtil(v int32)`
+`func (o *ApOverviewInfo) SetMemUtil(v int32)`
 
-SetMemoryUtil sets MemoryUtil field to given value.
+SetMemUtil sets MemUtil field to given value.
 
-### HasMemoryUtil
+### HasMemUtil
 
-`func (o *ApOverviewInfo) HasMemoryUtil() bool`
+`func (o *ApOverviewInfo) HasMemUtil() bool`
 
-HasMemoryUtil returns a boolean if a field has been set.
-
-### GetModel
-
-`func (o *ApOverviewInfo) GetModel() string`
-
-GetModel returns the Model field if non-nil, zero value otherwise.
-
-### GetModelOk
-
-`func (o *ApOverviewInfo) GetModelOk() (*string, bool)`
-
-GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetModel
-
-`func (o *ApOverviewInfo) SetModel(v string)`
-
-SetModel sets Model field to given value.
-
-### HasModel
-
-`func (o *ApOverviewInfo) HasModel() bool`
-
-HasModel returns a boolean if a field has been set.
+HasMemUtil returns a boolean if a field has been set.
 
 ### GetName
 
@@ -238,6 +215,56 @@ SetName sets Name field to given value.
 `func (o *ApOverviewInfo) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetRxRate
+
+`func (o *ApOverviewInfo) GetRxRate() int32`
+
+GetRxRate returns the RxRate field if non-nil, zero value otherwise.
+
+### GetRxRateOk
+
+`func (o *ApOverviewInfo) GetRxRateOk() (*int32, bool)`
+
+GetRxRateOk returns a tuple with the RxRate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRxRate
+
+`func (o *ApOverviewInfo) SetRxRate(v int32)`
+
+SetRxRate sets RxRate field to given value.
+
+### HasRxRate
+
+`func (o *ApOverviewInfo) HasRxRate() bool`
+
+HasRxRate returns a boolean if a field has been set.
+
+### GetShowModel
+
+`func (o *ApOverviewInfo) GetShowModel() string`
+
+GetShowModel returns the ShowModel field if non-nil, zero value otherwise.
+
+### GetShowModelOk
+
+`func (o *ApOverviewInfo) GetShowModelOk() (*string, bool)`
+
+GetShowModelOk returns a tuple with the ShowModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShowModel
+
+`func (o *ApOverviewInfo) SetShowModel(v string)`
+
+SetShowModel sets ShowModel field to given value.
+
+### HasShowModel
+
+`func (o *ApOverviewInfo) HasShowModel() bool`
+
+HasShowModel returns a boolean if a field has been set.
 
 ### GetStatus
 
@@ -289,6 +316,31 @@ SetStatusCategory sets StatusCategory field to given value.
 
 HasStatusCategory returns a boolean if a field has been set.
 
+### GetTxRate
+
+`func (o *ApOverviewInfo) GetTxRate() int32`
+
+GetTxRate returns the TxRate field if non-nil, zero value otherwise.
+
+### GetTxRateOk
+
+`func (o *ApOverviewInfo) GetTxRateOk() (*int32, bool)`
+
+GetTxRateOk returns a tuple with the TxRate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxRate
+
+`func (o *ApOverviewInfo) SetTxRate(v int32)`
+
+SetTxRate sets TxRate field to given value.
+
+### HasTxRate
+
+`func (o *ApOverviewInfo) HasTxRate() bool`
+
+HasTxRate returns a boolean if a field has been set.
+
 ### GetType
 
 `func (o *ApOverviewInfo) GetType() string`
@@ -339,31 +391,6 @@ SetUptimeLong sets UptimeLong field to given value.
 
 HasUptimeLong returns a boolean if a field has been set.
 
-### GetWirelessUplinkInfo
-
-`func (o *ApOverviewInfo) GetWirelessUplinkInfo() ApWirelessUplink`
-
-GetWirelessUplinkInfo returns the WirelessUplinkInfo field if non-nil, zero value otherwise.
-
-### GetWirelessUplinkInfoOk
-
-`func (o *ApOverviewInfo) GetWirelessUplinkInfoOk() (*ApWirelessUplink, bool)`
-
-GetWirelessUplinkInfoOk returns a tuple with the WirelessUplinkInfo field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWirelessUplinkInfo
-
-`func (o *ApOverviewInfo) SetWirelessUplinkInfo(v ApWirelessUplink)`
-
-SetWirelessUplinkInfo sets WirelessUplinkInfo field to given value.
-
-### HasWirelessUplinkInfo
-
-`func (o *ApOverviewInfo) HasWirelessUplinkInfo() bool`
-
-HasWirelessUplinkInfo returns a boolean if a field has been set.
-
 ### GetWirelessLinked
 
 `func (o *ApOverviewInfo) GetWirelessLinked() bool`
@@ -389,30 +416,55 @@ SetWirelessLinked sets WirelessLinked field to given value.
 
 HasWirelessLinked returns a boolean if a field has been set.
 
-### GetWlanGroupId
+### GetWirelessUplink
 
-`func (o *ApOverviewInfo) GetWlanGroupId() string`
+`func (o *ApOverviewInfo) GetWirelessUplink() ApWirelessUplink`
 
-GetWlanGroupId returns the WlanGroupId field if non-nil, zero value otherwise.
+GetWirelessUplink returns the WirelessUplink field if non-nil, zero value otherwise.
 
-### GetWlanGroupIdOk
+### GetWirelessUplinkOk
 
-`func (o *ApOverviewInfo) GetWlanGroupIdOk() (*string, bool)`
+`func (o *ApOverviewInfo) GetWirelessUplinkOk() (*ApWirelessUplink, bool)`
 
-GetWlanGroupIdOk returns a tuple with the WlanGroupId field if it's non-nil, zero value otherwise
+GetWirelessUplinkOk returns a tuple with the WirelessUplink field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetWlanGroupId
+### SetWirelessUplink
 
-`func (o *ApOverviewInfo) SetWlanGroupId(v string)`
+`func (o *ApOverviewInfo) SetWirelessUplink(v ApWirelessUplink)`
 
-SetWlanGroupId sets WlanGroupId field to given value.
+SetWirelessUplink sets WirelessUplink field to given value.
 
-### HasWlanGroupId
+### HasWirelessUplink
 
-`func (o *ApOverviewInfo) HasWlanGroupId() bool`
+`func (o *ApOverviewInfo) HasWirelessUplink() bool`
 
-HasWlanGroupId returns a boolean if a field has been set.
+HasWirelessUplink returns a boolean if a field has been set.
+
+### GetWlanId
+
+`func (o *ApOverviewInfo) GetWlanId() string`
+
+GetWlanId returns the WlanId field if non-nil, zero value otherwise.
+
+### GetWlanIdOk
+
+`func (o *ApOverviewInfo) GetWlanIdOk() (*string, bool)`
+
+GetWlanIdOk returns a tuple with the WlanId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWlanId
+
+`func (o *ApOverviewInfo) SetWlanId(v string)`
+
+SetWlanId sets WlanId field to given value.
+
+### HasWlanId
+
+`func (o *ApOverviewInfo) HasWlanId() bool`
+
+HasWlanId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

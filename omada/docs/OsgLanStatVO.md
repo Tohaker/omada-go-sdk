@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientNum** | Pointer to **int32** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**LanName** | Pointer to **string** |  | [optional] 
-**LanPortIpv6Config** | Pointer to [**OsgLanPortIpv6ConfigVO**](OsgLanPortIpv6ConfigVO.md) |  | [optional] 
-**Rx** | Pointer to **int64** |  | [optional] 
-**Tx** | Pointer to **int64** |  | [optional] 
-**Vlan** | Pointer to **int32** |  | [optional] 
+**ClientNum** | Pointer to **int32** | Number of connected LAN clients. | [optional] 
+**Ip** | Pointer to **string** | LAN IP address. | [optional] 
+**LanName** | Pointer to **string** | LAN network name. | [optional] 
+**LanPortIpv6Config** | Pointer to [**OsgLanPortIpv6ConfigVO**](OsgLanPortIpv6ConfigVO.md) | LAN port IPv6 configuration. | [optional] 
+**Rx** | Pointer to **int64** | Total received traffic. | [optional] 
+**Tx** | Pointer to **int64** | Total transmitted traffic. | [optional] 
+**Vlan** | Pointer to **int32** | LAN VLAN identifier. | [optional] 
 
 ## Methods
 

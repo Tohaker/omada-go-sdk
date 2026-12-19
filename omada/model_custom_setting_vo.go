@@ -19,8 +19,9 @@ import (
 // checks if the CustomSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomSettingVO{}
 
-// CustomSettingVO Custom setting. Cannot be null when parameter [mode] is 1.
+// CustomSettingVO struct for CustomSettingVO
 type CustomSettingVO struct {
+	// RF Planning advanced setting.
 	AdvancedSetting *PlanningAdvancedSettingVO `json:"advancedSetting,omitempty"`
 	// Whether to enable band deployment.
 	BandDeployEnable bool `json:"bandDeployEnable"`

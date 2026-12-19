@@ -17,35 +17,65 @@ import (
 // checks if the ApDownLinkStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApDownLinkStatusVO{}
 
-// ApDownLinkStatusVO Wired downlink device list
+// ApDownLinkStatusVO struct for ApDownLinkStatusVO
 type ApDownLinkStatusVO struct {
+	// Current, only supported by some devices.
 	Current *float64 `json:"current,omitempty"`
+	// Downlink device name.
 	DeviceName *string `json:"deviceName,omitempty"`
+	// Whether the port name needs to be displayed in the port interface.
 	Display *bool `json:"display,omitempty"`
+	// Downlink device port.
 	DownLinkPort *string `json:"downLinkPort,omitempty"`
+	// Duplex should be a value as follows: 1: half; 2: full.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Downlink device ip.
 	Ip *string `json:"ip,omitempty"`
+	// Ipv6 address List.
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Link status should be a value as follows: 0: disconnected; 1: connected.
 	Link *int32 `json:"link,omitempty"`
+	// Downlink device MAC address.
 	Mac *string `json:"mac,omitempty"`
+	// Downlink device model.
 	Model *string `json:"model,omitempty"`
+	// Downlink device modelVersion.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// PoE state, 0: powering, 1: not powering.
 	PoeState *int32 `json:"poeState,omitempty"`
+	// Downlink port name.
 	Port *string `json:"port,omitempty"`
+	// Port Type, 0:ETH, 1:POTS, 2:SFP.
 	PortType *int32 `json:"portType,omitempty"`
+	// Total RX bytes, Unit: Byte.
 	Rx *int64 `json:"rx,omitempty"`
+	// RX dropped packets.
 	RxDropPkts *int64 `json:"rxDropPkts,omitempty"`
+	// RX error packets.
 	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
+	// Total RX packets.
 	RxPkts *int64 `json:"rxPkts,omitempty"`
+	// Rx Power, only supported by some devices.
 	RxPower *float64 `json:"rxPower,omitempty"`
+	// Downlink port link speed.
 	Speed *int32 `json:"speed,omitempty"`
+	// Temperature, only supported by some devices.
 	Temp *float64 `json:"temp,omitempty"`
+	// Total TX bytes, Unit: Byte.
 	Tx *int64 `json:"tx,omitempty"`
+	// TX dropped packets.
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
+	// TX error packets.
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// Total TX packets.
 	TxPkts *int64 `json:"txPkts,omitempty"`
+	// Tx power, only supported by some devices.
 	TxPower *float64 `json:"txPower,omitempty"`
+	// Downlink device type.
 	Type *string `json:"type,omitempty"`
+	// VoIP state, 0: off-hook, 1: on-hook.
 	VoipState *int32 `json:"voipState,omitempty"`
+	// Voltage, only supported by some devices.
 	Voltage *float64 `json:"voltage,omitempty"`
 }
 
@@ -256,6 +286,38 @@ func (o *ApDownLinkStatusVO) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *ApDownLinkStatusVO) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *ApDownLinkStatusVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApDownLinkStatusVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *ApDownLinkStatusVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *ApDownLinkStatusVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetLink returns the Link field value if set, zero value otherwise.
@@ -989,6 +1051,9 @@ func (o ApDownLinkStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.Link) {
 		toSerialize["link"] = o.Link

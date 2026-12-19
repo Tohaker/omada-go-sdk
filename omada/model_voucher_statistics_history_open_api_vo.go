@@ -19,6 +19,7 @@ var _ MappedNullable = &VoucherStatisticsHistoryOpenApiVO{}
 
 // VoucherStatisticsHistoryOpenApiVO struct for VoucherStatisticsHistoryOpenApiVO
 type VoucherStatisticsHistoryOpenApiVO struct {
+	// Summary of vouchers
 	Summary *VoucherSummaryOpenApiVO `json:"summary,omitempty"`
 	// Data points of vouchers
 	Usage []VoucherUsageOpenApiVO `json:"usage,omitempty"`

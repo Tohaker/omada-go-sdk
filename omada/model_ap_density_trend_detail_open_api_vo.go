@@ -17,7 +17,7 @@ import (
 // checks if the ApDensityTrendDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApDensityTrendDetailOpenApiVO{}
 
-// ApDensityTrendDetailOpenApiVO The trend of ap density displayed on the WIFI Dashboard page.
+// ApDensityTrendDetailOpenApiVO struct for ApDensityTrendDetailOpenApiVO
 type ApDensityTrendDetailOpenApiVO struct {
 	// The trend of ap density metrics displayed on the WIFI Dashboard page.
 	ApDensityItemList []ApDensityItemOpenApiVO `json:"apDensityItemList,omitempty"`

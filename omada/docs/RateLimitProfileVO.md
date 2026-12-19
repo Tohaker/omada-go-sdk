@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site ID | [optional] 
 **DownLimit** | Pointer to **int64** | Down limit. Unit is Kbps, integer from 1 to 10485760. | [optional] 
 **DownLimitEnable** | **bool** | Down limit enable. | 
 **Id** | Pointer to **string** | Rate limit profile id. | [optional] 
 **IsDefault** | Pointer to **bool** | Whether it is default profile. | [optional] 
 **Name** | **string** | Rate limit profile name. | 
-**Resource** | Pointer to **int32** |  | [optional] 
+**Resource** | Pointer to **int32** | Data source.Resource should be a value as follows: 0:new created;1:from template;2:override | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **UpLimit** | Pointer to **int64** | Up limit. Unit is Kbps, integer from 1 to 10485760. | [optional] 
 **UpLimitEnable** | **bool** | Up limit enable. | 
 
@@ -32,31 +32,6 @@ will change when the set of required properties is changed
 NewRateLimitProfileVOWithDefaults instantiates a new RateLimitProfileVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *RateLimitProfileVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *RateLimitProfileVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *RateLimitProfileVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *RateLimitProfileVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetDownLimit
 
@@ -197,6 +172,31 @@ SetResource sets Resource field to given value.
 `func (o *RateLimitProfileVO) HasResource() bool`
 
 HasResource returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *RateLimitProfileVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *RateLimitProfileVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *RateLimitProfileVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *RateLimitProfileVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetUpLimit
 

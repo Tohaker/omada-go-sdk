@@ -20,7 +20,7 @@ var _ MappedNullable = &SdWanCurrentSelectedDeviceInfo{}
 // SdWanCurrentSelectedDeviceInfo struct for SdWanCurrentSelectedDeviceInfo
 type SdWanCurrentSelectedDeviceInfo struct {
 	// The port sequence number of the device.
-	Port []SdWanCandidateDevice `json:"port,omitempty"`
+	DeviceInfoList []SdWanCandidateDevice `json:"deviceInfoList,omitempty"`
 }
 
 // NewSdWanCurrentSelectedDeviceInfo instantiates a new SdWanCurrentSelectedDeviceInfo object
@@ -40,36 +40,36 @@ func NewSdWanCurrentSelectedDeviceInfoWithDefaults() *SdWanCurrentSelectedDevice
 	return &this
 }
 
-// GetPort returns the Port field value if set, zero value otherwise.
-func (o *SdWanCurrentSelectedDeviceInfo) GetPort() []SdWanCandidateDevice {
-	if o == nil || IsNil(o.Port) {
+// GetDeviceInfoList returns the DeviceInfoList field value if set, zero value otherwise.
+func (o *SdWanCurrentSelectedDeviceInfo) GetDeviceInfoList() []SdWanCandidateDevice {
+	if o == nil || IsNil(o.DeviceInfoList) {
 		var ret []SdWanCandidateDevice
 		return ret
 	}
-	return o.Port
+	return o.DeviceInfoList
 }
 
-// GetPortOk returns a tuple with the Port field value if set, nil otherwise
+// GetDeviceInfoListOk returns a tuple with the DeviceInfoList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SdWanCurrentSelectedDeviceInfo) GetPortOk() ([]SdWanCandidateDevice, bool) {
-	if o == nil || IsNil(o.Port) {
+func (o *SdWanCurrentSelectedDeviceInfo) GetDeviceInfoListOk() ([]SdWanCandidateDevice, bool) {
+	if o == nil || IsNil(o.DeviceInfoList) {
 		return nil, false
 	}
-	return o.Port, true
+	return o.DeviceInfoList, true
 }
 
-// HasPort returns a boolean if a field has been set.
-func (o *SdWanCurrentSelectedDeviceInfo) HasPort() bool {
-	if o != nil && !IsNil(o.Port) {
+// HasDeviceInfoList returns a boolean if a field has been set.
+func (o *SdWanCurrentSelectedDeviceInfo) HasDeviceInfoList() bool {
+	if o != nil && !IsNil(o.DeviceInfoList) {
 		return true
 	}
 
 	return false
 }
 
-// SetPort gets a reference to the given []SdWanCandidateDevice and assigns it to the Port field.
-func (o *SdWanCurrentSelectedDeviceInfo) SetPort(v []SdWanCandidateDevice) {
-	o.Port = v
+// SetDeviceInfoList gets a reference to the given []SdWanCandidateDevice and assigns it to the DeviceInfoList field.
+func (o *SdWanCurrentSelectedDeviceInfo) SetDeviceInfoList(v []SdWanCandidateDevice) {
+	o.DeviceInfoList = v
 }
 
 func (o SdWanCurrentSelectedDeviceInfo) MarshalJSON() ([]byte, error) {
@@ -82,8 +82,8 @@ func (o SdWanCurrentSelectedDeviceInfo) MarshalJSON() ([]byte, error) {
 
 func (o SdWanCurrentSelectedDeviceInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Port) {
-		toSerialize["port"] = o.Port
+	if !IsNil(o.DeviceInfoList) {
+		toSerialize["deviceInfoList"] = o.DeviceInfoList
 	}
 	return toSerialize, nil
 }

@@ -7,11 +7,12 @@ Name | Type | Description | Notes
 **DisableHwReset** | Pointer to **bool** | When this value is [true], the device&#39;s hardware reset is invalid.(Only some specific devices support this feature) | [optional] 
 **GpsEnable** | Pointer to **bool** | gps Enable only for ap which support gps function. | [optional] 
 **LedSetting** | Pointer to **int32** | Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings. | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location. | [optional] 
 **Name** | Pointer to **string** | Device name should contain 1 to 128 characters. | [optional] 
 **RememberDevice** | Pointer to **int32** | Parameter [rememberDevice] should be a value as follows: 0:off; 1:on; 2:Use Site Settings. | [optional] 
 **RemoteReset** | Pointer to **bool** | Whether the remote reset function is enabled. | [optional] 
 **RssiLedSettings** | Pointer to [**[]ApRssiLedSettingVO**](ApRssiLedSettingVO.md) | Rssi Led Setting. | [optional] 
+**Snmp** | Pointer to [**ApSnmpVO**](ApSnmpVO.md) | Snmp Setting. | [optional] 
 **TagIds** | Pointer to **[]string** | Tag IDs. | [optional] 
 **WifiControlEnable** | Pointer to **bool** | Whether the wifi Control function is enabled. | [optional] 
 
@@ -233,6 +234,31 @@ SetRssiLedSettings sets RssiLedSettings field to given value.
 `func (o *ApGeneralConfig) HasRssiLedSettings() bool`
 
 HasRssiLedSettings returns a boolean if a field has been set.
+
+### GetSnmp
+
+`func (o *ApGeneralConfig) GetSnmp() ApSnmpVO`
+
+GetSnmp returns the Snmp field if non-nil, zero value otherwise.
+
+### GetSnmpOk
+
+`func (o *ApGeneralConfig) GetSnmpOk() (*ApSnmpVO, bool)`
+
+GetSnmpOk returns a tuple with the Snmp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSnmp
+
+`func (o *ApGeneralConfig) SetSnmp(v ApSnmpVO)`
+
+SetSnmp sets Snmp field to given value.
+
+### HasSnmp
+
+`func (o *ApGeneralConfig) HasSnmp() bool`
+
+HasSnmp returns a boolean if a field has been set.
 
 ### GetTagIds
 

@@ -128,6 +128,22 @@ func Test_omada_AuthenticationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AuthenticationAPIService GetOswSelectableInterfaces", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+
+		resp, httpRes, err := apiClient.AuthenticationAPI.GetOswSelectableInterfaces(context.Background(), omadacId, siteId, switchMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AuthenticationAPIService GetPortalCandidates", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

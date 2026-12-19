@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **SelectByUser** | Pointer to **bool** | Whether the port is selected by user. | [optional] 
 **StPorts** | Pointer to **[]string** | The ports in the lag. Each item is String, for example: [1/0/1, 1/0/2]. | [optional] 
 **UnSelectByUser** | Pointer to **bool** | Whether the auto-select port is unselected by user. | [optional] 
-**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) |  | [optional] 
+**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) | The upper device of the port | [optional] 
 
 ## Methods
 

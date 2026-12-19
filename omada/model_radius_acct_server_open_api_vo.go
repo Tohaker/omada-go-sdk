@@ -19,9 +19,9 @@ import (
 // checks if the RadiusAcctServerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadiusAcctServerOpenApiVO{}
 
-// RadiusAcctServerOpenApiVO Radius accounting server list, valid when parameter [radiusAccountingEnable] is true
+// RadiusAcctServerOpenApiVO struct for RadiusAcctServerOpenApiVO
 type RadiusAcctServerOpenApiVO struct {
-	// Radius Accounting Server IP.In Pro Site of the Omada Pro Controller, [accountingServerIp] should be a valid IP or domain address. In Omada Controller and Basic Site of the Omada Pro Controller, [accountingServerIp] should be a valid IP address.
+	// Radius Accounting Server IP. [accountingServerIp] should be a valid IP or domain address.
 	AccountingServerIp string `json:"accountingServerIp"`
 	// Radius Accounting port. AccountingServerPort should be within the range of 1-65535
 	AccountingServerPort int32 `json:"accountingServerPort"`

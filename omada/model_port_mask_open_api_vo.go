@@ -19,7 +19,7 @@ import (
 // checks if the PortMaskOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortMaskOpenApiVO{}
 
-// PortMaskOpenApiVO Port mask list. [portType] value of 1 is required
+// PortMaskOpenApiVO struct for PortMaskOpenApiVO
 type PortMaskOpenApiVO struct {
 	// Port mask should be 4 hex number(0-9, A-F), e.g. 0000 or FFFF
 	Mask string `json:"mask"`

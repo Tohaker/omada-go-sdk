@@ -21,9 +21,11 @@ var _ MappedNullable = &CreateCallBlockingProfileEntity{}
 
 // CreateCallBlockingProfileEntity struct for CreateCallBlockingProfileEntity
 type CreateCallBlockingProfileEntity struct {
+	// Incoming calls blocking rules. Rules are valid if and only if parameter [incomingCallsBlockingEnable] equals true.
 	IncomingCallsBlocking *IncomingCallsBlockingVO `json:"incomingCallsBlocking,omitempty"`
 	// Enable incoming calls blocking or not. The default value is false.
 	IncomingCallsBlockingEnable *bool `json:"incomingCallsBlockingEnable,omitempty"`
+	// Outgoing calls blocking rules. Rules are valid if and only if parameter [outgoingCallsBlockingEnable] equals true.
 	OutgoingCallsBlocking *OutgoingCallsBlockingVO `json:"outgoingCallsBlocking,omitempty"`
 	// Enable outgoing calls blocking or not. The default value is false.
 	OutgoingCallsBlockingEnable *bool `json:"outgoingCallsBlockingEnable,omitempty"`

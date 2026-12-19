@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientsCount** | Pointer to **int32** |  | [optional] 
-**HealthScore** | Pointer to **int32** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Rssi** | Pointer to **int32** |  | [optional] 
-**SignalLevel** | Pointer to **int32** |  | [optional] 
-**Traffic** | Pointer to **int64** |  | [optional] 
-**TrafficPercent** | Pointer to **int32** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
+**ClientsCount** | Pointer to **int32** | Number of clients connected to this EAP. | [optional] 
+**HealthScore** | Pointer to **int32** | EAP health score. | [optional] 
+**Mac** | Pointer to **string** | EAP MAC address, returned in the MAC display format configured for the system. | [optional] 
+**Model** | Pointer to **string** | EAP device model. | [optional] 
+**ModelVersion** | Pointer to **string** | EAP model version. | [optional] 
+**Name** | Pointer to **string** | EAP name. | [optional] 
+**Rssi** | Pointer to **int32** | EAP wireless received signal strength RSSI, in dBm. | [optional] 
+**SignalLevel** | Pointer to **int32** | EAP wireless signal level. | [optional] 
+**Traffic** | Pointer to **int64** | Total traffic of EAP clients, in bytes. | [optional] 
+**TrafficPercent** | Pointer to **int32** | Percentage of EAP client traffic among total traffic. | [optional] 
+**Type** | Pointer to **string** | EAP device type. | [optional] 
 
 ## Methods
 

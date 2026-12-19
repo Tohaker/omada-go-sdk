@@ -23,7 +23,7 @@ var _ MappedNullable = &SslVpnResourceGroup{}
 type SslVpnResourceGroup struct {
 	// ID of the SSL VPN resource group
 	Id *string `json:"id,omitempty"`
-	// Name of the SSL VPN resource group
+	// Name of the SSL VPN resource group. Required.
 	Name string `json:"name"`
 	// Resources list of the SSL VPN resource group
 	ResourcesList []SslVpnResourceBriefInfo `json:"resourcesList,omitempty"`

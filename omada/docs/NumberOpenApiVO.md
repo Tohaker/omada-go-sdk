@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TelephoneNumber** | Pointer to **string** | telephone number | [optional] 
-**TelephoneNumberId** | Pointer to **string** | telephone number id | [optional] 
+**Id** | Pointer to **string** | telephone number id | [optional] 
+**Number** | Pointer to **string** | telephone number | [optional] 
 
 ## Methods
 
@@ -26,55 +26,55 @@ NewNumberOpenApiVOWithDefaults instantiates a new NumberOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetTelephoneNumber
+### GetId
 
-`func (o *NumberOpenApiVO) GetTelephoneNumber() string`
+`func (o *NumberOpenApiVO) GetId() string`
 
-GetTelephoneNumber returns the TelephoneNumber field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetTelephoneNumberOk
+### GetIdOk
 
-`func (o *NumberOpenApiVO) GetTelephoneNumberOk() (*string, bool)`
+`func (o *NumberOpenApiVO) GetIdOk() (*string, bool)`
 
-GetTelephoneNumberOk returns a tuple with the TelephoneNumber field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTelephoneNumber
+### SetId
 
-`func (o *NumberOpenApiVO) SetTelephoneNumber(v string)`
+`func (o *NumberOpenApiVO) SetId(v string)`
 
-SetTelephoneNumber sets TelephoneNumber field to given value.
+SetId sets Id field to given value.
 
-### HasTelephoneNumber
+### HasId
 
-`func (o *NumberOpenApiVO) HasTelephoneNumber() bool`
+`func (o *NumberOpenApiVO) HasId() bool`
 
-HasTelephoneNumber returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
-### GetTelephoneNumberId
+### GetNumber
 
-`func (o *NumberOpenApiVO) GetTelephoneNumberId() string`
+`func (o *NumberOpenApiVO) GetNumber() string`
 
-GetTelephoneNumberId returns the TelephoneNumberId field if non-nil, zero value otherwise.
+GetNumber returns the Number field if non-nil, zero value otherwise.
 
-### GetTelephoneNumberIdOk
+### GetNumberOk
 
-`func (o *NumberOpenApiVO) GetTelephoneNumberIdOk() (*string, bool)`
+`func (o *NumberOpenApiVO) GetNumberOk() (*string, bool)`
 
-GetTelephoneNumberIdOk returns a tuple with the TelephoneNumberId field if it's non-nil, zero value otherwise
+GetNumberOk returns a tuple with the Number field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTelephoneNumberId
+### SetNumber
 
-`func (o *NumberOpenApiVO) SetTelephoneNumberId(v string)`
+`func (o *NumberOpenApiVO) SetNumber(v string)`
 
-SetTelephoneNumberId sets TelephoneNumberId field to given value.
+SetNumber sets Number field to given value.
 
-### HasTelephoneNumberId
+### HasNumber
 
-`func (o *NumberOpenApiVO) HasTelephoneNumberId() bool`
+`func (o *NumberOpenApiVO) HasNumber() bool`
 
-HasTelephoneNumberId returns a boolean if a field has been set.
+HasNumber returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]DhcpUserVO**](DhcpUserVO.md) |  | [optional] 
-**NetNameToIdMap** | Pointer to **map[string]string** | Mapping between lan network name and lan network ID | [optional] 
+**Data** | Pointer to [**[]DhcpUserVO**](DhcpUserVO.md) | Items on the current page. | [optional] 
+**NetNameToIdMap** | Pointer to **map[string]string** | Mapping between LAN network name and LAN network ID. The map key is the LAN network name, and the map value is the LAN network ID. | [optional] 
 **SelectedNum** | Pointer to **int64** | The number of DHCP users that cannot be selected when adding from the user list in DHCP reservation. | [optional] 
-**ServerNameToMacMap** | Pointer to **map[string][]string** | Mapping between server name and macs | [optional] 
-**ServerNameToStackIdMap** | Pointer to **map[string][]string** | Mapping between server name and stack IDs | [optional] 
+**ServerNameToMacMap** | Pointer to **map[string][]string** | Mapping between server name and MAC addresses. The map key is the server name, and the map value is the list of MAC addresses. | [optional] 
+**ServerNameToStackIdMap** | Pointer to **map[string][]string** | Mapping between server name and stack IDs. The map key is the server name, and the map value is the list of stack IDs. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

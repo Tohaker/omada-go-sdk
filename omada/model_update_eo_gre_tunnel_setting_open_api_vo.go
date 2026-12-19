@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateEoGreTunnelSettingOpenApiVO{}
 
 // UpdateEoGreTunnelSettingOpenApiVO struct for UpdateEoGreTunnelSettingOpenApiVO
 type UpdateEoGreTunnelSettingOpenApiVO struct {
-	// EoGRE Tunnel global config status; True: enable, false: disable.
+	// EoGRE Tunnel global config status; true: enable, false: disable. Required.
 	GreEnable bool `json:"greEnable"`
 	// EoGRE Tunnel keep interval config(Unit: Seconds); It should be within the range of 10–600.
 	Interval *int32 `json:"interval,omitempty"`
@@ -31,7 +31,7 @@ type UpdateEoGreTunnelSettingOpenApiVO struct {
 	PrimaryAddress *string `json:"primaryAddress,omitempty"`
 	// EoGRE Tunnel secondary gateway IP address config
 	SecondaryAddress *string `json:"secondaryAddress,omitempty"`
-	// Maximum Transmission Unit. The value of parameter [tunnelMtu] should be between [850, 1500].
+	// Maximum Transmission Unit. The value of parameter [tunnelMtu] should be between [850, 1500]. Required.
 	TunnelMtu int32 `json:"tunnelMtu"`
 }
 

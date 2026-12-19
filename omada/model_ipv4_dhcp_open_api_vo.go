@@ -19,8 +19,9 @@ import (
 // checks if the Ipv4DhcpOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4DhcpOpenApiVO{}
 
-// Ipv4DhcpOpenApiVO It is required when [protoType] is 1.
+// Ipv4DhcpOpenApiVO struct for Ipv4DhcpOpenApiVO
 type Ipv4DhcpOpenApiVO struct {
+	// The list of DHCP options.
 	DhcpOptions []WanDhcpOptionOpenApiVO `json:"dhcpOptions,omitempty"`
 	// Host name
 	Hostname *string `json:"hostname,omitempty"`
@@ -32,6 +33,7 @@ type Ipv4DhcpOpenApiVO struct {
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 	// Unicast DHCP
 	UnicastDhcp *bool `json:"unicastDhcp,omitempty"`
+	// The list of multiple WAN IP addresses.
 	WanMultipleIps []WanMultipleIpOpenApiVO `json:"wanMultipleIps,omitempty"`
 }
 

@@ -19,7 +19,7 @@ import (
 // checks if the OswStormCtrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStormCtrlVO{}
 
-// OswStormCtrlVO Storm Control
+// OswStormCtrlVO struct for OswStormCtrlVO
 type OswStormCtrlVO struct {
 	// Action should be a value as follows: 0: drop; 1: shutdown
 	Action int32 `json:"action"`
@@ -27,6 +27,7 @@ type OswStormCtrlVO struct {
 	Broadcast *int32 `json:"broadcast,omitempty"`
 	// Indicates whether broadcast is enabled
 	BroadcastEnable bool `json:"broadcastEnable"`
+	// The maximum rate limits for Broadcast/Multicast/Unknown Unicast.
 	LimitRange *OswStormCtrlLimitRangeVO `json:"limitRange,omitempty"`
 	// Multicast
 	Multicast *int32 `json:"multicast,omitempty"`
@@ -34,7 +35,7 @@ type OswStormCtrlVO struct {
 	MulticastEnable bool `json:"multicastEnable"`
 	// RateMode should be a value as follows: 0: ratio; 1: kbps
 	RateMode *int32 `json:"rateMode,omitempty"`
-	// Recover Time
+	// Recover Time. Unit: second. Required when action is 1 (shutdown).
 	RecoverTime *int32 `json:"recoverTime,omitempty"`
 	// Unknown Unicast
 	UnknownUnicast *int32 `json:"unknownUnicast,omitempty"`

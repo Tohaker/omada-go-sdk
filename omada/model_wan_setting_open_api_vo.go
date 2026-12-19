@@ -20,7 +20,7 @@ var _ MappedNullable = &WanSettingOpenApiVO{}
 // WanSettingOpenApiVO struct for WanSettingOpenApiVO
 type WanSettingOpenApiVO struct {
 	// USB lte ports config
-	UsbPortsConfig []UsbLteSettingOpenApiVO `json:"UsbPortsConfig,omitempty"`
+	UsbPortsConfig []UsbLteSettingOpenApiVO `json:"usbPortsConfig,omitempty"`
 	// WAN ports config
 	WanPortsConfig []WanPortSettingOpenApiVO `json:"wanPortsConfig,omitempty"`
 }
@@ -117,7 +117,7 @@ func (o WanSettingOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o WanSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.UsbPortsConfig) {
-		toSerialize["UsbPortsConfig"] = o.UsbPortsConfig
+		toSerialize["usbPortsConfig"] = o.UsbPortsConfig
 	}
 	if !IsNil(o.WanPortsConfig) {
 		toSerialize["wanPortsConfig"] = o.WanPortsConfig

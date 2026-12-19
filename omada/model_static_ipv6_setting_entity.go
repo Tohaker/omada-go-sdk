@@ -19,7 +19,7 @@ import (
 // checks if the StaticIpv6SettingEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StaticIpv6SettingEntity{}
 
-// StaticIpv6SettingEntity Static Ipv6 Setting
+// StaticIpv6SettingEntity struct for StaticIpv6SettingEntity
 type StaticIpv6SettingEntity struct {
 	// default gateway, only for static mode
 	DefaultGate *string `json:"defaultGate,omitempty"`

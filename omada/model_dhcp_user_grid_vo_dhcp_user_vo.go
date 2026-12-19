@@ -23,14 +23,15 @@ type DhcpUserGridVODhcpUserVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []DhcpUserVO `json:"data,omitempty"`
-	// Mapping between lan network name and lan network ID
+	// Mapping between LAN network name and LAN network ID. The map key is the LAN network name, and the map value is the LAN network ID.
 	NetNameToIdMap *map[string]string `json:"netNameToIdMap,omitempty"`
 	// The number of DHCP users that cannot be selected when adding from the user list in DHCP reservation.
 	SelectedNum *int64 `json:"selectedNum,omitempty"`
-	// Mapping between server name and macs
+	// Mapping between server name and MAC addresses. The map key is the server name, and the map value is the list of MAC addresses.
 	ServerNameToMacMap *map[string][]string `json:"serverNameToMacMap,omitempty"`
-	// Mapping between server name and stack IDs
+	// Mapping between server name and stack IDs. The map key is the server name, and the map value is the list of stack IDs.
 	ServerNameToStackIdMap *map[string][]string `json:"serverNameToStackIdMap,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

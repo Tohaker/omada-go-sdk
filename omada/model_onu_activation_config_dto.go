@@ -21,11 +21,11 @@ var _ MappedNullable = &OnuActivationConfigDTO{}
 
 // OnuActivationConfigDTO struct for OnuActivationConfigDTO
 type OnuActivationConfigDTO struct {
-	// Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH
+	// Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH.
 	AuthenticationMethod string `json:"authenticationMethod"`
 	// Display the configured port description.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed.
 	Description *string `json:"description,omitempty"`
-	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON 
+	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON.
 	DiscoveryMode *string `json:"discoveryMode,omitempty"`
 	// Entry identifier list
 	Keys []string `json:"keys"`

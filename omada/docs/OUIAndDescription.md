@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | The description of OUI should contain 1 to 128 characters., could be empty | [optional] 
 **Oui** | **string** | Organizationally unique identifier, should be upper MAC | 
+**OuiType** | Pointer to **int32** | The Length of oui | [optional] 
 
 ## Methods
 
@@ -70,6 +71,31 @@ and a boolean to check if the value has been set.
 
 SetOui sets Oui field to given value.
 
+
+### GetOuiType
+
+`func (o *OUIAndDescription) GetOuiType() int32`
+
+GetOuiType returns the OuiType field if non-nil, zero value otherwise.
+
+### GetOuiTypeOk
+
+`func (o *OUIAndDescription) GetOuiTypeOk() (*int32, bool)`
+
+GetOuiTypeOk returns a tuple with the OuiType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOuiType
+
+`func (o *OUIAndDescription) SetOuiType(v int32)`
+
+SetOuiType sets OuiType field to given value.
+
+### HasOuiType
+
+`func (o *OUIAndDescription) HasOuiType() bool`
+
+HasOuiType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]ModelLatestFwInfo**](ModelLatestFwInfo.md) |  | [optional] 
-**FwNum** | Pointer to **map[string]int32** | The firmware quantity map for each channel: The key is channel: (0: stable; 1: Release Candidate(RC); 2: Beta), The Value is the quantity | [optional] 
+**Data** | Pointer to [**[]ModelLatestFwInfo**](ModelLatestFwInfo.md) | Items on the current page. | [optional] 
+**FwNum** | Pointer to **map[string]int32** | The firmware quantity for each channel. The map key is the channel type (0: stable; 1: Release Candidate; 2: Beta), and the map value is the quantity. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

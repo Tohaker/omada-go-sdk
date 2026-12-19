@@ -17,12 +17,13 @@ import (
 // checks if the DstDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DstDTO{}
 
-// DstDTO Daylight Saving Time config of the site
+// DstDTO struct for DstDTO
 type DstDTO struct {
-	// DST config status; If false, other parameters are not required.
+	// DST config status; If false, other parameters are not required. true: enabled; false: disabled.
 	Enable *bool `json:"enable,omitempty"`
+	// DST end time config
 	End *DstTimeDTO `json:"end,omitempty"`
-	// The timeStamp of the DST available end time
+	// The timeStamp of the DST available end time. Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// The timeStamp of the DST end time of the last year(Unit: ms)
 	LastEnd *int64 `json:"lastEnd,omitempty"`
@@ -36,10 +37,11 @@ type DstDTO struct {
 	NextStart *int64 `json:"nextStart,omitempty"`
 	// DST offset config(Unit: ms); It should be a value as follows: [1800000, 3600000, 5400000, 7200000].
 	Offset *int64 `json:"offset,omitempty"`
+	// DST start time config
 	Start *DstTimeDTO `json:"start,omitempty"`
-	// The timeStamp of the DST available start time
+	// The timeStamp of the DST available start time. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
-	// DST available status
+	// DST available status. true: available; false: unavailable.
 	Status *bool `json:"status,omitempty"`
 	// Timezone of the site
 	TimeZone *string `json:"timeZone,omitempty"`

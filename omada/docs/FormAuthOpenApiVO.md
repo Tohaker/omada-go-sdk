@@ -5,14 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AnswerNum** | Pointer to **int64** | The number of form&#39;s answers. | [optional] 
-**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) |  | [optional] 
+**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) | Authentication timeout time. Display when enabled, otherwise no display. | [optional] 
 **CardList** | Pointer to [**[]FormAuthCardOpenApiVO**](FormAuthCardOpenApiVO.md) | Form card list. | [optional] 
-**CreateTime** | Pointer to **int64** | Created time of the form. | [optional] 
+**CreateTime** | Pointer to **int64** | Created time of the form. unit: millisecond | [optional] 
 **Id** | Pointer to **string** | Auth form ID | [optional] 
 **IsPublished** | Pointer to **bool** | Whether to publish. | [optional] 
 **Name** | Pointer to **string** | Form name (display for the controller user). It should contain 1-2000 characters. | [optional] 
 **Note** | Pointer to **string** | Note should contain 1-2000 characters. | [optional] 
-**Portals** | Pointer to **[]string** | Portal names corresponding to the bound portal. | [optional] 
+**PortalNames** | Pointer to **[]string** | Portal names corresponding to the bound portal. | [optional] 
+**Portals** | Pointer to **[]string** | Portal ids corresponding to the bound portal. | [optional] 
 **Title** | Pointer to **string** | Form title (display for the authentication user). It should contain 1-2000 characters. | [optional] 
 
 ## Methods
@@ -233,6 +234,31 @@ SetNote sets Note field to given value.
 `func (o *FormAuthOpenApiVO) HasNote() bool`
 
 HasNote returns a boolean if a field has been set.
+
+### GetPortalNames
+
+`func (o *FormAuthOpenApiVO) GetPortalNames() []string`
+
+GetPortalNames returns the PortalNames field if non-nil, zero value otherwise.
+
+### GetPortalNamesOk
+
+`func (o *FormAuthOpenApiVO) GetPortalNamesOk() (*[]string, bool)`
+
+GetPortalNamesOk returns a tuple with the PortalNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortalNames
+
+`func (o *FormAuthOpenApiVO) SetPortalNames(v []string)`
+
+SetPortalNames sets PortalNames field to given value.
+
+### HasPortalNames
+
+`func (o *FormAuthOpenApiVO) HasPortalNames() bool`
+
+HasPortalNames returns a boolean if a field has been set.
 
 ### GetPortals
 

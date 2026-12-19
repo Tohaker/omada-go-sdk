@@ -17,7 +17,7 @@ import (
 // checks if the PortalSsidOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortalSsidOpenApiVO{}
 
-// PortalSsidOpenApiVO SSID list of WLAN
+// PortalSsidOpenApiVO struct for PortalSsidOpenApiVO
 type PortalSsidOpenApiVO struct {
 	// SSID ID
 	Id *string `json:"id,omitempty"`

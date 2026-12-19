@@ -38,7 +38,7 @@ type EditVoucherGroupPatternOpenApiVO struct {
 	// SSID list on the pattern of the voucher
 	SsidList []string `json:"ssidList,omitempty"`
 	// Whether to print SSIDs and networks on the pattern of the voucher
-	SsidNetworkenable *bool `json:"ssidNetworkenable,omitempty"`
+	SsidNetworkEnable *bool `json:"ssidNetworkEnable,omitempty"`
 	// Voucher title
 	Title *string `json:"title,omitempty"`
 	// Voucher title size. It should be within the range of 12-18
@@ -350,36 +350,36 @@ func (o *EditVoucherGroupPatternOpenApiVO) SetSsidList(v []string) {
 	o.SsidList = v
 }
 
-// GetSsidNetworkenable returns the SsidNetworkenable field value if set, zero value otherwise.
-func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkenable() bool {
-	if o == nil || IsNil(o.SsidNetworkenable) {
+// GetSsidNetworkEnable returns the SsidNetworkEnable field value if set, zero value otherwise.
+func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkEnable() bool {
+	if o == nil || IsNil(o.SsidNetworkEnable) {
 		var ret bool
 		return ret
 	}
-	return *o.SsidNetworkenable
+	return *o.SsidNetworkEnable
 }
 
-// GetSsidNetworkenableOk returns a tuple with the SsidNetworkenable field value if set, nil otherwise
+// GetSsidNetworkEnableOk returns a tuple with the SsidNetworkEnable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkenableOk() (*bool, bool) {
-	if o == nil || IsNil(o.SsidNetworkenable) {
+func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SsidNetworkEnable) {
 		return nil, false
 	}
-	return o.SsidNetworkenable, true
+	return o.SsidNetworkEnable, true
 }
 
-// HasSsidNetworkenable returns a boolean if a field has been set.
-func (o *EditVoucherGroupPatternOpenApiVO) HasSsidNetworkenable() bool {
-	if o != nil && !IsNil(o.SsidNetworkenable) {
+// HasSsidNetworkEnable returns a boolean if a field has been set.
+func (o *EditVoucherGroupPatternOpenApiVO) HasSsidNetworkEnable() bool {
+	if o != nil && !IsNil(o.SsidNetworkEnable) {
 		return true
 	}
 
 	return false
 }
 
-// SetSsidNetworkenable gets a reference to the given bool and assigns it to the SsidNetworkenable field.
-func (o *EditVoucherGroupPatternOpenApiVO) SetSsidNetworkenable(v bool) {
-	o.SsidNetworkenable = &v
+// SetSsidNetworkEnable gets a reference to the given bool and assigns it to the SsidNetworkEnable field.
+func (o *EditVoucherGroupPatternOpenApiVO) SetSsidNetworkEnable(v bool) {
+	o.SsidNetworkEnable = &v
 }
 
 // GetTitle returns the Title field value if set, zero value otherwise.
@@ -483,8 +483,8 @@ func (o EditVoucherGroupPatternOpenApiVO) ToMap() (map[string]interface{}, error
 	if !IsNil(o.SsidList) {
 		toSerialize["ssidList"] = o.SsidList
 	}
-	if !IsNil(o.SsidNetworkenable) {
-		toSerialize["ssidNetworkenable"] = o.SsidNetworkenable
+	if !IsNil(o.SsidNetworkEnable) {
+		toSerialize["ssidNetworkEnable"] = o.SsidNetworkEnable
 	}
 	if !IsNil(o.Title) {
 		toSerialize["title"] = o.Title

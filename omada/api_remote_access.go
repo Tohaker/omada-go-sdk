@@ -25,152 +25,329 @@ type RemoteAccessAPI interface {
 	/*
 	AddTunnel Create new remote access tunnel
 
-	Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return RemoteAccessAPIAddTunnelRequest
+
+	Deprecated
 	*/
 	AddTunnel(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIAddTunnelRequest
 
 	// AddTunnelExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	AddTunnelExecute(r RemoteAccessAPIAddTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateTunnels Create new remote access tunnel
+
+	Create new remote access tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return RemoteAccessAPICreateTunnelsRequest
+	*/
+	CreateTunnels(ctx context.Context, omadacId string, siteId string) RemoteAccessAPICreateTunnelsRequest
+
+	// CreateTunnelsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateTunnelsExecute(r RemoteAccessAPICreateTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteTunnel Delete remote access tunnel information
 
-	Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param tunnelId Remote access tunnel ID
 	@return RemoteAccessAPIDeleteTunnelRequest
+
+	Deprecated
 	*/
 	DeleteTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIDeleteTunnelRequest
 
 	// DeleteTunnelExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteTunnelExecute(r RemoteAccessAPIDeleteTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteTunnels Delete remote access tunnel information
+
+	Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tunnelId Remote access tunnel ID
+	@return RemoteAccessAPIDeleteTunnelsRequest
+	*/
+	DeleteTunnels(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIDeleteTunnelsRequest
+
+	// DeleteTunnelsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteTunnelsExecute(r RemoteAccessAPIDeleteTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditTunnel Modify remote access tunnel information
 
-	Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param tunnelId Remote access tunnel ID
 	@return RemoteAccessAPIEditTunnelRequest
+
+	Deprecated
 	*/
 	EditTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIEditTunnelRequest
 
 	// EditTunnelExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	EditTunnelExecute(r RemoteAccessAPIEditTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetDeviceTunnel Get single device tunnel
+
+	Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param localMac Mac of the local target device
+	@return RemoteAccessAPIGetDeviceTunnelRequest
+	*/
+	GetDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string) RemoteAccessAPIGetDeviceTunnelRequest
+
+	// GetDeviceTunnelExecute executes the request
+	//  @return OperationResponseNatTraversalTunnelVO
+	GetDeviceTunnelExecute(r RemoteAccessAPIGetDeviceTunnelRequest) (*OperationResponseNatTraversalTunnelVO, *http.Response, error)
+
+	/*
+	GetEwebInfo Get tunnel eweb info
+
+	Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tunnelId Remote access tunnel ID
+	@return RemoteAccessAPIGetEwebInfoRequest
+	*/
+	GetEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetEwebInfoRequest
+
+	// GetEwebInfoExecute executes the request
+	//  @return OperationResponseNatTraversalEwebInfoVO
+	GetEwebInfoExecute(r RemoteAccessAPIGetEwebInfoRequest) (*OperationResponseNatTraversalEwebInfoVO, *http.Response, error)
 
 	/*
 	GetSingleDeviceTunnel Get single device tunnel
 
-	Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param localMac Mac of the local target device
 	@return RemoteAccessAPIGetSingleDeviceTunnelRequest
+
+	Deprecated
 	*/
 	GetSingleDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string) RemoteAccessAPIGetSingleDeviceTunnelRequest
 
 	// GetSingleDeviceTunnelExecute executes the request
 	//  @return OperationResponseNatTraversalTunnelVO
+	// Deprecated
 	GetSingleDeviceTunnelExecute(r RemoteAccessAPIGetSingleDeviceTunnelRequest) (*OperationResponseNatTraversalTunnelVO, *http.Response, error)
 
 	/*
 	GetTunnel Get remote access tunnel
 
-	Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+	Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return RemoteAccessAPIGetTunnelRequest
+
+	Deprecated
 	*/
 	GetTunnel(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelRequest
 
 	// GetTunnelExecute executes the request
 	//  @return OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO
+	// Deprecated
 	GetTunnelExecute(r RemoteAccessAPIGetTunnelRequest) (*OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO, *http.Response, error)
 
 	/*
 	GetTunnelStatus Get remote access tunnel's status
 
-	Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param tunnelId Remote access tunnel ID
 	@return RemoteAccessAPIGetTunnelStatusRequest
+
+	Deprecated
 	*/
 	GetTunnelStatus(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelStatusRequest
 
 	// GetTunnelStatusExecute executes the request
 	//  @return OperationResponseNatTraversalSingleTunnelStatusVO
+	// Deprecated
 	GetTunnelStatusExecute(r RemoteAccessAPIGetTunnelStatusRequest) (*OperationResponseNatTraversalSingleTunnelStatusVO, *http.Response, error)
+
+	/*
+	GetTunnelStatusNew Get remote access tunnel's status
+
+	Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tunnelId Remote access tunnel ID
+	@return RemoteAccessAPIGetTunnelStatusNewRequest
+	*/
+	GetTunnelStatusNew(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelStatusNewRequest
+
+	// GetTunnelStatusNewExecute executes the request
+	//  @return OperationResponseNatTraversalSingleTunnelStatusVO
+	GetTunnelStatusNewExecute(r RemoteAccessAPIGetTunnelStatusNewRequest) (*OperationResponseNatTraversalSingleTunnelStatusVO, *http.Response, error)
+
+	/*
+	GetTunnels Get remote access tunnel
+
+	Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return RemoteAccessAPIGetTunnelsRequest
+	*/
+	GetTunnels(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsRequest
+
+	// GetTunnelsExecute executes the request
+	//  @return OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO
+	GetTunnelsExecute(r RemoteAccessAPIGetTunnelsRequest) (*OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO, *http.Response, error)
 
 	/*
 	GetTunnelsEwebInfo Get tunnel eweb info
 
-	Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+	Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param tunnelId Remote access tunnel ID
 	@return RemoteAccessAPIGetTunnelsEwebInfoRequest
+
+	Deprecated
 	*/
 	GetTunnelsEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelsEwebInfoRequest
 
 	// GetTunnelsEwebInfoExecute executes the request
 	//  @return OperationResponseNatTraversalEwebInfoVO
+	// Deprecated
 	GetTunnelsEwebInfoExecute(r RemoteAccessAPIGetTunnelsEwebInfoRequest) (*OperationResponseNatTraversalEwebInfoVO, *http.Response, error)
 
 	/*
 	GetTunnelsStatus Get all remote access tunnel's status
 
-	Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+	Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return RemoteAccessAPIGetTunnelsStatusRequest
+
+	Deprecated
 	*/
 	GetTunnelsStatus(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsStatusRequest
 
 	// GetTunnelsStatusExecute executes the request
 	//  @return OperationResponseNatTraversalTunnelsStatusVO
+	// Deprecated
 	GetTunnelsStatusExecute(r RemoteAccessAPIGetTunnelsStatusRequest) (*OperationResponseNatTraversalTunnelsStatusVO, *http.Response, error)
+
+	/*
+	GetTunnelsStatusNew Get all remote access tunnel's status
+
+	Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return RemoteAccessAPIGetTunnelsStatusNewRequest
+	*/
+	GetTunnelsStatusNew(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsStatusNewRequest
+
+	// GetTunnelsStatusNewExecute executes the request
+	//  @return OperationResponseNatTraversalTunnelsStatusVO
+	GetTunnelsStatusNewExecute(r RemoteAccessAPIGetTunnelsStatusNewRequest) (*OperationResponseNatTraversalTunnelsStatusVO, *http.Response, error)
 
 	/*
 	ModifyTunnel Enable/Disable remote access tunnel
 
-	Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+	Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param tunnelId Remote access tunnel ID
 	@return RemoteAccessAPIModifyTunnelRequest
+
+	Deprecated
 	*/
 	ModifyTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelRequest
 
 	// ModifyTunnelExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyTunnelExecute(r RemoteAccessAPIModifyTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyTunnelStatusNew Enable/Disable remote access tunnel
+
+	Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tunnelId Remote access tunnel ID
+	@return RemoteAccessAPIModifyTunnelStatusNewRequest
+	*/
+	ModifyTunnelStatusNew(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelStatusNewRequest
+
+	// ModifyTunnelStatusNewExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyTunnelStatusNewExecute(r RemoteAccessAPIModifyTunnelStatusNewRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyTunnels Modify remote access tunnel information
+
+	Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tunnelId Remote access tunnel ID
+	@return RemoteAccessAPIModifyTunnelsRequest
+	*/
+	ModifyTunnels(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelsRequest
+
+	// ModifyTunnelsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyTunnelsExecute(r RemoteAccessAPIModifyTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // RemoteAccessAPIService RemoteAccessAPI service
@@ -196,12 +373,14 @@ func (r RemoteAccessAPIAddTunnelRequest) Execute() (*OperationResponseWithoutRes
 /*
 AddTunnel Create new remote access tunnel
 
-Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+Create new remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return RemoteAccessAPIAddTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) AddTunnel(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIAddTunnelRequest {
 	return RemoteAccessAPIAddTunnelRequest{
@@ -214,6 +393,7 @@ func (a *RemoteAccessAPIService) AddTunnel(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *RemoteAccessAPIService) AddTunnelExecute(r RemoteAccessAPIAddTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -228,6 +408,138 @@ func (a *RemoteAccessAPIService) AddTunnelExecute(r RemoteAccessAPIAddTunnelRequ
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.natTraversalTunnelOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("natTraversalTunnelOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.natTraversalTunnelOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPICreateTunnelsRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	natTraversalTunnelOpenApiVO *NatTraversalTunnelOpenApiVO
+}
+
+func (r RemoteAccessAPICreateTunnelsRequest) NatTraversalTunnelOpenApiVO(natTraversalTunnelOpenApiVO NatTraversalTunnelOpenApiVO) RemoteAccessAPICreateTunnelsRequest {
+	r.natTraversalTunnelOpenApiVO = &natTraversalTunnelOpenApiVO
+	return r
+}
+
+func (r RemoteAccessAPICreateTunnelsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateTunnelsExecute(r)
+}
+
+/*
+CreateTunnels Create new remote access tunnel
+
+Create new remote access tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return RemoteAccessAPICreateTunnelsRequest
+*/
+func (a *RemoteAccessAPIService) CreateTunnels(ctx context.Context, omadacId string, siteId string) RemoteAccessAPICreateTunnelsRequest {
+	return RemoteAccessAPICreateTunnelsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *RemoteAccessAPIService) CreateTunnelsExecute(r RemoteAccessAPICreateTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.CreateTunnels")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -323,13 +635,15 @@ func (r RemoteAccessAPIDeleteTunnelRequest) Execute() (*OperationResponseWithout
 /*
 DeleteTunnel Delete remote access tunnel information
 
-Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param tunnelId Remote access tunnel ID
  @return RemoteAccessAPIDeleteTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) DeleteTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIDeleteTunnelRequest {
 	return RemoteAccessAPIDeleteTunnelRequest{
@@ -343,6 +657,7 @@ func (a *RemoteAccessAPIService) DeleteTunnel(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *RemoteAccessAPIService) DeleteTunnelExecute(r RemoteAccessAPIDeleteTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -357,6 +672,131 @@ func (a *RemoteAccessAPIService) DeleteTunnelExecute(r RemoteAccessAPIDeleteTunn
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/{tunnelId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIDeleteTunnelsRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	tunnelId string
+}
+
+func (r RemoteAccessAPIDeleteTunnelsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteTunnelsExecute(r)
+}
+
+/*
+DeleteTunnels Delete remote access tunnel information
+
+Delete new remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tunnelId Remote access tunnel ID
+ @return RemoteAccessAPIDeleteTunnelsRequest
+*/
+func (a *RemoteAccessAPIService) DeleteTunnels(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIDeleteTunnelsRequest {
+	return RemoteAccessAPIDeleteTunnelsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tunnelId: tunnelId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *RemoteAccessAPIService) DeleteTunnelsExecute(r RemoteAccessAPIDeleteTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.DeleteTunnels")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/{tunnelId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
@@ -454,13 +894,15 @@ func (r RemoteAccessAPIEditTunnelRequest) Execute() (*OperationResponseWithoutRe
 /*
 EditTunnel Modify remote access tunnel information
 
-Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param tunnelId Remote access tunnel ID
  @return RemoteAccessAPIEditTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) EditTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIEditTunnelRequest {
 	return RemoteAccessAPIEditTunnelRequest{
@@ -474,6 +916,7 @@ func (a *RemoteAccessAPIService) EditTunnel(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *RemoteAccessAPIService) EditTunnelExecute(r RemoteAccessAPIEditTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -569,6 +1012,256 @@ func (a *RemoteAccessAPIService) EditTunnelExecute(r RemoteAccessAPIEditTunnelRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type RemoteAccessAPIGetDeviceTunnelRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	localMac string
+}
+
+func (r RemoteAccessAPIGetDeviceTunnelRequest) Execute() (*OperationResponseNatTraversalTunnelVO, *http.Response, error) {
+	return r.ApiService.GetDeviceTunnelExecute(r)
+}
+
+/*
+GetDeviceTunnel Get single device tunnel
+
+Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param localMac Mac of the local target device
+ @return RemoteAccessAPIGetDeviceTunnelRequest
+*/
+func (a *RemoteAccessAPIService) GetDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string) RemoteAccessAPIGetDeviceTunnelRequest {
+	return RemoteAccessAPIGetDeviceTunnelRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		localMac: localMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNatTraversalTunnelVO
+func (a *RemoteAccessAPIService) GetDeviceTunnelExecute(r RemoteAccessAPIGetDeviceTunnelRequest) (*OperationResponseNatTraversalTunnelVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNatTraversalTunnelVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.GetDeviceTunnel")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/device-tunnel/{localMac}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"localMac"+"}", url.PathEscape(parameterValueToString(r.localMac, "localMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIGetEwebInfoRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	tunnelId string
+}
+
+func (r RemoteAccessAPIGetEwebInfoRequest) Execute() (*OperationResponseNatTraversalEwebInfoVO, *http.Response, error) {
+	return r.ApiService.GetEwebInfoExecute(r)
+}
+
+/*
+GetEwebInfo Get tunnel eweb info
+
+Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tunnelId Remote access tunnel ID
+ @return RemoteAccessAPIGetEwebInfoRequest
+*/
+func (a *RemoteAccessAPIService) GetEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetEwebInfoRequest {
+	return RemoteAccessAPIGetEwebInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tunnelId: tunnelId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNatTraversalEwebInfoVO
+func (a *RemoteAccessAPIService) GetEwebInfoExecute(r RemoteAccessAPIGetEwebInfoRequest) (*OperationResponseNatTraversalEwebInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNatTraversalEwebInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.GetEwebInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/{tunnelId}/eweb-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type RemoteAccessAPIGetSingleDeviceTunnelRequest struct {
 	ctx context.Context
 	ApiService RemoteAccessAPI
@@ -584,13 +1277,15 @@ func (r RemoteAccessAPIGetSingleDeviceTunnelRequest) Execute() (*OperationRespon
 /*
 GetSingleDeviceTunnel Get single device tunnel
 
-Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+Get single device tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param localMac Mac of the local target device
  @return RemoteAccessAPIGetSingleDeviceTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) GetSingleDeviceTunnel(ctx context.Context, omadacId string, siteId string, localMac string) RemoteAccessAPIGetSingleDeviceTunnelRequest {
 	return RemoteAccessAPIGetSingleDeviceTunnelRequest{
@@ -604,6 +1299,7 @@ func (a *RemoteAccessAPIService) GetSingleDeviceTunnel(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseNatTraversalTunnelVO
+// Deprecated
 func (a *RemoteAccessAPIService) GetSingleDeviceTunnelExecute(r RemoteAccessAPIGetSingleDeviceTunnelRequest) (*OperationResponseNatTraversalTunnelVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -697,19 +1393,19 @@ func (a *RemoteAccessAPIService) GetSingleDeviceTunnelExecute(r RemoteAccessAPIG
 type RemoteAccessAPIGetTunnelRequest struct {
 	ctx context.Context
 	ApiService RemoteAccessAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r RemoteAccessAPIGetTunnelRequest) Page(page int32) RemoteAccessAPIGetTunnelRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r RemoteAccessAPIGetTunnelRequest) PageSize(pageSize int32) RemoteAccessAPIGetTunnelRequest {
 	r.pageSize = &pageSize
 	return r
@@ -722,12 +1418,14 @@ func (r RemoteAccessAPIGetTunnelRequest) Execute() (*OperationResponseNatTravers
 /*
 GetTunnel Get remote access tunnel
 
-Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return RemoteAccessAPIGetTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) GetTunnel(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelRequest {
 	return RemoteAccessAPIGetTunnelRequest{
@@ -740,6 +1438,7 @@ func (a *RemoteAccessAPIService) GetTunnel(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO
+// Deprecated
 func (a *RemoteAccessAPIService) GetTunnelExecute(r RemoteAccessAPIGetTunnelRequest) (*OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -760,15 +1459,21 @@ func (a *RemoteAccessAPIService) GetTunnelExecute(r RemoteAccessAPIGetTunnelRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -852,13 +1557,15 @@ func (r RemoteAccessAPIGetTunnelStatusRequest) Execute() (*OperationResponseNatT
 /*
 GetTunnelStatus Get remote access tunnel's status
 
-Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param tunnelId Remote access tunnel ID
  @return RemoteAccessAPIGetTunnelStatusRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) GetTunnelStatus(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelStatusRequest {
 	return RemoteAccessAPIGetTunnelStatusRequest{
@@ -872,6 +1579,7 @@ func (a *RemoteAccessAPIService) GetTunnelStatus(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseNatTraversalSingleTunnelStatusVO
+// Deprecated
 func (a *RemoteAccessAPIService) GetTunnelStatusExecute(r RemoteAccessAPIGetTunnelStatusRequest) (*OperationResponseNatTraversalSingleTunnelStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -962,6 +1670,280 @@ func (a *RemoteAccessAPIService) GetTunnelStatusExecute(r RemoteAccessAPIGetTunn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type RemoteAccessAPIGetTunnelStatusNewRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	tunnelId string
+}
+
+func (r RemoteAccessAPIGetTunnelStatusNewRequest) Execute() (*OperationResponseNatTraversalSingleTunnelStatusVO, *http.Response, error) {
+	return r.ApiService.GetTunnelStatusNewExecute(r)
+}
+
+/*
+GetTunnelStatusNew Get remote access tunnel's status
+
+Get remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tunnelId Remote access tunnel ID
+ @return RemoteAccessAPIGetTunnelStatusNewRequest
+*/
+func (a *RemoteAccessAPIService) GetTunnelStatusNew(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelStatusNewRequest {
+	return RemoteAccessAPIGetTunnelStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tunnelId: tunnelId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNatTraversalSingleTunnelStatusVO
+func (a *RemoteAccessAPIService) GetTunnelStatusNewExecute(r RemoteAccessAPIGetTunnelStatusNewRequest) (*OperationResponseNatTraversalSingleTunnelStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNatTraversalSingleTunnelStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.GetTunnelStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/{tunnelId}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIGetTunnelsRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r RemoteAccessAPIGetTunnelsRequest) Page(page int32) RemoteAccessAPIGetTunnelsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r RemoteAccessAPIGetTunnelsRequest) PageSize(pageSize int32) RemoteAccessAPIGetTunnelsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r RemoteAccessAPIGetTunnelsRequest) Execute() (*OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO, *http.Response, error) {
+	return r.ApiService.GetTunnelsExecute(r)
+}
+
+/*
+GetTunnels Get remote access tunnel
+
+Get remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return RemoteAccessAPIGetTunnelsRequest
+*/
+func (a *RemoteAccessAPIService) GetTunnels(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsRequest {
+	return RemoteAccessAPIGetTunnelsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO
+func (a *RemoteAccessAPIService) GetTunnelsExecute(r RemoteAccessAPIGetTunnelsRequest) (*OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNatTraversalTunnelGridVONatTraversalTunnelVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.GetTunnels")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type RemoteAccessAPIGetTunnelsEwebInfoRequest struct {
 	ctx context.Context
 	ApiService RemoteAccessAPI
@@ -977,13 +1959,15 @@ func (r RemoteAccessAPIGetTunnelsEwebInfoRequest) Execute() (*OperationResponseN
 /*
 GetTunnelsEwebInfo Get tunnel eweb info
 
-Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only
+Get tunnel eweb info<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param tunnelId Remote access tunnel ID
  @return RemoteAccessAPIGetTunnelsEwebInfoRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) GetTunnelsEwebInfo(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIGetTunnelsEwebInfoRequest {
 	return RemoteAccessAPIGetTunnelsEwebInfoRequest{
@@ -997,6 +1981,7 @@ func (a *RemoteAccessAPIService) GetTunnelsEwebInfo(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseNatTraversalEwebInfoVO
+// Deprecated
 func (a *RemoteAccessAPIService) GetTunnelsEwebInfoExecute(r RemoteAccessAPIGetTunnelsEwebInfoRequest) (*OperationResponseNatTraversalEwebInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1101,12 +2086,14 @@ func (r RemoteAccessAPIGetTunnelsStatusRequest) Execute() (*OperationResponseNat
 /*
 GetTunnelsStatus Get all remote access tunnel's status
 
-Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/>Site Tools Manager View Only
+Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return RemoteAccessAPIGetTunnelsStatusRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) GetTunnelsStatus(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsStatusRequest {
 	return RemoteAccessAPIGetTunnelsStatusRequest{
@@ -1119,6 +2106,7 @@ func (a *RemoteAccessAPIService) GetTunnelsStatus(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseNatTraversalTunnelsStatusVO
+// Deprecated
 func (a *RemoteAccessAPIService) GetTunnelsStatusExecute(r RemoteAccessAPIGetTunnelsStatusRequest) (*OperationResponseNatTraversalTunnelsStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1133,6 +2121,127 @@ func (a *RemoteAccessAPIService) GetTunnelsStatusExecute(r RemoteAccessAPIGetTun
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remoteAccess/tunnel/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIGetTunnelsStatusNewRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+}
+
+func (r RemoteAccessAPIGetTunnelsStatusNewRequest) Execute() (*OperationResponseNatTraversalTunnelsStatusVO, *http.Response, error) {
+	return r.ApiService.GetTunnelsStatusNewExecute(r)
+}
+
+/*
+GetTunnelsStatusNew Get all remote access tunnel's status
+
+Get all remote access tunnel's status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/>Site Network Tools Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return RemoteAccessAPIGetTunnelsStatusNewRequest
+*/
+func (a *RemoteAccessAPIService) GetTunnelsStatusNew(ctx context.Context, omadacId string, siteId string) RemoteAccessAPIGetTunnelsStatusNewRequest {
+	return RemoteAccessAPIGetTunnelsStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNatTraversalTunnelsStatusVO
+func (a *RemoteAccessAPIService) GetTunnelsStatusNewExecute(r RemoteAccessAPIGetTunnelsStatusNewRequest) (*OperationResponseNatTraversalTunnelsStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNatTraversalTunnelsStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.GetTunnelsStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/status"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -1229,13 +2338,15 @@ func (r RemoteAccessAPIModifyTunnelRequest) Execute() (*OperationResponseWithout
 /*
 ModifyTunnel Enable/Disable remote access tunnel
 
-Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/>Site Tools Manager Modify
+Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param tunnelId Remote access tunnel ID
  @return RemoteAccessAPIModifyTunnelRequest
+
+Deprecated
 */
 func (a *RemoteAccessAPIService) ModifyTunnel(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelRequest {
 	return RemoteAccessAPIModifyTunnelRequest{
@@ -1249,6 +2360,7 @@ func (a *RemoteAccessAPIService) ModifyTunnel(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *RemoteAccessAPIService) ModifyTunnelExecute(r RemoteAccessAPIModifyTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -1293,6 +2405,278 @@ func (a *RemoteAccessAPIService) ModifyTunnelExecute(r RemoteAccessAPIModifyTunn
 	}
 	// body params
 	localVarPostBody = r.natTraversalTunnelOpenVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIModifyTunnelStatusNewRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	tunnelId string
+	natTraversalTunnelOpenVO *NatTraversalTunnelOpenVO
+}
+
+func (r RemoteAccessAPIModifyTunnelStatusNewRequest) NatTraversalTunnelOpenVO(natTraversalTunnelOpenVO NatTraversalTunnelOpenVO) RemoteAccessAPIModifyTunnelStatusNewRequest {
+	r.natTraversalTunnelOpenVO = &natTraversalTunnelOpenVO
+	return r
+}
+
+func (r RemoteAccessAPIModifyTunnelStatusNewRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyTunnelStatusNewExecute(r)
+}
+
+/*
+ModifyTunnelStatusNew Enable/Disable remote access tunnel
+
+Enable/Disable remote access tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tunnelId Remote access tunnel ID
+ @return RemoteAccessAPIModifyTunnelStatusNewRequest
+*/
+func (a *RemoteAccessAPIService) ModifyTunnelStatusNew(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelStatusNewRequest {
+	return RemoteAccessAPIModifyTunnelStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tunnelId: tunnelId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *RemoteAccessAPIService) ModifyTunnelStatusNewExecute(r RemoteAccessAPIModifyTunnelStatusNewRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.ModifyTunnelStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/{tunnelId}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.natTraversalTunnelOpenVO == nil {
+		return localVarReturnValue, nil, reportError("natTraversalTunnelOpenVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.natTraversalTunnelOpenVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RemoteAccessAPIModifyTunnelsRequest struct {
+	ctx context.Context
+	ApiService RemoteAccessAPI
+	omadacId string
+	siteId string
+	tunnelId string
+	natTraversalTunnelModifyOpenApiVO *NatTraversalTunnelModifyOpenApiVO
+}
+
+func (r RemoteAccessAPIModifyTunnelsRequest) NatTraversalTunnelModifyOpenApiVO(natTraversalTunnelModifyOpenApiVO NatTraversalTunnelModifyOpenApiVO) RemoteAccessAPIModifyTunnelsRequest {
+	r.natTraversalTunnelModifyOpenApiVO = &natTraversalTunnelModifyOpenApiVO
+	return r
+}
+
+func (r RemoteAccessAPIModifyTunnelsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyTunnelsExecute(r)
+}
+
+/*
+ModifyTunnels Modify remote access tunnel information
+
+Modify remote access tunnel information<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tunnelId Remote access tunnel ID
+ @return RemoteAccessAPIModifyTunnelsRequest
+*/
+func (a *RemoteAccessAPIService) ModifyTunnels(ctx context.Context, omadacId string, siteId string, tunnelId string) RemoteAccessAPIModifyTunnelsRequest {
+	return RemoteAccessAPIModifyTunnelsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tunnelId: tunnelId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *RemoteAccessAPIService) ModifyTunnelsExecute(r RemoteAccessAPIModifyTunnelsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RemoteAccessAPIService.ModifyTunnels")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-access/tunnels/{tunnelId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tunnelId"+"}", url.PathEscape(parameterValueToString(r.tunnelId, "tunnelId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.natTraversalTunnelModifyOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("natTraversalTunnelModifyOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.natTraversalTunnelModifyOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

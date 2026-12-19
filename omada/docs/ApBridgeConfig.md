@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **BridgeSsidName** | Pointer to **string** | Bridge SSID name. It should contain 1 to 32 UTF-8 characters. | [optional] 
 **BridgeSsidPassword** | Pointer to **string** | Bridge SSID password. It should contain 8-63 printable ASCII characters. | [optional] 
 **HwSwitch** | Pointer to **int32** | Bridge DIP Switch config status. 0: disable, 1: enable. | [optional] 
-**TdmaConfig** | Pointer to [**ApBridgeTdmaConfigVO**](ApBridgeTdmaConfigVO.md) |  | [optional] 
+**TdmaConfig** | Pointer to [**ApBridgeTdmaConfigVO**](ApBridgeTdmaConfigVO.md) | Bridge TDMA config. | [optional] 
 
 ## Methods
 

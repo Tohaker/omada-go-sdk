@@ -5,13 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApplicationDescription** | Pointer to **string** | The description of the application. | [optional] 
-**ApplicationId** | Pointer to **int32** | The id of the application. | [optional] 
+**ApplicationId** | Pointer to **int32** | The id of the application. This field will be removed in a future release; use id instead. | [optional] 
 **ApplicationName** | Pointer to **string** | The name of the application. | [optional] 
 **ClientsCount** | Pointer to **int32** | The number of clients using the app. | [optional] 
+**Down** | Pointer to **int64** | The total amount of down traffic used by the app. | [optional] 
 **FamilyId** | Pointer to **int32** | The id of the category. | [optional] 
 **FamilyName** | Pointer to **string** | The name of the category. | [optional] 
+**Id** | Pointer to **int32** | The id of the application, unified primary ID. | [optional] 
+**TotalTraffic** | Pointer to **int64** | The total amount of traffic used by all apps. | [optional] 
 **Traffic** | Pointer to **int64** | The total amount of traffic used by the app. | [optional] 
 **TrafficPercent** | Pointer to **float64** | The percentage of traffic used by the app. | [optional] 
+**Up** | Pointer to **int64** | The total amount of up traffic used by the app. | [optional] 
 
 ## Methods
 
@@ -132,6 +136,31 @@ SetClientsCount sets ClientsCount field to given value.
 
 HasClientsCount returns a boolean if a field has been set.
 
+### GetDown
+
+`func (o *ApplicationTrafficWithClientCount) GetDown() int64`
+
+GetDown returns the Down field if non-nil, zero value otherwise.
+
+### GetDownOk
+
+`func (o *ApplicationTrafficWithClientCount) GetDownOk() (*int64, bool)`
+
+GetDownOk returns a tuple with the Down field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDown
+
+`func (o *ApplicationTrafficWithClientCount) SetDown(v int64)`
+
+SetDown sets Down field to given value.
+
+### HasDown
+
+`func (o *ApplicationTrafficWithClientCount) HasDown() bool`
+
+HasDown returns a boolean if a field has been set.
+
 ### GetFamilyId
 
 `func (o *ApplicationTrafficWithClientCount) GetFamilyId() int32`
@@ -182,6 +211,56 @@ SetFamilyName sets FamilyName field to given value.
 
 HasFamilyName returns a boolean if a field has been set.
 
+### GetId
+
+`func (o *ApplicationTrafficWithClientCount) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *ApplicationTrafficWithClientCount) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *ApplicationTrafficWithClientCount) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *ApplicationTrafficWithClientCount) HasId() bool`
+
+HasId returns a boolean if a field has been set.
+
+### GetTotalTraffic
+
+`func (o *ApplicationTrafficWithClientCount) GetTotalTraffic() int64`
+
+GetTotalTraffic returns the TotalTraffic field if non-nil, zero value otherwise.
+
+### GetTotalTrafficOk
+
+`func (o *ApplicationTrafficWithClientCount) GetTotalTrafficOk() (*int64, bool)`
+
+GetTotalTrafficOk returns a tuple with the TotalTraffic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalTraffic
+
+`func (o *ApplicationTrafficWithClientCount) SetTotalTraffic(v int64)`
+
+SetTotalTraffic sets TotalTraffic field to given value.
+
+### HasTotalTraffic
+
+`func (o *ApplicationTrafficWithClientCount) HasTotalTraffic() bool`
+
+HasTotalTraffic returns a boolean if a field has been set.
+
 ### GetTraffic
 
 `func (o *ApplicationTrafficWithClientCount) GetTraffic() int64`
@@ -231,6 +310,31 @@ SetTrafficPercent sets TrafficPercent field to given value.
 `func (o *ApplicationTrafficWithClientCount) HasTrafficPercent() bool`
 
 HasTrafficPercent returns a boolean if a field has been set.
+
+### GetUp
+
+`func (o *ApplicationTrafficWithClientCount) GetUp() int64`
+
+GetUp returns the Up field if non-nil, zero value otherwise.
+
+### GetUpOk
+
+`func (o *ApplicationTrafficWithClientCount) GetUpOk() (*int64, bool)`
+
+GetUpOk returns a tuple with the Up field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUp
+
+`func (o *ApplicationTrafficWithClientCount) SetUp(v int64)`
+
+SetUp sets Up field to given value.
+
+### HasUp
+
+`func (o *ApplicationTrafficWithClientCount) HasUp() bool`
+
+HasUp returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

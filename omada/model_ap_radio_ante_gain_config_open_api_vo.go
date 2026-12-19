@@ -17,7 +17,7 @@ import (
 // checks if the ApRadioAnteGainConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApRadioAnteGainConfigOpenApiVO{}
 
-// ApRadioAnteGainConfigOpenApiVO Antenna gain list.
+// ApRadioAnteGainConfigOpenApiVO struct for ApRadioAnteGainConfigOpenApiVO
 type ApRadioAnteGainConfigOpenApiVO struct {
 	// Antenna Gain. The value of parameter [anteGain] is between 0 and 30
 	AnteGain *int32 `json:"anteGain,omitempty"`

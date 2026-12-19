@@ -21,8 +21,10 @@ var _ MappedNullable = &UpgradeSettingEmailReminder{}
 
 // UpgradeSettingEmailReminder struct for UpgradeSettingEmailReminder
 type UpgradeSettingEmailReminder struct {
-	// Email Reminder switch status
+	// Email Reminder switch status. true: enabled; false: disabled. Required.
 	Enable bool `json:"enable"`
+	// Whether email of current user exists. true: exist; false: not exist.
+	ExistEmail *bool `json:"existEmail,omitempty"`
 }
 
 type _UpgradeSettingEmailReminder UpgradeSettingEmailReminder
@@ -69,6 +71,38 @@ func (o *UpgradeSettingEmailReminder) SetEnable(v bool) {
 	o.Enable = v
 }
 
+// GetExistEmail returns the ExistEmail field value if set, zero value otherwise.
+func (o *UpgradeSettingEmailReminder) GetExistEmail() bool {
+	if o == nil || IsNil(o.ExistEmail) {
+		var ret bool
+		return ret
+	}
+	return *o.ExistEmail
+}
+
+// GetExistEmailOk returns a tuple with the ExistEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpgradeSettingEmailReminder) GetExistEmailOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExistEmail) {
+		return nil, false
+	}
+	return o.ExistEmail, true
+}
+
+// HasExistEmail returns a boolean if a field has been set.
+func (o *UpgradeSettingEmailReminder) HasExistEmail() bool {
+	if o != nil && !IsNil(o.ExistEmail) {
+		return true
+	}
+
+	return false
+}
+
+// SetExistEmail gets a reference to the given bool and assigns it to the ExistEmail field.
+func (o *UpgradeSettingEmailReminder) SetExistEmail(v bool) {
+	o.ExistEmail = &v
+}
+
 func (o UpgradeSettingEmailReminder) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -80,6 +114,9 @@ func (o UpgradeSettingEmailReminder) MarshalJSON() ([]byte, error) {
 func (o UpgradeSettingEmailReminder) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["enable"] = o.Enable
+	if !IsNil(o.ExistEmail) {
+		toSerialize["existEmail"] = o.ExistEmail
+	}
 	return toSerialize, nil
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the SelectPortBindingBriefVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectPortBindingBriefVO{}
 
-// SelectPortBindingBriefVO Devcie config.
+// SelectPortBindingBriefVO struct for SelectPortBindingBriefVO
 type SelectPortBindingBriefVO struct {
 	// Device List
 	DeviceList []PortBindingVO `json:"deviceList,omitempty"`
@@ -29,6 +29,8 @@ type SelectPortBindingBriefVO struct {
 	PortIsolationEnable *bool `json:"portIsolationEnable,omitempty"`
 	// Tag ID Set
 	TagIds []string `json:"tagIds,omitempty"`
+	// VLAN Version for gateway, null/1: the VLAN will take effects on selected ports. 2: the selected ports will be configured as an Access port. You can obtain VLAN Version from 'Query Site Config Version'
+	VlanVersion *int32 `json:"vlanVersion,omitempty"`
 }
 
 // NewSelectPortBindingBriefVO instantiates a new SelectPortBindingBriefVO object
@@ -208,6 +210,38 @@ func (o *SelectPortBindingBriefVO) SetTagIds(v []string) {
 	o.TagIds = v
 }
 
+// GetVlanVersion returns the VlanVersion field value if set, zero value otherwise.
+func (o *SelectPortBindingBriefVO) GetVlanVersion() int32 {
+	if o == nil || IsNil(o.VlanVersion) {
+		var ret int32
+		return ret
+	}
+	return *o.VlanVersion
+}
+
+// GetVlanVersionOk returns a tuple with the VlanVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectPortBindingBriefVO) GetVlanVersionOk() (*int32, bool) {
+	if o == nil || IsNil(o.VlanVersion) {
+		return nil, false
+	}
+	return o.VlanVersion, true
+}
+
+// HasVlanVersion returns a boolean if a field has been set.
+func (o *SelectPortBindingBriefVO) HasVlanVersion() bool {
+	if o != nil && !IsNil(o.VlanVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetVlanVersion gets a reference to the given int32 and assigns it to the VlanVersion field.
+func (o *SelectPortBindingBriefVO) SetVlanVersion(v int32) {
+	o.VlanVersion = &v
+}
+
 func (o SelectPortBindingBriefVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -232,6 +266,9 @@ func (o SelectPortBindingBriefVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TagIds) {
 		toSerialize["tagIds"] = o.TagIds
+	}
+	if !IsNil(o.VlanVersion) {
+		toSerialize["vlanVersion"] = o.VlanVersion
 	}
 	return toSerialize, nil
 }

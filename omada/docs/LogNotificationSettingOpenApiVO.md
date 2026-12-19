@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AlertEmailSetting** | Pointer to [**LogAlertEmailOpenApiVO**](LogAlertEmailOpenApiVO.md) |  | [optional] 
+**AlertEmailSetting** | Pointer to [**LogAlertEmailOpenApiVO**](LogAlertEmailOpenApiVO.md) | Log Alert Email (This config applies to the log site view). MSP/Global Alert is not supported on [CBC, Windows software controllers], For unsupported controller models, alert-related fields may be absent from the response or returned as null. | [optional] 
 **LogNotifications** | Pointer to [**[]LogNotificationOpenApiVO**](LogNotificationOpenApiVO.md) | Log Notification List | [optional] 
-**WebhookConfig** | Pointer to [**WebhookConfigOpenApiVO**](WebhookConfigOpenApiVO.md) |  | [optional] 
+**WebhookConfig** | Pointer to [**WebhookConfigOpenApiVO**](WebhookConfigOpenApiVO.md) | Log Notification Webhook Config | [optional] 
 
 ## Methods
 

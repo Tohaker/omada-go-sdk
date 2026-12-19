@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ChannelName** | Pointer to **string** |  | [optional] 
-**ChannelValue** | Pointer to **int32** |  | [optional] 
-**Dfs** | Pointer to **int32** |  | [optional] 
-**Freq** | Pointer to **int32** |  | [optional] 
-**Limit** | Pointer to **int32** |  | [optional] 
-**MaxPow** | Pointer to **int32** |  | [optional] 
-**MaxPowAnt** | Pointer to **int32** |  | [optional] 
-**MaxPowId** | Pointer to **int32** |  | [optional] 
-**MaxPowOd** | Pointer to **int32** |  | [optional] 
-**MinPowAnt** | Pointer to **int32** |  | [optional] 
-**Value** | Pointer to **int32** |  | [optional] 
-**WidthFlag** | Pointer to **int32** |  | [optional] 
-**WidthFlagId** | Pointer to **int32** |  | [optional] 
-**WidthFlagOd** | Pointer to **int32** |  | [optional] 
+**ChannelName** | Pointer to **string** | Channel display name, for example, 36 / 5180MHz. | [optional] 
+**ChannelValue** | Pointer to **int32** | Channel number calculated from the channel frequency. | [optional] 
+**Dfs** | Pointer to **int32** | DFS flag of the channel. | [optional] 
+**Freq** | Pointer to **int32** | Channel frequency in MHz. | [optional] 
+**Limit** | Pointer to **int32** | Channel limit flag. | [optional] 
+**MaxPow** | Pointer to **int32** | Maximum transmit power of the channel. | [optional] 
+**MaxPowAnt** | Pointer to **int32** | Maximum transmit power for antenna switching. | [optional] 
+**MaxPowId** | Pointer to **int32** | Maximum transmit power in Indoor mode. | [optional] 
+**MaxPowOd** | Pointer to **int32** | Maximum transmit power in Outdoor mode. | [optional] 
+**MinPowAnt** | Pointer to **int32** | Minimum transmit power for antenna switching. | [optional] 
+**Value** | Pointer to **int32** | Channel number. | [optional] 
+**WidthFlag** | Pointer to **int32** | Channel bandwidth flag. | [optional] 
+**WidthFlagId** | Pointer to **int32** | Channel bandwidth flag in Indoor mode. | [optional] 
+**WidthFlagOd** | Pointer to **int32** | Channel bandwidth flag in Outdoor mode. | [optional] 
 
 ## Methods
 

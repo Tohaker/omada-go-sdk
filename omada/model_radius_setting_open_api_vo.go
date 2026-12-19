@@ -19,19 +19,19 @@ import (
 // checks if the RadiusSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadiusSettingOpenApiVO{}
 
-// RadiusSettingOpenApiVO It is required when parameter [authType] is 1.
+// RadiusSettingOpenApiVO struct for RadiusSettingOpenApiVO
 type RadiusSettingOpenApiVO struct {
-	// Authtype should be a value as follows: 0：PAP; 1:CHAP
+	// AuthType should be a value as follows: 0: PAP; 1: CHAP. Required.
 	AuthType int32 `json:"authType"`
-	// Default user group ID for the user on the radius server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface.
+	// Default user group ID for the user on the radius server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface. Required.
 	DefaultGroup string `json:"defaultGroup"`
 	// NAS IP
 	NasIp *string `json:"nasIp,omitempty"`
-	// Request Timeout, 1~60(s).
+	// Request timeout should be within the range of 1–60. Required. Unit: second.
 	OverTime int32 `json:"overTime"`
-	// Radius profile ID. RADIUS profile can be created using 'Create a new RADIUS profile' interface, and RADIUS profile ID can be obtained from 'Get RADIUS profile list' interface.
+	// Radius profile ID. RADIUS profile can be created using 'Create a new RADIUS profile' interface, and RADIUS profile ID can be obtained from 'Get RADIUS profile list' interface. Required.
 	RadiusProfile string `json:"radiusProfile"`
-	// Repeat time should be within the range of 1–10
+	// Repeat time should be within the range of 1–10. Unit: second.
 	RepeatTime int32 `json:"repeatTime"`
 }
 

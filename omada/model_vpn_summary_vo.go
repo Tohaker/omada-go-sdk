@@ -23,6 +23,7 @@ type VpnSummaryVO struct {
 	ActiveClients *int64 `json:"activeClients,omitempty"`
 	// Custom networks of the VPN.
 	CustomNetwork []IPSubnetsVO `json:"customNetwork,omitempty"`
+	// Setting of the IPSec failover.
 	FailoverSetting *IPsecFailoverStatusOpenApiVO `json:"failoverSetting,omitempty"`
 	// Gateway Feature Description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`

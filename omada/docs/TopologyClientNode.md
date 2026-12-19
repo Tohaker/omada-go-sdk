@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConnectedNetwork** | Pointer to [**TopologyClientConnectedNetwork**](TopologyClientConnectedNetwork.md) |  | [optional] 
-**ConnectedSsid** | Pointer to [**TopologyClientConnectedSsid**](TopologyClientConnectedSsid.md) |  | [optional] 
+**ConnectedNetwork** | Pointer to [**TopologyClientConnectedNetwork**](TopologyClientConnectedNetwork.md) | Connected network while connection is wired. | [optional] 
+**ConnectedSsid** | Pointer to [**TopologyClientConnectedSsid**](TopologyClientConnectedSsid.md) | Connected SSID while connection is wireless. | [optional] 
 **DevRxRate** | Pointer to **int64** | Realtime rxRate | [optional] 
 **DevTxRate** | Pointer to **int64** | Realtime txRate | [optional] 
 **Guest** | Pointer to **bool** | Whether the client is a guest. | [optional] 
@@ -16,9 +16,9 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Client Name. | [optional] 
 **Type** | Pointer to **string** | Client Type. | [optional] 
 **Vendor** | Pointer to **string** | Client Vendor. | [optional] 
-**WiredUpInfo** | Pointer to [**TopologyClientWiredUpInfo**](TopologyClientWiredUpInfo.md) |  | [optional] 
+**WiredUpInfo** | Pointer to [**TopologyClientWiredUpInfo**](TopologyClientWiredUpInfo.md) | Client uplink information while connection is wired. | [optional] 
 **Wireless** | Pointer to **bool** | Whether the client is wireless. | [optional] 
-**WirelessUpInfo** | Pointer to [**TopologyClientWirelessUpInfo**](TopologyClientWirelessUpInfo.md) |  | [optional] 
+**WirelessUpInfo** | Pointer to [**TopologyClientWirelessUpInfo**](TopologyClientWirelessUpInfo.md) | Client uplink information while connection is wireless. | [optional] 
 
 ## Methods
 

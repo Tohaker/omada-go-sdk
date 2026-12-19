@@ -21,6 +21,10 @@ var _ MappedNullable = &ClientHealthTrendVO{}
 type ClientHealthTrendVO struct {
 	// Fair health count
 	Average *int32 `json:"average,omitempty"`
+	// Calculating count
+	Calculating *int32 `json:"calculating,omitempty"`
+	// Disconnected count
+	Disconnected *int32 `json:"disconnected,omitempty"`
 	// Good health count
 	Good *int32 `json:"good,omitempty"`
 	// No data count
@@ -31,7 +35,9 @@ type ClientHealthTrendVO struct {
 	Time *int64 `json:"time,omitempty"`
 	// Total client count
 	Total *int32 `json:"total,omitempty"`
+	// Wired client health
 	Wired *ClientHealthCategoryVO `json:"wired,omitempty"`
+	// Wireless client health
 	Wireless *ClientHealthCategoryVO `json:"wireless,omitempty"`
 }
 
@@ -82,6 +88,70 @@ func (o *ClientHealthTrendVO) HasAverage() bool {
 // SetAverage gets a reference to the given int32 and assigns it to the Average field.
 func (o *ClientHealthTrendVO) SetAverage(v int32) {
 	o.Average = &v
+}
+
+// GetCalculating returns the Calculating field value if set, zero value otherwise.
+func (o *ClientHealthTrendVO) GetCalculating() int32 {
+	if o == nil || IsNil(o.Calculating) {
+		var ret int32
+		return ret
+	}
+	return *o.Calculating
+}
+
+// GetCalculatingOk returns a tuple with the Calculating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientHealthTrendVO) GetCalculatingOk() (*int32, bool) {
+	if o == nil || IsNil(o.Calculating) {
+		return nil, false
+	}
+	return o.Calculating, true
+}
+
+// HasCalculating returns a boolean if a field has been set.
+func (o *ClientHealthTrendVO) HasCalculating() bool {
+	if o != nil && !IsNil(o.Calculating) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculating gets a reference to the given int32 and assigns it to the Calculating field.
+func (o *ClientHealthTrendVO) SetCalculating(v int32) {
+	o.Calculating = &v
+}
+
+// GetDisconnected returns the Disconnected field value if set, zero value otherwise.
+func (o *ClientHealthTrendVO) GetDisconnected() int32 {
+	if o == nil || IsNil(o.Disconnected) {
+		var ret int32
+		return ret
+	}
+	return *o.Disconnected
+}
+
+// GetDisconnectedOk returns a tuple with the Disconnected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientHealthTrendVO) GetDisconnectedOk() (*int32, bool) {
+	if o == nil || IsNil(o.Disconnected) {
+		return nil, false
+	}
+	return o.Disconnected, true
+}
+
+// HasDisconnected returns a boolean if a field has been set.
+func (o *ClientHealthTrendVO) HasDisconnected() bool {
+	if o != nil && !IsNil(o.Disconnected) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisconnected gets a reference to the given int32 and assigns it to the Disconnected field.
+func (o *ClientHealthTrendVO) SetDisconnected(v int32) {
+	o.Disconnected = &v
 }
 
 // GetGood returns the Good field value if set, zero value otherwise.
@@ -320,6 +390,12 @@ func (o ClientHealthTrendVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Average) {
 		toSerialize["average"] = o.Average
+	}
+	if !IsNil(o.Calculating) {
+		toSerialize["calculating"] = o.Calculating
+	}
+	if !IsNil(o.Disconnected) {
+		toSerialize["disconnected"] = o.Disconnected
 	}
 	if !IsNil(o.Good) {
 		toSerialize["good"] = o.Good

@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DnsType** | **int32** | DNS Address Type should be a value as follows: 0: Get from ISP Dynamically; 1: Static. | 
-**PrimaryDns** | Pointer to **string** | It takes effect when [dnsType] is 1. | [optional] 
+**PrimaryDns** | Pointer to **string** | It is required when [dnsType] is 1. | [optional] 
+**SecondaryDns** | Pointer to **string** | It takes effect when [dnsType] is 1. | [optional] 
 
 ## Methods
 
@@ -70,6 +71,31 @@ SetPrimaryDns sets PrimaryDns field to given value.
 `func (o *Ipv6TunnelOpenApiVO) HasPrimaryDns() bool`
 
 HasPrimaryDns returns a boolean if a field has been set.
+
+### GetSecondaryDns
+
+`func (o *Ipv6TunnelOpenApiVO) GetSecondaryDns() string`
+
+GetSecondaryDns returns the SecondaryDns field if non-nil, zero value otherwise.
+
+### GetSecondaryDnsOk
+
+`func (o *Ipv6TunnelOpenApiVO) GetSecondaryDnsOk() (*string, bool)`
+
+GetSecondaryDnsOk returns a tuple with the SecondaryDns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecondaryDns
+
+`func (o *Ipv6TunnelOpenApiVO) SetSecondaryDns(v string)`
+
+SetSecondaryDns sets SecondaryDns field to given value.
+
+### HasSecondaryDns
+
+`func (o *Ipv6TunnelOpenApiVO) HasSecondaryDns() bool`
+
+HasSecondaryDns returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

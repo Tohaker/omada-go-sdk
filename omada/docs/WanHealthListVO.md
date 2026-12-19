@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WanList** | Pointer to [**[]WanHealthItemVO**](WanHealthItemVO.md) |  | [optional] 
+**WanList** | Pointer to [**[]WanHealthItemVO**](WanHealthItemVO.md) | WAN health information list | [optional] 
 
 ## Methods
 

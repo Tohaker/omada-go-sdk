@@ -1,25 +1,29 @@
 # SDWANAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AutoCreateMappingNetwork**](SDWANAPI.md#autocreatemappingnetwork) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network | Auto create mapped network.
+[**AutoCreateMappingNetwork**](SDWANAPI.md#autocreatemappingnetwork) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/network | Auto create mapped network
 [**AutoCreateSdWanGroupName**](SDWANAPI.md#autocreatesdwangroupname) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName | Auto create group name.
-[**AutoSelectWanPortRecommendResult**](SDWANAPI.md#autoselectwanportrecommendresult) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/recommend/wans | Auto recommend WAN port.
-[**CheckModifiedMappedNetwork**](SDWANAPI.md#checkmodifiedmappednetwork) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check | Check modified mapped network.
+[**AutoCreateSdWanGroupNameV2**](SDWANAPI.md#autocreatesdwangroupnamev2) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/auto/group-name | Auto create SD-WAN group name
+[**AutoSelectWanPortRecommendResult**](SDWANAPI.md#autoselectwanportrecommendresult) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/recommend/wans | Auto recommend WAN port
+[**CheckModifiedMappedNetwork**](SDWANAPI.md#checkmodifiedmappednetwork) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/check | Check modified mapped network
 [**CheckSdWanGroupIpPool**](SDWANAPI.md#checksdwangroupippool) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/ipPool/check | Check SD-WAN IP pool conflict.
-[**CreateSdWanGroup**](SDWANAPI.md#createsdwangroup) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group | Create SD-WAN Group.
-[**DeleteSdWanGroup**](SDWANAPI.md#deletesdwangroup) | **Delete** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Delete SD-WAN Group.
+[**CheckSdWanGroupIpPoolV2**](SDWANAPI.md#checksdwangroupippoolv2) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/ip-pool/check | Check SD-WAN IP pool conflict
+[**CreateSdWanGroup**](SDWANAPI.md#createsdwangroup) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group | Create SD-WAN group
+[**DeleteSdWanGroup**](SDWANAPI.md#deletesdwangroup) | **Delete** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Delete SD-WAN group
 [**FirstCheckConnection**](SDWANAPI.md#firstcheckconnection) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId}/firstCheck | First check SD-WAN group connection.
-[**GetCurrentSdWanGroup**](SDWANAPI.md#getcurrentsdwangroup) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Get SD-WAN Group.
+[**FirstCheckConnectionV2**](SDWANAPI.md#firstcheckconnectionv2) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId}/first-check | First check SD-WAN group connection
+[**GetCurrentSdWanGroup**](SDWANAPI.md#getcurrentsdwangroup) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Get SD-WAN group
 [**GetGridSdWanGroup**](SDWANAPI.md#getgridsdwangroup) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group | Get SD-WAN Group Grid.
-[**GetGridSdWanGroupBrief**](SDWANAPI.md#getgridsdwangroupbrief) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/brief | Get SD-WAN Group Grid brief info.
-[**GetGridSdWanGroupDevices**](SDWANAPI.md#getgridsdwangroupdevices) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices | Get SD-WAN candidate devices.
-[**GetSdWanGroupDevices**](SDWANAPI.md#getsdwangroupdevices) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/saved/devices/{groupId} | Get current SD-WAN devices.
+[**GetGridSdWanGroupBrief**](SDWANAPI.md#getgridsdwangroupbrief) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/brief | Get SD-WAN group grid brief info
+[**GetGridSdWanGroupDevices**](SDWANAPI.md#getgridsdwangroupdevices) | **Post** /openapi/v1/{omadacId}/sdwan/sdwan-group/candidate/devices | Query SD-WAN candidate devices
+[**GetSdWanGroupDevices**](SDWANAPI.md#getsdwangroupdevices) | **Get** /openapi/v1/{omadacId}/sdwan/sdwan-group/saved/devices/{groupId} | Get current SD-WAN devices
+[**ModifyLan**](SDWANAPI.md#modifylan) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/lan | Modify selected LanNetwork IP
 [**ModifyLanIpRange**](SDWANAPI.md#modifylaniprange) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/lan/modify | Modify selected LanNetwork IP.
-[**ModifySdWanGroup**](SDWANAPI.md#modifysdwangroup) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Modify SD-WAN Group.
-[**ModifySdWanGroupNetWorkMap**](SDWANAPI.md#modifysdwangroupnetworkmap) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} | Modify SD-WAN Group NAT info.
+[**ModifySdWanGroup**](SDWANAPI.md#modifysdwangroup) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId} | Modify SD-WAN group
+[**ModifySdWanGroupNetWorkMap**](SDWANAPI.md#modifysdwangroupnetworkmap) | **Put** /openapi/v1/{omadacId}/sdwan/sdwan-group/map/{groupId} | Modify SD-WAN group NAT info
 
 
 
@@ -27,7 +31,7 @@ Method | HTTP request | Description
 
 > OperationResponseSdWanMappedNetworkResult AutoCreateMappingNetwork(ctx, omadacId).SdWanSelectedMapNetwork(sdWanSelectedMapNetwork).Execute()
 
-Auto create mapped network.
+Auto create mapped network
 
 
 
@@ -165,11 +169,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## AutoCreateSdWanGroupNameV2
+
+> OperationResponseString AutoCreateSdWanGroupNameV2(ctx, omadacId).Execute()
+
+Auto create SD-WAN group name
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SDWANAPI.AutoCreateSdWanGroupNameV2(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SDWANAPI.AutoCreateSdWanGroupNameV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AutoCreateSdWanGroupNameV2`: OperationResponseString
+	fmt.Fprintf(os.Stdout, "Response from `SDWANAPI.AutoCreateSdWanGroupNameV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAutoCreateSdWanGroupNameV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseString**](OperationResponseString.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## AutoSelectWanPortRecommendResult
 
 > OperationResponseBatchAutoSelectWanPortResult AutoSelectWanPortRecommendResult(ctx, omadacId).BatchAutoSelectWanPortReq(batchAutoSelectWanPortReq).Execute()
 
-Auto recommend WAN port.
+Auto recommend WAN port
 
 
 
@@ -241,7 +315,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CheckModifiedMappedNetwork(ctx, omadacId).CheckMappedNetwork(checkMappedNetwork).Execute()
 
-Check modified mapped network.
+Check modified mapped network
 
 
 
@@ -381,11 +455,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CheckSdWanGroupIpPoolV2
+
+> OperationResponseWithoutResult CheckSdWanGroupIpPoolV2(ctx, omadacId).SdWanIpPoolRange(sdWanIpPoolRange).Execute()
+
+Check SD-WAN IP pool conflict
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	sdWanIpPoolRange := *openapiclient.NewSdWanIpPoolRange("IpPoolEnd_example", "IpPoolStart_example", int32(123)) // SdWanIpPoolRange | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SDWANAPI.CheckSdWanGroupIpPoolV2(context.Background(), omadacId).SdWanIpPoolRange(sdWanIpPoolRange).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SDWANAPI.CheckSdWanGroupIpPoolV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckSdWanGroupIpPoolV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SDWANAPI.CheckSdWanGroupIpPoolV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckSdWanGroupIpPoolV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **sdWanIpPoolRange** | [**SdWanIpPoolRange**](SdWanIpPoolRange.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateSdWanGroup
 
 > OperationResponseWithoutResult CreateSdWanGroup(ctx, omadacId).SdWanGroup(sdWanGroup).Execute()
 
-Create SD-WAN Group.
+Create SD-WAN group
 
 
 
@@ -457,7 +603,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteSdWanGroup(ctx, omadacId, groupId).Execute()
 
-Delete SD-WAN Group.
+Delete SD-WAN group
 
 
 
@@ -599,11 +745,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## FirstCheckConnectionV2
+
+> OperationResponseSdWanGroupTunnelStatus FirstCheckConnectionV2(ctx, omadacId, groupId).Execute()
+
+First check SD-WAN group connection
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	groupId := "groupId_example" // string | The ID of a SD-WAN Group
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SDWANAPI.FirstCheckConnectionV2(context.Background(), omadacId, groupId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SDWANAPI.FirstCheckConnectionV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `FirstCheckConnectionV2`: OperationResponseSdWanGroupTunnelStatus
+	fmt.Fprintf(os.Stdout, "Response from `SDWANAPI.FirstCheckConnectionV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**groupId** | **string** | The ID of a SD-WAN Group | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiFirstCheckConnectionV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseSdWanGroupTunnelStatus**](OperationResponseSdWanGroupTunnelStatus.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetCurrentSdWanGroup
 
 > OperationResponseSdWanGroupDetail GetCurrentSdWanGroup(ctx, omadacId, groupId).Execute()
 
-Get SD-WAN Group.
+Get SD-WAN group
 
 
 
@@ -693,9 +912,9 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -724,9 +943,9 @@ Other parameters are passed through a pointer to a apiGetGridSdWanGroupRequest s
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -750,7 +969,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOSdWanGroupBrief GetGridSdWanGroupBrief(ctx, omadacId).Page(page).PageSize(pageSize).Execute()
 
-Get SD-WAN Group Grid brief info.
+Get SD-WAN group grid brief info
 
 
 
@@ -767,9 +986,9 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -798,9 +1017,9 @@ Other parameters are passed through a pointer to a apiGetGridSdWanGroupBriefRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -824,7 +1043,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOSdWanCandidateDevice GetGridSdWanGroupDevices(ctx, omadacId).QuerySdWanCandidateDevice(querySdWanCandidateDevice).Execute()
 
-Get SD-WAN candidate devices.
+Query SD-WAN candidate devices
 
 
 
@@ -842,7 +1061,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	querySdWanCandidateDevice := *openapiclient.NewQuerySdWanCandidateDevice(int32(123), int32(123), int32(123), int32(123)) // QuerySdWanCandidateDevice | 
+	querySdWanCandidateDevice := *openapiclient.NewQuerySdWanCandidateDevice(int32(123), int32(123)) // QuerySdWanCandidateDevice | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -896,7 +1115,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSdWanCurrentSelectedDeviceInfo GetSdWanGroupDevices(ctx, omadacId, groupId).Execute()
 
-Get current SD-WAN devices.
+Get current SD-WAN devices
 
 
 
@@ -958,6 +1177,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyLan
+
+> OperationResponseWithoutResult ModifyLan(ctx, omadacId).ModifyLanNetworkBrief(modifyLanNetworkBrief).Execute()
+
+Modify selected LanNetwork IP
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	modifyLanNetworkBrief := *openapiclient.NewModifyLanNetworkBrief("GatewaySubnet_example", "Id_example", "IpaddrEnd_example", "IpaddrStart_example", "Name_example", "SiteId_example") // ModifyLanNetworkBrief | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SDWANAPI.ModifyLan(context.Background(), omadacId).ModifyLanNetworkBrief(modifyLanNetworkBrief).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SDWANAPI.ModifyLan``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyLan`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SDWANAPI.ModifyLan`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyLanRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **modifyLanNetworkBrief** | [**ModifyLanNetworkBrief**](ModifyLanNetworkBrief.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1041,7 +1332,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySdWanGroup(ctx, omadacId, groupId).SdWanGroup(sdWanGroup).Execute()
 
-Modify SD-WAN Group.
+Modify SD-WAN group
 
 
 
@@ -1116,7 +1407,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySdWanGroupNetWorkMap(ctx, omadacId, groupId).SdWanNatInfoConfig(sdWanNatInfoConfig).Execute()
 
-Modify SD-WAN Group NAT info.
+Modify SD-WAN group NAT info
 
 
 

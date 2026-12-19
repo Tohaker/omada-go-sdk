@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SourceMac** | **string** | Source device MAC, like AA-BB-CC-DD-EE-FF | 
-**TargetMac** | **string** | Target device MAC, like AA-BB-CC-DD-EE-FF | 
+**SourceMac** | **string** | Source device MAC, like AA-BB-CC-DD-EE-FF. Required. | 
+**TargetMac** | **string** | Target device MAC, like AA-BB-CC-DD-EE-FF. Required. | 
 
 ## Methods
 

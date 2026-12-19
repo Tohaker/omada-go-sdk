@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceSeriesType** | Pointer to **int32** | Device series type. 0 means basic, 1 means pro. | [optional] 
 **Ip** | Pointer to **string** | Device IP | [optional] 
-**LastSeen** | Pointer to **int64** | Device lastSeen, unit: ms | [optional] 
+**LastSeen** | Pointer to **int64** | Last time the device was seen, as a Unix timestamp in milliseconds. | [optional] 
 **Mac** | Pointer to **string** | Device MAC | [optional] 
 **Model** | Pointer to **string** | Device model name | [optional] 
 **Name** | Pointer to **string** | Device name | [optional] 
 **Status** | Pointer to **int32** | Device status should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated | [optional] 
 **Subtype** | Pointer to **string** | Switch subtype should be a value as follows: smart: Non-Agile Series Switch; es: Agile Series Switch. | [optional] 
 **Type** | Pointer to **string** | Device type | [optional] 
-**Uptime** | Pointer to **string** | Device uptime | [optional] 
+**Uptime** | Pointer to **string** | Device running duration in a human-readable format, for example: 0 days 00:44:09. | [optional] 
 
 ## Methods
 

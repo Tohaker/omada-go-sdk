@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomDayMode** | Pointer to [**CustomDayModeOpenApiVO**](CustomDayModeOpenApiVO.md) |  | [optional] 
+**CustomDayMode** | Pointer to [**CustomDayModeOpenApiVO**](CustomDayModeOpenApiVO.md) | Time range profile custom day mode, this field is required when parameter [dayMode] is 3. | [optional] 
 **DayMode** | Pointer to **int32** | Time range profile day mode; It should be a value as follows: 0: Every Day, 1: Weekday, 2: Weekend, 3: Customized | [optional] 
+**Id** | Pointer to **string** | Time range profile ID, unified primary ID | [optional] 
 **Name** | Pointer to **string** | Time range profile name should contain 1 to 64 characters. | [optional] 
-**ProfileId** | Pointer to **string** | Time range profile ID | [optional] 
+**ProfileId** | Pointer to **string** | Time range profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **TimeList** | Pointer to [**[]ScheduleTimeOpenApiVO**](ScheduleTimeOpenApiVO.md) | Time range profile schedule time config | [optional] 
 
 ## Methods
@@ -78,6 +79,31 @@ SetDayMode sets DayMode field to given value.
 `func (o *TimeRangeProfileOpenApiVO) HasDayMode() bool`
 
 HasDayMode returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *TimeRangeProfileOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *TimeRangeProfileOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *TimeRangeProfileOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *TimeRangeProfileOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 

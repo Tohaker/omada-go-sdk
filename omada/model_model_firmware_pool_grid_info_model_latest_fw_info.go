@@ -23,8 +23,9 @@ type ModelFirmwarePoolGridInfoModelLatestFwInfo struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []ModelLatestFwInfo `json:"data,omitempty"`
-	// The firmware quantity map for each channel: The key is channel: (0: stable; 1: Release Candidate(RC); 2: Beta), The Value is the quantity
+	// The firmware quantity for each channel. The map key is the channel type (0: stable; 1: Release Candidate; 2: Beta), and the map value is the quantity.
 	FwNum *map[string]int32 `json:"fwNum,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

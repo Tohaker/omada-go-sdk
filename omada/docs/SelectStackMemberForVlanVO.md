@@ -6,9 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
 **Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
+**ContainedAffectedVlansForPorts** | Pointer to **map[string][]int32** | Ports affected by VLAN combinations. The map key is the affected VLAN combination on ports, and the map value is the ports corresponding to that combination. Only valid when the VLAN type is multiple. | [optional] 
 **Mac** | Pointer to **string** | Device Mac | [optional] 
-**ModeVersion** | Pointer to **string** | Device Model Version | [optional] 
 **Model** | Pointer to **string** | Device Model | [optional] 
+**ModelVersion** | Pointer to **string** | Device Model Version | [optional] 
 **Name** | Pointer to **string** | Device Name | [optional] 
 **Ports** | Pointer to [**[]SelectStackMemberPortForVlanVO**](SelectStackMemberPortForVlanVO.md) | Ports | [optional] 
 **StatusCategory** | Pointer to **int32** | Device status category, 0: Disconnected, 1: Connected, 2: Pending,3: Heartbeat Missed, 4: Isolated | [optional] 
@@ -83,6 +84,31 @@ SetCompatible sets Compatible field to given value.
 
 HasCompatible returns a boolean if a field has been set.
 
+### GetContainedAffectedVlansForPorts
+
+`func (o *SelectStackMemberForVlanVO) GetContainedAffectedVlansForPorts() map[string][]int32`
+
+GetContainedAffectedVlansForPorts returns the ContainedAffectedVlansForPorts field if non-nil, zero value otherwise.
+
+### GetContainedAffectedVlansForPortsOk
+
+`func (o *SelectStackMemberForVlanVO) GetContainedAffectedVlansForPortsOk() (*map[string][]int32, bool)`
+
+GetContainedAffectedVlansForPortsOk returns a tuple with the ContainedAffectedVlansForPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainedAffectedVlansForPorts
+
+`func (o *SelectStackMemberForVlanVO) SetContainedAffectedVlansForPorts(v map[string][]int32)`
+
+SetContainedAffectedVlansForPorts sets ContainedAffectedVlansForPorts field to given value.
+
+### HasContainedAffectedVlansForPorts
+
+`func (o *SelectStackMemberForVlanVO) HasContainedAffectedVlansForPorts() bool`
+
+HasContainedAffectedVlansForPorts returns a boolean if a field has been set.
+
 ### GetMac
 
 `func (o *SelectStackMemberForVlanVO) GetMac() string`
@@ -108,31 +134,6 @@ SetMac sets Mac field to given value.
 
 HasMac returns a boolean if a field has been set.
 
-### GetModeVersion
-
-`func (o *SelectStackMemberForVlanVO) GetModeVersion() string`
-
-GetModeVersion returns the ModeVersion field if non-nil, zero value otherwise.
-
-### GetModeVersionOk
-
-`func (o *SelectStackMemberForVlanVO) GetModeVersionOk() (*string, bool)`
-
-GetModeVersionOk returns a tuple with the ModeVersion field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetModeVersion
-
-`func (o *SelectStackMemberForVlanVO) SetModeVersion(v string)`
-
-SetModeVersion sets ModeVersion field to given value.
-
-### HasModeVersion
-
-`func (o *SelectStackMemberForVlanVO) HasModeVersion() bool`
-
-HasModeVersion returns a boolean if a field has been set.
-
 ### GetModel
 
 `func (o *SelectStackMemberForVlanVO) GetModel() string`
@@ -157,6 +158,31 @@ SetModel sets Model field to given value.
 `func (o *SelectStackMemberForVlanVO) HasModel() bool`
 
 HasModel returns a boolean if a field has been set.
+
+### GetModelVersion
+
+`func (o *SelectStackMemberForVlanVO) GetModelVersion() string`
+
+GetModelVersion returns the ModelVersion field if non-nil, zero value otherwise.
+
+### GetModelVersionOk
+
+`func (o *SelectStackMemberForVlanVO) GetModelVersionOk() (*string, bool)`
+
+GetModelVersionOk returns a tuple with the ModelVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelVersion
+
+`func (o *SelectStackMemberForVlanVO) SetModelVersion(v string)`
+
+SetModelVersion sets ModelVersion field to given value.
+
+### HasModelVersion
+
+`func (o *SelectStackMemberForVlanVO) HasModelVersion() bool`
+
+HasModelVersion returns a boolean if a field has been set.
 
 ### GetName
 

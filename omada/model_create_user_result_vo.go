@@ -19,7 +19,10 @@ var _ MappedNullable = &CreateUserResultVO{}
 
 // CreateUserResultVO struct for CreateUserResultVO
 type CreateUserResultVO struct {
-	// User ID
+	// The unique identifier of the created user.
+	Id *string `json:"id,omitempty"`
+	// User ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	UserId *string `json:"userId,omitempty"`
 }
 
@@ -40,7 +43,40 @@ func NewCreateUserResultVOWithDefaults() *CreateUserResultVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CreateUserResultVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateUserResultVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CreateUserResultVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CreateUserResultVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetUserId returns the UserId field value if set, zero value otherwise.
+// Deprecated
 func (o *CreateUserResultVO) GetUserId() string {
 	if o == nil || IsNil(o.UserId) {
 		var ret string
@@ -51,6 +87,7 @@ func (o *CreateUserResultVO) GetUserId() string {
 
 // GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CreateUserResultVO) GetUserIdOk() (*string, bool) {
 	if o == nil || IsNil(o.UserId) {
 		return nil, false
@@ -68,6 +105,7 @@ func (o *CreateUserResultVO) HasUserId() bool {
 }
 
 // SetUserId gets a reference to the given string and assigns it to the UserId field.
+// Deprecated
 func (o *CreateUserResultVO) SetUserId(v string) {
 	o.UserId = &v
 }
@@ -82,6 +120,9 @@ func (o CreateUserResultVO) MarshalJSON() ([]byte, error) {
 
 func (o CreateUserResultVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.UserId) {
 		toSerialize["userId"] = o.UserId
 	}

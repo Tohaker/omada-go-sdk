@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **PrivateKeyFileMd5** | Pointer to **string** | Client private key file MD5. | [optional] 
 **PrivateKeyFileName** | Pointer to **string** | Client private key file name. | [optional] 
 **PrivateKeyPassword** | Pointer to **string** | Certificate authority profile privateKey Password should contain 1 to 64 characters, spaces, comma, single quotation marks and double quotation marks are not allowed. | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
+**Resource** | Pointer to **int32** | Data source. Resource should be a value as follows: 0: new created; 1: from template; 2: override. | [optional] 
 **Status** | Pointer to **int32** | Cert profile status, status should be a value as follows: 0: Normal 1: Expired Soon 2: Expired. | [optional] 
 **Type** | Pointer to **int32** | Certificate authority profile type, such as:  0: CA Cert; 1: Client Cert. | [optional] 
 

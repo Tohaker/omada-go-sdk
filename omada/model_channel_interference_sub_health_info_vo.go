@@ -17,7 +17,7 @@ import (
 // checks if the ChannelInterferenceSubHealthInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelInterferenceSubHealthInfoVO{}
 
-// ChannelInterferenceSubHealthInfoVO Channel interference rate score detail info
+// ChannelInterferenceSubHealthInfoVO struct for ChannelInterferenceSubHealthInfoVO
 type ChannelInterferenceSubHealthInfoVO struct {
 	// Average 2.4G interference
 	AverageInterf2g *int32 `json:"averageInterf2g,omitempty"`

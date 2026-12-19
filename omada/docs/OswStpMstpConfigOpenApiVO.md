@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Instances** | [**[]OswStpInstanceConfigOpenApiVO**](OswStpInstanceConfigOpenApiVO.md) | Instances | 
-**Region** | [**OswStpRegionConfigOpenApiVO**](OswStpRegionConfigOpenApiVO.md) |  | 
+**Region** | [**OswStpRegionConfigOpenApiVO**](OswStpRegionConfigOpenApiVO.md) | Region | 
 
 ## Methods
 

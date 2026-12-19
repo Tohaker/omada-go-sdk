@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cpu** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) |  | [optional] 
-**ErrorFrame** | Pointer to [**FloatSubHealthInfoDetailVO**](FloatSubHealthInfoDetailVO.md) |  | [optional] 
-**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) |  | [optional] 
-**LinkError** | Pointer to [**LinkErrorHealthInfoDetailVO**](LinkErrorHealthInfoDetailVO.md) |  | [optional] 
-**Memory** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) |  | [optional] 
-**PacketLoss** | Pointer to [**FloatSubHealthInfoDetailVO**](FloatSubHealthInfoDetailVO.md) |  | [optional] 
+**Cpu** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) | CPU health info and score. | [optional] 
+**ErrorFrame** | Pointer to [**FloatSubHealthInfoDetailVO**](FloatSubHealthInfoDetailVO.md) | Error frame health info and score | [optional] 
+**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) | incident health info and score | [optional] 
+**LinkError** | Pointer to [**LinkErrorHealthInfoDetailVO**](LinkErrorHealthInfoDetailVO.md) | Port link error info and score | [optional] 
+**Memory** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) | Memory health info and score | [optional] 
+**PacketLoss** | Pointer to [**FloatSubHealthInfoDetailVO**](FloatSubHealthInfoDetailVO.md) | Packet loss health info and score | [optional] 
 **Score** | Pointer to **int32** | Device health score. | [optional] 
-**Temperature** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) |  | [optional] 
+**Temperature** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) | Temperature health info and score | [optional] 
 
 ## Methods
 

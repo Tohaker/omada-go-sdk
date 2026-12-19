@@ -17,7 +17,7 @@ import (
 // checks if the DhcpServerRangeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpServerRangeVO{}
 
-// DhcpServerRangeVO Dhcp Server Ranges
+// DhcpServerRangeVO struct for DhcpServerRangeVO
 type DhcpServerRangeVO struct {
 	// The number of available IP addresses in the server address pool.
 	AvailableIpNum *int32 `json:"availableIpNum,omitempty"`

@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Cpu** | Pointer to **int32** | Utilization of cpu | [optional] 
 **Mac** | Pointer to **string** | the mac of the device | [optional] 
 **Mem** | Pointer to **int32** | Utilization of memory | [optional] 
-**PoePower** | Pointer to **int32** |  | [optional] 
-**PoeUtil** | Pointer to **int32** |  | [optional] 
-**Ports** | Pointer to [**[]OswPortStatDTO**](OswPortStatDTO.md) |  | [optional] 
+**PoePower** | Pointer to **int32** | PoE power consumption of the switch. | [optional] 
+**PoeUtil** | Pointer to **int32** | PoE utilization of the switch. | [optional] 
+**Ports** | Pointer to [**[]OswPortStatDTO**](OswPortStatDTO.md) | Statistics of each port. | [optional] 
 **RebootTimes** | Pointer to **int32** | reboot times | [optional] 
 **Time** | Pointer to **int64** | sampling moment | [optional] 
 

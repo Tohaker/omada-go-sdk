@@ -21,10 +21,11 @@ var _ MappedNullable = &PlanUpgradeInfo{}
 type PlanUpgradeInfo struct {
 	// Current version number.
 	CurrentVersion []string `json:"currentVersion,omitempty"`
-	// Is it from rollback?
+	// Is it from rollback? true: created from rollback; false: not created from rollback.
 	FromRollback *bool `json:"fromRollback,omitempty"`
 	// ID.
 	Id *string `json:"id,omitempty"`
+	// Model type information.
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
 	// operator.
 	Operator *string `json:"operator,omitempty"`

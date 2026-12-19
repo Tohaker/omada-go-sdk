@@ -4,20 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BindType** | Pointer to **int32** | Switch port bind type(0: all switch port, 1: custom switch port). | [optional] 
-**DPort** | Pointer to **int32** | The destination port(0-65535). When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
+**BindType** | Pointer to **int32** | Switch port bind type, should be 0 or 1 (0: all switch port, 1: custom switch port). | [optional] 
+**DPort** | Pointer to **int32** | The destination port, should be between 0 and 65535. When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
 **DeviceList** | Pointer to [**[]OswQosRuleDeviceVO**](OswQosRuleDeviceVO.md) | List of switch devices to which QoS rule are bound, only for bindType 1 | [optional] 
+**Dport** | Pointer to **int32** | The destination port, should be between 0 and 65535. When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
 **Dscp** | Pointer to **int32** | The dscp value(0-63). When the type is \&quot;Custom\&quot;, it can be issued. | [optional] 
 **DscpRe** | Pointer to **int32** | The remarked dscp value(0-63). If it is set to \&quot;Auto\&quot;, the actual issued value is 64. | [optional] 
 **DscpReEnable** | Pointer to **bool** | Whether to enable DSCP remark | [optional] 
 **Id** | Pointer to **string** | The Qos rule id. This parameter is not required when creating or modifying Qos rule. | [optional] 
 **Index** | Pointer to **int32** | The index of Qos rule. This parameter is not required when creating or modifying Qos rule. | [optional] 
-**IpVersion** | **[]int32** | The selected ipVersion list of Qos rule, IPv4:[0], IPv6:[1], IPv4&amp;IPv6:[0,1] | 
-**LanNetworkEntries** | Pointer to [**[]LanNetworkEntryVO**](LanNetworkEntryVO.md) | It can be issued when the type is either \&quot;Network\&quot; or \&quot;Custom\&quot;. For the \&quot;Network\&quot; type, multiple options are available; for the \&quot;Custom\&quot; type, a single option is required. | [optional] 
+**IpVersion** | **[]int32** | The selected ipVersion list of Qos rule, IPv4:[0], IPv6:[1], IPv4&amp;IPv6:[0,1]. Each element should be 0 or 1. | 
+**LanNetworkEntries** | Pointer to [**[]LanNetworkEntryVO**](LanNetworkEntryVO.md) | It can be issued when the type is either \&quot;Network\&quot; or \&quot;Custom\&quot;. For the \&quot;Network\&quot; type, multiple options are available (at most 4); for the \&quot;Custom\&quot; type, a single option is required. | [optional] 
 **Name** | **string** | The name of Qos rule. | 
-**Protocol** | Pointer to **int32** | Network Protocol(Reference to chapter 5.5.1 ACL Protocol Template at Home page). When the type is \&quot;Custom\&quot;, it can be issued. | [optional] 
-**Queue** | **int32** | The queue of Qos rule(0-7). | 
-**SPort** | Pointer to **int32** | The source port(0-65535). When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
+**Protocol** | Pointer to **int32** | Network Protocol(refer to section 7.5.1 of the OpenAPI Access Guide). When the type is \&quot;Custom\&quot;, it can be issued. | [optional] 
+**Queue** | **int32** | The queue of Qos rule, should be between 0 and 7. | 
+**SPort** | Pointer to **int32** | The source port, should be between 0 and 65535. When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
+**Sport** | Pointer to **int32** | The source port, should be between 0 and 65535. When the type is \&quot;Custom\&quot; and the protocol is TCP or UDP, it can be issued. | [optional] 
 **Status** | **bool** | The status of Qos rule, true: enable, false:disable | 
 **Type** | **int32** | The type of Qos rule, 0:Network, 1:Port, 2:Custom | 
 
@@ -114,6 +116,31 @@ SetDeviceList sets DeviceList field to given value.
 `func (o *OswQosRuleVO) HasDeviceList() bool`
 
 HasDeviceList returns a boolean if a field has been set.
+
+### GetDport
+
+`func (o *OswQosRuleVO) GetDport() int32`
+
+GetDport returns the Dport field if non-nil, zero value otherwise.
+
+### GetDportOk
+
+`func (o *OswQosRuleVO) GetDportOk() (*int32, bool)`
+
+GetDportOk returns a tuple with the Dport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDport
+
+`func (o *OswQosRuleVO) SetDport(v int32)`
+
+SetDport sets Dport field to given value.
+
+### HasDport
+
+`func (o *OswQosRuleVO) HasDport() bool`
+
+HasDport returns a boolean if a field has been set.
 
 ### GetDscp
 
@@ -374,6 +401,31 @@ SetSPort sets SPort field to given value.
 `func (o *OswQosRuleVO) HasSPort() bool`
 
 HasSPort returns a boolean if a field has been set.
+
+### GetSport
+
+`func (o *OswQosRuleVO) GetSport() int32`
+
+GetSport returns the Sport field if non-nil, zero value otherwise.
+
+### GetSportOk
+
+`func (o *OswQosRuleVO) GetSportOk() (*int32, bool)`
+
+GetSportOk returns a tuple with the Sport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSport
+
+`func (o *OswQosRuleVO) SetSport(v int32)`
+
+SetSport sets Sport field to given value.
+
+### HasSport
+
+`func (o *OswQosRuleVO) HasSport() bool`
+
+HasSport returns a boolean if a field has been set.
 
 ### GetStatus
 

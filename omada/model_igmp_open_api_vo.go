@@ -19,8 +19,9 @@ import (
 // checks if the IgmpOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IgmpOpenApiVO{}
 
-// IgmpOpenApiVO IGMP's configuration.
+// IgmpOpenApiVO struct for IgmpOpenApiVO
 type IgmpOpenApiVO struct {
+	// Whether IGMP proxy is enabled.
 	Enable bool `json:"enable"`
 	// Gateway Feature Description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`

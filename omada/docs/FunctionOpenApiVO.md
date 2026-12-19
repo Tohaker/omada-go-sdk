@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Functions** | Pointer to **[]string** | Check used function. | [optional] 
+**Functions** | Pointer to **[]string** | List of functions currently using the target item. | [optional] 
 
 ## Methods
 

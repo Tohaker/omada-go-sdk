@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomConfig** | Pointer to [**IptvCustomOpenApiVO**](IptvCustomOpenApiVO.md) |  | [optional] 
-**DslConfig** | Pointer to [**IptvDslOpenApiVO**](IptvDslOpenApiVO.md) |  | [optional] 
+**CustomConfig** | Pointer to [**IptvCustomOpenApiVO**](IptvCustomOpenApiVO.md) | Required when parameter[mode] is 1 | [optional] 
+**DslConfig** | Pointer to [**IptvDslOpenApiVO**](IptvDslOpenApiVO.md) | Configurations that appear only when DSL WAN port is selected. | [optional] 
 **Enable** | **bool** | Whether to enable iptv feature. Options: &#39;true&#39; or &#39;false&#39;. | 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **Mode** | **int32** | Mode should be a value as follows: 0:Bridge, 1:Custom | 

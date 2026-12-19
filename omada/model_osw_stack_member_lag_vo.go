@@ -17,10 +17,8 @@ import (
 // checks if the OswStackMemberLagVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberLagVO{}
 
-// OswStackMemberLagVO Stack lags
+// OswStackMemberLagVO struct for OswStackMemberLagVO
 type OswStackMemberLagVO struct {
-	// Site
-	Site *string `json:"Site,omitempty"`
 	// All aggregating ports of the current Switch
 	AllAggregatingPorts []int32 `json:"allAggregatingPorts,omitempty"`
 	// All Aggregating Standard Ports
@@ -37,9 +35,11 @@ type OswStackMemberLagVO struct {
 	AllMlagDadPorts []int32 `json:"allMlagDadPorts,omitempty"`
 	// All ports configured with M-LAG PeerLink on the current Switch
 	AllMlagPeerLinkPorts []int32 `json:"allMlagPeerLinkPorts,omitempty"`
+	// Speed Limit
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
 	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Indicates whether to disable
 	Disable *bool `json:"disable,omitempty"`
@@ -65,6 +65,7 @@ type OswStackMemberLagVO struct {
 	IgmpSnoopingEnable *bool `json:"igmpSnoopingEnable,omitempty"`
 	// Lag ID
 	LagId *int32 `json:"lagId,omitempty"`
+	// Lag Status
 	LagStatus *OswLagStatusVO `json:"lagStatus,omitempty"`
 	// Lag Type should be a value as follows: 1: STATIC; 2: LACP; 3: LACP ACTIVE; 4: LACP PASSIVE
 	LagType *int32 `json:"lagType,omitempty"`
@@ -80,7 +81,9 @@ type OswStackMemberLagVO struct {
 	MlagEnable *bool `json:"mlagEnable,omitempty"`
 	// M-LAG Name
 	MlagName *string `json:"mlagName,omitempty"`
+	// M-LAG Peer All Ports Config Info, used to determine whether the port can be selected
 	MlagPeerAllPortsConfigInfo *OswMlagPeerAllPortsConfigInfoVO `json:"mlagPeerAllPortsConfigInfo,omitempty"`
+	// M-LAG Peer Setting
 	MlagPeerSetting *OswMlagPeerSettingVO `json:"mlagPeerSetting,omitempty"`
 	// Indicates whether mld fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
@@ -96,6 +99,7 @@ type OswStackMemberLagVO struct {
 	NetworkMode *int32 `json:"networkMode,omitempty"`
 	// Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom
 	NetworkTagsSetting *int32 `json:"networkTagsSetting,omitempty"`
+	// Vlans configured in oui based rules.
 	OuiBasedVlanNetworks *OswPortOuiBasedVlanVO `json:"ouiBasedVlanNetworks,omitempty"`
 	// Indicates whether port alert is enabled
 	PortAlertEnable *bool `json:"portAlertEnable,omitempty"`
@@ -119,19 +123,23 @@ type OswStackMemberLagVO struct {
 	QueueId *int32 `json:"queueId,omitempty"`
 	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
+	// Site
+	Site *string `json:"site,omitempty"`
 	// Indicates whether SpanningTree is enabled
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
 	// Lag StPorts
 	StPorts []string `json:"stPorts,omitempty"`
 	// LAG Standard ports
 	StandardPorts []OswStandPortVO `json:"standardPorts,omitempty"`
+	// Storm Control
 	StormCtrl *OswStormCtrlVO `json:"stormCtrl,omitempty"`
 	// Switch ID
 	SwitchId *string `json:"switchId,omitempty"`
 	// Switch MAC Address
 	SwitchMac *string `json:"switchMac,omitempty"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Lag label ID List
 	TagIds []string `json:"tagIds,omitempty"`
@@ -141,7 +149,7 @@ type OswStackMemberLagVO struct {
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
 	// TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP
 	TrustMode *int32 `json:"trustMode,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
 	// Untag Network IDs
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
@@ -172,38 +180,6 @@ func NewOswStackMemberLagVO() *OswStackMemberLagVO {
 func NewOswStackMemberLagVOWithDefaults() *OswStackMemberLagVO {
 	this := OswStackMemberLagVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswStackMemberLagVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswStackMemberLagVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswStackMemberLagVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswStackMemberLagVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetAllAggregatingPorts returns the AllAggregatingPorts field value if set, zero value otherwise.
@@ -1870,6 +1846,38 @@ func (o *OswStackMemberLagVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswStackMemberLagVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackMemberLagVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswStackMemberLagVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswStackMemberLagVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetSpanningTreeEnable returns the SpanningTreeEnable field value if set, zero value otherwise.
 func (o *OswStackMemberLagVO) GetSpanningTreeEnable() bool {
 	if o == nil || IsNil(o.SpanningTreeEnable) {
@@ -2488,9 +2496,6 @@ func (o OswStackMemberLagVO) MarshalJSON() ([]byte, error) {
 
 func (o OswStackMemberLagVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.AllAggregatingPorts) {
 		toSerialize["allAggregatingPorts"] = o.AllAggregatingPorts
 	}
@@ -2646,6 +2651,9 @@ func (o OswStackMemberLagVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.SpanningTreeEnable) {
 		toSerialize["spanningTreeEnable"] = o.SpanningTreeEnable

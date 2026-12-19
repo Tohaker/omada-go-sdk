@@ -5,21 +5,23 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Activated** | Pointer to **int32** | device activated | [optional] 
-**AllAps** | Pointer to **int32** | eap health stat | [optional] 
-**AllDevices** | Pointer to **int32** | the number of all devices | [optional] 
-**AllOlts** | Pointer to **int32** | eap health stat | [optional] 
-**AllSwitchsAndGateway** | Pointer to **int32** | the number of switchs and gateway | [optional] 
-**Config** | Pointer to **int32** | device config | [optional] 
-**EapHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) |  | [optional] 
+**AllAps** | Pointer to **int32** | Number of all managed access points. | [optional] 
+**AllDevices** | Pointer to **int32** | Number of all managed devices. | [optional] 
+**AllOlts** | Pointer to **int32** | Number of all managed OLTs. | [optional] 
+**AllSwitchsAndGateway** | Pointer to **int32** | Number of all managed switches and gateways. | [optional] 
+**Calculating** | Pointer to **int32** | device health stat is calculating | [optional] 
+**Config** | Pointer to **int32** | Number of managed access points included in configuration statistics. | [optional] 
+**Disconnected** | Pointer to **int32** | device is disconnected | [optional] 
+**EapHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) | Health score statistics for managed EAPs; null when no managed EAP exists. | [optional] 
 **Expired** | Pointer to **int32** | device expired | [optional] 
 **Fair** | Pointer to **int32** | device health stat is fair | [optional] 
-**GatewayHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) |  | [optional] 
+**GatewayHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) | the health stat of gateway | [optional] 
 **Good** | Pointer to **int32** | device health stat is good | [optional] 
-**Mesh** | Pointer to **int32** | device mesh | [optional] 
+**Mesh** | Pointer to **int32** | Number of managed access points that support mesh. | [optional] 
 **NoData** | Pointer to **int32** | no health stat data | [optional] 
-**Performance** | Pointer to **int32** | device performance | [optional] 
+**Performance** | Pointer to **int32** | Number of managed access points included in performance statistics. | [optional] 
 **Poor** | Pointer to **int32** | device health stat is poor | [optional] 
-**SwitchHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) |  | [optional] 
+**SwitchHealth** | Pointer to [**HealthStatOpenApiVO**](HealthStatOpenApiVO.md) | Health score statistics for managed switches; null when no managed switch exists. | [optional] 
 **UnActivated** | Pointer to **int32** | device unActivated | [optional] 
 
 ## Methods
@@ -166,6 +168,31 @@ SetAllSwitchsAndGateway sets AllSwitchsAndGateway field to given value.
 
 HasAllSwitchsAndGateway returns a boolean if a field has been set.
 
+### GetCalculating
+
+`func (o *GlobalDeviceStatOpenApiVO) GetCalculating() int32`
+
+GetCalculating returns the Calculating field if non-nil, zero value otherwise.
+
+### GetCalculatingOk
+
+`func (o *GlobalDeviceStatOpenApiVO) GetCalculatingOk() (*int32, bool)`
+
+GetCalculatingOk returns a tuple with the Calculating field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculating
+
+`func (o *GlobalDeviceStatOpenApiVO) SetCalculating(v int32)`
+
+SetCalculating sets Calculating field to given value.
+
+### HasCalculating
+
+`func (o *GlobalDeviceStatOpenApiVO) HasCalculating() bool`
+
+HasCalculating returns a boolean if a field has been set.
+
 ### GetConfig
 
 `func (o *GlobalDeviceStatOpenApiVO) GetConfig() int32`
@@ -190,6 +217,31 @@ SetConfig sets Config field to given value.
 `func (o *GlobalDeviceStatOpenApiVO) HasConfig() bool`
 
 HasConfig returns a boolean if a field has been set.
+
+### GetDisconnected
+
+`func (o *GlobalDeviceStatOpenApiVO) GetDisconnected() int32`
+
+GetDisconnected returns the Disconnected field if non-nil, zero value otherwise.
+
+### GetDisconnectedOk
+
+`func (o *GlobalDeviceStatOpenApiVO) GetDisconnectedOk() (*int32, bool)`
+
+GetDisconnectedOk returns a tuple with the Disconnected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisconnected
+
+`func (o *GlobalDeviceStatOpenApiVO) SetDisconnected(v int32)`
+
+SetDisconnected sets Disconnected field to given value.
+
+### HasDisconnected
+
+`func (o *GlobalDeviceStatOpenApiVO) HasDisconnected() bool`
+
+HasDisconnected returns a boolean if a field has been set.
 
 ### GetEapHealth
 

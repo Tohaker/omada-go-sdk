@@ -23,15 +23,20 @@ type OuiBasedVlanDeviceInfoVO struct {
 	Active *bool `json:"active,omitempty"`
 	// Specifies whether the device was added offline in advance. A value of true indicates that the device was pre-added offline and has not yet been adopted.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// The AP Group name the device belongs to.
+	ApGroupName *string `json:"apGroupName,omitempty"`
 	// The lag ids that has some vlan not included in port vlan.
 	CustomLagIds []int32 `json:"customLagIds,omitempty"`
 	// The ports that has some vlan not included in port vlan.
 	CustomPorts []int32 `json:"customPorts,omitempty"`
+	// Device Misc
 	DeviceMisc *OswDeviceMiscVO `json:"deviceMisc,omitempty"`
 	// DeviceSeriesType should be a value as follows: 0:advanced; 1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Whether it is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// The firmware version of the device.
+	Firmware *string `json:"firmware,omitempty"`
 	// IP Address
 	Ip *string `json:"ip,omitempty"`
 	// The lag list of the switch device.
@@ -42,6 +47,7 @@ type OuiBasedVlanDeviceInfoVO struct {
 	LanList []string `json:"lanList,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
+	// The mlag info if it belongs to a mlag.
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 	// Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -61,6 +67,7 @@ type OuiBasedVlanDeviceInfoVO struct {
 	SsidIds []string `json:"ssidIds,omitempty"`
 	// Parameter [stack] indicates whether the device supports stacking.
 	Stack *bool `json:"stack,omitempty"`
+	// The stack info if it belongs to a stack.
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
 	// Stack ports info.
 	StackPorts []OswStackPortGroupVO `json:"stackPorts,omitempty"`
@@ -157,6 +164,38 @@ func (o *OuiBasedVlanDeviceInfoVO) HasAddedInAdvanced() bool {
 // SetAddedInAdvanced gets a reference to the given bool and assigns it to the AddedInAdvanced field.
 func (o *OuiBasedVlanDeviceInfoVO) SetAddedInAdvanced(v bool) {
 	o.AddedInAdvanced = &v
+}
+
+// GetApGroupName returns the ApGroupName field value if set, zero value otherwise.
+func (o *OuiBasedVlanDeviceInfoVO) GetApGroupName() string {
+	if o == nil || IsNil(o.ApGroupName) {
+		var ret string
+		return ret
+	}
+	return *o.ApGroupName
+}
+
+// GetApGroupNameOk returns a tuple with the ApGroupName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OuiBasedVlanDeviceInfoVO) GetApGroupNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ApGroupName) {
+		return nil, false
+	}
+	return o.ApGroupName, true
+}
+
+// HasApGroupName returns a boolean if a field has been set.
+func (o *OuiBasedVlanDeviceInfoVO) HasApGroupName() bool {
+	if o != nil && !IsNil(o.ApGroupName) {
+		return true
+	}
+
+	return false
+}
+
+// SetApGroupName gets a reference to the given string and assigns it to the ApGroupName field.
+func (o *OuiBasedVlanDeviceInfoVO) SetApGroupName(v string) {
+	o.ApGroupName = &v
 }
 
 // GetCustomLagIds returns the CustomLagIds field value if set, zero value otherwise.
@@ -317,6 +356,38 @@ func (o *OuiBasedVlanDeviceInfoVO) HasEs() bool {
 // SetEs gets a reference to the given bool and assigns it to the Es field.
 func (o *OuiBasedVlanDeviceInfoVO) SetEs(v bool) {
 	o.Es = &v
+}
+
+// GetFirmware returns the Firmware field value if set, zero value otherwise.
+func (o *OuiBasedVlanDeviceInfoVO) GetFirmware() string {
+	if o == nil || IsNil(o.Firmware) {
+		var ret string
+		return ret
+	}
+	return *o.Firmware
+}
+
+// GetFirmwareOk returns a tuple with the Firmware field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OuiBasedVlanDeviceInfoVO) GetFirmwareOk() (*string, bool) {
+	if o == nil || IsNil(o.Firmware) {
+		return nil, false
+	}
+	return o.Firmware, true
+}
+
+// HasFirmware returns a boolean if a field has been set.
+func (o *OuiBasedVlanDeviceInfoVO) HasFirmware() bool {
+	if o != nil && !IsNil(o.Firmware) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmware gets a reference to the given string and assigns it to the Firmware field.
+func (o *OuiBasedVlanDeviceInfoVO) SetFirmware(v string) {
+	o.Firmware = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -1071,6 +1142,9 @@ func (o OuiBasedVlanDeviceInfoVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AddedInAdvanced) {
 		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
 	}
+	if !IsNil(o.ApGroupName) {
+		toSerialize["apGroupName"] = o.ApGroupName
+	}
 	if !IsNil(o.CustomLagIds) {
 		toSerialize["customLagIds"] = o.CustomLagIds
 	}
@@ -1085,6 +1159,9 @@ func (o OuiBasedVlanDeviceInfoVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
+	}
+	if !IsNil(o.Firmware) {
+		toSerialize["firmware"] = o.Firmware
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip

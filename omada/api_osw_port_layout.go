@@ -23,9 +23,9 @@ import (
 type OswPortLayoutAPI interface {
 
 	/*
-	GetOswPortLayoutVO Get all osw port layout.
+	GetOswPortLayoutVO Get all OSW port layout
 
-	Get all osw port layout.
+	Get all OSW port layout.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -34,8 +34,8 @@ type OswPortLayoutAPI interface {
 	GetOswPortLayoutVO(ctx context.Context, omadacId string) OswPortLayoutAPIGetOswPortLayoutVORequest
 
 	// GetOswPortLayoutVOExecute executes the request
-	//  @return OperationResponse
-	GetOswPortLayoutVOExecute(r OswPortLayoutAPIGetOswPortLayoutVORequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseOswPortLayoutVO
+	GetOswPortLayoutVOExecute(r OswPortLayoutAPIGetOswPortLayoutVORequest) (*OperationResponseOswPortLayoutVO, *http.Response, error)
 }
 
 // OswPortLayoutAPIService OswPortLayoutAPI service
@@ -47,14 +47,14 @@ type OswPortLayoutAPIGetOswPortLayoutVORequest struct {
 	omadacId string
 }
 
-func (r OswPortLayoutAPIGetOswPortLayoutVORequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r OswPortLayoutAPIGetOswPortLayoutVORequest) Execute() (*OperationResponseOswPortLayoutVO, *http.Response, error) {
 	return r.ApiService.GetOswPortLayoutVOExecute(r)
 }
 
 /*
-GetOswPortLayoutVO Get all osw port layout.
+GetOswPortLayoutVO Get all OSW port layout
 
-Get all osw port layout.
+Get all OSW port layout.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -69,13 +69,13 @@ func (a *OswPortLayoutAPIService) GetOswPortLayoutVO(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *OswPortLayoutAPIService) GetOswPortLayoutVOExecute(r OswPortLayoutAPIGetOswPortLayoutVORequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseOswPortLayoutVO
+func (a *OswPortLayoutAPIService) GetOswPortLayoutVOExecute(r OswPortLayoutAPIGetOswPortLayoutVORequest) (*OperationResponseOswPortLayoutVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseOswPortLayoutVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OswPortLayoutAPIService.GetOswPortLayoutVO")

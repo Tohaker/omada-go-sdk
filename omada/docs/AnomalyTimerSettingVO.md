@@ -4,18 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Category** | Pointer to **string** | Event category filter, comma-separated. Required when selectAll is true. | [optional] 
-**End** | Pointer to **int64** | End time in seconds (Unix timestamp). | [optional] 
-**EndTime** | **int64** | End time in milliseconds (Unix timestamp). | 
+**Category** | Pointer to **string** | Event category filter, comma-separated. Required when selectAll is true. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security. | [optional] 
+**EndTime** | **int64** | End time in milliseconds (Unix timestamp). unit: millisecond | 
 **Incidents** | Pointer to [**[]AnomalyBriefQueryVO**](AnomalyBriefQueryVO.md) | List of anomaly event objects to operate on, identified by anomaly code and MAC. | [optional] 
 **Level** | Pointer to **int32** | Event severity level filter. 0: Critical, 1: Error, 2: Warning, 3: Info. | [optional] 
 **ObjectType** | Pointer to **string** | Object type filter, comma-separated (e.g. &#39;ap,wirelessClient&#39;). Required when selectAll is true. | [optional] 
 **SearchKey** | Pointer to **string** | Search keyword for event content, device name/MAC/IP. Required when selectAll is true. | [optional] 
 **SelectAll** | Pointer to **bool** | Whether to select all incidents. If true, &#39;incidents&#39; list items are excluded; otherwise only listed items are processed. | [optional] 
-**Start** | Pointer to **int64** | Start time in seconds (Unix timestamp). | [optional] 
-**StartTime** | **int64** | Start time in milliseconds (Unix timestamp). | 
-**Status** | **int32** | Current event status. 0: Unresolved, 1: Resolved, 2: Ignored. 3: Ongoing | 
-**TargetStatus** | Pointer to **int32** | Target event status for modification. 0: Unresolved 1: Resolved, 2: Ignored. Not required for deletion. | [optional] 
+**StartTime** | **int64** | Start time in milliseconds (Unix timestamp). unit: millisecond | 
+**Status** | **int32** | Current event status. 0: Unresolved, 1: Resolved, 2: Ignored, 3: Ongoing, 4：Mac Ignored | 
+**TargetStatus** | Pointer to **int32** | Target event status for modification. 0: Unresolved 1: Resolved, 2: Ignored (legacy), 4: Mac Ignored. Not required for deletion. | [optional] 
 
 ## Methods
 
@@ -60,31 +58,6 @@ SetCategory sets Category field to given value.
 `func (o *AnomalyTimerSettingVO) HasCategory() bool`
 
 HasCategory returns a boolean if a field has been set.
-
-### GetEnd
-
-`func (o *AnomalyTimerSettingVO) GetEnd() int64`
-
-GetEnd returns the End field if non-nil, zero value otherwise.
-
-### GetEndOk
-
-`func (o *AnomalyTimerSettingVO) GetEndOk() (*int64, bool)`
-
-GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnd
-
-`func (o *AnomalyTimerSettingVO) SetEnd(v int64)`
-
-SetEnd sets End field to given value.
-
-### HasEnd
-
-`func (o *AnomalyTimerSettingVO) HasEnd() bool`
-
-HasEnd returns a boolean if a field has been set.
 
 ### GetEndTime
 
@@ -230,31 +203,6 @@ SetSelectAll sets SelectAll field to given value.
 `func (o *AnomalyTimerSettingVO) HasSelectAll() bool`
 
 HasSelectAll returns a boolean if a field has been set.
-
-### GetStart
-
-`func (o *AnomalyTimerSettingVO) GetStart() int64`
-
-GetStart returns the Start field if non-nil, zero value otherwise.
-
-### GetStartOk
-
-`func (o *AnomalyTimerSettingVO) GetStartOk() (*int64, bool)`
-
-GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStart
-
-`func (o *AnomalyTimerSettingVO) SetStart(v int64)`
-
-SetStart sets Start field to given value.
-
-### HasStart
-
-`func (o *AnomalyTimerSettingVO) HasStart() bool`
-
-HasStart returns a boolean if a field has been set.
 
 ### GetStartTime
 

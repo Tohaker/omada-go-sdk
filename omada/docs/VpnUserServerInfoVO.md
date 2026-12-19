@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | ID of the VPN. | [optional] 
-**Name** | Pointer to **string** | VPN name. | [optional] 
+**Id** | Pointer to **string** | ID of the VPN, unified primary ID | [optional] 
+**VpnId** | Pointer to **string** | ID of the VPN, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
+**VpnName** | Pointer to **string** | VPN name. | [optional] 
 **VpnType** | Pointer to **int32** | Server Vpn type. 0: L2TP; 1: PPTP; 3: OpenVPN; 5: SSL VPN. | [optional] 
 
 ## Methods
@@ -52,30 +53,55 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
-### GetName
+### GetVpnId
 
-`func (o *VpnUserServerInfoVO) GetName() string`
+`func (o *VpnUserServerInfoVO) GetVpnId() string`
 
-GetName returns the Name field if non-nil, zero value otherwise.
+GetVpnId returns the VpnId field if non-nil, zero value otherwise.
 
-### GetNameOk
+### GetVpnIdOk
 
-`func (o *VpnUserServerInfoVO) GetNameOk() (*string, bool)`
+`func (o *VpnUserServerInfoVO) GetVpnIdOk() (*string, bool)`
 
-GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
+GetVpnIdOk returns a tuple with the VpnId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetName
+### SetVpnId
 
-`func (o *VpnUserServerInfoVO) SetName(v string)`
+`func (o *VpnUserServerInfoVO) SetVpnId(v string)`
 
-SetName sets Name field to given value.
+SetVpnId sets VpnId field to given value.
 
-### HasName
+### HasVpnId
 
-`func (o *VpnUserServerInfoVO) HasName() bool`
+`func (o *VpnUserServerInfoVO) HasVpnId() bool`
 
-HasName returns a boolean if a field has been set.
+HasVpnId returns a boolean if a field has been set.
+
+### GetVpnName
+
+`func (o *VpnUserServerInfoVO) GetVpnName() string`
+
+GetVpnName returns the VpnName field if non-nil, zero value otherwise.
+
+### GetVpnNameOk
+
+`func (o *VpnUserServerInfoVO) GetVpnNameOk() (*string, bool)`
+
+GetVpnNameOk returns a tuple with the VpnName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVpnName
+
+`func (o *VpnUserServerInfoVO) SetVpnName(v string)`
+
+SetVpnName sets VpnName field to given value.
+
+### HasVpnName
+
+`func (o *VpnUserServerInfoVO) HasVpnName() bool`
+
+HasVpnName returns a boolean if a field has been set.
 
 ### GetVpnType
 

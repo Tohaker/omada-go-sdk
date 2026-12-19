@@ -43,9 +43,9 @@ type SiteSummaryInfo struct {
 	SupportL2 *bool `json:"supportL2,omitempty"`
 	// Site tag ID
 	TagIds []string `json:"tagIds,omitempty"`
-	// For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide.
+	// For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide.
 	TimeZone *string `json:"timeZone,omitempty"`
-	// Site type(only for pro controller). It should be a value as follows: 0: Basic Site; 1: Pro Site
+	// Site type. It should be a value as follows: 0: Basic Site; 1: Pro Site
 	Type *int32 `json:"type,omitempty"`
 }
 

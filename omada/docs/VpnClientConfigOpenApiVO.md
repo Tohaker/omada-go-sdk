@@ -5,14 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllowedServerAddress** | Pointer to **[]string** | Wire Guard allowed server address. | [optional] 
-**ClientPassword** | Pointer to **string** | Client password of the VPN. | [optional] 
+**ClientPassword** | Pointer to **string** | Client password of the VPN. Required when [vpnType] is 0 (L2TP), 1 (PPTP), or 3 (OpenVPN with account auth). | [optional] 
 **ClientPort** | Pointer to **int32** | Client port should be within the range of 1–65535. | [optional] 
-**ClientUsername** | Pointer to **string** | Client username of the VPN. | [optional] 
+**ClientUsername** | Pointer to **string** | Client username of the VPN. Required when [vpnType] is 0 (L2TP), 1 (PPTP), or 3 (OpenVPN with account auth). | [optional] 
 **CustomNetwork** | Pointer to [**[]VpnIPSubnetsOpenApiVO**](VpnIPSubnetsOpenApiVO.md) | Custom networks of the VPN. | [optional] 
 **Dns1** | Pointer to **string** | Primary DNS of the VPN. | [optional] 
 **Dns2** | Pointer to **string** | Secondary DNS of the VPN. | [optional] 
 **Encryption** | Pointer to **int32** | Encryption should be a value as follows: 0: Encrypted; 1: Unencrypted; 2: Auto. | [optional] 
 **KeepAlive** | Pointer to **int32** | The keepalive second of WireGuard peer should be within the range of 0-65535. | [optional] 
+**KillSwitch** | Pointer to **bool** | Prevents the client device from connecting to the internet if the VPN connection drops. | [optional] 
 **Mtu** | Pointer to **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. | [optional] 
 **Name** | **string** | Name should contain 1 to 63 characters. | 
 **NetworkList** | Pointer to **[]string** | Network list of the VPN. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
@@ -21,22 +22,22 @@ Name | Type | Description | Notes
 **PreSharedKey** | Pointer to **string** | Pre-shared key of the VPN. | [optional] 
 **PrivateKey** | Pointer to **string** | The private key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. | [optional] 
 **RemoteIp** | **string** | Remote IP of the VPN | 
-**RemoteSubnet** | Pointer to **[]string** | Remote subnet of the VPN. | [optional] 
-**ServerPublicKey** | **string** | The public key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. | 
-**ServicePort** | **int32** | Service port should be within the range of 1–65535. | 
-**Setup** | **int32** | Wire Guard setup should be a value as follows: 0: file; 1: manual. | 
+**RemoteSubnet** | Pointer to **[]string** | Remote subnet of the VPN. Each entry should be in CIDR notation, e.g. 192.168.1.0/24. | [optional] 
+**ServerPublicKey** | Pointer to **string** | The public key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. Parameter [serverPublicKey] is required when [vpnType] is 4 (WireGuard). | [optional] 
+**ServicePort** | Pointer to **int32** | Service port should be within the range of 1–65535. Parameter [servicePort] is required when [vpnType] is 3 (OpenVPN) or 4 (WireGuard). | [optional] 
+**Setup** | Pointer to **int32** | Wire Guard setup should be a value as follows: 0: file; 1: manual. Parameter [setup] is required when [vpnType] is 4 (WireGuard). | [optional] 
 **Status** | **bool** | Status of the VPN. | 
 **TunnelIp** | Pointer to **string** | The local IP address of WireGuard VPN. | [optional] 
-**VpnConfiguration** | [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) |  | 
+**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) | VPN configuration of the VPN. Required when [vpnType] is 3 (OpenVPN). | [optional] 
 **VpnType** | **int32** | Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. | 
-**Wans** | **[]string** | WAN list of the VPN. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | 
+**Wans** | Pointer to **[]string** | WAN list of the VPN. Required when [vpnType] is 0 (L2TP), 1 (PPTP), or 3 (OpenVPN). WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | [optional] 
 **WorkingMode** | Pointer to **int32** | Working Mode should be a value as follow: 0:NAT 1:Routing. | [optional] 
 
 ## Methods
 
 ### NewVpnClientConfigOpenApiVO
 
-`func NewVpnClientConfigOpenApiVO(name string, remoteIp string, serverPublicKey string, servicePort int32, setup int32, status bool, vpnConfiguration VpnCertificateOpenApiVO, vpnType int32, wans []string, ) *VpnClientConfigOpenApiVO`
+`func NewVpnClientConfigOpenApiVO(name string, remoteIp string, status bool, vpnType int32, ) *VpnClientConfigOpenApiVO`
 
 NewVpnClientConfigOpenApiVO instantiates a new VpnClientConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -276,6 +277,31 @@ SetKeepAlive sets KeepAlive field to given value.
 
 HasKeepAlive returns a boolean if a field has been set.
 
+### GetKillSwitch
+
+`func (o *VpnClientConfigOpenApiVO) GetKillSwitch() bool`
+
+GetKillSwitch returns the KillSwitch field if non-nil, zero value otherwise.
+
+### GetKillSwitchOk
+
+`func (o *VpnClientConfigOpenApiVO) GetKillSwitchOk() (*bool, bool)`
+
+GetKillSwitchOk returns a tuple with the KillSwitch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKillSwitch
+
+`func (o *VpnClientConfigOpenApiVO) SetKillSwitch(v bool)`
+
+SetKillSwitch sets KillSwitch field to given value.
+
+### HasKillSwitch
+
+`func (o *VpnClientConfigOpenApiVO) HasKillSwitch() bool`
+
+HasKillSwitch returns a boolean if a field has been set.
+
 ### GetMtu
 
 `func (o *VpnClientConfigOpenApiVO) GetMtu() int32`
@@ -510,6 +536,11 @@ and a boolean to check if the value has been set.
 
 SetServerPublicKey sets ServerPublicKey field to given value.
 
+### HasServerPublicKey
+
+`func (o *VpnClientConfigOpenApiVO) HasServerPublicKey() bool`
+
+HasServerPublicKey returns a boolean if a field has been set.
 
 ### GetServicePort
 
@@ -530,6 +561,11 @@ and a boolean to check if the value has been set.
 
 SetServicePort sets ServicePort field to given value.
 
+### HasServicePort
+
+`func (o *VpnClientConfigOpenApiVO) HasServicePort() bool`
+
+HasServicePort returns a boolean if a field has been set.
 
 ### GetSetup
 
@@ -550,6 +586,11 @@ and a boolean to check if the value has been set.
 
 SetSetup sets Setup field to given value.
 
+### HasSetup
+
+`func (o *VpnClientConfigOpenApiVO) HasSetup() bool`
+
+HasSetup returns a boolean if a field has been set.
 
 ### GetStatus
 
@@ -615,6 +656,11 @@ and a boolean to check if the value has been set.
 
 SetVpnConfiguration sets VpnConfiguration field to given value.
 
+### HasVpnConfiguration
+
+`func (o *VpnClientConfigOpenApiVO) HasVpnConfiguration() bool`
+
+HasVpnConfiguration returns a boolean if a field has been set.
 
 ### GetVpnType
 
@@ -655,6 +701,11 @@ and a boolean to check if the value has been set.
 
 SetWans sets Wans field to given value.
 
+### HasWans
+
+`func (o *VpnClientConfigOpenApiVO) HasWans() bool`
+
+HasWans returns a boolean if a field has been set.
 
 ### GetWorkingMode
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **AdminStatus** | **string** | The enable status of the service flows matched by this Service Port. AdminStatus should be a value as follows: DISABLE,ENABLE. Default value: ENABLE. | 
 **BatchConfig** | **bool** | Whether it is batch addition.Default value:false | 
 **Description** | Pointer to **string** | Description of service port.Description should be 1-32 characters, including letters, numbers, and symbols (-@_:/.). | [optional] 
-**EtherType** | Pointer to **string** | EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE | [optional] 
+**EtherType** | Pointer to **string** | Ether type should be a value as follows: NONE, IPV4OE, IPV6OE, PPPOE. | [optional] 
 **GemPortId** | Pointer to **int32** | GemPortId should be within the range of 1 to 1023 | [optional] 
 **InboundTrafficProfileId** | Pointer to **int32** | InboundTrafficProfileId should be within the range of 0 to 512 | [optional] 
 **Index** | Pointer to **int32** | ID of service port.Index should be within the range of 1 to 8100 | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **PonPortStr** | Pointer to **string** | String form of pon port | [optional] 
 **StatisticPerformance** | **string** | The traffic statistics switch status for the service flows matched by this Service Port. StatisticPerformance should be a value as follows: DISABLE,ENABLE. Default value: DISABLE. | 
 **Svlan** | Pointer to **int32** | SVlan should be within the range of 1 to 4095 | [optional] 
-**TagAction** | Pointer to **string** | TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE | [optional] 
+**TagAction** | Pointer to **string** | Tag action should be a value as follows: DEFAULT, TRANSPARENT, TRANSLATE, TRANSLATE_AND_ADD, ADD_DOUBLE. | [optional] 
 **UserVlan** | Pointer to **int32** | UserVlan should be within the range of 0 to 4095 | [optional] 
 **UserVlanPriority** | Pointer to **int32** | UserVlanPriority should be within the range of -1 to 7 | [optional] 
 

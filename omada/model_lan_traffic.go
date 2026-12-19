@@ -17,7 +17,7 @@ import (
 // checks if the LanTraffic type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanTraffic{}
 
-// LanTraffic LAN traffic info
+// LanTraffic struct for LanTraffic
 type LanTraffic struct {
 	// Total RX bytes, Unit: Byte
 	Rx *int64 `json:"rx,omitempty"`

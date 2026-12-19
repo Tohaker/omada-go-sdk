@@ -21,7 +21,7 @@ var _ MappedNullable = &ImportDhcpReservationListFromFileRequest{}
 // ImportDhcpReservationListFromFileRequest struct for ImportDhcpReservationListFromFileRequest
 type ImportDhcpReservationListFromFileRequest struct {
 	// DHCP reservation file.
-	File **os.File `json:"file,omitempty"`
+	Arg4 **os.File `json:"arg4,omitempty"`
 }
 
 // NewImportDhcpReservationListFromFileRequest instantiates a new ImportDhcpReservationListFromFileRequest object
@@ -41,36 +41,36 @@ func NewImportDhcpReservationListFromFileRequestWithDefaults() *ImportDhcpReserv
 	return &this
 }
 
-// GetFile returns the File field value if set, zero value otherwise.
-func (o *ImportDhcpReservationListFromFileRequest) GetFile() *os.File {
-	if o == nil || IsNil(o.File) {
+// GetArg4 returns the Arg4 field value if set, zero value otherwise.
+func (o *ImportDhcpReservationListFromFileRequest) GetArg4() *os.File {
+	if o == nil || IsNil(o.Arg4) {
 		var ret *os.File
 		return ret
 	}
-	return *o.File
+	return *o.Arg4
 }
 
-// GetFileOk returns a tuple with the File field value if set, nil otherwise
+// GetArg4Ok returns a tuple with the Arg4 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ImportDhcpReservationListFromFileRequest) GetFileOk() (**os.File, bool) {
-	if o == nil || IsNil(o.File) {
+func (o *ImportDhcpReservationListFromFileRequest) GetArg4Ok() (**os.File, bool) {
+	if o == nil || IsNil(o.Arg4) {
 		return nil, false
 	}
-	return o.File, true
+	return o.Arg4, true
 }
 
-// HasFile returns a boolean if a field has been set.
-func (o *ImportDhcpReservationListFromFileRequest) HasFile() bool {
-	if o != nil && !IsNil(o.File) {
+// HasArg4 returns a boolean if a field has been set.
+func (o *ImportDhcpReservationListFromFileRequest) HasArg4() bool {
+	if o != nil && !IsNil(o.Arg4) {
 		return true
 	}
 
 	return false
 }
 
-// SetFile gets a reference to the given *os.File and assigns it to the File field.
-func (o *ImportDhcpReservationListFromFileRequest) SetFile(v *os.File) {
-	o.File = &v
+// SetArg4 gets a reference to the given *os.File and assigns it to the Arg4 field.
+func (o *ImportDhcpReservationListFromFileRequest) SetArg4(v *os.File) {
+	o.Arg4 = &v
 }
 
 func (o ImportDhcpReservationListFromFileRequest) MarshalJSON() ([]byte, error) {
@@ -83,8 +83,8 @@ func (o ImportDhcpReservationListFromFileRequest) MarshalJSON() ([]byte, error) 
 
 func (o ImportDhcpReservationListFromFileRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.File) {
-		toSerialize["file"] = o.File
+	if !IsNil(o.Arg4) {
+		toSerialize["arg4"] = o.Arg4
 	}
 	return toSerialize, nil
 }

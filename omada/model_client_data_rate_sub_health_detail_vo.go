@@ -17,13 +17,17 @@ import (
 // checks if the ClientDataRateSubHealthDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientDataRateSubHealthDetailVO{}
 
-// ClientDataRateSubHealthDetailVO Negotiation rate health info and score
+// ClientDataRateSubHealthDetailVO struct for ClientDataRateSubHealthDetailVO
 type ClientDataRateSubHealthDetailVO struct {
+	// Average receive negotiation rate during the selected time period. Unit: Kbps.
 	AverageRxRate *int64 `json:"averageRxRate,omitempty"`
+	// Average transmit negotiation rate during the selected time period. Unit: Kbps.
 	AverageTxRate *int64 `json:"averageTxRate,omitempty"`
 	// Incident information for this health dimension, null if no incidents
 	Incidents []AnomalyBriefCountVO `json:"incidents,omitempty"`
+	// Time series of receive negotiation rate values for the selected period. Each item's time is a Unix timestamp in milliseconds.
 	PastRxRate []LongTimeValueItemVO `json:"pastRxRate,omitempty"`
+	// Time series of transmit negotiation rate values for the selected period. Each item's time is a Unix timestamp in milliseconds.
 	PastTxRate []LongTimeValueItemVO `json:"pastTxRate,omitempty"`
 	// Sub dimension health score
 	SummaryScore *int32 `json:"summaryScore,omitempty"`

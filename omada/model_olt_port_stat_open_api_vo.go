@@ -17,7 +17,7 @@ import (
 // checks if the OltPortStatOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OltPortStatOpenApiVO{}
 
-// OltPortStatOpenApiVO Traffic information of ports
+// OltPortStatOpenApiVO struct for OltPortStatOpenApiVO
 type OltPortStatOpenApiVO struct {
 	// Port of OLT
 	Port *string `json:"port,omitempty"`

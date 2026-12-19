@@ -25,7 +25,8 @@ type ControllerRoleDetailVO struct {
 	Id *string `json:"id,omitempty"`
 	// Role Name
 	Name *string `json:"name,omitempty"`
-	Privilege *ControllerRoleVO `json:"privilege,omitempty"`
+	// Privileges granted to the role. The map key is the permission name, and the map value is the permission value: 0 means not granted, and a value greater than 0 means granted. For details of the map key, see the Standard and Customer-Level Privileges appendix in the Open API Access Guide 7.10.1.
+	Privilege *map[string]int32 `json:"privilege,omitempty"`
 	// Role created resource. It should be a value as follows: 0: default; 1:create by standard controller or customer controller; 2: create by MSP
 	Source *int32 `json:"source,omitempty"`
 	// Role Type should be a value as follows: 0: standard; 1: customer; 2: msp.
@@ -146,9 +147,9 @@ func (o *ControllerRoleDetailVO) SetName(v string) {
 }
 
 // GetPrivilege returns the Privilege field value if set, zero value otherwise.
-func (o *ControllerRoleDetailVO) GetPrivilege() ControllerRoleVO {
+func (o *ControllerRoleDetailVO) GetPrivilege() map[string]int32 {
 	if o == nil || IsNil(o.Privilege) {
-		var ret ControllerRoleVO
+		var ret map[string]int32
 		return ret
 	}
 	return *o.Privilege
@@ -156,7 +157,7 @@ func (o *ControllerRoleDetailVO) GetPrivilege() ControllerRoleVO {
 
 // GetPrivilegeOk returns a tuple with the Privilege field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ControllerRoleDetailVO) GetPrivilegeOk() (*ControllerRoleVO, bool) {
+func (o *ControllerRoleDetailVO) GetPrivilegeOk() (*map[string]int32, bool) {
 	if o == nil || IsNil(o.Privilege) {
 		return nil, false
 	}
@@ -172,8 +173,8 @@ func (o *ControllerRoleDetailVO) HasPrivilege() bool {
 	return false
 }
 
-// SetPrivilege gets a reference to the given ControllerRoleVO and assigns it to the Privilege field.
-func (o *ControllerRoleDetailVO) SetPrivilege(v ControllerRoleVO) {
+// SetPrivilege gets a reference to the given map[string]int32 and assigns it to the Privilege field.
+func (o *ControllerRoleDetailVO) SetPrivilege(v map[string]int32) {
 	o.Privilege = &v
 }
 

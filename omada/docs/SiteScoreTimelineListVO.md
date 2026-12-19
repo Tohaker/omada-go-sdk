@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Scores** | Pointer to [**[]SiteScoreTimelineVO**](SiteScoreTimelineVO.md) |  | [optional] 
+**Scores** | Pointer to [**[]SiteScoreTimelineVO**](SiteScoreTimelineVO.md) | Site health score timeline | [optional] 
+**SupportPacketLoss** | Pointer to **bool** | Whether packet loss data is supported | [optional] 
 
 ## Methods
 
@@ -49,6 +50,31 @@ SetScores sets Scores field to given value.
 `func (o *SiteScoreTimelineListVO) HasScores() bool`
 
 HasScores returns a boolean if a field has been set.
+
+### GetSupportPacketLoss
+
+`func (o *SiteScoreTimelineListVO) GetSupportPacketLoss() bool`
+
+GetSupportPacketLoss returns the SupportPacketLoss field if non-nil, zero value otherwise.
+
+### GetSupportPacketLossOk
+
+`func (o *SiteScoreTimelineListVO) GetSupportPacketLossOk() (*bool, bool)`
+
+GetSupportPacketLossOk returns a tuple with the SupportPacketLoss field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportPacketLoss
+
+`func (o *SiteScoreTimelineListVO) SetSupportPacketLoss(v bool)`
+
+SetSupportPacketLoss sets SupportPacketLoss field to given value.
+
+### HasSupportPacketLoss
+
+`func (o *SiteScoreTimelineListVO) HasSupportPacketLoss() bool`
+
+HasSupportPacketLoss returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

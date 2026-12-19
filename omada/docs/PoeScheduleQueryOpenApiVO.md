@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** | PoE Schedule Name should contain 1 to 128 characters. | 
 **NextExecute** | Pointer to **int64** | Show PoE Schedule next execution timestamp. | [optional] 
 **NotInDst** | Pointer to **bool** | When notInDst is true, not displayed in DST. | [optional] 
-**PoePortsMap** | **map[string][]int32** | Key:Mac(\&quot;String\&quot;), Value:Set of Ports(\&quot;Integer\&quot;) | 
+**PoePortsMap** | **map[string][]int32** | Ports configured in this PoE schedule. The map key is the switch MAC address, and the map value is the set of port IDs. | 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 **Status** | **bool** | PoE Schedule Status. | 
 **TurnOnTime** | **string** | Time Range ID, cannot be empty. | 

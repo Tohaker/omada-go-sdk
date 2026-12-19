@@ -17,8 +17,9 @@ import (
 // checks if the WanHealthListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanHealthListVO{}
 
-// WanHealthListVO WAN health score detail
+// WanHealthListVO struct for WanHealthListVO
 type WanHealthListVO struct {
+	// WAN health information list
 	WanList []WanHealthItemVO `json:"WanList,omitempty"`
 }
 

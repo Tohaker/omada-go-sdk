@@ -19,13 +19,13 @@ import (
 // checks if the AirtimeFairnessSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AirtimeFairnessSettingVO{}
 
-// AirtimeFairnessSettingVO Site airtimeFairness.
+// AirtimeFairnessSettingVO struct for AirtimeFairnessSettingVO
 type AirtimeFairnessSettingVO struct {
-	// Whether to enable 2G airtime fairness
+	// Whether to enable 2G airtime fairness. true: 2G airtime fairness is enabled; false: 2G airtime fairness is disabled. Required.
 	Enable2g bool `json:"enable2g"`
-	// Whether to enable 5G airtime fairness
+	// Whether to enable 5G airtime fairness. true: 5G airtime fairness is enabled; false: 5G airtime fairness is disabled. Required.
 	Enable5g bool `json:"enable5g"`
-	// Whether to enable 6G airtime fairness
+	// Whether to enable 6G airtime fairness. true: 6G airtime fairness is enabled; false: 6G airtime fairness is disabled. Required.
 	Enable6g bool `json:"enable6g"`
 }
 

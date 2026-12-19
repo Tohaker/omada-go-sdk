@@ -19,7 +19,7 @@ var _ MappedNullable = &AnomalyCategoryEventCountVO{}
 
 // AnomalyCategoryEventCountVO Anomaly category event count information
 type AnomalyCategoryEventCountVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode *string `json:"anomalyCode,omitempty"`
 	// Total count of unresolved and ongoing events
 	Counts *int32 `json:"counts,omitempty"`
@@ -29,7 +29,7 @@ type AnomalyCategoryEventCountVO struct {
 	InfluencingClients *int32 `json:"influencingClients,omitempty"`
 	// Number of influenced devices
 	InfluencingDevices *int32 `json:"influencingDevices,omitempty"`
-	// Level of this incident
+	// Event severity level. 0: Critical, 1: Error, 2: Warning, 3: Info.
 	Level *int32 `json:"level,omitempty"`
 	// Total count of events in all status
 	TotalCounts *int32 `json:"totalCounts,omitempty"`

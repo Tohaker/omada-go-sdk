@@ -23,8 +23,10 @@ var _ MappedNullable = &ModifyVoipDeviceOsgSettingEntity{}
 type ModifyVoipDeviceOsgSettingEntity struct {
 	// skipConfirm indicates whether to skip the query of \"#'s conflict\" of voip device settings. false: Not to skip the query. true: Skip the query and the device will give priority to the \"end with #\" configuration. 
 	SkipConfirm bool `json:"skipConfirm"`
+	// Advanced settings.
 	TelephoneNumberAdvancedSetting *TelephoneNumberAdvancedSettingOsgOpenApiVO `json:"telephoneNumberAdvancedSetting,omitempty"`
-	VoipDeviceOsgConfiguration *VoipDeviceOsgConfigurationOpenApiVO `json:"voipDeviceOsgConfiguration,omitempty"`
+	// Telephony settings.
+	VoipDeviceConfiguration *VoipDeviceOsgConfigurationOpenApiVO `json:"voipDeviceConfiguration,omitempty"`
 }
 
 type _ModifyVoipDeviceOsgSettingEntity ModifyVoipDeviceOsgSettingEntity
@@ -103,36 +105,36 @@ func (o *ModifyVoipDeviceOsgSettingEntity) SetTelephoneNumberAdvancedSetting(v T
 	o.TelephoneNumberAdvancedSetting = &v
 }
 
-// GetVoipDeviceOsgConfiguration returns the VoipDeviceOsgConfiguration field value if set, zero value otherwise.
-func (o *ModifyVoipDeviceOsgSettingEntity) GetVoipDeviceOsgConfiguration() VoipDeviceOsgConfigurationOpenApiVO {
-	if o == nil || IsNil(o.VoipDeviceOsgConfiguration) {
+// GetVoipDeviceConfiguration returns the VoipDeviceConfiguration field value if set, zero value otherwise.
+func (o *ModifyVoipDeviceOsgSettingEntity) GetVoipDeviceConfiguration() VoipDeviceOsgConfigurationOpenApiVO {
+	if o == nil || IsNil(o.VoipDeviceConfiguration) {
 		var ret VoipDeviceOsgConfigurationOpenApiVO
 		return ret
 	}
-	return *o.VoipDeviceOsgConfiguration
+	return *o.VoipDeviceConfiguration
 }
 
-// GetVoipDeviceOsgConfigurationOk returns a tuple with the VoipDeviceOsgConfiguration field value if set, nil otherwise
+// GetVoipDeviceConfigurationOk returns a tuple with the VoipDeviceConfiguration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ModifyVoipDeviceOsgSettingEntity) GetVoipDeviceOsgConfigurationOk() (*VoipDeviceOsgConfigurationOpenApiVO, bool) {
-	if o == nil || IsNil(o.VoipDeviceOsgConfiguration) {
+func (o *ModifyVoipDeviceOsgSettingEntity) GetVoipDeviceConfigurationOk() (*VoipDeviceOsgConfigurationOpenApiVO, bool) {
+	if o == nil || IsNil(o.VoipDeviceConfiguration) {
 		return nil, false
 	}
-	return o.VoipDeviceOsgConfiguration, true
+	return o.VoipDeviceConfiguration, true
 }
 
-// HasVoipDeviceOsgConfiguration returns a boolean if a field has been set.
-func (o *ModifyVoipDeviceOsgSettingEntity) HasVoipDeviceOsgConfiguration() bool {
-	if o != nil && !IsNil(o.VoipDeviceOsgConfiguration) {
+// HasVoipDeviceConfiguration returns a boolean if a field has been set.
+func (o *ModifyVoipDeviceOsgSettingEntity) HasVoipDeviceConfiguration() bool {
+	if o != nil && !IsNil(o.VoipDeviceConfiguration) {
 		return true
 	}
 
 	return false
 }
 
-// SetVoipDeviceOsgConfiguration gets a reference to the given VoipDeviceOsgConfigurationOpenApiVO and assigns it to the VoipDeviceOsgConfiguration field.
-func (o *ModifyVoipDeviceOsgSettingEntity) SetVoipDeviceOsgConfiguration(v VoipDeviceOsgConfigurationOpenApiVO) {
-	o.VoipDeviceOsgConfiguration = &v
+// SetVoipDeviceConfiguration gets a reference to the given VoipDeviceOsgConfigurationOpenApiVO and assigns it to the VoipDeviceConfiguration field.
+func (o *ModifyVoipDeviceOsgSettingEntity) SetVoipDeviceConfiguration(v VoipDeviceOsgConfigurationOpenApiVO) {
+	o.VoipDeviceConfiguration = &v
 }
 
 func (o ModifyVoipDeviceOsgSettingEntity) MarshalJSON() ([]byte, error) {
@@ -149,8 +151,8 @@ func (o ModifyVoipDeviceOsgSettingEntity) ToMap() (map[string]interface{}, error
 	if !IsNil(o.TelephoneNumberAdvancedSetting) {
 		toSerialize["telephoneNumberAdvancedSetting"] = o.TelephoneNumberAdvancedSetting
 	}
-	if !IsNil(o.VoipDeviceOsgConfiguration) {
-		toSerialize["voipDeviceOsgConfiguration"] = o.VoipDeviceOsgConfiguration
+	if !IsNil(o.VoipDeviceConfiguration) {
+		toSerialize["voipDeviceConfiguration"] = o.VoipDeviceConfiguration
 	}
 	return toSerialize, nil
 }

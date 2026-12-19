@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Status** | Pointer to **int32** | ap status | [optional] 
 **StatusCategory** | Pointer to **int32** | ap status category | [optional] 
 **WirelessLinked** | Pointer to **bool** | whether ap is wireless linked | [optional] 
-**WirelessUplink** | Pointer to [**ApWirelessUplink**](ApWirelessUplink.md) |  | [optional] 
+**WirelessUplink** | Pointer to [**ApWirelessUplink**](ApWirelessUplink.md) | ap Uplink info | [optional] 
 
 ## Methods
 

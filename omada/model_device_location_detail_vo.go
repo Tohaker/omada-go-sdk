@@ -17,7 +17,7 @@ import (
 // checks if the DeviceLocationDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceLocationDetailVO{}
 
-// DeviceLocationDetailVO Device location
+// DeviceLocationDetailVO struct for DeviceLocationDetailVO
 type DeviceLocationDetailVO struct {
 	// Address of the device.
 	Address *string `json:"address,omitempty"`

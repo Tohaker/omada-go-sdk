@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TagId** | **string** | Tag ID | 
+**TagId** | **string** | Tag ID. Required. | 
 
 ## Methods
 

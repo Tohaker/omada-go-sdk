@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ThreatId** | Pointer to [**[]SiteTimeIdOpenApiVO**](SiteTimeIdOpenApiVO.md) | The global view needs to pass in a site ID. | [optional] 
+**ThreatIds** | Pointer to [**[]SiteTimeIdOpenApiVO**](SiteTimeIdOpenApiVO.md) | The global view needs to pass in a site ID. | [optional] 
 
 ## Methods
 
@@ -25,30 +25,30 @@ NewDeleteGlobalThreatOpenApiVOWithDefaults instantiates a new DeleteGlobalThreat
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetThreatId
+### GetThreatIds
 
-`func (o *DeleteGlobalThreatOpenApiVO) GetThreatId() []SiteTimeIdOpenApiVO`
+`func (o *DeleteGlobalThreatOpenApiVO) GetThreatIds() []SiteTimeIdOpenApiVO`
 
-GetThreatId returns the ThreatId field if non-nil, zero value otherwise.
+GetThreatIds returns the ThreatIds field if non-nil, zero value otherwise.
 
-### GetThreatIdOk
+### GetThreatIdsOk
 
-`func (o *DeleteGlobalThreatOpenApiVO) GetThreatIdOk() (*[]SiteTimeIdOpenApiVO, bool)`
+`func (o *DeleteGlobalThreatOpenApiVO) GetThreatIdsOk() (*[]SiteTimeIdOpenApiVO, bool)`
 
-GetThreatIdOk returns a tuple with the ThreatId field if it's non-nil, zero value otherwise
+GetThreatIdsOk returns a tuple with the ThreatIds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetThreatId
+### SetThreatIds
 
-`func (o *DeleteGlobalThreatOpenApiVO) SetThreatId(v []SiteTimeIdOpenApiVO)`
+`func (o *DeleteGlobalThreatOpenApiVO) SetThreatIds(v []SiteTimeIdOpenApiVO)`
 
-SetThreatId sets ThreatId field to given value.
+SetThreatIds sets ThreatIds field to given value.
 
-### HasThreatId
+### HasThreatIds
 
-`func (o *DeleteGlobalThreatOpenApiVO) HasThreatId() bool`
+`func (o *DeleteGlobalThreatOpenApiVO) HasThreatIds() bool`
 
-HasThreatId returns a boolean if a field has been set.
+HasThreatIds returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

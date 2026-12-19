@@ -38,6 +38,21 @@ func Test_omada_HealthAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test HealthAPIService GetApHealthDetailInBatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.HealthAPI.GetApHealthDetailInBatch(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test HealthAPIService GetApHealthTimeList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -54,7 +69,7 @@ func Test_omada_HealthAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HealthAPIService GetClientHealthDetail", func(t *testing.T) {
+	t.Run("Test HealthAPIService GetClientHealthDetailByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -62,7 +77,7 @@ func Test_omada_HealthAPIService(t *testing.T) {
 		var siteId string
 		var clientMac string
 
-		resp, httpRes, err := apiClient.HealthAPI.GetClientHealthDetail(context.Background(), omadacId, siteId, clientMac).Execute()
+		resp, httpRes, err := apiClient.HealthAPI.GetClientHealthDetailByVersionHeader(context.Background(), omadacId, siteId, clientMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -102,101 +117,14 @@ func Test_omada_HealthAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HealthAPIService GetMspApHealthDetail", func(t *testing.T) {
+	t.Run("Test HealthAPIService GetGatewayHealthDetailInBatch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
-		var customerId string
+		var omadacId string
 		var siteId string
-		var apMac string
 
-		resp, httpRes, err := apiClient.HealthAPI.GetMspApHealthDetail(context.Background(), mspId, customerId, siteId, apMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HealthAPIService GetMspApHealthTimeList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var apMac string
-
-		resp, httpRes, err := apiClient.HealthAPI.GetMspApHealthTimeList(context.Background(), mspId, customerId, siteId, apMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HealthAPIService GetMspOsgHealthDetail", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var gatewayMac string
-
-		resp, httpRes, err := apiClient.HealthAPI.GetMspOsgHealthDetail(context.Background(), mspId, customerId, siteId, gatewayMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HealthAPIService GetMspOsgHealthTimeList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var gatewayMac string
-
-		resp, httpRes, err := apiClient.HealthAPI.GetMspOsgHealthTimeList(context.Background(), mspId, customerId, siteId, gatewayMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HealthAPIService GetMspOswHealthDetail", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var switchMac string
-
-		resp, httpRes, err := apiClient.HealthAPI.GetMspOswHealthDetail(context.Background(), mspId, customerId, siteId, switchMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HealthAPIService GetMspOswHealthTimeList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var switchMac string
-
-		resp, httpRes, err := apiClient.HealthAPI.GetMspOswHealthTimeList(context.Background(), mspId, customerId, siteId, switchMac).Execute()
+		resp, httpRes, err := apiClient.HealthAPI.GetGatewayHealthDetailInBatch(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -306,6 +234,21 @@ func Test_omada_HealthAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.HealthAPI.GetSiteHealthTimeList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HealthAPIService GetSwitchHealthDetailInBatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.HealthAPI.GetSwitchHealthDetailInBatch(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

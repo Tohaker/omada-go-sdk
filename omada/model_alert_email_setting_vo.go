@@ -19,7 +19,7 @@ import (
 // checks if the AlertEmailSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AlertEmailSettingVO{}
 
-// AlertEmailSettingVO Abnormal Alert Email(This config applies to the Abnormal > Notification view).
+// AlertEmailSettingVO struct for AlertEmailSettingVO
 type AlertEmailSettingVO struct {
 	// Send similar alerts within x seconds in one email, Note that when the number of incidents reaches 100, the log will be sent immediately
 	Delay *int32 `json:"delay,omitempty"`

@@ -17,9 +17,11 @@ import (
 // checks if the ModifyProviderSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModifyProviderSettingOpenApiVO{}
 
-// ModifyProviderSettingOpenApiVO Telephony provider settings
+// ModifyProviderSettingOpenApiVO struct for ModifyProviderSettingOpenApiVO
 type ModifyProviderSettingOpenApiVO struct {
+	// Telephony provider password.
 	Password *string `json:"password,omitempty"`
+	// Parameter [portSettings] should not be null when parameter [provider] is 6.
 	PortSettings *PortSettingVO `json:"portSettings,omitempty"`
 	// The telephony providers supported. The range is between 0 and 13. 0: Other Provider; 1: 1 & 1 Internet; 2: Congstar; 3: Vodafone/Arcor; 4: DUS.net; 5: Easybell; 6: Kabel Deutschland; 7: QSC/Q-DSL home; 8: Sipgate; 9: Sipgate Team; 10: Sipload; 11: Ventengo; 12: Telekom; 13: Bellsip. The default value is 0.
 	Provider *int32 `json:"provider,omitempty"`

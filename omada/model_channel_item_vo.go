@@ -17,14 +17,21 @@ import (
 // checks if the ChannelItemVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelItemVO{}
 
-// ChannelItemVO Ap channel item list.
+// ChannelItemVO struct for ChannelItemVO
 type ChannelItemVO struct {
+	// AFC power details for the 6GHz band when AFC information is available.
 	Afc6gPowerList []Afc6gPowerDetailVO `json:"afc6gPowerList,omitempty"`
+	// Frequency band of the radio.
 	Band *string `json:"band,omitempty"`
+	// Available channel details for the radio.
 	ChannelList []ChannelDetailVO `json:"channelList,omitempty"`
+	// Reason why the 6GHz band is unavailable: 0: AFC is disabled; 1: AFC location is unavailable; 2: 6GHz is unavailable in Outdoor mode due to regulatory requirements.
 	Disable6gReason *int32 `json:"disable6gReason,omitempty"`
+	// Maximum custom transmit power for antenna switching.
 	MaxPowAnt *int32 `json:"maxPowAnt,omitempty"`
+	// Minimum custom transmit power for antenna switching.
 	MinPowAnt *int32 `json:"minPowAnt,omitempty"`
+	// Radio ID: 0: 2.4GHz; 1: 5GHz; 2: 5GHz-2; 3: 6GHz.
 	RadioId *int32 `json:"radioId,omitempty"`
 }
 

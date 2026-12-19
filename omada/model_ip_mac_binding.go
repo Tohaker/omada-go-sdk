@@ -28,6 +28,8 @@ type IPMacBinding struct {
 	// Whether to export to the DhcpReservation table. This subsection is deprecated.
 	// Deprecated
 	ExportToDhcpReservation *bool `json:"exportToDhcpReservation,omitempty"`
+	// ID of the IP MAC binding entity. Only for display purposes when querying the list, this parameter is not required when creating or modifying the IP MAC binding entry.
+	Id *string `json:"id,omitempty"`
 	// Interface ID. WAN port ID can be obtained from 'Get internet basic info' interface. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.
 	InterfaceId string `json:"interfaceId"`
 	// Interface type should be a value as follows: 0: WAN; 1: LAN interface.
@@ -164,6 +166,38 @@ func (o *IPMacBinding) HasExportToDhcpReservation() bool {
 // Deprecated
 func (o *IPMacBinding) SetExportToDhcpReservation(v bool) {
 	o.ExportToDhcpReservation = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *IPMacBinding) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IPMacBinding) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *IPMacBinding) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *IPMacBinding) SetId(v string) {
+	o.Id = &v
 }
 
 // GetInterfaceId returns the InterfaceId field value
@@ -339,6 +373,9 @@ func (o IPMacBinding) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExportToDhcpReservation) {
 		toSerialize["exportToDhcpReservation"] = o.ExportToDhcpReservation
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	toSerialize["interfaceId"] = o.InterfaceId
 	toSerialize["interfaceType"] = o.InterfaceType

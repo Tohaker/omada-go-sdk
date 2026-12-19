@@ -19,7 +19,7 @@ import (
 // checks if the BandCtrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BandCtrlVO{}
 
-// BandCtrlVO BandCtrl
+// BandCtrlVO struct for BandCtrlVO
 type BandCtrlVO struct {
 	// Egress enable status
 	EgressEnable bool `json:"egressEnable"`

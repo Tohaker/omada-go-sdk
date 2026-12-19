@@ -19,7 +19,7 @@ import (
 // checks if the IptvCustomOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IptvCustomOpenApiVO{}
 
-// IptvCustomOpenApiVO Required when parameter[mode] is 1
+// IptvCustomOpenApiVO struct for IptvCustomOpenApiVO
 type IptvCustomOpenApiVO struct {
 	// IP Phone VLAN ID should be within the range of 1–4094.
 	IpPhoneVlanId int32 `json:"ipPhoneVlanId"`

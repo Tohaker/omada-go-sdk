@@ -23,71 +23,145 @@ import (
 type LogAPI interface {
 
 	/*
+	BatchDeleteAlertLogsForGlobal Batch delete global alert log
+
+	Batch delete global alert log. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return LogAPIBatchDeleteAlertLogsForGlobalRequest
+	*/
+	BatchDeleteAlertLogsForGlobal(ctx context.Context, omadacId string) LogAPIBatchDeleteAlertLogsForGlobalRequest
+
+	// BatchDeleteAlertLogsForGlobalExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteAlertLogsForGlobalExecute(r LogAPIBatchDeleteAlertLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteAlertLogsForSite Batch delete site alert log
+
+	Batch delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIBatchDeleteAlertLogsForSiteRequest
+	*/
+	BatchDeleteAlertLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIBatchDeleteAlertLogsForSiteRequest
+
+	// BatchDeleteAlertLogsForSiteExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteAlertLogsForSiteExecute(r LogAPIBatchDeleteAlertLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteEventLogsForGlobal Batch delete global event log
+
+	Batch delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return LogAPIBatchDeleteEventLogsForGlobalRequest
+	*/
+	BatchDeleteEventLogsForGlobal(ctx context.Context, omadacId string) LogAPIBatchDeleteEventLogsForGlobalRequest
+
+	// BatchDeleteEventLogsForGlobalExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteEventLogsForGlobalExecute(r LogAPIBatchDeleteEventLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteEventLogsForSite Batch delete site event log
+
+	Batch delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIBatchDeleteEventLogsForSiteRequest
+	*/
+	BatchDeleteEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIBatchDeleteEventLogsForSiteRequest
+
+	// BatchDeleteEventLogsForSiteExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteEventLogsForSiteExecute(r LogAPIBatchDeleteEventLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	DeleteAlertLogsForGlobal Delete global alert log
 
-	Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Delete global alert log. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return LogAPIDeleteAlertLogsForGlobalRequest
+
+	Deprecated
 	*/
 	DeleteAlertLogsForGlobal(ctx context.Context, omadacId string) LogAPIDeleteAlertLogsForGlobalRequest
 
 	// DeleteAlertLogsForGlobalExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteAlertLogsForGlobalExecute(r LogAPIDeleteAlertLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteAlertLogsForSite Delete site alert log
 
-	Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return LogAPIDeleteAlertLogsForSiteRequest
+
+	Deprecated
 	*/
 	DeleteAlertLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIDeleteAlertLogsForSiteRequest
 
 	// DeleteAlertLogsForSiteExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteAlertLogsForSiteExecute(r LogAPIDeleteAlertLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteEventLogsForGlobal Delete global event log
 
-	Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return LogAPIDeleteEventLogsForGlobalRequest
+
+	Deprecated
 	*/
 	DeleteEventLogsForGlobal(ctx context.Context, omadacId string) LogAPIDeleteEventLogsForGlobalRequest
 
 	// DeleteEventLogsForGlobalExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteEventLogsForGlobalExecute(r LogAPIDeleteEventLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteEventLogsForSite Delete site event log
 
-	Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return LogAPIDeleteEventLogsForSiteRequest
+
+	Deprecated
 	*/
 	DeleteEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIDeleteEventLogsForSiteRequest
 
 	// DeleteEventLogsForSiteExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteEventLogsForSiteExecute(r LogAPIDeleteEventLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ExportLogListForGlobal Export log list in global view
 
-	Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	Export log list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -102,7 +176,7 @@ type LogAPI interface {
 	/*
 	GetAlertLogsForGlobal Get global alert log list
 
-	Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get logs in global alert log page. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -117,7 +191,7 @@ type LogAPI interface {
 	/*
 	GetAlertLogsForSite Get site alert log list
 
-	Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -131,9 +205,40 @@ type LogAPI interface {
 	GetAlertLogsForSiteExecute(r LogAPIGetAlertLogsForSiteRequest) (*OperationResponseAlertLogGridVOAlertLogOpenApiVO, *http.Response, error)
 
 	/*
+	GetEventDeviceCountForGlobal Get global Device-tab event log count
+
+	Get the event log count of the Device tab in the global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return LogAPIGetEventDeviceCountForGlobalRequest
+	*/
+	GetEventDeviceCountForGlobal(ctx context.Context, omadacId string) LogAPIGetEventDeviceCountForGlobalRequest
+
+	// GetEventDeviceCountForGlobalExecute executes the request
+	//  @return OperationResponseLong
+	GetEventDeviceCountForGlobalExecute(r LogAPIGetEventDeviceCountForGlobalRequest) (*OperationResponseLong, *http.Response, error)
+
+	/*
+	GetEventDeviceCountForSite Get site Device-tab event log count
+
+	Get the event log count of the Device tab in the site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIGetEventDeviceCountForSiteRequest
+	*/
+	GetEventDeviceCountForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventDeviceCountForSiteRequest
+
+	// GetEventDeviceCountForSiteExecute executes the request
+	//  @return OperationResponseLong
+	GetEventDeviceCountForSiteExecute(r LogAPIGetEventDeviceCountForSiteRequest) (*OperationResponseLong, *http.Response, error)
+
+	/*
 	GetEventLogsForGlobal Get global event log list
 
-	Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -146,97 +251,128 @@ type LogAPI interface {
 	GetEventLogsForGlobalExecute(r LogAPIGetEventLogsForGlobalRequest) (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error)
 
 	/*
-	GetEventLogsForSite Get site event log list
+	GetEventLogsForSiteV2ByVersionHeader Get site event log list V2
 
-	Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get logs in site event log page. The request must carry the api-version header set to v2. The `module` filter is **required** and must not be `Client`. To query client logs, use `GET /openapi/v1/{omadacId}/sites/{siteId}/logs/clients`.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return LogAPIGetEventLogsForSiteRequest
+	@return LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest
 	*/
-	GetEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventLogsForSiteRequest
+	GetEventLogsForSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest
 
-	// GetEventLogsForSiteExecute executes the request
+	// GetEventLogsForSiteV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseEventLogGridVOEventLogOpenApiVO
-	GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRequest) (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error)
+	GetEventLogsForSiteV2ByVersionHeaderExecute(r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error)
 
 	/*
-	GetLogSettingForGlobal Get global log notification
+	GetEventSystemCountForGlobal Get global System-tab event log count
 
-	Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get the event log count of the System tab in the global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@return LogAPIGetLogSettingForGlobalRequest
-
-	Deprecated
+	@return LogAPIGetEventSystemCountForGlobalRequest
 	*/
-	GetLogSettingForGlobal(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalRequest
+	GetEventSystemCountForGlobal(ctx context.Context, omadacId string) LogAPIGetEventSystemCountForGlobalRequest
 
-	// GetLogSettingForGlobalExecute executes the request
-	//  @return OperationResponseLogNotificationSettingOpenApiVO
-	// Deprecated
-	GetLogSettingForGlobalExecute(r LogAPIGetLogSettingForGlobalRequest) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error)
+	// GetEventSystemCountForGlobalExecute executes the request
+	//  @return OperationResponseLong
+	GetEventSystemCountForGlobalExecute(r LogAPIGetEventSystemCountForGlobalRequest) (*OperationResponseLong, *http.Response, error)
+
+	/*
+	GetEventSystemCountForSite Get site System-tab event log count
+
+	Get the event log count of the System tab in the site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIGetEventSystemCountForSiteRequest
+	*/
+	GetEventSystemCountForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventSystemCountForSiteRequest
+
+	// GetEventSystemCountForSiteExecute executes the request
+	//  @return OperationResponseLong
+	GetEventSystemCountForSiteExecute(r LogAPIGetEventSystemCountForSiteRequest) (*OperationResponseLong, *http.Response, error)
 
 	/*
 	GetLogSettingForGlobalV2 Get global log notification v2
 
-	Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return LogAPIGetLogSettingForGlobalV2Request
+
+	Deprecated
 	*/
 	GetLogSettingForGlobalV2(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalV2Request
 
 	// GetLogSettingForGlobalV2Execute executes the request
-	//  @return OperationResponseLogNotificationSettingOpenApiVO
-	GetLogSettingForGlobalV2Execute(r LogAPIGetLogSettingForGlobalV2Request) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error)
+	//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+	// Deprecated
+	GetLogSettingForGlobalV2Execute(r LogAPIGetLogSettingForGlobalV2Request) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error)
 
 	/*
-	GetLogSettingForSite Get site log notification
+	GetLogSettingForGlobalV2ByVersionHeader Get global log notification V2
 
-	Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get global log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId Site ID
-	@return LogAPIGetLogSettingForSiteRequest
-
-	Deprecated
+	@return LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest
 	*/
-	GetLogSettingForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteRequest
+	GetLogSettingForGlobalV2ByVersionHeader(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest
 
-	// GetLogSettingForSiteExecute executes the request
-	//  @return OperationResponseLogNotificationSettingOpenApiVO
-	// Deprecated
-	GetLogSettingForSiteExecute(r LogAPIGetLogSettingForSiteRequest) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error)
+	// GetLogSettingForGlobalV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+	GetLogSettingForGlobalV2ByVersionHeaderExecute(r LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error)
 
 	/*
 	GetLogSettingForSiteV2 Get site log notification v2
 
-	Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return LogAPIGetLogSettingForSiteV2Request
+
+	Deprecated
 	*/
 	GetLogSettingForSiteV2(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteV2Request
 
 	// GetLogSettingForSiteV2Execute executes the request
-	//  @return OperationResponseLogNotificationSettingOpenApiVO
-	GetLogSettingForSiteV2Execute(r LogAPIGetLogSettingForSiteV2Request) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error)
+	//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+	// Deprecated
+	GetLogSettingForSiteV2Execute(r LogAPIGetLogSettingForSiteV2Request) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error)
+
+	/*
+	GetLogSettingForSiteV2ByVersionHeader Get site log notification V2
+
+	Get site log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest
+	*/
+	GetLogSettingForSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest
+
+	// GetLogSettingForSiteV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+	GetLogSettingForSiteV2ByVersionHeaderExecute(r LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error)
 
 	/*
 	GetRemoteLoggingSettingTip Get site remote logging setting tip
 
-	Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return LogAPIGetRemoteLoggingSettingTipRequest
 	*/
 	GetRemoteLoggingSettingTip(ctx context.Context, omadacId string, siteId string) LogAPIGetRemoteLoggingSettingTipRequest
@@ -261,77 +397,77 @@ type LogAPI interface {
 	GetRemoteLoggingTipExecute(r LogAPIGetRemoteLoggingTipRequest) (*OperationResponseCustomerRemoteLogTipOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyLogSettingGlobal Modify global log notification
-
-	Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@return LogAPIModifyLogSettingGlobalRequest
-
-	Deprecated
-	*/
-	ModifyLogSettingGlobal(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalRequest
-
-	// ModifyLogSettingGlobalExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyLogSettingGlobalExecute(r LogAPIModifyLogSettingGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyLogSettingGlobalV2 Modify global log notification v2
 
-	Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+	Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return LogAPIModifyLogSettingGlobalV2Request
+
+	Deprecated
 	*/
 	ModifyLogSettingGlobalV2(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalV2Request
 
 	// ModifyLogSettingGlobalV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyLogSettingGlobalV2Execute(r LogAPIModifyLogSettingGlobalV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyLogSettingSite Modify site log notification
+	ModifyLogSettingGlobalV2ByVersionHeader Modify global log notification V2
 
-	Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Modify global log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId Site ID
-	@return LogAPIModifyLogSettingSiteRequest
-
-	Deprecated
+	@return LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest
 	*/
-	ModifyLogSettingSite(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteRequest
+	ModifyLogSettingGlobalV2ByVersionHeader(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest
 
-	// ModifyLogSettingSiteExecute executes the request
+	// ModifyLogSettingGlobalV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyLogSettingSiteExecute(r LogAPIModifyLogSettingSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyLogSettingGlobalV2ByVersionHeaderExecute(r LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyLogSettingSiteV2 Modify site log notification v2
 
-	Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return LogAPIModifyLogSettingSiteV2Request
+
+	Deprecated
 	*/
 	ModifyLogSettingSiteV2(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteV2Request
 
 	// ModifyLogSettingSiteV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyLogSettingSiteV2Execute(r LogAPIModifyLogSettingSiteV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyLogSettingSiteV2ByVersionHeader Modify site log notification V2
+
+	Modify site log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest
+	*/
+	ModifyLogSettingSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest
+
+	// ModifyLogSettingSiteV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyLogSettingSiteV2ByVersionHeaderExecute(r LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ResetLogSettingGlobal Reset global log notification
 
-	Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+	Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -346,7 +482,7 @@ type LogAPI interface {
 	/*
 	ResetLogSettingSite Reset site log notification
 
-	Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -362,7 +498,7 @@ type LogAPI interface {
 	/*
 	ResolveAlertForSite Resolve site alert log
 
-	Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -378,6 +514,526 @@ type LogAPI interface {
 
 // LogAPIService LogAPI service
 type LogAPIService service
+
+type LogAPIBatchDeleteAlertLogsForGlobalRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	deleteGlobalAlertLogListOpenApiVO *DeleteGlobalAlertLogListOpenApiVO
+}
+
+func (r LogAPIBatchDeleteAlertLogsForGlobalRequest) DeleteGlobalAlertLogListOpenApiVO(deleteGlobalAlertLogListOpenApiVO DeleteGlobalAlertLogListOpenApiVO) LogAPIBatchDeleteAlertLogsForGlobalRequest {
+	r.deleteGlobalAlertLogListOpenApiVO = &deleteGlobalAlertLogListOpenApiVO
+	return r
+}
+
+func (r LogAPIBatchDeleteAlertLogsForGlobalRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteAlertLogsForGlobalExecute(r)
+}
+
+/*
+BatchDeleteAlertLogsForGlobal Batch delete global alert log
+
+Batch delete global alert log. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return LogAPIBatchDeleteAlertLogsForGlobalRequest
+*/
+func (a *LogAPIService) BatchDeleteAlertLogsForGlobal(ctx context.Context, omadacId string) LogAPIBatchDeleteAlertLogsForGlobalRequest {
+	return LogAPIBatchDeleteAlertLogsForGlobalRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LogAPIService) BatchDeleteAlertLogsForGlobalExecute(r LogAPIBatchDeleteAlertLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.BatchDeleteAlertLogsForGlobal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/logs/alerts/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteGlobalAlertLogListOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteGlobalAlertLogListOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteGlobalAlertLogListOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIBatchDeleteAlertLogsForSiteRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	siteId string
+	deleteSiteAlertLogListOpenApiVO *DeleteSiteAlertLogListOpenApiVO
+}
+
+func (r LogAPIBatchDeleteAlertLogsForSiteRequest) DeleteSiteAlertLogListOpenApiVO(deleteSiteAlertLogListOpenApiVO DeleteSiteAlertLogListOpenApiVO) LogAPIBatchDeleteAlertLogsForSiteRequest {
+	r.deleteSiteAlertLogListOpenApiVO = &deleteSiteAlertLogListOpenApiVO
+	return r
+}
+
+func (r LogAPIBatchDeleteAlertLogsForSiteRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteAlertLogsForSiteExecute(r)
+}
+
+/*
+BatchDeleteAlertLogsForSite Batch delete site alert log
+
+Batch delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LogAPIBatchDeleteAlertLogsForSiteRequest
+*/
+func (a *LogAPIService) BatchDeleteAlertLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIBatchDeleteAlertLogsForSiteRequest {
+	return LogAPIBatchDeleteAlertLogsForSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LogAPIService) BatchDeleteAlertLogsForSiteExecute(r LogAPIBatchDeleteAlertLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.BatchDeleteAlertLogsForSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/alerts/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteSiteAlertLogListOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteSiteAlertLogListOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteSiteAlertLogListOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIBatchDeleteEventLogsForGlobalRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	deleteGlobalEventLogListOpenApiVO *DeleteGlobalEventLogListOpenApiVO
+}
+
+func (r LogAPIBatchDeleteEventLogsForGlobalRequest) DeleteGlobalEventLogListOpenApiVO(deleteGlobalEventLogListOpenApiVO DeleteGlobalEventLogListOpenApiVO) LogAPIBatchDeleteEventLogsForGlobalRequest {
+	r.deleteGlobalEventLogListOpenApiVO = &deleteGlobalEventLogListOpenApiVO
+	return r
+}
+
+func (r LogAPIBatchDeleteEventLogsForGlobalRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteEventLogsForGlobalExecute(r)
+}
+
+/*
+BatchDeleteEventLogsForGlobal Batch delete global event log
+
+Batch delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return LogAPIBatchDeleteEventLogsForGlobalRequest
+*/
+func (a *LogAPIService) BatchDeleteEventLogsForGlobal(ctx context.Context, omadacId string) LogAPIBatchDeleteEventLogsForGlobalRequest {
+	return LogAPIBatchDeleteEventLogsForGlobalRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LogAPIService) BatchDeleteEventLogsForGlobalExecute(r LogAPIBatchDeleteEventLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.BatchDeleteEventLogsForGlobal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/logs/events/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteGlobalEventLogListOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteGlobalEventLogListOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteGlobalEventLogListOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIBatchDeleteEventLogsForSiteRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	siteId string
+	deleteSiteEventLogListOpenApiVO *DeleteSiteEventLogListOpenApiVO
+}
+
+func (r LogAPIBatchDeleteEventLogsForSiteRequest) DeleteSiteEventLogListOpenApiVO(deleteSiteEventLogListOpenApiVO DeleteSiteEventLogListOpenApiVO) LogAPIBatchDeleteEventLogsForSiteRequest {
+	r.deleteSiteEventLogListOpenApiVO = &deleteSiteEventLogListOpenApiVO
+	return r
+}
+
+func (r LogAPIBatchDeleteEventLogsForSiteRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteEventLogsForSiteExecute(r)
+}
+
+/*
+BatchDeleteEventLogsForSite Batch delete site event log
+
+Batch delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LogAPIBatchDeleteEventLogsForSiteRequest
+*/
+func (a *LogAPIService) BatchDeleteEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIBatchDeleteEventLogsForSiteRequest {
+	return LogAPIBatchDeleteEventLogsForSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LogAPIService) BatchDeleteEventLogsForSiteExecute(r LogAPIBatchDeleteEventLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.BatchDeleteEventLogsForSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/events/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteSiteEventLogListOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteSiteEventLogListOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteSiteEventLogListOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type LogAPIDeleteAlertLogsForGlobalRequest struct {
 	ctx context.Context
@@ -398,11 +1054,13 @@ func (r LogAPIDeleteAlertLogsForGlobalRequest) Execute() (*OperationResponseWith
 /*
 DeleteAlertLogsForGlobal Delete global alert log
 
-Delete global alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Delete global alert log. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return LogAPIDeleteAlertLogsForGlobalRequest
+
+Deprecated
 */
 func (a *LogAPIService) DeleteAlertLogsForGlobal(ctx context.Context, omadacId string) LogAPIDeleteAlertLogsForGlobalRequest {
 	return LogAPIDeleteAlertLogsForGlobalRequest{
@@ -414,6 +1072,7 @@ func (a *LogAPIService) DeleteAlertLogsForGlobal(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) DeleteAlertLogsForGlobalExecute(r LogAPIDeleteAlertLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -527,12 +1186,14 @@ func (r LogAPIDeleteAlertLogsForSiteRequest) Execute() (*OperationResponseWithou
 /*
 DeleteAlertLogsForSite Delete site alert log
 
-Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Delete site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return LogAPIDeleteAlertLogsForSiteRequest
+
+Deprecated
 */
 func (a *LogAPIService) DeleteAlertLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIDeleteAlertLogsForSiteRequest {
 	return LogAPIDeleteAlertLogsForSiteRequest{
@@ -545,6 +1206,7 @@ func (a *LogAPIService) DeleteAlertLogsForSite(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) DeleteAlertLogsForSiteExecute(r LogAPIDeleteAlertLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -658,11 +1320,13 @@ func (r LogAPIDeleteEventLogsForGlobalRequest) Execute() (*OperationResponseWith
 /*
 DeleteEventLogsForGlobal Delete global event log
 
-Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Delete global event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return LogAPIDeleteEventLogsForGlobalRequest
+
+Deprecated
 */
 func (a *LogAPIService) DeleteEventLogsForGlobal(ctx context.Context, omadacId string) LogAPIDeleteEventLogsForGlobalRequest {
 	return LogAPIDeleteEventLogsForGlobalRequest{
@@ -674,6 +1338,7 @@ func (a *LogAPIService) DeleteEventLogsForGlobal(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) DeleteEventLogsForGlobalExecute(r LogAPIDeleteEventLogsForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -787,12 +1452,14 @@ func (r LogAPIDeleteEventLogsForSiteRequest) Execute() (*OperationResponseWithou
 /*
 DeleteEventLogsForSite Delete site event log
 
-Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Delete site event log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return LogAPIDeleteEventLogsForSiteRequest
+
+Deprecated
 */
 func (a *LogAPIService) DeleteEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIDeleteEventLogsForSiteRequest {
 	return LogAPIDeleteEventLogsForSiteRequest{
@@ -805,6 +1472,7 @@ func (a *LogAPIService) DeleteEventLogsForSite(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) DeleteEventLogsForSiteExecute(r LogAPIDeleteEventLogsForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -918,7 +1586,7 @@ func (r LogAPIExportLogListForGlobalRequest) Execute() (*OperationResponse, *htt
 /*
 ExportLogListForGlobal Export log list in global view
 
-Export log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+Export log list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1031,35 +1699,35 @@ type LogAPIGetAlertLogsForGlobalRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
-	page *int32
-	pageSize *int32
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
+	page *int32
+	pageSize *int32
 	filtersModule *string
 	filtersResolved *bool
 }
 
-// Start page number. Start from 1.
-func (r LogAPIGetAlertLogsForGlobalRequest) Page(page int32) LogAPIGetAlertLogsForGlobalRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r LogAPIGetAlertLogsForGlobalRequest) PageSize(pageSize int32) LogAPIGetAlertLogsForGlobalRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Filter query parameters, support field 1679297710438
+// Filter query parameters, support field time range: start timestamp (ms).
 func (r LogAPIGetAlertLogsForGlobalRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetAlertLogsForGlobalRequest {
 	r.filtersTimeStart = &filtersTimeStart
 	return r
 }
 
-// Filter query parameters, support field 1681889710438
+// Filter query parameters, support field time range: end timestamp (ms).
 func (r LogAPIGetAlertLogsForGlobalRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetAlertLogsForGlobalRequest {
 	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r LogAPIGetAlertLogsForGlobalRequest) Page(page int32) LogAPIGetAlertLogsForGlobalRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r LogAPIGetAlertLogsForGlobalRequest) PageSize(pageSize int32) LogAPIGetAlertLogsForGlobalRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1082,7 +1750,7 @@ func (r LogAPIGetAlertLogsForGlobalRequest) Execute() (*OperationResponseAlertLo
 /*
 GetAlertLogsForGlobal Get global alert log list
 
-Get logs in global alert log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get logs in global alert log page. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1117,12 +1785,6 @@ func (a *LogAPIService) GetAlertLogsForGlobalExecute(r LogAPIGetAlertLogsForGlob
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -1130,8 +1792,20 @@ func (a *LogAPIService) GetAlertLogsForGlobalExecute(r LogAPIGetAlertLogsForGlob
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	if r.filtersModule != nil {
@@ -1213,35 +1887,36 @@ type LogAPIGetAlertLogsForSiteRequest struct {
 	ApiService LogAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
+	page *int32
+	pageSize *int32
 	filtersModule *string
 	filtersResolved *bool
+	filtersKey *string
 }
 
-// Start page number. Start from 1.
-func (r LogAPIGetAlertLogsForSiteRequest) Page(page int32) LogAPIGetAlertLogsForSiteRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r LogAPIGetAlertLogsForSiteRequest) PageSize(pageSize int32) LogAPIGetAlertLogsForSiteRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Filter query parameters, support field 1679297710438
+// Filter query parameters, support field time range: start timestamp (ms).
 func (r LogAPIGetAlertLogsForSiteRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetAlertLogsForSiteRequest {
 	r.filtersTimeStart = &filtersTimeStart
 	return r
 }
 
-// Filter query parameters, support field 1681889710438
+// Filter query parameters, support field time range: end timestamp (ms).
 func (r LogAPIGetAlertLogsForSiteRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetAlertLogsForSiteRequest {
 	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r LogAPIGetAlertLogsForSiteRequest) Page(page int32) LogAPIGetAlertLogsForSiteRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r LogAPIGetAlertLogsForSiteRequest) PageSize(pageSize int32) LogAPIGetAlertLogsForSiteRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1257,6 +1932,12 @@ func (r LogAPIGetAlertLogsForSiteRequest) FiltersResolved(filtersResolved bool) 
 	return r
 }
 
+// Filter query parameters, support field key, example: DEV_DISCONN
+func (r LogAPIGetAlertLogsForSiteRequest) FiltersKey(filtersKey string) LogAPIGetAlertLogsForSiteRequest {
+	r.filtersKey = &filtersKey
+	return r
+}
+
 func (r LogAPIGetAlertLogsForSiteRequest) Execute() (*OperationResponseAlertLogGridVOAlertLogOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAlertLogsForSiteExecute(r)
 }
@@ -1264,7 +1945,7 @@ func (r LogAPIGetAlertLogsForSiteRequest) Execute() (*OperationResponseAlertLogG
 /*
 GetAlertLogsForSite Get site alert log list
 
-Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get logs in site alert log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1302,12 +1983,6 @@ func (a *LogAPIService) GetAlertLogsForSiteExecute(r LogAPIGetAlertLogsForSiteRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -1315,8 +1990,20 @@ func (a *LogAPIService) GetAlertLogsForSiteExecute(r LogAPIGetAlertLogsForSiteRe
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	if r.filtersModule != nil {
@@ -1324,6 +2011,311 @@ func (a *LogAPIService) GetAlertLogsForSiteExecute(r LogAPIGetAlertLogsForSiteRe
 	}
 	if r.filtersResolved != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.resolved", r.filtersResolved, "form", "")
+	}
+	if r.filtersKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.key", r.filtersKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIGetEventDeviceCountForGlobalRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	filtersTimeStart *int64
+	filtersTimeEnd *int64
+	filtersKey *string
+}
+
+// Filter query parameters, support field time range: start timestamp (ms).
+func (r LogAPIGetEventDeviceCountForGlobalRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventDeviceCountForGlobalRequest {
+	r.filtersTimeStart = &filtersTimeStart
+	return r
+}
+
+// Filter query parameters, support field time range: end timestamp (ms).
+func (r LogAPIGetEventDeviceCountForGlobalRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventDeviceCountForGlobalRequest {
+	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Filter query parameters, support field key, example: DEV_DISCONN
+func (r LogAPIGetEventDeviceCountForGlobalRequest) FiltersKey(filtersKey string) LogAPIGetEventDeviceCountForGlobalRequest {
+	r.filtersKey = &filtersKey
+	return r
+}
+
+func (r LogAPIGetEventDeviceCountForGlobalRequest) Execute() (*OperationResponseLong, *http.Response, error) {
+	return r.ApiService.GetEventDeviceCountForGlobalExecute(r)
+}
+
+/*
+GetEventDeviceCountForGlobal Get global Device-tab event log count
+
+Get the event log count of the Device tab in the global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return LogAPIGetEventDeviceCountForGlobalRequest
+*/
+func (a *LogAPIService) GetEventDeviceCountForGlobal(ctx context.Context, omadacId string) LogAPIGetEventDeviceCountForGlobalRequest {
+	return LogAPIGetEventDeviceCountForGlobalRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLong
+func (a *LogAPIService) GetEventDeviceCountForGlobalExecute(r LogAPIGetEventDeviceCountForGlobalRequest) (*OperationResponseLong, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLong
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventDeviceCountForGlobal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/logs/events/device/count"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersTimeStart == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
+	}
+	if r.filtersTimeEnd == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	if r.filtersKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.key", r.filtersKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIGetEventDeviceCountForSiteRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	siteId string
+	filtersTimeStart *int64
+	filtersTimeEnd *int64
+	filtersKey *string
+}
+
+// Filter query parameters, support field time range: start timestamp (ms).
+func (r LogAPIGetEventDeviceCountForSiteRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventDeviceCountForSiteRequest {
+	r.filtersTimeStart = &filtersTimeStart
+	return r
+}
+
+// Filter query parameters, support field time range: end timestamp (ms).
+func (r LogAPIGetEventDeviceCountForSiteRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventDeviceCountForSiteRequest {
+	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Filter query parameters, support field key, example: DEV_DISCONN
+func (r LogAPIGetEventDeviceCountForSiteRequest) FiltersKey(filtersKey string) LogAPIGetEventDeviceCountForSiteRequest {
+	r.filtersKey = &filtersKey
+	return r
+}
+
+func (r LogAPIGetEventDeviceCountForSiteRequest) Execute() (*OperationResponseLong, *http.Response, error) {
+	return r.ApiService.GetEventDeviceCountForSiteExecute(r)
+}
+
+/*
+GetEventDeviceCountForSite Get site Device-tab event log count
+
+Get the event log count of the Device tab in the site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LogAPIGetEventDeviceCountForSiteRequest
+*/
+func (a *LogAPIService) GetEventDeviceCountForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventDeviceCountForSiteRequest {
+	return LogAPIGetEventDeviceCountForSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLong
+func (a *LogAPIService) GetEventDeviceCountForSiteExecute(r LogAPIGetEventDeviceCountForSiteRequest) (*OperationResponseLong, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLong
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventDeviceCountForSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/events/device/count"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersTimeStart == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
+	}
+	if r.filtersTimeEnd == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	if r.filtersKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.key", r.filtersKey, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1397,34 +2389,34 @@ type LogAPIGetEventLogsForGlobalRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
-	page *int32
-	pageSize *int32
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
+	page *int32
+	pageSize *int32
 	filtersModule *string
 }
 
-// Start page number. Start from 1.
-func (r LogAPIGetEventLogsForGlobalRequest) Page(page int32) LogAPIGetEventLogsForGlobalRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r LogAPIGetEventLogsForGlobalRequest) PageSize(pageSize int32) LogAPIGetEventLogsForGlobalRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Filter query parameters, support field 1679297710438
+// Filter query parameters, support field time range: start timestamp (ms).
 func (r LogAPIGetEventLogsForGlobalRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventLogsForGlobalRequest {
 	r.filtersTimeStart = &filtersTimeStart
 	return r
 }
 
-// Filter query parameters, support field 1681889710438
+// Filter query parameters, support field time range: end timestamp (ms).
 func (r LogAPIGetEventLogsForGlobalRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventLogsForGlobalRequest {
 	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r LogAPIGetEventLogsForGlobalRequest) Page(page int32) LogAPIGetEventLogsForGlobalRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r LogAPIGetEventLogsForGlobalRequest) PageSize(pageSize int32) LogAPIGetEventLogsForGlobalRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1441,7 +2433,7 @@ func (r LogAPIGetEventLogsForGlobalRequest) Execute() (*OperationResponseEventLo
 /*
 GetEventLogsForGlobal Get global event log list
 
-Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get logs in global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1476,12 +2468,6 @@ func (a *LogAPIService) GetEventLogsForGlobalExecute(r LogAPIGetEventLogsForGlob
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -1489,8 +2475,20 @@ func (a *LogAPIService) GetEventLogsForGlobalExecute(r LogAPIGetEventLogsForGlob
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	if r.filtersModule != nil {
@@ -1564,64 +2562,71 @@ func (a *LogAPIService) GetEventLogsForGlobalExecute(r LogAPIGetEventLogsForGlob
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LogAPIGetEventLogsForSiteRequest struct {
+type LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
 	filtersModule *string
+	apiVersion *string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r LogAPIGetEventLogsForSiteRequest) Page(page int32) LogAPIGetEventLogsForSiteRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r LogAPIGetEventLogsForSiteRequest) PageSize(pageSize int32) LogAPIGetEventLogsForSiteRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Filter query parameters, support field 1679297710438
-func (r LogAPIGetEventLogsForSiteRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventLogsForSiteRequest {
+// Filter query parameters, support field time range: start timestamp (ms).
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
 	r.filtersTimeStart = &filtersTimeStart
 	return r
 }
 
-// Filter query parameters, support field 1681889710438
-func (r LogAPIGetEventLogsForSiteRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventLogsForSiteRequest {
+// Filter query parameters, support field time range: end timestamp (ms).
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
 	r.filtersTimeEnd = &filtersTimeEnd
 	return r
 }
 
 // Filter query parameters, support field module, it should be a value as follows: System, Device, Client
-func (r LogAPIGetEventLogsForSiteRequest) FiltersModule(filtersModule string) LogAPIGetEventLogsForSiteRequest {
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) FiltersModule(filtersModule string) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
 	r.filtersModule = &filtersModule
 	return r
 }
 
-func (r LogAPIGetEventLogsForSiteRequest) Execute() (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetEventLogsForSiteExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) ApiVersion(apiVersion string) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) Page(page int32) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) PageSize(pageSize int32) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) Execute() (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetEventLogsForSiteV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetEventLogsForSite Get site event log list
+GetEventLogsForSiteV2ByVersionHeader Get site event log list V2
 
-Get logs in site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get logs in site event log page. The request must carry the api-version header set to v2. The `module` filter is **required** and must not be `Client`. To query client logs, use `GET /openapi/v1/{omadacId}/sites/{siteId}/logs/clients`.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return LogAPIGetEventLogsForSiteRequest
+ @return LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest
 */
-func (a *LogAPIService) GetEventLogsForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventLogsForSiteRequest {
-	return LogAPIGetEventLogsForSiteRequest{
+func (a *LogAPIService) GetEventLogsForSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest {
+	return LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1631,7 +2636,7 @@ func (a *LogAPIService) GetEventLogsForSite(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseEventLogGridVOEventLogOpenApiVO
-func (a *LogAPIService) GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRequest) (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error) {
+func (a *LogAPIService) GetEventLogsForSiteV2ByVersionHeaderExecute(r LogAPIGetEventLogsForSiteV2ByVersionHeaderRequest) (*OperationResponseEventLogGridVOEventLogOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1639,7 +2644,7 @@ func (a *LogAPIService) GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRe
 		localVarReturnValue  *OperationResponseEventLogGridVOEventLogOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventLogsForSite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventLogsForSiteV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1651,12 +2656,174 @@ func (a *LogAPIService) GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+	if r.filtersTimeStart == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.filtersTimeEnd == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
+	if r.filtersModule == nil {
+		return localVarReturnValue, nil, reportError("filtersModule is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.module", r.filtersModule, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type LogAPIGetEventSystemCountForGlobalRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	filtersTimeStart *int64
+	filtersTimeEnd *int64
+	filtersKey *string
+}
+
+// Filter query parameters, support field time range: start timestamp (ms).
+func (r LogAPIGetEventSystemCountForGlobalRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventSystemCountForGlobalRequest {
+	r.filtersTimeStart = &filtersTimeStart
+	return r
+}
+
+// Filter query parameters, support field time range: end timestamp (ms).
+func (r LogAPIGetEventSystemCountForGlobalRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventSystemCountForGlobalRequest {
+	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Filter query parameters, support field key, example: DEV_DISCONN
+func (r LogAPIGetEventSystemCountForGlobalRequest) FiltersKey(filtersKey string) LogAPIGetEventSystemCountForGlobalRequest {
+	r.filtersKey = &filtersKey
+	return r
+}
+
+func (r LogAPIGetEventSystemCountForGlobalRequest) Execute() (*OperationResponseLong, *http.Response, error) {
+	return r.ApiService.GetEventSystemCountForGlobalExecute(r)
+}
+
+/*
+GetEventSystemCountForGlobal Get global System-tab event log count
+
+Get the event log count of the System tab in the global event log page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return LogAPIGetEventSystemCountForGlobalRequest
+*/
+func (a *LogAPIService) GetEventSystemCountForGlobal(ctx context.Context, omadacId string) LogAPIGetEventSystemCountForGlobalRequest {
+	return LogAPIGetEventSystemCountForGlobalRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLong
+func (a *LogAPIService) GetEventSystemCountForGlobalExecute(r LogAPIGetEventSystemCountForGlobalRequest) (*OperationResponseLong, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLong
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventSystemCountForGlobal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/logs/events/system/count"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -1664,12 +2831,10 @@ func (a *LogAPIService) GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRe
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
-	if r.filtersModule != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.module", r.filtersModule, "form", "")
+	if r.filtersKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.key", r.filtersKey, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1739,58 +2904,91 @@ func (a *LogAPIService) GetEventLogsForSiteExecute(r LogAPIGetEventLogsForSiteRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LogAPIGetLogSettingForGlobalRequest struct {
+type LogAPIGetEventSystemCountForSiteRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
+	siteId string
+	filtersTimeStart *int64
+	filtersTimeEnd *int64
+	filtersKey *string
 }
 
-func (r LogAPIGetLogSettingForGlobalRequest) Execute() (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetLogSettingForGlobalExecute(r)
+// Filter query parameters, support field time range: start timestamp (ms).
+func (r LogAPIGetEventSystemCountForSiteRequest) FiltersTimeStart(filtersTimeStart int64) LogAPIGetEventSystemCountForSiteRequest {
+	r.filtersTimeStart = &filtersTimeStart
+	return r
+}
+
+// Filter query parameters, support field time range: end timestamp (ms).
+func (r LogAPIGetEventSystemCountForSiteRequest) FiltersTimeEnd(filtersTimeEnd int64) LogAPIGetEventSystemCountForSiteRequest {
+	r.filtersTimeEnd = &filtersTimeEnd
+	return r
+}
+
+// Filter query parameters, support field key, example: DEV_DISCONN
+func (r LogAPIGetEventSystemCountForSiteRequest) FiltersKey(filtersKey string) LogAPIGetEventSystemCountForSiteRequest {
+	r.filtersKey = &filtersKey
+	return r
+}
+
+func (r LogAPIGetEventSystemCountForSiteRequest) Execute() (*OperationResponseLong, *http.Response, error) {
+	return r.ApiService.GetEventSystemCountForSiteExecute(r)
 }
 
 /*
-GetLogSettingForGlobal Get global log notification
+GetEventSystemCountForSite Get site System-tab event log count
 
-Get global log notification.This interface has been deprecated. Please use the following interface instead: Get global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get the event log count of the System tab in the site event log page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return LogAPIGetLogSettingForGlobalRequest
-
-Deprecated
+ @param siteId Site ID
+ @return LogAPIGetEventSystemCountForSiteRequest
 */
-func (a *LogAPIService) GetLogSettingForGlobal(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalRequest {
-	return LogAPIGetLogSettingForGlobalRequest{
+func (a *LogAPIService) GetEventSystemCountForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetEventSystemCountForSiteRequest {
+	return LogAPIGetEventSystemCountForSiteRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseLogNotificationSettingOpenApiVO
-// Deprecated
-func (a *LogAPIService) GetLogSettingForGlobalExecute(r LogAPIGetLogSettingForGlobalRequest) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+//  @return OperationResponseLong
+func (a *LogAPIService) GetEventSystemCountForSiteExecute(r LogAPIGetEventSystemCountForSiteRequest) (*OperationResponseLong, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiVO
+		localVarReturnValue  *OperationResponseLong
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForGlobal")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetEventSystemCountForSite")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/log-notification"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/events/system/count"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.filtersTimeStart == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
+	}
+	if r.filtersTimeEnd == nil {
+		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
+	}
 
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	if r.filtersKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.key", r.filtersKey, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1865,18 +3063,20 @@ type LogAPIGetLogSettingForGlobalV2Request struct {
 	omadacId string
 }
 
-func (r LogAPIGetLogSettingForGlobalV2Request) Execute() (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+func (r LogAPIGetLogSettingForGlobalV2Request) Execute() (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
 	return r.ApiService.GetLogSettingForGlobalV2Execute(r)
 }
 
 /*
 GetLogSettingForGlobalV2 Get global log notification v2
 
-Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return LogAPIGetLogSettingForGlobalV2Request
+
+Deprecated
 */
 func (a *LogAPIService) GetLogSettingForGlobalV2(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalV2Request {
 	return LogAPIGetLogSettingForGlobalV2Request{
@@ -1887,13 +3087,14 @@ func (a *LogAPIService) GetLogSettingForGlobalV2(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponseLogNotificationSettingOpenApiVO
-func (a *LogAPIService) GetLogSettingForGlobalV2Execute(r LogAPIGetLogSettingForGlobalV2Request) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+// Deprecated
+func (a *LogAPIService) GetLogSettingForGlobalV2Execute(r LogAPIGetLogSettingForGlobalV2Request) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiVO
+		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiV2VO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForGlobalV2")
@@ -1976,61 +3177,64 @@ func (a *LogAPIService) GetLogSettingForGlobalV2Execute(r LogAPIGetLogSettingFor
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LogAPIGetLogSettingForSiteRequest struct {
+type LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
-	siteId string
+	apiVersion *string
 }
 
-func (r LogAPIGetLogSettingForSiteRequest) Execute() (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetLogSettingForSiteExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest) ApiVersion(apiVersion string) LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest) Execute() (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
+	return r.ApiService.GetLogSettingForGlobalV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetLogSettingForSite Get site log notification
+GetLogSettingForGlobalV2ByVersionHeader Get global log notification V2
 
-Get site log notification.This interface has been deprecated. Please use the following interface instead: Get site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get global log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId Site ID
- @return LogAPIGetLogSettingForSiteRequest
-
-Deprecated
+ @return LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest
 */
-func (a *LogAPIService) GetLogSettingForSite(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteRequest {
-	return LogAPIGetLogSettingForSiteRequest{
+func (a *LogAPIService) GetLogSettingForGlobalV2ByVersionHeader(ctx context.Context, omadacId string) LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest {
+	return LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteId: siteId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseLogNotificationSettingOpenApiVO
-// Deprecated
-func (a *LogAPIService) GetLogSettingForSiteExecute(r LogAPIGetLogSettingForSiteRequest) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+func (a *LogAPIService) GetLogSettingForGlobalV2ByVersionHeaderExecute(r LogAPIGetLogSettingForGlobalV2ByVersionHeaderRequest) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiVO
+		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiV2VO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForSite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForGlobalV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/site/log-notification"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/log-notification"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2049,6 +3253,7 @@ func (a *LogAPIService) GetLogSettingForSiteExecute(r LogAPIGetLogSettingForSite
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2107,19 +3312,21 @@ type LogAPIGetLogSettingForSiteV2Request struct {
 	siteId string
 }
 
-func (r LogAPIGetLogSettingForSiteV2Request) Execute() (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+func (r LogAPIGetLogSettingForSiteV2Request) Execute() (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
 	return r.ApiService.GetLogSettingForSiteV2Execute(r)
 }
 
 /*
 GetLogSettingForSiteV2 Get site log notification v2
 
-Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return LogAPIGetLogSettingForSiteV2Request
+
+Deprecated
 */
 func (a *LogAPIService) GetLogSettingForSiteV2(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteV2Request {
 	return LogAPIGetLogSettingForSiteV2Request{
@@ -2131,13 +3338,14 @@ func (a *LogAPIService) GetLogSettingForSiteV2(ctx context.Context, omadacId str
 }
 
 // Execute executes the request
-//  @return OperationResponseLogNotificationSettingOpenApiVO
-func (a *LogAPIService) GetLogSettingForSiteV2Execute(r LogAPIGetLogSettingForSiteV2Request) (*OperationResponseLogNotificationSettingOpenApiVO, *http.Response, error) {
+//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+// Deprecated
+func (a *LogAPIService) GetLogSettingForSiteV2Execute(r LogAPIGetLogSettingForSiteV2Request) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiVO
+		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiV2VO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForSiteV2")
@@ -2221,6 +3429,138 @@ func (a *LogAPIService) GetLogSettingForSiteV2Execute(r LogAPIGetLogSettingForSi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest) ApiVersion(apiVersion string) LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest) Execute() (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
+	return r.ApiService.GetLogSettingForSiteV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetLogSettingForSiteV2ByVersionHeader Get site log notification V2
+
+Get site log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest
+*/
+func (a *LogAPIService) GetLogSettingForSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest {
+	return LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLogNotificationSettingOpenApiV2VO
+func (a *LogAPIService) GetLogSettingForSiteV2ByVersionHeaderExecute(r LogAPIGetLogSettingForSiteV2ByVersionHeaderRequest) (*OperationResponseLogNotificationSettingOpenApiV2VO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLogNotificationSettingOpenApiV2VO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.GetLogSettingForSiteV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/site/log-notification"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type LogAPIGetRemoteLoggingSettingTipRequest struct {
 	ctx context.Context
 	ApiService LogAPI
@@ -2235,11 +3575,11 @@ func (r LogAPIGetRemoteLoggingSettingTipRequest) Execute() (*OperationResponseSi
 /*
 GetRemoteLoggingSettingTip Get site remote logging setting tip
 
-Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site remote logging setting tip.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return LogAPIGetRemoteLoggingSettingTipRequest
 */
 func (a *LogAPIService) GetRemoteLoggingSettingTip(ctx context.Context, omadacId string, siteId string) LogAPIGetRemoteLoggingSettingTipRequest {
@@ -2459,137 +3799,6 @@ func (a *LogAPIService) GetRemoteLoggingTipExecute(r LogAPIGetRemoteLoggingTipRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LogAPIModifyLogSettingGlobalRequest struct {
-	ctx context.Context
-	ApiService LogAPI
-	omadacId string
-	logNotificationSettingEditOpenApiVO *LogNotificationSettingEditOpenApiVO
-}
-
-func (r LogAPIModifyLogSettingGlobalRequest) LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO LogNotificationSettingEditOpenApiVO) LogAPIModifyLogSettingGlobalRequest {
-	r.logNotificationSettingEditOpenApiVO = &logNotificationSettingEditOpenApiVO
-	return r
-}
-
-func (r LogAPIModifyLogSettingGlobalRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyLogSettingGlobalExecute(r)
-}
-
-/*
-ModifyLogSettingGlobal Modify global log notification
-
-Modify global log notification.This interface has been deprecated. Please use the following interface instead: Modify global log notification v2<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @return LogAPIModifyLogSettingGlobalRequest
-
-Deprecated
-*/
-func (a *LogAPIService) ModifyLogSettingGlobal(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalRequest {
-	return LogAPIModifyLogSettingGlobalRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *LogAPIService) ModifyLogSettingGlobalExecute(r LogAPIModifyLogSettingGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.ModifyLogSettingGlobal")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/log-notification"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.logNotificationSettingEditOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("logNotificationSettingEditOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.logNotificationSettingEditOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type LogAPIModifyLogSettingGlobalV2Request struct {
 	ctx context.Context
 	ApiService LogAPI
@@ -2609,11 +3818,13 @@ func (r LogAPIModifyLogSettingGlobalV2Request) Execute() (*OperationResponseWith
 /*
 ModifyLogSettingGlobalV2 Modify global log notification v2
 
-Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+Modify global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return LogAPIModifyLogSettingGlobalV2Request
+
+Deprecated
 */
 func (a *LogAPIService) ModifyLogSettingGlobalV2(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalV2Request {
 	return LogAPIModifyLogSettingGlobalV2Request{
@@ -2625,6 +3836,7 @@ func (a *LogAPIService) ModifyLogSettingGlobalV2(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) ModifyLogSettingGlobalV2Execute(r LogAPIModifyLogSettingGlobalV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -2718,48 +3930,49 @@ func (a *LogAPIService) ModifyLogSettingGlobalV2Execute(r LogAPIModifyLogSetting
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LogAPIModifyLogSettingSiteRequest struct {
+type LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService LogAPI
 	omadacId string
-	siteId string
-	logNotificationSettingEditOpenApiVO *LogNotificationSettingEditOpenApiVO
+	apiVersion *string
+	logNotificationSettingEditOpenApiV2VO *LogNotificationSettingEditOpenApiV2VO
 }
 
-func (r LogAPIModifyLogSettingSiteRequest) LogNotificationSettingEditOpenApiVO(logNotificationSettingEditOpenApiVO LogNotificationSettingEditOpenApiVO) LogAPIModifyLogSettingSiteRequest {
-	r.logNotificationSettingEditOpenApiVO = &logNotificationSettingEditOpenApiVO
+// API version. Must be set to v2 for this endpoint.
+func (r LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest) ApiVersion(apiVersion string) LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r LogAPIModifyLogSettingSiteRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyLogSettingSiteExecute(r)
+func (r LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest) LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO LogNotificationSettingEditOpenApiV2VO) LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest {
+	r.logNotificationSettingEditOpenApiV2VO = &logNotificationSettingEditOpenApiV2VO
+	return r
+}
+
+func (r LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLogSettingGlobalV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifyLogSettingSite Modify site log notification
+ModifyLogSettingGlobalV2ByVersionHeader Modify global log notification V2
 
-Modify site log notification.This interface has been deprecated. Please use the following interface instead: Modify site log notification v2<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Modify global log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId Site ID
- @return LogAPIModifyLogSettingSiteRequest
-
-Deprecated
+ @return LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest
 */
-func (a *LogAPIService) ModifyLogSettingSite(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteRequest {
-	return LogAPIModifyLogSettingSiteRequest{
+func (a *LogAPIService) ModifyLogSettingGlobalV2ByVersionHeader(ctx context.Context, omadacId string) LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest {
+	return LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *LogAPIService) ModifyLogSettingSiteExecute(r LogAPIModifyLogSettingSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *LogAPIService) ModifyLogSettingGlobalV2ByVersionHeaderExecute(r LogAPIModifyLogSettingGlobalV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -2767,20 +3980,22 @@ func (a *LogAPIService) ModifyLogSettingSiteExecute(r LogAPIModifyLogSettingSite
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.ModifyLogSettingSite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.ModifyLogSettingGlobalV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/site/log-notification"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/log-notification"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.logNotificationSettingEditOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("logNotificationSettingEditOpenApiVO is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.logNotificationSettingEditOpenApiV2VO == nil {
+		return localVarReturnValue, nil, reportError("logNotificationSettingEditOpenApiV2VO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2800,8 +4015,9 @@ func (a *LogAPIService) ModifyLogSettingSiteExecute(r LogAPIModifyLogSettingSite
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.logNotificationSettingEditOpenApiVO
+	localVarPostBody = r.logNotificationSettingEditOpenApiV2VO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2873,12 +4089,14 @@ func (r LogAPIModifyLogSettingSiteV2Request) Execute() (*OperationResponseWithou
 /*
 ModifyLogSettingSiteV2 Modify site log notification v2
 
-Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Modify site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return LogAPIModifyLogSettingSiteV2Request
+
+Deprecated
 */
 func (a *LogAPIService) ModifyLogSettingSiteV2(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteV2Request {
 	return LogAPIModifyLogSettingSiteV2Request{
@@ -2891,6 +4109,7 @@ func (a *LogAPIService) ModifyLogSettingSiteV2(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LogAPIService) ModifyLogSettingSiteV2Execute(r LogAPIModifyLogSettingSiteV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -2985,6 +4204,149 @@ func (a *LogAPIService) ModifyLogSettingSiteV2Execute(r LogAPIModifyLogSettingSi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService LogAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	logNotificationSettingEditOpenApiV2VO *LogNotificationSettingEditOpenApiV2VO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest) ApiVersion(apiVersion string) LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest) LogNotificationSettingEditOpenApiV2VO(logNotificationSettingEditOpenApiV2VO LogNotificationSettingEditOpenApiV2VO) LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest {
+	r.logNotificationSettingEditOpenApiV2VO = &logNotificationSettingEditOpenApiV2VO
+	return r
+}
+
+func (r LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLogSettingSiteV2ByVersionHeaderExecute(r)
+}
+
+/*
+ModifyLogSettingSiteV2ByVersionHeader Modify site log notification V2
+
+Modify site log notification. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest
+*/
+func (a *LogAPIService) ModifyLogSettingSiteV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest {
+	return LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LogAPIService) ModifyLogSettingSiteV2ByVersionHeaderExecute(r LogAPIModifyLogSettingSiteV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LogAPIService.ModifyLogSettingSiteV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/site/log-notification"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.logNotificationSettingEditOpenApiV2VO == nil {
+		return localVarReturnValue, nil, reportError("logNotificationSettingEditOpenApiV2VO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.logNotificationSettingEditOpenApiV2VO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type LogAPIResetLogSettingGlobalRequest struct {
 	ctx context.Context
 	ApiService LogAPI
@@ -2998,7 +4360,7 @@ func (r LogAPIResetLogSettingGlobalRequest) Execute() (*OperationResponseWithout
 /*
 ResetLogSettingGlobal Reset global log notification
 
-Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+Reset global log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3116,7 +4478,7 @@ func (r LogAPIResetLogSettingSiteRequest) Execute() (*OperationResponseWithoutRe
 /*
 ResetLogSettingSite Reset site log notification
 
-Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Reset site log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3243,7 +4605,7 @@ func (r LogAPIResolveAlertForSiteRequest) Execute() (*OperationResponseWithoutRe
 /*
 ResolveAlertForSite Resolve site alert log
 
-Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Resolve site alert log.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

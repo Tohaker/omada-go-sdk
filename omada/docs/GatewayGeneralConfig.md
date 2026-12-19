@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LedSetting** | **int32** | Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings | 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**LedSetting** | **int32** | Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings. | 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
 **Name** | Pointer to **string** | Device name should contain 1 to 128 characters. | [optional] 
-**RememberDevice** | Pointer to **int32** |  | [optional] 
-**Snmp** | Pointer to [**OsgSnmpOpenApiVO**](OsgSnmpOpenApiVO.md) |  | [optional] 
+**RememberDevice** | Pointer to **int32** | Remember device setting should be a value as follows: 0: Off; 1: On; 2: Follow the site setting. | [optional] 
+**Snmp** | Pointer to [**OsgSnmpOpenApiVO**](OsgSnmpOpenApiVO.md) | Snmp setting | [optional] 
 **TagIds** | Pointer to **[]string** | Tag IDs | [optional] 
 
 ## Methods

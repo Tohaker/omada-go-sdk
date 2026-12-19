@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Alert** | Pointer to **bool** | Whether this user wants to receive alert, event, and incident emails. Make sure your email is not null. | [optional] 
-**AllSite** | Pointer to **bool** | Whether user has all site permission, including new created site | [optional] 
+**AllSite** | Pointer to **bool** | Whether user has all site permission, including new created site. true: all sites; false: selected sites. | [optional] 
 **Email** | Pointer to **string** | User email | [optional] 
-**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. time range: end timestamp (Millisecond). | [optional] 
+**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. Unit: millisecond. | [optional] 
 **Favorites** | Pointer to **[]string** | User favorite site list | [optional] 
 **Id** | Pointer to **string** | User ID | [optional] 
 **IncidentNotification** | Pointer to **bool** | Incident notification, this field is deprecated, please use alert field instead. | [optional] 
@@ -16,14 +16,14 @@ Name | Type | Description | Notes
 **ParentUserId** | Pointer to **string** | User&#39;s parent user id | [optional] 
 **RoleId** | Pointer to **string** | User role ID | [optional] 
 **RoleName** | Pointer to **string** | User bind role name | [optional] 
-**ShowTree** | Pointer to **bool** | Whether this user has Sub-users. | [optional] 
+**ShowTree** | Pointer to **bool** | Whether this user has Sub-users. true: has sub-users; false: no sub-users. | [optional] 
 **SiteIds** | Pointer to **[]string** | User site privilege list | [optional] 
-**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. time range: start timestamp (Millisecond). | [optional] 
-**TemporaryEnable** | Pointer to **bool** | Whether the user wants to enable the temporary worker permission | [optional] 
-**TemporaryValidity** | Pointer to **int32** | Whether the temporary user is still valid | [optional] 
+**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. Unit: millisecond. | [optional] 
+**TemporaryEnable** | Pointer to **bool** | Whether the user wants to enable the temporary worker permission. true: enabled; false: disabled. | [optional] 
+**TemporaryValidity** | Pointer to **int32** | Whether the temporary user is still valid. 0: valid; 1: expired; 2: not activated. | [optional] 
 **Type** | Pointer to **int32** | Type of user, type should be a value as follows: 0:local user; 1: cloud user | [optional] 
 **UserLevel** | Pointer to **int32** | User level, user level should be a value as follows: 0:standard user; 1:customer user; 2:msp user | [optional] 
-**Verified** | Pointer to **bool** | Whether this cloud user has verified | [optional] 
+**Verified** | Pointer to **bool** | Whether this cloud user has verified. true: verified; false: not verified. Always true for local users. | [optional] 
 
 ## Methods
 

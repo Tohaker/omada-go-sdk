@@ -25,10 +25,13 @@ type LanNetworkOpenApiVO struct {
 	AllLan *bool `json:"allLan,omitempty"`
 	// Effective device type, 0: Gateway, Switch; 1: Switch
 	Application *int32 `json:"application,omitempty"`
+	// Legal DHCP Server
 	DhcpGuard *DhcpServersSetting `json:"dhcpGuard,omitempty"`
 	// The switch of DHCP L2 relay
 	DhcpL2RelayEnable *bool `json:"dhcpL2RelayEnable,omitempty"`
+	// Configure DHCP settings
 	DhcpSettingsVO *DhcpSettings `json:"dhcpSettingsVO,omitempty"`
+	// Legal DHCPv6 Server
 	Dhcpv6Guard *Dhcpv6ServersSetting `json:"dhcpv6Guard,omitempty"`
 	// The domain of this network
 	Domain *string `json:"domain,omitempty"`
@@ -40,7 +43,8 @@ type LanNetworkOpenApiVO struct {
 	InterfaceIds []string `json:"interfaceIds,omitempty"`
 	// Whether isolate this network.
 	Isolation *bool `json:"isolation,omitempty"`
-	LanNeworkIpv6Config *LanNetworkIPV6Config `json:"lanNeworkIpv6Config,omitempty"`
+	// LAN network IPv6 config
+	LanNetworkIpv6Config *LanNetworkIPV6Config `json:"lanNetworkIpv6Config,omitempty"`
 	// Enable MLD snooping
 	MldSnoopEnable *bool `json:"mldSnoopEnable,omitempty"`
 	// LAN network name should contain 1 to 128 characters.
@@ -421,36 +425,36 @@ func (o *LanNetworkOpenApiVO) SetIsolation(v bool) {
 	o.Isolation = &v
 }
 
-// GetLanNeworkIpv6Config returns the LanNeworkIpv6Config field value if set, zero value otherwise.
-func (o *LanNetworkOpenApiVO) GetLanNeworkIpv6Config() LanNetworkIPV6Config {
-	if o == nil || IsNil(o.LanNeworkIpv6Config) {
+// GetLanNetworkIpv6Config returns the LanNetworkIpv6Config field value if set, zero value otherwise.
+func (o *LanNetworkOpenApiVO) GetLanNetworkIpv6Config() LanNetworkIPV6Config {
+	if o == nil || IsNil(o.LanNetworkIpv6Config) {
 		var ret LanNetworkIPV6Config
 		return ret
 	}
-	return *o.LanNeworkIpv6Config
+	return *o.LanNetworkIpv6Config
 }
 
-// GetLanNeworkIpv6ConfigOk returns a tuple with the LanNeworkIpv6Config field value if set, nil otherwise
+// GetLanNetworkIpv6ConfigOk returns a tuple with the LanNetworkIpv6Config field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanNetworkOpenApiVO) GetLanNeworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool) {
-	if o == nil || IsNil(o.LanNeworkIpv6Config) {
+func (o *LanNetworkOpenApiVO) GetLanNetworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool) {
+	if o == nil || IsNil(o.LanNetworkIpv6Config) {
 		return nil, false
 	}
-	return o.LanNeworkIpv6Config, true
+	return o.LanNetworkIpv6Config, true
 }
 
-// HasLanNeworkIpv6Config returns a boolean if a field has been set.
-func (o *LanNetworkOpenApiVO) HasLanNeworkIpv6Config() bool {
-	if o != nil && !IsNil(o.LanNeworkIpv6Config) {
+// HasLanNetworkIpv6Config returns a boolean if a field has been set.
+func (o *LanNetworkOpenApiVO) HasLanNetworkIpv6Config() bool {
+	if o != nil && !IsNil(o.LanNetworkIpv6Config) {
 		return true
 	}
 
 	return false
 }
 
-// SetLanNeworkIpv6Config gets a reference to the given LanNetworkIPV6Config and assigns it to the LanNeworkIpv6Config field.
-func (o *LanNetworkOpenApiVO) SetLanNeworkIpv6Config(v LanNetworkIPV6Config) {
-	o.LanNeworkIpv6Config = &v
+// SetLanNetworkIpv6Config gets a reference to the given LanNetworkIPV6Config and assigns it to the LanNetworkIpv6Config field.
+func (o *LanNetworkOpenApiVO) SetLanNetworkIpv6Config(v LanNetworkIPV6Config) {
+	o.LanNetworkIpv6Config = &v
 }
 
 // GetMldSnoopEnable returns the MldSnoopEnable field value if set, zero value otherwise.
@@ -670,8 +674,8 @@ func (o LanNetworkOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Isolation) {
 		toSerialize["isolation"] = o.Isolation
 	}
-	if !IsNil(o.LanNeworkIpv6Config) {
-		toSerialize["lanNeworkIpv6Config"] = o.LanNeworkIpv6Config
+	if !IsNil(o.LanNetworkIpv6Config) {
+		toSerialize["lanNetworkIpv6Config"] = o.LanNetworkIpv6Config
 	}
 	if !IsNil(o.MldSnoopEnable) {
 		toSerialize["mldSnoopEnable"] = o.MldSnoopEnable

@@ -12,29 +12,35 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the EPDGOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EPDGOpenApiVO{}
 
-// EPDGOpenApiVO epdgs
+// EPDGOpenApiVO struct for EPDGOpenApiVO
 type EPDGOpenApiVO struct {
 	// Domain. If parameter [type] is 0, it should not be null.
 	Domain *string `json:"domain,omitempty"`
 	// Ip. If parameter [type] is 1, it should not be null.
 	Ip *string `json:"ip,omitempty"`
-	// QOS Priority
-	QosPriority *int32 `json:"qosPriority,omitempty"`
-	// Type. Such as: 0: domain, 1:ip.
-	Type *int32 `json:"type,omitempty"`
+	// QOS Priority. The value should be between 0 and 3.
+	QosPriority int32 `json:"qosPriority"`
+	// Type. Such as: 0: domain, 1: ip.
+	Type int32 `json:"type"`
 }
+
+type _EPDGOpenApiVO EPDGOpenApiVO
 
 // NewEPDGOpenApiVO instantiates a new EPDGOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEPDGOpenApiVO() *EPDGOpenApiVO {
+func NewEPDGOpenApiVO(qosPriority int32, type_ int32) *EPDGOpenApiVO {
 	this := EPDGOpenApiVO{}
+	this.QosPriority = qosPriority
+	this.Type = type_
 	return &this
 }
 
@@ -110,68 +116,52 @@ func (o *EPDGOpenApiVO) SetIp(v string) {
 	o.Ip = &v
 }
 
-// GetQosPriority returns the QosPriority field value if set, zero value otherwise.
+// GetQosPriority returns the QosPriority field value
 func (o *EPDGOpenApiVO) GetQosPriority() int32 {
-	if o == nil || IsNil(o.QosPriority) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.QosPriority
+
+	return o.QosPriority
 }
 
-// GetQosPriorityOk returns a tuple with the QosPriority field value if set, nil otherwise
+// GetQosPriorityOk returns a tuple with the QosPriority field value
 // and a boolean to check if the value has been set.
 func (o *EPDGOpenApiVO) GetQosPriorityOk() (*int32, bool) {
-	if o == nil || IsNil(o.QosPriority) {
+	if o == nil {
 		return nil, false
 	}
-	return o.QosPriority, true
+	return &o.QosPriority, true
 }
 
-// HasQosPriority returns a boolean if a field has been set.
-func (o *EPDGOpenApiVO) HasQosPriority() bool {
-	if o != nil && !IsNil(o.QosPriority) {
-		return true
-	}
-
-	return false
-}
-
-// SetQosPriority gets a reference to the given int32 and assigns it to the QosPriority field.
+// SetQosPriority sets field value
 func (o *EPDGOpenApiVO) SetQosPriority(v int32) {
-	o.QosPriority = &v
+	o.QosPriority = v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *EPDGOpenApiVO) GetType() int32 {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *EPDGOpenApiVO) GetTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *EPDGOpenApiVO) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given int32 and assigns it to the Type field.
+// SetType sets field value
 func (o *EPDGOpenApiVO) SetType(v int32) {
-	o.Type = &v
+	o.Type = v
 }
 
 func (o EPDGOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -190,13 +180,47 @@ func (o EPDGOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
-	if !IsNil(o.QosPriority) {
-		toSerialize["qosPriority"] = o.QosPriority
-	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["qosPriority"] = o.QosPriority
+	toSerialize["type"] = o.Type
 	return toSerialize, nil
+}
+
+func (o *EPDGOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"qosPriority",
+		"type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varEPDGOpenApiVO := _EPDGOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varEPDGOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = EPDGOpenApiVO(varEPDGOpenApiVO)
+
+	return err
 }
 
 type NullableEPDGOpenApiVO struct {

@@ -19,12 +19,12 @@ var _ MappedNullable = &DashboardVpnStats{}
 
 // DashboardVpnStats struct for DashboardVpnStats
 type DashboardVpnStats struct {
-	// Site
-	Site *string `json:"Site,omitempty"`
 	// VPN name
 	Name *string `json:"name,omitempty"`
 	// The total rx traffic of the tunnels included in the server/client, in Byte
 	RxData *int64 `json:"rxData,omitempty"`
+	// Site
+	Site *string `json:"site,omitempty"`
 	// Whether VPN is enabled
 	Status *bool `json:"status,omitempty"`
 	// The number of tunnels included in the VPN server
@@ -48,38 +48,6 @@ func NewDashboardVpnStats() *DashboardVpnStats {
 func NewDashboardVpnStatsWithDefaults() *DashboardVpnStats {
 	this := DashboardVpnStats{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *DashboardVpnStats) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DashboardVpnStats) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *DashboardVpnStats) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *DashboardVpnStats) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -144,6 +112,38 @@ func (o *DashboardVpnStats) HasRxData() bool {
 // SetRxData gets a reference to the given int64 and assigns it to the RxData field.
 func (o *DashboardVpnStats) SetRxData(v int64) {
 	o.RxData = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *DashboardVpnStats) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DashboardVpnStats) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *DashboardVpnStats) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *DashboardVpnStats) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -252,14 +252,14 @@ func (o DashboardVpnStats) MarshalJSON() ([]byte, error) {
 
 func (o DashboardVpnStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.RxData) {
 		toSerialize["rxData"] = o.RxData
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status

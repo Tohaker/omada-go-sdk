@@ -1,30 +1,29 @@
 # ClientInsightAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetApDensity**](ClientInsightAPI.md#getapdensity) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/ap-density | Get ap density.
+[**GetApDensity**](ClientInsightAPI.md#getapdensity) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/ap-density | Get AP density
 [**GetClientActivity**](ClientInsightAPI.md#getclientactivity) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-activity | Get client activity
-[**GetClientNumberForCustomerList**](ClientInsightAPI.md#getclientnumberforcustomerlist) | **Post** /openapi/v1/msp/{mspId}/customers/client-count | Get the Msp customers&#39; client count.
-[**GetClientsAssociationActivities**](ClientInsightAPI.md#getclientsassociationactivities) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-activities | Get clients association activities.
-[**GetClientsAssociationTimeDistribution**](ClientInsightAPI.md#getclientsassociationtimedistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-time-distribution | Get clients association time distribution.
-[**GetClientsBandDistribution**](ClientInsightAPI.md#getclientsbanddistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-signal-distribution | Get clients signal distribution.
-[**GetClientsBubble**](ClientInsightAPI.md#getclientsbubble) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clients-bubble | Get clients bubble.
-[**GetClientsDistribution**](ClientInsightAPI.md#getclientsdistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-distribution | Get client distribution.
-[**GetClientsFreqDistribution**](ClientInsightAPI.md#getclientsfreqdistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-freq-distribution | Get clients freq distribution.
-[**GetClientsRssiDistribution**](ClientInsightAPI.md#getclientsrssidistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-rssi-distribution | Get clients rssi distribution.
-[**GetClientsSsidDistribution**](ClientInsightAPI.md#getclientsssiddistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-ssid-distribution | Get clients ssid distribution.
-[**GetCurrentClientNum**](ClientInsightAPI.md#getcurrentclientnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/current-client-num | Get current client number.
-[**GetDeviceClient5MinStat**](ClientInsightAPI.md#getdeviceclient5minstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/client-stat-5min | Get device client 5 min stat.
+[**GetClientsAssociationActivities**](ClientInsightAPI.md#getclientsassociationactivities) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-activities | Get clients association activities
+[**GetClientsAssociationTimeDistribution**](ClientInsightAPI.md#getclientsassociationtimedistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-association-time-distribution | Get clients association time distribution
+[**GetClientsBandDistribution**](ClientInsightAPI.md#getclientsbanddistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-signal-distribution | Get clients signal distribution
+[**GetClientsBubble**](ClientInsightAPI.md#getclientsbubble) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clients-bubble | Get clients bubble
+[**GetClientsDistribution**](ClientInsightAPI.md#getclientsdistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-distribution | Get client distribution
+[**GetClientsFreqDistribution**](ClientInsightAPI.md#getclientsfreqdistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-freq-distribution | Get clients freq distribution
+[**GetClientsRssiDistribution**](ClientInsightAPI.md#getclientsrssidistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-rssi-distribution | Get clients RSSI distribution
+[**GetClientsSsidDistribution**](ClientInsightAPI.md#getclientsssiddistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-ssid-distribution | Get clients SSID distribution
+[**GetCurrentClientNum**](ClientInsightAPI.md#getcurrentclientnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/current-client-num | Get current client number
+[**GetDeviceClient5MinStat**](ClientInsightAPI.md#getdeviceclient5minstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/client-stat-5min | Query device client 5 min stat
 [**GetGridKnownClients**](ClientInsightAPI.md#getgridknownclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/clients | Get known clients list
 [**GetGridPastConnections**](ClientInsightAPI.md#getgridpastconnections) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/past-connection | Get client past connection list
-[**GetLongestClientUptime**](ClientInsightAPI.md#getlongestclientuptime) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/longest-uptime | Get longest client uptime.
-[**GetMostActiveClients**](ClientInsightAPI.md#getmostactiveclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/active-clients | Get most active client.
-[**GetMspDashboardOverall**](ClientInsightAPI.md#getmspdashboardoverall) | **Get** /openapi/v1/msp/{mspId}/dashboard/client/overview-diagram | Get the msp overview diagram of client.
-[**GetPastClientNum**](ClientInsightAPI.md#getpastclientnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/past-client-num | Get past client number.
-[**GetRealTimeClientCards**](ClientInsightAPI.md#getrealtimeclientcards) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client/realtime/cards | Get real-time client cards.
-[**GetStackClientStat**](ClientInsightAPI.md#getstackclientstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stacks/{stackId}/client-stat | Get stack client stat.
+[**GetLongestClientUptime**](ClientInsightAPI.md#getlongestclientuptime) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/longest-uptime | Get longest client uptime
+[**GetMostActiveClients**](ClientInsightAPI.md#getmostactiveclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/active-clients | Get most active client
+[**GetPastClientNum**](ClientInsightAPI.md#getpastclientnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/past-client-num | Get past client number
+[**GetRealTimeClientCards**](ClientInsightAPI.md#getrealtimeclientcards) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client/realtime/cards | Query real-time client cards
+[**GetStackClientStat**](ClientInsightAPI.md#getstackclientstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stacks/{stackId}/client-stat | Query stack client stat
+[**GetTopNActiveClients**](ClientInsightAPI.md#gettopnactiveclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/{topN}/active-clients | Get top N active client
 
 
 
@@ -32,7 +31,7 @@ Method | HTTP request | Description
 
 > OperationResponseEapRssiChannelDistributionVO GetApDensity(ctx, omadacId, siteId).Execute()
 
-Get ap density.
+Get AP density
 
 
 
@@ -178,83 +177,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetClientNumberForCustomerList
-
-> OperationResponseListCustomerListClientNumVO GetClientNumberForCustomerList(ctx, mspId).CustomerQueryOpenApiVO(customerQueryOpenApiVO).Execute()
-
-Get the Msp customers' client count.
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerQueryOpenApiVO := *openapiclient.NewCustomerQueryOpenApiVO([]string{"CustomerIds_example"}) // CustomerQueryOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClientInsightAPI.GetClientNumberForCustomerList(context.Background(), mspId).CustomerQueryOpenApiVO(customerQueryOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClientInsightAPI.GetClientNumberForCustomerList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetClientNumberForCustomerList`: OperationResponseListCustomerListClientNumVO
-	fmt.Fprintf(os.Stdout, "Response from `ClientInsightAPI.GetClientNumberForCustomerList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetClientNumberForCustomerListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **customerQueryOpenApiVO** | [**CustomerQueryOpenApiVO**](CustomerQueryOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseListCustomerListClientNumVO**](OperationResponseListCustomerListClientNumVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetClientsAssociationActivities
 
 > OperationResponseClientSummaryVO GetClientsAssociationActivities(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get clients association activities.
+Get clients association activities
 
 
 
@@ -331,7 +258,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientAssociationTimeDistributionVO GetClientsAssociationTimeDistribution(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get clients association time distribution.
+Get clients association time distribution
 
 
 
@@ -408,7 +335,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientSignalDistributionVO GetClientsBandDistribution(ctx, omadacId, siteId).Execute()
 
-Get clients signal distribution.
+Get clients signal distribution
 
 
 
@@ -481,7 +408,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListActiveClientBubbleVO GetClientsBubble(ctx, omadacId, siteId).Execute()
 
-Get clients bubble.
+Get clients bubble
 
 
 
@@ -554,7 +481,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDashboardDistributionVO GetClientsDistribution(ctx, omadacId, siteId).Execute()
 
-Get client distribution.
+Get client distribution
 
 
 
@@ -627,7 +554,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientSummaryVO GetClientsFreqDistribution(ctx, omadacId, siteId).Execute()
 
-Get clients freq distribution.
+Get clients freq distribution
 
 
 
@@ -700,7 +627,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientRssiChannelDistributionVO GetClientsRssiDistribution(ctx, omadacId, siteId).Execute()
 
-Get clients rssi distribution.
+Get clients RSSI distribution
 
 
 
@@ -773,7 +700,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientSummaryVO GetClientsSsidDistribution(ctx, omadacId, siteId).Execute()
 
-Get clients ssid distribution.
+Get clients SSID distribution
 
 
 
@@ -846,7 +773,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientSummaryVO GetCurrentClientNum(ctx, omadacId, siteId).Execute()
 
-Get current client number.
+Get current client number
 
 
 
@@ -917,9 +844,9 @@ Name | Type | Description  | Notes
 
 ## GetDeviceClient5MinStat
 
-> OperationResponseListDeviceClientStatVO GetDeviceClient5MinStat(ctx, omadacId, siteId, deviceMac).DeviceType(deviceType).DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO).Execute()
+> OperationResponseListDeviceClientStatVO GetDeviceClient5MinStat(ctx, omadacId, siteId, deviceMac).DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO).Execute()
 
-Get device client 5 min stat.
+Query device client 5 min stat
 
 
 
@@ -939,12 +866,11 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	deviceType := "deviceType_example" // string | Device type.
 	deviceClientStatQueryOpenApiVO := *openapiclient.NewDeviceClientStatQueryOpenApiVO([]string{"Attrs_example"}, int64(123), int64(123)) // DeviceClientStatQueryOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClientInsightAPI.GetDeviceClient5MinStat(context.Background(), omadacId, siteId, deviceMac).DeviceType(deviceType).DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO).Execute()
+	resp, r, err := apiClient.ClientInsightAPI.GetDeviceClient5MinStat(context.Background(), omadacId, siteId, deviceMac).DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClientInsightAPI.GetDeviceClient5MinStat``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -974,7 +900,6 @@ Name | Type | Description  | Notes
 
 
 
- **deviceType** | **string** | Device type. | 
  **deviceClientStatQueryOpenApiVO** | [**DeviceClientStatQueryOpenApiVO**](DeviceClientStatQueryOpenApiVO.md) |  | 
 
 ### Return type
@@ -1018,8 +943,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsLastSeen := "sortsLastSeen_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersTimeStart := "filtersTimeStart_example" // string | Filter query parameters, support field time range: start timestamp (ms). (optional)
 	filtersTimeEnd := "filtersTimeEnd_example" // string | Filter query parameters, support field time range: end timestamp (ms). (optional)
@@ -1056,8 +981,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsLastSeen** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersTimeStart** | **string** | Filter query parameters, support field time range: start timestamp (ms). | 
  **filtersTimeEnd** | **string** | Filter query parameters, support field time range: end timestamp (ms). | 
@@ -1105,8 +1030,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsLastSeen := "sortsLastSeen_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersTimeStart := "filtersTimeStart_example" // string | Filter query parameters, support field time range: start timestamp (ms). (optional)
 	filtersTimeEnd := "filtersTimeEnd_example" // string | Filter query parameters, support field time range: end timestamp (ms). (optional)
@@ -1143,8 +1068,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsLastSeen** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersTimeStart** | **string** | Filter query parameters, support field time range: start timestamp (ms). | 
  **filtersTimeEnd** | **string** | Filter query parameters, support field time range: end timestamp (ms). | 
@@ -1173,7 +1098,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientSummaryVO GetLongestClientUptime(ctx, omadacId, siteId).Execute()
 
-Get longest client uptime.
+Get longest client uptime
 
 
 
@@ -1246,7 +1171,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListActiveClientVO GetMostActiveClients(ctx, omadacId, siteId).Execute()
 
-Get most active client.
+Get most active client
 
 
 
@@ -1315,81 +1240,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetMspDashboardOverall
-
-> OperationResponseMspClientOverallVO GetMspDashboardOverall(ctx, mspId).Execute()
-
-Get the msp overview diagram of client.
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClientInsightAPI.GetMspDashboardOverall(context.Background(), mspId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClientInsightAPI.GetMspDashboardOverall``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspDashboardOverall`: OperationResponseMspClientOverallVO
-	fmt.Fprintf(os.Stdout, "Response from `ClientInsightAPI.GetMspDashboardOverall`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspDashboardOverallRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**OperationResponseMspClientOverallVO**](OperationResponseMspClientOverallVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetPastClientNum
 
 > OperationResponseClientSummaryVO GetPastClientNum(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get past client number.
+Get past client number
 
 
 
@@ -1466,7 +1321,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientCardsResultOpenApiVO GetRealTimeClientCards(ctx, omadacId, siteId).ClientCardsQueryOpenApiVO(clientCardsQueryOpenApiVO).Execute()
 
-Get real-time client cards.
+Query real-time client cards
 
 
 
@@ -1541,7 +1396,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListDeviceClientStatVO GetStackClientStat(ctx, omadacId, siteId, stackId).DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO).Execute()
 
-Get stack client stat.
+Query stack client stat
 
 
 
@@ -1608,6 +1463,82 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetTopNActiveClients
+
+> OperationResponseListActiveClientVO GetTopNActiveClients(ctx, omadacId, siteId, topN).Execute()
+
+Get top N active client
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	topN := int32(56) // int32 | Query the number of N most active clients
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientInsightAPI.GetTopNActiveClients(context.Background(), omadacId, siteId, topN).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientInsightAPI.GetTopNActiveClients``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetTopNActiveClients`: OperationResponseListActiveClientVO
+	fmt.Fprintf(os.Stdout, "Response from `ClientInsightAPI.GetTopNActiveClients`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**topN** | **int32** | Query the number of N most active clients | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetTopNActiveClientsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseListActiveClientVO**](OperationResponseListActiveClientVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

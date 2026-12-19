@@ -21,7 +21,7 @@ var _ MappedNullable = &IotBtIbeaconOpenApiVO{}
 
 // IotBtIbeaconOpenApiVO struct for IotBtIbeaconOpenApiVO
 type IotBtIbeaconOpenApiVO struct {
-	// Advertising interval.
+	// Advertising interval. Unit: second.
 	AdvInterval *int32 `json:"advInterval,omitempty"`
 	// The quantity of devices bound to this configuration.
 	BoundDeviceNum *int32 `json:"boundDeviceNum,omitempty"`

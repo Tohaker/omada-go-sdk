@@ -17,10 +17,11 @@ import (
 // checks if the OswStpMstpVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpMstpVO{}
 
-// OswStpMstpVO STP MSTP mode settging
+// OswStpMstpVO struct for OswStpMstpVO
 type OswStpMstpVO struct {
 	// Instances
 	Instances []OswStpInstance `json:"instances,omitempty"`
+	// Region
 	Region *OswStpRegion `json:"region,omitempty"`
 }
 

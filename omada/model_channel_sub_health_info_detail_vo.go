@@ -17,7 +17,7 @@ import (
 // checks if the ChannelSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelSubHealthInfoDetailVO{}
 
-// ChannelSubHealthInfoDetailVO Rssi health info and score
+// ChannelSubHealthInfoDetailVO struct for ChannelSubHealthInfoDetailVO
 type ChannelSubHealthInfoDetailVO struct {
 	// Average value of 2g channel
 	AverageNum2g *int32 `json:"averageNum2g,omitempty"`

@@ -19,9 +19,9 @@ var _ MappedNullable = &AutoServicePortDTO{}
 
 // AutoServicePortDTO struct for AutoServicePortDTO
 type AutoServicePortDTO struct {
-	// AutoMOde should be a value as follows:Disable,Enable
+	// AutoMOde should be a value as follows:Disable,Enable.
 	AutoMode *string `json:"autoMode,omitempty"`
-	// EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE
+	// Ether type should be a value as follows: NONE, IPV4OE, IPV6OE, PPPOE.
 	EtherType *string `json:"etherType,omitempty"`
 	// GemPortId should be within the range of 1 to 1023
 	GemPortId *int32 `json:"gemPortId,omitempty"`
@@ -39,7 +39,7 @@ type AutoServicePortDTO struct {
 	PonPortStr *string `json:"ponPortStr,omitempty"`
 	// SVlan should be within the range of 1 to 4095
 	Svlan *int32 `json:"svlan,omitempty"`
-	// TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE
+	// Tag action should be a value as follows: DEFAULT, TRANSPARENT, TRANSLATE, TRANSLATE_AND_ADD, ADD_DOUBLE.
 	TagAction *string `json:"tagAction,omitempty"`
 	// UserVlan should be within the range of 0 to 4095
 	UserVlan *int32 `json:"userVlan,omitempty"`

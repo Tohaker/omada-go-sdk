@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) |  | [optional] 
-**Wireless2gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) |  | [optional] 
-**Wireless5gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) |  | [optional] 
-**Wireless6gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) |  | [optional] 
-**WirelessSummary** | Pointer to [**WirelessSummaryVO**](WirelessSummaryVO.md) |  | [optional] 
+**TotalTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) | Total wireless traffic | [optional] 
+**Wireless2gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) | 2G wireless traffic | [optional] 
+**Wireless5gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) | 5G wireless traffic | [optional] 
+**Wireless6gTraffic** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) | 6G wireless traffic | [optional] 
+**WirelessSummary** | Pointer to [**WirelessSummaryVO**](WirelessSummaryVO.md) | Wireless traffic summary | [optional] 
 
 ## Methods
 

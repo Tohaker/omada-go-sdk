@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Port total traffic map | [optional] 
+**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Traffic statistics of each port. The map key is the port ID, and the map value is the port statistics. | [optional] 
 **StatList** | Pointer to [**[]OltStatDetailOpenApiVO**](OltStatDetailOpenApiVO.md) | Detailed traffic information of ports | [optional] 
 
 ## Methods

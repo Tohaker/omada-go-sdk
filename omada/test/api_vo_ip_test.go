@@ -37,14 +37,89 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VoIPAPIService BatchDeleteVoipTelephoneBook", func(t *testing.T) {
+	t.Run("Test VoIPAPIService BatchDeleteCallBlockingProfiles", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteVoipTelephoneBook(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteCallBlockingProfiles(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService BatchDeleteCallForwardingRules", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteCallForwardingRules(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService BatchDeleteDigitMapProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteDigitMapProfiles(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService BatchDeleteProviderProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteProviderProfiles(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService BatchDeleteVoipMails", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteVoipMails(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService BatchDeleteVoipTelephoneBookEntries", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.BatchDeleteVoipTelephoneBookEntries(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -128,21 +203,6 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VoIPAPIService CreateDigitMapProfileTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.VoIPAPI.CreateDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test VoIPAPIService CreateProviderProfile1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -218,21 +278,6 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VoIPAPIService DeleteDigitMapProfileTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.VoIPAPI.DeleteDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test VoIPAPIService DeleteProviderProfiles", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -273,6 +318,38 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VoIPAPI.DeleteTelephoneNumber1(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService DeleteTelephoneNumberV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+		var phoneNumberId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.DeleteTelephoneNumberV2(context.Background(), omadacId, siteId, deviceMac, phoneNumberId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService DeleteVoipCallLog", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.DeleteVoipCallLog(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -432,21 +509,6 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VoIPAPIService GetDigitMapProfilesTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.VoIPAPI.GetDigitMapProfilesTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test VoIPAPIService GetDndSettings1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -546,6 +608,21 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VoIPAPI.GetUsbInfo(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoIPAPIService GetUsbInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoIPAPI.GetUsbInfoV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -713,22 +790,6 @@ func Test_omada_VoIPAPIService(t *testing.T) {
 		var profileId string
 
 		resp, httpRes, err := apiClient.VoIPAPI.ModifyDigitMapProfile(context.Background(), omadacId, siteId, profileId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VoIPAPIService ModifyDigitMapProfileTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-		var profileId string
-
-		resp, httpRes, err := apiClient.VoIPAPI.ModifyDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId, profileId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

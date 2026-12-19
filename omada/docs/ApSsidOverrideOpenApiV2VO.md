@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SsidOverrides** | [**[]SsidOverrideOpenApiV2VO**](SsidOverrideOpenApiV2VO.md) | SsidOverride Config List | 
+**SsidOverrides** | [**[]SsidOverrideOpenApiV2VO**](SsidOverrideOpenApiV2VO.md) | SSID override config list | 
 
 ## Methods
 

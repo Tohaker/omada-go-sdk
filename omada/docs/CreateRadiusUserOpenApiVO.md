@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Type** | **int32** | Type of Build-in RADIUS profile user, 0: user auth; 1: MAC auth | 
 **UpLimit** | Pointer to **int64** | Build-in RADIUS profile user uplink traffic limit, unit: MB. UpLimit should be within the range of 1-10485760 | [optional] 
 **UpRateLimit** | Pointer to **int64** | Build-in RADIUS profile user uplink rate limit, unit: Kbps. UpRateLimit should be within the range of 1-10485760 | [optional] 
-**UserInfo** | Pointer to [**RadiusUserInfoOpenApiVO**](RadiusUserInfoOpenApiVO.md) |  | [optional] 
+**UserInfo** | Pointer to [**RadiusUserInfoOpenApiVO**](RadiusUserInfoOpenApiVO.md) | User name and password, required when parameter [type] is 0. | [optional] 
 **VlanId** | Pointer to **int32** | VLAN ID. VlanId should be within the range of 1-4096 | [optional] 
 
 ## Methods

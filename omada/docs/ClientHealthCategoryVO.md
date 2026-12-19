@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Health** | Pointer to [**HealthDistributionVO**](HealthDistributionVO.md) |  | [optional] 
-**Incident** | Pointer to [**IncidentVO**](IncidentVO.md) |  | [optional] 
+**Health** | Pointer to [**HealthDistributionVO**](HealthDistributionVO.md) | Health distribution | [optional] 
+**Incident** | Pointer to [**IncidentVO**](IncidentVO.md) | Incident statistics | [optional] 
 
 ## Methods
 

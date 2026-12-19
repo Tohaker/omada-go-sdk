@@ -19,7 +19,7 @@ import (
 // checks if the DeviceOuiModeQueryOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceOuiModeQueryOpenApiVO{}
 
-// DeviceOuiModeQueryOpenApiVO When mode is 0, Show configured device info.
+// DeviceOuiModeQueryOpenApiVO struct for DeviceOuiModeQueryOpenApiVO
 type DeviceOuiModeQueryOpenApiVO struct {
 	// Device MAC. E.g. AA-BB-CC-DD-11-22 .
 	DeviceMac string `json:"deviceMac"`

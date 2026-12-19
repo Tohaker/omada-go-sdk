@@ -17,7 +17,7 @@ import (
 // checks if the DBAProfileDeleteResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DBAProfileDeleteResultDTO{}
 
-// DBAProfileDeleteResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// DBAProfileDeleteResultDTO struct for DBAProfileDeleteResultDTO
 type DBAProfileDeleteResultDTO struct {
 	// List of DBA Profile IDs that failed to delete due to being in use.
 	ProfilesInUse []int32 `json:"profilesInUse,omitempty"`

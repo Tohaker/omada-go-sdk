@@ -17,7 +17,7 @@ import (
 // checks if the ApBridgeNotSupportTdmaClientApOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApBridgeNotSupportTdmaClientApOpenApiVO{}
 
-// ApBridgeNotSupportTdmaClientApOpenApiVO Bridge Not Support TDMA Client AP info.
+// ApBridgeNotSupportTdmaClientApOpenApiVO struct for ApBridgeNotSupportTdmaClientApOpenApiVO
 type ApBridgeNotSupportTdmaClientApOpenApiVO struct {
 	// Device mac
 	Mac *string `json:"mac,omitempty"`

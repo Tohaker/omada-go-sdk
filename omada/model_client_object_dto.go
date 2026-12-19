@@ -35,6 +35,8 @@ type ClientObjectDTO struct {
 	RadioId *int32 `json:"radioId,omitempty"`
 	// (Wireless)  SSID name.
 	Ssid *string `json:"ssid,omitempty"`
+	// (Wired stack) Standard port ID in unit/slot/port format.
+	StandardPort *string `json:"standardPort,omitempty"`
 }
 
 // NewClientObjectDTO instantiates a new ClientObjectDTO object
@@ -310,6 +312,38 @@ func (o *ClientObjectDTO) SetSsid(v string) {
 	o.Ssid = &v
 }
 
+// GetStandardPort returns the StandardPort field value if set, zero value otherwise.
+func (o *ClientObjectDTO) GetStandardPort() string {
+	if o == nil || IsNil(o.StandardPort) {
+		var ret string
+		return ret
+	}
+	return *o.StandardPort
+}
+
+// GetStandardPortOk returns a tuple with the StandardPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientObjectDTO) GetStandardPortOk() (*string, bool) {
+	if o == nil || IsNil(o.StandardPort) {
+		return nil, false
+	}
+	return o.StandardPort, true
+}
+
+// HasStandardPort returns a boolean if a field has been set.
+func (o *ClientObjectDTO) HasStandardPort() bool {
+	if o != nil && !IsNil(o.StandardPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetStandardPort gets a reference to the given string and assigns it to the StandardPort field.
+func (o *ClientObjectDTO) SetStandardPort(v string) {
+	o.StandardPort = &v
+}
+
 func (o ClientObjectDTO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -343,6 +377,9 @@ func (o ClientObjectDTO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ssid) {
 		toSerialize["ssid"] = o.Ssid
+	}
+	if !IsNil(o.StandardPort) {
+		toSerialize["standardPort"] = o.StandardPort
 	}
 	return toSerialize, nil
 }

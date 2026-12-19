@@ -19,12 +19,13 @@ var _ MappedNullable = &ClientGridVOOpenApiClientInfo{}
 
 // ClientGridVOOpenApiClientInfo struct for ClientGridVOOpenApiClientInfo
 type ClientGridVOOpenApiClientInfo struct {
-	ClientStat *ClientStatVO `json:"clientStat,omitempty"`
-	ClientTypeStat *ClientTypeStatVO `json:"clientTypeStat,omitempty"`
+	ClientStat *ClientStatInfo `json:"clientStat,omitempty"`
+	ClientTypeStat *ClientTypeStatInfo `json:"clientTypeStat,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OpenApiClientInfo `json:"data,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
@@ -48,9 +49,9 @@ func NewClientGridVOOpenApiClientInfoWithDefaults() *ClientGridVOOpenApiClientIn
 }
 
 // GetClientStat returns the ClientStat field value if set, zero value otherwise.
-func (o *ClientGridVOOpenApiClientInfo) GetClientStat() ClientStatVO {
+func (o *ClientGridVOOpenApiClientInfo) GetClientStat() ClientStatInfo {
 	if o == nil || IsNil(o.ClientStat) {
-		var ret ClientStatVO
+		var ret ClientStatInfo
 		return ret
 	}
 	return *o.ClientStat
@@ -58,7 +59,7 @@ func (o *ClientGridVOOpenApiClientInfo) GetClientStat() ClientStatVO {
 
 // GetClientStatOk returns a tuple with the ClientStat field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientGridVOOpenApiClientInfo) GetClientStatOk() (*ClientStatVO, bool) {
+func (o *ClientGridVOOpenApiClientInfo) GetClientStatOk() (*ClientStatInfo, bool) {
 	if o == nil || IsNil(o.ClientStat) {
 		return nil, false
 	}
@@ -74,15 +75,15 @@ func (o *ClientGridVOOpenApiClientInfo) HasClientStat() bool {
 	return false
 }
 
-// SetClientStat gets a reference to the given ClientStatVO and assigns it to the ClientStat field.
-func (o *ClientGridVOOpenApiClientInfo) SetClientStat(v ClientStatVO) {
+// SetClientStat gets a reference to the given ClientStatInfo and assigns it to the ClientStat field.
+func (o *ClientGridVOOpenApiClientInfo) SetClientStat(v ClientStatInfo) {
 	o.ClientStat = &v
 }
 
 // GetClientTypeStat returns the ClientTypeStat field value if set, zero value otherwise.
-func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStat() ClientTypeStatVO {
+func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStat() ClientTypeStatInfo {
 	if o == nil || IsNil(o.ClientTypeStat) {
-		var ret ClientTypeStatVO
+		var ret ClientTypeStatInfo
 		return ret
 	}
 	return *o.ClientTypeStat
@@ -90,7 +91,7 @@ func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStat() ClientTypeStatVO {
 
 // GetClientTypeStatOk returns a tuple with the ClientTypeStat field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStatOk() (*ClientTypeStatVO, bool) {
+func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStatOk() (*ClientTypeStatInfo, bool) {
 	if o == nil || IsNil(o.ClientTypeStat) {
 		return nil, false
 	}
@@ -106,8 +107,8 @@ func (o *ClientGridVOOpenApiClientInfo) HasClientTypeStat() bool {
 	return false
 }
 
-// SetClientTypeStat gets a reference to the given ClientTypeStatVO and assigns it to the ClientTypeStat field.
-func (o *ClientGridVOOpenApiClientInfo) SetClientTypeStat(v ClientTypeStatVO) {
+// SetClientTypeStat gets a reference to the given ClientTypeStatInfo and assigns it to the ClientTypeStat field.
+func (o *ClientGridVOOpenApiClientInfo) SetClientTypeStat(v ClientTypeStatInfo) {
 	o.ClientTypeStat = &v
 }
 

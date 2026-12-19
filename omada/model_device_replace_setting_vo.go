@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the DeviceReplaceSettingVO type satisfies the MappedNullable interface at compile time
@@ -21,23 +19,24 @@ var _ MappedNullable = &DeviceReplaceSettingVO{}
 
 // DeviceReplaceSettingVO struct for DeviceReplaceSettingVO
 type DeviceReplaceSettingVO struct {
-	// Device Key of the device.
-	DestinationDeviceKey string `json:"destinationDeviceKey"`
+	// Device Key of the device. Valid when [method] is empty or 0
+	DestinationDeviceKey *string `json:"destinationDeviceKey,omitempty"`
+	// MAC Address of the destination device. Valid when [method] is 1
+	DestinationMac *string `json:"destinationMac,omitempty"`
+	// Replace method, empty or 0: replace by device key, 1: replace by pending device.
+	Method *int32 `json:"method,omitempty"`
 	// password.
 	Password *string `json:"password,omitempty"`
 	// User Name.
 	Username *string `json:"username,omitempty"`
 }
 
-type _DeviceReplaceSettingVO DeviceReplaceSettingVO
-
 // NewDeviceReplaceSettingVO instantiates a new DeviceReplaceSettingVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeviceReplaceSettingVO(destinationDeviceKey string) *DeviceReplaceSettingVO {
+func NewDeviceReplaceSettingVO() *DeviceReplaceSettingVO {
 	this := DeviceReplaceSettingVO{}
-	this.DestinationDeviceKey = destinationDeviceKey
 	return &this
 }
 
@@ -49,28 +48,100 @@ func NewDeviceReplaceSettingVOWithDefaults() *DeviceReplaceSettingVO {
 	return &this
 }
 
-// GetDestinationDeviceKey returns the DestinationDeviceKey field value
+// GetDestinationDeviceKey returns the DestinationDeviceKey field value if set, zero value otherwise.
 func (o *DeviceReplaceSettingVO) GetDestinationDeviceKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.DestinationDeviceKey) {
 		var ret string
 		return ret
 	}
-
-	return o.DestinationDeviceKey
+	return *o.DestinationDeviceKey
 }
 
-// GetDestinationDeviceKeyOk returns a tuple with the DestinationDeviceKey field value
+// GetDestinationDeviceKeyOk returns a tuple with the DestinationDeviceKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DeviceReplaceSettingVO) GetDestinationDeviceKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.DestinationDeviceKey) {
 		return nil, false
 	}
-	return &o.DestinationDeviceKey, true
+	return o.DestinationDeviceKey, true
 }
 
-// SetDestinationDeviceKey sets field value
+// HasDestinationDeviceKey returns a boolean if a field has been set.
+func (o *DeviceReplaceSettingVO) HasDestinationDeviceKey() bool {
+	if o != nil && !IsNil(o.DestinationDeviceKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetDestinationDeviceKey gets a reference to the given string and assigns it to the DestinationDeviceKey field.
 func (o *DeviceReplaceSettingVO) SetDestinationDeviceKey(v string) {
-	o.DestinationDeviceKey = v
+	o.DestinationDeviceKey = &v
+}
+
+// GetDestinationMac returns the DestinationMac field value if set, zero value otherwise.
+func (o *DeviceReplaceSettingVO) GetDestinationMac() string {
+	if o == nil || IsNil(o.DestinationMac) {
+		var ret string
+		return ret
+	}
+	return *o.DestinationMac
+}
+
+// GetDestinationMacOk returns a tuple with the DestinationMac field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceReplaceSettingVO) GetDestinationMacOk() (*string, bool) {
+	if o == nil || IsNil(o.DestinationMac) {
+		return nil, false
+	}
+	return o.DestinationMac, true
+}
+
+// HasDestinationMac returns a boolean if a field has been set.
+func (o *DeviceReplaceSettingVO) HasDestinationMac() bool {
+	if o != nil && !IsNil(o.DestinationMac) {
+		return true
+	}
+
+	return false
+}
+
+// SetDestinationMac gets a reference to the given string and assigns it to the DestinationMac field.
+func (o *DeviceReplaceSettingVO) SetDestinationMac(v string) {
+	o.DestinationMac = &v
+}
+
+// GetMethod returns the Method field value if set, zero value otherwise.
+func (o *DeviceReplaceSettingVO) GetMethod() int32 {
+	if o == nil || IsNil(o.Method) {
+		var ret int32
+		return ret
+	}
+	return *o.Method
+}
+
+// GetMethodOk returns a tuple with the Method field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceReplaceSettingVO) GetMethodOk() (*int32, bool) {
+	if o == nil || IsNil(o.Method) {
+		return nil, false
+	}
+	return o.Method, true
+}
+
+// HasMethod returns a boolean if a field has been set.
+func (o *DeviceReplaceSettingVO) HasMethod() bool {
+	if o != nil && !IsNil(o.Method) {
+		return true
+	}
+
+	return false
+}
+
+// SetMethod gets a reference to the given int32 and assigns it to the Method field.
+func (o *DeviceReplaceSettingVO) SetMethod(v int32) {
+	o.Method = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise.
@@ -147,7 +218,15 @@ func (o DeviceReplaceSettingVO) MarshalJSON() ([]byte, error) {
 
 func (o DeviceReplaceSettingVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["destinationDeviceKey"] = o.DestinationDeviceKey
+	if !IsNil(o.DestinationDeviceKey) {
+		toSerialize["destinationDeviceKey"] = o.DestinationDeviceKey
+	}
+	if !IsNil(o.DestinationMac) {
+		toSerialize["destinationMac"] = o.DestinationMac
+	}
+	if !IsNil(o.Method) {
+		toSerialize["method"] = o.Method
+	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password
 	}
@@ -155,43 +234,6 @@ func (o DeviceReplaceSettingVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["username"] = o.Username
 	}
 	return toSerialize, nil
-}
-
-func (o *DeviceReplaceSettingVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"destinationDeviceKey",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varDeviceReplaceSettingVO := _DeviceReplaceSettingVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDeviceReplaceSettingVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = DeviceReplaceSettingVO(varDeviceReplaceSettingVO)
-
-	return err
 }
 
 type NullableDeviceReplaceSettingVO struct {

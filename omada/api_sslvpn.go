@@ -25,39 +25,77 @@ type SSLVPNAPI interface {
 	/*
 	BatchDeleteLockedSslVpnTunnel Batch delete SSL VPN locked tunnel
 
-	Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest
+
+	Deprecated
 	*/
 	BatchDeleteLockedSslVpnTunnel(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest
 
 	// BatchDeleteLockedSslVpnTunnelExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteLockedSslVpnTunnelExecute(r SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteLockedSslVpnTunnelV2 Batch delete SSL VPN locked tunnel
+
+	Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request
+	*/
+	BatchDeleteLockedSslVpnTunnelV2(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request
+
+	// BatchDeleteLockedSslVpnTunnelV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteLockedSslVpnTunnelV2Execute(r SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	BatchDeleteSslVpnUserGroup Batch delete SSL VPN user group
 
-	Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+	Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SSLVPNAPIBatchDeleteSslVpnUserGroupRequest
+
+	Deprecated
 	*/
 	BatchDeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteSslVpnUserGroupRequest
 
 	// BatchDeleteSslVpnUserGroupExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteSslVpnUserGroupExecute(r SSLVPNAPIBatchDeleteSslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteSslVpnUserGroupV2 Batch delete SSL VPN user group
+
+	Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request
+	*/
+	BatchDeleteSslVpnUserGroupV2(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request
+
+	// BatchDeleteSslVpnUserGroupV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteSslVpnUserGroupV2Execute(r SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 
-	Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+	Create locked SSL VPN tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,7 +111,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateLockedSslVpnUser Create SSL VPN locked user
 
-	Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+	Create SSL VPN locked user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,7 +127,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnResource Create SSL VPN resource
 
-	Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN tunnel resource. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,7 +143,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnResourceGroup Create SSL VPN resource group
 
-	Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN tunnel resource group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,7 +159,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnUser Create SSL VPN user
 
-	Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,7 +175,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnUserGroup Create SSL VPN user group
 
-	Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -153,7 +191,7 @@ type SSLVPNAPI interface {
 	/*
 	DeleteLockedSslVpnTunnel Delete SSL VPN locked tunnel
 
-	Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -168,94 +206,97 @@ type SSLVPNAPI interface {
 	DeleteLockedSslVpnTunnelExecute(r SSLVPNAPIDeleteLockedSslVpnTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteLockedSslVpnUser Delete SSL VPN locked user
+	DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader Delete SSL VPN locked user V2
 
-	Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete SSL VPN locked user V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Locked user ID
-	@return SSLVPNAPIDeleteLockedSslVpnUserRequest
+	@param lockedUserId Locked user ID
+	@return SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 	*/
-	DeleteLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteLockedSslVpnUserRequest
+	DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, lockedUserId string) SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 
-	// DeleteLockedSslVpnUserExecute executes the request
+	// DeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteLockedSslVpnUserExecute(r SSLVPNAPIDeleteLockedSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSslVpnResource Delete SSL VPN resource
+	DeleteSslVpnResourceByOpenApiV2ByVersionHeader Delete SSL VPN resource V2
 
-	Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete SSL VPN tunnel resource V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Resource ID
-	@return SSLVPNAPIDeleteSslVpnResourceRequest
+	@param resourceId Resource ID
+	@return SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest
 	*/
-	DeleteSslVpnResource(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnResourceRequest
+	DeleteSslVpnResourceByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceId string) SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest
 
-	// DeleteSslVpnResourceExecute executes the request
+	// DeleteSslVpnResourceByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteSslVpnResourceExecute(r SSLVPNAPIDeleteSslVpnResourceRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteSslVpnResourceByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSslVpnResourceGroup Delete SSL VPN resource group
+	DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader Delete SSL VPN resource group V2
 
-	Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete SSL VPN tunnel resource group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Resource group ID
-	@return SSLVPNAPIDeleteSslVpnResourceGroupRequest
+	@param resourceGroupId Resource group ID
+	@return SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 	*/
-	DeleteSslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnResourceGroupRequest
+	DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceGroupId string) SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 
-	// DeleteSslVpnResourceGroupExecute executes the request
+	// DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteSslVpnResourceGroupExecute(r SSLVPNAPIDeleteSslVpnResourceGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteSslVpnUser Delete SSL VPN user
 
-	Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id User ID
+	@param userId User ID
 	@return SSLVPNAPIDeleteSslVpnUserRequest
+
+	Deprecated
 	*/
-	DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnUserRequest
+	DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, userId string) SSLVPNAPIDeleteSslVpnUserRequest
 
 	// DeleteSslVpnUserExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteSslVpnUserExecute(r SSLVPNAPIDeleteSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSslVpnUserGroup Delete SSL VPN user group
+	DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader Delete SSL VPN user group V2
 
-	Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+	Delete SSL VPN user group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id User group ID
-	@return SSLVPNAPIDeleteSslVpnUserGroupRequest
+	@param userGroupId User group ID
+	@return SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 	*/
-	DeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnUserGroupRequest
+	DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 
-	// DeleteSslVpnUserGroupExecute executes the request
+	// DeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteSslVpnUserGroupExecute(r SSLVPNAPIDeleteSslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DownloadSslVpnCertificate Download SSL VPN certificate.
 
-	Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+	Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -274,7 +315,7 @@ type SSLVPNAPI interface {
 	/*
 	GetGridLockedSslVpnServerUser Get locked user list for SSL VPN server
 
-	Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -284,45 +325,51 @@ type SSLVPNAPI interface {
 	GetGridLockedSslVpnServerUser(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridLockedSslVpnServerUserRequest
 
 	// GetGridLockedSslVpnServerUserExecute executes the request
-	//  @return OperationResponseGridVOSSLVPNLockEntity
-	GetGridLockedSslVpnServerUserExecute(r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error)
+	//  @return OperationResponseGridVOSslVpnLockEntity
+	GetGridLockedSslVpnServerUserExecute(r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error)
 
 	/*
 	GetGridSslVpnServerResource Get resource list for SSL VPN server
 
-	Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SSLVPNAPIGetGridSslVpnServerResourceRequest
+
+	Deprecated
 	*/
 	GetGridSslVpnServerResource(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerResourceRequest
 
 	// GetGridSslVpnServerResourceExecute executes the request
 	//  @return OperationResponseGridVOSslVpnResourceEntity
+	// Deprecated
 	GetGridSslVpnServerResourceExecute(r SSLVPNAPIGetGridSslVpnServerResourceRequest) (*OperationResponseGridVOSslVpnResourceEntity, *http.Response, error)
 
 	/*
 	GetGridSslVpnServerResourceGroup Get resource group list for SSL VPN server
 
-	Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SSLVPNAPIGetGridSslVpnServerResourceGroupRequest
+
+	Deprecated
 	*/
 	GetGridSslVpnServerResourceGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerResourceGroupRequest
 
 	// GetGridSslVpnServerResourceGroupExecute executes the request
 	//  @return OperationResponseGridVOSslVpnResourceGroup
+	// Deprecated
 	GetGridSslVpnServerResourceGroupExecute(r SSLVPNAPIGetGridSslVpnServerResourceGroupRequest) (*OperationResponseGridVOSslVpnResourceGroup, *http.Response, error)
 
 	/*
 	GetGridSslVpnServerUser Get user list for SSL VPN server
 
-	Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -341,28 +388,31 @@ type SSLVPNAPI interface {
 	/*
 	GetGridSslVpnServerUserGroup Get user group list for SSL VPN server
 
-	Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SSLVPNAPIGetGridSslVpnServerUserGroupRequest
+
+	Deprecated
 	*/
 	GetGridSslVpnServerUserGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerUserGroupRequest
 
 	// GetGridSslVpnServerUserGroupExecute executes the request
 	//  @return OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupEntity
+	// Deprecated
 	GetGridSslVpnServerUserGroupExecute(r SSLVPNAPIGetGridSslVpnServerUserGroupRequest) (*OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupEntity, *http.Response, error)
 
 	/*
 	GetGridSslVpnUserInGroup Get SSL VPN user list in group.
 
-	Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param userGroupId User Group Id
+	@param userGroupId User group ID
 	@return SSLVPNAPIGetGridSslVpnUserInGroupRequest
 
 	Deprecated
@@ -377,24 +427,44 @@ type SSLVPNAPI interface {
 	/*
 	GetGridSslVpnUserInGroupV2 Get SSL VPN user list in group V2.
 
-	Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param userGroupId User Group Id
+	@param userGroupId User group ID
 	@return SSLVPNAPIGetGridSslVpnUserInGroupV2Request
+
+	Deprecated
 	*/
 	GetGridSslVpnUserInGroupV2(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIGetGridSslVpnUserInGroupV2Request
 
 	// GetGridSslVpnUserInGroupV2Execute executes the request
 	//  @return OperationResponseSslVpnUserGridVOVpnUserInfoVO
+	// Deprecated
 	GetGridSslVpnUserInGroupV2Execute(r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) (*OperationResponseSslVpnUserGridVOVpnUserInfoVO, *http.Response, error)
 
 	/*
-	GetLockedSslVpnTunnuels Get locked SSL VPN tunnel.
+	GetGridSslVpnUserInGroupV2ByVersionHeader Get SSL VPN user list in group V2
 
-	Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Get SSL VPN user list in group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param userGroupId User group ID
+	@return SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest
+	*/
+	GetGridSslVpnUserInGroupV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest
+
+	// GetGridSslVpnUserInGroupV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseSslVpnUserGridVOVpnUserInfoVO
+	GetGridSslVpnUserInGroupV2ByVersionHeaderExecute(r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) (*OperationResponseSslVpnUserGridVOVpnUserInfoVO, *http.Response, error)
+
+	/*
+	GetLockedSslVpnTunnuels Get locked SSL VPN tunnel
+
+	Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -404,13 +474,13 @@ type SSLVPNAPI interface {
 	GetLockedSslVpnTunnuels(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetLockedSslVpnTunnuelsRequest
 
 	// GetLockedSslVpnTunnuelsExecute executes the request
-	//  @return OperationResponseGridVOSSLVPNLockEntity
-	GetLockedSslVpnTunnuelsExecute(r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error)
+	//  @return OperationResponseGridVOSslVpnLockEntity
+	GetLockedSslVpnTunnuelsExecute(r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error)
 
 	/*
-	GetRadiusServerInfo Get radius server for SSL VPN server
+	GetRadiusServerInfo Get RADIUS server for SSL VPN server
 
-	Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
+	Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Global Other Setting View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -424,9 +494,9 @@ type SSLVPNAPI interface {
 	GetRadiusServerInfoExecute(r SSLVPNAPIGetRadiusServerInfoRequest) (*OperationResponseListRadiusServerBriefInfo, *http.Response, error)
 
 	/*
-	GetSslVpnResourceGroupList Get SSL VPN resource group list.
+	GetSslVpnResourceGroupList Get SSL VPN resource group list
 
-	Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -442,7 +512,7 @@ type SSLVPNAPI interface {
 	/*
 	GetSslVpnResourceList Get SSL VPN resource list
 
-	Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -458,7 +528,7 @@ type SSLVPNAPI interface {
 	/*
 	GetSslVpnServerSetting Get SSL VPN server setting
 
-	Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Get SSL VPN server setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -475,9 +545,9 @@ type SSLVPNAPI interface {
 	GetSslVpnServerSettingExecute(r SSLVPNAPIGetSslVpnServerSettingRequest) (*OperationResponseSslVpnServerSetting, *http.Response, error)
 
 	/*
-	GetSslVpnUserGroupList Get SSL VPN user Group list.
+	GetSslVpnUserGroupList Get SSL VPN user group list
 
-	Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN user Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -493,12 +563,12 @@ type SSLVPNAPI interface {
 	/*
 	ModifyLockedSslVpnTunnuel Modify locked SSL VPN tunnel
 
-	Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
+	Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param lockTunnelId lock Tunnel Id
+	@param lockTunnelId Locked tunnel ID
 	@return SSLVPNAPIModifyLockedSslVpnTunnuelRequest
 	*/
 	ModifyLockedSslVpnTunnuel(ctx context.Context, omadacId string, siteId string, lockTunnelId string) SSLVPNAPIModifyLockedSslVpnTunnuelRequest
@@ -508,60 +578,60 @@ type SSLVPNAPI interface {
 	ModifyLockedSslVpnTunnuelExecute(r SSLVPNAPIModifyLockedSslVpnTunnuelRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyLockedSslVpnUser Modify SSL VPN locked user
+	ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader Modify SSL VPN locked user V2
 
-	Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
+	Modify SSL VPN locked user V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Locked user ID
-	@return SSLVPNAPIModifyLockedSslVpnUserRequest
+	@param lockedUserId Locked user ID
+	@return SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 	*/
-	ModifyLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifyLockedSslVpnUserRequest
+	ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, lockedUserId string) SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 
-	// ModifyLockedSslVpnUserExecute executes the request
+	// ModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyLockedSslVpnUserExecute(r SSLVPNAPIModifyLockedSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySslVpnResource Modify SSL VPN resource
+	ModifySslVpnResourceByOpenApiV2ByVersionHeader Modify SSL VPN resource V2
 
-	Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Modify SSL VPN tunnel resource V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Resource ID
-	@return SSLVPNAPIModifySslVpnResourceRequest
+	@param resourceId Resource ID
+	@return SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest
 	*/
-	ModifySslVpnResource(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnResourceRequest
+	ModifySslVpnResourceByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceId string) SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest
 
-	// ModifySslVpnResourceExecute executes the request
+	// ModifySslVpnResourceByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifySslVpnResourceExecute(r SSLVPNAPIModifySslVpnResourceRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifySslVpnResourceByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySslVpnResourceGroup Modify SSL VPN resource group
+	ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader Modify SSL VPN resource group V2
 
-	Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Modify SSL VPN tunnel resource group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Resource group ID
-	@return SSLVPNAPIModifySslVpnResourceGroupRequest
+	@param resourceGroupId Resource group ID
+	@return SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 	*/
-	ModifySslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnResourceGroupRequest
+	ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceGroupId string) SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 
-	// ModifySslVpnResourceGroupExecute executes the request
+	// ModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifySslVpnResourceGroupExecute(r SSLVPNAPIModifySslVpnResourceGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifySslVpnServerSetting Modify SSL VPN server setting
 
-	Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
+	Modify SSL VPN server setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -580,36 +650,39 @@ type SSLVPNAPI interface {
 	/*
 	ModifySslVpnUser Modify SSL VPN user
 
-	Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Modify SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id User ID
+	@param userId User ID
 	@return SSLVPNAPIModifySslVpnUserRequest
+
+	Deprecated
 	*/
-	ModifySslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnUserRequest
+	ModifySslVpnUser(ctx context.Context, omadacId string, siteId string, userId string) SSLVPNAPIModifySslVpnUserRequest
 
 	// ModifySslVpnUserExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifySslVpnUserExecute(r SSLVPNAPIModifySslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySslVpnUserGroup Modify SSL VPN user group
+	ModifySslVpnUserGroupByOpenApiV2ByVersionHeader Modify SSL VPN user group V2
 
-	Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Modify SSL VPN user group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id User group ID
-	@return SSLVPNAPIModifySslVpnUserGroupRequest
+	@param userGroupId User group ID
+	@return SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 	*/
-	ModifySslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnUserGroupRequest
+	ModifySslVpnUserGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 
-	// ModifySslVpnUserGroupExecute executes the request
+	// ModifySslVpnUserGroupByOpenApiV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifySslVpnUserGroupExecute(r SSLVPNAPIModifySslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifySslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // SSLVPNAPIService SSLVPNAPI service
@@ -635,12 +708,14 @@ func (r SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest) Execute() (*OperationResp
 /*
 BatchDeleteLockedSslVpnTunnel Batch delete SSL VPN locked tunnel
 
-Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest
+
+Deprecated
 */
 func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnel(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest {
 	return SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest{
@@ -653,6 +728,7 @@ func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnel(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnelExecute(r SSLVPNAPIBatchDeleteLockedSslVpnTunnelRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -667,6 +743,138 @@ func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnelExecute(r SSLVPNAPIBatch
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchSelectSslUserVO == nil {
+		return localVarReturnValue, nil, reportError("batchSelectSslUserVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchSelectSslUserVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request struct {
+	ctx context.Context
+	ApiService SSLVPNAPI
+	omadacId string
+	siteId string
+	batchSelectSslUserVO *BatchSelectSslUserVO
+}
+
+func (r SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request) BatchSelectSslUserVO(batchSelectSslUserVO BatchSelectSslUserVO) SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request {
+	r.batchSelectSslUserVO = &batchSelectSslUserVO
+	return r
+}
+
+func (r SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteLockedSslVpnTunnelV2Execute(r)
+}
+
+/*
+BatchDeleteLockedSslVpnTunnelV2 Batch delete SSL VPN locked tunnel
+
+Batch delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request
+*/
+func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnelV2(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request {
+	return SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SSLVPNAPIService) BatchDeleteLockedSslVpnTunnelV2Execute(r SSLVPNAPIBatchDeleteLockedSslVpnTunnelV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.BatchDeleteLockedSslVpnTunnelV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/batch-delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -767,12 +975,14 @@ func (r SSLVPNAPIBatchDeleteSslVpnUserGroupRequest) Execute() (*OperationRespons
 /*
 BatchDeleteSslVpnUserGroup Batch delete SSL VPN user group
 
-Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SSLVPNAPIBatchDeleteSslVpnUserGroupRequest
+
+Deprecated
 */
 func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteSslVpnUserGroupRequest {
 	return SSLVPNAPIBatchDeleteSslVpnUserGroupRequest{
@@ -785,6 +995,7 @@ func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroup(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroupExecute(r SSLVPNAPIBatchDeleteSslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -799,6 +1010,138 @@ func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroupExecute(r SSLVPNAPIBatchDel
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchSelectSslUserVO == nil {
+		return localVarReturnValue, nil, reportError("batchSelectSslUserVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchSelectSslUserVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request struct {
+	ctx context.Context
+	ApiService SSLVPNAPI
+	omadacId string
+	siteId string
+	batchSelectSslUserVO *BatchSelectSslUserVO
+}
+
+func (r SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request) BatchSelectSslUserVO(batchSelectSslUserVO BatchSelectSslUserVO) SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request {
+	r.batchSelectSslUserVO = &batchSelectSslUserVO
+	return r
+}
+
+func (r SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteSslVpnUserGroupV2Execute(r)
+}
+
+/*
+BatchDeleteSslVpnUserGroupV2 Batch delete SSL VPN user group
+
+Batch delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request
+*/
+func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroupV2(ctx context.Context, omadacId string, siteId string) SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request {
+	return SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SSLVPNAPIService) BatchDeleteSslVpnUserGroupV2Execute(r SSLVPNAPIBatchDeleteSslVpnUserGroupV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.BatchDeleteSslVpnUserGroupV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/batch-delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -899,7 +1242,7 @@ func (r SSLVPNAPICreateLockedSslVpnTunnuelRequest) Execute() (*OperationResponse
 /*
 CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 
-Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+Create locked SSL VPN tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1031,7 +1374,7 @@ func (r SSLVPNAPICreateLockedSslVpnUserRequest) Execute() (*OperationResponseWit
 /*
 CreateLockedSslVpnUser Create SSL VPN locked user
 
-Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+Create SSL VPN locked user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1163,7 +1506,7 @@ func (r SSLVPNAPICreateSslVpnResourceRequest) Execute() (*OperationResponseWitho
 /*
 CreateSslVpnResource Create SSL VPN resource
 
-Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN tunnel resource. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1295,7 +1638,7 @@ func (r SSLVPNAPICreateSslVpnResourceGroupRequest) Execute() (*OperationResponse
 /*
 CreateSslVpnResourceGroup Create SSL VPN resource group
 
-Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN tunnel resource group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1427,7 +1770,7 @@ func (r SSLVPNAPICreateSslVpnUserRequest) Execute() (*OperationResponseWithoutRe
 /*
 CreateSslVpnUser Create SSL VPN user
 
-Create SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1559,7 +1902,7 @@ func (r SSLVPNAPICreateSslVpnUserGroupRequest) Execute() (*OperationResponseWith
 /*
 CreateSslVpnUserGroup Create SSL VPN user group
 
-Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1686,7 +2029,7 @@ func (r SSLVPNAPIDeleteLockedSslVpnTunnelRequest) Execute() (*OperationResponseW
 /*
 DeleteLockedSslVpnTunnel Delete SSL VPN locked tunnel
 
-Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete SSL VPN locked tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1796,42 +2139,49 @@ func (a *SSLVPNAPIService) DeleteLockedSslVpnTunnelExecute(r SSLVPNAPIDeleteLock
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIDeleteLockedSslVpnUserRequest struct {
+type SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	lockedUserId string
+	apiVersion *string
 }
 
-func (r SSLVPNAPIDeleteLockedSslVpnUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteLockedSslVpnUserExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-DeleteLockedSslVpnUser Delete SSL VPN locked user
+DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader Delete SSL VPN locked user V2
 
-Delete SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete SSL VPN locked user V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Locked user ID
- @return SSLVPNAPIDeleteLockedSslVpnUserRequest
+ @param lockedUserId Locked user ID
+ @return SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) DeleteLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteLockedSslVpnUserRequest {
-	return SSLVPNAPIDeleteLockedSslVpnUserRequest{
+func (a *SSLVPNAPIService) DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, lockedUserId string) SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		lockedUserId: lockedUserId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) DeleteLockedSslVpnUserExecute(r SSLVPNAPIDeleteLockedSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) DeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1839,19 +2189,22 @@ func (a *SSLVPNAPIService) DeleteLockedSslVpnUserExecute(r SSLVPNAPIDeleteLocked
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteLockedSslVpnUser")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{lockedUserId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lockedUserId"+"}", url.PathEscape(parameterValueToString(r.lockedUserId, "lockedUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1870,6 +2223,7 @@ func (a *SSLVPNAPIService) DeleteLockedSslVpnUserExecute(r SSLVPNAPIDeleteLocked
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1921,42 +2275,49 @@ func (a *SSLVPNAPIService) DeleteLockedSslVpnUserExecute(r SSLVPNAPIDeleteLocked
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIDeleteSslVpnResourceRequest struct {
+type SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	resourceId string
+	apiVersion *string
 }
 
-func (r SSLVPNAPIDeleteSslVpnResourceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteSslVpnResourceExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSslVpnResourceByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-DeleteSslVpnResource Delete SSL VPN resource
+DeleteSslVpnResourceByOpenApiV2ByVersionHeader Delete SSL VPN resource V2
 
-Delete SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete SSL VPN tunnel resource V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Resource ID
- @return SSLVPNAPIDeleteSslVpnResourceRequest
+ @param resourceId Resource ID
+ @return SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) DeleteSslVpnResource(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnResourceRequest {
-	return SSLVPNAPIDeleteSslVpnResourceRequest{
+func (a *SSLVPNAPIService) DeleteSslVpnResourceByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceId string) SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		resourceId: resourceId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) DeleteSslVpnResourceExecute(r SSLVPNAPIDeleteSslVpnResourceRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) DeleteSslVpnResourceByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1964,19 +2325,22 @@ func (a *SSLVPNAPIService) DeleteSslVpnResourceExecute(r SSLVPNAPIDeleteSslVpnRe
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnResource")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnResourceByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{resourceId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceId"+"}", url.PathEscape(parameterValueToString(r.resourceId, "resourceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1995,6 +2359,7 @@ func (a *SSLVPNAPIService) DeleteSslVpnResourceExecute(r SSLVPNAPIDeleteSslVpnRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2046,42 +2411,49 @@ func (a *SSLVPNAPIService) DeleteSslVpnResourceExecute(r SSLVPNAPIDeleteSslVpnRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIDeleteSslVpnResourceGroupRequest struct {
+type SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	resourceGroupId string
+	apiVersion *string
 }
 
-func (r SSLVPNAPIDeleteSslVpnResourceGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteSslVpnResourceGroupExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-DeleteSslVpnResourceGroup Delete SSL VPN resource group
+DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader Delete SSL VPN resource group V2
 
-Delete SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete SSL VPN tunnel resource group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Resource group ID
- @return SSLVPNAPIDeleteSslVpnResourceGroupRequest
+ @param resourceGroupId Resource group ID
+ @return SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) DeleteSslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnResourceGroupRequest {
-	return SSLVPNAPIDeleteSslVpnResourceGroupRequest{
+func (a *SSLVPNAPIService) DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceGroupId string) SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		resourceGroupId: resourceGroupId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) DeleteSslVpnResourceGroupExecute(r SSLVPNAPIDeleteSslVpnResourceGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -2089,19 +2461,22 @@ func (a *SSLVPNAPIService) DeleteSslVpnResourceGroupExecute(r SSLVPNAPIDeleteSsl
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnResourceGroup")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{resourceGroupId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2120,6 +2495,7 @@ func (a *SSLVPNAPIService) DeleteSslVpnResourceGroupExecute(r SSLVPNAPIDeleteSsl
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2176,7 +2552,7 @@ type SSLVPNAPIDeleteSslVpnUserRequest struct {
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	userId string
 }
 
 func (r SSLVPNAPIDeleteSslVpnUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -2186,26 +2562,29 @@ func (r SSLVPNAPIDeleteSslVpnUserRequest) Execute() (*OperationResponseWithoutRe
 /*
 DeleteSslVpnUser Delete SSL VPN user
 
-Delete SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id User ID
+ @param userId User ID
  @return SSLVPNAPIDeleteSslVpnUserRequest
+
+Deprecated
 */
-func (a *SSLVPNAPIService) DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnUserRequest {
+func (a *SSLVPNAPIService) DeleteSslVpnUser(ctx context.Context, omadacId string, siteId string, userId string) SSLVPNAPIDeleteSslVpnUserRequest {
 	return SSLVPNAPIDeleteSslVpnUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		userId: userId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SSLVPNAPIService) DeleteSslVpnUserExecute(r SSLVPNAPIDeleteSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2219,10 +2598,10 @@ func (a *SSLVPNAPIService) DeleteSslVpnUserExecute(r SSLVPNAPIDeleteSslVpnUserRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{userId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2296,42 +2675,49 @@ func (a *SSLVPNAPIService) DeleteSslVpnUserExecute(r SSLVPNAPIDeleteSslVpnUserRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIDeleteSslVpnUserGroupRequest struct {
+type SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	userGroupId string
+	apiVersion *string
 }
 
-func (r SSLVPNAPIDeleteSslVpnUserGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteSslVpnUserGroupExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-DeleteSslVpnUserGroup Delete SSL VPN user group
+DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader Delete SSL VPN user group V2
 
-Delete SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
+Delete SSL VPN user group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43015  -  Failed to delete this group because it is used for RADIUS authentication in SSL VPN server.<br/>-43016  -  Failed to delete this group because it is used for LDAP authentication in SSL VPN server.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id User group ID
- @return SSLVPNAPIDeleteSslVpnUserGroupRequest
+ @param userGroupId User group ID
+ @return SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) DeleteSslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIDeleteSslVpnUserGroupRequest {
-	return SSLVPNAPIDeleteSslVpnUserGroupRequest{
+func (a *SSLVPNAPIService) DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		userGroupId: userGroupId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) DeleteSslVpnUserGroupExecute(r SSLVPNAPIDeleteSslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) DeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -2339,19 +2725,22 @@ func (a *SSLVPNAPIService) DeleteSslVpnUserGroupExecute(r SSLVPNAPIDeleteSslVpnU
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnUserGroup")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{userGroupId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userGroupId"+"}", url.PathEscape(parameterValueToString(r.userGroupId, "userGroupId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2370,6 +2759,7 @@ func (a *SSLVPNAPIService) DeleteSslVpnUserGroupExecute(r SSLVPNAPIDeleteSslVpnU
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2442,7 +2832,7 @@ func (r SSLVPNAPIDownloadSslVpnCertificateRequest) Execute() (*OperationResponse
 /*
 DownloadSslVpnCertificate Download SSL VPN certificate.
 
-Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+Download SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. This interface has been deprecated. Please use the following interfaces instead: Download Open VPN or SSL VPN certificate.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2569,13 +2959,13 @@ type SSLVPNAPIGetGridLockedSslVpnServerUserRequest struct {
 	sortsLeftLockTime *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) Page(page int32) SSLVPNAPIGetGridLockedSslVpnServerUserRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) PageSize(pageSize int32) SSLVPNAPIGetGridLockedSslVpnServerUserRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2605,14 +2995,14 @@ func (r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) SortsLeftLockTime(sortsLe
 	return r
 }
 
-func (r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) Execute() (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error) {
+func (r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) Execute() (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error) {
 	return r.ApiService.GetGridLockedSslVpnServerUserExecute(r)
 }
 
 /*
 GetGridLockedSslVpnServerUser Get locked user list for SSL VPN server
 
-Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Get locked user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2629,13 +3019,13 @@ func (a *SSLVPNAPIService) GetGridLockedSslVpnServerUser(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return OperationResponseGridVOSSLVPNLockEntity
-func (a *SSLVPNAPIService) GetGridLockedSslVpnServerUserExecute(r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error) {
+//  @return OperationResponseGridVOSslVpnLockEntity
+func (a *SSLVPNAPIService) GetGridLockedSslVpnServerUserExecute(r SSLVPNAPIGetGridLockedSslVpnServerUserRequest) (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOSSLVPNLockEntity
+		localVarReturnValue  *OperationResponseGridVOSslVpnLockEntity
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.GetGridLockedSslVpnServerUser")
@@ -2650,15 +3040,21 @@ func (a *SSLVPNAPIService) GetGridLockedSslVpnServerUserExecute(r SSLVPNAPIGetGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -2749,13 +3145,13 @@ type SSLVPNAPIGetGridSslVpnServerResourceRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridSslVpnServerResourceRequest) Page(page int32) SSLVPNAPIGetGridSslVpnServerResourceRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridSslVpnServerResourceRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnServerResourceRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2774,12 +3170,14 @@ func (r SSLVPNAPIGetGridSslVpnServerResourceRequest) Execute() (*OperationRespon
 /*
 GetGridSslVpnServerResource Get resource list for SSL VPN server
 
-Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get resource list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SSLVPNAPIGetGridSslVpnServerResourceRequest
+
+Deprecated
 */
 func (a *SSLVPNAPIService) GetGridSslVpnServerResource(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerResourceRequest {
 	return SSLVPNAPIGetGridSslVpnServerResourceRequest{
@@ -2792,6 +3190,7 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerResource(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseGridVOSslVpnResourceEntity
+// Deprecated
 func (a *SSLVPNAPIService) GetGridSslVpnServerResourceExecute(r SSLVPNAPIGetGridSslVpnServerResourceRequest) (*OperationResponseGridVOSslVpnResourceEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2812,15 +3211,21 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerResourceExecute(r SSLVPNAPIGetGrid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -2901,13 +3306,13 @@ type SSLVPNAPIGetGridSslVpnServerResourceGroupRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridSslVpnServerResourceGroupRequest) Page(page int32) SSLVPNAPIGetGridSslVpnServerResourceGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridSslVpnServerResourceGroupRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnServerResourceGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2920,12 +3325,14 @@ func (r SSLVPNAPIGetGridSslVpnServerResourceGroupRequest) Execute() (*OperationR
 /*
 GetGridSslVpnServerResourceGroup Get resource group list for SSL VPN server
 
-Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get resource group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SSLVPNAPIGetGridSslVpnServerResourceGroupRequest
+
+Deprecated
 */
 func (a *SSLVPNAPIService) GetGridSslVpnServerResourceGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerResourceGroupRequest {
 	return SSLVPNAPIGetGridSslVpnServerResourceGroupRequest{
@@ -2938,6 +3345,7 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerResourceGroup(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseGridVOSslVpnResourceGroup
+// Deprecated
 func (a *SSLVPNAPIService) GetGridSslVpnServerResourceGroupExecute(r SSLVPNAPIGetGridSslVpnServerResourceGroupRequest) (*OperationResponseGridVOSslVpnResourceGroup, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2958,15 +3366,21 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerResourceGroupExecute(r SSLVPNAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3044,13 +3458,13 @@ type SSLVPNAPIGetGridSslVpnServerUserRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridSslVpnServerUserRequest) Page(page int32) SSLVPNAPIGetGridSslVpnServerUserRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridSslVpnServerUserRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnServerUserRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3063,7 +3477,7 @@ func (r SSLVPNAPIGetGridSslVpnServerUserRequest) Execute() (*OperationResponseSs
 /*
 GetGridSslVpnServerUser Get user list for SSL VPN server
 
-Get user list for SSL VPN server. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2 or Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get user list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3104,15 +3518,21 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerUserExecute(r SSLVPNAPIGetGridSslV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3191,13 +3611,13 @@ type SSLVPNAPIGetGridSslVpnServerUserGroupRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridSslVpnServerUserGroupRequest) Page(page int32) SSLVPNAPIGetGridSslVpnServerUserGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridSslVpnServerUserGroupRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnServerUserGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3216,12 +3636,14 @@ func (r SSLVPNAPIGetGridSslVpnServerUserGroupRequest) Execute() (*OperationRespo
 /*
 GetGridSslVpnServerUserGroup Get user group list for SSL VPN server
 
-Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get user group list for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SSLVPNAPIGetGridSslVpnServerUserGroupRequest
+
+Deprecated
 */
 func (a *SSLVPNAPIService) GetGridSslVpnServerUserGroup(ctx context.Context, omadacId string, siteId string) SSLVPNAPIGetGridSslVpnServerUserGroupRequest {
 	return SSLVPNAPIGetGridSslVpnServerUserGroupRequest{
@@ -3234,6 +3656,7 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerUserGroup(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupEntity
+// Deprecated
 func (a *SSLVPNAPIService) GetGridSslVpnServerUserGroupExecute(r SSLVPNAPIGetGridSslVpnServerUserGroupRequest) (*OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3254,15 +3677,21 @@ func (a *SSLVPNAPIService) GetGridSslVpnServerUserGroupExecute(r SSLVPNAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -3344,13 +3773,13 @@ type SSLVPNAPIGetGridSslVpnUserInGroupRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetGridSslVpnUserInGroupRequest) Page(page int32) SSLVPNAPIGetGridSslVpnUserInGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetGridSslVpnUserInGroupRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnUserInGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3363,12 +3792,12 @@ func (r SSLVPNAPIGetGridSslVpnUserInGroupRequest) Execute() (*OperationResponseS
 /*
 GetGridSslVpnUserInGroup Get SSL VPN user list in group.
 
-Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN user list in group. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param userGroupId User Group Id
+ @param userGroupId User group ID
  @return SSLVPNAPIGetGridSslVpnUserInGroupRequest
 
 Deprecated
@@ -3407,15 +3836,21 @@ func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupExecute(r SSLVPNAPIGetGridSsl
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3490,22 +3925,11 @@ type SSLVPNAPIGetGridSslVpnUserInGroupV2Request struct {
 	omadacId string
 	siteId string
 	userGroupId string
+	searchKey *string
+	filtersValid *string
+	sortsUsername *string
 	page *int32
 	pageSize *int32
-	searchKey *string
-	sortsUsername *string
-}
-
-// Start page number. Start from 1.
-func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) Page(page int32) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
-	r.pageSize = &pageSize
-	return r
 }
 
 // Fuzzy query parameters, support field user name.
@@ -3514,9 +3938,27 @@ func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) SearchKey(searchKey string) 
 	return r
 }
 
+// Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) FiltersValid(filtersValid string) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
+	r.filtersValid = &filtersValid
+	return r
+}
+
 // Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effectuser name.
 func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) SortsUsername(sortsUsername string) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
 	r.sortsUsername = &sortsUsername
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) Page(page int32) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -3527,13 +3969,15 @@ func (r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) Execute() (*OperationRespons
 /*
 GetGridSslVpnUserInGroupV2 Get SSL VPN user list in group V2.
 
-Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN user list in group V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param userGroupId User Group Id
+ @param userGroupId User group ID
  @return SSLVPNAPIGetGridSslVpnUserInGroupV2Request
+
+Deprecated
 */
 func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIGetGridSslVpnUserInGroupV2Request {
 	return SSLVPNAPIGetGridSslVpnUserInGroupV2Request{
@@ -3547,6 +3991,7 @@ func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseSslVpnUserGridVOVpnUserInfoVO
+// Deprecated
 func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2Execute(r SSLVPNAPIGetGridSslVpnUserInGroupV2Request) (*OperationResponseSslVpnUserGridVOVpnUserInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3568,21 +4013,30 @@ func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2Execute(r SSLVPNAPIGetGridS
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
+	if r.filtersValid != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.valid", r.filtersValid, "form", "")
+	}
 	if r.sortsUsername != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.username", r.sortsUsername, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3651,6 +4105,200 @@ func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2Execute(r SSLVPNAPIGetGridS
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService SSLVPNAPI
+	omadacId string
+	siteId string
+	userGroupId string
+	apiVersion *string
+	searchKey *string
+	filtersValid *string
+	sortsUsername *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Fuzzy query parameters, support field 
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) SearchKey(searchKey string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) FiltersValid(filtersValid string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.filtersValid = &filtersValid
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) SortsUsername(sortsUsername string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.sortsUsername = &sortsUsername
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) Page(page int32) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) PageSize(pageSize int32) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) Execute() (*OperationResponseSslVpnUserGridVOVpnUserInfoVO, *http.Response, error) {
+	return r.ApiService.GetGridSslVpnUserInGroupV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetGridSslVpnUserInGroupV2ByVersionHeader Get SSL VPN user list in group V2
+
+Get SSL VPN user list in group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param userGroupId User group ID
+ @return SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest
+*/
+func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest {
+	return SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		userGroupId: userGroupId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseSslVpnUserGridVOVpnUserInfoVO
+func (a *SSLVPNAPIService) GetGridSslVpnUserInGroupV2ByVersionHeaderExecute(r SSLVPNAPIGetGridSslVpnUserInGroupV2ByVersionHeaderRequest) (*OperationResponseSslVpnUserGridVOVpnUserInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseSslVpnUserGridVOVpnUserInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.GetGridSslVpnUserInGroupV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userGroupId"+"}", url.PathEscape(parameterValueToString(r.userGroupId, "userGroupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersValid != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.valid", r.filtersValid, "form", "")
+	}
+	if r.sortsUsername != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.username", r.sortsUsername, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SSLVPNAPIGetLockedSslVpnTunnuelsRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
@@ -3660,26 +4308,26 @@ type SSLVPNAPIGetLockedSslVpnTunnuelsRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) Page(page int32) SSLVPNAPIGetLockedSslVpnTunnuelsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) PageSize(pageSize int32) SSLVPNAPIGetLockedSslVpnTunnuelsRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) Execute() (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error) {
+func (r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) Execute() (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error) {
 	return r.ApiService.GetLockedSslVpnTunnuelsExecute(r)
 }
 
 /*
-GetLockedSslVpnTunnuels Get locked SSL VPN tunnel.
+GetLockedSslVpnTunnuels Get locked SSL VPN tunnel
 
-Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Get locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3696,13 +4344,13 @@ func (a *SSLVPNAPIService) GetLockedSslVpnTunnuels(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponseGridVOSSLVPNLockEntity
-func (a *SSLVPNAPIService) GetLockedSslVpnTunnuelsExecute(r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) (*OperationResponseGridVOSSLVPNLockEntity, *http.Response, error) {
+//  @return OperationResponseGridVOSslVpnLockEntity
+func (a *SSLVPNAPIService) GetLockedSslVpnTunnuelsExecute(r SSLVPNAPIGetLockedSslVpnTunnuelsRequest) (*OperationResponseGridVOSslVpnLockEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOSSLVPNLockEntity
+		localVarReturnValue  *OperationResponseGridVOSslVpnLockEntity
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.GetLockedSslVpnTunnuels")
@@ -3717,15 +4365,21 @@ func (a *SSLVPNAPIService) GetLockedSslVpnTunnuelsExecute(r SSLVPNAPIGetLockedSs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3806,9 +4460,9 @@ func (r SSLVPNAPIGetRadiusServerInfoRequest) Execute() (*OperationResponseListRa
 }
 
 /*
-GetRadiusServerInfo Get radius server for SSL VPN server
+GetRadiusServerInfo Get RADIUS server for SSL VPN server
 
-Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Global Other Setting View Only
+Get radius server for SSL VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Global Other Setting View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3927,9 +4581,9 @@ func (r SSLVPNAPIGetSslVpnResourceGroupListRequest) Execute() (*OperationRespons
 }
 
 /*
-GetSslVpnResourceGroupList Get SSL VPN resource group list.
+GetSslVpnResourceGroupList Get SSL VPN resource group list
 
-Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN resource group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4050,7 +4704,7 @@ func (r SSLVPNAPIGetSslVpnResourceListRequest) Execute() (*OperationResponseList
 /*
 GetSslVpnResourceList Get SSL VPN resource list
 
-Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN resource list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4171,7 +4825,7 @@ func (r SSLVPNAPIGetSslVpnServerSettingRequest) Execute() (*OperationResponseSsl
 /*
 GetSslVpnServerSetting Get SSL VPN server setting
 
-Get SSL VPN server setting.This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Get SSL VPN server setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4293,9 +4947,9 @@ func (r SSLVPNAPIGetSslVpnUserGroupListRequest) Execute() (*OperationResponseLis
 }
 
 /*
-GetSslVpnUserGroupList Get SSL VPN user Group list.
+GetSslVpnUserGroupList Get SSL VPN user group list
 
-Get SSL VPN user Group list. This interface has been deprecated. Please use the following interfaces instead: Get SSL VPN user Group list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN user Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4423,12 +5077,12 @@ func (r SSLVPNAPIModifyLockedSslVpnTunnuelRequest) Execute() (*OperationResponse
 /*
 ModifyLockedSslVpnTunnuel Modify locked SSL VPN tunnel
 
-Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
+Modify locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param lockTunnelId lock Tunnel Id
+ @param lockTunnelId Locked tunnel ID
  @return SSLVPNAPIModifyLockedSslVpnTunnuelRequest
 */
 func (a *SSLVPNAPIService) ModifyLockedSslVpnTunnuel(ctx context.Context, omadacId string, siteId string, lockTunnelId string) SSLVPNAPIModifyLockedSslVpnTunnuelRequest {
@@ -4538,48 +5192,55 @@ func (a *SSLVPNAPIService) ModifyLockedSslVpnTunnuelExecute(r SSLVPNAPIModifyLoc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIModifyLockedSslVpnUserRequest struct {
+type SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	lockedUserId string
+	apiVersion *string
 	sslVpnLockModifyOpenApiVO *SslVpnLockModifyOpenApiVO
 }
 
-func (r SSLVPNAPIModifyLockedSslVpnUserRequest) SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO SslVpnLockModifyOpenApiVO) SSLVPNAPIModifyLockedSslVpnUserRequest {
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO SslVpnLockModifyOpenApiVO) SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest {
 	r.sslVpnLockModifyOpenApiVO = &sslVpnLockModifyOpenApiVO
 	return r
 }
 
-func (r SSLVPNAPIModifyLockedSslVpnUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyLockedSslVpnUserExecute(r)
+func (r SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifyLockedSslVpnUser Modify SSL VPN locked user
+ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader Modify SSL VPN locked user V2
 
-Modify SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
+Modify SSL VPN locked user V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Locked user ID
- @return SSLVPNAPIModifyLockedSslVpnUserRequest
+ @param lockedUserId Locked user ID
+ @return SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) ModifyLockedSslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifyLockedSslVpnUserRequest {
-	return SSLVPNAPIModifyLockedSslVpnUserRequest{
+func (a *SSLVPNAPIService) ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, lockedUserId string) SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		lockedUserId: lockedUserId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) ModifyLockedSslVpnUserExecute(r SSLVPNAPIModifyLockedSslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) ModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -4587,19 +5248,22 @@ func (a *SSLVPNAPIService) ModifyLockedSslVpnUserExecute(r SSLVPNAPIModifyLocked
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifyLockedSslVpnUser")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{lockedUserId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lockedUserId"+"}", url.PathEscape(parameterValueToString(r.lockedUserId, "lockedUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 	if r.sslVpnLockModifyOpenApiVO == nil {
 		return localVarReturnValue, nil, reportError("sslVpnLockModifyOpenApiVO is required and must be specified")
 	}
@@ -4621,6 +5285,7 @@ func (a *SSLVPNAPIService) ModifyLockedSslVpnUserExecute(r SSLVPNAPIModifyLocked
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.sslVpnLockModifyOpenApiVO
 	if r.ctx != nil {
@@ -4674,48 +5339,55 @@ func (a *SSLVPNAPIService) ModifyLockedSslVpnUserExecute(r SSLVPNAPIModifyLocked
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIModifySslVpnResourceRequest struct {
+type SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	resourceId string
+	apiVersion *string
 	sslVpnResourceModifyOpenApiVO *SslVpnResourceModifyOpenApiVO
 }
 
-func (r SSLVPNAPIModifySslVpnResourceRequest) SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO SslVpnResourceModifyOpenApiVO) SSLVPNAPIModifySslVpnResourceRequest {
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest) SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO SslVpnResourceModifyOpenApiVO) SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest {
 	r.sslVpnResourceModifyOpenApiVO = &sslVpnResourceModifyOpenApiVO
 	return r
 }
 
-func (r SSLVPNAPIModifySslVpnResourceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifySslVpnResourceExecute(r)
+func (r SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySslVpnResourceByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifySslVpnResource Modify SSL VPN resource
+ModifySslVpnResourceByOpenApiV2ByVersionHeader Modify SSL VPN resource V2
 
-Modify SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Modify SSL VPN tunnel resource V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Resource ID
- @return SSLVPNAPIModifySslVpnResourceRequest
+ @param resourceId Resource ID
+ @return SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) ModifySslVpnResource(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnResourceRequest {
-	return SSLVPNAPIModifySslVpnResourceRequest{
+func (a *SSLVPNAPIService) ModifySslVpnResourceByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceId string) SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		resourceId: resourceId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) ModifySslVpnResourceExecute(r SSLVPNAPIModifySslVpnResourceRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) ModifySslVpnResourceByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -4723,19 +5395,22 @@ func (a *SSLVPNAPIService) ModifySslVpnResourceExecute(r SSLVPNAPIModifySslVpnRe
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnResource")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnResourceByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{resourceId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceId"+"}", url.PathEscape(parameterValueToString(r.resourceId, "resourceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 	if r.sslVpnResourceModifyOpenApiVO == nil {
 		return localVarReturnValue, nil, reportError("sslVpnResourceModifyOpenApiVO is required and must be specified")
 	}
@@ -4757,6 +5432,7 @@ func (a *SSLVPNAPIService) ModifySslVpnResourceExecute(r SSLVPNAPIModifySslVpnRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.sslVpnResourceModifyOpenApiVO
 	if r.ctx != nil {
@@ -4810,48 +5486,55 @@ func (a *SSLVPNAPIService) ModifySslVpnResourceExecute(r SSLVPNAPIModifySslVpnRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIModifySslVpnResourceGroupRequest struct {
+type SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	resourceGroupId string
+	apiVersion *string
 	sslVpnResourceGroupModifyOpenApiVO *SslVpnResourceGroupModifyOpenApiVO
 }
 
-func (r SSLVPNAPIModifySslVpnResourceGroupRequest) SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO SslVpnResourceGroupModifyOpenApiVO) SSLVPNAPIModifySslVpnResourceGroupRequest {
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO SslVpnResourceGroupModifyOpenApiVO) SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest {
 	r.sslVpnResourceGroupModifyOpenApiVO = &sslVpnResourceGroupModifyOpenApiVO
 	return r
 }
 
-func (r SSLVPNAPIModifySslVpnResourceGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifySslVpnResourceGroupExecute(r)
+func (r SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifySslVpnResourceGroup Modify SSL VPN resource group
+ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader Modify SSL VPN resource group V2
 
-Modify SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Modify SSL VPN tunnel resource group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Resource group ID
- @return SSLVPNAPIModifySslVpnResourceGroupRequest
+ @param resourceGroupId Resource group ID
+ @return SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) ModifySslVpnResourceGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnResourceGroupRequest {
-	return SSLVPNAPIModifySslVpnResourceGroupRequest{
+func (a *SSLVPNAPIService) ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, resourceGroupId string) SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		resourceGroupId: resourceGroupId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) ModifySslVpnResourceGroupExecute(r SSLVPNAPIModifySslVpnResourceGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) ModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -4859,19 +5542,22 @@ func (a *SSLVPNAPIService) ModifySslVpnResourceGroupExecute(r SSLVPNAPIModifySsl
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnResourceGroup")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{resourceGroupId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 	if r.sslVpnResourceGroupModifyOpenApiVO == nil {
 		return localVarReturnValue, nil, reportError("sslVpnResourceGroupModifyOpenApiVO is required and must be specified")
 	}
@@ -4893,6 +5579,7 @@ func (a *SSLVPNAPIService) ModifySslVpnResourceGroupExecute(r SSLVPNAPIModifySsl
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.sslVpnResourceGroupModifyOpenApiVO
 	if r.ctx != nil {
@@ -4966,7 +5653,7 @@ func (r SSLVPNAPIModifySslVpnServerSettingRequest) Execute() (*OperationResponse
 /*
 ModifySslVpnServerSetting Modify SSL VPN server setting
 
-Get SSL VPN server setting. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2 or Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
+Modify SSL VPN server setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34032  -  Built-in RADIUS server not started.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43010  -  The IP addresses in SSL VPN IP pool cannot overlap with other VPN IP pools on the same site.<br/>-43011  -  The service port cannot be the same as that of the OpenVPN server.<br/>-43017  -  The device does not support configuring RADIUS type.<br/>-43018  -  The device does not support configuring LDAP type.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5086,7 +5773,7 @@ type SSLVPNAPIModifySslVpnUserRequest struct {
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	userId string
 	sslVpnUserModifyOpenApiVO *SslVpnUserModifyOpenApiVO
 }
 
@@ -5102,26 +5789,29 @@ func (r SSLVPNAPIModifySslVpnUserRequest) Execute() (*OperationResponseWithoutRe
 /*
 ModifySslVpnUser Modify SSL VPN user
 
-Modify SSL VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Modify SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id User ID
+ @param userId User ID
  @return SSLVPNAPIModifySslVpnUserRequest
+
+Deprecated
 */
-func (a *SSLVPNAPIService) ModifySslVpnUser(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnUserRequest {
+func (a *SSLVPNAPIService) ModifySslVpnUser(ctx context.Context, omadacId string, siteId string, userId string) SSLVPNAPIModifySslVpnUserRequest {
 	return SSLVPNAPIModifySslVpnUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		userId: userId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SSLVPNAPIService) ModifySslVpnUserExecute(r SSLVPNAPIModifySslVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -5135,10 +5825,10 @@ func (a *SSLVPNAPIService) ModifySslVpnUserExecute(r SSLVPNAPIModifySslVpnUserRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{userId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -5217,48 +5907,55 @@ func (a *SSLVPNAPIService) ModifySslVpnUserExecute(r SSLVPNAPIModifySslVpnUserRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SSLVPNAPIModifySslVpnUserGroupRequest struct {
+type SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SSLVPNAPI
 	omadacId string
 	siteId string
-	id string
+	userGroupId string
+	apiVersion *string
 	sslVpnUserGroupModifyOpenApiVO *SslVpnUserGroupModifyOpenApiVO
 }
 
-func (r SSLVPNAPIModifySslVpnUserGroupRequest) SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO SslVpnUserGroupModifyOpenApiVO) SSLVPNAPIModifySslVpnUserGroupRequest {
+// API version. Must be set to v2 for this endpoint.
+func (r SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) ApiVersion(apiVersion string) SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO SslVpnUserGroupModifyOpenApiVO) SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest {
 	r.sslVpnUserGroupModifyOpenApiVO = &sslVpnUserGroupModifyOpenApiVO
 	return r
 }
 
-func (r SSLVPNAPIModifySslVpnUserGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifySslVpnUserGroupExecute(r)
+func (r SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifySslVpnUserGroup Modify SSL VPN user group
+ModifySslVpnUserGroupByOpenApiV2ByVersionHeader Modify SSL VPN user group V2
 
-Modify SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Modify SSL VPN user group V2. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id User group ID
- @return SSLVPNAPIModifySslVpnUserGroupRequest
+ @param userGroupId User group ID
+ @return SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest
 */
-func (a *SSLVPNAPIService) ModifySslVpnUserGroup(ctx context.Context, omadacId string, siteId string, id string) SSLVPNAPIModifySslVpnUserGroupRequest {
-	return SSLVPNAPIModifySslVpnUserGroupRequest{
+func (a *SSLVPNAPIService) ModifySslVpnUserGroupByOpenApiV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userGroupId string) SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest {
+	return SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		userGroupId: userGroupId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SSLVPNAPIService) ModifySslVpnUserGroupExecute(r SSLVPNAPIModifySslVpnUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SSLVPNAPIService) ModifySslVpnUserGroupByOpenApiV2ByVersionHeaderExecute(r SSLVPNAPIModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -5266,19 +5963,22 @@ func (a *SSLVPNAPIService) ModifySslVpnUserGroupExecute(r SSLVPNAPIModifySslVpnU
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnUserGroup")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SSLVPNAPIService.ModifySslVpnUserGroupByOpenApiV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{userGroupId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userGroupId"+"}", url.PathEscape(parameterValueToString(r.userGroupId, "userGroupId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 	if r.sslVpnUserGroupModifyOpenApiVO == nil {
 		return localVarReturnValue, nil, reportError("sslVpnUserGroupModifyOpenApiVO is required and must be specified")
 	}
@@ -5300,6 +6000,7 @@ func (a *SSLVPNAPIService) ModifySslVpnUserGroupExecute(r SSLVPNAPIModifySslVpnU
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.sslVpnUserGroupModifyOpenApiVO
 	if r.ctx != nil {

@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Target site key | [optional] 
 **DeviceMacs** | Pointer to **[]string** | Device mac list | [optional] 
+**Site** | **string** | Target site key | 
 **StackIds** | Pointer to **[]string** | Stack id list | [optional] 
 
 ## Methods
 
 ### NewMoveToSite
 
-`func NewMoveToSite() *MoveToSite`
+`func NewMoveToSite(site string, ) *MoveToSite`
 
 NewMoveToSite instantiates a new MoveToSite object
 This constructor will assign default values to properties that have it defined,
@@ -26,31 +26,6 @@ will change when the set of required properties is changed
 NewMoveToSiteWithDefaults instantiates a new MoveToSite object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *MoveToSite) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *MoveToSite) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *MoveToSite) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *MoveToSite) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetDeviceMacs
 
@@ -76,6 +51,26 @@ SetDeviceMacs sets DeviceMacs field to given value.
 `func (o *MoveToSite) HasDeviceMacs() bool`
 
 HasDeviceMacs returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *MoveToSite) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *MoveToSite) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *MoveToSite) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
 
 ### GetStackIds
 

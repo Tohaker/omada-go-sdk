@@ -19,12 +19,14 @@ var _ MappedNullable = &GetIpsThreatDetail{}
 
 // GetIpsThreatDetail struct for GetIpsThreatDetail
 type GetIpsThreatDetail struct {
-	// Ips threat dataUsage, in Byte
-	Activity *int64 `json:"activity,omitempty"`
 	// Ips threat category, Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor, 8: Exploit, 9: Shellcode, 14: Activex, 15: DNS, 18: User Agents, 24: DShield
 	Category *int32 `json:"category,omitempty"`
 	// Ips threat classification
 	Classification *string `json:"classification,omitempty"`
+	// Ips threat dataUsage, in Byte
+	DataUsage *int64 `json:"dataUsage,omitempty"`
+	// IPS threat destination Country
+	DstCountry *string `json:"dstCountry,omitempty"`
 	// IPS threat destination IP
 	DstIp *string `json:"dstIp,omitempty"`
 	// IPS threat ID
@@ -35,7 +37,7 @@ type GetIpsThreatDetail struct {
 	Service *string `json:"service,omitempty"`
 	// Ips threat severity,  0：Critical, 1：Major, 2：Moderate 3：Minor 4:Low
 	Severity *int32 `json:"severity,omitempty"`
-	// IPS threat destination Country
+	// IPS threat source Country
 	SrcCountry *string `json:"srcCountry,omitempty"`
 	// IPS threat source IP
 	SrcIp *string `json:"srcIp,omitempty"`
@@ -58,38 +60,6 @@ func NewGetIpsThreatDetail() *GetIpsThreatDetail {
 func NewGetIpsThreatDetailWithDefaults() *GetIpsThreatDetail {
 	this := GetIpsThreatDetail{}
 	return &this
-}
-
-// GetActivity returns the Activity field value if set, zero value otherwise.
-func (o *GetIpsThreatDetail) GetActivity() int64 {
-	if o == nil || IsNil(o.Activity) {
-		var ret int64
-		return ret
-	}
-	return *o.Activity
-}
-
-// GetActivityOk returns a tuple with the Activity field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GetIpsThreatDetail) GetActivityOk() (*int64, bool) {
-	if o == nil || IsNil(o.Activity) {
-		return nil, false
-	}
-	return o.Activity, true
-}
-
-// HasActivity returns a boolean if a field has been set.
-func (o *GetIpsThreatDetail) HasActivity() bool {
-	if o != nil && !IsNil(o.Activity) {
-		return true
-	}
-
-	return false
-}
-
-// SetActivity gets a reference to the given int64 and assigns it to the Activity field.
-func (o *GetIpsThreatDetail) SetActivity(v int64) {
-	o.Activity = &v
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise.
@@ -154,6 +124,70 @@ func (o *GetIpsThreatDetail) HasClassification() bool {
 // SetClassification gets a reference to the given string and assigns it to the Classification field.
 func (o *GetIpsThreatDetail) SetClassification(v string) {
 	o.Classification = &v
+}
+
+// GetDataUsage returns the DataUsage field value if set, zero value otherwise.
+func (o *GetIpsThreatDetail) GetDataUsage() int64 {
+	if o == nil || IsNil(o.DataUsage) {
+		var ret int64
+		return ret
+	}
+	return *o.DataUsage
+}
+
+// GetDataUsageOk returns a tuple with the DataUsage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetIpsThreatDetail) GetDataUsageOk() (*int64, bool) {
+	if o == nil || IsNil(o.DataUsage) {
+		return nil, false
+	}
+	return o.DataUsage, true
+}
+
+// HasDataUsage returns a boolean if a field has been set.
+func (o *GetIpsThreatDetail) HasDataUsage() bool {
+	if o != nil && !IsNil(o.DataUsage) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataUsage gets a reference to the given int64 and assigns it to the DataUsage field.
+func (o *GetIpsThreatDetail) SetDataUsage(v int64) {
+	o.DataUsage = &v
+}
+
+// GetDstCountry returns the DstCountry field value if set, zero value otherwise.
+func (o *GetIpsThreatDetail) GetDstCountry() string {
+	if o == nil || IsNil(o.DstCountry) {
+		var ret string
+		return ret
+	}
+	return *o.DstCountry
+}
+
+// GetDstCountryOk returns a tuple with the DstCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetIpsThreatDetail) GetDstCountryOk() (*string, bool) {
+	if o == nil || IsNil(o.DstCountry) {
+		return nil, false
+	}
+	return o.DstCountry, true
+}
+
+// HasDstCountry returns a boolean if a field has been set.
+func (o *GetIpsThreatDetail) HasDstCountry() bool {
+	if o != nil && !IsNil(o.DstCountry) {
+		return true
+	}
+
+	return false
+}
+
+// SetDstCountry gets a reference to the given string and assigns it to the DstCountry field.
+func (o *GetIpsThreatDetail) SetDstCountry(v string) {
+	o.DstCountry = &v
 }
 
 // GetDstIp returns the DstIp field value if set, zero value otherwise.
@@ -422,14 +456,17 @@ func (o GetIpsThreatDetail) MarshalJSON() ([]byte, error) {
 
 func (o GetIpsThreatDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Activity) {
-		toSerialize["activity"] = o.Activity
-	}
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
 	}
 	if !IsNil(o.Classification) {
 		toSerialize["classification"] = o.Classification
+	}
+	if !IsNil(o.DataUsage) {
+		toSerialize["dataUsage"] = o.DataUsage
+	}
+	if !IsNil(o.DstCountry) {
+		toSerialize["dstCountry"] = o.DstCountry
 	}
 	if !IsNil(o.DstIp) {
 		toSerialize["dstIp"] = o.DstIp

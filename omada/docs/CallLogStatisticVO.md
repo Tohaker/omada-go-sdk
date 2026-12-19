@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**All** | Pointer to **int32** |  | [optional] 
-**Forwarding** | Pointer to **int32** |  | [optional] 
-**Incoming** | Pointer to **int32** |  | [optional] 
-**Missed** | Pointer to **int32** |  | [optional] 
-**Outgoing** | Pointer to **int32** |  | [optional] 
-**Rejected** | Pointer to **int32** |  | [optional] 
+**All** | Pointer to **int32** | Total number of calls. | [optional] 
+**Forwarding** | Pointer to **int32** | Number of forwarded calls. | [optional] 
+**Incoming** | Pointer to **int32** | Number of incoming calls. | [optional] 
+**Missed** | Pointer to **int32** | Number of missed calls. | [optional] 
+**Outgoing** | Pointer to **int32** | Number of outgoing calls. | [optional] 
+**Rejected** | Pointer to **int32** | Number of rejected calls. | [optional] 
 
 ## Methods
 

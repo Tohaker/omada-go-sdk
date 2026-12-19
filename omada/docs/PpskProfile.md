@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) |  | [optional] 
+**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) | PPSK Profile expiration time config. | [optional] 
 **Ppsk** | [**[]PpskSetting**](PpskSetting.md) | PPSK List In the PPSK Profile | 
 **ProfileName** | **string** | PPSK Profile Name, should contain 1 to 64 characters. | 
-**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) |  | [optional] 
+**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) | PPSK Profile Rate Limit config. | [optional] 
 **Type** | Pointer to **int32** | This field has been deprecated since version 6.1. PPSK Profile type: 0：PPSK Without RADIUS;Cloud Based Controller only support PPSK Without RADIUS. | [optional] 
 
 ## Methods

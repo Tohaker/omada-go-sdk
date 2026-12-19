@@ -17,7 +17,7 @@ import (
 // checks if the SwitchPacketLossVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchPacketLossVO{}
 
-// SwitchPacketLossVO Top switches by packet loss
+// SwitchPacketLossVO struct for SwitchPacketLossVO
 type SwitchPacketLossVO struct {
 	// Device name
 	Device *string `json:"device,omitempty"`

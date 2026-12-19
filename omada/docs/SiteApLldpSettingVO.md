@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Whether to enable LLDP. | 
+**Enable** | **bool** | Whether to enable LLDP. true: LLDP is enabled; false: LLDP is disabled. Required. | 
 
 ## Methods
 

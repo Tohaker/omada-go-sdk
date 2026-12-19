@@ -53,6 +53,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ReportV2APIService DeleteTabNetworkReportV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.DeleteTabNetworkReportV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ReportV2APIService EmailReportScheduleV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -61,6 +76,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ReportV2API.EmailReportScheduleV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ReportV2APIService EmailReportScheduleV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.EmailReportScheduleV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -83,6 +113,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ReportV2APIService ExportLaterEmailV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.ExportLaterEmailV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ReportV2APIService ExportNowEmailV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -91,6 +136,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ReportV2API.ExportNowEmailV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ReportV2APIService ExportNowEmailV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.ExportNowEmailV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -113,6 +173,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ReportV2APIService ExportNowLocalByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.ExportNowLocalByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ReportV2APIService GetAllTabs", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -121,6 +196,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ReportV2API.GetAllTabs(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ReportV2APIService GetAllTabsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.GetAllTabsList(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -143,6 +233,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ReportV2APIService GetReportMailServerStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.GetReportMailServerStatus(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ReportV2APIService GetScheduleTimeInfoV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -151,6 +256,21 @@ func Test_omada_ReportV2APIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ReportV2API.GetScheduleTimeInfoV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ReportV2APIService GetScheduleTimeInfoV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ReportV2API.GetScheduleTimeInfoV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the OnuIsolationStatusDTO type satisfies the MappedNullable interface at compile time
@@ -21,17 +23,21 @@ var _ MappedNullable = &OnuIsolationStatusDTO{}
 type OnuIsolationStatusDTO struct {
 	// Whether to isolate all ONUs within the VLANs.IsolateAllVlan should be a value as follows:DISABLE,ENABLE.Effective only when onuIsolation is set to ENABLE.
 	IsolateAllVlan *string `json:"isolateAllVlan,omitempty"`
-	OnuIsolation *string `json:"onuIsolation,omitempty"`
+	// OWhether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE.
+	OnuIsolation string `json:"onuIsolation"`
 	// vlanList should be a value as follows: \"1,3-5,7\".Effective only when onuIsolation is ENABLE and isolateAllVlan is DISABLE.
 	VlanList *string `json:"vlanList,omitempty"`
 }
+
+type _OnuIsolationStatusDTO OnuIsolationStatusDTO
 
 // NewOnuIsolationStatusDTO instantiates a new OnuIsolationStatusDTO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOnuIsolationStatusDTO() *OnuIsolationStatusDTO {
+func NewOnuIsolationStatusDTO(onuIsolation string) *OnuIsolationStatusDTO {
 	this := OnuIsolationStatusDTO{}
+	this.OnuIsolation = onuIsolation
 	return &this
 }
 
@@ -75,36 +81,28 @@ func (o *OnuIsolationStatusDTO) SetIsolateAllVlan(v string) {
 	o.IsolateAllVlan = &v
 }
 
-// GetOnuIsolation returns the OnuIsolation field value if set, zero value otherwise.
+// GetOnuIsolation returns the OnuIsolation field value
 func (o *OnuIsolationStatusDTO) GetOnuIsolation() string {
-	if o == nil || IsNil(o.OnuIsolation) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.OnuIsolation
+
+	return o.OnuIsolation
 }
 
-// GetOnuIsolationOk returns a tuple with the OnuIsolation field value if set, nil otherwise
+// GetOnuIsolationOk returns a tuple with the OnuIsolation field value
 // and a boolean to check if the value has been set.
 func (o *OnuIsolationStatusDTO) GetOnuIsolationOk() (*string, bool) {
-	if o == nil || IsNil(o.OnuIsolation) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OnuIsolation, true
+	return &o.OnuIsolation, true
 }
 
-// HasOnuIsolation returns a boolean if a field has been set.
-func (o *OnuIsolationStatusDTO) HasOnuIsolation() bool {
-	if o != nil && !IsNil(o.OnuIsolation) {
-		return true
-	}
-
-	return false
-}
-
-// SetOnuIsolation gets a reference to the given string and assigns it to the OnuIsolation field.
+// SetOnuIsolation sets field value
 func (o *OnuIsolationStatusDTO) SetOnuIsolation(v string) {
-	o.OnuIsolation = &v
+	o.OnuIsolation = v
 }
 
 // GetVlanList returns the VlanList field value if set, zero value otherwise.
@@ -152,13 +150,48 @@ func (o OnuIsolationStatusDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsolateAllVlan) {
 		toSerialize["isolateAllVlan"] = o.IsolateAllVlan
 	}
-	if !IsNil(o.OnuIsolation) {
-		toSerialize["onuIsolation"] = o.OnuIsolation
-	}
+	toSerialize["onuIsolation"] = o.OnuIsolation
 	if !IsNil(o.VlanList) {
 		toSerialize["vlanList"] = o.VlanList
 	}
 	return toSerialize, nil
+}
+
+func (o *OnuIsolationStatusDTO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"onuIsolation",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varOnuIsolationStatusDTO := _OnuIsolationStatusDTO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varOnuIsolationStatusDTO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OnuIsolationStatusDTO(varOnuIsolationStatusDTO)
+
+	return err
 }
 
 type NullableOnuIsolationStatusDTO struct {

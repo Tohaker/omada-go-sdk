@@ -23,9 +23,105 @@ import (
 type QuickActionAPI interface {
 
 	/*
+	CheckNetworkWizardParamAndGetPreConfig Check all parameters and generate configuration when creating surveillance network
+
+	Check all parameters and generate configuration when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest
+	*/
+	CheckNetworkWizardParamAndGetPreConfig(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest
+
+	// CheckNetworkWizardParamAndGetPreConfigExecute executes the request
+	//  @return OperationResponseWizardVlanPreConfigOpenApiVO
+	CheckNetworkWizardParamAndGetPreConfigExecute(r QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest) (*OperationResponseWizardVlanPreConfigOpenApiVO, *http.Response, error)
+
+	/*
+	CheckNetworkWizardParamWhenCreate Check params when creating surveillance network
+
+	Check params when creating surveillance network<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPICheckNetworkWizardParamWhenCreateRequest
+	*/
+	CheckNetworkWizardParamWhenCreate(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardParamWhenCreateRequest
+
+	// CheckNetworkWizardParamWhenCreateExecute executes the request
+	//  @return OperationResponseLanNetworkQueryOpenApiV3VO
+	CheckNetworkWizardParamWhenCreateExecute(r QuickActionAPICheckNetworkWizardParamWhenCreateRequest) (*OperationResponseLanNetworkQueryOpenApiV3VO, *http.Response, error)
+
+	/*
+	CheckNetworkWizardPortBindingParam Check selected ports when creating surveillance network
+
+	Check selected ports when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPICheckNetworkWizardPortBindingParamRequest
+	*/
+	CheckNetworkWizardPortBindingParam(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardPortBindingParamRequest
+
+	// CheckNetworkWizardPortBindingParamExecute executes the request
+	//  @return OperationResponseListCheckFailedDeviceInfoForVlanVO
+	CheckNetworkWizardPortBindingParamExecute(r QuickActionAPICheckNetworkWizardPortBindingParamRequest) (*OperationResponseListCheckFailedDeviceInfoForVlanVO, *http.Response, error)
+
+	/*
+	ConfirmNetworkWizardParam Confirm create surveillance network
+
+	Confirm create surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page Modify<br/>Site Network Config Page Modify<br/>Site Dashboard Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIConfirmNetworkWizardParamRequest
+	*/
+	ConfirmNetworkWizardParam(ctx context.Context, omadacId string, siteId string) QuickActionAPIConfirmNetworkWizardParamRequest
+
+	// ConfirmNetworkWizardParamExecute executes the request
+	//  @return OperationResponseVlanNetworkIdListVO
+	ConfirmNetworkWizardParamExecute(r QuickActionAPIConfirmNetworkWizardParamRequest) (*OperationResponseVlanNetworkIdListVO, *http.Response, error)
+
+	/*
+	GetAvailableVlan Get available VLAN when creating surveillance network
+
+	Get available VLAN when creating surveillance network<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetAvailableVlanRequest
+	*/
+	GetAvailableVlan(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetAvailableVlanRequest
+
+	// GetAvailableVlanExecute executes the request
+	//  @return OperationResponseAvailableVlanVO
+	GetAvailableVlanExecute(r QuickActionAPIGetAvailableVlanRequest) (*OperationResponseAvailableVlanVO, *http.Response, error)
+
+	/*
+	GetNetworkWizardAutoEffectDevices Query auto effect devices when creating surveillance network
+
+	Get auto effect devices when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest
+	*/
+	GetNetworkWizardAutoEffectDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest
+
+	// GetNetworkWizardAutoEffectDevicesExecute executes the request
+	//  @return OperationResponseAutoEffectDevicesForVlanVO
+	GetNetworkWizardAutoEffectDevicesExecute(r QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest) (*OperationResponseAutoEffectDevicesForVlanVO, *http.Response, error)
+
+	/*
 	GetNetworkWizardDefaultNetwork Get default network of the network wizard
 
-	Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+	Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -37,10 +133,871 @@ type QuickActionAPI interface {
 	// GetNetworkWizardDefaultNetworkExecute executes the request
 	//  @return OperationResponseLanNetworkOpenApiVO
 	GetNetworkWizardDefaultNetworkExecute(r QuickActionAPIGetNetworkWizardDefaultNetworkRequest) (*OperationResponseLanNetworkOpenApiVO, *http.Response, error)
+
+	/*
+	GetNetworkWizardDevicePortsInfo Query the port information of the selected devices when creating network
+
+	Get the port information of the selected devices when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetNetworkWizardDevicePortsInfoRequest
+	*/
+	GetNetworkWizardDevicePortsInfo(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardDevicePortsInfoRequest
+
+	// GetNetworkWizardDevicePortsInfoExecute executes the request
+	//  @return OperationResponseListSelectDeviceForVlanVO
+	GetNetworkWizardDevicePortsInfoExecute(r QuickActionAPIGetNetworkWizardDevicePortsInfoRequest) (*OperationResponseListSelectDeviceForVlanVO, *http.Response, error)
+
+	/*
+	GetNetworkWizardStackPortsInfo Query the port information of the selected stacks when creating network
+
+	Get the port information of the selected stacks when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetNetworkWizardStackPortsInfoRequest
+	*/
+	GetNetworkWizardStackPortsInfo(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardStackPortsInfoRequest
+
+	// GetNetworkWizardStackPortsInfoExecute executes the request
+	//  @return OperationResponseListSelectStackForVlanVO
+	GetNetworkWizardStackPortsInfoExecute(r QuickActionAPIGetNetworkWizardStackPortsInfoRequest) (*OperationResponseListSelectStackForVlanVO, *http.Response, error)
+
+	/*
+	GetNetworkWizardSupportVlanDevices Get device list that can be DHCP server
+
+	Get device list that can be DHCP server.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest
+	*/
+	GetNetworkWizardSupportVlanDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest
+
+	// GetNetworkWizardSupportVlanDevicesExecute executes the request
+	//  @return OperationResponseGridVODeviceVO
+	GetNetworkWizardSupportVlanDevicesExecute(r QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest) (*OperationResponseGridVODeviceVO, *http.Response, error)
+
+	/*
+	GetSurveillanceDefaultNetworkName Obtain the default name of the surveillance network(surveillance Network_1,_2...)
+
+	Obtain the default name of the surveillance networkSurveillance Network_1,_2...).<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetSurveillanceDefaultNetworkNameRequest
+	*/
+	GetSurveillanceDefaultNetworkName(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetSurveillanceDefaultNetworkNameRequest
+
+	// GetSurveillanceDefaultNetworkNameExecute executes the request
+	//  @return OperationResponseString
+	GetSurveillanceDefaultNetworkNameExecute(r QuickActionAPIGetSurveillanceDefaultNetworkNameRequest) (*OperationResponseString, *http.Response, error)
+
+	/*
+	GetSurveillanceLinkedDevices Obtain the devices that are connected to the surveillance equipment
+
+	Obtain the devices that are connected to the surveillance equipment.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return QuickActionAPIGetSurveillanceLinkedDevicesRequest
+	*/
+	GetSurveillanceLinkedDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetSurveillanceLinkedDevicesRequest
+
+	// GetSurveillanceLinkedDevicesExecute executes the request
+	//  @return OperationResponseQueryDeviceListVO
+	GetSurveillanceLinkedDevicesExecute(r QuickActionAPIGetSurveillanceLinkedDevicesRequest) (*OperationResponseQueryDeviceListVO, *http.Response, error)
 }
 
 // QuickActionAPIService QuickActionAPI service
 type QuickActionAPIService service
+
+type QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	networkWizardCreateVlanParamOpenApiVO *NetworkWizardCreateVlanParamOpenApiVO
+}
+
+func (r QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest) NetworkWizardCreateVlanParamOpenApiVO(networkWizardCreateVlanParamOpenApiVO NetworkWizardCreateVlanParamOpenApiVO) QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest {
+	r.networkWizardCreateVlanParamOpenApiVO = &networkWizardCreateVlanParamOpenApiVO
+	return r
+}
+
+func (r QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest) Execute() (*OperationResponseWizardVlanPreConfigOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckNetworkWizardParamAndGetPreConfigExecute(r)
+}
+
+/*
+CheckNetworkWizardParamAndGetPreConfig Check all parameters and generate configuration when creating surveillance network
+
+Check all parameters and generate configuration when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest
+*/
+func (a *QuickActionAPIService) CheckNetworkWizardParamAndGetPreConfig(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest {
+	return QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWizardVlanPreConfigOpenApiVO
+func (a *QuickActionAPIService) CheckNetworkWizardParamAndGetPreConfigExecute(r QuickActionAPICheckNetworkWizardParamAndGetPreConfigRequest) (*OperationResponseWizardVlanPreConfigOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWizardVlanPreConfigOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.CheckNetworkWizardParamAndGetPreConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.networkWizardCreateVlanParamOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("networkWizardCreateVlanParamOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.networkWizardCreateVlanParamOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPICheckNetworkWizardParamWhenCreateRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	networkWizardVlanOpenApiVO *NetworkWizardVlanOpenApiVO
+}
+
+func (r QuickActionAPICheckNetworkWizardParamWhenCreateRequest) NetworkWizardVlanOpenApiVO(networkWizardVlanOpenApiVO NetworkWizardVlanOpenApiVO) QuickActionAPICheckNetworkWizardParamWhenCreateRequest {
+	r.networkWizardVlanOpenApiVO = &networkWizardVlanOpenApiVO
+	return r
+}
+
+func (r QuickActionAPICheckNetworkWizardParamWhenCreateRequest) Execute() (*OperationResponseLanNetworkQueryOpenApiV3VO, *http.Response, error) {
+	return r.ApiService.CheckNetworkWizardParamWhenCreateExecute(r)
+}
+
+/*
+CheckNetworkWizardParamWhenCreate Check params when creating surveillance network
+
+Check params when creating surveillance network<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPICheckNetworkWizardParamWhenCreateRequest
+*/
+func (a *QuickActionAPIService) CheckNetworkWizardParamWhenCreate(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardParamWhenCreateRequest {
+	return QuickActionAPICheckNetworkWizardParamWhenCreateRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLanNetworkQueryOpenApiV3VO
+func (a *QuickActionAPIService) CheckNetworkWizardParamWhenCreateExecute(r QuickActionAPICheckNetworkWizardParamWhenCreateRequest) (*OperationResponseLanNetworkQueryOpenApiV3VO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLanNetworkQueryOpenApiV3VO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.CheckNetworkWizardParamWhenCreate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/param-check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.networkWizardVlanOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("networkWizardVlanOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.networkWizardVlanOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPICheckNetworkWizardPortBindingParamRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	wizardSelectPortBindingVO *WizardSelectPortBindingVO
+}
+
+func (r QuickActionAPICheckNetworkWizardPortBindingParamRequest) WizardSelectPortBindingVO(wizardSelectPortBindingVO WizardSelectPortBindingVO) QuickActionAPICheckNetworkWizardPortBindingParamRequest {
+	r.wizardSelectPortBindingVO = &wizardSelectPortBindingVO
+	return r
+}
+
+func (r QuickActionAPICheckNetworkWizardPortBindingParamRequest) Execute() (*OperationResponseListCheckFailedDeviceInfoForVlanVO, *http.Response, error) {
+	return r.ApiService.CheckNetworkWizardPortBindingParamExecute(r)
+}
+
+/*
+CheckNetworkWizardPortBindingParam Check selected ports when creating surveillance network
+
+Check selected ports when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPICheckNetworkWizardPortBindingParamRequest
+*/
+func (a *QuickActionAPIService) CheckNetworkWizardPortBindingParam(ctx context.Context, omadacId string, siteId string) QuickActionAPICheckNetworkWizardPortBindingParamRequest {
+	return QuickActionAPICheckNetworkWizardPortBindingParamRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListCheckFailedDeviceInfoForVlanVO
+func (a *QuickActionAPIService) CheckNetworkWizardPortBindingParamExecute(r QuickActionAPICheckNetworkWizardPortBindingParamRequest) (*OperationResponseListCheckFailedDeviceInfoForVlanVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListCheckFailedDeviceInfoForVlanVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.CheckNetworkWizardPortBindingParam")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/ports-check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.wizardSelectPortBindingVO == nil {
+		return localVarReturnValue, nil, reportError("wizardSelectPortBindingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.wizardSelectPortBindingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIConfirmNetworkWizardParamRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	networkWizardCreateVlanParamOpenApiVO *NetworkWizardCreateVlanParamOpenApiVO
+}
+
+func (r QuickActionAPIConfirmNetworkWizardParamRequest) NetworkWizardCreateVlanParamOpenApiVO(networkWizardCreateVlanParamOpenApiVO NetworkWizardCreateVlanParamOpenApiVO) QuickActionAPIConfirmNetworkWizardParamRequest {
+	r.networkWizardCreateVlanParamOpenApiVO = &networkWizardCreateVlanParamOpenApiVO
+	return r
+}
+
+func (r QuickActionAPIConfirmNetworkWizardParamRequest) Execute() (*OperationResponseVlanNetworkIdListVO, *http.Response, error) {
+	return r.ApiService.ConfirmNetworkWizardParamExecute(r)
+}
+
+/*
+ConfirmNetworkWizardParam Confirm create surveillance network
+
+Confirm create surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page Modify<br/>Site Network Config Page Modify<br/>Site Dashboard Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIConfirmNetworkWizardParamRequest
+*/
+func (a *QuickActionAPIService) ConfirmNetworkWizardParam(ctx context.Context, omadacId string, siteId string) QuickActionAPIConfirmNetworkWizardParamRequest {
+	return QuickActionAPIConfirmNetworkWizardParamRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVlanNetworkIdListVO
+func (a *QuickActionAPIService) ConfirmNetworkWizardParamExecute(r QuickActionAPIConfirmNetworkWizardParamRequest) (*OperationResponseVlanNetworkIdListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVlanNetworkIdListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.ConfirmNetworkWizardParam")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/confirm"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.networkWizardCreateVlanParamOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("networkWizardCreateVlanParamOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.networkWizardCreateVlanParamOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetAvailableVlanRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+}
+
+func (r QuickActionAPIGetAvailableVlanRequest) Execute() (*OperationResponseAvailableVlanVO, *http.Response, error) {
+	return r.ApiService.GetAvailableVlanExecute(r)
+}
+
+/*
+GetAvailableVlan Get available VLAN when creating surveillance network
+
+Get available VLAN when creating surveillance network<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetAvailableVlanRequest
+*/
+func (a *QuickActionAPIService) GetAvailableVlan(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetAvailableVlanRequest {
+	return QuickActionAPIGetAvailableVlanRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAvailableVlanVO
+func (a *QuickActionAPIService) GetAvailableVlanExecute(r QuickActionAPIGetAvailableVlanRequest) (*OperationResponseAvailableVlanVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAvailableVlanVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetAvailableVlan")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/available-vlan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	networkWizardVlanOpenApiVO *NetworkWizardVlanOpenApiVO
+}
+
+func (r QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest) NetworkWizardVlanOpenApiVO(networkWizardVlanOpenApiVO NetworkWizardVlanOpenApiVO) QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest {
+	r.networkWizardVlanOpenApiVO = &networkWizardVlanOpenApiVO
+	return r
+}
+
+func (r QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest) Execute() (*OperationResponseAutoEffectDevicesForVlanVO, *http.Response, error) {
+	return r.ApiService.GetNetworkWizardAutoEffectDevicesExecute(r)
+}
+
+/*
+GetNetworkWizardAutoEffectDevices Query auto effect devices when creating surveillance network
+
+Get auto effect devices when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest
+*/
+func (a *QuickActionAPIService) GetNetworkWizardAutoEffectDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest {
+	return QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAutoEffectDevicesForVlanVO
+func (a *QuickActionAPIService) GetNetworkWizardAutoEffectDevicesExecute(r QuickActionAPIGetNetworkWizardAutoEffectDevicesRequest) (*OperationResponseAutoEffectDevicesForVlanVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAutoEffectDevicesForVlanVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetNetworkWizardAutoEffectDevices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/auto-effect-devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.networkWizardVlanOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("networkWizardVlanOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.networkWizardVlanOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type QuickActionAPIGetNetworkWizardDefaultNetworkRequest struct {
 	ctx context.Context
@@ -56,7 +1013,7 @@ func (r QuickActionAPIGetNetworkWizardDefaultNetworkRequest) Execute() (*Operati
 /*
 GetNetworkWizardDefaultNetwork Get default network of the network wizard
 
-Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+Get default network of the network wizard.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -112,6 +1069,672 @@ func (a *QuickActionAPIService) GetNetworkWizardDefaultNetworkExecute(r QuickAct
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetNetworkWizardDevicePortsInfoRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	selectMacsWithVlanVO *SelectMacsWithVlanVO
+}
+
+func (r QuickActionAPIGetNetworkWizardDevicePortsInfoRequest) SelectMacsWithVlanVO(selectMacsWithVlanVO SelectMacsWithVlanVO) QuickActionAPIGetNetworkWizardDevicePortsInfoRequest {
+	r.selectMacsWithVlanVO = &selectMacsWithVlanVO
+	return r
+}
+
+func (r QuickActionAPIGetNetworkWizardDevicePortsInfoRequest) Execute() (*OperationResponseListSelectDeviceForVlanVO, *http.Response, error) {
+	return r.ApiService.GetNetworkWizardDevicePortsInfoExecute(r)
+}
+
+/*
+GetNetworkWizardDevicePortsInfo Query the port information of the selected devices when creating network
+
+Get the port information of the selected devices when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetNetworkWizardDevicePortsInfoRequest
+*/
+func (a *QuickActionAPIService) GetNetworkWizardDevicePortsInfo(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardDevicePortsInfoRequest {
+	return QuickActionAPIGetNetworkWizardDevicePortsInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListSelectDeviceForVlanVO
+func (a *QuickActionAPIService) GetNetworkWizardDevicePortsInfoExecute(r QuickActionAPIGetNetworkWizardDevicePortsInfoRequest) (*OperationResponseListSelectDeviceForVlanVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListSelectDeviceForVlanVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetNetworkWizardDevicePortsInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/devices/ports"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectMacsWithVlanVO == nil {
+		return localVarReturnValue, nil, reportError("selectMacsWithVlanVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.selectMacsWithVlanVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetNetworkWizardStackPortsInfoRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	selectStacksWithVlanVO *SelectStacksWithVlanVO
+}
+
+func (r QuickActionAPIGetNetworkWizardStackPortsInfoRequest) SelectStacksWithVlanVO(selectStacksWithVlanVO SelectStacksWithVlanVO) QuickActionAPIGetNetworkWizardStackPortsInfoRequest {
+	r.selectStacksWithVlanVO = &selectStacksWithVlanVO
+	return r
+}
+
+func (r QuickActionAPIGetNetworkWizardStackPortsInfoRequest) Execute() (*OperationResponseListSelectStackForVlanVO, *http.Response, error) {
+	return r.ApiService.GetNetworkWizardStackPortsInfoExecute(r)
+}
+
+/*
+GetNetworkWizardStackPortsInfo Query the port information of the selected stacks when creating network
+
+Get the port information of the selected stacks when creating surveillance network.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetNetworkWizardStackPortsInfoRequest
+*/
+func (a *QuickActionAPIService) GetNetworkWizardStackPortsInfo(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardStackPortsInfoRequest {
+	return QuickActionAPIGetNetworkWizardStackPortsInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListSelectStackForVlanVO
+func (a *QuickActionAPIService) GetNetworkWizardStackPortsInfoExecute(r QuickActionAPIGetNetworkWizardStackPortsInfoRequest) (*OperationResponseListSelectStackForVlanVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListSelectStackForVlanVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetNetworkWizardStackPortsInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/stack/ports"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectStacksWithVlanVO == nil {
+		return localVarReturnValue, nil, reportError("selectStacksWithVlanVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.selectStacksWithVlanVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest) Page(page int32) QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest) PageSize(pageSize int32) QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest) Execute() (*OperationResponseGridVODeviceVO, *http.Response, error) {
+	return r.ApiService.GetNetworkWizardSupportVlanDevicesExecute(r)
+}
+
+/*
+GetNetworkWizardSupportVlanDevices Get device list that can be DHCP server
+
+Get device list that can be DHCP server.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest
+*/
+func (a *QuickActionAPIService) GetNetworkWizardSupportVlanDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest {
+	return QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceVO
+func (a *QuickActionAPIService) GetNetworkWizardSupportVlanDevicesExecute(r QuickActionAPIGetNetworkWizardSupportVlanDevicesRequest) (*OperationResponseGridVODeviceVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetNetworkWizardSupportVlanDevices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetSurveillanceDefaultNetworkNameRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+}
+
+func (r QuickActionAPIGetSurveillanceDefaultNetworkNameRequest) Execute() (*OperationResponseString, *http.Response, error) {
+	return r.ApiService.GetSurveillanceDefaultNetworkNameExecute(r)
+}
+
+/*
+GetSurveillanceDefaultNetworkName Obtain the default name of the surveillance network(surveillance Network_1,_2...)
+
+Obtain the default name of the surveillance networkSurveillance Network_1,_2...).<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetSurveillanceDefaultNetworkNameRequest
+*/
+func (a *QuickActionAPIService) GetSurveillanceDefaultNetworkName(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetSurveillanceDefaultNetworkNameRequest {
+	return QuickActionAPIGetSurveillanceDefaultNetworkNameRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseString
+func (a *QuickActionAPIService) GetSurveillanceDefaultNetworkNameExecute(r QuickActionAPIGetSurveillanceDefaultNetworkNameRequest) (*OperationResponseString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetSurveillanceDefaultNetworkName")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/default-network-name"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type QuickActionAPIGetSurveillanceLinkedDevicesRequest struct {
+	ctx context.Context
+	ApiService QuickActionAPI
+	omadacId string
+	siteId string
+	queryDeviceListVO *QueryDeviceListVO
+}
+
+func (r QuickActionAPIGetSurveillanceLinkedDevicesRequest) QueryDeviceListVO(queryDeviceListVO QueryDeviceListVO) QuickActionAPIGetSurveillanceLinkedDevicesRequest {
+	r.queryDeviceListVO = &queryDeviceListVO
+	return r
+}
+
+func (r QuickActionAPIGetSurveillanceLinkedDevicesRequest) Execute() (*OperationResponseQueryDeviceListVO, *http.Response, error) {
+	return r.ApiService.GetSurveillanceLinkedDevicesExecute(r)
+}
+
+/*
+GetSurveillanceLinkedDevices Obtain the devices that are connected to the surveillance equipment
+
+Obtain the devices that are connected to the surveillance equipment.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return QuickActionAPIGetSurveillanceLinkedDevicesRequest
+*/
+func (a *QuickActionAPIService) GetSurveillanceLinkedDevices(ctx context.Context, omadacId string, siteId string) QuickActionAPIGetSurveillanceLinkedDevicesRequest {
+	return QuickActionAPIGetSurveillanceLinkedDevicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseQueryDeviceListVO
+func (a *QuickActionAPIService) GetSurveillanceLinkedDevicesExecute(r QuickActionAPIGetSurveillanceLinkedDevicesRequest) (*OperationResponseQueryDeviceListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseQueryDeviceListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "QuickActionAPIService.GetSurveillanceLinkedDevices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/quick-action/network-wizard/surveillance-linked-devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.queryDeviceListVO == nil {
+		return localVarReturnValue, nil, reportError("queryDeviceListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.queryDeviceListVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

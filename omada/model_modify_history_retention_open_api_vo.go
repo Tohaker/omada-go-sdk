@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the ModifyHistoryRetentionOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -31,8 +29,9 @@ type ModifyHistoryRetentionOpenApiVO struct {
 	ClientHistory *int32 `json:"clientHistory,omitempty"`
 	// Whether client recognition is enabled. With the feature enabled, network devices will report client information in real time to ensure the accuracy of client recognition. Cloud Access is required for client recognition.
 	ClientRecognitionEnable *bool `json:"clientRecognitionEnable,omitempty"`
-	// Whether the clients' history data is recorded.
-	ClientsDataEnable bool `json:"clientsDataEnable"`
+	// Deprecated legacy switch; it does not gate clientHistory retention.
+	// Deprecated
+	ClientsDataEnable *bool `json:"clientsDataEnable,omitempty"`
 	// Retention configuration of time series with daily granularity, daily should be a value as follows: 90: 90days; 180: 180days; 365: 365days(Fixed value in Cloud Based Controller as 365 days).
 	Daily *int32 `json:"daily,omitempty"`
 	// Retention configuration of known client Data, knownClient should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 1: 1day; 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days.
@@ -47,19 +46,16 @@ type ModifyHistoryRetentionOpenApiVO struct {
 	RogueAp *int32 `json:"rogueAp,omitempty"`
 	// Retention configuration of time series with weekly granularity, weekly should be a value as follows: 31: 31days; 90: 90days; 180: 180days; 365: 365days.
 	Weekly *int32 `json:"weekly,omitempty"`
-	// Retention Configuration of wids data(only effective in local pro controller), widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days.
+	// Retention Configuration of wids data, widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days.
 	WidsData *int32 `json:"widsData,omitempty"`
 }
-
-type _ModifyHistoryRetentionOpenApiVO ModifyHistoryRetentionOpenApiVO
 
 // NewModifyHistoryRetentionOpenApiVO instantiates a new ModifyHistoryRetentionOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModifyHistoryRetentionOpenApiVO(clientsDataEnable bool) *ModifyHistoryRetentionOpenApiVO {
+func NewModifyHistoryRetentionOpenApiVO() *ModifyHistoryRetentionOpenApiVO {
 	this := ModifyHistoryRetentionOpenApiVO{}
-	this.ClientsDataEnable = clientsDataEnable
 	return &this
 }
 
@@ -231,28 +227,39 @@ func (o *ModifyHistoryRetentionOpenApiVO) SetClientRecognitionEnable(v bool) {
 	o.ClientRecognitionEnable = &v
 }
 
-// GetClientsDataEnable returns the ClientsDataEnable field value
+// GetClientsDataEnable returns the ClientsDataEnable field value if set, zero value otherwise.
+// Deprecated
 func (o *ModifyHistoryRetentionOpenApiVO) GetClientsDataEnable() bool {
-	if o == nil {
+	if o == nil || IsNil(o.ClientsDataEnable) {
 		var ret bool
 		return ret
 	}
-
-	return o.ClientsDataEnable
+	return *o.ClientsDataEnable
 }
 
-// GetClientsDataEnableOk returns a tuple with the ClientsDataEnable field value
+// GetClientsDataEnableOk returns a tuple with the ClientsDataEnable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ModifyHistoryRetentionOpenApiVO) GetClientsDataEnableOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientsDataEnable) {
 		return nil, false
 	}
-	return &o.ClientsDataEnable, true
+	return o.ClientsDataEnable, true
 }
 
-// SetClientsDataEnable sets field value
+// HasClientsDataEnable returns a boolean if a field has been set.
+func (o *ModifyHistoryRetentionOpenApiVO) HasClientsDataEnable() bool {
+	if o != nil && !IsNil(o.ClientsDataEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientsDataEnable gets a reference to the given bool and assigns it to the ClientsDataEnable field.
+// Deprecated
 func (o *ModifyHistoryRetentionOpenApiVO) SetClientsDataEnable(v bool) {
-	o.ClientsDataEnable = v
+	o.ClientsDataEnable = &v
 }
 
 // GetDaily returns the Daily field value if set, zero value otherwise.
@@ -536,7 +543,9 @@ func (o ModifyHistoryRetentionOpenApiVO) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.ClientRecognitionEnable) {
 		toSerialize["clientRecognitionEnable"] = o.ClientRecognitionEnable
 	}
-	toSerialize["clientsDataEnable"] = o.ClientsDataEnable
+	if !IsNil(o.ClientsDataEnable) {
+		toSerialize["clientsDataEnable"] = o.ClientsDataEnable
+	}
 	if !IsNil(o.Daily) {
 		toSerialize["daily"] = o.Daily
 	}
@@ -562,43 +571,6 @@ func (o ModifyHistoryRetentionOpenApiVO) ToMap() (map[string]interface{}, error)
 		toSerialize["widsData"] = o.WidsData
 	}
 	return toSerialize, nil
-}
-
-func (o *ModifyHistoryRetentionOpenApiVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"clientsDataEnable",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varModifyHistoryRetentionOpenApiVO := _ModifyHistoryRetentionOpenApiVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varModifyHistoryRetentionOpenApiVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ModifyHistoryRetentionOpenApiVO(varModifyHistoryRetentionOpenApiVO)
-
-	return err
 }
 
 type NullableModifyHistoryRetentionOpenApiVO struct {

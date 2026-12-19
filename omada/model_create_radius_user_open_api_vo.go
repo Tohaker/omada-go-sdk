@@ -37,6 +37,7 @@ type CreateRadiusUserOpenApiVO struct {
 	UpLimit *int64 `json:"upLimit,omitempty"`
 	// Build-in RADIUS profile user uplink rate limit, unit: Kbps. UpRateLimit should be within the range of 1-10485760
 	UpRateLimit *int64 `json:"upRateLimit,omitempty"`
+	// User name and password, required when parameter [type] is 0.
 	UserInfo *RadiusUserInfoOpenApiVO `json:"userInfo,omitempty"`
 	// VLAN ID. VlanId should be within the range of 1-4096
 	VlanId *int32 `json:"vlanId,omitempty"`

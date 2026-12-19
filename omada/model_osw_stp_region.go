@@ -17,7 +17,7 @@ import (
 // checks if the OswStpRegion type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpRegion{}
 
-// OswStpRegion Region
+// OswStpRegion struct for OswStpRegion
 type OswStpRegion struct {
 	// Name
 	Name *string `json:"name,omitempty"`

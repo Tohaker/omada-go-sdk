@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTime** | **int64** | The end timeStamp of the resolve site alert log, unit: MS. | 
+**EndTime** | **int64** | The end timeStamp of the resolve site alert log, unit: millisecond | 
 **FilterModule** | Pointer to **string** | The module of the resolve site alert log; It is required when [selectType] is &#39;all&#39;, filterModule should be a value as follows: &#39;System&#39; or &#39;Device&#39;. | [optional] 
 **Logs** | Pointer to **[]string** | Select the logs to resolve; Log ID list can be obtained from &#39;Get site alert log list&#39; interface. | [optional] 
 **SelectType** | **string** | Select type of logs. include: include selected logs, exclude: all but exclude selected logs, all: include all logs(Parameter [logs] need input &#39;[]&#39;). | 
-**StartTime** | **int64** | The start timeStamp of the resolve site alert log, unit: MS. | 
+**StartTime** | **int64** | The start timeStamp of the resolve site alert log, unit: millisecond | 
 
 ## Methods
 

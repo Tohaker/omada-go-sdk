@@ -21,11 +21,11 @@ var _ MappedNullable = &ModelUpgradeSiteReqInfo{}
 
 // ModelUpgradeSiteReqInfo struct for ModelUpgradeSiteReqInfo
 type ModelUpgradeSiteReqInfo struct {
-	// Start page number. Start from 1.
-	CurrentPage int32 `json:"currentPage"`
-	// Number of entries per page. It should be within the range of 1–100.
-	CurrentPageSize int32 `json:"currentPageSize"`
-	// Model base information list, include Model type information and currentVersion list
+	// Start page number. Start from 1. Defaults to 1.
+	CurrentPage *int32 `json:"currentPage,omitempty"`
+	// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+	CurrentPageSize *int32 `json:"currentPageSize,omitempty"`
+	// Model base information list, include Model type information and currentVersion list. Required.
 	Models []ModelBaseInfo `json:"models"`
 }
 
@@ -35,10 +35,12 @@ type _ModelUpgradeSiteReqInfo ModelUpgradeSiteReqInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelUpgradeSiteReqInfo(currentPage int32, currentPageSize int32, models []ModelBaseInfo) *ModelUpgradeSiteReqInfo {
+func NewModelUpgradeSiteReqInfo(models []ModelBaseInfo) *ModelUpgradeSiteReqInfo {
 	this := ModelUpgradeSiteReqInfo{}
-	this.CurrentPage = currentPage
-	this.CurrentPageSize = currentPageSize
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 20
+	this.CurrentPageSize = &currentPageSize
 	this.Models = models
 	return &this
 }
@@ -48,55 +50,75 @@ func NewModelUpgradeSiteReqInfo(currentPage int32, currentPageSize int32, models
 // but it doesn't guarantee that properties required by API are set
 func NewModelUpgradeSiteReqInfoWithDefaults() *ModelUpgradeSiteReqInfo {
 	this := ModelUpgradeSiteReqInfo{}
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 20
+	this.CurrentPageSize = &currentPageSize
 	return &this
 }
 
-// GetCurrentPage returns the CurrentPage field value
+// GetCurrentPage returns the CurrentPage field value if set, zero value otherwise.
 func (o *ModelUpgradeSiteReqInfo) GetCurrentPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPage) {
 		var ret int32
 		return ret
 	}
-
-	return o.CurrentPage
+	return *o.CurrentPage
 }
 
-// GetCurrentPageOk returns a tuple with the CurrentPage field value
+// GetCurrentPageOk returns a tuple with the CurrentPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ModelUpgradeSiteReqInfo) GetCurrentPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPage) {
 		return nil, false
 	}
-	return &o.CurrentPage, true
+	return o.CurrentPage, true
 }
 
-// SetCurrentPage sets field value
+// HasCurrentPage returns a boolean if a field has been set.
+func (o *ModelUpgradeSiteReqInfo) HasCurrentPage() bool {
+	if o != nil && !IsNil(o.CurrentPage) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentPage gets a reference to the given int32 and assigns it to the CurrentPage field.
 func (o *ModelUpgradeSiteReqInfo) SetCurrentPage(v int32) {
-	o.CurrentPage = v
+	o.CurrentPage = &v
 }
 
-// GetCurrentPageSize returns the CurrentPageSize field value
+// GetCurrentPageSize returns the CurrentPageSize field value if set, zero value otherwise.
 func (o *ModelUpgradeSiteReqInfo) GetCurrentPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.CurrentPageSize
+	return *o.CurrentPageSize
 }
 
-// GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field value
+// GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ModelUpgradeSiteReqInfo) GetCurrentPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPageSize) {
 		return nil, false
 	}
-	return &o.CurrentPageSize, true
+	return o.CurrentPageSize, true
 }
 
-// SetCurrentPageSize sets field value
+// HasCurrentPageSize returns a boolean if a field has been set.
+func (o *ModelUpgradeSiteReqInfo) HasCurrentPageSize() bool {
+	if o != nil && !IsNil(o.CurrentPageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentPageSize gets a reference to the given int32 and assigns it to the CurrentPageSize field.
 func (o *ModelUpgradeSiteReqInfo) SetCurrentPageSize(v int32) {
-	o.CurrentPageSize = v
+	o.CurrentPageSize = &v
 }
 
 // GetModels returns the Models field value
@@ -133,8 +155,12 @@ func (o ModelUpgradeSiteReqInfo) MarshalJSON() ([]byte, error) {
 
 func (o ModelUpgradeSiteReqInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["currentPage"] = o.CurrentPage
-	toSerialize["currentPageSize"] = o.CurrentPageSize
+	if !IsNil(o.CurrentPage) {
+		toSerialize["currentPage"] = o.CurrentPage
+	}
+	if !IsNil(o.CurrentPageSize) {
+		toSerialize["currentPageSize"] = o.CurrentPageSize
+	}
 	toSerialize["models"] = o.Models
 	return toSerialize, nil
 }
@@ -144,8 +170,6 @@ func (o *ModelUpgradeSiteReqInfo) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"currentPage",
-		"currentPageSize",
 		"models",
 	}
 

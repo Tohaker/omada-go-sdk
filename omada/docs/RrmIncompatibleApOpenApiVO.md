@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Ip** | Pointer to **string** | Device IP address. | [optional] 
 **Mac** | Pointer to **string** | Device MAC. | [optional] 
 **Model** | Pointer to **string** | Device model. | [optional] 
 **ModelVersion** | Pointer to **string** | Model version. | [optional] 
@@ -32,6 +33,31 @@ will change when the set of required properties is changed
 NewRrmIncompatibleApOpenApiVOWithDefaults instantiates a new RrmIncompatibleApOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetIp
+
+`func (o *RrmIncompatibleApOpenApiVO) GetIp() string`
+
+GetIp returns the Ip field if non-nil, zero value otherwise.
+
+### GetIpOk
+
+`func (o *RrmIncompatibleApOpenApiVO) GetIpOk() (*string, bool)`
+
+GetIpOk returns a tuple with the Ip field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIp
+
+`func (o *RrmIncompatibleApOpenApiVO) SetIp(v string)`
+
+SetIp sets Ip field to given value.
+
+### HasIp
+
+`func (o *RrmIncompatibleApOpenApiVO) HasIp() bool`
+
+HasIp returns a boolean if a field has been set.
 
 ### GetMac
 

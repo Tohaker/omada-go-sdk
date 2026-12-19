@@ -17,7 +17,7 @@ import (
 // checks if the LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode{}
 
-// LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode Lan network proto: SLAAC+Stateless DHCP mode or SLAAC+RDNSS mode
+// LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode struct for LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode
 type LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode struct {
 	// DHCP Name Server, should be a value as follows: 0: \"auto\"; 1: \"manual\"
 	Dnsv6 *int32 `json:"dnsv6,omitempty"`

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Accesses** | Pointer to [**[]AccessItem**](AccessItem.md) |  | [optional] 
+**Accesses** | Pointer to [**[]AccessItem**](AccessItem.md) | Access control entries allowed to send SMS commands. | [optional] 
 
 ## Methods
 

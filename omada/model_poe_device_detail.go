@@ -19,8 +19,6 @@ var _ MappedNullable = &PoeDeviceDetail{}
 
 // PoeDeviceDetail struct for PoeDeviceDetail
 type PoeDeviceDetail struct {
-	// Site ID
-	Site *string `json:"Site,omitempty"`
 	// Indicates whether it is a combined-gateway.
 	CombinedGateway *bool `json:"combinedGateway,omitempty"`
 	// Device firmware version.
@@ -35,11 +33,16 @@ type PoeDeviceDetail struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Device poe ports info.
 	PoePort *DevicePoePorts `json:"poePort,omitempty"`
+	// Site ID
+	Site *string `json:"site,omitempty"`
 	// Device SN code.
 	Sn *string `json:"sn,omitempty"`
 	// Device status.
 	Status *int32 `json:"status,omitempty"`
+	// Whether the device supports PoE schedule. true: supported; false: not supported.
+	SupportSchedule *bool `json:"supportSchedule,omitempty"`
 	// Device type. \"gateway\", \"switch\"
 	Type *string `json:"type,omitempty"`
 }
@@ -59,38 +62,6 @@ func NewPoeDeviceDetail() *PoeDeviceDetail {
 func NewPoeDeviceDetailWithDefaults() *PoeDeviceDetail {
 	this := PoeDeviceDetail{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *PoeDeviceDetail) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PoeDeviceDetail) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *PoeDeviceDetail) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *PoeDeviceDetail) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetCombinedGateway returns the CombinedGateway field value if set, zero value otherwise.
@@ -349,6 +320,38 @@ func (o *PoeDeviceDetail) SetPoePort(v DevicePoePorts) {
 	o.PoePort = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *PoeDeviceDetail) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PoeDeviceDetail) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *PoeDeviceDetail) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *PoeDeviceDetail) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetSn returns the Sn field value if set, zero value otherwise.
 func (o *PoeDeviceDetail) GetSn() string {
 	if o == nil || IsNil(o.Sn) {
@@ -413,6 +416,38 @@ func (o *PoeDeviceDetail) SetStatus(v int32) {
 	o.Status = &v
 }
 
+// GetSupportSchedule returns the SupportSchedule field value if set, zero value otherwise.
+func (o *PoeDeviceDetail) GetSupportSchedule() bool {
+	if o == nil || IsNil(o.SupportSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportSchedule
+}
+
+// GetSupportScheduleOk returns a tuple with the SupportSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PoeDeviceDetail) GetSupportScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportSchedule) {
+		return nil, false
+	}
+	return o.SupportSchedule, true
+}
+
+// HasSupportSchedule returns a boolean if a field has been set.
+func (o *PoeDeviceDetail) HasSupportSchedule() bool {
+	if o != nil && !IsNil(o.SupportSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportSchedule gets a reference to the given bool and assigns it to the SupportSchedule field.
+func (o *PoeDeviceDetail) SetSupportSchedule(v bool) {
+	o.SupportSchedule = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *PoeDeviceDetail) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -455,9 +490,6 @@ func (o PoeDeviceDetail) MarshalJSON() ([]byte, error) {
 
 func (o PoeDeviceDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.CombinedGateway) {
 		toSerialize["combinedGateway"] = o.CombinedGateway
 	}
@@ -482,11 +514,17 @@ func (o PoeDeviceDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PoePort) {
 		toSerialize["poePort"] = o.PoePort
 	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
+	}
 	if !IsNil(o.Sn) {
 		toSerialize["sn"] = o.Sn
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.SupportSchedule) {
+		toSerialize["supportSchedule"] = o.SupportSchedule
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

@@ -17,7 +17,7 @@ import (
 // checks if the ClientStatisticalDataDetail type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientStatisticalDataDetail{}
 
-// ClientStatisticalDataDetail Client Statistical Data Detail list.
+// ClientStatisticalDataDetail struct for ClientStatisticalDataDetail
 type ClientStatisticalDataDetail struct {
 	// Downstream traffic (Byte).
 	Down *int64 `json:"down,omitempty"`

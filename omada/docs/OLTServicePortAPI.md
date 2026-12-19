@@ -1,11 +1,13 @@
 # OLTServicePortAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddServicePort**](OLTServicePortAPI.md#addserviceport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/add | Create new service port
+[**BatchDeleteServicePorts**](OLTServicePortAPI.md#batchdeleteserviceports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/batch-delete | Batch delete existing service port
 [**ClearStatisticInfo**](OLTServicePortAPI.md#clearstatisticinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistics/clear | Batch delete existing statistic info
+[**CreateServicePorts**](OLTServicePortAPI.md#createserviceports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports | Create new service port
 [**DeleteServicePort**](OLTServicePortAPI.md#deleteserviceport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-ports/delete | Batch delete existing service port
 [**EditAutoRefreshConfig**](OLTServicePortAPI.md#editautorefreshconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/service-port/statistic/configs/edit | Modify an existing auto refresh config
 [**EditAutoServicePort**](OLTServicePortAPI.md#editautoserviceport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/auto-service-ports/edit | Batch modify auto service port
@@ -99,6 +101,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchDeleteServicePorts
+
+> OperationResponseDeviceResponseBodyVoid BatchDeleteServicePorts(ctx, omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
+
+Batch delete existing service port
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	intIdListRequest := *openapiclient.NewIntIdListRequest([]int32{int32(123)}) // IntIdListRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTServicePortAPI.BatchDeleteServicePorts(context.Background(), omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.BatchDeleteServicePorts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteServicePorts`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTServicePortAPI.BatchDeleteServicePorts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteServicePortsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **intIdListRequest** | [**IntIdListRequest**](IntIdListRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ClearStatisticInfo
 
 > OperationResponseDeviceResponseBodyVoid ClearStatisticInfo(ctx, omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
@@ -158,6 +238,84 @@ Name | Type | Description  | Notes
 
 
  **intIdListRequest** | [**IntIdListRequest**](IntIdListRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateServicePorts
+
+> OperationResponseDeviceResponseBodyVoid CreateServicePorts(ctx, omadacId, siteId, deviceMac).ServicePortAddDTO(servicePortAddDTO).Execute()
+
+Create new service port
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	servicePortAddDTO := *openapiclient.NewServicePortAddDTO("AdminStatus_example", false, "OnuId_example", "StatisticPerformance_example") // ServicePortAddDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTServicePortAPI.CreateServicePorts(context.Background(), omadacId, siteId, deviceMac).ServicePortAddDTO(servicePortAddDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.CreateServicePorts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateServicePorts`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTServicePortAPI.CreateServicePorts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateServicePortsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **servicePortAddDTO** | [**ServicePortAddDTO**](ServicePortAddDTO.md) |  | 
 
 ### Return type
 
@@ -567,7 +725,7 @@ Name | Type | Description  | Notes
 
 ## GetAutoServicePortConfigPage
 
-> OperationResponsePageResponseAutoServicePortVO GetAutoServicePortConfigPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseAutoServicePortVO GetAutoServicePortConfigPage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get auto service port config page
 
@@ -589,11 +747,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewAutoServicePortQueryDTO() // AutoServicePortQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetAutoServicePortConfigPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetAutoServicePortConfigPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetAutoServicePortConfigPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -623,7 +780,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**AutoServicePortQueryDTO**](AutoServicePortQueryDTO.md) |  | 
 
 ### Return type
 
@@ -645,7 +801,7 @@ Name | Type | Description  | Notes
 
 ## GetAutoServicePortList
 
-> OperationResponseListAutoServicePortVO GetAutoServicePortList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListAutoServicePortVO GetAutoServicePortList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get auto service port list
 
@@ -667,11 +823,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewAutoServicePortQueryDTO() // AutoServicePortQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetAutoServicePortList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetAutoServicePortList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetAutoServicePortList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -701,7 +856,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**AutoServicePortQueryDTO**](AutoServicePortQueryDTO.md) |  | 
 
 ### Return type
 
@@ -723,7 +877,7 @@ Name | Type | Description  | Notes
 
 ## GetServicePortList
 
-> OperationResponseListServicePortVO GetServicePortList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListServicePortVO GetServicePortList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get service port list
 
@@ -745,11 +899,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewServicePortQueryDTO() // ServicePortQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetServicePortList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetServicePortList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetServicePortList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -779,7 +932,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**ServicePortQueryDTO**](ServicePortQueryDTO.md) |  | 
 
 ### Return type
 
@@ -801,7 +953,7 @@ Name | Type | Description  | Notes
 
 ## GetServicePortPage
 
-> OperationResponsePageResponseServicePortVO GetServicePortPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseServicePortVO GetServicePortPage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get service port page
 
@@ -823,11 +975,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewServicePortQueryDTO() // ServicePortQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetServicePortPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetServicePortPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetServicePortPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -857,7 +1008,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**ServicePortQueryDTO**](ServicePortQueryDTO.md) |  | 
 
 ### Return type
 
@@ -879,7 +1029,7 @@ Name | Type | Description  | Notes
 
 ## GetStatisticInfoDetail
 
-> OperationResponseStatisticInfoDetailDTO GetStatisticInfoDetail(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseStatisticInfoDetailDTO GetStatisticInfoDetail(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get statistic info detail
 
@@ -901,11 +1051,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewStatisticInfoDetailQueryDTO(int32(123)) // StatisticInfoDetailQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoDetail(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoDetail(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetStatisticInfoDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -935,7 +1084,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**StatisticInfoDetailQueryDTO**](StatisticInfoDetailQueryDTO.md) |  | 
 
 ### Return type
 
@@ -957,7 +1105,7 @@ Name | Type | Description  | Notes
 
 ## GetStatisticInfoList
 
-> OperationResponseListStatisticInfoDTO GetStatisticInfoList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListStatisticInfoDTO GetStatisticInfoList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get statistic info list
 
@@ -979,11 +1127,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewStatisticInfoQueryDTO() // StatisticInfoQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetStatisticInfoList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1013,7 +1160,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**StatisticInfoQueryDTO**](StatisticInfoQueryDTO.md) |  | 
 
 ### Return type
 
@@ -1035,7 +1181,7 @@ Name | Type | Description  | Notes
 
 ## GetStatisticInfoPage
 
-> OperationResponsePageResponseStatisticInfoDTO GetStatisticInfoPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseStatisticInfoDTO GetStatisticInfoPage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get statistic info page
 
@@ -1057,11 +1203,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewStatisticInfoQueryDTO() // StatisticInfoQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServicePortAPI.GetStatisticInfoPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServicePortAPI.GetStatisticInfoPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1091,7 +1236,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**StatisticInfoQueryDTO**](StatisticInfoQueryDTO.md) |  | 
 
 ### Return type
 

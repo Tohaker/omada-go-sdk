@@ -19,18 +19,19 @@ import (
 // checks if the GatewayPortConfig type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewayPortConfig{}
 
-// GatewayPortConfig gateway port config entity
+// GatewayPortConfig struct for GatewayPortConfig
 type GatewayPortConfig struct {
+	// DSL port configurations.
 	DslSettings *DslSettings `json:"dslSettings,omitempty"`
-	// Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full
+	// Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
 	// Enable flow control or not.(When the port supports flow control.)
 	FlowControl *bool `json:"flowControl,omitempty"`
-	// Port link speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G
+	// Port link speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 	// Port enabled mirror or not
 	MirrorEnable *bool `json:"mirrorEnable,omitempty"`
-	// Port mirror mode should be a value as follows: 0: ingress; 1: egress; 2: ingress and egress
+	// Port mirror mode should be a value as follows: 0: ingress; 1: egress; 2: ingress and egress.
 	MirrorMode *int32 `json:"mirrorMode,omitempty"`
 	// Mirrored Ports Set
 	MirroredPorts []int32 `json:"mirroredPorts,omitempty"`
@@ -38,7 +39,7 @@ type GatewayPortConfig struct {
 	Port int32 `json:"port"`
 	// Pvid(only for lan port.)
 	Pvid *int32 `json:"pvid,omitempty"`
-	// Enable port or not, status should be a value as follows: 0: disable; 1: enable.(When the port supports status.)
+	// Enable port or not, status should be a value as follows: 0: disable; 1: enable (when the port supports status).
 	Status *int32 `json:"status,omitempty"`
 }
 

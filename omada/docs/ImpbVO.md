@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | id | [optional] 
 **Ip** | Pointer to **string** | ip | [optional] 
 **Mac** | Pointer to **string** | mac | [optional] 
-**Port** | Pointer to [**PortVO**](PortVO.md) |  | [optional] 
+**Port** | Pointer to [**PortVO**](PortVO.md) | port | [optional] 
 **Vlan** | Pointer to **int32** | vlan | [optional] 
 
 ## Methods

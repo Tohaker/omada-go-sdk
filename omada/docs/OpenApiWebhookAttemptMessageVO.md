@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttemptTime** | Pointer to **int64** | Webhook Attempt Push Time, Unit (ms) | [optional] 
+**AttemptTime** | Pointer to **int64** | Webhook Attempt Push Time. unit: millisecond | [optional] 
 **MessageCode** | Pointer to **int32** | Http Message Code of Webhook Attempt Push | [optional] 
 **Status** | Pointer to **int32** | Webhook Attempt Push Status: 0/1 (Success/Failed) | [optional] 
 

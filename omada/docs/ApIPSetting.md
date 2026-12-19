@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DhcpIpSetting** | Pointer to [**DhcpIpSettingEntity**](DhcpIpSettingEntity.md) |  | [optional] 
-**Mode** | **string** | Mode should be a value as follows: Static; DHCP | 
-**StaticIpSetting** | Pointer to [**StaticIpSettingEntity**](StaticIpSettingEntity.md) |  | [optional] 
+**DhcpIpSetting** | Pointer to [**DhcpIpSettingEntity**](DhcpIpSettingEntity.md) | DHCP IP setting | [optional] 
+**Mode** | **string** | Mode should be a value as follows: static; dhcp | 
+**StaticIpSetting** | Pointer to [**StaticIpSettingEntity**](StaticIpSettingEntity.md) | Static IP setting | [optional] 
 
 ## Methods
 

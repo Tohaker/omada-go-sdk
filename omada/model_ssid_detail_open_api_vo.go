@@ -25,59 +25,76 @@ type SsidDetailOpenApiVO struct {
 	AutoWanAccess *bool `json:"autoWanAccess,omitempty"`
 	// SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.)
 	Band *int32 `json:"band,omitempty"`
+	// SSID Band Steer config.
+	BandSteer *BandSteerOpenApiVO `json:"bandSteer,omitempty"`
 	// SSID broadcast config status. True: enable, false: disable.
 	Broadcast *bool `json:"broadcast,omitempty"`
-	// description = select all devices or not. 0 means select all devices, 1 means not select all devices.
+	// Whether to select all devices. 0 means select all devices; 1 means not select all devices.
 	ChooseDevices *int32 `json:"chooseDevices,omitempty"`
+	// Client Rate Limit config.
 	ClientRateLimit *RateLimitSettingOpenApiVO `json:"clientRateLimit,omitempty"`
 	// SSID device type, identify which devices this SSID will take effect. The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled.
 	DeviceType *int32 `json:"deviceType,omitempty"`
+	// SSID DHCP Option 82 config.
 	DhcpOption82 *SsidDhcpOptionOpenApiVO `json:"dhcpOption82,omitempty"`
 	// SSID 802.11r config status. True: enable, false: disable.
 	Enable11r *bool `json:"enable11r,omitempty"`
 	// SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable].
 	EnhancedIotConnectivity *bool `json:"enhancedIotConnectivity,omitempty"`
+	// WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
 	EntSetting *SsidEnterpriseSettingOpenApiVO `json:"entSetting,omitempty"`
 	// SSID guest network config status. True: enable, false: disable.
 	GuestNetEnable *bool `json:"guestNetEnable,omitempty"`
-	// If this field is true, the SSID password will be hidden.
+	// SSID password visibility. true: hidden; false: visible.
 	HidePwd *bool `json:"hidePwd,omitempty"`
+	// Hotspot 2.0 is a WFA (Wi-Fi Alliance) technical specification based on IEEE 802.11u protocol.<br />It provides a simplified mechanism for wireless clients to discover and connect to suitable networks and switch seamlessly between mobile networks and wireless networks.
 	HotspotV2Setting *HotspotV2SettingOpenApiVO `json:"hotspotV2Setting,omitempty"`
 	// SSID ID
 	Id *string `json:"id,omitempty"`
+	// SSID Load Balance config.
+	LoadBalance *LoadBalanceOpenApiVO `json:"loadBalance,omitempty"`
+	// SSID MAC Filter config.
 	MacFilter *SsidMacFilterOpenApiVO `json:"macFilter,omitempty"`
 	// SSID MLO config status. True: enable, false: disable.
 	MloEnable *bool `json:"mloEnable,omitempty"`
+	// SSID Multicast/Broadcast Management config.
 	MultiCast *SsidMultiCastOpenApiVO `json:"multiCast,omitempty"`
 	// SSID name. It should contain 1 to 32 UTF-8 characters.
 	Name *string `json:"name,omitempty"`
-	// Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G.
+	// Whether Opportunistic Wireless Encryption is enabled. true: enabled; false: disabled. Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G.
 	OweEnable *bool `json:"oweEnable,omitempty"`
 	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable.
 	PmfMode *int32 `json:"pmfMode,omitempty"`
+	// PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PpskSetting *SsidPpskSettingOpenApiVO `json:"ppskSetting,omitempty"`
 	// SSID prohibitWifiShare config status. True: enable, false: disable.
 	ProhibitWifiShare *bool `json:"prohibitWifiShare,omitempty"`
+	// WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PskSetting *SsidPskSettingOpenApiVO `json:"pskSetting,omitempty"`
+	// SSID 802.11 Rate Control config.
 	RateControl *SsidRateControlOpenApiVO `json:"rateControl,omitempty"`
 	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS.
 	Security *int32 `json:"security,omitempty"`
-	SsidDhcpOption *BandSteerOpenApiVO `json:"ssidDhcpOption,omitempty"`
+	// SSID show on screen. True: enable, false: disable. Only SSIDs configured with either WPAP or NONE authentication support enabling this setting, and the maximum number of SSIDs allowed to enable this configuration within a single site is 8.
+	ShowOnScreen *bool `json:"showOnScreen,omitempty"`
 	// SSID enable status. True: enable, false: disable.
 	SsidEnable *bool `json:"ssidEnable,omitempty"`
 	// SSID ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	// Deprecated
 	SsidId *string `json:"ssidId,omitempty"`
+	// SSID Rate Limit config.
 	SsidRateLimit *RateLimitSettingOpenApiVO `json:"ssidRateLimit,omitempty"`
 	// SSID VLAN config status. True: enable, false: disable.
 	VlanEnable *bool `json:"vlanEnable,omitempty"`
 	// SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094.
 	VlanId *int32 `json:"vlanId,omitempty"`
+	// SSID VLAN configuration.
 	VlanSetting *SsidVlanSettingOpenApiVO `json:"vlanSetting,omitempty"`
 	// SSID Wifi Calling config status. True: enable, false: disable.
 	WifiCallingEnable *bool `json:"wifiCallingEnable,omitempty"`
 	// The ID of the Wi-Fi calling profile bound to the SSID. When parameter [wifiCallingEnable] is true, it should not be null.
 	WifiCallingId *string `json:"wifiCallingId,omitempty"`
+	// SSID WLAN schedule config.
 	WlanSchedule *SsidWlanScheduleOpenApiVO `json:"wlanSchedule,omitempty"`
 }
 
@@ -192,6 +209,38 @@ func (o *SsidDetailOpenApiVO) HasBand() bool {
 // SetBand gets a reference to the given int32 and assigns it to the Band field.
 func (o *SsidDetailOpenApiVO) SetBand(v int32) {
 	o.Band = &v
+}
+
+// GetBandSteer returns the BandSteer field value if set, zero value otherwise.
+func (o *SsidDetailOpenApiVO) GetBandSteer() BandSteerOpenApiVO {
+	if o == nil || IsNil(o.BandSteer) {
+		var ret BandSteerOpenApiVO
+		return ret
+	}
+	return *o.BandSteer
+}
+
+// GetBandSteerOk returns a tuple with the BandSteer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidDetailOpenApiVO) GetBandSteerOk() (*BandSteerOpenApiVO, bool) {
+	if o == nil || IsNil(o.BandSteer) {
+		return nil, false
+	}
+	return o.BandSteer, true
+}
+
+// HasBandSteer returns a boolean if a field has been set.
+func (o *SsidDetailOpenApiVO) HasBandSteer() bool {
+	if o != nil && !IsNil(o.BandSteer) {
+		return true
+	}
+
+	return false
+}
+
+// SetBandSteer gets a reference to the given BandSteerOpenApiVO and assigns it to the BandSteer field.
+func (o *SsidDetailOpenApiVO) SetBandSteer(v BandSteerOpenApiVO) {
+	o.BandSteer = &v
 }
 
 // GetBroadcast returns the Broadcast field value if set, zero value otherwise.
@@ -578,6 +627,38 @@ func (o *SsidDetailOpenApiVO) SetId(v string) {
 	o.Id = &v
 }
 
+// GetLoadBalance returns the LoadBalance field value if set, zero value otherwise.
+func (o *SsidDetailOpenApiVO) GetLoadBalance() LoadBalanceOpenApiVO {
+	if o == nil || IsNil(o.LoadBalance) {
+		var ret LoadBalanceOpenApiVO
+		return ret
+	}
+	return *o.LoadBalance
+}
+
+// GetLoadBalanceOk returns a tuple with the LoadBalance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidDetailOpenApiVO) GetLoadBalanceOk() (*LoadBalanceOpenApiVO, bool) {
+	if o == nil || IsNil(o.LoadBalance) {
+		return nil, false
+	}
+	return o.LoadBalance, true
+}
+
+// HasLoadBalance returns a boolean if a field has been set.
+func (o *SsidDetailOpenApiVO) HasLoadBalance() bool {
+	if o != nil && !IsNil(o.LoadBalance) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoadBalance gets a reference to the given LoadBalanceOpenApiVO and assigns it to the LoadBalance field.
+func (o *SsidDetailOpenApiVO) SetLoadBalance(v LoadBalanceOpenApiVO) {
+	o.LoadBalance = &v
+}
+
 // GetMacFilter returns the MacFilter field value if set, zero value otherwise.
 func (o *SsidDetailOpenApiVO) GetMacFilter() SsidMacFilterOpenApiVO {
 	if o == nil || IsNil(o.MacFilter) {
@@ -930,36 +1011,36 @@ func (o *SsidDetailOpenApiVO) SetSecurity(v int32) {
 	o.Security = &v
 }
 
-// GetSsidDhcpOption returns the SsidDhcpOption field value if set, zero value otherwise.
-func (o *SsidDetailOpenApiVO) GetSsidDhcpOption() BandSteerOpenApiVO {
-	if o == nil || IsNil(o.SsidDhcpOption) {
-		var ret BandSteerOpenApiVO
+// GetShowOnScreen returns the ShowOnScreen field value if set, zero value otherwise.
+func (o *SsidDetailOpenApiVO) GetShowOnScreen() bool {
+	if o == nil || IsNil(o.ShowOnScreen) {
+		var ret bool
 		return ret
 	}
-	return *o.SsidDhcpOption
+	return *o.ShowOnScreen
 }
 
-// GetSsidDhcpOptionOk returns a tuple with the SsidDhcpOption field value if set, nil otherwise
+// GetShowOnScreenOk returns a tuple with the ShowOnScreen field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SsidDetailOpenApiVO) GetSsidDhcpOptionOk() (*BandSteerOpenApiVO, bool) {
-	if o == nil || IsNil(o.SsidDhcpOption) {
+func (o *SsidDetailOpenApiVO) GetShowOnScreenOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShowOnScreen) {
 		return nil, false
 	}
-	return o.SsidDhcpOption, true
+	return o.ShowOnScreen, true
 }
 
-// HasSsidDhcpOption returns a boolean if a field has been set.
-func (o *SsidDetailOpenApiVO) HasSsidDhcpOption() bool {
-	if o != nil && !IsNil(o.SsidDhcpOption) {
+// HasShowOnScreen returns a boolean if a field has been set.
+func (o *SsidDetailOpenApiVO) HasShowOnScreen() bool {
+	if o != nil && !IsNil(o.ShowOnScreen) {
 		return true
 	}
 
 	return false
 }
 
-// SetSsidDhcpOption gets a reference to the given BandSteerOpenApiVO and assigns it to the SsidDhcpOption field.
-func (o *SsidDetailOpenApiVO) SetSsidDhcpOption(v BandSteerOpenApiVO) {
-	o.SsidDhcpOption = &v
+// SetShowOnScreen gets a reference to the given bool and assigns it to the ShowOnScreen field.
+func (o *SsidDetailOpenApiVO) SetShowOnScreen(v bool) {
+	o.ShowOnScreen = &v
 }
 
 // GetSsidEnable returns the SsidEnable field value if set, zero value otherwise.
@@ -1272,6 +1353,9 @@ func (o SsidDetailOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Band) {
 		toSerialize["band"] = o.Band
 	}
+	if !IsNil(o.BandSteer) {
+		toSerialize["bandSteer"] = o.BandSteer
+	}
 	if !IsNil(o.Broadcast) {
 		toSerialize["broadcast"] = o.Broadcast
 	}
@@ -1308,6 +1392,9 @@ func (o SsidDetailOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
+	if !IsNil(o.LoadBalance) {
+		toSerialize["loadBalance"] = o.LoadBalance
+	}
 	if !IsNil(o.MacFilter) {
 		toSerialize["macFilter"] = o.MacFilter
 	}
@@ -1341,8 +1428,8 @@ func (o SsidDetailOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Security) {
 		toSerialize["security"] = o.Security
 	}
-	if !IsNil(o.SsidDhcpOption) {
-		toSerialize["ssidDhcpOption"] = o.SsidDhcpOption
+	if !IsNil(o.ShowOnScreen) {
+		toSerialize["showOnScreen"] = o.ShowOnScreen
 	}
 	if !IsNil(o.SsidEnable) {
 		toSerialize["ssidEnable"] = o.SsidEnable

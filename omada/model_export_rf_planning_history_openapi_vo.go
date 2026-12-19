@@ -23,12 +23,12 @@ var _ MappedNullable = &ExportRFPlanningHistoryOpenapiVO{}
 type ExportRFPlanningHistoryOpenapiVO struct {
 	// End time of history to export (millisecond timestamp)
 	End *int64 `json:"end,omitempty"`
+	// Filter mode should be a value as follows: 1: rfPlanningHistory mode is manual; 2:rfPlanningHistory mode is adaptive
+	FilterMode *int32 `json:"filterMode,omitempty"`
 	// Export file format, should be a value as follows: 0: csv, 1: xlsx
-	ExportFormat int32 `json:"export_format"`
-	// filtermode should be a value as follows: 1: rfPlanningHistory mode is manual; 2:rfPlanningHistory mode is adaptive
-	FilterMode *int32 `json:"filter_mode,omitempty"`
+	Format int32 `json:"format"`
 	// RfPlanningHistoryId list
-	HistoryIds []string `json:"history_ids,omitempty"`
+	Ids []string `json:"ids,omitempty"`
 	// Start time of history to export (millisecond timestamp)
 	Start *int64 `json:"start,omitempty"`
 	// Export policy, type should be a value as follows:, all: export all history, include: export history in ids, exclude: exclude history in ids.
@@ -41,9 +41,9 @@ type _ExportRFPlanningHistoryOpenapiVO ExportRFPlanningHistoryOpenapiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExportRFPlanningHistoryOpenapiVO(exportFormat int32) *ExportRFPlanningHistoryOpenapiVO {
+func NewExportRFPlanningHistoryOpenapiVO(format int32) *ExportRFPlanningHistoryOpenapiVO {
 	this := ExportRFPlanningHistoryOpenapiVO{}
-	this.ExportFormat = exportFormat
+	this.Format = format
 	return &this
 }
 
@@ -87,30 +87,6 @@ func (o *ExportRFPlanningHistoryOpenapiVO) SetEnd(v int64) {
 	o.End = &v
 }
 
-// GetExportFormat returns the ExportFormat field value
-func (o *ExportRFPlanningHistoryOpenapiVO) GetExportFormat() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.ExportFormat
-}
-
-// GetExportFormatOk returns a tuple with the ExportFormat field value
-// and a boolean to check if the value has been set.
-func (o *ExportRFPlanningHistoryOpenapiVO) GetExportFormatOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.ExportFormat, true
-}
-
-// SetExportFormat sets field value
-func (o *ExportRFPlanningHistoryOpenapiVO) SetExportFormat(v int32) {
-	o.ExportFormat = v
-}
-
 // GetFilterMode returns the FilterMode field value if set, zero value otherwise.
 func (o *ExportRFPlanningHistoryOpenapiVO) GetFilterMode() int32 {
 	if o == nil || IsNil(o.FilterMode) {
@@ -143,36 +119,60 @@ func (o *ExportRFPlanningHistoryOpenapiVO) SetFilterMode(v int32) {
 	o.FilterMode = &v
 }
 
-// GetHistoryIds returns the HistoryIds field value if set, zero value otherwise.
-func (o *ExportRFPlanningHistoryOpenapiVO) GetHistoryIds() []string {
-	if o == nil || IsNil(o.HistoryIds) {
+// GetFormat returns the Format field value
+func (o *ExportRFPlanningHistoryOpenapiVO) GetFormat() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Format
+}
+
+// GetFormatOk returns a tuple with the Format field value
+// and a boolean to check if the value has been set.
+func (o *ExportRFPlanningHistoryOpenapiVO) GetFormatOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Format, true
+}
+
+// SetFormat sets field value
+func (o *ExportRFPlanningHistoryOpenapiVO) SetFormat(v int32) {
+	o.Format = v
+}
+
+// GetIds returns the Ids field value if set, zero value otherwise.
+func (o *ExportRFPlanningHistoryOpenapiVO) GetIds() []string {
+	if o == nil || IsNil(o.Ids) {
 		var ret []string
 		return ret
 	}
-	return o.HistoryIds
+	return o.Ids
 }
 
-// GetHistoryIdsOk returns a tuple with the HistoryIds field value if set, nil otherwise
+// GetIdsOk returns a tuple with the Ids field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ExportRFPlanningHistoryOpenapiVO) GetHistoryIdsOk() ([]string, bool) {
-	if o == nil || IsNil(o.HistoryIds) {
+func (o *ExportRFPlanningHistoryOpenapiVO) GetIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ids) {
 		return nil, false
 	}
-	return o.HistoryIds, true
+	return o.Ids, true
 }
 
-// HasHistoryIds returns a boolean if a field has been set.
-func (o *ExportRFPlanningHistoryOpenapiVO) HasHistoryIds() bool {
-	if o != nil && !IsNil(o.HistoryIds) {
+// HasIds returns a boolean if a field has been set.
+func (o *ExportRFPlanningHistoryOpenapiVO) HasIds() bool {
+	if o != nil && !IsNil(o.Ids) {
 		return true
 	}
 
 	return false
 }
 
-// SetHistoryIds gets a reference to the given []string and assigns it to the HistoryIds field.
-func (o *ExportRFPlanningHistoryOpenapiVO) SetHistoryIds(v []string) {
-	o.HistoryIds = v
+// SetIds gets a reference to the given []string and assigns it to the Ids field.
+func (o *ExportRFPlanningHistoryOpenapiVO) SetIds(v []string) {
+	o.Ids = v
 }
 
 // GetStart returns the Start field value if set, zero value otherwise.
@@ -252,12 +252,12 @@ func (o ExportRFPlanningHistoryOpenapiVO) ToMap() (map[string]interface{}, error
 	if !IsNil(o.End) {
 		toSerialize["end"] = o.End
 	}
-	toSerialize["export_format"] = o.ExportFormat
 	if !IsNil(o.FilterMode) {
-		toSerialize["filter_mode"] = o.FilterMode
+		toSerialize["filterMode"] = o.FilterMode
 	}
-	if !IsNil(o.HistoryIds) {
-		toSerialize["history_ids"] = o.HistoryIds
+	toSerialize["format"] = o.Format
+	if !IsNil(o.Ids) {
+		toSerialize["ids"] = o.Ids
 	}
 	if !IsNil(o.Start) {
 		toSerialize["start"] = o.Start
@@ -273,7 +273,7 @@ func (o *ExportRFPlanningHistoryOpenapiVO) UnmarshalJSON(data []byte) (err error
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"export_format",
+		"format",
 	}
 
 	allProperties := make(map[string]interface{})

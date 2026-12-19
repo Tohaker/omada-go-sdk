@@ -19,18 +19,45 @@ var _ MappedNullable = &OsgDownLinkVO{}
 
 // OsgDownLinkVO struct for OsgDownLinkVO
 type OsgDownLinkVO struct {
+	// Whether VIGI device data is sourced from the database.
+	DataFromDb *bool `json:"dataFromDb,omitempty"`
+	// VIGI device identifier.
+	DeviceId *int64 `json:"deviceId,omitempty"`
+	// Downlink device display name.
 	DeviceName *string `json:"deviceName,omitempty"`
+	// Downlink device role. 0: topology, 1: client.
+	DeviceRole *int32 `json:"deviceRole,omitempty"`
+	// Real-time total downstream traffic.
+	DownBytes *int64 `json:"downBytes,omitempty"`
+	// Downlink port duplex mode.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Downlink device IP address.
 	Ip *string `json:"ip,omitempty"`
+	// Downlink device IPv6 addresses.
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Downlink device MAC address.
 	Mac *string `json:"mac,omitempty"`
+	// Downlink device model.
 	Model *string `json:"model,omitempty"`
+	// Downlink device model version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// Downlink device name.
 	Name *string `json:"name,omitempty"`
+	// Port Id.
 	Port *int32 `json:"port,omitempty"`
+	// Rssi.
+	Rssi *int32 `json:"rssi,omitempty"`
+	// Downlink port speed.
 	Speed *int32 `json:"speed,omitempty"`
+	// Stack identifier.
 	StackId *string `json:"stackId,omitempty"`
+	// Stack name.
 	StackName *string `json:"stackName,omitempty"`
+	// Downlink device type.
 	Type *string `json:"type,omitempty"`
+	// Real-time total upstream traffic.
+	UpBytes *int64 `json:"upBytes,omitempty"`
+	// Whether the downlink AP is wireless.
 	Wireless *bool `json:"wireless,omitempty"`
 }
 
@@ -49,6 +76,70 @@ func NewOsgDownLinkVO() *OsgDownLinkVO {
 func NewOsgDownLinkVOWithDefaults() *OsgDownLinkVO {
 	this := OsgDownLinkVO{}
 	return &this
+}
+
+// GetDataFromDb returns the DataFromDb field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetDataFromDb() bool {
+	if o == nil || IsNil(o.DataFromDb) {
+		var ret bool
+		return ret
+	}
+	return *o.DataFromDb
+}
+
+// GetDataFromDbOk returns a tuple with the DataFromDb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetDataFromDbOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataFromDb) {
+		return nil, false
+	}
+	return o.DataFromDb, true
+}
+
+// HasDataFromDb returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasDataFromDb() bool {
+	if o != nil && !IsNil(o.DataFromDb) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataFromDb gets a reference to the given bool and assigns it to the DataFromDb field.
+func (o *OsgDownLinkVO) SetDataFromDb(v bool) {
+	o.DataFromDb = &v
+}
+
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetDeviceId() int64 {
+	if o == nil || IsNil(o.DeviceId) {
+		var ret int64
+		return ret
+	}
+	return *o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetDeviceIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeviceId) {
+		return nil, false
+	}
+	return o.DeviceId, true
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasDeviceId() bool {
+	if o != nil && !IsNil(o.DeviceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given int64 and assigns it to the DeviceId field.
+func (o *OsgDownLinkVO) SetDeviceId(v int64) {
+	o.DeviceId = &v
 }
 
 // GetDeviceName returns the DeviceName field value if set, zero value otherwise.
@@ -81,6 +172,70 @@ func (o *OsgDownLinkVO) HasDeviceName() bool {
 // SetDeviceName gets a reference to the given string and assigns it to the DeviceName field.
 func (o *OsgDownLinkVO) SetDeviceName(v string) {
 	o.DeviceName = &v
+}
+
+// GetDeviceRole returns the DeviceRole field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetDeviceRole() int32 {
+	if o == nil || IsNil(o.DeviceRole) {
+		var ret int32
+		return ret
+	}
+	return *o.DeviceRole
+}
+
+// GetDeviceRoleOk returns a tuple with the DeviceRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetDeviceRoleOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceRole) {
+		return nil, false
+	}
+	return o.DeviceRole, true
+}
+
+// HasDeviceRole returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasDeviceRole() bool {
+	if o != nil && !IsNil(o.DeviceRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceRole gets a reference to the given int32 and assigns it to the DeviceRole field.
+func (o *OsgDownLinkVO) SetDeviceRole(v int32) {
+	o.DeviceRole = &v
+}
+
+// GetDownBytes returns the DownBytes field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetDownBytes() int64 {
+	if o == nil || IsNil(o.DownBytes) {
+		var ret int64
+		return ret
+	}
+	return *o.DownBytes
+}
+
+// GetDownBytesOk returns a tuple with the DownBytes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetDownBytesOk() (*int64, bool) {
+	if o == nil || IsNil(o.DownBytes) {
+		return nil, false
+	}
+	return o.DownBytes, true
+}
+
+// HasDownBytes returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasDownBytes() bool {
+	if o != nil && !IsNil(o.DownBytes) {
+		return true
+	}
+
+	return false
+}
+
+// SetDownBytes gets a reference to the given int64 and assigns it to the DownBytes field.
+func (o *OsgDownLinkVO) SetDownBytes(v int64) {
+	o.DownBytes = &v
 }
 
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
@@ -145,6 +300,38 @@ func (o *OsgDownLinkVO) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *OsgDownLinkVO) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *OsgDownLinkVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -307,6 +494,38 @@ func (o *OsgDownLinkVO) SetPort(v int32) {
 	o.Port = &v
 }
 
+// GetRssi returns the Rssi field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetRssi() int32 {
+	if o == nil || IsNil(o.Rssi) {
+		var ret int32
+		return ret
+	}
+	return *o.Rssi
+}
+
+// GetRssiOk returns a tuple with the Rssi field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetRssiOk() (*int32, bool) {
+	if o == nil || IsNil(o.Rssi) {
+		return nil, false
+	}
+	return o.Rssi, true
+}
+
+// HasRssi returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasRssi() bool {
+	if o != nil && !IsNil(o.Rssi) {
+		return true
+	}
+
+	return false
+}
+
+// SetRssi gets a reference to the given int32 and assigns it to the Rssi field.
+func (o *OsgDownLinkVO) SetRssi(v int32) {
+	o.Rssi = &v
+}
+
 // GetSpeed returns the Speed field value if set, zero value otherwise.
 func (o *OsgDownLinkVO) GetSpeed() int32 {
 	if o == nil || IsNil(o.Speed) {
@@ -435,6 +654,38 @@ func (o *OsgDownLinkVO) SetType(v string) {
 	o.Type = &v
 }
 
+// GetUpBytes returns the UpBytes field value if set, zero value otherwise.
+func (o *OsgDownLinkVO) GetUpBytes() int64 {
+	if o == nil || IsNil(o.UpBytes) {
+		var ret int64
+		return ret
+	}
+	return *o.UpBytes
+}
+
+// GetUpBytesOk returns a tuple with the UpBytes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDownLinkVO) GetUpBytesOk() (*int64, bool) {
+	if o == nil || IsNil(o.UpBytes) {
+		return nil, false
+	}
+	return o.UpBytes, true
+}
+
+// HasUpBytes returns a boolean if a field has been set.
+func (o *OsgDownLinkVO) HasUpBytes() bool {
+	if o != nil && !IsNil(o.UpBytes) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpBytes gets a reference to the given int64 and assigns it to the UpBytes field.
+func (o *OsgDownLinkVO) SetUpBytes(v int64) {
+	o.UpBytes = &v
+}
+
 // GetWireless returns the Wireless field value if set, zero value otherwise.
 func (o *OsgDownLinkVO) GetWireless() bool {
 	if o == nil || IsNil(o.Wireless) {
@@ -477,14 +728,29 @@ func (o OsgDownLinkVO) MarshalJSON() ([]byte, error) {
 
 func (o OsgDownLinkVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DataFromDb) {
+		toSerialize["dataFromDb"] = o.DataFromDb
+	}
+	if !IsNil(o.DeviceId) {
+		toSerialize["deviceId"] = o.DeviceId
+	}
 	if !IsNil(o.DeviceName) {
 		toSerialize["deviceName"] = o.DeviceName
+	}
+	if !IsNil(o.DeviceRole) {
+		toSerialize["deviceRole"] = o.DeviceRole
+	}
+	if !IsNil(o.DownBytes) {
+		toSerialize["downBytes"] = o.DownBytes
 	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
@@ -501,6 +767,9 @@ func (o OsgDownLinkVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
 	}
+	if !IsNil(o.Rssi) {
+		toSerialize["rssi"] = o.Rssi
+	}
 	if !IsNil(o.Speed) {
 		toSerialize["speed"] = o.Speed
 	}
@@ -512,6 +781,9 @@ func (o OsgDownLinkVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.UpBytes) {
+		toSerialize["upBytes"] = o.UpBytes
 	}
 	if !IsNil(o.Wireless) {
 		toSerialize["wireless"] = o.Wireless

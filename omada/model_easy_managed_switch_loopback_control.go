@@ -19,17 +19,17 @@ var _ MappedNullable = &EasyManagedSwitchLoopbackControl{}
 
 // EasyManagedSwitchLoopbackControl struct for EasyManagedSwitchLoopbackControl
 type EasyManagedSwitchLoopbackControl struct {
-	// forwardDelay should be between 4 and 30.
+	// forwardDelay should be between 4 and 30. Required when stp is 1 or 2.
 	ForwardDelay *int32 `json:"forwardDelay,omitempty"`
 	// LoopbackDetectEnable
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
-	// maxAge should be between 6 and 40.
+	// maxAge should be between 6 and 40. Required when stp is 1 or 2.
 	MaxAge *int32 `json:"maxAge,omitempty"`
-	// priority
+	// priority, should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1 or 2.
 	Priority *int32 `json:"priority,omitempty"`
 	// STP should be a value as follows: 0: OFF 1: STP 2: RSTP
 	Stp *int32 `json:"stp,omitempty"`
-	// txHoldCount should be between 1 and 10.
+	// txHoldCount should be between 1 and 10. Required when stp is 1 or 2.
 	TxHoldCount *int32 `json:"txHoldCount,omitempty"`
 }
 

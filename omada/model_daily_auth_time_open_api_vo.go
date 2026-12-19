@@ -19,7 +19,7 @@ import (
 // checks if the DailyAuthTimeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DailyAuthTimeOpenApiVO{}
 
-// DailyAuthTimeOpenApiVO Daily time limit setting, required when parameter [dailyLimitEnable] is true
+// DailyAuthTimeOpenApiVO struct for DailyAuthTimeOpenApiVO
 type DailyAuthTimeOpenApiVO struct {
 	// Validity period should be a value as follows: 0: Custom; 1: 30 Minutes; 2: 1 Hour; 3: 2 Hours; 4: 4 Hours; 5: 8 Hours;
 	AuthTimeout int32 `json:"authTimeout"`

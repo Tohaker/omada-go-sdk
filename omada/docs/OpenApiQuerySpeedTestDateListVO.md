@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CurrentPage** | **int32** | Start from 1. | 
-**CurrentPageSize** | **int32** | It should be within the range of 1–100. | 
+**CurrentPage** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**CurrentPageSize** | Pointer to **int32** | It should be within the range of 1–100. Defaults to 20. | [optional] [default to 20]
 **PortUuid** | Pointer to **string** | Port Uuid. Only one of the parameters portUuid and virtualWanId can exist | [optional] 
 **VirtualWanId** | Pointer to **string** | Virtual Wan Id. Only one of the parameters portUuid and virtualWanId can exist | [optional] 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewOpenApiQuerySpeedTestDateListVO
 
-`func NewOpenApiQuerySpeedTestDateListVO(currentPage int32, currentPageSize int32, ) *OpenApiQuerySpeedTestDateListVO`
+`func NewOpenApiQuerySpeedTestDateListVO() *OpenApiQuerySpeedTestDateListVO`
 
 NewOpenApiQuerySpeedTestDateListVO instantiates a new OpenApiQuerySpeedTestDateListVO object
 This constructor will assign default values to properties that have it defined,
@@ -47,6 +47,11 @@ and a boolean to check if the value has been set.
 
 SetCurrentPage sets CurrentPage field to given value.
 
+### HasCurrentPage
+
+`func (o *OpenApiQuerySpeedTestDateListVO) HasCurrentPage() bool`
+
+HasCurrentPage returns a boolean if a field has been set.
 
 ### GetCurrentPageSize
 
@@ -67,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetCurrentPageSize sets CurrentPageSize field to given value.
 
+### HasCurrentPageSize
+
+`func (o *OpenApiQuerySpeedTestDateListVO) HasCurrentPageSize() bool`
+
+HasCurrentPageSize returns a boolean if a field has been set.
 
 ### GetPortUuid
 

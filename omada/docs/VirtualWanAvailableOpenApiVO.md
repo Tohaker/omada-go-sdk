@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | ID of virtualWanId,unified primary ID | [optional] 
 **Ipv4Proto** | Pointer to **string** | Virtual WAN IPv4 proto. | [optional] 
 **MaxBandwidth** | Pointer to **int64** | Port max bandwidth. | [optional] 
 **Name** | Pointer to **string** | Virtual WAN name. | [optional] 
 **OnlineDetection** | Pointer to **int32** | Port Online Detection. | [optional] 
 **PhysicalWanId** | Pointer to **string** | Physical WAN ID. | [optional] 
 **Type** | Pointer to **int32** | Physical WAN port type, 0: WAN; 1:WAN/LAN; 2:LAN; 3:SFP WAN; 4:USB LTE WAN; 5: LTE WAN; 6:DSL WAN; | [optional] 
-**VirtualEntryId** | Pointer to **int32** | Virtual WAN Entry ID. | [optional] 
-**VirtualWanId** | Pointer to **string** | Virtual WAN ID. | [optional] 
+**VirtualWanEntryId** | Pointer to **int32** | Virtual WAN Entry ID. | [optional] 
+**VirtualWanId** | Pointer to **string** | Virtual WAN ID. This field will be removed in a future release; use id instead. | [optional] 
 **Weight** | Pointer to **int32** | Virtual WAN weight. | [optional] 
 
 ## Methods
@@ -32,6 +33,31 @@ will change when the set of required properties is changed
 NewVirtualWanAvailableOpenApiVOWithDefaults instantiates a new VirtualWanAvailableOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *VirtualWanAvailableOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *VirtualWanAvailableOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *VirtualWanAvailableOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *VirtualWanAvailableOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetIpv4Proto
 
@@ -183,30 +209,30 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
-### GetVirtualEntryId
+### GetVirtualWanEntryId
 
-`func (o *VirtualWanAvailableOpenApiVO) GetVirtualEntryId() int32`
+`func (o *VirtualWanAvailableOpenApiVO) GetVirtualWanEntryId() int32`
 
-GetVirtualEntryId returns the VirtualEntryId field if non-nil, zero value otherwise.
+GetVirtualWanEntryId returns the VirtualWanEntryId field if non-nil, zero value otherwise.
 
-### GetVirtualEntryIdOk
+### GetVirtualWanEntryIdOk
 
-`func (o *VirtualWanAvailableOpenApiVO) GetVirtualEntryIdOk() (*int32, bool)`
+`func (o *VirtualWanAvailableOpenApiVO) GetVirtualWanEntryIdOk() (*int32, bool)`
 
-GetVirtualEntryIdOk returns a tuple with the VirtualEntryId field if it's non-nil, zero value otherwise
+GetVirtualWanEntryIdOk returns a tuple with the VirtualWanEntryId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVirtualEntryId
+### SetVirtualWanEntryId
 
-`func (o *VirtualWanAvailableOpenApiVO) SetVirtualEntryId(v int32)`
+`func (o *VirtualWanAvailableOpenApiVO) SetVirtualWanEntryId(v int32)`
 
-SetVirtualEntryId sets VirtualEntryId field to given value.
+SetVirtualWanEntryId sets VirtualWanEntryId field to given value.
 
-### HasVirtualEntryId
+### HasVirtualWanEntryId
 
-`func (o *VirtualWanAvailableOpenApiVO) HasVirtualEntryId() bool`
+`func (o *VirtualWanAvailableOpenApiVO) HasVirtualWanEntryId() bool`
 
-HasVirtualEntryId returns a boolean if a field has been set.
+HasVirtualWanEntryId returns a boolean if a field has been set.
 
 ### GetVirtualWanId
 

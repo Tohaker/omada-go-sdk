@@ -4,24 +4,27 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | [optional] 
-**Category** | Pointer to **int32** | Anomaly category. 11: Network, 12: Device, 13: Client, etc. | [optional] 
-**Causes** | Pointer to [**map[string]AnomalyCauseVO**](AnomalyCauseVO.md) | Root causes map. Key is cause code, value is cause detail. | [optional] 
-**Clients** | Pointer to [**map[string]ClientObjectDTO**](ClientObjectDTO.md) | Client objects map. Key is MAC address, value is client info. | [optional] 
-**ContentParams** | Pointer to **map[string]string** | Content parameter map for rendering the event content template. | [optional] 
-**Detail** | Pointer to **map[string]map[string]interface{}** | Detailed chart data for the event content display (line chart, timeline, list, bar chart, protocol replay, port POE, etc.). | [optional] 
-**Devices** | Pointer to [**map[string]DeviceObjectDTO**](DeviceObjectDTO.md) | Device objects map. Key is MAC address, value is device info. | [optional] 
-**EndTime** | Pointer to **int64** | Continuous event end time in milliseconds (Unix timestamp). | [optional] 
+**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | [optional] 
+**Category** | Pointer to **int32** | Anomaly category. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security. | [optional] 
+**Causes** | Pointer to [**map[string]AnomalyCauseVO**](AnomalyCauseVO.md) | Root causes map. The map key is the cause code, and the map value is the cause detail. | [optional] 
+**Clients** | Pointer to [**map[string]ClientObjectDTO**](ClientObjectDTO.md) | Client objects map. The map key is the client MAC address, and the map value is the client info. | [optional] 
+**ContentParams** | Pointer to **map[string]string** | Content parameters for rendering the event content template. The map key is the parameter name, and the map value is the parameter value. | [optional] 
+**Detail** | Pointer to **map[string]map[string]interface{}** | Detailed chart data for the event content display. The map key is the chart type (for example line chart, timeline, list, bar chart, protocol replay, or port POE), and the map value is the chart data. | [optional] 
+**Devices** | Pointer to [**map[string]DeviceObjectDTO**](DeviceObjectDTO.md) | Device objects map. The map key is the device MAC address, and the map value is the device info. | [optional] 
+**EndTime** | Pointer to **int64** | Continuous event end time in milliseconds (Unix timestamp). unit: millisecond | [optional] 
 **ImpactedClients** | Pointer to **[]string** | Set of MAC addresses of all clients impacted by this incident. | [optional] 
 **ImpactedDevices** | Pointer to **[]string** | Set of MAC addresses of all devices impacted by this incident. | [optional] 
-**IncidentId** | Pointer to **string** |  | [optional] 
+**IncidentId** | Pointer to **string** | Incident ID | [optional] 
+**IncidentType** | Pointer to **int32** | Incident type: 0&#x3D;one-time event, 1&#x3D;continuous event. Null if unclassified. | [optional] 
 **Level** | Pointer to **int32** | Event severity level. 0: Critical, 1: Error, 2: Warning, 3: Info. | [optional] 
 **Object** | Pointer to **[]string** | List of device/client names where the anomaly occurred. | [optional] 
 **ObjectType** | Pointer to **string** | Object type of the anomaly target: gateway, switch, ap, wiredClient, wirelessClient. | [optional] 
-**StartTime** | Pointer to **int64** | Continuous event start time in milliseconds (Unix timestamp). | [optional] 
-**Status** | Pointer to **int32** | Event status. 0: Unresolved, 1: Resolved, 2: Ignored. | [optional] 
+**ResolvedTime** | Pointer to **int64** | Timestamp (ms) when this incident was resolved. Null if not yet resolved. unit: millisecond | [optional] 
+**ResolvedType** | Pointer to **int32** | Resolution type: 0&#x3D;MANUAL, 1&#x3D;AUTO_RESOLVED, 2&#x3D;TIMEOUT. Null if not yet resolved. | [optional] 
+**StartTime** | Pointer to **int64** | Continuous event start time in milliseconds (Unix timestamp). unit: millisecond | [optional] 
+**Status** | Pointer to **int32** | Event status. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from 6.4), 3: Ongoing (deprecated from 6.4), 4: Mac Ignored. As of v6.4, 2 and 3 are legacy: v6.4+ endpoints collapse them into 0 and never return them; only pre-v6.4 endpoints may still return the raw legacy values. | [optional] 
 **Time** | Pointer to **int64** | Event creation time in milliseconds (Unix timestamp). | [optional] 
-**TitleParams** | Pointer to **map[string]string** | Title parameter map for rendering the event title template. | [optional] 
+**TitleParams** | Pointer to **map[string]string** | Title parameters for rendering the event title template. The map key is the parameter name, and the map value is the parameter value. | [optional] 
 
 ## Methods
 
@@ -317,6 +320,31 @@ SetIncidentId sets IncidentId field to given value.
 
 HasIncidentId returns a boolean if a field has been set.
 
+### GetIncidentType
+
+`func (o *AnomalyVO) GetIncidentType() int32`
+
+GetIncidentType returns the IncidentType field if non-nil, zero value otherwise.
+
+### GetIncidentTypeOk
+
+`func (o *AnomalyVO) GetIncidentTypeOk() (*int32, bool)`
+
+GetIncidentTypeOk returns a tuple with the IncidentType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncidentType
+
+`func (o *AnomalyVO) SetIncidentType(v int32)`
+
+SetIncidentType sets IncidentType field to given value.
+
+### HasIncidentType
+
+`func (o *AnomalyVO) HasIncidentType() bool`
+
+HasIncidentType returns a boolean if a field has been set.
+
 ### GetLevel
 
 `func (o *AnomalyVO) GetLevel() int32`
@@ -391,6 +419,56 @@ SetObjectType sets ObjectType field to given value.
 `func (o *AnomalyVO) HasObjectType() bool`
 
 HasObjectType returns a boolean if a field has been set.
+
+### GetResolvedTime
+
+`func (o *AnomalyVO) GetResolvedTime() int64`
+
+GetResolvedTime returns the ResolvedTime field if non-nil, zero value otherwise.
+
+### GetResolvedTimeOk
+
+`func (o *AnomalyVO) GetResolvedTimeOk() (*int64, bool)`
+
+GetResolvedTimeOk returns a tuple with the ResolvedTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResolvedTime
+
+`func (o *AnomalyVO) SetResolvedTime(v int64)`
+
+SetResolvedTime sets ResolvedTime field to given value.
+
+### HasResolvedTime
+
+`func (o *AnomalyVO) HasResolvedTime() bool`
+
+HasResolvedTime returns a boolean if a field has been set.
+
+### GetResolvedType
+
+`func (o *AnomalyVO) GetResolvedType() int32`
+
+GetResolvedType returns the ResolvedType field if non-nil, zero value otherwise.
+
+### GetResolvedTypeOk
+
+`func (o *AnomalyVO) GetResolvedTypeOk() (*int32, bool)`
+
+GetResolvedTypeOk returns a tuple with the ResolvedType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResolvedType
+
+`func (o *AnomalyVO) SetResolvedType(v int32)`
+
+SetResolvedType sets ResolvedType field to given value.
+
+### HasResolvedType
+
+`func (o *AnomalyVO) HasResolvedType() bool`
+
+HasResolvedType returns a boolean if a field has been set.
 
 ### GetStartTime
 

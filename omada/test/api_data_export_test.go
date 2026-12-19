@@ -22,6 +22,64 @@ func Test_omada_DataExportAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test DataExportAPIService ExportAlertLogForGlobalByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.DataExportAPI.ExportAlertLogForGlobalByVersionHeader(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DataExportAPIService ExportAlertLogForSiteByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DataExportAPI.ExportAlertLogForSiteByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DataExportAPIService ExportEventLogForGlobalByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.DataExportAPI.ExportEventLogForGlobalByVersionHeader(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DataExportAPIService ExportEventLogForSiteByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DataExportAPI.ExportEventLogForSiteByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DataExportAPIService ExportSiteRogueApZipFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Scores** | Pointer to [**[]TimeScoreItemVO**](TimeScoreItemVO.md) |  | [optional] 
+**Scores** | Pointer to [**[]TimeScoreItemVO**](TimeScoreItemVO.md) | Health score timeline | [optional] 
 
 ## Methods
 

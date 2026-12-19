@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duplex** | Pointer to **int32** | Duplex | [optional] 
-**InternetState** | Pointer to **int32** | Port Internet State | [optional] 
-**LinkSpeed** | Pointer to **int32** | Link Speed | [optional] 
-**Name** | Pointer to **string** | Port Name | [optional] 
-**OnlineDetection** | Pointer to **int32** | Port Online Detection | [optional] 
-**Port** | Pointer to **string** | Port Id | [optional] 
-**Status** | Pointer to **int32** | Port Status | [optional] 
+**Duplex** | Pointer to **int32** | Duplex mode: 0 for auto, 1 for half duplex, and 2 for full duplex. The value is 0 when the port is disconnected. | [optional] 
+**InternetState** | Pointer to **int32** | WAN-only. Internet connection state: 0 for offline, 1 for online, 2 for connecting, and 3 for disconnecting. | [optional] 
+**LinkSpeed** | Pointer to **int32** | Negotiated link speed: 0 for auto, 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, 4 for 2.5 Gbps, and 5 for 10 Gbps. The value is 0 when the port is disconnected. | [optional] 
+**Name** | Pointer to **string** | Port name. | [optional] 
+**OnlineDetection** | Pointer to **int32** | WAN-only. Online detection status: 0 for offline and 1 for online. | [optional] 
+**Port** | Pointer to **string** | Port ID. | [optional] 
+**Status** | Pointer to **int32** | Port status: 0 for disconnected and 1 for connected. | [optional] 
 
 ## Methods
 

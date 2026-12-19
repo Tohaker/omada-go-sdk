@@ -21,8 +21,10 @@ var _ MappedNullable = &VirtualWanMultipleIpVO{}
 
 // VirtualWanMultipleIpVO struct for VirtualWanMultipleIpVO
 type VirtualWanMultipleIpVO struct {
-	IP string `json:"IP"`
+	// Whether to enable the Wan Multiple IP address.
 	Enable bool `json:"enable"`
+	// Wan Multiple IP address.
+	Ip string `json:"ip"`
 }
 
 type _VirtualWanMultipleIpVO VirtualWanMultipleIpVO
@@ -31,10 +33,10 @@ type _VirtualWanMultipleIpVO VirtualWanMultipleIpVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVirtualWanMultipleIpVO(iP string, enable bool) *VirtualWanMultipleIpVO {
+func NewVirtualWanMultipleIpVO(enable bool, ip string) *VirtualWanMultipleIpVO {
 	this := VirtualWanMultipleIpVO{}
-	this.IP = iP
 	this.Enable = enable
+	this.Ip = ip
 	return &this
 }
 
@@ -44,30 +46,6 @@ func NewVirtualWanMultipleIpVO(iP string, enable bool) *VirtualWanMultipleIpVO {
 func NewVirtualWanMultipleIpVOWithDefaults() *VirtualWanMultipleIpVO {
 	this := VirtualWanMultipleIpVO{}
 	return &this
-}
-
-// GetIP returns the IP field value
-func (o *VirtualWanMultipleIpVO) GetIP() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.IP
-}
-
-// GetIPOk returns a tuple with the IP field value
-// and a boolean to check if the value has been set.
-func (o *VirtualWanMultipleIpVO) GetIPOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.IP, true
-}
-
-// SetIP sets field value
-func (o *VirtualWanMultipleIpVO) SetIP(v string) {
-	o.IP = v
 }
 
 // GetEnable returns the Enable field value
@@ -94,6 +72,30 @@ func (o *VirtualWanMultipleIpVO) SetEnable(v bool) {
 	o.Enable = v
 }
 
+// GetIp returns the Ip field value
+func (o *VirtualWanMultipleIpVO) GetIp() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Ip
+}
+
+// GetIpOk returns a tuple with the Ip field value
+// and a boolean to check if the value has been set.
+func (o *VirtualWanMultipleIpVO) GetIpOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Ip, true
+}
+
+// SetIp sets field value
+func (o *VirtualWanMultipleIpVO) SetIp(v string) {
+	o.Ip = v
+}
+
 func (o VirtualWanMultipleIpVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -104,8 +106,8 @@ func (o VirtualWanMultipleIpVO) MarshalJSON() ([]byte, error) {
 
 func (o VirtualWanMultipleIpVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["IP"] = o.IP
 	toSerialize["enable"] = o.Enable
+	toSerialize["ip"] = o.Ip
 	return toSerialize, nil
 }
 
@@ -114,8 +116,8 @@ func (o *VirtualWanMultipleIpVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"IP",
 		"enable",
+		"ip",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DayOfMonth** | Pointer to **int32** | It should be within the range of 1~31. Required when parameter [timingType] is 3 or 4. | [optional] 
 **DayOfWeek** | Pointer to **int32** | It should be within the range of 0(Sunday)~6(Saturday). Required when parameter [timingType] is 2. | [optional] 
-**Hour** | **int32** | It should be within the range of 0~23 | 
-**Minute** | **int32** | It should be within the range of 0~59 | 
+**Hour** | **int32** | It should be within the range of 0~23. Required. | 
+**Minute** | **int32** | It should be within the range of 0~59. Required. | 
 **MonthOfYear** | Pointer to **int32** | It should be within the range of 1~12. Required when parameter [timingType] is 4. | [optional] 
-**TimingType** | **int32** | Time type should be a value as follows: 1:Daily; 2:Weekly; 3:Monthly; 4:yearly | 
+**TimingType** | **int32** | Time type should be a value as follows: 1:Daily; 2:Weekly; 3:Monthly; 4:yearly. Required. | 
 
 ## Methods
 

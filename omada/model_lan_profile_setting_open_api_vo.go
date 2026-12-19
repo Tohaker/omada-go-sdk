@@ -21,11 +21,13 @@ var _ MappedNullable = &LanProfileSettingOpenApiVO{}
 
 // LanProfileSettingOpenApiVO struct for LanProfileSettingOpenApiVO
 type LanProfileSettingOpenApiVO struct {
+	// BandCtrl
 	BandCtrl *BandCtrlVO `json:"bandCtrl,omitempty"`
 	// BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control
 	BandWidthCtrlType int32 `json:"bandWidthCtrlType"`
+	// DHCPL2RelaySettings
 	DhcpL2RelaySettings *DhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
-	// 802.1p Priority
+	// 802.1p Priority should be within the range of 0-7
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
 	// Dot1x should be a value as follows: 0: force unauthorized, 1: force authorized, 2:auto
 	Dot1x int32 `json:"dot1x"`
@@ -43,6 +45,10 @@ type LanProfileSettingOpenApiVO struct {
 	FlowControlEnable *bool `json:"flowControlEnable,omitempty"`
 	// Indicates whether igmp fast leave is enabled
 	IgmpFastLeaveEnable *bool `json:"igmpFastLeaveEnable,omitempty"`
+	// Indicates whether LLDP authentication pre-check is enabled
+	IsLldpAuthPreCheck *bool `json:"isLldpAuthPreCheck,omitempty"`
+	// Indicates whether MAC learning pre-check is enabled
+	IsMacLearningPreCheck *bool `json:"isMacLearningPreCheck,omitempty"`
 	// LLDP-MED enable status
 	LldpMedEnable bool `json:"lldpMedEnable"`
 	// LoopbackDetect enable status
@@ -63,17 +69,23 @@ type LanProfileSettingOpenApiVO struct {
 	Poe int32 `json:"poe"`
 	// Port-isolation enable status
 	PortIsolationEnable bool `json:"portIsolationEnable"`
+	// Port security based on LLDP
+	PortSecurityLldpSetting *PortSecurityLldpVO `json:"portSecurityLldpSetting,omitempty"`
+	// Port security based on learn mode
+	PortSecurityMacLearningSetting *PortSecurityLearnModeVO `json:"portSecurityMacLearningSetting,omitempty"`
 	// SpanningTree enable status
 	SpanningTreeEnable bool `json:"spanningTreeEnable"`
+	// SpanningTree Settings
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// StormCtrl
 	StormCtrl *StormCtrlVO `json:"stormCtrl,omitempty"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Tag Network IDs
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
-	// Trust mode
+	// Trust mode should be within the range of 0-2, 0: Untrusted, 1: Trust 802.1p, 2: Trust DSCP
 	TrustMode *int32 `json:"trustMode,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
 	// Untag Network IDs
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
@@ -81,7 +93,7 @@ type LanProfileSettingOpenApiVO struct {
 	VlanConfigEnable *bool `json:"vlanConfigEnable,omitempty"`
 	// Voice Network Bridge Vlan
 	VoiceBridgeVlan *int32 `json:"voiceBridgeVlan,omitempty"`
-	// Voice DSCP
+	// Voice DSCP, value of voice DSCP is from 0 to 63.
 	VoiceDscp *int32 `json:"voiceDscp,omitempty"`
 	// Indicates whether voice DSCP is enabled
 	VoiceDscpEnable *bool `json:"voiceDscpEnable,omitempty"`
@@ -486,6 +498,70 @@ func (o *LanProfileSettingOpenApiVO) SetIgmpFastLeaveEnable(v bool) {
 	o.IgmpFastLeaveEnable = &v
 }
 
+// GetIsLldpAuthPreCheck returns the IsLldpAuthPreCheck field value if set, zero value otherwise.
+func (o *LanProfileSettingOpenApiVO) GetIsLldpAuthPreCheck() bool {
+	if o == nil || IsNil(o.IsLldpAuthPreCheck) {
+		var ret bool
+		return ret
+	}
+	return *o.IsLldpAuthPreCheck
+}
+
+// GetIsLldpAuthPreCheckOk returns a tuple with the IsLldpAuthPreCheck field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileSettingOpenApiVO) GetIsLldpAuthPreCheckOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsLldpAuthPreCheck) {
+		return nil, false
+	}
+	return o.IsLldpAuthPreCheck, true
+}
+
+// HasIsLldpAuthPreCheck returns a boolean if a field has been set.
+func (o *LanProfileSettingOpenApiVO) HasIsLldpAuthPreCheck() bool {
+	if o != nil && !IsNil(o.IsLldpAuthPreCheck) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsLldpAuthPreCheck gets a reference to the given bool and assigns it to the IsLldpAuthPreCheck field.
+func (o *LanProfileSettingOpenApiVO) SetIsLldpAuthPreCheck(v bool) {
+	o.IsLldpAuthPreCheck = &v
+}
+
+// GetIsMacLearningPreCheck returns the IsMacLearningPreCheck field value if set, zero value otherwise.
+func (o *LanProfileSettingOpenApiVO) GetIsMacLearningPreCheck() bool {
+	if o == nil || IsNil(o.IsMacLearningPreCheck) {
+		var ret bool
+		return ret
+	}
+	return *o.IsMacLearningPreCheck
+}
+
+// GetIsMacLearningPreCheckOk returns a tuple with the IsMacLearningPreCheck field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileSettingOpenApiVO) GetIsMacLearningPreCheckOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsMacLearningPreCheck) {
+		return nil, false
+	}
+	return o.IsMacLearningPreCheck, true
+}
+
+// HasIsMacLearningPreCheck returns a boolean if a field has been set.
+func (o *LanProfileSettingOpenApiVO) HasIsMacLearningPreCheck() bool {
+	if o != nil && !IsNil(o.IsMacLearningPreCheck) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsMacLearningPreCheck gets a reference to the given bool and assigns it to the IsMacLearningPreCheck field.
+func (o *LanProfileSettingOpenApiVO) SetIsMacLearningPreCheck(v bool) {
+	o.IsMacLearningPreCheck = &v
+}
+
 // GetLldpMedEnable returns the LldpMedEnable field value
 func (o *LanProfileSettingOpenApiVO) GetLldpMedEnable() bool {
 	if o == nil {
@@ -764,6 +840,70 @@ func (o *LanProfileSettingOpenApiVO) GetPortIsolationEnableOk() (*bool, bool) {
 // SetPortIsolationEnable sets field value
 func (o *LanProfileSettingOpenApiVO) SetPortIsolationEnable(v bool) {
 	o.PortIsolationEnable = v
+}
+
+// GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field value if set, zero value otherwise.
+func (o *LanProfileSettingOpenApiVO) GetPortSecurityLldpSetting() PortSecurityLldpVO {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		var ret PortSecurityLldpVO
+		return ret
+	}
+	return *o.PortSecurityLldpSetting
+}
+
+// GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileSettingOpenApiVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool) {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		return nil, false
+	}
+	return o.PortSecurityLldpSetting, true
+}
+
+// HasPortSecurityLldpSetting returns a boolean if a field has been set.
+func (o *LanProfileSettingOpenApiVO) HasPortSecurityLldpSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityLldpSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityLldpSetting gets a reference to the given PortSecurityLldpVO and assigns it to the PortSecurityLldpSetting field.
+func (o *LanProfileSettingOpenApiVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO) {
+	o.PortSecurityLldpSetting = &v
+}
+
+// GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field value if set, zero value otherwise.
+func (o *LanProfileSettingOpenApiVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		var ret PortSecurityLearnModeVO
+		return ret
+	}
+	return *o.PortSecurityMacLearningSetting
+}
+
+// GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileSettingOpenApiVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool) {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		return nil, false
+	}
+	return o.PortSecurityMacLearningSetting, true
+}
+
+// HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
+func (o *LanProfileSettingOpenApiVO) HasPortSecurityMacLearningSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityMacLearningSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityMacLearningSetting gets a reference to the given PortSecurityLearnModeVO and assigns it to the PortSecurityMacLearningSetting field.
+func (o *LanProfileSettingOpenApiVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO) {
+	o.PortSecurityMacLearningSetting = &v
 }
 
 // GetSpanningTreeEnable returns the SpanningTreeEnable field value
@@ -1248,6 +1388,12 @@ func (o LanProfileSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IgmpFastLeaveEnable) {
 		toSerialize["igmpFastLeaveEnable"] = o.IgmpFastLeaveEnable
 	}
+	if !IsNil(o.IsLldpAuthPreCheck) {
+		toSerialize["isLldpAuthPreCheck"] = o.IsLldpAuthPreCheck
+	}
+	if !IsNil(o.IsMacLearningPreCheck) {
+		toSerialize["isMacLearningPreCheck"] = o.IsMacLearningPreCheck
+	}
 	toSerialize["lldpMedEnable"] = o.LldpMedEnable
 	toSerialize["loopbackDetectEnable"] = o.LoopbackDetectEnable
 	if !IsNil(o.LoopbackDetectVlanBasedEnable) {
@@ -1268,6 +1414,12 @@ func (o LanProfileSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["poe"] = o.Poe
 	toSerialize["portIsolationEnable"] = o.PortIsolationEnable
+	if !IsNil(o.PortSecurityLldpSetting) {
+		toSerialize["portSecurityLldpSetting"] = o.PortSecurityLldpSetting
+	}
+	if !IsNil(o.PortSecurityMacLearningSetting) {
+		toSerialize["portSecurityMacLearningSetting"] = o.PortSecurityMacLearningSetting
+	}
 	toSerialize["spanningTreeEnable"] = o.SpanningTreeEnable
 	if !IsNil(o.SpanningTreeSetting) {
 		toSerialize["spanningTreeSetting"] = o.SpanningTreeSetting

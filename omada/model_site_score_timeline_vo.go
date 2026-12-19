@@ -23,6 +23,7 @@ type SiteScoreTimelineVO struct {
 	ClientHealthScore *int32 `json:"clientHealthScore,omitempty"`
 	// Device health score
 	DeviceHealthScore *int32 `json:"deviceHealthScore,omitempty"`
+	// Sub dimension health score Detail, such as device health、client health、wan health
 	ScoreDetail *SiteSubHealthScoreVO `json:"scoreDetail,omitempty"`
 	// Site health score
 	SiteHealthScore *int32 `json:"siteHealthScore,omitempty"`

@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Activity** | Pointer to **int64** | Ips threat dataUsage, in Byte | [optional] 
 **Category** | Pointer to **int32** | Ips threat category, Custom IDS/IPS categories list, if parameter[Dplevel] is 3, customCategories is needed.CustomCategories should be a list as follow: 1: Botcc, 2: Worm, 3: Malware, 4: Mobile_Malware, 6: P2P, 7: Tor, 8: Exploit, 9: Shellcode, 14: Activex, 15: DNS, 18: User Agents, 24: DShield | [optional] 
 **Classification** | Pointer to **string** | Ips threat classification | [optional] 
+**DataUsage** | Pointer to **int64** | Ips threat dataUsage, in Byte | [optional] 
+**DstCountry** | Pointer to **string** | IPS threat destination Country | [optional] 
 **DstIp** | Pointer to **string** | IPS threat destination IP | [optional] 
 **Id** | Pointer to **string** | IPS threat ID | [optional] 
 **Protocol** | Pointer to **string** | Ips threat protocol | [optional] 
 **Service** | Pointer to **string** | Ips threat description | [optional] 
 **Severity** | Pointer to **int32** | Ips threat severity,  0：Critical, 1：Major, 2：Moderate 3：Minor 4:Low | [optional] 
-**SrcCountry** | Pointer to **string** | IPS threat destination Country | [optional] 
+**SrcCountry** | Pointer to **string** | IPS threat source Country | [optional] 
 **SrcIp** | Pointer to **string** | IPS threat source IP | [optional] 
 **Time** | Pointer to **int64** | Timestamp, in seconds, such as 1682000000 | [optional] 
 
@@ -34,31 +35,6 @@ will change when the set of required properties is changed
 NewGetIpsThreatDetailWithDefaults instantiates a new GetIpsThreatDetail object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetActivity
-
-`func (o *GetIpsThreatDetail) GetActivity() int64`
-
-GetActivity returns the Activity field if non-nil, zero value otherwise.
-
-### GetActivityOk
-
-`func (o *GetIpsThreatDetail) GetActivityOk() (*int64, bool)`
-
-GetActivityOk returns a tuple with the Activity field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetActivity
-
-`func (o *GetIpsThreatDetail) SetActivity(v int64)`
-
-SetActivity sets Activity field to given value.
-
-### HasActivity
-
-`func (o *GetIpsThreatDetail) HasActivity() bool`
-
-HasActivity returns a boolean if a field has been set.
 
 ### GetCategory
 
@@ -109,6 +85,56 @@ SetClassification sets Classification field to given value.
 `func (o *GetIpsThreatDetail) HasClassification() bool`
 
 HasClassification returns a boolean if a field has been set.
+
+### GetDataUsage
+
+`func (o *GetIpsThreatDetail) GetDataUsage() int64`
+
+GetDataUsage returns the DataUsage field if non-nil, zero value otherwise.
+
+### GetDataUsageOk
+
+`func (o *GetIpsThreatDetail) GetDataUsageOk() (*int64, bool)`
+
+GetDataUsageOk returns a tuple with the DataUsage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDataUsage
+
+`func (o *GetIpsThreatDetail) SetDataUsage(v int64)`
+
+SetDataUsage sets DataUsage field to given value.
+
+### HasDataUsage
+
+`func (o *GetIpsThreatDetail) HasDataUsage() bool`
+
+HasDataUsage returns a boolean if a field has been set.
+
+### GetDstCountry
+
+`func (o *GetIpsThreatDetail) GetDstCountry() string`
+
+GetDstCountry returns the DstCountry field if non-nil, zero value otherwise.
+
+### GetDstCountryOk
+
+`func (o *GetIpsThreatDetail) GetDstCountryOk() (*string, bool)`
+
+GetDstCountryOk returns a tuple with the DstCountry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDstCountry
+
+`func (o *GetIpsThreatDetail) SetDstCountry(v string)`
+
+SetDstCountry sets DstCountry field to given value.
+
+### HasDstCountry
+
+`func (o *GetIpsThreatDetail) HasDstCountry() bool`
+
+HasDstCountry returns a boolean if a field has been set.
 
 ### GetDstIp
 

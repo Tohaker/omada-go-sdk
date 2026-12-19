@@ -19,8 +19,6 @@ var _ MappedNullable = &OswPortsSettingOverviewVO{}
 
 // OswPortsSettingOverviewVO struct for OswPortsSettingOverviewVO
 type OswPortsSettingOverviewVO struct {
-	// Site to which the port belongs
-	Site *string `json:"Site,omitempty"`
 	// Indicates whether the current port is configured as M-LAG dad Link
 	ConfigMlagDad *bool `json:"configMlagDad,omitempty"`
 	// Indicates whether the current port is configured as M-LAG peer Link
@@ -33,6 +31,11 @@ type OswPortsSettingOverviewVO struct {
 	Disable *bool `json:"disable,omitempty"`
 	// Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Indicates whether the port is selected by an enabled POE Schedule rule
+	InPoeSchedule *bool `json:"inPoeSchedule,omitempty"`
+	// Indicates whether the port is selected by an enabled Port Enable Schedule rule
+	InPortEnableSchedule *bool `json:"inPortEnableSchedule,omitempty"`
+	// Lag Setting
 	LagSetting *OswStackLagVO `json:"lagSetting,omitempty"`
 	// Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -56,6 +59,7 @@ type OswPortsSettingOverviewVO struct {
 	Port *int32 `json:"port,omitempty"`
 	// Port Name
 	PortName *string `json:"portName,omitempty"`
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
 	// Lan Profile ID
 	ProfileId *string `json:"profileId,omitempty"`
@@ -65,12 +69,15 @@ type OswPortsSettingOverviewVO struct {
 	ProfileOverrideEnable *bool `json:"profileOverrideEnable,omitempty"`
 	// Lan Profile Type
 	ProfileType *int32 `json:"profileType,omitempty"`
+	// Site to which the port belongs
+	Site *string `json:"site,omitempty"`
 	// Stack ID to which the port belongs
 	StackId *string `json:"stackId,omitempty"`
 	// Stack Name to which the port belongs
 	StackName *string `json:"stackName,omitempty"`
 	// Number of the stacking port aggregation group to join
 	StackPortsGroupIndex *int32 `json:"stackPortsGroupIndex,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 	// Indicates whether PoE is supported
 	SupportPoe *bool `json:"supportPoe,omitempty"`
@@ -109,38 +116,6 @@ func NewOswPortsSettingOverviewVO() *OswPortsSettingOverviewVO {
 func NewOswPortsSettingOverviewVOWithDefaults() *OswPortsSettingOverviewVO {
 	this := OswPortsSettingOverviewVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswPortsSettingOverviewVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswPortsSettingOverviewVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswPortsSettingOverviewVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswPortsSettingOverviewVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetConfigMlagDad returns the ConfigMlagDad field value if set, zero value otherwise.
@@ -333,6 +308,70 @@ func (o *OswPortsSettingOverviewVO) HasDuplex() bool {
 // SetDuplex gets a reference to the given int32 and assigns it to the Duplex field.
 func (o *OswPortsSettingOverviewVO) SetDuplex(v int32) {
 	o.Duplex = &v
+}
+
+// GetInPoeSchedule returns the InPoeSchedule field value if set, zero value otherwise.
+func (o *OswPortsSettingOverviewVO) GetInPoeSchedule() bool {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPoeSchedule
+}
+
+// GetInPoeScheduleOk returns a tuple with the InPoeSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingOverviewVO) GetInPoeScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		return nil, false
+	}
+	return o.InPoeSchedule, true
+}
+
+// HasInPoeSchedule returns a boolean if a field has been set.
+func (o *OswPortsSettingOverviewVO) HasInPoeSchedule() bool {
+	if o != nil && !IsNil(o.InPoeSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPoeSchedule gets a reference to the given bool and assigns it to the InPoeSchedule field.
+func (o *OswPortsSettingOverviewVO) SetInPoeSchedule(v bool) {
+	o.InPoeSchedule = &v
+}
+
+// GetInPortEnableSchedule returns the InPortEnableSchedule field value if set, zero value otherwise.
+func (o *OswPortsSettingOverviewVO) GetInPortEnableSchedule() bool {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPortEnableSchedule
+}
+
+// GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingOverviewVO) GetInPortEnableScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		return nil, false
+	}
+	return o.InPortEnableSchedule, true
+}
+
+// HasInPortEnableSchedule returns a boolean if a field has been set.
+func (o *OswPortsSettingOverviewVO) HasInPortEnableSchedule() bool {
+	if o != nil && !IsNil(o.InPortEnableSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPortEnableSchedule gets a reference to the given bool and assigns it to the InPortEnableSchedule field.
+func (o *OswPortsSettingOverviewVO) SetInPortEnableSchedule(v bool) {
+	o.InPortEnableSchedule = &v
 }
 
 // GetLagSetting returns the LagSetting field value if set, zero value otherwise.
@@ -879,6 +918,38 @@ func (o *OswPortsSettingOverviewVO) SetProfileType(v int32) {
 	o.ProfileType = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswPortsSettingOverviewVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingOverviewVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswPortsSettingOverviewVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswPortsSettingOverviewVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStackId returns the StackId field value if set, zero value otherwise.
 func (o *OswPortsSettingOverviewVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
@@ -1337,9 +1408,6 @@ func (o OswPortsSettingOverviewVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortsSettingOverviewVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.ConfigMlagDad) {
 		toSerialize["configMlagDad"] = o.ConfigMlagDad
 	}
@@ -1357,6 +1425,12 @@ func (o OswPortsSettingOverviewVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
+	}
+	if !IsNil(o.InPoeSchedule) {
+		toSerialize["inPoeSchedule"] = o.InPoeSchedule
+	}
+	if !IsNil(o.InPortEnableSchedule) {
+		toSerialize["inPortEnableSchedule"] = o.InPortEnableSchedule
 	}
 	if !IsNil(o.LagSetting) {
 		toSerialize["lagSetting"] = o.LagSetting
@@ -1408,6 +1482,9 @@ func (o OswPortsSettingOverviewVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ProfileType) {
 		toSerialize["profileType"] = o.ProfileType
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.StackId) {
 		toSerialize["stackId"] = o.StackId

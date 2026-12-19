@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Duplex** | Pointer to **int32** | Duplex | [optional] 
 **Ip** | Pointer to **string** | Ip address | [optional] 
 **Ipv6** | Pointer to **string** | Ipv6 | [optional] 
+**LinkSpeed** | Pointer to **int32** | Link Speed | [optional] 
 **LinkStatus** | Pointer to **int32** | Link status should be a value as follows: 0:LINK_DOWN;1:LINK_UP | [optional] 
 **Mac** | Pointer to **string** | Mac of the device | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
@@ -33,6 +35,31 @@ will change when the set of required properties is changed
 NewOltDetailDownlinkVOWithDefaults instantiates a new OltDetailDownlinkVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDuplex
+
+`func (o *OltDetailDownlinkVO) GetDuplex() int32`
+
+GetDuplex returns the Duplex field if non-nil, zero value otherwise.
+
+### GetDuplexOk
+
+`func (o *OltDetailDownlinkVO) GetDuplexOk() (*int32, bool)`
+
+GetDuplexOk returns a tuple with the Duplex field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDuplex
+
+`func (o *OltDetailDownlinkVO) SetDuplex(v int32)`
+
+SetDuplex sets Duplex field to given value.
+
+### HasDuplex
+
+`func (o *OltDetailDownlinkVO) HasDuplex() bool`
+
+HasDuplex returns a boolean if a field has been set.
 
 ### GetIp
 
@@ -83,6 +110,31 @@ SetIpv6 sets Ipv6 field to given value.
 `func (o *OltDetailDownlinkVO) HasIpv6() bool`
 
 HasIpv6 returns a boolean if a field has been set.
+
+### GetLinkSpeed
+
+`func (o *OltDetailDownlinkVO) GetLinkSpeed() int32`
+
+GetLinkSpeed returns the LinkSpeed field if non-nil, zero value otherwise.
+
+### GetLinkSpeedOk
+
+`func (o *OltDetailDownlinkVO) GetLinkSpeedOk() (*int32, bool)`
+
+GetLinkSpeedOk returns a tuple with the LinkSpeed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinkSpeed
+
+`func (o *OltDetailDownlinkVO) SetLinkSpeed(v int32)`
+
+SetLinkSpeed sets LinkSpeed field to given value.
+
+### HasLinkSpeed
+
+`func (o *OltDetailDownlinkVO) HasLinkSpeed() bool`
+
+HasLinkSpeed returns a boolean if a field has been set.
 
 ### GetLinkStatus
 

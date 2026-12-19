@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Score** | Pointer to **int32** | WAN health score | [optional] 
+**Score** | Pointer to **int32** | WAN health score (0-10) | [optional] 
+**Score100** | Pointer to **int32** | WAN health score (0-100) | [optional] 
 **Time** | Pointer to **int64** | timestamp | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetScore sets Score field to given value.
 `func (o *WanScoreVO) HasScore() bool`
 
 HasScore returns a boolean if a field has been set.
+
+### GetScore100
+
+`func (o *WanScoreVO) GetScore100() int32`
+
+GetScore100 returns the Score100 field if non-nil, zero value otherwise.
+
+### GetScore100Ok
+
+`func (o *WanScoreVO) GetScore100Ok() (*int32, bool)`
+
+GetScore100Ok returns a tuple with the Score100 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScore100
+
+`func (o *WanScoreVO) SetScore100(v int32)`
+
+SetScore100 sets Score100 field to given value.
+
+### HasScore100
+
+`func (o *WanScoreVO) HasScore100() bool`
+
+HasScore100 returns a boolean if a field has been set.
 
 ### GetTime
 

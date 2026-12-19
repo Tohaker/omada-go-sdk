@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Advertisement** | Pointer to [**AdvertisementSetting**](AdvertisementSetting.md) |  | [optional] 
+**Advertisement** | Pointer to [**AdvertisementSetting**](AdvertisementSetting.md) | Advertisement setting | [optional] 
 **BackgroundMaskColor** | Pointer to **string** | Background mask color. Hex color code such as: #ffffff. | [optional] 
-**BackgroundMaskEnable** | Pointer to **bool** | Whether to enable multiple language. | [optional] 
+**BackgroundMaskEnable** | Pointer to **bool** | Whether to enable background mask. | [optional] 
 **BackgroundMaskOpacity** | Pointer to **int32** | Background mask opacity, should be within the range of 0–100. | [optional] 
 **BackgroundPictureId** | Pointer to **string** | Background picture ID | [optional] 
 **BackgroundPictureIndex** | Pointer to **int32** | Index of library background picture, should be within the range of 0-5. | [optional] 
-**BgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) |  | [optional] 
+**BgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) | Library background picture coordinates. | [optional] 
 **BodyContainerBgBlur** | Pointer to **int32** | Body container background blurriness, should be within the range of 0–10. | [optional] 
 **BodyContainerBgBlurEnable** | Pointer to **bool** | Whether to enable body container background blur. | [optional] 
 **BodyContainerColor** | Pointer to **string** | Body container color. Hex color code such as: #ffffff. | [optional] 
@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **CopyrightTextFontSize** | Pointer to **int32** | Copyright text font size, should be within the range of 12–18. | [optional] 
 **CopyrightTextOpacity** | Pointer to **int32** | Copyright text opacity, should be within the range of 0–100. | [optional] 
 **DefaultLanguage** | **int32** | The controller automatically adjusts the language displayed on the Portal page according to the system language of the clients.If the language is not supported, the controller will use the default language specified here.&lt;br/&gt;1: en_US (English); 3: cs_CZ (Český); 4: de_DE (Deutsch); 5: da_DK (Dansk); 6: el_GR (ελληνικά);&lt;br/&gt;7: fr_FR (Français); 8: es_ES (Español); 9: nl_NL (Nederlands); 10: it_IT (Italiano); 11: pl_PL (Polski);&lt;br/&gt;12: pt_PT (Português); 13: ru_RU (Русский); 14: sv_SE (Svenska); 15: tr_TR (Türkçe);&lt;br/&gt;16: ar_SA (لغة عربية); &lt;br/&gt;17: ja_JP (日本語); 18: zh_TW (中文(繁體)); 19: th_TH (ไทย); 20: vi_VN (Tiếng Việt); 21: ko_KR (한국어) | 
+**DescriptionEnable** | Pointer to **bool** | Whether to show description. | [optional] 
 **DescriptionText** | Pointer to **string** | Description text, should contain 0 to 256 characters. | [optional] 
 **DescriptionTextColor** | Pointer to **string** | Description text color. Hex color code such as: #ffffff. | [optional] 
 **DescriptionTextFontSize** | Pointer to **int32** | Description text font size, should be within the range of 12–18. | [optional] 
@@ -48,7 +49,8 @@ Name | Type | Description | Notes
 **LogoDisplay** | **bool** | Whether to display the default logo. | 
 **LogoHorizontalPosition** | Pointer to **int32** | Position of logo horizontal, 0: left; 1: medium; 2: right | [optional] 
 **LogoPictureId** | Pointer to **string** | Logo picture ID | [optional] 
-**MobileBgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) |  | [optional] 
+**MobileBgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) | Library mobile background picture coordinates. | [optional] 
+**MultipleLanguage** | Pointer to **bool** | Whether to enable multiple language. | [optional] 
 **PcAlign** | Pointer to **int32** | Position of pc align, 0: left; 1: medium; 2: right | [optional] 
 **RedirectionCountDownEnable** | Pointer to **bool** | Whether to show redirection countdown after authorized. | [optional] 
 **TermsOfServiceEnable** | **bool** | Whether to display terms of service. | 
@@ -722,6 +724,31 @@ and a boolean to check if the value has been set.
 SetDefaultLanguage sets DefaultLanguage field to given value.
 
 
+### GetDescriptionEnable
+
+`func (o *PortalCustomizeOpenApiVO) GetDescriptionEnable() bool`
+
+GetDescriptionEnable returns the DescriptionEnable field if non-nil, zero value otherwise.
+
+### GetDescriptionEnableOk
+
+`func (o *PortalCustomizeOpenApiVO) GetDescriptionEnableOk() (*bool, bool)`
+
+GetDescriptionEnableOk returns a tuple with the DescriptionEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDescriptionEnable
+
+`func (o *PortalCustomizeOpenApiVO) SetDescriptionEnable(v bool)`
+
+SetDescriptionEnable sets DescriptionEnable field to given value.
+
+### HasDescriptionEnable
+
+`func (o *PortalCustomizeOpenApiVO) HasDescriptionEnable() bool`
+
+HasDescriptionEnable returns a boolean if a field has been set.
+
 ### GetDescriptionText
 
 `func (o *PortalCustomizeOpenApiVO) GetDescriptionText() string`
@@ -1191,6 +1218,31 @@ SetMobileBgPicCoordinatesOfLibrary sets MobileBgPicCoordinatesOfLibrary field to
 `func (o *PortalCustomizeOpenApiVO) HasMobileBgPicCoordinatesOfLibrary() bool`
 
 HasMobileBgPicCoordinatesOfLibrary returns a boolean if a field has been set.
+
+### GetMultipleLanguage
+
+`func (o *PortalCustomizeOpenApiVO) GetMultipleLanguage() bool`
+
+GetMultipleLanguage returns the MultipleLanguage field if non-nil, zero value otherwise.
+
+### GetMultipleLanguageOk
+
+`func (o *PortalCustomizeOpenApiVO) GetMultipleLanguageOk() (*bool, bool)`
+
+GetMultipleLanguageOk returns a tuple with the MultipleLanguage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMultipleLanguage
+
+`func (o *PortalCustomizeOpenApiVO) SetMultipleLanguage(v bool)`
+
+SetMultipleLanguage sets MultipleLanguage field to given value.
+
+### HasMultipleLanguage
+
+`func (o *PortalCustomizeOpenApiVO) HasMultipleLanguage() bool`
+
+HasMultipleLanguage returns a boolean if a field has been set.
 
 ### GetPcAlign
 

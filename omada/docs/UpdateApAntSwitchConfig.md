@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AntMode** | Pointer to **int32** | Antenna Mode. 0: Auto, 1: built-In, 2: Omni, 3: Custom | [optional] 
-**AntSetting2g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) |  | [optional] 
-**AntSetting5g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) |  | [optional] 
-**AntSetting5g2** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) |  | [optional] 
-**AntSetting6g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) |  | [optional] 
+**AntSetting2g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) | Antenna Setting in 2GHz | [optional] 
+**AntSetting5g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) | Antenna Setting in 5GHz | [optional] 
+**AntSetting5g2** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) | Antenna Setting in 5G2Hz | [optional] 
+**AntSetting6g** | Pointer to [**AntSwitchRadioConfig**](AntSwitchRadioConfig.md) | Antenna Setting in 6GHz | [optional] 
 
 ## Methods
 

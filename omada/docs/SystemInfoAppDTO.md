@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **IgmpSnoopingStatus** | Pointer to **int32** | Whether IGMP Snooping is enabled, igmpSnoopingStatus should be a value as follows: 1:ENABLE;0:DISABLE. | [optional] 
 **JumboFrameStatus** | Pointer to **int32** | Whether Jumbo Frame is enabled, jumboFrameStatus should be a value as follows: 1:ENABLE;0:DISABLE. | [optional] 
 **Mac** | Pointer to **string** | Mac address | [optional] 
-**RunningTime** | Pointer to **int64** | Uptime, unit (s). | [optional] 
+**RunningTime** | Pointer to **int64** | Uptime, unit (s). Unit: second. | [optional] 
 **SerialNumber** | Pointer to **string** | SerialNumber of ONU should contain 12, 13, or 16 characters, in the format &lt;XXXXXXXXXXXX&gt; ,&lt;XXXX-XXXXXXXX&gt;,&lt;XXXXXXXXXXXXXXXX&gt; | [optional] 
 **SnmpStatus** | Pointer to **int32** | Whether SNMP is enabled, snmpStatus should be a value as follows: 1:ENABLE;0:DISABLE. | [optional] 
 **SntpStatus** | Pointer to **int32** | Whether to obtain time from the NTP server, sntpStatus should be a value as follows:1:ENABLE;0:DISABLE. | [optional] 

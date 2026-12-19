@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Clone** | **bool** | Whether to clone SSID list from other WLAN group. | 
+**Clone** | **bool** | Whether to clone SSID list from other WLAN group. true: clone; false: do not clone. Required. | 
 **ClonedWlanId** | Pointer to **string** | WLAN group ID that needs to be cloned. Parameter [clonedWlanId] should not be null when Parameter [clone] is true. | [optional] 
-**Name** | **string** | WLAN group name should contain 1 to 128 characters. | 
+**Name** | **string** | WLAN group name should contain 1 to 128 characters. Required. | 
 
 ## Methods
 

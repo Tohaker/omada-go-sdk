@@ -19,13 +19,21 @@ var _ MappedNullable = &ClientRssiChannelDistributionVO{}
 
 // ClientRssiChannelDistributionVO struct for ClientRssiChannelDistributionVO
 type ClientRssiChannelDistributionVO struct {
+	// Client RSSI distribution on the 2.4 GHz band.
 	Distribution2G *ClientsRssiDistributionVO `json:"distribution2G,omitempty"`
+	// Client RSSI distribution on the 5 GHz band.
 	Distribution5G *ClientsRssiDistributionVO `json:"distribution5G,omitempty"`
+	// Client RSSI distribution on the 6 GHz band.
 	Distribution6G *ClientsRssiDistributionVO `json:"distribution6G,omitempty"`
+	// Number of clients across all bands with RSSI from -55 dBm inclusive to -45 dBm exclusive.
 	From55To45 *int32 `json:"from55To45,omitempty"`
+	// Number of clients across all bands with RSSI from -65 dBm inclusive to -55 dBm exclusive.
 	From65To55 *int32 `json:"from65To55,omitempty"`
+	// Number of clients across all bands with RSSI above -72 dBm and below -65 dBm.
 	From71To65 *int32 `json:"from71To65,omitempty"`
+	// Number of clients across all bands with RSSI of -72 dBm or lower.
 	LessThan72 *int32 `json:"lessThan72,omitempty"`
+	// Number of clients across all bands with RSSI of -45 dBm or higher.
 	MoreThan45 *int32 `json:"moreThan45,omitempty"`
 }
 

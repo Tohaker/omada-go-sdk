@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentVersion** | Pointer to **[]string** | Model version list, software version, such as \&quot;2.5.0 Build 20190118 Rel. 64821\&quot; | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information | [optional] 
 **Status** | Pointer to **int32** | Model critical status should be a value as follows: 0: good; 1: critical | [optional] 
 **UpgradeStatus** | Pointer to **int32** | Model upgrade status should be a value as follows: 0: up-to-date; 1: new Version Available | [optional] 
 

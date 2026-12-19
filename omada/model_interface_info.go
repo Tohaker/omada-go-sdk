@@ -19,7 +19,7 @@ var _ MappedNullable = &InterfaceInfo{}
 
 // InterfaceInfo struct for InterfaceInfo
 type InterfaceInfo struct {
-	// Parameter [channel] should be a value as follows: 0: 2.4GHz  1: 5GHz-1  2:5GHz-2 3: 6GHz
+	// channel should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz.
 	Channel *int32 `json:"channel,omitempty"`
 	// Downlink Devices
 	DownlinkDevices []DeviceBriefVO `json:"downlinkDevices,omitempty"`
@@ -27,11 +27,11 @@ type InterfaceInfo struct {
 	InterfaceId *string `json:"interfaceId,omitempty"`
 	// Interface name.
 	InterfaceName *string `json:"interfaceName,omitempty"`
-	// Parameter [interfaceType] should be a value as follows: 0: Wired, 1: Wireless.
+	// interfaceType should be a value as follows: 0: Wired; 1: Wireless.
 	InterfaceType *int32 `json:"interfaceType,omitempty"`
-	// Whether the port is copper when the port is combo.
+	// true: The port is copper when the port is combo; false: The port is not copper when the port is combo; null: The port is not a combo port.
 	IsCopper *bool `json:"isCopper,omitempty"`
-	// Link status should be a value as follows: 0:LINK_DOWN;1:LINK_UP
+	// linkStatus should be a value as follows: 0: LINK_DOWN; 1: LINK_UP.
 	LinkStatus *int32 `json:"linkStatus,omitempty"`
 }
 

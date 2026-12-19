@@ -19,7 +19,9 @@ var _ MappedNullable = &ApUtilizationVO{}
 
 // ApUtilizationVO struct for ApUtilizationVO
 type ApUtilizationVO struct {
+	// Top APs by CPU utilization
 	TopApByCpuUtility []TopModelBaseVO `json:"topApByCpuUtility,omitempty"`
+	// Top APs by memory utilization
 	TopApByMemoryUtility []TopModelBaseVO `json:"topApByMemoryUtility,omitempty"`
 }
 

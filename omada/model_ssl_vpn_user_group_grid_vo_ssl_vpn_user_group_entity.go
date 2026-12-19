@@ -23,8 +23,11 @@ type SslVpnUserGroupGridVOSslVpnUserGroupEntity struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []SslVpnUserGroupEntity `json:"data,omitempty"`
+	// Whether the adopted gateway supports LDAP. true: supported; false: not supported.
 	SupportLdap *bool `json:"supportLdap,omitempty"`
+	// Whether the adopted gateway supports Radius. true: supported; false: not supported.
 	SupportRadius *bool `json:"supportRadius,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

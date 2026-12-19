@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeliveryEnable2g** | Pointer to **bool** | Whether Unscheduled Automatic Power Save Delivery enabled in 2.4GHz. | [optional] 
-**DeliveryEnable5g** | Pointer to **bool** | Whether Unscheduled Automatic Power Save Delivery enabled in 5GHz. The field [deliveryEnable5g] will be filled in when the device supports 5GHz. If the device supports frequency division, the field indicates 5GHZ-1.(5GHZ-1 is the second part of the 5GHz band) If the device does not support frequency division, the field indicates the entire band of 5GHz. | [optional] 
-**DeliveryEnable5g2** | Pointer to **bool** | Whether Unscheduled Automatic Power Save Delivery enabled in 5GHz-2.(5GHZ-2 is the second part of the 5GHz band) The field [deliveryEnable5g2] will be filled in when the device supports 5GHz and frequency splitting. | [optional] 
-**DeliveryEnable6g** | Pointer to **bool** | Whether Unscheduled Automatic Power Save Delivery enabled in 6GHz. | [optional] 
-**Support2g** | Pointer to **bool** | Whether the device supports 2.4GHz. | [optional] 
-**Support5g** | Pointer to **bool** | Whether the device supports 5GHz. | [optional] 
-**Support5g2** | Pointer to **bool** | Whether the device supports 5GHz frequency splitting into two parts. | [optional] 
-**Support6g** | Pointer to **bool** | Whether the device supports 6GHz. | [optional] 
+**DeliveryEnable2g** | Pointer to **bool** | true: Unscheduled Automatic Power Save Delivery is enabled in 2.4GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 2.4GHz. | [optional] 
+**DeliveryEnable5g** | Pointer to **bool** | true: Unscheduled Automatic Power Save Delivery is enabled in 5GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 5GHz. The field [deliveryEnable5g] will be filled in when the device supports 5GHz. If the device supports frequency division, the field indicates 5GHZ-1.(5GHZ-1 is the second part of the 5GHz band) If the device does not support frequency division, the field indicates the entire band of 5GHz. | [optional] 
+**DeliveryEnable5g2** | Pointer to **bool** | true: Unscheduled Automatic Power Save Delivery is enabled in 5GHz-2; false: Unscheduled Automatic Power Save Delivery is disabled in 5GHz-2. (5GHZ-2 is the second part of the 5GHz band) The field [deliveryEnable5g2] will be filled in when the device supports 5GHz and frequency splitting. | [optional] 
+**DeliveryEnable6g** | Pointer to **bool** | true: Unscheduled Automatic Power Save Delivery is enabled in 6GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 6GHz. | [optional] 
+**Support2g** | Pointer to **bool** | true: The device supports 2.4GHz; false: The device does not support 2.4GHz. | [optional] 
+**Support5g** | Pointer to **bool** | true: The device supports 5GHz; false: The device does not support 5GHz. | [optional] 
+**Support5g2** | Pointer to **bool** | true: The device supports 5GHz frequency splitting into two parts; false: The device does not support 5GHz frequency splitting into two parts. | [optional] 
+**Support6g** | Pointer to **bool** | true: The device supports 6GHz; false: The device does not support 6GHz. | [optional] 
 
 ## Methods
 

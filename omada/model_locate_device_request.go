@@ -19,6 +19,7 @@ var _ MappedNullable = &LocateDeviceRequest{}
 
 // LocateDeviceRequest struct for LocateDeviceRequest
 type LocateDeviceRequest struct {
+	// true: The locate function is enabled; false: The locate function is disabled.
 	LocateEnable *bool `json:"locateEnable,omitempty"`
 	// Ports to be located
 	PortList []int32 `json:"portList,omitempty"`

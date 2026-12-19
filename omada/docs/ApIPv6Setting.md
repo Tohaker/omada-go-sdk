@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DynamicIpv6Setting** | Pointer to [**DynamicIpv6SettingEntity**](DynamicIpv6SettingEntity.md) |  | [optional] 
+**DynamicIpv6Setting** | Pointer to [**DynamicIpv6SettingEntity**](DynamicIpv6SettingEntity.md) | Dynamic Ipv6 Setting(SLAAC/DHCPv6) | [optional] 
 **Ipv6Enable** | **bool** | ipv6 enable | 
 **Mode** | Pointer to **string** | Mode should be a value as follows: static; dynamic | [optional] 
-**StaticIpv6Setting** | Pointer to [**StaticIpv6SettingEntity**](StaticIpv6SettingEntity.md) |  | [optional] 
+**StaticIpv6Setting** | Pointer to [**StaticIpv6SettingEntity**](StaticIpv6SettingEntity.md) | Static Ipv6 Setting | [optional] 
 
 ## Methods
 

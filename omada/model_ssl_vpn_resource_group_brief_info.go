@@ -17,7 +17,7 @@ import (
 // checks if the SslVpnResourceGroupBriefInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SslVpnResourceGroupBriefInfo{}
 
-// SslVpnResourceGroupBriefInfo Resource group list of the SSL VPN user group
+// SslVpnResourceGroupBriefInfo struct for SslVpnResourceGroupBriefInfo
 type SslVpnResourceGroupBriefInfo struct {
 	// ID of the SSL VPN resource group brief
 	Id *string `json:"id,omitempty"`

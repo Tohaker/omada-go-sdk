@@ -17,7 +17,7 @@ import (
 // checks if the SdWanMemberInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanMemberInfo{}
 
-// SdWanMemberInfo A list of members of the SD-WAN group
+// SdWanMemberInfo struct for SdWanMemberInfo
 type SdWanMemberInfo struct {
 	// The address where the site is located.
 	Address *string `json:"address,omitempty"`

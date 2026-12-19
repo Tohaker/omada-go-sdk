@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**[]BonjourServiceDetailOpenApiVO**](BonjourServiceDetailOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]BonjourServiceDetailOpenApiVO**](BonjourServiceDetailOpenApiVO.md) | List of data objects returned by this operation. | [optional] 
 
 ## Methods
 

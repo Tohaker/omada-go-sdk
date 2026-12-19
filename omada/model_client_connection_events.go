@@ -17,9 +17,9 @@ import (
 // checks if the ClientConnectionEvents type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientConnectionEvents{}
 
-// ClientConnectionEvents Client connection events.
+// ClientConnectionEvents struct for ClientConnectionEvents
 type ClientConnectionEvents struct {
-	// Client connect event attributes map, such as [{dev_mac}:{AA-BB-CC-DD-EE-FF}].
+	// Client connect event attributes. The map key is the attribute name (for example dev_mac), and the map value is the attribute value.
 	Attributes *map[string]string `json:"attributes,omitempty"`
 	// Client connect event description, such as: Connected to [ap:{dev_mac}] with SSID {ssid_name}.
 	Content *string `json:"content,omitempty"`

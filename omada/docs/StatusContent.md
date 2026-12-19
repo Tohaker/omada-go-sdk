@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mac** | Pointer to **bool** | Whether to query device MAC address. | [optional] 
 **Name** | Pointer to **bool** | Whether to query device model name. | [optional] 
-**Ports** | Pointer to [**[]ContentPortInfo**](ContentPortInfo.md) |  | [optional] 
+**Ports** | Pointer to [**[]ContentPortInfo**](ContentPortInfo.md) | WAN port status items to query via SMS. | [optional] 
 **Uptime** | Pointer to **bool** | Whether to query device boot time. | [optional] 
 **Version** | Pointer to **bool** | Whether to query device firmware version. | [optional] 
 

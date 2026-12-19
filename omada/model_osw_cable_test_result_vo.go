@@ -17,17 +17,22 @@ import (
 // checks if the OswCableTestResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswCableTestResultVO{}
 
-// OswCableTestResultVO Test results.
+// OswCableTestResultVO struct for OswCableTestResultVO
 type OswCableTestResultVO struct {
+	// Cable length.
+	Length *int32 `json:"length,omitempty"`
 	// Cable length List.
-	Length []int32 `json:"length,omitempty"`
+	LengthList []int32 `json:"lengthList,omitempty"`
 	// Port
 	Port *int32 `json:"port,omitempty"`
+	// Standard port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
+	// Cable state. It should be a value as follows: 0:OK  1:OPEN  2:short 3:crosstalk 4:unknown-error 5:not-support 6:openshort
+	State *int32 `json:"state,omitempty"`
 	// Cable state List. Each item should be a value as follows: 0:OK  1:OPEN  2:short 3:crosstalk 4:unknown-error 5:not-support 6:openshort
-	State []int32 `json:"state,omitempty"`
+	StateList []int32 `json:"stateList,omitempty"`
 	// Timestamp of the test result
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
+	Timestamp *int64 `json:"timestamp,omitempty"`
 }
 
 // NewOswCableTestResultVO instantiates a new OswCableTestResultVO object
@@ -48,17 +53,17 @@ func NewOswCableTestResultVOWithDefaults() *OswCableTestResultVO {
 }
 
 // GetLength returns the Length field value if set, zero value otherwise.
-func (o *OswCableTestResultVO) GetLength() []int32 {
+func (o *OswCableTestResultVO) GetLength() int32 {
 	if o == nil || IsNil(o.Length) {
-		var ret []int32
+		var ret int32
 		return ret
 	}
-	return o.Length
+	return *o.Length
 }
 
 // GetLengthOk returns a tuple with the Length field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswCableTestResultVO) GetLengthOk() ([]int32, bool) {
+func (o *OswCableTestResultVO) GetLengthOk() (*int32, bool) {
 	if o == nil || IsNil(o.Length) {
 		return nil, false
 	}
@@ -74,9 +79,41 @@ func (o *OswCableTestResultVO) HasLength() bool {
 	return false
 }
 
-// SetLength gets a reference to the given []int32 and assigns it to the Length field.
-func (o *OswCableTestResultVO) SetLength(v []int32) {
-	o.Length = v
+// SetLength gets a reference to the given int32 and assigns it to the Length field.
+func (o *OswCableTestResultVO) SetLength(v int32) {
+	o.Length = &v
+}
+
+// GetLengthList returns the LengthList field value if set, zero value otherwise.
+func (o *OswCableTestResultVO) GetLengthList() []int32 {
+	if o == nil || IsNil(o.LengthList) {
+		var ret []int32
+		return ret
+	}
+	return o.LengthList
+}
+
+// GetLengthListOk returns a tuple with the LengthList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswCableTestResultVO) GetLengthListOk() ([]int32, bool) {
+	if o == nil || IsNil(o.LengthList) {
+		return nil, false
+	}
+	return o.LengthList, true
+}
+
+// HasLengthList returns a boolean if a field has been set.
+func (o *OswCableTestResultVO) HasLengthList() bool {
+	if o != nil && !IsNil(o.LengthList) {
+		return true
+	}
+
+	return false
+}
+
+// SetLengthList gets a reference to the given []int32 and assigns it to the LengthList field.
+func (o *OswCableTestResultVO) SetLengthList(v []int32) {
+	o.LengthList = v
 }
 
 // GetPort returns the Port field value if set, zero value otherwise.
@@ -144,17 +181,17 @@ func (o *OswCableTestResultVO) SetStandardPort(v OswStandPortVO) {
 }
 
 // GetState returns the State field value if set, zero value otherwise.
-func (o *OswCableTestResultVO) GetState() []int32 {
+func (o *OswCableTestResultVO) GetState() int32 {
 	if o == nil || IsNil(o.State) {
-		var ret []int32
+		var ret int32
 		return ret
 	}
-	return o.State
+	return *o.State
 }
 
 // GetStateOk returns a tuple with the State field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswCableTestResultVO) GetStateOk() ([]int32, bool) {
+func (o *OswCableTestResultVO) GetStateOk() (*int32, bool) {
 	if o == nil || IsNil(o.State) {
 		return nil, false
 	}
@@ -170,41 +207,73 @@ func (o *OswCableTestResultVO) HasState() bool {
 	return false
 }
 
-// SetState gets a reference to the given []int32 and assigns it to the State field.
-func (o *OswCableTestResultVO) SetState(v []int32) {
-	o.State = v
+// SetState gets a reference to the given int32 and assigns it to the State field.
+func (o *OswCableTestResultVO) SetState(v int32) {
+	o.State = &v
 }
 
-// GetTimeStamp returns the TimeStamp field value if set, zero value otherwise.
-func (o *OswCableTestResultVO) GetTimeStamp() int64 {
-	if o == nil || IsNil(o.TimeStamp) {
-		var ret int64
+// GetStateList returns the StateList field value if set, zero value otherwise.
+func (o *OswCableTestResultVO) GetStateList() []int32 {
+	if o == nil || IsNil(o.StateList) {
+		var ret []int32
 		return ret
 	}
-	return *o.TimeStamp
+	return o.StateList
 }
 
-// GetTimeStampOk returns a tuple with the TimeStamp field value if set, nil otherwise
+// GetStateListOk returns a tuple with the StateList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswCableTestResultVO) GetTimeStampOk() (*int64, bool) {
-	if o == nil || IsNil(o.TimeStamp) {
+func (o *OswCableTestResultVO) GetStateListOk() ([]int32, bool) {
+	if o == nil || IsNil(o.StateList) {
 		return nil, false
 	}
-	return o.TimeStamp, true
+	return o.StateList, true
 }
 
-// HasTimeStamp returns a boolean if a field has been set.
-func (o *OswCableTestResultVO) HasTimeStamp() bool {
-	if o != nil && !IsNil(o.TimeStamp) {
+// HasStateList returns a boolean if a field has been set.
+func (o *OswCableTestResultVO) HasStateList() bool {
+	if o != nil && !IsNil(o.StateList) {
 		return true
 	}
 
 	return false
 }
 
-// SetTimeStamp gets a reference to the given int64 and assigns it to the TimeStamp field.
-func (o *OswCableTestResultVO) SetTimeStamp(v int64) {
-	o.TimeStamp = &v
+// SetStateList gets a reference to the given []int32 and assigns it to the StateList field.
+func (o *OswCableTestResultVO) SetStateList(v []int32) {
+	o.StateList = v
+}
+
+// GetTimestamp returns the Timestamp field value if set, zero value otherwise.
+func (o *OswCableTestResultVO) GetTimestamp() int64 {
+	if o == nil || IsNil(o.Timestamp) {
+		var ret int64
+		return ret
+	}
+	return *o.Timestamp
+}
+
+// GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswCableTestResultVO) GetTimestampOk() (*int64, bool) {
+	if o == nil || IsNil(o.Timestamp) {
+		return nil, false
+	}
+	return o.Timestamp, true
+}
+
+// HasTimestamp returns a boolean if a field has been set.
+func (o *OswCableTestResultVO) HasTimestamp() bool {
+	if o != nil && !IsNil(o.Timestamp) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimestamp gets a reference to the given int64 and assigns it to the Timestamp field.
+func (o *OswCableTestResultVO) SetTimestamp(v int64) {
+	o.Timestamp = &v
 }
 
 func (o OswCableTestResultVO) MarshalJSON() ([]byte, error) {
@@ -220,6 +289,9 @@ func (o OswCableTestResultVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Length) {
 		toSerialize["length"] = o.Length
 	}
+	if !IsNil(o.LengthList) {
+		toSerialize["lengthList"] = o.LengthList
+	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
 	}
@@ -229,8 +301,11 @@ func (o OswCableTestResultVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
-	if !IsNil(o.TimeStamp) {
-		toSerialize["timeStamp"] = o.TimeStamp
+	if !IsNil(o.StateList) {
+		toSerialize["stateList"] = o.StateList
+	}
+	if !IsNil(o.Timestamp) {
+		toSerialize["timestamp"] = o.Timestamp
 	}
 	return toSerialize, nil
 }

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ModelList** | **[]string** | The selected model list. | 
-**SelectType** | **string** | SelectType should be a value as follows: all: select all; include: include selected modelList; exclude: all but exclude selected modelList. | 
+**ModelList** | **[]string** | The selected model list. Required. | 
+**SelectType** | **string** | SelectType should be a value as follows: all: select all; include: include selected modelList; exclude: all but exclude selected modelList. Required. | 
 
 ## Methods
 

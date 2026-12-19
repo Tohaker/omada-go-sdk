@@ -19,9 +19,9 @@ import (
 // checks if the BandSteerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BandSteerOpenApiVO{}
 
-// BandSteerOpenApiVO SSID Band Steer config.
+// BandSteerOpenApiVO struct for BandSteerOpenApiVO
 type BandSteerOpenApiVO struct {
-	// should be a value as follows: 0:Disable; 1:Prefer 5GHz/6GHz; 2:Balance; 3:Use site setting.
+	// should be a value as follows: 0:Disable; 1:Prefer 5GHz/6GHz; 2:Balance; 3:Use site setting. Required.
 	Mode int32 `json:"mode"`
 }
 

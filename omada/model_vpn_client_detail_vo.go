@@ -41,6 +41,8 @@ type VpnClientDetailVO struct {
 	Id *string `json:"id,omitempty"`
 	// The keepalive second of WireGuard peer should be within the range of 0-65535.
 	KeepAlive *int32 `json:"keepAlive,omitempty"`
+	// Prevents the client device from connecting to the internet if the VPN connection drops.
+	KillSwitch *bool `json:"killSwitch,omitempty"`
 	// The MTU of WireGuard VPN should be within the range of 576-1440.
 	Mtu *int32 `json:"mtu,omitempty"`
 	// VPN name.
@@ -71,6 +73,7 @@ type VpnClientDetailVO struct {
 	Status *bool `json:"status,omitempty"`
 	// The local IP address of WireGuard VPN.
 	TunnelIp *string `json:"tunnelIp,omitempty"`
+	// VPN configuration of the VPN
 	VpnConfiguration *VpnCertificateOpenApiVO `json:"vpnConfiguration,omitempty"`
 	// Client Vpn type. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard.
 	VpnType *int32 `json:"vpnType,omitempty"`
@@ -447,6 +450,38 @@ func (o *VpnClientDetailVO) HasKeepAlive() bool {
 // SetKeepAlive gets a reference to the given int32 and assigns it to the KeepAlive field.
 func (o *VpnClientDetailVO) SetKeepAlive(v int32) {
 	o.KeepAlive = &v
+}
+
+// GetKillSwitch returns the KillSwitch field value if set, zero value otherwise.
+func (o *VpnClientDetailVO) GetKillSwitch() bool {
+	if o == nil || IsNil(o.KillSwitch) {
+		var ret bool
+		return ret
+	}
+	return *o.KillSwitch
+}
+
+// GetKillSwitchOk returns a tuple with the KillSwitch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnClientDetailVO) GetKillSwitchOk() (*bool, bool) {
+	if o == nil || IsNil(o.KillSwitch) {
+		return nil, false
+	}
+	return o.KillSwitch, true
+}
+
+// HasKillSwitch returns a boolean if a field has been set.
+func (o *VpnClientDetailVO) HasKillSwitch() bool {
+	if o != nil && !IsNil(o.KillSwitch) {
+		return true
+	}
+
+	return false
+}
+
+// SetKillSwitch gets a reference to the given bool and assigns it to the KillSwitch field.
+func (o *VpnClientDetailVO) SetKillSwitch(v bool) {
+	o.KillSwitch = &v
 }
 
 // GetMtu returns the Mtu field value if set, zero value otherwise.
@@ -1099,6 +1134,9 @@ func (o VpnClientDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.KeepAlive) {
 		toSerialize["keepAlive"] = o.KeepAlive
+	}
+	if !IsNil(o.KillSwitch) {
+		toSerialize["killSwitch"] = o.KillSwitch
 	}
 	if !IsNil(o.Mtu) {
 		toSerialize["mtu"] = o.Mtu

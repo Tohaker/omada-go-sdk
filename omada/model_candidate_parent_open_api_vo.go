@@ -20,7 +20,7 @@ var _ MappedNullable = &CandidateParentOpenApiVO{}
 // CandidateParentOpenApiVO Candidate parent ap info
 type CandidateParentOpenApiVO struct {
 	// The number of child aps already connected to the candidate parent ap
-	Childsnum *int32 `json:"childsnum,omitempty"`
+	ChildsNum *int32 `json:"childsNum,omitempty"`
 	// The number of hops to mesh with the candidate parent AP
 	Hop *int32 `json:"hop,omitempty"`
 	// 0-init; 1-linking; 2-linked; 3-link fail; 4-offline
@@ -58,36 +58,36 @@ func NewCandidateParentOpenApiVOWithDefaults() *CandidateParentOpenApiVO {
 	return &this
 }
 
-// GetChildsnum returns the Childsnum field value if set, zero value otherwise.
-func (o *CandidateParentOpenApiVO) GetChildsnum() int32 {
-	if o == nil || IsNil(o.Childsnum) {
+// GetChildsNum returns the ChildsNum field value if set, zero value otherwise.
+func (o *CandidateParentOpenApiVO) GetChildsNum() int32 {
+	if o == nil || IsNil(o.ChildsNum) {
 		var ret int32
 		return ret
 	}
-	return *o.Childsnum
+	return *o.ChildsNum
 }
 
-// GetChildsnumOk returns a tuple with the Childsnum field value if set, nil otherwise
+// GetChildsNumOk returns a tuple with the ChildsNum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CandidateParentOpenApiVO) GetChildsnumOk() (*int32, bool) {
-	if o == nil || IsNil(o.Childsnum) {
+func (o *CandidateParentOpenApiVO) GetChildsNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.ChildsNum) {
 		return nil, false
 	}
-	return o.Childsnum, true
+	return o.ChildsNum, true
 }
 
-// HasChildsnum returns a boolean if a field has been set.
-func (o *CandidateParentOpenApiVO) HasChildsnum() bool {
-	if o != nil && !IsNil(o.Childsnum) {
+// HasChildsNum returns a boolean if a field has been set.
+func (o *CandidateParentOpenApiVO) HasChildsNum() bool {
+	if o != nil && !IsNil(o.ChildsNum) {
 		return true
 	}
 
 	return false
 }
 
-// SetChildsnum gets a reference to the given int32 and assigns it to the Childsnum field.
-func (o *CandidateParentOpenApiVO) SetChildsnum(v int32) {
-	o.Childsnum = &v
+// SetChildsNum gets a reference to the given int32 and assigns it to the ChildsNum field.
+func (o *CandidateParentOpenApiVO) SetChildsNum(v int32) {
+	o.ChildsNum = &v
 }
 
 // GetHop returns the Hop field value if set, zero value otherwise.
@@ -388,8 +388,8 @@ func (o CandidateParentOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o CandidateParentOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Childsnum) {
-		toSerialize["childsnum"] = o.Childsnum
+	if !IsNil(o.ChildsNum) {
+		toSerialize["childsNum"] = o.ChildsNum
 	}
 	if !IsNil(o.Hop) {
 		toSerialize["hop"] = o.Hop

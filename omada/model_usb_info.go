@@ -17,7 +17,7 @@ import (
 // checks if the UsbInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UsbInfo{}
 
-// UsbInfo USB info list.
+// UsbInfo struct for UsbInfo
 type UsbInfo struct {
 	// Custom greeting name.
 	CustomGreetingName *string `json:"customGreetingName,omitempty"`

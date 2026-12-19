@@ -19,8 +19,9 @@ import (
 // checks if the Ipv4IpoaOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4IpoaOpenApiVO{}
 
-// Ipv4IpoaOpenApiVO It is required when [protoType] is 8.
+// Ipv4IpoaOpenApiVO struct for Ipv4IpoaOpenApiVO
 type Ipv4IpoaOpenApiVO struct {
+	// The default gateway for the WAN port.
 	DefaultGateway string `json:"defaultGateway"`
 	// IP address
 	IpAddress string `json:"ipAddress"`
@@ -30,7 +31,9 @@ type Ipv4IpoaOpenApiVO struct {
 	PrimaryDns *string `json:"primaryDns,omitempty"`
 	// Secondary DNS
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
+	// The subnet mask for the WAN port.
 	SubnetMask string `json:"subnetMask"`
+	// The list of multiple WAN IP addresses.
 	WanMultipleIps []WanMultipleIpOpenApiVO `json:"wanMultipleIps,omitempty"`
 }
 

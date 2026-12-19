@@ -19,13 +19,21 @@ var _ MappedNullable = &AuthTypeDistributionVO{}
 
 // AuthTypeDistributionVO struct for AuthTypeDistributionVO
 type AuthTypeDistributionVO struct {
+	// Number of external Portal authentications.
 	ExternalPortal *int32 `json:"externalPortal,omitempty"`
+	// Number of external RADIUS authentications.
 	ExternalRadius *int32 `json:"externalRadius,omitempty"`
+	// Number of Facebook authentications.
 	Facebook *int32 `json:"facebook,omitempty"`
+	// Number of Google authentications.
 	Google *int32 `json:"google,omitempty"`
+	// Number of Hotspot authentications.
 	Hotspot *int32 `json:"hotspot,omitempty"`
+	// Number of LDAP authentications.
 	Ldap *int32 `json:"ldap,omitempty"`
+	// Number of authentications without an authentication method.
 	NoAuth *int32 `json:"noAuth,omitempty"`
+	// Number of simple-password authentications.
 	SimplePassword *int32 `json:"simplePassword,omitempty"`
 }
 

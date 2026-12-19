@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientPassword** | Pointer to **string** | Client password should contain 1 to 64 characters. | [optional] 
-**ClientUserName** | Pointer to **string** | Client username should contain 1 to 64 characters. | [optional] 
+**ClientUsername** | Pointer to **string** | Client username should contain 1 to 64 characters. | [optional] 
 **ClientVpnType** | **int32** | Client Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN. | 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN. | [optional] 
 **Encryption** | Pointer to **int32** | Encryption should be a value as follows: 0: Encrypted; 1: Unencrypted. | [optional] 
@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **ServicePort** | Pointer to **int32** | Service port should be within the range of 1–65535. | [optional] 
 **ServiceType** | Pointer to **int32** | Service type should be a value as follows: 0: UDP; 1: TCP. | [optional] 
 **Status** | Pointer to **bool** | Status of the VPN. | [optional] 
-**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) |  | [optional] 
+**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) | VPN configuration of the VPN | [optional] 
 **Wan** | **[]string** | WAN list of the VPN. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | 
 **WorkingMode** | Pointer to **int32** | Working mode should be a value as follows: 0: NAT; 1: Routing. | [optional] 
 
@@ -71,30 +71,30 @@ SetClientPassword sets ClientPassword field to given value.
 
 HasClientPassword returns a boolean if a field has been set.
 
-### GetClientUserName
+### GetClientUsername
 
-`func (o *ClientToSiteVpnClient) GetClientUserName() string`
+`func (o *ClientToSiteVpnClient) GetClientUsername() string`
 
-GetClientUserName returns the ClientUserName field if non-nil, zero value otherwise.
+GetClientUsername returns the ClientUsername field if non-nil, zero value otherwise.
 
-### GetClientUserNameOk
+### GetClientUsernameOk
 
-`func (o *ClientToSiteVpnClient) GetClientUserNameOk() (*string, bool)`
+`func (o *ClientToSiteVpnClient) GetClientUsernameOk() (*string, bool)`
 
-GetClientUserNameOk returns a tuple with the ClientUserName field if it's non-nil, zero value otherwise
+GetClientUsernameOk returns a tuple with the ClientUsername field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetClientUserName
+### SetClientUsername
 
-`func (o *ClientToSiteVpnClient) SetClientUserName(v string)`
+`func (o *ClientToSiteVpnClient) SetClientUsername(v string)`
 
-SetClientUserName sets ClientUserName field to given value.
+SetClientUsername sets ClientUsername field to given value.
 
-### HasClientUserName
+### HasClientUsername
 
-`func (o *ClientToSiteVpnClient) HasClientUserName() bool`
+`func (o *ClientToSiteVpnClient) HasClientUsername() bool`
 
-HasClientUserName returns a boolean if a field has been set.
+HasClientUsername returns a boolean if a field has been set.
 
 ### GetClientVpnType
 

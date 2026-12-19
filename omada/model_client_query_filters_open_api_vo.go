@@ -17,12 +17,14 @@ import (
 // checks if the ClientQueryFiltersOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientQueryFiltersOpenApiVO{}
 
-// ClientQueryFiltersOpenApiVO Filters of the query.
+// ClientQueryFiltersOpenApiVO struct for ClientQueryFiltersOpenApiVO
 type ClientQueryFiltersOpenApiVO struct {
 	// Filter by authStatus, 0: CONNECTED, 1: PENDING, 2: AUTHED, 3: AUTH_FREE
 	AuthStatus []int32 `json:"authStatus,omitempty"`
 	// Filter by authentication type
 	AuthType *string `json:"authType,omitempty"`
+	// Filter by client category.
+	Category []string `json:"category,omitempty"`
 	// Filter by the name of connected device.
 	Device []string `json:"device,omitempty"`
 	// Filter by the mac of connected device.
@@ -31,19 +33,29 @@ type ClientQueryFiltersOpenApiVO struct {
 	DeviceType []string `json:"deviceType,omitempty"`
 	// Filter by guest, effective only when wireless is true.
 	Guest []bool `json:"guest,omitempty"`
-	// Filter by health score, 0:No Data, 1 : poor 2 : fair 3 : good
+	// Filter by health score, -3:Disconnected, 0:No Data, 1:poor, 2:fair, 3:good
 	Health *int32 `json:"health,omitempty"`
 	// Filter by ipExist. true : Filter clients with existing IP addresses, false or null: unfiltered client.
 	IpExist *bool `json:"ipExist,omitempty"`
 	// Filter by ipcNvr, This filter will not affect clientStat result. true : filter by client type IPC or NVR, false or null: NOT filter by client type.
 	IpcNvr *bool `json:"ipcNvr,omitempty"`
+	// Filter by isManager. false: exclude manager clients from result; true or null: no filter applied.
+	IsManager *bool `json:"isManager,omitempty"`
+	// Filter by Lock to AP, true: filter by locked clients, false: filter by clients not locked to the selected AP, null: no Lock to AP filtering when lockDeviceMacs is empty
+	LockAp *bool `json:"lockAp,omitempty"`
+	// Filter by the AP MACs to which clients are locked. When provided without lockAp, only clients locked to the selected APs are returned.
+	LockDeviceMacs []string `json:"lockDeviceMacs,omitempty"`
 	// Filter by the model.
 	Model *string `json:"model,omitempty"`
 	// Filter by lan network name.
 	Network []string `json:"network,omitempty"`
+	// Filter by PPSK profile name. Currently applies to the ONLINE scope only.
+	PpskProfile []string `json:"ppskProfile,omitempty"`
 	// Filter by radio Id. 0 : 2.4G, 1 : 5G-1, 2 : 5G-2, 3 : 6G
 	RadioId []int32 `json:"radioId,omitempty"`
-	// Filter by history health data.
+	// Filter by client rate limit: true for enabled, false for disabled (including clients without rate limit settings), null or omitted for no filtering.
+	RateLimit *bool `json:"rateLimit,omitempty"`
+	// Filter by history health data. unit: millisecond
 	SourceTime *int64 `json:"sourceTime,omitempty"`
 	// Filter by ssid.
 	Ssid []string `json:"ssid,omitempty"`
@@ -138,6 +150,38 @@ func (o *ClientQueryFiltersOpenApiVO) HasAuthType() bool {
 // SetAuthType gets a reference to the given string and assigns it to the AuthType field.
 func (o *ClientQueryFiltersOpenApiVO) SetAuthType(v string) {
 	o.AuthType = &v
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetCategory() []string {
+	if o == nil || IsNil(o.Category) {
+		var ret []string
+		return ret
+	}
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetCategoryOk() ([]string, bool) {
+	if o == nil || IsNil(o.Category) {
+		return nil, false
+	}
+	return o.Category, true
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasCategory() bool {
+	if o != nil && !IsNil(o.Category) {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given []string and assigns it to the Category field.
+func (o *ClientQueryFiltersOpenApiVO) SetCategory(v []string) {
+	o.Category = v
 }
 
 // GetDevice returns the Device field value if set, zero value otherwise.
@@ -364,6 +408,102 @@ func (o *ClientQueryFiltersOpenApiVO) SetIpcNvr(v bool) {
 	o.IpcNvr = &v
 }
 
+// GetIsManager returns the IsManager field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetIsManager() bool {
+	if o == nil || IsNil(o.IsManager) {
+		var ret bool
+		return ret
+	}
+	return *o.IsManager
+}
+
+// GetIsManagerOk returns a tuple with the IsManager field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetIsManagerOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsManager) {
+		return nil, false
+	}
+	return o.IsManager, true
+}
+
+// HasIsManager returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasIsManager() bool {
+	if o != nil && !IsNil(o.IsManager) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsManager gets a reference to the given bool and assigns it to the IsManager field.
+func (o *ClientQueryFiltersOpenApiVO) SetIsManager(v bool) {
+	o.IsManager = &v
+}
+
+// GetLockAp returns the LockAp field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetLockAp() bool {
+	if o == nil || IsNil(o.LockAp) {
+		var ret bool
+		return ret
+	}
+	return *o.LockAp
+}
+
+// GetLockApOk returns a tuple with the LockAp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetLockApOk() (*bool, bool) {
+	if o == nil || IsNil(o.LockAp) {
+		return nil, false
+	}
+	return o.LockAp, true
+}
+
+// HasLockAp returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasLockAp() bool {
+	if o != nil && !IsNil(o.LockAp) {
+		return true
+	}
+
+	return false
+}
+
+// SetLockAp gets a reference to the given bool and assigns it to the LockAp field.
+func (o *ClientQueryFiltersOpenApiVO) SetLockAp(v bool) {
+	o.LockAp = &v
+}
+
+// GetLockDeviceMacs returns the LockDeviceMacs field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetLockDeviceMacs() []string {
+	if o == nil || IsNil(o.LockDeviceMacs) {
+		var ret []string
+		return ret
+	}
+	return o.LockDeviceMacs
+}
+
+// GetLockDeviceMacsOk returns a tuple with the LockDeviceMacs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetLockDeviceMacsOk() ([]string, bool) {
+	if o == nil || IsNil(o.LockDeviceMacs) {
+		return nil, false
+	}
+	return o.LockDeviceMacs, true
+}
+
+// HasLockDeviceMacs returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasLockDeviceMacs() bool {
+	if o != nil && !IsNil(o.LockDeviceMacs) {
+		return true
+	}
+
+	return false
+}
+
+// SetLockDeviceMacs gets a reference to the given []string and assigns it to the LockDeviceMacs field.
+func (o *ClientQueryFiltersOpenApiVO) SetLockDeviceMacs(v []string) {
+	o.LockDeviceMacs = v
+}
+
 // GetModel returns the Model field value if set, zero value otherwise.
 func (o *ClientQueryFiltersOpenApiVO) GetModel() string {
 	if o == nil || IsNil(o.Model) {
@@ -428,6 +568,38 @@ func (o *ClientQueryFiltersOpenApiVO) SetNetwork(v []string) {
 	o.Network = v
 }
 
+// GetPpskProfile returns the PpskProfile field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetPpskProfile() []string {
+	if o == nil || IsNil(o.PpskProfile) {
+		var ret []string
+		return ret
+	}
+	return o.PpskProfile
+}
+
+// GetPpskProfileOk returns a tuple with the PpskProfile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetPpskProfileOk() ([]string, bool) {
+	if o == nil || IsNil(o.PpskProfile) {
+		return nil, false
+	}
+	return o.PpskProfile, true
+}
+
+// HasPpskProfile returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasPpskProfile() bool {
+	if o != nil && !IsNil(o.PpskProfile) {
+		return true
+	}
+
+	return false
+}
+
+// SetPpskProfile gets a reference to the given []string and assigns it to the PpskProfile field.
+func (o *ClientQueryFiltersOpenApiVO) SetPpskProfile(v []string) {
+	o.PpskProfile = v
+}
+
 // GetRadioId returns the RadioId field value if set, zero value otherwise.
 func (o *ClientQueryFiltersOpenApiVO) GetRadioId() []int32 {
 	if o == nil || IsNil(o.RadioId) {
@@ -458,6 +630,38 @@ func (o *ClientQueryFiltersOpenApiVO) HasRadioId() bool {
 // SetRadioId gets a reference to the given []int32 and assigns it to the RadioId field.
 func (o *ClientQueryFiltersOpenApiVO) SetRadioId(v []int32) {
 	o.RadioId = v
+}
+
+// GetRateLimit returns the RateLimit field value if set, zero value otherwise.
+func (o *ClientQueryFiltersOpenApiVO) GetRateLimit() bool {
+	if o == nil || IsNil(o.RateLimit) {
+		var ret bool
+		return ret
+	}
+	return *o.RateLimit
+}
+
+// GetRateLimitOk returns a tuple with the RateLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientQueryFiltersOpenApiVO) GetRateLimitOk() (*bool, bool) {
+	if o == nil || IsNil(o.RateLimit) {
+		return nil, false
+	}
+	return o.RateLimit, true
+}
+
+// HasRateLimit returns a boolean if a field has been set.
+func (o *ClientQueryFiltersOpenApiVO) HasRateLimit() bool {
+	if o != nil && !IsNil(o.RateLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetRateLimit gets a reference to the given bool and assigns it to the RateLimit field.
+func (o *ClientQueryFiltersOpenApiVO) SetRateLimit(v bool) {
+	o.RateLimit = &v
 }
 
 // GetSourceTime returns the SourceTime field value if set, zero value otherwise.
@@ -700,6 +904,9 @@ func (o ClientQueryFiltersOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AuthType) {
 		toSerialize["authType"] = o.AuthType
 	}
+	if !IsNil(o.Category) {
+		toSerialize["category"] = o.Category
+	}
 	if !IsNil(o.Device) {
 		toSerialize["device"] = o.Device
 	}
@@ -721,14 +928,29 @@ func (o ClientQueryFiltersOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IpcNvr) {
 		toSerialize["ipcNvr"] = o.IpcNvr
 	}
+	if !IsNil(o.IsManager) {
+		toSerialize["isManager"] = o.IsManager
+	}
+	if !IsNil(o.LockAp) {
+		toSerialize["lockAp"] = o.LockAp
+	}
+	if !IsNil(o.LockDeviceMacs) {
+		toSerialize["lockDeviceMacs"] = o.LockDeviceMacs
+	}
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model
 	}
 	if !IsNil(o.Network) {
 		toSerialize["network"] = o.Network
 	}
+	if !IsNil(o.PpskProfile) {
+		toSerialize["ppskProfile"] = o.PpskProfile
+	}
 	if !IsNil(o.RadioId) {
 		toSerialize["radioId"] = o.RadioId
+	}
+	if !IsNil(o.RateLimit) {
+		toSerialize["rateLimit"] = o.RateLimit
 	}
 	if !IsNil(o.SourceTime) {
 		toSerialize["sourceTime"] = o.SourceTime

@@ -17,13 +17,19 @@ import (
 // checks if the AnomalyCauseVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AnomalyCauseVO{}
 
-// AnomalyCauseVO Root cause information map
+// AnomalyCauseVO struct for AnomalyCauseVO
 type AnomalyCauseVO struct {
+	// Operation advices of the cause. The map key is the advice code; the map value is the advice.
 	Advices *map[string]AnomalyAdviceVO `json:"advices,omitempty"`
+	// Client objects map. The map key is the client MAC address; the map value is the client object.
 	Clients *map[string]ClientObjectDTO `json:"clients,omitempty"`
+	// Parameters used by the cause content. The map key is a parameter name; the map value is the parameter value. Available parameters differ per event.
 	ContentParams *map[string]string `json:"contentParams,omitempty"`
+	// Chart data of the cause, such as curve, timeline, list, bar chart, protocol replay and port PoE. The map key is a chart name; the map value is the chart data, whose structure depends on the chart type.
 	Detail map[string]map[string]interface{} `json:"detail,omitempty"`
+	// Device objects map. The map key is the device MAC address; the map value is the device object.
 	Devices *map[string]DeviceObjectDTO `json:"devices,omitempty"`
+	// Parameters used by the cause title. The map key is a parameter name; the map value is the parameter value.
 	TitleParams *map[string]string `json:"titleParams,omitempty"`
 }
 

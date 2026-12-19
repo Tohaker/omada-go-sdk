@@ -19,13 +19,17 @@ import (
 // checks if the WanPortIpv6SettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanPortIpv6SettingOpenApiVO{}
 
-// WanPortIpv6SettingOpenApiVO Port IPv6 setting
+// WanPortIpv6SettingOpenApiVO struct for WanPortIpv6SettingOpenApiVO
 type WanPortIpv6SettingOpenApiVO struct {
 	// IPv6 enable.
 	Enable bool `json:"enable"`
+	// It is required when protoType is dynamic
 	Ipv6Dynamic *Ipv6DynamicOpenApiVO `json:"ipv6Dynamic,omitempty"`
+	// It is required when protoType is PPPoE
 	Ipv6Pppoe *Ipv6PppoeOpenApiVO `json:"ipv6Pppoe,omitempty"`
+	// It is required when protoType is static
 	Ipv6Static *Ipv6StaticOpenApiVO `json:"ipv6Static,omitempty"`
+	// It is required when protoType is 6to4Tunnel
 	Ipv6Tunnel *Ipv6TunnelOpenApiVO `json:"ipv6Tunnel,omitempty"`
 	// IPv6 connection type should be a value as follows: 0: static; 1: dynamic; 2: PPPoE; 3: 6to4Tunnel; 4: bridge.
 	ProtoType *int32 `json:"protoType,omitempty"`

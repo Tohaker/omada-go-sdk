@@ -17,13 +17,16 @@ import (
 // checks if the UserBriefVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UserBriefVO{}
 
-// UserBriefVO User list
+// UserBriefVO struct for UserBriefVO
 type UserBriefVO struct {
+	// User ID.
+	Id *string `json:"id,omitempty"`
 	// User name.
 	Name *string `json:"name,omitempty"`
 	// Temporary enable.
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`
-	// User ID.
+	// User ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	UserId *string `json:"userId,omitempty"`
 }
 
@@ -42,6 +45,38 @@ func NewUserBriefVO() *UserBriefVO {
 func NewUserBriefVOWithDefaults() *UserBriefVO {
 	this := UserBriefVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *UserBriefVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UserBriefVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *UserBriefVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *UserBriefVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -109,6 +144,7 @@ func (o *UserBriefVO) SetTemporaryEnable(v bool) {
 }
 
 // GetUserId returns the UserId field value if set, zero value otherwise.
+// Deprecated
 func (o *UserBriefVO) GetUserId() string {
 	if o == nil || IsNil(o.UserId) {
 		var ret string
@@ -119,6 +155,7 @@ func (o *UserBriefVO) GetUserId() string {
 
 // GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *UserBriefVO) GetUserIdOk() (*string, bool) {
 	if o == nil || IsNil(o.UserId) {
 		return nil, false
@@ -136,6 +173,7 @@ func (o *UserBriefVO) HasUserId() bool {
 }
 
 // SetUserId gets a reference to the given string and assigns it to the UserId field.
+// Deprecated
 func (o *UserBriefVO) SetUserId(v string) {
 	o.UserId = &v
 }
@@ -150,6 +188,9 @@ func (o UserBriefVO) MarshalJSON() ([]byte, error) {
 
 func (o UserBriefVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}

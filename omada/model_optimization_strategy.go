@@ -21,7 +21,7 @@ var _ MappedNullable = &OptimizationStrategy{}
 
 // OptimizationStrategy struct for OptimizationStrategy
 type OptimizationStrategy struct {
-	// Strategy of WLAN Optimization. 0: Global Optimization. 1: Optimization Adjustment, when WLAN Optimization is performed for the first time, that is, when API [get RF Planning Deploy History] returns ‘true’, this option is equivalent to Global Optimization.
+	// Strategy of WLAN Optimization. 0: Global Optimization. 1: Optimization Adjustment. When parameter [firstDeploy] of API [Get radio Frequency planning Deploy history] returns 'true', this option is equivalent to Global Optimization.
 	OptimizationStrategy int32 `json:"optimizationStrategy"`
 }
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LbEnable** | Pointer to **bool** |  | [optional] 
-**MaxClients** | Pointer to **int32** |  | [optional] 
+**LbEnable** | Pointer to **bool** | Enable or disable load balancing. | [optional] 
+**MaxClients** | Pointer to **int32** | Maximum number of associated clients, from 1 to 512. | [optional] 
 
 ## Methods
 

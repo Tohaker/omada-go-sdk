@@ -17,7 +17,7 @@ import (
 // checks if the IncidentRankingBandItemVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncidentRankingBandItemVO{}
 
-// IncidentRankingBandItemVO Top frequency bands ranked by incident count (e.g. 0=2.4GHz, 1=5GHz, 2=5GHz-2, 3=6GHz)
+// IncidentRankingBandItemVO struct for IncidentRankingBandItemVO
 type IncidentRankingBandItemVO struct {
 	// Frequency band identifier (e.g. 0=2.4GHz, 1=5GHz, 2=5GHz-2, 3=6GHz)
 	Band *int32 `json:"band,omitempty"`

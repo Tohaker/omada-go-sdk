@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | Pointer to **string** | Description of filter. It should be 1 - 128 characters | [optional] 
+**Description** | Pointer to **string** | Description of filter. It should be 0 - 128 characters | [optional] 
 **FilterName** | **string** | Filter name. It should be 1 - 128 characters | 
 **Rules** | **[]int32** | Rule ID list can be obtained from &#39;Get rule list&#39; interface. | 
 

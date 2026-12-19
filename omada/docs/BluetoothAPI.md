@@ -1,33 +1,35 @@
 # BluetoothAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchDeleteBtIbeaconConfig**](BluetoothAPI.md#batchdeletebtibeaconconfig) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch | Batch delete Bluetooth Advertising
 [**BatchDeleteBtIbeaconConfigV2**](BluetoothAPI.md#batchdeletebtibeaconconfigv2) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch | Batch delete Bluetooth Advertising v2
+[**BatchDeleteBtIbeaconConfigV2ByVersionHeader**](BluetoothAPI.md#batchdeletebtibeaconconfigv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-delete | Batch delete Bluetooth Advertising V2
 [**BatchDeleteIotServer**](BluetoothAPI.md#batchdeleteiotserver) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/batch-delete | Batch Delete IoT Transport Stream
-[**BatchModifyBtIbeaconConfig**](BluetoothAPI.md#batchmodifybtibeaconconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-config | Batch modify Bluetooth Advertising
+[**BatchDeleteIotServerByPost**](BluetoothAPI.md#batchdeleteiotserverbypost) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/batch-delete | Batch delete existing IoT servers
 [**BatchModifyBtIbeaconConfigV2**](BluetoothAPI.md#batchmodifybtibeaconconfigv2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-config | Batch modify Bluetooth Advertising
-[**BatchModifyIotDeviceTransmitPower**](BluetoothAPI.md#batchmodifyiotdevicetransmitpower) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power | Batch Modify transmit power of IoT devices.
-[**CreateBtIbeaconConfig**](BluetoothAPI.md#createbtibeaconconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config | Create Bluetooth Advertising
+[**BatchModifyBtIbeaconConfigV2ByVersionHeader**](BluetoothAPI.md#batchmodifybtibeaconconfigv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-config | Batch modify Bluetooth Advertising V2
+[**BatchModifyIotDeviceTransmitPower**](BluetoothAPI.md#batchmodifyiotdevicetransmitpower) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power | Batch modify transmit power of IoT devices
 [**CreateBtIbeaconConfigV2**](BluetoothAPI.md#createbtibeaconconfigv2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config | Create Bluetooth Advertising v2
+[**CreateBtIbeaconConfigV2ByVersionHeader**](BluetoothAPI.md#createbtibeaconconfigv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config | Create Bluetooth Advertising V2
 [**CreateIotServer**](BluetoothAPI.md#createiotserver) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers | Create IoT Transport Stream
-[**DeleteBtIbeaconConfig**](BluetoothAPI.md#deletebtibeaconconfig) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} | Delete Bluetooth Advertising
-[**DeleteBtIbeaconConfigV2**](BluetoothAPI.md#deletebtibeaconconfigv2) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} | Delete Bluetooth Advertising v2
-[**DeleteIotServer**](BluetoothAPI.md#deleteiotserver) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id} | Delete IoT Transport Stream
-[**GetGridBtIbeaconDevices**](BluetoothAPI.md#getgridbtibeacondevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices | Get Bluetooth Advertising Devices
-[**GetGridBtIbeaconList**](BluetoothAPI.md#getgridbtibeaconlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config | Get Bluetooth Advertising
+[**DeleteBtIbeaconConfigV2**](BluetoothAPI.md#deletebtibeaconconfigv2) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId} | Delete Bluetooth Advertising v2
+[**DeleteBtIbeaconConfigV2ByVersionHeader**](BluetoothAPI.md#deletebtibeaconconfigv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId} | Delete Bluetooth Advertising V2
+[**DeleteIotServer**](BluetoothAPI.md#deleteiotserver) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{serverId} | Delete IoT Transport Stream
+[**GetGridBtIbeaconDevices**](BluetoothAPI.md#getgridbtibeacondevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices | Get Bluetooth Advertising devices
 [**GetGridBtIbeaconListV2**](BluetoothAPI.md#getgridbtibeaconlistv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config | Get Bluetooth Advertising v2
+[**GetGridBtIbeaconListV2ByVersionHeader**](BluetoothAPI.md#getgridbtibeaconlistv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config | Get Bluetooth Advertising V2
 [**GetGridIotServer**](BluetoothAPI.md#getgridiotserver) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers | Get IoT Transport Steam
 [**GetIotBlueToothAgingTime**](BluetoothAPI.md#getiotbluetoothagingtime) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/aging-time | Get Aging Time
 [**GetIotDeviceTransmitPowerInfoList**](BluetoothAPI.md#getiotdevicetransmitpowerinfolist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio/transmit-power | Get IoT devices with transmit power
-[**GetIotRadioSetting**](BluetoothAPI.md#getiotradiosetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio | Get Iot Radio Setting
-[**ModifyBtIbeaconConfig**](BluetoothAPI.md#modifybtibeaconconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} | Modify Bluetooth Advertising
-[**ModifyBtIbeaconConfigV2**](BluetoothAPI.md#modifybtibeaconconfigv2) | **Put** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id} | Modify Bluetooth Advertising v2
+[**GetIotRadioSetting**](BluetoothAPI.md#getiotradiosetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio | Get IoT radio setting
+[**ModifyBtIbeaconConfigV2**](BluetoothAPI.md#modifybtibeaconconfigv2) | **Put** /openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId} | Modify Bluetooth Advertising v2
+[**ModifyBtIbeaconConfigV2ByVersionHeader**](BluetoothAPI.md#modifybtibeaconconfigv2byversionheader) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId} | Modify Bluetooth Advertising V2
 [**ModifyIotBlueToothAgingTime**](BluetoothAPI.md#modifyiotbluetoothagingtime) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/aging-time | Modify Aging Time
-[**ModifyIotRadioSetting**](BluetoothAPI.md#modifyiotradiosetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio | Modify Iot Radio Setting
-[**ModifyIotServer**](BluetoothAPI.md#modifyiotserver) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id} | Modify IoT Transport Steam
+[**ModifyIotRadioSetting**](BluetoothAPI.md#modifyiotradiosetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/radio | Modify IoT radio setting
+[**ModifyIotServer**](BluetoothAPI.md#modifyiotserver) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{serverId} | Modify IoT Transport Steam
 
 
 
@@ -54,7 +56,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO() // BatchDeleteCommonOpenApiVO | 
+	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO([]string{"Ids_example"}) // BatchDeleteCommonOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -129,7 +131,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO() // BatchDeleteCommonOpenApiVO | 
+	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO([]string{"Ids_example"}) // BatchDeleteCommonOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -181,6 +183,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchDeleteBtIbeaconConfigV2ByVersionHeader
+
+> OperationResponseWithoutResult BatchDeleteBtIbeaconConfigV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO).Execute()
+
+Batch delete Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO([]string{"Ids_example"}) // BatchDeleteCommonOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.BatchDeleteBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.BatchDeleteBtIbeaconConfigV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteBtIbeaconConfigV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.BatchDeleteBtIbeaconConfigV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **batchDeleteCommonOpenApiVO** | [**BatchDeleteCommonOpenApiVO**](BatchDeleteCommonOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## BatchDeleteIotServer
 
 > OperationResponseWithoutResult BatchDeleteIotServer(ctx, omadacId, siteId).BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO).Execute()
@@ -204,7 +283,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO() // BatchDeleteCommonOpenApiVO | 
+	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO([]string{"Ids_example"}) // BatchDeleteCommonOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -256,11 +335,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## BatchModifyBtIbeaconConfig
+## BatchDeleteIotServerByPost
 
-> OperationResponseWithoutResult BatchModifyBtIbeaconConfig(ctx, omadacId, siteId).BatchModifyIbeaconOpenApiVO(batchModifyIbeaconOpenApiVO).Execute()
+> OperationResponseWithoutResult BatchDeleteIotServerByPost(ctx, omadacId, siteId).BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO).Execute()
 
-Batch modify Bluetooth Advertising
+Batch delete existing IoT servers
 
 
 
@@ -279,17 +358,17 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	batchModifyIbeaconOpenApiVO := *openapiclient.NewBatchModifyIbeaconOpenApiVO() // BatchModifyIbeaconOpenApiVO | 
+	batchDeleteCommonOpenApiVO := *openapiclient.NewBatchDeleteCommonOpenApiVO([]string{"Ids_example"}) // BatchDeleteCommonOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.BatchModifyBtIbeaconConfig(context.Background(), omadacId, siteId).BatchModifyIbeaconOpenApiVO(batchModifyIbeaconOpenApiVO).Execute()
+	resp, r, err := apiClient.BluetoothAPI.BatchDeleteIotServerByPost(context.Background(), omadacId, siteId).BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.BatchModifyBtIbeaconConfig``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.BatchDeleteIotServerByPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `BatchModifyBtIbeaconConfig`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.BatchModifyBtIbeaconConfig`: %v\n", resp)
+	// response from `BatchDeleteIotServerByPost`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.BatchDeleteIotServerByPost`: %v\n", resp)
 }
 ```
 
@@ -304,14 +383,14 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiBatchModifyBtIbeaconConfigRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiBatchDeleteIotServerByPostRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **batchModifyIbeaconOpenApiVO** | [**BatchModifyIbeaconOpenApiVO**](BatchModifyIbeaconOpenApiVO.md) |  | 
+ **batchDeleteCommonOpenApiVO** | [**BatchDeleteCommonOpenApiVO**](BatchDeleteCommonOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -406,11 +485,88 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchModifyBtIbeaconConfigV2ByVersionHeader
+
+> OperationResponseWithoutResult BatchModifyBtIbeaconConfigV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).BatchModifyIbeaconV2OpenApiVO(batchModifyIbeaconV2OpenApiVO).Execute()
+
+Batch modify Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	batchModifyIbeaconV2OpenApiVO := *openapiclient.NewBatchModifyIbeaconV2OpenApiVO() // BatchModifyIbeaconV2OpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.BatchModifyBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).BatchModifyIbeaconV2OpenApiVO(batchModifyIbeaconV2OpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.BatchModifyBtIbeaconConfigV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchModifyBtIbeaconConfigV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.BatchModifyBtIbeaconConfigV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **batchModifyIbeaconV2OpenApiVO** | [**BatchModifyIbeaconV2OpenApiVO**](BatchModifyIbeaconV2OpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## BatchModifyIotDeviceTransmitPower
 
 > OperationResponseWithoutResult BatchModifyIotDeviceTransmitPower(ctx, omadacId, siteId).BatchConfigIotTransmitPowerOpenApiVO(batchConfigIotTransmitPowerOpenApiVO).Execute()
 
-Batch Modify transmit power of IoT devices.
+Batch modify transmit power of IoT devices
 
 
 
@@ -481,81 +637,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateBtIbeaconConfig
-
-> OperationResponseWithoutResult CreateBtIbeaconConfig(ctx, omadacId, siteId).ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO).Execute()
-
-Create Bluetooth Advertising
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	configIotBtIbeaconOpenApiVO := *openapiclient.NewConfigIotBtIbeaconOpenApiVO([]string{"MacList_example"}, "Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.CreateBtIbeaconConfig(context.Background(), omadacId, siteId).ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.CreateBtIbeaconConfig``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreateBtIbeaconConfig`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.CreateBtIbeaconConfig`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreateBtIbeaconConfigRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **configIotBtIbeaconOpenApiVO** | [**ConfigIotBtIbeaconOpenApiVO**](ConfigIotBtIbeaconOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## CreateBtIbeaconConfigV2
 
 > OperationResponseWithoutResult CreateBtIbeaconConfigV2(ctx, omadacId, siteId).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
@@ -579,7 +660,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO([]string{"MacList_example"}, "Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
+	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO("Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -611,6 +692,83 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **configIotBtIbeaconV2OpenApiVO** | [**ConfigIotBtIbeaconV2OpenApiVO**](ConfigIotBtIbeaconV2OpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateBtIbeaconConfigV2ByVersionHeader
+
+> OperationResponseWithoutResult CreateBtIbeaconConfigV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+
+Create Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO("Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.CreateBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.CreateBtIbeaconConfigV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateBtIbeaconConfigV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.CreateBtIbeaconConfigV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBtIbeaconConfigV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **configIotBtIbeaconV2OpenApiVO** | [**ConfigIotBtIbeaconV2OpenApiVO**](ConfigIotBtIbeaconV2OpenApiVO.md) |  | 
 
 ### Return type
@@ -706,85 +864,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteBtIbeaconConfig
-
-> OperationResponseWithoutResult DeleteBtIbeaconConfig(ctx, omadacId, siteId, id).Execute()
-
-Delete Bluetooth Advertising
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bluetooth Advertising entry ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfig(context.Background(), omadacId, siteId, id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.DeleteBtIbeaconConfig``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeleteBtIbeaconConfig`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.DeleteBtIbeaconConfig`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**id** | **string** | Bluetooth Advertising entry ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeleteBtIbeaconConfigRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## DeleteBtIbeaconConfigV2
 
-> OperationResponseWithoutResult DeleteBtIbeaconConfigV2(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteBtIbeaconConfigV2(ctx, omadacId, siteId, configId).Execute()
 
 Delete Bluetooth Advertising v2
 
@@ -805,11 +887,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bluetooth Advertising entry ID
+	configId := "configId_example" // string | Bluetooth Advertising entry ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2(context.Background(), omadacId, siteId, configId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.DeleteBtIbeaconConfigV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -827,7 +909,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Bluetooth Advertising entry ID | 
+**configId** | **string** | Bluetooth Advertising entry ID | 
 
 ### Other Parameters
 
@@ -858,9 +940,87 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteBtIbeaconConfigV2ByVersionHeader
+
+> OperationResponseWithoutResult DeleteBtIbeaconConfigV2ByVersionHeader(ctx, omadacId, siteId, configId).ApiVersion(apiVersion).Execute()
+
+Delete Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	configId := "configId_example" // string | Bluetooth Advertising entry ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId, configId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.DeleteBtIbeaconConfigV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteBtIbeaconConfigV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.DeleteBtIbeaconConfigV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**configId** | **string** | Bluetooth Advertising entry ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteBtIbeaconConfigV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteIotServer
 
-> OperationResponseWithoutResult DeleteIotServer(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteIotServer(ctx, omadacId, siteId, serverId).Execute()
 
 Delete IoT Transport Stream
 
@@ -881,11 +1041,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | IoT Transport Stream entry ID
+	serverId := "serverId_example" // string | IoT Transport Stream entry ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.DeleteIotServer(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.BluetoothAPI.DeleteIotServer(context.Background(), omadacId, siteId, serverId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.DeleteIotServer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -903,7 +1063,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | IoT Transport Stream entry ID | 
+**serverId** | **string** | IoT Transport Stream entry ID | 
 
 ### Other Parameters
 
@@ -936,9 +1096,9 @@ Name | Type | Description  | Notes
 
 ## GetGridBtIbeaconDevices
 
-> GridVOApBtDetailOpenApiVO GetGridBtIbeaconDevices(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOApBtDetailOpenApiVO GetGridBtIbeaconDevices(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Bluetooth Advertising Devices
+Get Bluetooth Advertising devices
 
 
 
@@ -957,8 +1117,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -967,7 +1127,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetGridBtIbeaconDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridBtIbeaconDevices`: GridVOApBtDetailOpenApiVO
+	// response from `GetGridBtIbeaconDevices`: OperationResponseGridVOApBtDetailOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetGridBtIbeaconDevices`: %v\n", resp)
 }
 ```
@@ -990,89 +1150,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOApBtDetailOpenApiVO**](GridVOApBtDetailOpenApiVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetGridBtIbeaconList
-
-> GridVOIotBtIbeaconOpenApiVO GetGridBtIbeaconList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-
-Get Bluetooth Advertising
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.GetGridBtIbeaconList(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetGridBtIbeaconList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetGridBtIbeaconList`: GridVOIotBtIbeaconOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetGridBtIbeaconList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetGridBtIbeaconListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
-
-### Return type
-
-[**GridVOIotBtIbeaconOpenApiVO**](GridVOIotBtIbeaconOpenApiVO.md)
+[**OperationResponseGridVOApBtDetailOpenApiVO**](OperationResponseGridVOApBtDetailOpenApiVO.md)
 
 ### Authorization
 
@@ -1111,8 +1194,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1144,8 +1227,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1165,9 +1248,88 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetGridBtIbeaconListV2ByVersionHeader
+
+> OperationResponseGridVOIotBtIbeaconOpenApiVO GetGridBtIbeaconListV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+
+Get Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.GetGridBtIbeaconListV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetGridBtIbeaconListV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridBtIbeaconListV2ByVersionHeader`: OperationResponseGridVOIotBtIbeaconOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetGridBtIbeaconListV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridBtIbeaconListV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOIotBtIbeaconOpenApiVO**](OperationResponseGridVOIotBtIbeaconOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGridIotServer
 
-> GridVOIotServerOpenApiVO GetGridIotServer(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOIotServerOpenApiVO GetGridIotServer(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get IoT Transport Steam
 
@@ -1188,8 +1350,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1198,7 +1360,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetGridIotServer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridIotServer`: GridVOIotServerOpenApiVO
+	// response from `GetGridIotServer`: OperationResponseGridVOIotServerOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetGridIotServer`: %v\n", resp)
 }
 ```
@@ -1221,12 +1383,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOIotServerOpenApiVO**](GridVOIotServerOpenApiVO.md)
+[**OperationResponseGridVOIotServerOpenApiVO**](OperationResponseGridVOIotServerOpenApiVO.md)
 
 ### Authorization
 
@@ -1317,7 +1479,7 @@ Name | Type | Description  | Notes
 
 ## GetIotDeviceTransmitPowerInfoList
 
-> GridVOIotDeviceRadioInfoOpenApiVO GetIotDeviceTransmitPowerInfoList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+> OperationResponseGridVOIotDeviceRadioInfoOpenApiVO GetIotDeviceTransmitPowerInfoList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
 Get IoT devices with transmit power
 
@@ -1338,8 +1500,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field Device Name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1349,7 +1511,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetIotDeviceTransmitPowerInfoList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetIotDeviceTransmitPowerInfoList`: GridVOIotDeviceRadioInfoOpenApiVO
+	// response from `GetIotDeviceTransmitPowerInfoList`: OperationResponseGridVOIotDeviceRadioInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetIotDeviceTransmitPowerInfoList`: %v\n", resp)
 }
 ```
@@ -1372,13 +1534,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field Device Name | 
 
 ### Return type
 
-[**GridVOIotDeviceRadioInfoOpenApiVO**](GridVOIotDeviceRadioInfoOpenApiVO.md)
+[**OperationResponseGridVOIotDeviceRadioInfoOpenApiVO**](OperationResponseGridVOIotDeviceRadioInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -1396,9 +1558,9 @@ Name | Type | Description  | Notes
 
 ## GetIotRadioSetting
 
-> IotRadioSettingOpenApiVO GetIotRadioSetting(ctx, omadacId, siteId).Execute()
+> OperationResponseIotRadioSettingOpenApiVO GetIotRadioSetting(ctx, omadacId, siteId).Execute()
 
-Get Iot Radio Setting
+Get IoT radio setting
 
 
 
@@ -1425,7 +1587,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.GetIotRadioSetting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetIotRadioSetting`: IotRadioSettingOpenApiVO
+	// response from `GetIotRadioSetting`: OperationResponseIotRadioSettingOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.GetIotRadioSetting`: %v\n", resp)
 }
 ```
@@ -1451,7 +1613,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**IotRadioSettingOpenApiVO**](IotRadioSettingOpenApiVO.md)
+[**OperationResponseIotRadioSettingOpenApiVO**](OperationResponseIotRadioSettingOpenApiVO.md)
 
 ### Authorization
 
@@ -1467,87 +1629,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyBtIbeaconConfig
-
-> OperationResponseWithoutResult ModifyBtIbeaconConfig(ctx, omadacId, siteId, id).ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO).Execute()
-
-Modify Bluetooth Advertising
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bluetooth Advertising entry ID
-	configIotBtIbeaconOpenApiVO := *openapiclient.NewConfigIotBtIbeaconOpenApiVO([]string{"MacList_example"}, "Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfig(context.Background(), omadacId, siteId, id).ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.ModifyBtIbeaconConfig``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyBtIbeaconConfig`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.ModifyBtIbeaconConfig`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**id** | **string** | Bluetooth Advertising entry ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyBtIbeaconConfigRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **configIotBtIbeaconOpenApiVO** | [**ConfigIotBtIbeaconOpenApiVO**](ConfigIotBtIbeaconOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ModifyBtIbeaconConfigV2
 
-> OperationResponseWithoutResult ModifyBtIbeaconConfigV2(ctx, omadacId, siteId, id).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyBtIbeaconConfigV2(ctx, omadacId, siteId, configId).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
 
 Modify Bluetooth Advertising v2
 
@@ -1568,12 +1652,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bluetooth Advertising entry ID
-	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO([]string{"MacList_example"}, "Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
+	configId := "configId_example" // string | Bluetooth Advertising entry ID
+	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO("Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2(context.Background(), omadacId, siteId, id).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+	resp, r, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2(context.Background(), omadacId, siteId, configId).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.ModifyBtIbeaconConfigV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1591,7 +1675,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Bluetooth Advertising entry ID | 
+**configId** | **string** | Bluetooth Advertising entry ID | 
 
 ### Other Parameters
 
@@ -1603,6 +1687,86 @@ Name | Type | Description  | Notes
 
 
 
+ **configIotBtIbeaconV2OpenApiVO** | [**ConfigIotBtIbeaconV2OpenApiVO**](ConfigIotBtIbeaconV2OpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyBtIbeaconConfigV2ByVersionHeader
+
+> OperationResponseWithoutResult ModifyBtIbeaconConfigV2ByVersionHeader(ctx, omadacId, siteId, configId).ApiVersion(apiVersion).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+
+Modify Bluetooth Advertising V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	configId := "configId_example" // string | Bluetooth Advertising entry ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	configIotBtIbeaconV2OpenApiVO := *openapiclient.NewConfigIotBtIbeaconV2OpenApiVO("Major_example", "Minor_example", "Name_example", "Uuid_example") // ConfigIotBtIbeaconV2OpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId, configId).ApiVersion(apiVersion).ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.ModifyBtIbeaconConfigV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyBtIbeaconConfigV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BluetoothAPI.ModifyBtIbeaconConfigV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**configId** | **string** | Bluetooth Advertising entry ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyBtIbeaconConfigV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **configIotBtIbeaconV2OpenApiVO** | [**ConfigIotBtIbeaconV2OpenApiVO**](ConfigIotBtIbeaconV2OpenApiVO.md) |  | 
 
 ### Return type
@@ -1702,7 +1866,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyIotRadioSetting(ctx, omadacId, siteId).IotRadioSettingOpenApiVO(iotRadioSettingOpenApiVO).Execute()
 
-Modify Iot Radio Setting
+Modify IoT radio setting
 
 
 
@@ -1775,7 +1939,7 @@ Name | Type | Description  | Notes
 
 ## ModifyIotServer
 
-> OperationResponseWithoutResult ModifyIotServer(ctx, omadacId, siteId, id).ConfigIotServerOpenApiVO(configIotServerOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyIotServer(ctx, omadacId, siteId, serverId).ConfigIotServerOpenApiVO(configIotServerOpenApiVO).Execute()
 
 Modify IoT Transport Steam
 
@@ -1796,12 +1960,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | IoT Transport Stream entry ID
+	serverId := "serverId_example" // string | IoT Transport Stream entry ID
 	configIotServerOpenApiVO := *openapiclient.NewConfigIotServerOpenApiVO("AccessToken_example", int32(123), false, "ClientId_example", []int32{int32(123)}, false, "Name_example", false, int32(123), int32(123), "ServerUrl_example") // ConfigIotServerOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BluetoothAPI.ModifyIotServer(context.Background(), omadacId, siteId, id).ConfigIotServerOpenApiVO(configIotServerOpenApiVO).Execute()
+	resp, r, err := apiClient.BluetoothAPI.ModifyIotServer(context.Background(), omadacId, siteId, serverId).ConfigIotServerOpenApiVO(configIotServerOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BluetoothAPI.ModifyIotServer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1819,7 +1983,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | IoT Transport Stream entry ID | 
+**serverId** | **string** | IoT Transport Stream entry ID | 
 
 ### Other Parameters
 

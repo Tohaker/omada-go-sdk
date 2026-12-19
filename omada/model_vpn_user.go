@@ -25,7 +25,7 @@ type VpnUser struct {
 	Id *string `json:"id,omitempty"`
 	// Local IP of the VPN user.
 	LocalIp *string `json:"localIp,omitempty"`
-	// Max connections should be within the range of 1–100.
+	// Max connections of the VPN user.
 	MaxConnections *int32 `json:"maxConnections,omitempty"`
 	// Password of the VPN user.
 	Password *string `json:"password,omitempty"`

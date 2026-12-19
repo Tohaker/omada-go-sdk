@@ -17,7 +17,7 @@ import (
 // checks if the DataRateDistributionVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DataRateDistributionVO{}
 
-// DataRateDistributionVO Clients data rate distribution trend
+// DataRateDistributionVO struct for DataRateDistributionVO
 type DataRateDistributionVO struct {
 	// 802.11n/ac/ax speed distribution: [>=72, [12,72), <12] Mbps
 	DataRateAboveWifi4 []int32 `json:"dataRateAboveWifi4,omitempty"`

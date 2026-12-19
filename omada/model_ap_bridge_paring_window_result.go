@@ -19,8 +19,11 @@ var _ MappedNullable = &APBridgeParingWindowResult{}
 
 // APBridgeParingWindowResult struct for APBridgeParingWindowResult
 type APBridgeParingWindowResult struct {
+	// List of client APs detected during the pairing window.
 	ClientAps []ApBridgeClientApOpenApiVO `json:"clientAps,omitempty"`
+	// Elapsed time since the pairing window started, unit: millisecond.
 	Countdown *int64 `json:"countdown,omitempty"`
+	// Pairing window status, 0: Off; 1: On.
 	Status *int32 `json:"status,omitempty"`
 }
 

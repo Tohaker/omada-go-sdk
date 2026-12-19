@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApPortConfigResultSettings** | Pointer to [**ApPortConfigResultSettingsVO**](ApPortConfigResultSettingsVO.md) |  | [optional] 
+**ApPortConfigResultSettings** | Pointer to [**ApPortConfigResultSettingsVO**](ApPortConfigResultSettingsVO.md) | ap port config result detail setting. | [optional] 
 **ErrorCode** | Pointer to **int32** | error code. | [optional] 
 **LanPort** | Pointer to **string** | lanPort | [optional] 
 **Msg** | Pointer to **string** | error msg | [optional] 

@@ -19,7 +19,7 @@ import (
 // checks if the VpnIPSubnetsOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VpnIPSubnetsOpenApiVO{}
 
-// VpnIPSubnetsOpenApiVO Custom networks of the VPN.
+// VpnIPSubnetsOpenApiVO struct for VpnIPSubnetsOpenApiVO
 type VpnIPSubnetsOpenApiVO struct {
 	// IP address, should be a valid IP format.
 	Ip string `json:"ip"`

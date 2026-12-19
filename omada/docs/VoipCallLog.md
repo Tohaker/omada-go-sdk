@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **NumberOrContact** | Pointer to **string** | The number or contact person of callLog. | [optional] 
 **Port** | Pointer to **int32** | FXS port id of this call log. | [optional] 
 **Status** | Pointer to **int32** | The status of callLog. | [optional] 
-**TelephonyDevice** | Pointer to [**CallLogDeviceOpenApiVO**](CallLogDeviceOpenApiVO.md) |  | [optional] 
+**TelephonyDevice** | Pointer to [**CallLogDeviceOpenApiVO**](CallLogDeviceOpenApiVO.md) | The telephonyDevice description of callLog. | [optional] 
 
 ## Methods
 

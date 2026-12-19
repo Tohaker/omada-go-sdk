@@ -17,7 +17,7 @@ import (
 // checks if the PortalNetworkOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortalNetworkOpenApiVO{}
 
-// PortalNetworkOpenApiVO Network list of the portals.
+// PortalNetworkOpenApiVO struct for PortalNetworkOpenApiVO
 type PortalNetworkOpenApiVO struct {
 	// Network ID
 	Id *string `json:"id,omitempty"`

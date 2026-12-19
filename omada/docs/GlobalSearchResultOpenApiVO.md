@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Devices** | Pointer to [**[]DeviceGlobalSearchSummary**](DeviceGlobalSearchSummary.md) | device list result | [optional] 
-**SiteNames** | Pointer to **map[string]string** | site name | [optional] 
+**SiteNames** | Pointer to **map[string]string** | Name of each matched site. The map key is the site ID, and the map value is the site name. | [optional] 
 
 ## Methods
 

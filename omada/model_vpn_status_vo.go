@@ -21,6 +21,7 @@ var _ MappedNullable = &VpnStatusVO{}
 
 // VpnStatusVO struct for VpnStatusVO
 type VpnStatusVO struct {
+	// Whether the VPN is enabled.
 	Status bool `json:"status"`
 }
 

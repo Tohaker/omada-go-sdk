@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Action** | Pointer to **int32** | 0 means radio off, indicating the Wi-Fi function is off during the selected period; 1 means radio on, indicating the Wi-Fi function is on during the selected period. | [optional] 
+**Action** | Pointer to **int32** | Action should be a value as follows: 0: Turn off Wi-Fi during the selected period; 1: Turn on Wi-Fi during the selected period. | [optional] 
 **ScheduleId** | Pointer to **string** | This field represents Time Range Profile ID. Time Range Profile can be created using Create time range profile interface, and Time Range Profile ID can be obtained from Get time range profile list interface. | [optional] 
-**WlanScheduleEnable** | **bool** | SSID WLAN schedule global config status. True: enable, false: disable. | 
+**WlanScheduleEnable** | **bool** | SSID WLAN schedule global config status. true: enabled; false: disabled. Required. | 
 
 ## Methods
 

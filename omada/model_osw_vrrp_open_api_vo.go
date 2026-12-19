@@ -25,7 +25,7 @@ type OswVrrpOpenApiVO struct {
 	AdvertiseTimer int32 `json:"advertiseTimer"`
 	// Authentication type should be a value as follows: 0: NONE, 1: Simple, 2: MD5
 	Authentication int32 `json:"authentication"`
-	// DelayTime should be within the range of 0-255, default setting is 0 and the unit is second
+	// DelayTime should be within the range of 0-255, default setting is 0. Unit: second. and the unit is second
 	DelayTime int32 `json:"delayTime"`
 	// Up to 8 entries are allowed for the deviceList, and it cannot be empty.
 	DeviceList []OswVrrpDeviceOpenApiVO `json:"deviceList,omitempty"`

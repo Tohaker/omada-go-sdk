@@ -19,8 +19,9 @@ import (
 // checks if the RateLimitOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RateLimitOpenApiVO{}
 
-// RateLimitOpenApiVO When configuring rate limit, can only configure one of rateLimitProfileId or customRateLimit
+// RateLimitOpenApiVO struct for RateLimitOpenApiVO
 type RateLimitOpenApiVO struct {
+	// Custom configuration rate limit.
 	CustomRateLimit *CustomRateLimitOpenApiVO `json:"customRateLimit,omitempty"`
 	// Mode of configure rate limit should be a value as follows: 0: customRateLimit; 1: rateLimitProfileId.
 	Mode int32 `json:"mode"`

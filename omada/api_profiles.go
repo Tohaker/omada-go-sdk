@@ -24,26 +24,46 @@ import (
 type ProfilesAPI interface {
 
 	/*
-	AddPSKsToPPSKProfile Add PSKs to PPSK profile
+	AddPSKs Add PSKs to PPSK profile
 
-	Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param profileId PPSK profile Id
+	@return ProfilesAPIAddPSKsRequest
+	*/
+	AddPSKs(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIAddPSKsRequest
+
+	// AddPSKsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	AddPSKsExecute(r ProfilesAPIAddPSKsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	AddPSKsToPPSKProfile Add PSKs to PPSK profile
+
+	Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param profileId PPSK profile ID
 	@return ProfilesAPIAddPSKsToPPSKProfileRequest
+
+	Deprecated
 	*/
 	AddPSKsToPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIAddPSKsToPPSKProfileRequest
 
 	// AddPSKsToPPSKProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	AddPSKsToPPSKProfileExecute(r ProfilesAPIAddPSKsToPPSKProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	AutoCreatePPSK Auto Create PSKs
+	AutoCreatePPSK Auto create PSKs
 
-	Auto Create PSKs<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Auto Create PSKs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -53,18 +73,74 @@ type ProfilesAPI interface {
 	AutoCreatePPSK(ctx context.Context, omadacId string, siteId string) ProfilesAPIAutoCreatePPSKRequest
 
 	// AutoCreatePPSKExecute executes the request
-	//  @return []PSK
-	AutoCreatePPSKExecute(r ProfilesAPIAutoCreatePPSKRequest) ([]PSK, *http.Response, error)
+	//  @return OperationResponseListPSK
+	AutoCreatePPSKExecute(r ProfilesAPIAutoCreatePPSKRequest) (*OperationResponseListPSK, *http.Response, error)
 
 	/*
-	CopyWifiCallingProfile Copy wifi calling profile
+	BatchDeletePSKs Batch delete existing PSKs in a PPSK profile
 
-	Copy wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+	Batch delete existing PSKs in a PPSK profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId profileId
+	@param profileId PPSK profile Id
+	@return ProfilesAPIBatchDeletePSKsRequest
+	*/
+	BatchDeletePSKs(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIBatchDeletePSKsRequest
+
+	// BatchDeletePSKsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeletePSKsExecute(r ProfilesAPIBatchDeletePSKsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CheckUsedGroupProfile Check used function for Group
+
+	Check used function for Group before delete group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33704  -  This group does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+	@param groupId Group profile ID
+	@return ProfilesAPICheckUsedGroupProfileRequest
+	*/
+	CheckUsedGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPICheckUsedGroupProfileRequest
+
+	// CheckUsedGroupProfileExecute executes the request
+	//  @return OperationResponseFunctionOpenApiVO
+	CheckUsedGroupProfileExecute(r ProfilesAPICheckUsedGroupProfileRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error)
+
+	/*
+	CheckUsedGroupProfileDeprecated Check used function for group
+
+	Check used function for Group before delete group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33704  -  This group does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+	@param groupId Group profile ID
+	@return ProfilesAPICheckUsedGroupProfileDeprecatedRequest
+
+	Deprecated
+	*/
+	CheckUsedGroupProfileDeprecated(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPICheckUsedGroupProfileDeprecatedRequest
+
+	// CheckUsedGroupProfileDeprecatedExecute executes the request
+	//  @return OperationResponseFunctionOpenApiVO
+	// Deprecated
+	CheckUsedGroupProfileDeprecatedExecute(r ProfilesAPICheckUsedGroupProfileDeprecatedRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error)
+
+	/*
+	CopyWifiCallingProfile Copy Wi-Fi calling profile
+
+	Copy Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param profileId Wifi calling profile ID
 	@return ProfilesAPICopyWifiCallingProfileRequest
 	*/
 	CopyWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPICopyWifiCallingProfileRequest
@@ -76,7 +152,7 @@ type ProfilesAPI interface {
 	/*
 	CreateApnProfile Create a new APN profile
 
-	Create a new APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+	Create a new APN profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,14 +166,14 @@ type ProfilesAPI interface {
 	CreateApnProfileExecute(r ProfilesAPICreateApnProfileRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	CreateApnProfileByMac Create a new APN profile by mac
+	CreateApnProfileByMac Create a new APN profile by MAC
 
-	Create a new APN profile by mac with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+	Create a new APN profile by mac with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return ProfilesAPICreateApnProfileByMacRequest
 	*/
 	CreateApnProfileByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) ProfilesAPICreateApnProfileByMacRequest
@@ -109,7 +185,7 @@ type ProfilesAPI interface {
 	/*
 	CreateGoogleLdapProfile Create a new google LDAP profile
 
-	Create a new google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+	Create a new google LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -125,7 +201,7 @@ type ProfilesAPI interface {
 	/*
 	CreateGroupProfile Create a new group profile
 
-	Create a new group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+	Create a new group profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -141,7 +217,7 @@ type ProfilesAPI interface {
 	/*
 	CreateLdapProfile Create a new LDAP profile
 
-	Create a new LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
+	Create a new LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,9 +231,9 @@ type ProfilesAPI interface {
 	CreateLdapProfileExecute(r ProfilesAPICreateLdapProfileRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	CreateMdnsProfile Create new Bonjour Service
+	CreateMdnsProfile Create new Bonjour service
 
-	Create new Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
+	Create new Bonjour Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -173,7 +249,7 @@ type ProfilesAPI interface {
 	/*
 	CreateOuiProfile Create OUI profile
 
-	Create OUI profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Create OUI profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -183,48 +259,48 @@ type ProfilesAPI interface {
 	CreateOuiProfile(ctx context.Context, omadacId string, siteId string) ProfilesAPICreateOuiProfileRequest
 
 	// CreateOuiProfileExecute executes the request
-	//  @return OperationResponseWithoutResult
-	CreateOuiProfileExecute(r ProfilesAPICreateOuiProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	//  @return OperationResponseResponseIdVO
+	CreateOuiProfileExecute(r ProfilesAPICreateOuiProfileRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
-	CreatePPSKProfile Create PPSK profile
+	CreatePPSKProfileByVersionHeader Create PPSK profile V2
 
-	Create PPSK profile This interface has been deprecated. Please use the following interface instead: Create PPSK profile V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Create PPSK profile. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ProfilesAPICreatePPSKProfileRequest
-
-	Deprecated
+	@return ProfilesAPICreatePPSKProfileByVersionHeaderRequest
 	*/
-	CreatePPSKProfile(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileRequest
+	CreatePPSKProfileByVersionHeader(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileByVersionHeaderRequest
 
-	// CreatePPSKProfileExecute executes the request
+	// CreatePPSKProfileByVersionHeaderExecute executes the request
 	//  @return OperationResponseResponseIdVO
-	// Deprecated
-	CreatePPSKProfileExecute(r ProfilesAPICreatePPSKProfileRequest) (*OperationResponseResponseIdVO, *http.Response, error)
+	CreatePPSKProfileByVersionHeaderExecute(r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	CreatePPSKProfileV2 Create PPSK profile V2
 
-	Create PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Create PPSK profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ProfilesAPICreatePPSKProfileV2Request
+
+	Deprecated
 	*/
 	CreatePPSKProfileV2(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileV2Request
 
 	// CreatePPSKProfileV2Execute executes the request
 	//  @return OperationResponseResponseIdVO
+	// Deprecated
 	CreatePPSKProfileV2Execute(r ProfilesAPICreatePPSKProfileV2Request) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	CreateRadiusProfile Create a new RADIUS profile
 
-	Create a new RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
+	Create a new RADIUS profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -240,7 +316,7 @@ type ProfilesAPI interface {
 	/*
 	CreateRadiusUser Create a new Build-in RADIUS profile user
 
-	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+	This operation is not idempotent. Duplicate requests may create multiple resources.Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -256,7 +332,7 @@ type ProfilesAPI interface {
 	/*
 	CreateRateLimitProfile Create rate limit profile
 
-	Create rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
+	Create rate limit profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -270,9 +346,9 @@ type ProfilesAPI interface {
 	CreateRateLimitProfileExecute(r ProfilesAPICreateRateLimitProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateServiceType Create new Gateway QoS Service
+	CreateServiceType Create new gateway QoS service
 
-	Create new Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
+	Create new Gateway QoS Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -288,7 +364,7 @@ type ProfilesAPI interface {
 	/*
 	CreateTimeRangeProfile Create time range profile
 
-	Create time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile
+	Create time range profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -302,9 +378,9 @@ type ProfilesAPI interface {
 	CreateTimeRangeProfileExecute(r ProfilesAPICreateTimeRangeProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateWifiCallingProfile Create a new wifi calling profile
+	CreateWifiCallingProfile Create a new Wi-Fi calling profile
 
-	Create a new wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+	Create a new Wi-Fi calling profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -314,13 +390,13 @@ type ProfilesAPI interface {
 	CreateWifiCallingProfile(ctx context.Context, omadacId string, siteId string) ProfilesAPICreateWifiCallingProfileRequest
 
 	// CreateWifiCallingProfileExecute executes the request
-	//  @return OperationResponse
-	CreateWifiCallingProfileExecute(r ProfilesAPICreateWifiCallingProfileRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseResultMapOpenApiVO
+	CreateWifiCallingProfileExecute(r ProfilesAPICreateWifiCallingProfileRequest) (*OperationResponseResultMapOpenApiVO, *http.Response, error)
 
 	/*
-	DeleteAllPPSKProfiles Delete All PPSK profiles
+	DeleteAllPPSKProfiles Delete all PPSK profiles
 
-	Delete All PPSK profiles<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33826  -  Failed to delete all PPSK profiles because some PPSK profiles are used on SSIDs.
+	Delete All PPSK profiles<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33826  -  Failed to delete all PPSK profiles because some PPSK profiles are used on SSIDs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -336,12 +412,12 @@ type ProfilesAPI interface {
 	/*
 	DeleteApnProfile Delete an exist APN profile
 
-	Delete an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId APN profile ID.
+	@param profileId APN profile ID
 	@return ProfilesAPIDeleteApnProfileRequest
 	*/
 	DeleteApnProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteApnProfileRequest
@@ -353,12 +429,12 @@ type ProfilesAPI interface {
 	/*
 	DeleteGoogleLdapProfile Delete an exist google LDAP profile
 
-	Delete an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
+	Delete an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId google LDAP profile ID.
+	@param profileId Google LDAP profile ID
 	@return ProfilesAPIDeleteGoogleLdapProfileRequest
 	*/
 	DeleteGoogleLdapProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteGoogleLdapProfileRequest
@@ -370,13 +446,13 @@ type ProfilesAPI interface {
 	/*
 	DeleteGroupProfile Delete an exist group profile
 
-	Delete an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33703  -  This group does not exist.<br/>-33704  -  This group does not exist.<br/>-33705  -  Failed to delete this group because it is used in wireless network settings.<br/>-33717  -  This IP group has been used in the ACL rule.<br/>-33718  -  This IP-Port group has been used in the ACL rule.<br/>-33719  -  This MAC group has been used in the ACL rule.<br/>-33720  -  This IP group has been used in URL filtering rule.<br/>-33721  -  This IP group has been used in Transmission settings.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33741  -  This IP-Port group has been used in Policy Routing.<br/>-33762  -  This IPv6 group has been used in QoS class rule.<br/>-33764  -  This IP group has been used in QoS class rule.<br/>-33768  -  This IPv6 group has been used in the ACL rule.<br/>-33769  -  This IPv6 port group has been used in the ACL rule.<br/>-33771  -  This Country group has been used in the ACL rule.<br/>-33775  -  Cannot delete the MAC group because it is used in the MAC Filtering.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33818  -  This domain group has been used in the ACL rule.
+	Delete an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33703  -  This group does not exist.<br/>-33704  -  This group does not exist.<br/>-33705  -  Failed to delete this group because it is used in wireless network settings.<br/>-33717  -  This IP group has been used in the ACL rule.<br/>-33718  -  This IP-Port group has been used in the ACL rule.<br/>-33719  -  This MAC group has been used in the ACL rule.<br/>-33720  -  This IP group has been used in Content filtering rule.<br/>-33721  -  This IP group has been used in Transmission settings.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33741  -  This IP-Port group has been used in Policy Routing.<br/>-33762  -  This IPv6 group has been used in QoS class rule.<br/>-33764  -  This IP group has been used in QoS class rule.<br/>-33768  -  This IPv6 group has been used in the ACL rule.<br/>-33769  -  This IPv6 port group has been used in the ACL rule.<br/>-33771  -  This Country group has been used in the ACL rule.<br/>-33775  -  Cannot delete the MAC group because it is used in the MAC Filtering.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33818  -  This domain group has been used in the ACL rule.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
-	@param groupId Group profile id.
+	@param groupId Group profile ID
 	@return ProfilesAPIDeleteGroupProfileRequest
 	*/
 	DeleteGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPIDeleteGroupProfileRequest
@@ -388,7 +464,7 @@ type ProfilesAPI interface {
 	/*
 	DeleteLdapProfile Delete an exist LDAP profile
 
-	Delete an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -403,26 +479,26 @@ type ProfilesAPI interface {
 	DeleteLdapProfileExecute(r ProfilesAPIDeleteLdapProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteMdnsProfile Delete an existing Bonjour Service
+	DeleteMdnsProfile Delete an existing Bonjour service
 
-	Delete an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.<br/>-33763  -  Bonjour Service is used by mDNS rule, cannot be deleted.
+	Delete an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.<br/>-33763  -  Bonjour Service is used by mDNS rule, cannot be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bonjour Service ID
+	@param mdnsProfileId Bonjour Service ID
 	@return ProfilesAPIDeleteMdnsProfileRequest
 	*/
-	DeleteMdnsProfile(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIDeleteMdnsProfileRequest
+	DeleteMdnsProfile(ctx context.Context, omadacId string, siteId string, mdnsProfileId string) ProfilesAPIDeleteMdnsProfileRequest
 
 	// DeleteMdnsProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
 	DeleteMdnsProfileExecute(r ProfilesAPIDeleteMdnsProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteOuiProfile Delete OUI Profile
+	DeleteOuiProfile Delete OUI profile
 
-	Delete OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33780  -  OUI Profile has been used in OUI based VLAN.<br/>-34226  -  OUI Profile has been used in Wireless MAC Filter.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Delete OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33780  -  OUI Profile has been used in OUI based VLAN.<br/>-34226  -  OUI Profile has been used in MAC filtering.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -439,12 +515,12 @@ type ProfilesAPI interface {
 	/*
 	DeletePPSKProfile Delete PPSK profile
 
-	Delete PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId PPSK profile Id
+	@param profileId PPSK profile ID
 	@return ProfilesAPIDeletePPSKProfileRequest
 	*/
 	DeletePPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeletePPSKProfileRequest
@@ -456,24 +532,27 @@ type ProfilesAPI interface {
 	/*
 	DeletePSKsToPPSKProfile Delete PSKs to PPSK profile
 
-	Delete PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId PPSK profile Id
+	@param profileId PPSK profile ID
 	@return ProfilesAPIDeletePSKsToPPSKProfileRequest
+
+	Deprecated
 	*/
 	DeletePSKsToPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeletePSKsToPPSKProfileRequest
 
 	// DeletePSKsToPPSKProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeletePSKsToPPSKProfileExecute(r ProfilesAPIDeletePSKsToPPSKProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteRadiusProfile Delete an exist RADIUS profile
 
-	Delete an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34009  -  The RADIUS profile cannot be deleted because it is applied in MAC-Based Authentication.<br/>-34010  -  The RADIUS profile cannot be deleted because it is applied in Portal Authentication.<br/>-34012  -  Failed to delete this RADIUS profile because it has been used in 802.1X authentication.<br/>-34013  -  Failed to delete this RADIUS profile because it has been used in SSID.<br/>-34023  -  Failed to delete built-in RADIUS profile.<br/>-43001  -  Failed to delete this RADIUS profile because it is already occupied by SSL VPN.
+	Delete an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34009  -  The RADIUS profile cannot be deleted because it is applied in MAC-Based Authentication.<br/>-34010  -  The RADIUS profile cannot be deleted because it is applied in Portal Authentication.<br/>-34012  -  Failed to delete this RADIUS profile because it has been used in 802.1X authentication.<br/>-34013  -  Failed to delete this RADIUS profile because it has been used in SSID.<br/>-34023  -  Failed to delete built-in RADIUS profile.<br/>-43001  -  Failed to delete this RADIUS profile because it is already occupied by SSL VPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -490,12 +569,12 @@ type ProfilesAPI interface {
 	/*
 	DeleteRadiusUser Delete an exist Build-in RADIUS profile user
 
-	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param userId Build-in RADIUS profile user Id
+	@param userId Built-in RADIUS profile user ID
 	@return ProfilesAPIDeleteRadiusUserRequest
 	*/
 	DeleteRadiusUser(ctx context.Context, omadacId string, siteId string, userId string) ProfilesAPIDeleteRadiusUserRequest
@@ -507,12 +586,12 @@ type ProfilesAPI interface {
 	/*
 	DeleteRateLimitProfile Delete rate limit profile
 
-	Delete rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33736  -  The default Rate Limit profile cannot be deleted.<br/>-33737  -  Failed to delete the Rate Limit profile because the profile is used by Voucher Code %code%.<br/>-33739  -  Failed to delete the Rate Limit profile because the profile is used by Local User Account %username%.<br/>-33740  -  Failed to delete the Rate Limit profile because the profile is used by the client %MACAddress%.
+	Delete rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33736  -  The default Rate Limit profile cannot be deleted.<br/>-33737  -  Failed to delete the Rate Limit profile because the profile is used by Voucher Code %code%.<br/>-33739  -  Failed to delete the Rate Limit profile because the profile is used by Local User Account %username%.<br/>-33740  -  Failed to delete the Rate Limit profile because the profile is used by the client %MACAddress%.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Rate limit profile ID
 	@return ProfilesAPIDeleteRateLimitProfileRequest
 	*/
 	DeleteRateLimitProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteRateLimitProfileRequest
@@ -522,17 +601,17 @@ type ProfilesAPI interface {
 	DeleteRateLimitProfileExecute(r ProfilesAPIDeleteRateLimitProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteServiceType Delete an existing Gateway QoS Service
+	DeleteServiceType Delete an existing gateway QoS service
 
-	Delete an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43302  -  The service type is used by the class rule.<br/>-43303  -  Cannot modify or delete the default service type.
+	Delete an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43302  -  The service type is used by the class rule.<br/>-43303  -  Cannot modify or delete the default service type.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Gateway QoS Service ID
+	@param serviceTypeId Gateway QoS Service ID
 	@return ProfilesAPIDeleteServiceTypeRequest
 	*/
-	DeleteServiceType(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIDeleteServiceTypeRequest
+	DeleteServiceType(ctx context.Context, omadacId string, siteId string, serviceTypeId string) ProfilesAPIDeleteServiceTypeRequest
 
 	// DeleteServiceTypeExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -541,12 +620,12 @@ type ProfilesAPI interface {
 	/*
 	DeleteTimeRangeProfile Delete time range profile
 
-	Delete time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33701  -  Failed to delete this time range profile because it is applied in wireless networks.<br/>-33710  -  This profile does not exist.<br/>-33722  -  Cannot delete the time range. It is being used in PoE Schedule.<br/>-33754  -  Failed to delete this time range profile because it is applied in ACL.<br/>-33776  -  Failed to delete this time range profile because it is applied in IPS.<br/>-33853  -  Failed to delete this time range profile because it is applied in RRM settings.<br/>-34555  -  Cannot delete the time range. It is being used in Port Schedule.<br/>-35106  -  Failed to delete this time range profile because it is applied in DPI.
+	Delete time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33701  -  Failed to delete this time range profile because it is applied in wireless networks.<br/>-33710  -  This profile does not exist.<br/>-33722  -  Cannot delete the time range. It is being used in PoE Schedule.<br/>-33754  -  Failed to delete this time range profile because it is applied in ACL.<br/>-33776  -  Failed to delete this time range profile because it is applied in IPS.<br/>-33853  -  Failed to delete this time range profile because it is applied in RRM settings.<br/>-34555  -  Cannot delete the time range. It is being used in Port Schedule.<br/>-35106  -  Failed to delete this time range profile because it is applied in DPI.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Time range profile ID
 	@return ProfilesAPIDeleteTimeRangeProfileRequest
 	*/
 	DeleteTimeRangeProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteTimeRangeProfileRequest
@@ -556,14 +635,14 @@ type ProfilesAPI interface {
 	DeleteTimeRangeProfileExecute(r ProfilesAPIDeleteTimeRangeProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteWifiCallingProfile Delete an exist wifi calling profile
+	DeleteWifiCallingProfile Delete an exist Wi-Fi calling profile
 
-	Delete an exist wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.
+	Delete an exist Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId wifi calling profile ID.
+	@param profileId Wifi calling profile ID
 	@return ProfilesAPIDeleteWifiCallingProfileRequest
 	*/
 	DeleteWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteWifiCallingProfileRequest
@@ -575,7 +654,7 @@ type ProfilesAPI interface {
 	/*
 	GetApnProfileList Get APN profile list
 
-	Get APN profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get APN profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -589,14 +668,14 @@ type ProfilesAPI interface {
 	GetApnProfileListExecute(r ProfilesAPIGetApnProfileListRequest) (*OperationResponseListApnProfile, *http.Response, error)
 
 	/*
-	GetApnProfilesForIppt Get APN profile list by mac for ippt
+	GetApnProfilesForIppt Get APN profile list by MAC for ippt
 
-	Get APN profile list of the site with the given omadacId, siteId and mac for ippt.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get APN profile list of the site with the given omadacId, siteId and mac for ippt.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return ProfilesAPIGetApnProfilesForIpptRequest
 	*/
 	GetApnProfilesForIppt(ctx context.Context, omadacId string, siteId string, gatewayMac string) ProfilesAPIGetApnProfilesForIpptRequest
@@ -608,7 +687,7 @@ type ProfilesAPI interface {
 	/*
 	GetGoogleLdapProfileList Get google LDAP profile list
 
-	Get google LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get google LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -624,7 +703,7 @@ type ProfilesAPI interface {
 	/*
 	GetGroupProfiles Get group profile list
 
-	Get group profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get group profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -640,7 +719,7 @@ type ProfilesAPI interface {
 	/*
 	GetGroupProfilesByType Get group profile list by type
 
-	Get a certain type of group profile list of the site with the given omadacId and siteId and type.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get a certain type of group profile list of the site with the given omadacId and siteId and type.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -657,7 +736,7 @@ type ProfilesAPI interface {
 	/*
 	GetLdapProfileList Get LDAP profile list
 
-	Get LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -673,7 +752,7 @@ type ProfilesAPI interface {
 	/*
 	GetOuiProfileFullList Get OUI profile summary list
 
-	Get OUI profile summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Get OUI profile summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -689,7 +768,7 @@ type ProfilesAPI interface {
 	/*
 	GetOuiProfileList Get OUI profile list
 
-	Get OUI profile list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Get OUI profile list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -705,12 +784,12 @@ type ProfilesAPI interface {
 	/*
 	GetPPSKProfileDetail Get PPSK profile detail
 
-	Get PPSK profile detail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get PPSK profile detail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId PPSK profile Id
+	@param profileId PPSK profile ID
 	@return ProfilesAPIGetPPSKProfileDetailRequest
 	*/
 	GetPPSKProfileDetail(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIGetPPSKProfileDetailRequest
@@ -722,7 +801,7 @@ type ProfilesAPI interface {
 	/*
 	GetPPSKProfiles Get PPSK profiles list
 
-	Get PPSK profiles list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get PPSK profiles list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -738,7 +817,7 @@ type ProfilesAPI interface {
 	/*
 	GetRadiusProfileList Get RADIUS profile list
 
-	Get RADIUS profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get RADIUS profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -754,7 +833,7 @@ type ProfilesAPI interface {
 	/*
 	GetRadiusUserList Get Build-in RADIUS profile user list
 
-	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -770,7 +849,7 @@ type ProfilesAPI interface {
 	/*
 	GetRateLimitProfileList Get rate limit profile list
 
-	Get rate limit profile list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get rate limit profile list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -784,9 +863,9 @@ type ProfilesAPI interface {
 	GetRateLimitProfileListExecute(r ProfilesAPIGetRateLimitProfileListRequest) (*OperationResponseListRateLimitProfileOpenApiVO, *http.Response, error)
 
 	/*
-	GetServiceTypeSummary Get all Gateway QoS Service's ID and name info
+	GetServiceTypeSummary Get all gateway QoS Service's ID and name info
 
-	Get all Gateway QoS Service's ID and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get all Gateway QoS Service's ID and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -802,7 +881,7 @@ type ProfilesAPI interface {
 	/*
 	GetTimeRangeList Get time range profile list
 
-	Get time range profile list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Get time range profile list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -816,9 +895,9 @@ type ProfilesAPI interface {
 	GetTimeRangeListExecute(r ProfilesAPIGetTimeRangeListRequest) (*OperationResponseListTimeRangeProfileOpenApiVO, *http.Response, error)
 
 	/*
-	GetWifiCallingProfiles Get wifi calling profile list
+	GetWifiCallingProfiles Get Wi-Fi calling profile list
 
-	Get wifi calling profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Wi-Fi calling profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -832,9 +911,9 @@ type ProfilesAPI interface {
 	GetWifiCallingProfilesExecute(r ProfilesAPIGetWifiCallingProfilesRequest) (*OperationResponseListWifiCallingProfileOpenApiVO, *http.Response, error)
 
 	/*
-	ListMdnsProfile Get Bonjour Service list
+	ListMdnsProfile Get Bonjour service list
 
-	Get Bonjour Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	Get Bonjour Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -850,23 +929,42 @@ type ProfilesAPI interface {
 	/*
 	ListRateLimitForHotspot get the rate limit list
 
-	Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ProfilesAPIListRateLimitForHotspotRequest
+
+	Deprecated
 	*/
 	ListRateLimitForHotspot(ctx context.Context, omadacId string, siteId string) ProfilesAPIListRateLimitForHotspotRequest
 
 	// ListRateLimitForHotspotExecute executes the request
 	//  @return OperationResponseListRateLimitProfileVO
+	// Deprecated
 	ListRateLimitForHotspotExecute(r ProfilesAPIListRateLimitForHotspotRequest) (*OperationResponseListRateLimitProfileVO, *http.Response, error)
 
 	/*
-	ListServiceType Get Gateway QoS Service list
+	ListRateLimitForHotspotV2 Get the rate limit list
 
-	Get Gateway QoS Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ProfilesAPIListRateLimitForHotspotV2Request
+	*/
+	ListRateLimitForHotspotV2(ctx context.Context, omadacId string, siteId string) ProfilesAPIListRateLimitForHotspotV2Request
+
+	// ListRateLimitForHotspotV2Execute executes the request
+	//  @return OperationResponseListRateLimitProfileVO
+	ListRateLimitForHotspotV2Execute(r ProfilesAPIListRateLimitForHotspotV2Request) (*OperationResponseListRateLimitProfileVO, *http.Response, error)
+
+	/*
+	ListServiceType Get gateway QoS service list
+
+	Get Gateway QoS Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -882,12 +980,12 @@ type ProfilesAPI interface {
 	/*
 	ModifyApnProfile Modify an exist APN profile
 
-	Modify an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+	Modify an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId APN profile ID.
+	@param profileId APN profile ID
 	@return ProfilesAPIModifyApnProfileRequest
 	*/
 	ModifyApnProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyApnProfileRequest
@@ -899,7 +997,7 @@ type ProfilesAPI interface {
 	/*
 	ModifyGoogleLdapProfile Modify an exist google LDAP profile
 
-	Modify an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+	Modify an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -916,13 +1014,13 @@ type ProfilesAPI interface {
 	/*
 	ModifyGroupProfile Modify an exist group profile
 
-	Modify an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33702  -  This group name already exists.<br/>-33707  -  This MAC List already exists.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+	Modify an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33702  -  This group name already exists.<br/>-33707  -  This MAC List already exists.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
-	@param groupId Group profile id.
+	@param groupId Group profile ID
 	@return ProfilesAPIModifyGroupProfileRequest
 	*/
 	ModifyGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPIModifyGroupProfileRequest
@@ -934,7 +1032,7 @@ type ProfilesAPI interface {
 	/*
 	ModifyLdapProfile Modify an exist LDAP profile
 
-	Modify an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
+	Modify an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -949,26 +1047,26 @@ type ProfilesAPI interface {
 	ModifyLdapProfileExecute(r ProfilesAPIModifyLdapProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyMdnsProfile Modify an existing Bonjour Service
+	ModifyMdnsProfile Modify an existing Bonjour service
 
-	Modify an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33758  -  One or more Bonjour Services do not exist.<br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.
+	Modify an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33758  -  This Bonjour Service does not exist.<br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bonjour Service ID
+	@param mdnsProfileId Bonjour Service ID
 	@return ProfilesAPIModifyMdnsProfileRequest
 	*/
-	ModifyMdnsProfile(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIModifyMdnsProfileRequest
+	ModifyMdnsProfile(ctx context.Context, omadacId string, siteId string, mdnsProfileId string) ProfilesAPIModifyMdnsProfileRequest
 
 	// ModifyMdnsProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyMdnsProfileExecute(r ProfilesAPIModifyMdnsProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyOuiProfile Modify OUI Profile
+	ModifyOuiProfile Modify OUI profile
 
-	Modify OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Modify OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -985,12 +1083,12 @@ type ProfilesAPI interface {
 	/*
 	ModifyPPSKProfile Modify PPSK profile
 
-	Modify PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId PPSK profile Id
+	@param profileId PPSK profile ID
 	@return ProfilesAPIModifyPPSKProfileRequest
 	*/
 	ModifyPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyPPSKProfileRequest
@@ -1002,7 +1100,7 @@ type ProfilesAPI interface {
 	/*
 	ModifyRadiusProfile Modify an exist RADIUS profile
 
-	Modify an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34005  -  This RADIUS profile does not exist.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34015  -  The RADIUS profile cannot be modified because it is applied in PPSK with RADIUS.<br/>-34016  -  Unable to set the authentication server URL because the profile is applied in authentications that do not support authentication server URL.<br/>-34018  -  Failed to modify this RADIUS profile because it has been used in 802.1X authentication.<br/>-34022  -  Failed to modify built-in RADIUS profile.<br/>-34027  -  The built-in server is being used, failed to stop built-in RADIUS server.<br/>-43006  -  The RADIUS profile cannot add more than 2 RADIUS servers because it is used by SSL VPN.<br/>-43012  -  The number of Accounting Servers in the RADIUS profile should not be greater than the number of Authentication Servers because the RADIUS profile is used by the SSL VPN server.
+	Modify an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34005  -  This RADIUS profile does not exist.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34015  -  The RADIUS profile cannot be modified because it is applied in PPSK with RADIUS.<br/>-34016  -  Unable to set the authentication server URL because the profile is applied in authentications that do not support authentication server URL.<br/>-34018  -  Failed to modify this RADIUS profile because it has been used in 802.1X authentication.<br/>-34022  -  Failed to modify built-in RADIUS profile.<br/>-34027  -  The built-in server is being used, failed to stop built-in RADIUS server.<br/>-43006  -  The RADIUS profile cannot add more than 2 RADIUS servers because it is used by SSL VPN.<br/>-43012  -  The number of Accounting Servers in the RADIUS profile should not be greater than the number of Authentication Servers because the RADIUS profile is used by the SSL VPN server.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1019,12 +1117,12 @@ type ProfilesAPI interface {
 	/*
 	ModifyRadiusUser Modify an exist Build-in RADIUS profile user
 
-	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34026  -  The RADIUS user does not exist.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+	Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34026  -  The RADIUS user does not exist.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param userId Build-in RADIUS profile user Id
+	@param userId Built-in RADIUS profile user ID
 	@return ProfilesAPIModifyRadiusUserRequest
 	*/
 	ModifyRadiusUser(ctx context.Context, omadacId string, siteId string, userId string) ProfilesAPIModifyRadiusUserRequest
@@ -1036,12 +1134,12 @@ type ProfilesAPI interface {
 	/*
 	ModifyRateLimitProfile Modify rate limit profile
 
-	Modify rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33733  -  This Rate Limit profile already exists.
+	Modify rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33733  -  This Rate Limit profile already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Rate limit profile ID
 	@return ProfilesAPIModifyRateLimitProfileRequest
 	*/
 	ModifyRateLimitProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyRateLimitProfileRequest
@@ -1051,17 +1149,17 @@ type ProfilesAPI interface {
 	ModifyRateLimitProfileExecute(r ProfilesAPIModifyRateLimitProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyServiceType Modify an existing Gateway QoS Service
+	ModifyServiceType Modify an existing gateway QoS service
 
-	Modify an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43301  -  The service type does not exist.<br/>-43303  -  Cannot modify or delete the default service type.
+	Modify an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43301  -  The service type does not exist.<br/>-43303  -  Cannot modify or delete the default service type.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Gateway QoS Service ID
+	@param serviceTypeId Gateway QoS Service ID
 	@return ProfilesAPIModifyServiceTypeRequest
 	*/
-	ModifyServiceType(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIModifyServiceTypeRequest
+	ModifyServiceType(ctx context.Context, omadacId string, siteId string, serviceTypeId string) ProfilesAPIModifyServiceTypeRequest
 
 	// ModifyServiceTypeExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -1070,12 +1168,12 @@ type ProfilesAPI interface {
 	/*
 	ModifyTimeRangeProfile Modify time range profile
 
-	Modify time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile
+	Modify time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Time range profile ID
 	@return ProfilesAPIModifyTimeRangeProfileRequest
 	*/
 	ModifyTimeRangeProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyTimeRangeProfileRequest
@@ -1085,14 +1183,14 @@ type ProfilesAPI interface {
 	ModifyTimeRangeProfileExecute(r ProfilesAPIModifyTimeRangeProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyWifiCallingProfile Modify a wifi calling profile
+	ModifyWifiCallingProfile Modify a Wi-Fi calling profile
 
-	Modify a wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+	Modify a Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Wifi calling profile ID.
+	@param profileId Wifi calling profile ID
 	@return ProfilesAPIModifyWifiCallingProfileRequest
 	*/
 	ModifyWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyWifiCallingProfileRequest
@@ -1104,6 +1202,142 @@ type ProfilesAPI interface {
 
 // ProfilesAPIService ProfilesAPI service
 type ProfilesAPIService service
+
+type ProfilesAPIAddPSKsRequest struct {
+	ctx context.Context
+	ApiService ProfilesAPI
+	omadacId string
+	siteId string
+	profileId string
+	addPSKsOpenApiVO *AddPSKsOpenApiVO
+}
+
+func (r ProfilesAPIAddPSKsRequest) AddPSKsOpenApiVO(addPSKsOpenApiVO AddPSKsOpenApiVO) ProfilesAPIAddPSKsRequest {
+	r.addPSKsOpenApiVO = &addPSKsOpenApiVO
+	return r
+}
+
+func (r ProfilesAPIAddPSKsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.AddPSKsExecute(r)
+}
+
+/*
+AddPSKs Add PSKs to PPSK profile
+
+Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param profileId PPSK profile Id
+ @return ProfilesAPIAddPSKsRequest
+*/
+func (a *ProfilesAPIService) AddPSKs(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIAddPSKsRequest {
+	return ProfilesAPIAddPSKsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		profileId: profileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ProfilesAPIService) AddPSKsExecute(r ProfilesAPIAddPSKsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.AddPSKs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/psks"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.addPSKsOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("addPSKsOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.addPSKsOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ProfilesAPIAddPSKsToPPSKProfileRequest struct {
 	ctx context.Context
@@ -1126,13 +1360,15 @@ func (r ProfilesAPIAddPSKsToPPSKProfileRequest) Execute() (*OperationResponseWit
 /*
 AddPSKsToPPSKProfile Add PSKs to PPSK profile
 
-Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Add PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId PPSK profile Id
+ @param profileId PPSK profile ID
  @return ProfilesAPIAddPSKsToPPSKProfileRequest
+
+Deprecated
 */
 func (a *ProfilesAPIService) AddPSKsToPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIAddPSKsToPPSKProfileRequest {
 	return ProfilesAPIAddPSKsToPPSKProfileRequest{
@@ -1146,6 +1382,7 @@ func (a *ProfilesAPIService) AddPSKsToPPSKProfile(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ProfilesAPIService) AddPSKsToPPSKProfileExecute(r ProfilesAPIAddPSKsToPPSKProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1254,14 +1491,14 @@ func (r ProfilesAPIAutoCreatePPSKRequest) PpskAutoCreateSetting(ppskAutoCreateSe
 	return r
 }
 
-func (r ProfilesAPIAutoCreatePPSKRequest) Execute() ([]PSK, *http.Response, error) {
+func (r ProfilesAPIAutoCreatePPSKRequest) Execute() (*OperationResponseListPSK, *http.Response, error) {
 	return r.ApiService.AutoCreatePPSKExecute(r)
 }
 
 /*
-AutoCreatePPSK Auto Create PSKs
+AutoCreatePPSK Auto create PSKs
 
-Auto Create PSKs<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Auto Create PSKs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1278,13 +1515,13 @@ func (a *ProfilesAPIService) AutoCreatePPSK(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return []PSK
-func (a *ProfilesAPIService) AutoCreatePPSKExecute(r ProfilesAPIAutoCreatePPSKRequest) ([]PSK, *http.Response, error) {
+//  @return OperationResponseListPSK
+func (a *ProfilesAPIService) AutoCreatePPSKExecute(r ProfilesAPIAutoCreatePPSKRequest) (*OperationResponseListPSK, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []PSK
+		localVarReturnValue  *OperationResponseListPSK
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.AutoCreatePPSK")
@@ -1373,6 +1610,403 @@ func (a *ProfilesAPIService) AutoCreatePPSKExecute(r ProfilesAPIAutoCreatePPSKRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ProfilesAPIBatchDeletePSKsRequest struct {
+	ctx context.Context
+	ApiService ProfilesAPI
+	omadacId string
+	siteId string
+	profileId string
+	deletePSKsOpenApiVO *DeletePSKsOpenApiVO
+}
+
+func (r ProfilesAPIBatchDeletePSKsRequest) DeletePSKsOpenApiVO(deletePSKsOpenApiVO DeletePSKsOpenApiVO) ProfilesAPIBatchDeletePSKsRequest {
+	r.deletePSKsOpenApiVO = &deletePSKsOpenApiVO
+	return r
+}
+
+func (r ProfilesAPIBatchDeletePSKsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeletePSKsExecute(r)
+}
+
+/*
+BatchDeletePSKs Batch delete existing PSKs in a PPSK profile
+
+Batch delete existing PSKs in a PPSK profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param profileId PPSK profile Id
+ @return ProfilesAPIBatchDeletePSKsRequest
+*/
+func (a *ProfilesAPIService) BatchDeletePSKs(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIBatchDeletePSKsRequest {
+	return ProfilesAPIBatchDeletePSKsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		profileId: profileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ProfilesAPIService) BatchDeletePSKsExecute(r ProfilesAPIBatchDeletePSKsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.BatchDeletePSKs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/psks/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deletePSKsOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deletePSKsOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deletePSKsOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ProfilesAPICheckUsedGroupProfileRequest struct {
+	ctx context.Context
+	ApiService ProfilesAPI
+	omadacId string
+	siteId string
+	groupType string
+	groupId string
+}
+
+func (r ProfilesAPICheckUsedGroupProfileRequest) Execute() (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckUsedGroupProfileExecute(r)
+}
+
+/*
+CheckUsedGroupProfile Check used function for Group
+
+Check used function for Group before delete group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33704  -  This group does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+ @param groupId Group profile ID
+ @return ProfilesAPICheckUsedGroupProfileRequest
+*/
+func (a *ProfilesAPIService) CheckUsedGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPICheckUsedGroupProfileRequest {
+	return ProfilesAPICheckUsedGroupProfileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		groupType: groupType,
+		groupId: groupId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseFunctionOpenApiVO
+func (a *ProfilesAPIService) CheckUsedGroupProfileExecute(r ProfilesAPICheckUsedGroupProfileRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseFunctionOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CheckUsedGroupProfile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId}/check-used"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"groupType"+"}", url.PathEscape(parameterValueToString(r.groupType, "groupType")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"groupId"+"}", url.PathEscape(parameterValueToString(r.groupId, "groupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ProfilesAPICheckUsedGroupProfileDeprecatedRequest struct {
+	ctx context.Context
+	ApiService ProfilesAPI
+	omadacId string
+	siteId string
+	groupType string
+	groupId string
+}
+
+func (r ProfilesAPICheckUsedGroupProfileDeprecatedRequest) Execute() (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckUsedGroupProfileDeprecatedExecute(r)
+}
+
+/*
+CheckUsedGroupProfileDeprecated Check used function for group
+
+Check used function for Group before delete group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33704  -  This group does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+ @param groupId Group profile ID
+ @return ProfilesAPICheckUsedGroupProfileDeprecatedRequest
+
+Deprecated
+*/
+func (a *ProfilesAPIService) CheckUsedGroupProfileDeprecated(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPICheckUsedGroupProfileDeprecatedRequest {
+	return ProfilesAPICheckUsedGroupProfileDeprecatedRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		groupType: groupType,
+		groupId: groupId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseFunctionOpenApiVO
+// Deprecated
+func (a *ProfilesAPIService) CheckUsedGroupProfileDeprecatedExecute(r ProfilesAPICheckUsedGroupProfileDeprecatedRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseFunctionOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CheckUsedGroupProfileDeprecated")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId}/checkUsed"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"groupType"+"}", url.PathEscape(parameterValueToString(r.groupType, "groupType")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"groupId"+"}", url.PathEscape(parameterValueToString(r.groupId, "groupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ProfilesAPICopyWifiCallingProfileRequest struct {
 	ctx context.Context
 	ApiService ProfilesAPI
@@ -1392,14 +2026,14 @@ func (r ProfilesAPICopyWifiCallingProfileRequest) Execute() (*OperationResponse,
 }
 
 /*
-CopyWifiCallingProfile Copy wifi calling profile
+CopyWifiCallingProfile Copy Wi-Fi calling profile
 
-Copy wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+Copy Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId profileId
+ @param profileId Wifi calling profile ID
  @return ProfilesAPICopyWifiCallingProfileRequest
 */
 func (a *ProfilesAPIService) CopyWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPICopyWifiCallingProfileRequest {
@@ -1529,7 +2163,7 @@ func (r ProfilesAPICreateApnProfileRequest) Execute() (*OperationResponseResIdOp
 /*
 CreateApnProfile Create a new APN profile
 
-Create a new APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+Create a new APN profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1660,14 +2294,14 @@ func (r ProfilesAPICreateApnProfileByMacRequest) Execute() (*OperationResponseRe
 }
 
 /*
-CreateApnProfileByMac Create a new APN profile by mac
+CreateApnProfileByMac Create a new APN profile by MAC
 
-Create a new APN profile by mac with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+Create a new APN profile by mac with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return ProfilesAPICreateApnProfileByMacRequest
 */
 func (a *ProfilesAPIService) CreateApnProfileByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) ProfilesAPICreateApnProfileByMacRequest {
@@ -1804,7 +2438,7 @@ func (r ProfilesAPICreateGoogleLdapProfileRequest) Execute() (*OperationResponse
 /*
 CreateGoogleLdapProfile Create a new google LDAP profile
 
-Create a new google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+Create a new google LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1953,7 +2587,7 @@ func (r ProfilesAPICreateGroupProfileRequest) Execute() (*OperationResponseResId
 /*
 CreateGroupProfile Create a new group profile
 
-Create a new group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+Create a new group profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2085,7 +2719,7 @@ func (r ProfilesAPICreateLdapProfileRequest) Execute() (*OperationResponseResIdO
 /*
 CreateLdapProfile Create a new LDAP profile
 
-Create a new LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
+Create a new LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2215,9 +2849,9 @@ func (r ProfilesAPICreateMdnsProfileRequest) Execute() (*OperationResponseRespon
 }
 
 /*
-CreateMdnsProfile Create new Bonjour Service
+CreateMdnsProfile Create new Bonjour service
 
-Create new Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
+Create new Bonjour Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2342,14 +2976,14 @@ func (r ProfilesAPICreateOuiProfileRequest) OuiProfileOpenApiVO(ouiProfileOpenAp
 	return r
 }
 
-func (r ProfilesAPICreateOuiProfileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r ProfilesAPICreateOuiProfileRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
 	return r.ApiService.CreateOuiProfileExecute(r)
 }
 
 /*
 CreateOuiProfile Create OUI profile
 
-Create OUI profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Create OUI profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2366,13 +3000,13 @@ func (a *ProfilesAPIService) CreateOuiProfile(ctx context.Context, omadacId stri
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ProfilesAPIService) CreateOuiProfileExecute(r ProfilesAPICreateOuiProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseResponseIdVO
+func (a *ProfilesAPIService) CreateOuiProfileExecute(r ProfilesAPICreateOuiProfileRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseResponseIdVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateOuiProfile")
@@ -2461,37 +3095,42 @@ func (a *ProfilesAPIService) CreateOuiProfileExecute(r ProfilesAPICreateOuiProfi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ProfilesAPICreatePPSKProfileRequest struct {
+type ProfilesAPICreatePPSKProfileByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService ProfilesAPI
 	omadacId string
 	siteId string
-	ppskProfile *PpskProfile
+	apiVersion *string
+	ppskProfileV2 *PpskProfileV2
 }
 
-func (r ProfilesAPICreatePPSKProfileRequest) PpskProfile(ppskProfile PpskProfile) ProfilesAPICreatePPSKProfileRequest {
-	r.ppskProfile = &ppskProfile
+// API version. Must be set to v2 for this endpoint.
+func (r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) ApiVersion(apiVersion string) ProfilesAPICreatePPSKProfileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r ProfilesAPICreatePPSKProfileRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
-	return r.ApiService.CreatePPSKProfileExecute(r)
+func (r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) PpskProfileV2(ppskProfileV2 PpskProfileV2) ProfilesAPICreatePPSKProfileByVersionHeaderRequest {
+	r.ppskProfileV2 = &ppskProfileV2
+	return r
+}
+
+func (r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
+	return r.ApiService.CreatePPSKProfileByVersionHeaderExecute(r)
 }
 
 /*
-CreatePPSKProfile Create PPSK profile
+CreatePPSKProfileByVersionHeader Create PPSK profile V2
 
-Create PPSK profile This interface has been deprecated. Please use the following interface instead: Create PPSK profile V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Create PPSK profile. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ProfilesAPICreatePPSKProfileRequest
-
-Deprecated
+ @return ProfilesAPICreatePPSKProfileByVersionHeaderRequest
 */
-func (a *ProfilesAPIService) CreatePPSKProfile(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileRequest {
-	return ProfilesAPICreatePPSKProfileRequest{
+func (a *ProfilesAPIService) CreatePPSKProfileByVersionHeader(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileByVersionHeaderRequest {
+	return ProfilesAPICreatePPSKProfileByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2501,8 +3140,7 @@ func (a *ProfilesAPIService) CreatePPSKProfile(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseResponseIdVO
-// Deprecated
-func (a *ProfilesAPIService) CreatePPSKProfileExecute(r ProfilesAPICreatePPSKProfileRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
+func (a *ProfilesAPIService) CreatePPSKProfileByVersionHeaderExecute(r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2510,7 +3148,7 @@ func (a *ProfilesAPIService) CreatePPSKProfileExecute(r ProfilesAPICreatePPSKPro
 		localVarReturnValue  *OperationResponseResponseIdVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreatePPSKProfile")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreatePPSKProfileByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2522,8 +3160,11 @@ func (a *ProfilesAPIService) CreatePPSKProfileExecute(r ProfilesAPICreatePPSKPro
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.ppskProfile == nil {
-		return localVarReturnValue, nil, reportError("ppskProfile is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.ppskProfileV2 == nil {
+		return localVarReturnValue, nil, reportError("ppskProfileV2 is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2543,8 +3184,9 @@ func (a *ProfilesAPIService) CreatePPSKProfileExecute(r ProfilesAPICreatePPSKPro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.ppskProfile
+	localVarPostBody = r.ppskProfileV2
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2616,12 +3258,14 @@ func (r ProfilesAPICreatePPSKProfileV2Request) Execute() (*OperationResponseResp
 /*
 CreatePPSKProfileV2 Create PPSK profile V2
 
-Create PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Create PPSK profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ProfilesAPICreatePPSKProfileV2Request
+
+Deprecated
 */
 func (a *ProfilesAPIService) CreatePPSKProfileV2(ctx context.Context, omadacId string, siteId string) ProfilesAPICreatePPSKProfileV2Request {
 	return ProfilesAPICreatePPSKProfileV2Request{
@@ -2634,6 +3278,7 @@ func (a *ProfilesAPIService) CreatePPSKProfileV2(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseResponseIdVO
+// Deprecated
 func (a *ProfilesAPIService) CreatePPSKProfileV2Execute(r ProfilesAPICreatePPSKProfileV2Request) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2748,7 +3393,7 @@ func (r ProfilesAPICreateRadiusProfileRequest) Execute() (*OperationResponseResp
 /*
 CreateRadiusProfile Create a new RADIUS profile
 
-Create a new RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
+Create a new RADIUS profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2880,7 +3525,7 @@ func (r ProfilesAPICreateRadiusUserRequest) Execute() (*OperationResponseResIdOp
 /*
 CreateRadiusUser Create a new Build-in RADIUS profile user
 
-Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+This operation is not idempotent. Duplicate requests may create multiple resources.Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3012,7 +3657,7 @@ func (r ProfilesAPICreateRateLimitProfileRequest) Execute() (*OperationResponseW
 /*
 CreateRateLimitProfile Create rate limit profile
 
-Create rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
+Create rate limit profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3142,9 +3787,9 @@ func (r ProfilesAPICreateServiceTypeRequest) Execute() (*OperationResponseRespon
 }
 
 /*
-CreateServiceType Create new Gateway QoS Service
+CreateServiceType Create new gateway QoS service
 
-Create new Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
+Create new Gateway QoS Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3276,7 +3921,7 @@ func (r ProfilesAPICreateTimeRangeProfileRequest) Execute() (*OperationResponseW
 /*
 CreateTimeRangeProfile Create time range profile
 
-Create time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile
+Create time range profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3401,14 +4046,14 @@ func (r ProfilesAPICreateWifiCallingProfileRequest) CreateWifiCallingProfileOpen
 	return r
 }
 
-func (r ProfilesAPICreateWifiCallingProfileRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ProfilesAPICreateWifiCallingProfileRequest) Execute() (*OperationResponseResultMapOpenApiVO, *http.Response, error) {
 	return r.ApiService.CreateWifiCallingProfileExecute(r)
 }
 
 /*
-CreateWifiCallingProfile Create a new wifi calling profile
+CreateWifiCallingProfile Create a new Wi-Fi calling profile
 
-Create a new wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+Create a new Wi-Fi calling profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3425,13 +4070,13 @@ func (a *ProfilesAPIService) CreateWifiCallingProfile(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ProfilesAPIService) CreateWifiCallingProfileExecute(r ProfilesAPICreateWifiCallingProfileRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseResultMapOpenApiVO
+func (a *ProfilesAPIService) CreateWifiCallingProfileExecute(r ProfilesAPICreateWifiCallingProfileRequest) (*OperationResponseResultMapOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseResultMapOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateWifiCallingProfile")
@@ -3532,9 +4177,9 @@ func (r ProfilesAPIDeleteAllPPSKProfilesRequest) Execute() (*OperationResponseWi
 }
 
 /*
-DeleteAllPPSKProfiles Delete All PPSK profiles
+DeleteAllPPSKProfiles Delete all PPSK profiles
 
-Delete All PPSK profiles<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33826  -  Failed to delete all PPSK profiles because some PPSK profiles are used on SSIDs.
+Delete All PPSK profiles<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33826  -  Failed to delete all PPSK profiles because some PPSK profiles are used on SSIDs.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3656,12 +4301,12 @@ func (r ProfilesAPIDeleteApnProfileRequest) Execute() (*OperationResponseWithout
 /*
 DeleteApnProfile Delete an exist APN profile
 
-Delete an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId APN profile ID.
+ @param profileId APN profile ID
  @return ProfilesAPIDeleteApnProfileRequest
 */
 func (a *ProfilesAPIService) DeleteApnProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteApnProfileRequest {
@@ -3781,12 +4426,12 @@ func (r ProfilesAPIDeleteGoogleLdapProfileRequest) Execute() (*OperationResponse
 /*
 DeleteGoogleLdapProfile Delete an exist google LDAP profile
 
-Delete an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
+Delete an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId google LDAP profile ID.
+ @param profileId Google LDAP profile ID
  @return ProfilesAPIDeleteGoogleLdapProfileRequest
 */
 func (a *ProfilesAPIService) DeleteGoogleLdapProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteGoogleLdapProfileRequest {
@@ -3907,13 +4552,13 @@ func (r ProfilesAPIDeleteGroupProfileRequest) Execute() (*OperationResponseWitho
 /*
 DeleteGroupProfile Delete an exist group profile
 
-Delete an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33703  -  This group does not exist.<br/>-33704  -  This group does not exist.<br/>-33705  -  Failed to delete this group because it is used in wireless network settings.<br/>-33717  -  This IP group has been used in the ACL rule.<br/>-33718  -  This IP-Port group has been used in the ACL rule.<br/>-33719  -  This MAC group has been used in the ACL rule.<br/>-33720  -  This IP group has been used in URL filtering rule.<br/>-33721  -  This IP group has been used in Transmission settings.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33741  -  This IP-Port group has been used in Policy Routing.<br/>-33762  -  This IPv6 group has been used in QoS class rule.<br/>-33764  -  This IP group has been used in QoS class rule.<br/>-33768  -  This IPv6 group has been used in the ACL rule.<br/>-33769  -  This IPv6 port group has been used in the ACL rule.<br/>-33771  -  This Country group has been used in the ACL rule.<br/>-33775  -  Cannot delete the MAC group because it is used in the MAC Filtering.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33818  -  This domain group has been used in the ACL rule.
+Delete an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33703  -  This group does not exist.<br/>-33704  -  This group does not exist.<br/>-33705  -  Failed to delete this group because it is used in wireless network settings.<br/>-33717  -  This IP group has been used in the ACL rule.<br/>-33718  -  This IP-Port group has been used in the ACL rule.<br/>-33719  -  This MAC group has been used in the ACL rule.<br/>-33720  -  This IP group has been used in Content filtering rule.<br/>-33721  -  This IP group has been used in Transmission settings.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33741  -  This IP-Port group has been used in Policy Routing.<br/>-33762  -  This IPv6 group has been used in QoS class rule.<br/>-33764  -  This IP group has been used in QoS class rule.<br/>-33768  -  This IPv6 group has been used in the ACL rule.<br/>-33769  -  This IPv6 port group has been used in the ACL rule.<br/>-33771  -  This Country group has been used in the ACL rule.<br/>-33775  -  Cannot delete the MAC group because it is used in the MAC Filtering.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33818  -  This domain group has been used in the ACL rule.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
- @param groupId Group profile id.
+ @param groupId Group profile ID
  @return ProfilesAPIDeleteGroupProfileRequest
 */
 func (a *ProfilesAPIService) DeleteGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPIDeleteGroupProfileRequest {
@@ -4035,7 +4680,7 @@ func (r ProfilesAPIDeleteLdapProfileRequest) Execute() (*OperationResponseWithou
 /*
 DeleteLdapProfile Delete an exist LDAP profile
 
-Delete an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4150,7 +4795,7 @@ type ProfilesAPIDeleteMdnsProfileRequest struct {
 	ApiService ProfilesAPI
 	omadacId string
 	siteId string
-	id string
+	mdnsProfileId string
 }
 
 func (r ProfilesAPIDeleteMdnsProfileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -4158,23 +4803,23 @@ func (r ProfilesAPIDeleteMdnsProfileRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-DeleteMdnsProfile Delete an existing Bonjour Service
+DeleteMdnsProfile Delete an existing Bonjour service
 
-Delete an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.<br/>-33763  -  Bonjour Service is used by mDNS rule, cannot be deleted.
+Delete an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.<br/>-33763  -  Bonjour Service is used by mDNS rule, cannot be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bonjour Service ID
+ @param mdnsProfileId Bonjour Service ID
  @return ProfilesAPIDeleteMdnsProfileRequest
 */
-func (a *ProfilesAPIService) DeleteMdnsProfile(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIDeleteMdnsProfileRequest {
+func (a *ProfilesAPIService) DeleteMdnsProfile(ctx context.Context, omadacId string, siteId string, mdnsProfileId string) ProfilesAPIDeleteMdnsProfileRequest {
 	return ProfilesAPIDeleteMdnsProfileRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		mdnsProfileId: mdnsProfileId,
 	}
 }
 
@@ -4193,10 +4838,10 @@ func (a *ProfilesAPIService) DeleteMdnsProfileExecute(r ProfilesAPIDeleteMdnsPro
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{mdnsProfileId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"mdnsProfileId"+"}", url.PathEscape(parameterValueToString(r.mdnsProfileId, "mdnsProfileId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -4283,9 +4928,9 @@ func (r ProfilesAPIDeleteOuiProfileRequest) Execute() (*OperationResponseWithout
 }
 
 /*
-DeleteOuiProfile Delete OUI Profile
+DeleteOuiProfile Delete OUI profile
 
-Delete OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33780  -  OUI Profile has been used in OUI based VLAN.<br/>-34226  -  OUI Profile has been used in Wireless MAC Filter.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Delete OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33780  -  OUI Profile has been used in OUI based VLAN.<br/>-34226  -  OUI Profile has been used in MAC filtering.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4410,12 +5055,12 @@ func (r ProfilesAPIDeletePPSKProfileRequest) Execute() (*OperationResponseWithou
 /*
 DeletePPSKProfile Delete PPSK profile
 
-Delete PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId PPSK profile Id
+ @param profileId PPSK profile ID
  @return ProfilesAPIDeletePPSKProfileRequest
 */
 func (a *ProfilesAPIService) DeletePPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeletePPSKProfileRequest {
@@ -4541,13 +5186,15 @@ func (r ProfilesAPIDeletePSKsToPPSKProfileRequest) Execute() (*OperationResponse
 /*
 DeletePSKsToPPSKProfile Delete PSKs to PPSK profile
 
-Delete PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete PSKs to a PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId PPSK profile Id
+ @param profileId PPSK profile ID
  @return ProfilesAPIDeletePSKsToPPSKProfileRequest
+
+Deprecated
 */
 func (a *ProfilesAPIService) DeletePSKsToPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeletePSKsToPPSKProfileRequest {
 	return ProfilesAPIDeletePSKsToPPSKProfileRequest{
@@ -4561,6 +5208,7 @@ func (a *ProfilesAPIService) DeletePSKsToPPSKProfile(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ProfilesAPIService) DeletePSKsToPPSKProfileExecute(r ProfilesAPIDeletePSKsToPPSKProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -4671,7 +5319,7 @@ func (r ProfilesAPIDeleteRadiusProfileRequest) Execute() (*OperationResponseWith
 /*
 DeleteRadiusProfile Delete an exist RADIUS profile
 
-Delete an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34009  -  The RADIUS profile cannot be deleted because it is applied in MAC-Based Authentication.<br/>-34010  -  The RADIUS profile cannot be deleted because it is applied in Portal Authentication.<br/>-34012  -  Failed to delete this RADIUS profile because it has been used in 802.1X authentication.<br/>-34013  -  Failed to delete this RADIUS profile because it has been used in SSID.<br/>-34023  -  Failed to delete built-in RADIUS profile.<br/>-43001  -  Failed to delete this RADIUS profile because it is already occupied by SSL VPN.
+Delete an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34009  -  The RADIUS profile cannot be deleted because it is applied in MAC-Based Authentication.<br/>-34010  -  The RADIUS profile cannot be deleted because it is applied in Portal Authentication.<br/>-34012  -  Failed to delete this RADIUS profile because it has been used in 802.1X authentication.<br/>-34013  -  Failed to delete this RADIUS profile because it has been used in SSID.<br/>-34023  -  Failed to delete built-in RADIUS profile.<br/>-43001  -  Failed to delete this RADIUS profile because it is already occupied by SSL VPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4796,12 +5444,12 @@ func (r ProfilesAPIDeleteRadiusUserRequest) Execute() (*OperationResponseWithout
 /*
 DeleteRadiusUser Delete an exist Build-in RADIUS profile user
 
-Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param userId Build-in RADIUS profile user Id
+ @param userId Built-in RADIUS profile user ID
  @return ProfilesAPIDeleteRadiusUserRequest
 */
 func (a *ProfilesAPIService) DeleteRadiusUser(ctx context.Context, omadacId string, siteId string, userId string) ProfilesAPIDeleteRadiusUserRequest {
@@ -4921,12 +5569,12 @@ func (r ProfilesAPIDeleteRateLimitProfileRequest) Execute() (*OperationResponseW
 /*
 DeleteRateLimitProfile Delete rate limit profile
 
-Delete rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33736  -  The default Rate Limit profile cannot be deleted.<br/>-33737  -  Failed to delete the Rate Limit profile because the profile is used by Voucher Code %code%.<br/>-33739  -  Failed to delete the Rate Limit profile because the profile is used by Local User Account %username%.<br/>-33740  -  Failed to delete the Rate Limit profile because the profile is used by the client %MACAddress%.
+Delete rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33736  -  The default Rate Limit profile cannot be deleted.<br/>-33737  -  Failed to delete the Rate Limit profile because the profile is used by Voucher Code %code%.<br/>-33739  -  Failed to delete the Rate Limit profile because the profile is used by Local User Account %username%.<br/>-33740  -  Failed to delete the Rate Limit profile because the profile is used by the client %MACAddress%.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Rate limit profile ID
  @return ProfilesAPIDeleteRateLimitProfileRequest
 */
 func (a *ProfilesAPIService) DeleteRateLimitProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteRateLimitProfileRequest {
@@ -5036,7 +5684,7 @@ type ProfilesAPIDeleteServiceTypeRequest struct {
 	ApiService ProfilesAPI
 	omadacId string
 	siteId string
-	id string
+	serviceTypeId string
 }
 
 func (r ProfilesAPIDeleteServiceTypeRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -5044,23 +5692,23 @@ func (r ProfilesAPIDeleteServiceTypeRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-DeleteServiceType Delete an existing Gateway QoS Service
+DeleteServiceType Delete an existing gateway QoS service
 
-Delete an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43302  -  The service type is used by the class rule.<br/>-43303  -  Cannot modify or delete the default service type.
+Delete an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43302  -  The service type is used by the class rule.<br/>-43303  -  Cannot modify or delete the default service type.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Gateway QoS Service ID
+ @param serviceTypeId Gateway QoS Service ID
  @return ProfilesAPIDeleteServiceTypeRequest
 */
-func (a *ProfilesAPIService) DeleteServiceType(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIDeleteServiceTypeRequest {
+func (a *ProfilesAPIService) DeleteServiceType(ctx context.Context, omadacId string, siteId string, serviceTypeId string) ProfilesAPIDeleteServiceTypeRequest {
 	return ProfilesAPIDeleteServiceTypeRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		serviceTypeId: serviceTypeId,
 	}
 }
 
@@ -5079,10 +5727,10 @@ func (a *ProfilesAPIService) DeleteServiceTypeExecute(r ProfilesAPIDeleteService
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{serviceTypeId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serviceTypeId"+"}", url.PathEscape(parameterValueToString(r.serviceTypeId, "serviceTypeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -5171,12 +5819,12 @@ func (r ProfilesAPIDeleteTimeRangeProfileRequest) Execute() (*OperationResponseW
 /*
 DeleteTimeRangeProfile Delete time range profile
 
-Delete time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33701  -  Failed to delete this time range profile because it is applied in wireless networks.<br/>-33710  -  This profile does not exist.<br/>-33722  -  Cannot delete the time range. It is being used in PoE Schedule.<br/>-33754  -  Failed to delete this time range profile because it is applied in ACL.<br/>-33776  -  Failed to delete this time range profile because it is applied in IPS.<br/>-33853  -  Failed to delete this time range profile because it is applied in RRM settings.<br/>-34555  -  Cannot delete the time range. It is being used in Port Schedule.<br/>-35106  -  Failed to delete this time range profile because it is applied in DPI.
+Delete time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33701  -  Failed to delete this time range profile because it is applied in wireless networks.<br/>-33710  -  This profile does not exist.<br/>-33722  -  Cannot delete the time range. It is being used in PoE Schedule.<br/>-33754  -  Failed to delete this time range profile because it is applied in ACL.<br/>-33776  -  Failed to delete this time range profile because it is applied in IPS.<br/>-33853  -  Failed to delete this time range profile because it is applied in RRM settings.<br/>-34555  -  Cannot delete the time range. It is being used in Port Schedule.<br/>-35106  -  Failed to delete this time range profile because it is applied in DPI.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Time range profile ID
  @return ProfilesAPIDeleteTimeRangeProfileRequest
 */
 func (a *ProfilesAPIService) DeleteTimeRangeProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteTimeRangeProfileRequest {
@@ -5294,14 +5942,14 @@ func (r ProfilesAPIDeleteWifiCallingProfileRequest) Execute() (*OperationRespons
 }
 
 /*
-DeleteWifiCallingProfile Delete an exist wifi calling profile
+DeleteWifiCallingProfile Delete an exist Wi-Fi calling profile
 
-Delete an exist wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.
+Delete an exist Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId wifi calling profile ID.
+ @param profileId Wifi calling profile ID
  @return ProfilesAPIDeleteWifiCallingProfileRequest
 */
 func (a *ProfilesAPIService) DeleteWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIDeleteWifiCallingProfileRequest {
@@ -5420,7 +6068,7 @@ func (r ProfilesAPIGetApnProfileListRequest) Execute() (*OperationResponseListAp
 /*
 GetApnProfileList Get APN profile list
 
-Get APN profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get APN profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5540,14 +6188,14 @@ func (r ProfilesAPIGetApnProfilesForIpptRequest) Execute() (*OperationResponseAp
 }
 
 /*
-GetApnProfilesForIppt Get APN profile list by mac for ippt
+GetApnProfilesForIppt Get APN profile list by MAC for ippt
 
-Get APN profile list of the site with the given omadacId, siteId and mac for ippt.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get APN profile list of the site with the given omadacId, siteId and mac for ippt.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return ProfilesAPIGetApnProfilesForIpptRequest
 */
 func (a *ProfilesAPIService) GetApnProfilesForIppt(ctx context.Context, omadacId string, siteId string, gatewayMac string) ProfilesAPIGetApnProfilesForIpptRequest {
@@ -5666,7 +6314,7 @@ func (r ProfilesAPIGetGoogleLdapProfileListRequest) Execute() (*OperationRespons
 /*
 GetGoogleLdapProfileList Get google LDAP profile list
 
-Get google LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get google LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5787,7 +6435,7 @@ func (r ProfilesAPIGetGroupProfilesRequest) Execute() (*OperationResponseListGro
 /*
 GetGroupProfiles Get group profile list
 
-Get group profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get group profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5909,7 +6557,7 @@ func (r ProfilesAPIGetGroupProfilesByTypeRequest) Execute() (*OperationResponseL
 /*
 GetGroupProfilesByType Get group profile list by type
 
-Get a certain type of group profile list of the site with the given omadacId and siteId and type.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get a certain type of group profile list of the site with the given omadacId and siteId and type.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6033,7 +6681,7 @@ func (r ProfilesAPIGetLdapProfileListRequest) Execute() (*OperationResponseListL
 /*
 GetLdapProfileList Get LDAP profile list
 
-Get LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get LDAP profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6154,7 +6802,7 @@ func (r ProfilesAPIGetOuiProfileFullListRequest) Execute() (*OperationResponseLi
 /*
 GetOuiProfileFullList Get OUI profile summary list
 
-Get OUI profile summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Get OUI profile summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6264,19 +6912,19 @@ func (a *ProfilesAPIService) GetOuiProfileFullListExecute(r ProfilesAPIGetOuiPro
 type ProfilesAPIGetOuiProfileListRequest struct {
 	ctx context.Context
 	ApiService ProfilesAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ProfilesAPIGetOuiProfileListRequest) Page(page int32) ProfilesAPIGetOuiProfileListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ProfilesAPIGetOuiProfileListRequest) PageSize(pageSize int32) ProfilesAPIGetOuiProfileListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6289,7 +6937,7 @@ func (r ProfilesAPIGetOuiProfileListRequest) Execute() (*OperationResponseOuiGri
 /*
 GetOuiProfileList Get OUI profile list
 
-Get OUI profile list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Get OUI profile list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6327,15 +6975,21 @@ func (a *ProfilesAPIService) GetOuiProfileListExecute(r ProfilesAPIGetOuiProfile
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6419,12 +7073,12 @@ func (r ProfilesAPIGetPPSKProfileDetailRequest) Execute() (*OperationResponsePPS
 /*
 GetPPSKProfileDetail Get PPSK profile detail
 
-Get PPSK profile detail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get PPSK profile detail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId PPSK profile Id
+ @param profileId PPSK profile ID
  @return ProfilesAPIGetPPSKProfileDetailRequest
 */
 func (a *ProfilesAPIService) GetPPSKProfileDetail(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIGetPPSKProfileDetailRequest {
@@ -6543,7 +7197,7 @@ func (r ProfilesAPIGetPPSKProfilesRequest) Execute() (*OperationResponseListPpsk
 /*
 GetPPSKProfiles Get PPSK profiles list
 
-Get PPSK profiles list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get PPSK profiles list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6664,7 +7318,7 @@ func (r ProfilesAPIGetRadiusProfileListRequest) Execute() (*OperationResponseLis
 /*
 GetRadiusProfileList Get RADIUS profile list
 
-Get RADIUS profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get RADIUS profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6781,13 +7435,13 @@ type ProfilesAPIGetRadiusUserListRequest struct {
 	sortsUsername *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ProfilesAPIGetRadiusUserListRequest) Page(page int32) ProfilesAPIGetRadiusUserListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ProfilesAPIGetRadiusUserListRequest) PageSize(pageSize int32) ProfilesAPIGetRadiusUserListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6806,7 +7460,7 @@ func (r ProfilesAPIGetRadiusUserListRequest) Execute() (*OperationResponseGridVO
 /*
 GetRadiusUserList Get Build-in RADIUS profile user list
 
-Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6844,15 +7498,21 @@ func (a *ProfilesAPIService) GetRadiusUserListExecute(r ProfilesAPIGetRadiusUser
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsUsername != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.username", r.sortsUsername, "form", "")
 	}
@@ -6938,7 +7598,7 @@ func (r ProfilesAPIGetRateLimitProfileListRequest) Execute() (*OperationResponse
 /*
 GetRateLimitProfileList Get rate limit profile list
 
-Get rate limit profile list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get rate limit profile list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7057,9 +7717,9 @@ func (r ProfilesAPIGetServiceTypeSummaryRequest) Execute() (*OperationResponseRe
 }
 
 /*
-GetServiceTypeSummary Get all Gateway QoS Service's ID and name info
+GetServiceTypeSummary Get all gateway QoS Service's ID and name info
 
-Get all Gateway QoS Service's ID and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get all Gateway QoS Service's ID and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7180,7 +7840,7 @@ func (r ProfilesAPIGetTimeRangeListRequest) Execute() (*OperationResponseListTim
 /*
 GetTimeRangeList Get time range profile list
 
-Get time range profile list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only
+Get time range profile list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7299,9 +7959,9 @@ func (r ProfilesAPIGetWifiCallingProfilesRequest) Execute() (*OperationResponseL
 }
 
 /*
-GetWifiCallingProfiles Get wifi calling profile list
+GetWifiCallingProfiles Get Wi-Fi calling profile list
 
-Get wifi calling profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Wi-Fi calling profile list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7420,9 +8080,9 @@ func (r ProfilesAPIListMdnsProfileRequest) Execute() (*OperationResponseResponse
 }
 
 /*
-ListMdnsProfile Get Bonjour Service list
+ListMdnsProfile Get Bonjour service list
 
-Get Bonjour Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+Get Bonjour Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7543,12 +8203,14 @@ func (r ProfilesAPIListRateLimitForHotspotRequest) Execute() (*OperationResponse
 /*
 ListRateLimitForHotspot get the rate limit list
 
-Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ProfilesAPIListRateLimitForHotspotRequest
+
+Deprecated
 */
 func (a *ProfilesAPIService) ListRateLimitForHotspot(ctx context.Context, omadacId string, siteId string) ProfilesAPIListRateLimitForHotspotRequest {
 	return ProfilesAPIListRateLimitForHotspotRequest{
@@ -7561,6 +8223,7 @@ func (a *ProfilesAPIService) ListRateLimitForHotspot(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseListRateLimitProfileVO
+// Deprecated
 func (a *ProfilesAPIService) ListRateLimitForHotspotExecute(r ProfilesAPIListRateLimitForHotspotRequest) (*OperationResponseListRateLimitProfileVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7650,6 +8313,127 @@ func (a *ProfilesAPIService) ListRateLimitForHotspotExecute(r ProfilesAPIListRat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ProfilesAPIListRateLimitForHotspotV2Request struct {
+	ctx context.Context
+	ApiService ProfilesAPI
+	omadacId string
+	siteId string
+}
+
+func (r ProfilesAPIListRateLimitForHotspotV2Request) Execute() (*OperationResponseListRateLimitProfileVO, *http.Response, error) {
+	return r.ApiService.ListRateLimitForHotspotV2Execute(r)
+}
+
+/*
+ListRateLimitForHotspotV2 Get the rate limit list
+
+Query the rate limit list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ProfilesAPIListRateLimitForHotspotV2Request
+*/
+func (a *ProfilesAPIService) ListRateLimitForHotspotV2(ctx context.Context, omadacId string, siteId string) ProfilesAPIListRateLimitForHotspotV2Request {
+	return ProfilesAPIListRateLimitForHotspotV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListRateLimitProfileVO
+func (a *ProfilesAPIService) ListRateLimitForHotspotV2Execute(r ProfilesAPIListRateLimitForHotspotV2Request) (*OperationResponseListRateLimitProfileVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListRateLimitProfileVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.ListRateLimitForHotspotV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/hotspot/sites/{siteId}/setting/profiles/rate-limits"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ProfilesAPIListServiceTypeRequest struct {
 	ctx context.Context
 	ApiService ProfilesAPI
@@ -7659,13 +8443,13 @@ type ProfilesAPIListServiceTypeRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ProfilesAPIListServiceTypeRequest) Page(page int32) ProfilesAPIListServiceTypeRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ProfilesAPIListServiceTypeRequest) PageSize(pageSize int32) ProfilesAPIListServiceTypeRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7676,9 +8460,9 @@ func (r ProfilesAPIListServiceTypeRequest) Execute() (*OperationResponseGridVOGa
 }
 
 /*
-ListServiceType Get Gateway QoS Service list
+ListServiceType Get gateway QoS service list
 
-Get Gateway QoS Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get Gateway QoS Service list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7716,15 +8500,21 @@ func (a *ProfilesAPIService) ListServiceTypeExecute(r ProfilesAPIListServiceType
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7814,12 +8604,12 @@ func (r ProfilesAPIModifyApnProfileRequest) Execute() (*OperationResponseWithout
 /*
 ModifyApnProfile Modify an exist APN profile
 
-Modify an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+Modify an exist APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId APN profile ID.
+ @param profileId APN profile ID
  @return ProfilesAPIModifyApnProfileRequest
 */
 func (a *ProfilesAPIService) ModifyApnProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyApnProfileRequest {
@@ -7957,7 +8747,7 @@ func (r ProfilesAPIModifyGoogleLdapProfileRequest) Execute() (*OperationResponse
 /*
 ModifyGoogleLdapProfile Modify an exist google LDAP profile
 
-Modify an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+Modify an exist google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8108,13 +8898,13 @@ func (r ProfilesAPIModifyGroupProfileRequest) Execute() (*OperationResponseWitho
 /*
 ModifyGroupProfile Modify an exist group profile
 
-Modify an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33702  -  This group name already exists.<br/>-33707  -  This MAC List already exists.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+Modify an exist group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33702  -  This group name already exists.<br/>-33707  -  This MAC List already exists.<br/>-33729  -  Default IpGroup not allowed to be edited.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33816  -  Default domain group not allowed to be edited.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param groupType Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
- @param groupId Group profile id.
+ @param groupId Group profile ID
  @return ProfilesAPIModifyGroupProfileRequest
 */
 func (a *ProfilesAPIService) ModifyGroupProfile(ctx context.Context, omadacId string, siteId string, groupType string, groupId string) ProfilesAPIModifyGroupProfileRequest {
@@ -8247,7 +9037,7 @@ func (r ProfilesAPIModifyLdapProfileRequest) Execute() (*OperationResponseWithou
 /*
 ModifyLdapProfile Modify an exist LDAP profile
 
-Modify an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
+Modify an exist LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43404  -  Cannot delete the LDAP profile. It is being used in L2TP/PPTP/IPSec/OpenVPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8367,7 +9157,7 @@ type ProfilesAPIModifyMdnsProfileRequest struct {
 	ApiService ProfilesAPI
 	omadacId string
 	siteId string
-	id string
+	mdnsProfileId string
 	bonjourServiceOpenApiVO *BonjourServiceOpenApiVO
 }
 
@@ -8381,23 +9171,23 @@ func (r ProfilesAPIModifyMdnsProfileRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-ModifyMdnsProfile Modify an existing Bonjour Service
+ModifyMdnsProfile Modify an existing Bonjour service
 
-Modify an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33758  -  One or more Bonjour Services do not exist.<br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.
+Modify an existing Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33758  -  This Bonjour Service does not exist.<br/>-33759  -  Build-in Bonjour Service cannot be edited or deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bonjour Service ID
+ @param mdnsProfileId Bonjour Service ID
  @return ProfilesAPIModifyMdnsProfileRequest
 */
-func (a *ProfilesAPIService) ModifyMdnsProfile(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIModifyMdnsProfileRequest {
+func (a *ProfilesAPIService) ModifyMdnsProfile(ctx context.Context, omadacId string, siteId string, mdnsProfileId string) ProfilesAPIModifyMdnsProfileRequest {
 	return ProfilesAPIModifyMdnsProfileRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		mdnsProfileId: mdnsProfileId,
 	}
 }
 
@@ -8416,10 +9206,10 @@ func (a *ProfilesAPIService) ModifyMdnsProfileExecute(r ProfilesAPIModifyMdnsPro
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{mdnsProfileId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"mdnsProfileId"+"}", url.PathEscape(parameterValueToString(r.mdnsProfileId, "mdnsProfileId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -8517,9 +9307,9 @@ func (r ProfilesAPIModifyOuiProfileRequest) Execute() (*OperationResponseWithout
 }
 
 /*
-ModifyOuiProfile Modify OUI Profile
+ModifyOuiProfile Modify OUI profile
 
-Modify OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Modify OUI Profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-33784  -  The OUI profile has duplicate OUIs.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8655,12 +9445,12 @@ func (r ProfilesAPIModifyPPSKProfileRequest) Execute() (*OperationResponseWithou
 /*
 ModifyPPSKProfile Modify PPSK profile
 
-Modify PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify PPSK profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId PPSK profile Id
+ @param profileId PPSK profile ID
  @return ProfilesAPIModifyPPSKProfileRequest
 */
 func (a *ProfilesAPIService) ModifyPPSKProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyPPSKProfileRequest {
@@ -8791,7 +9581,7 @@ func (r ProfilesAPIModifyRadiusProfileRequest) Execute() (*OperationResponseWith
 /*
 ModifyRadiusProfile Modify an exist RADIUS profile
 
-Modify an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34005  -  This RADIUS profile does not exist.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34015  -  The RADIUS profile cannot be modified because it is applied in PPSK with RADIUS.<br/>-34016  -  Unable to set the authentication server URL because the profile is applied in authentications that do not support authentication server URL.<br/>-34018  -  Failed to modify this RADIUS profile because it has been used in 802.1X authentication.<br/>-34022  -  Failed to modify built-in RADIUS profile.<br/>-34027  -  The built-in server is being used, failed to stop built-in RADIUS server.<br/>-43006  -  The RADIUS profile cannot add more than 2 RADIUS servers because it is used by SSL VPN.<br/>-43012  -  The number of Accounting Servers in the RADIUS profile should not be greater than the number of Authentication Servers because the RADIUS profile is used by the SSL VPN server.
+Modify an exist RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34005  -  This RADIUS profile does not exist.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34015  -  The RADIUS profile cannot be modified because it is applied in PPSK with RADIUS.<br/>-34016  -  Unable to set the authentication server URL because the profile is applied in authentications that do not support authentication server URL.<br/>-34018  -  Failed to modify this RADIUS profile because it has been used in 802.1X authentication.<br/>-34022  -  Failed to modify built-in RADIUS profile.<br/>-34027  -  The built-in server is being used, failed to stop built-in RADIUS server.<br/>-43006  -  The RADIUS profile cannot add more than 2 RADIUS servers because it is used by SSL VPN.<br/>-43012  -  The number of Accounting Servers in the RADIUS profile should not be greater than the number of Authentication Servers because the RADIUS profile is used by the SSL VPN server.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8927,12 +9717,12 @@ func (r ProfilesAPIModifyRadiusUserRequest) Execute() (*OperationResponseWithout
 /*
 ModifyRadiusUser Modify an exist Build-in RADIUS profile user
 
-Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through openAPI on Cloud Based Controller.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34026  -  The RADIUS user does not exist.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+Get Build-in RADIUS profile user list of the site with the given omadacId and siteId. Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34026  -  The RADIUS user does not exist.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param userId Build-in RADIUS profile user Id
+ @param userId Built-in RADIUS profile user ID
  @return ProfilesAPIModifyRadiusUserRequest
 */
 func (a *ProfilesAPIService) ModifyRadiusUser(ctx context.Context, omadacId string, siteId string, userId string) ProfilesAPIModifyRadiusUserRequest {
@@ -9063,12 +9853,12 @@ func (r ProfilesAPIModifyRateLimitProfileRequest) Execute() (*OperationResponseW
 /*
 ModifyRateLimitProfile Modify rate limit profile
 
-Modify rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33733  -  This Rate Limit profile already exists.
+Modify rate limit profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-33733  -  This Rate Limit profile already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Rate limit profile ID
  @return ProfilesAPIModifyRateLimitProfileRequest
 */
 func (a *ProfilesAPIService) ModifyRateLimitProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyRateLimitProfileRequest {
@@ -9183,7 +9973,7 @@ type ProfilesAPIModifyServiceTypeRequest struct {
 	ApiService ProfilesAPI
 	omadacId string
 	siteId string
-	id string
+	serviceTypeId string
 	gatewayQosServiceOpenApiVO *GatewayQosServiceOpenApiVO
 }
 
@@ -9197,23 +9987,23 @@ func (r ProfilesAPIModifyServiceTypeRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-ModifyServiceType Modify an existing Gateway QoS Service
+ModifyServiceType Modify an existing gateway QoS service
 
-Modify an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43301  -  The service type does not exist.<br/>-43303  -  Cannot modify or delete the default service type.
+Modify an existing Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43301  -  The service type does not exist.<br/>-43303  -  Cannot modify or delete the default service type.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Gateway QoS Service ID
+ @param serviceTypeId Gateway QoS Service ID
  @return ProfilesAPIModifyServiceTypeRequest
 */
-func (a *ProfilesAPIService) ModifyServiceType(ctx context.Context, omadacId string, siteId string, id string) ProfilesAPIModifyServiceTypeRequest {
+func (a *ProfilesAPIService) ModifyServiceType(ctx context.Context, omadacId string, siteId string, serviceTypeId string) ProfilesAPIModifyServiceTypeRequest {
 	return ProfilesAPIModifyServiceTypeRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		serviceTypeId: serviceTypeId,
 	}
 }
 
@@ -9232,10 +10022,10 @@ func (a *ProfilesAPIService) ModifyServiceTypeExecute(r ProfilesAPIModifyService
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{serviceTypeId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serviceTypeId"+"}", url.PathEscape(parameterValueToString(r.serviceTypeId, "serviceTypeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -9335,12 +10125,12 @@ func (r ProfilesAPIModifyTimeRangeProfileRequest) Execute() (*OperationResponseW
 /*
 ModifyTimeRangeProfile Modify time range profile
 
-Modify time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile
+Modify time range profile<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Time range profile ID
  @return ProfilesAPIModifyTimeRangeProfileRequest
 */
 func (a *ProfilesAPIService) ModifyTimeRangeProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyTimeRangeProfileRequest {
@@ -9469,14 +10259,14 @@ func (r ProfilesAPIModifyWifiCallingProfileRequest) Execute() (*OperationRespons
 }
 
 /*
-ModifyWifiCallingProfile Modify a wifi calling profile
+ModifyWifiCallingProfile Modify a Wi-Fi calling profile
 
-Modify a wifi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+Modify a Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Wifi calling profile ID.
+ @param profileId Wifi calling profile ID
  @return ProfilesAPIModifyWifiCallingProfileRequest
 */
 func (a *ProfilesAPIService) ModifyWifiCallingProfile(ctx context.Context, omadacId string, siteId string, profileId string) ProfilesAPIModifyWifiCallingProfileRequest {

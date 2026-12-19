@@ -32,8 +32,11 @@ type GroupOpenApiVO struct {
 	DomainName []string `json:"domainName,omitempty"`
 	// Domain info. Handle situations where there are ports,  [type] values of 7 is required
 	DomainNamePort []DomainOpenApiVO `json:"domainNamePort,omitempty"`
-	// Group profile ID
+	// Group profile ID. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	GroupId *string `json:"groupId,omitempty"`
+	// Group profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// IP subnet info list. [type] value of 0 or 1 is required
 	IpList []IPSubnetsOpenApiVO `json:"ipList,omitempty"`
 	// IPv6 subnet info list. [type] value of 3 or 4 is required
@@ -42,13 +45,15 @@ type GroupOpenApiVO struct {
 	MacAddressList []MacAddressOpenApiVO `json:"macAddressList,omitempty"`
 	// Group profile name
 	Name *string `json:"name,omitempty"`
+	// Oui list. [type] values of 8 is required
+	OuiList []OUIAndDescription `json:"ouiList,omitempty"`
 	// Port list. Valid when [portType] is 0
 	PortList []string `json:"portList,omitempty"`
 	// Port mask list. [portType] value of 1 are is required
 	PortMaskList []PortMaskOpenApiVO `json:"portMaskList,omitempty"`
 	// Port type. 0: port range 1: port mask. Valid when [type] is 1 or 4
 	PortType *int32 `json:"portType,omitempty"`
-	// Type of group profile. 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group;
+	// Type of group profile. 0: IP Group; 1: IP Port Group; 2: MAC Group; 3: IPv6 Group; 4: IPv6 Port Group; 5: Country Group; 7: Domain Group; 8:OUI Group; 9:Domain No-Port Group;
 	Type *int32 `json:"type,omitempty"`
 }
 
@@ -265,6 +270,7 @@ func (o *GroupOpenApiVO) SetDomainNamePort(v []DomainOpenApiVO) {
 }
 
 // GetGroupId returns the GroupId field value if set, zero value otherwise.
+// Deprecated
 func (o *GroupOpenApiVO) GetGroupId() string {
 	if o == nil || IsNil(o.GroupId) {
 		var ret string
@@ -275,6 +281,7 @@ func (o *GroupOpenApiVO) GetGroupId() string {
 
 // GetGroupIdOk returns a tuple with the GroupId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *GroupOpenApiVO) GetGroupIdOk() (*string, bool) {
 	if o == nil || IsNil(o.GroupId) {
 		return nil, false
@@ -292,8 +299,41 @@ func (o *GroupOpenApiVO) HasGroupId() bool {
 }
 
 // SetGroupId gets a reference to the given string and assigns it to the GroupId field.
+// Deprecated
 func (o *GroupOpenApiVO) SetGroupId(v string) {
 	o.GroupId = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *GroupOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GroupOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *GroupOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *GroupOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetIpList returns the IpList field value if set, zero value otherwise.
@@ -422,6 +462,38 @@ func (o *GroupOpenApiVO) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *GroupOpenApiVO) SetName(v string) {
 	o.Name = &v
+}
+
+// GetOuiList returns the OuiList field value if set, zero value otherwise.
+func (o *GroupOpenApiVO) GetOuiList() []OUIAndDescription {
+	if o == nil || IsNil(o.OuiList) {
+		var ret []OUIAndDescription
+		return ret
+	}
+	return o.OuiList
+}
+
+// GetOuiListOk returns a tuple with the OuiList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GroupOpenApiVO) GetOuiListOk() ([]OUIAndDescription, bool) {
+	if o == nil || IsNil(o.OuiList) {
+		return nil, false
+	}
+	return o.OuiList, true
+}
+
+// HasOuiList returns a boolean if a field has been set.
+func (o *GroupOpenApiVO) HasOuiList() bool {
+	if o != nil && !IsNil(o.OuiList) {
+		return true
+	}
+
+	return false
+}
+
+// SetOuiList gets a reference to the given []OUIAndDescription and assigns it to the OuiList field.
+func (o *GroupOpenApiVO) SetOuiList(v []OUIAndDescription) {
+	o.OuiList = v
 }
 
 // GetPortList returns the PortList field value if set, zero value otherwise.
@@ -583,6 +655,9 @@ func (o GroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GroupId) {
 		toSerialize["groupId"] = o.GroupId
 	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.IpList) {
 		toSerialize["ipList"] = o.IpList
 	}
@@ -594,6 +669,9 @@ func (o GroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.OuiList) {
+		toSerialize["ouiList"] = o.OuiList
 	}
 	if !IsNil(o.PortList) {
 		toSerialize["portList"] = o.PortList

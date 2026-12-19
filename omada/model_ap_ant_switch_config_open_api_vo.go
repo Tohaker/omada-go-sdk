@@ -21,9 +21,13 @@ var _ MappedNullable = &ApAntSwitchConfigOpenApiVO{}
 type ApAntSwitchConfigOpenApiVO struct {
 	// antenna mode. 0: Auto; 1: Built-in; 2: Omni; 3:Custom
 	AntMode *int32 `json:"antMode,omitempty"`
+	// Antenna Setting in radio 2g.
 	AntSetting2g *AntSettingVO `json:"antSetting2g,omitempty"`
+	// Antenna Setting in radio 5g.
 	AntSetting5g *AntSettingVO `json:"antSetting5g,omitempty"`
+	// Antenna Setting in radio 5g2.
 	AntSetting5g2 *AntSettingVO `json:"antSetting5g2,omitempty"`
+	// Antenna Setting in radio 6g.
 	AntSetting6g *AntSettingVO `json:"antSetting6g,omitempty"`
 	// omni antenna install state. 0: Not Installed; 1: Abnormal installation status; 2: Normal.
 	OmniAntState *int32 `json:"omniAntState,omitempty"`

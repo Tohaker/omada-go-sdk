@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **DefaultProfile** | Pointer to **bool** | Whether it is default profile. | [optional] 
 **DownLimit** | Pointer to **int64** | Download limit(Unit: Kbps), this field is required when parameter [downLimitEnable] is true. | [optional] 
 **DownLimitEnable** | Pointer to **bool** | Whether to enable download limit | [optional] 
+**Id** | Pointer to **string** | Rate limit profile ID, unified primary ID | [optional] 
 **Name** | Pointer to **string** | Rate limit profile name | [optional] 
-**ProfileId** | Pointer to **string** | Rate limit profile ID | [optional] 
+**ProfileId** | Pointer to **string** | Rate limit profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **Resource** | Pointer to **int32** | Data source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
 **UpLimit** | Pointer to **int64** | Upload limit(Unit: Kbps), this field is required when parameter [upLimitEnable] is true. | [optional] 
 **UpLimitEnable** | Pointer to **bool** | Whether to enable upload limit | [optional] 
@@ -106,6 +107,31 @@ SetDownLimitEnable sets DownLimitEnable field to given value.
 `func (o *RateLimitProfileOpenApiVO) HasDownLimitEnable() bool`
 
 HasDownLimitEnable returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RateLimitProfileOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RateLimitProfileOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RateLimitProfileOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RateLimitProfileOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 

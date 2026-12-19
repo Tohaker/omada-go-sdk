@@ -22,13 +22,13 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test BackupAndRestoreAPIService BackupFileServer", func(t *testing.T) {
+	t.Run("Test BackupAndRestoreAPIService BackupData", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.BackupAndRestoreAPI.BackupFileServer(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.BackupData(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,13 +36,27 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BackupAndRestoreAPIService BackupSelfServer", func(t *testing.T) {
+	t.Run("Test BackupAndRestoreAPIService BackupDataFileServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.BackupAndRestoreAPI.BackupSelfServer(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.BackupDataFileServer(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService BackupFileServer", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.BackupFileServer(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -78,13 +92,111 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BackupAndRestoreAPIService GetBackupResult", func(t *testing.T) {
+	t.Run("Test BackupAndRestoreAPIService CancelBackupData", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetBackupResult(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.CancelBackupData(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService CreateCloudBackup", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.CreateCloudBackup(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService DeleteBackupFiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.DeleteBackupFiles(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService DownloadBackupFile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.DownloadBackupFile(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService ExecuteCloudBackupRestore", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.ExecuteCloudBackupRestore(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService GetControllerBackupResult", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetControllerBackupResult(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService GetLocalDiskBackupFileList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetLocalDiskBackupFileList(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService GetManualBackupFileList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetManualBackupFileList(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -99,6 +211,20 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetRestoreResult(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService GetScheduledBackupFileList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetScheduledBackupFileList(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -150,6 +276,49 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BackupAndRestoreAPIService GetSiteManualBackupFileList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetSiteManualBackupFileList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService ListCloudBackups", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.ListCloudBackups(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService RestoreBackupFile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.RestoreBackupFile(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BackupAndRestoreAPIService RestoreFileServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -164,13 +333,28 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BackupAndRestoreAPIService RestoreSelfServer", func(t *testing.T) {
+	t.Run("Test BackupAndRestoreAPIService RestoreLocalDiskBackupFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.BackupAndRestoreAPI.RestoreSelfServer(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.RestoreLocalDiskBackupFile(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BackupAndRestoreAPIService RestoreSiteBackupFile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.RestoreSiteBackupFile(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

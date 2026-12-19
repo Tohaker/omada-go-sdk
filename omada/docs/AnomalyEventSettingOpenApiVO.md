@@ -4,12 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | [optional] 
+**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | [optional] 
 **Category** | Pointer to **int32** | Anomaly event category, it should be a value as follows:11:Access, 12:Authentication, 13:Roaming, 14:Wireless Network, 15:Wired Network, 16:Link, 17:WAN and Services, 18:Device Status, 19:Security, example: 11 Or 12,13,14 | [optional] 
 **Enable** | Pointer to **bool** | Whether to detect anomaly events | [optional] 
+**IgnoredClientCount** | Pointer to **int32** | Number of ignored clients in the per-MAC ignore list | [optional] 
+**IgnoredDeviceCount** | Pointer to **int32** | Number of ignored devices in the per-MAC ignore list | [optional] 
 **Level** | Pointer to **int32** | Anomaly event level, it should be a value as follows: 0:Critical, 1:Error, 2:Warning, 3: Info | [optional] 
 **ObjectType** | Pointer to **string** | Device type | [optional] 
-**Params** | Pointer to **map[string]int32** | For the values of Anomaly event params, refer to section 5.7.2.1 of the Open API Access | [optional] 
+**Params** | Pointer to **map[string]int32** | The map key is the anomaly event parameter name, and the map value is the parameter value. For the value range of each parameter, refer to section 7.7.2.1 of the OpenAPI Access Guide. | [optional] 
 
 ## Methods
 
@@ -104,6 +106,56 @@ SetEnable sets Enable field to given value.
 `func (o *AnomalyEventSettingOpenApiVO) HasEnable() bool`
 
 HasEnable returns a boolean if a field has been set.
+
+### GetIgnoredClientCount
+
+`func (o *AnomalyEventSettingOpenApiVO) GetIgnoredClientCount() int32`
+
+GetIgnoredClientCount returns the IgnoredClientCount field if non-nil, zero value otherwise.
+
+### GetIgnoredClientCountOk
+
+`func (o *AnomalyEventSettingOpenApiVO) GetIgnoredClientCountOk() (*int32, bool)`
+
+GetIgnoredClientCountOk returns a tuple with the IgnoredClientCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIgnoredClientCount
+
+`func (o *AnomalyEventSettingOpenApiVO) SetIgnoredClientCount(v int32)`
+
+SetIgnoredClientCount sets IgnoredClientCount field to given value.
+
+### HasIgnoredClientCount
+
+`func (o *AnomalyEventSettingOpenApiVO) HasIgnoredClientCount() bool`
+
+HasIgnoredClientCount returns a boolean if a field has been set.
+
+### GetIgnoredDeviceCount
+
+`func (o *AnomalyEventSettingOpenApiVO) GetIgnoredDeviceCount() int32`
+
+GetIgnoredDeviceCount returns the IgnoredDeviceCount field if non-nil, zero value otherwise.
+
+### GetIgnoredDeviceCountOk
+
+`func (o *AnomalyEventSettingOpenApiVO) GetIgnoredDeviceCountOk() (*int32, bool)`
+
+GetIgnoredDeviceCountOk returns a tuple with the IgnoredDeviceCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIgnoredDeviceCount
+
+`func (o *AnomalyEventSettingOpenApiVO) SetIgnoredDeviceCount(v int32)`
+
+SetIgnoredDeviceCount sets IgnoredDeviceCount field to given value.
+
+### HasIgnoredDeviceCount
+
+`func (o *AnomalyEventSettingOpenApiVO) HasIgnoredDeviceCount() bool`
+
+HasIgnoredDeviceCount returns a boolean if a field has been set.
 
 ### GetLevel
 

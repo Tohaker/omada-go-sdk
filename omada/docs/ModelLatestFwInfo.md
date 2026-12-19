@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | ID | [optional] 
 **LatestVersion** | Pointer to **string** | Latest version | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
-**ReleaseTime** | Pointer to **int64** | Latest version release time, timestamp ms | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information | [optional] 
+**ReleaseTime** | Pointer to **int64** | Latest version release time, timestamp ms. Unit: millisecond. | [optional] 
 
 ## Methods
 

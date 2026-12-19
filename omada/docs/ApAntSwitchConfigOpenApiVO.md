@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AntMode** | Pointer to **int32** | antenna mode. 0: Auto; 1: Built-in; 2: Omni; 3:Custom | [optional] 
-**AntSetting2g** | Pointer to [**AntSettingVO**](AntSettingVO.md) |  | [optional] 
-**AntSetting5g** | Pointer to [**AntSettingVO**](AntSettingVO.md) |  | [optional] 
-**AntSetting5g2** | Pointer to [**AntSettingVO**](AntSettingVO.md) |  | [optional] 
-**AntSetting6g** | Pointer to [**AntSettingVO**](AntSettingVO.md) |  | [optional] 
+**AntSetting2g** | Pointer to [**AntSettingVO**](AntSettingVO.md) | Antenna Setting in radio 2g. | [optional] 
+**AntSetting5g** | Pointer to [**AntSettingVO**](AntSettingVO.md) | Antenna Setting in radio 5g. | [optional] 
+**AntSetting5g2** | Pointer to [**AntSettingVO**](AntSettingVO.md) | Antenna Setting in radio 5g2. | [optional] 
+**AntSetting6g** | Pointer to [**AntSettingVO**](AntSettingVO.md) | Antenna Setting in radio 6g. | [optional] 
 **OmniAntState** | Pointer to **int32** | omni antenna install state. 0: Not Installed; 1: Abnormal installation status; 2: Normal. | [optional] 
 
 ## Methods

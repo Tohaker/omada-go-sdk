@@ -17,7 +17,7 @@ import (
 // checks if the FloatSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FloatSubHealthInfoDetailVO{}
 
-// FloatSubHealthInfoDetailVO Error frame health info and score
+// FloatSubHealthInfoDetailVO struct for FloatSubHealthInfoDetailVO
 type FloatSubHealthInfoDetailVO struct {
 	// Average float value of common dimension
 	AverageFloat *float32 `json:"averageFloat,omitempty"`

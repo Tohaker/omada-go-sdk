@@ -1,39 +1,44 @@
 # DashboardAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchConfigTab**](DashboardAPI.md#batchconfigtab) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/multi-tabs/config | Batch set tab config
-[**ConfigBandwidthForWanPorts**](DashboardAPI.md#configbandwidthforwanports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/bandwidth | Set site dashboard wan bandwidth
+[**ConfigBandwidthForWanPorts**](DashboardAPI.md#configbandwidthforwanports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/bandwidth | Set site dashboard WAN bandwidth
 [**CreateTab**](DashboardAPI.md#createtab) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs | Create new tab
-[**GetActiveAps**](DashboardAPI.md#getactiveaps) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps | Get the most active eap list
 [**GetActiveApsV2**](DashboardAPI.md#getactiveapsv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/dashboard/most-active-eaps | Get the most active eap list
+[**GetActiveApsV2ByVersionHeader**](DashboardAPI.md#getactiveapsv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps | Get the most active EAP list V2
 [**GetActiveSwitches**](DashboardAPI.md#getactiveswitches) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-switches | Get most active switch list
 [**GetAllNetworkActivity**](DashboardAPI.md#getallnetworkactivity) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allNetworkActivity | Get grid dashboard open network activity statistic list
+[**GetAllNetworkActivityList**](DashboardAPI.md#getallnetworkactivitylist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/all-network-activity | Get grid dashboard open network activity statistic list
 [**GetCardTopology**](DashboardAPI.md#getcardtopology) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/card/overview | Get network overview
 [**GetChannels**](DashboardAPI.md#getchannels) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/channels | Get channel distribution and usage
-[**GetGatewayIspLoad**](DashboardAPI.md#getgatewayispload) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/gateway/isp/load | Get site dashboard isp load inform
+[**GetGatewayIspLoadV2ByVersionHeader**](DashboardAPI.md#getgatewayisploadv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/gateway/isp/load | Get site dashboard ISP load inform and port info V2
 [**GetGridDashboardIpsecTunnelStats**](DashboardAPI.md#getgriddashboardipsectunnelstats) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/lpset-tunnel-stats | Get grid dashboard lpsec tunnel statistic list
-[**GetGridDashboardOpenVpnTunnelStats**](DashboardAPI.md#getgriddashboardopenvpntunnelstats) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/open-vpn-tunnel-stats | Get grid dashboard open vpn tunnel statistic list
+[**GetGridDashboardOpenVpnTunnelStats**](DashboardAPI.md#getgriddashboardopenvpntunnelstats) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/open-vpn-tunnel-stats | Get grid dashboard open VPN tunnel statistic list
 [**GetGridDashboardTunnelStats**](DashboardAPI.md#getgriddashboardtunnelstats) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/vpn-tunnel-stats | Get grid dashboard tunnel statistic list
 [**GetInterference**](DashboardAPI.md#getinterference) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-interference | Get top interference
-[**GetIspLoad**](DashboardAPI.md#getispload) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/isp-load | Get isp load info
+[**GetIspLoad**](DashboardAPI.md#getispload) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/isp-load | Get ISP load info
 [**GetOverview**](DashboardAPI.md#getoverview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/overview-diagram | Get site overview diagram info
-[**GetPoeUsage**](DashboardAPI.md#getpoeusage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/poe-usage | Get poe usage
+[**GetPoeUsage**](DashboardAPI.md#getpoeusage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/poe-usage | Get PoE usage
 [**GetRetryAndDroppedRate**](DashboardAPI.md#getretryanddroppedrate) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/retry-dropped-rate | Get retried rate and dropped rate
+[**GetServiceDetectionV2**](DashboardAPI.md#getservicedetectionv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/delay-sense | Get service latency detection list
+[**GetSpeedTestResult**](DashboardAPI.md#getspeedtestresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test-result | Get speed test result
+[**GetSpeedTestResultDateList**](DashboardAPI.md#getspeedtestresultdatelist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test-result/date-list | List date list of speed test results
 [**GetSpeedTestV2Result**](DashboardAPI.md#getspeedtestv2result) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speedTestResult | Get Speed Test Result
 [**GetSpeedTestV2ResultDateList**](DashboardAPI.md#getspeedtestv2resultdatelist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speedTestResult/dateList | Get date list of speed test results
 [**GetSwitchSummary**](DashboardAPI.md#getswitchsummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/switch-summary | Get switch summary
-[**GetTop5Aps**](DashboardAPI.md#gettop5aps) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-aps | Get Top 5 Aps
-[**GetTopCpuUsageWithTimeRange**](DashboardAPI.md#gettopcpuusagewithtimerange) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-cpu-usage | Get top device cpu usage
+[**GetTop5Aps**](DashboardAPI.md#gettop5aps) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-aps | Get top 5 APs
+[**GetTopCpuUsageWithTimeRange**](DashboardAPI.md#gettopcpuusagewithtimerange) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-cpu-usage | Get top device CPU usage
 [**GetTopMemoryUsageWithTimeRange**](DashboardAPI.md#gettopmemoryusagewithtimerange) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/top-device-memory-usage | Get top device memory usage
 [**GetTrafficActivities**](DashboardAPI.md#gettrafficactivities) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-activities | Get traffic activity
 [**GetTrafficDistribution**](DashboardAPI.md#gettrafficdistribution) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/traffic-distribution | Get traffic distribution
-[**GetWifiSummary**](DashboardAPI.md#getwifisummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/wifi-summary | Get wifi summary
+[**GetWifiSummary**](DashboardAPI.md#getwifisummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/wifi-summary | Get Wi-Fi summary
 [**ListAllTabs**](DashboardAPI.md#listalltabs) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs | Get tab list
 [**ListTabs**](DashboardAPI.md#listtabs) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/without-overall-tabs | Get tab without overall tab list
 [**RemoveTab**](DashboardAPI.md#removetab) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs/{tabId} | Delete an existing tab
+[**StartSpeedTest**](DashboardAPI.md#startspeedtest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test | Start speed test
 [**StartSpeedTestV2**](DashboardAPI.md#startspeedtestv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speedTest | Start Speed Test
 [**UpdateTab**](DashboardAPI.md#updatetab) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/tabs/{tabId} | Modify an existing tab
 
@@ -118,7 +123,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ConfigBandwidthForWanPorts(ctx, omadacId, siteId).WanPortBandwidthVO(wanPortBandwidthVO).Execute()
 
-Set site dashboard wan bandwidth
+Set site dashboard WAN bandwidth
 
 
 
@@ -264,83 +269,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetActiveAps
-
-> OperationResponseListActiveDevice GetActiveAps(ctx, omadacId, siteId).Start(start).End(end).Execute()
-
-Get the most active eap list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
-	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DashboardAPI.GetActiveAps(context.Background(), omadacId, siteId).Start(start).End(end).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetActiveAps``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetActiveAps`: OperationResponseListActiveDevice
-	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetActiveAps`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetActiveApsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
- **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
-
-### Return type
-
-[**OperationResponseListActiveDevice**](OperationResponseListActiveDevice.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetActiveApsV2
 
 > OperationResponseGetActiveDeviceV2OpenApiVO GetActiveApsV2(ctx, omadacId, siteId).DeviceNum(deviceNum).Start(start).End(end).Execute()
@@ -401,6 +329,87 @@ Name | Type | Description  | Notes
  **deviceNum** | **int32** | The number of most active APs acquired. | 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+
+### Return type
+
+[**OperationResponseGetActiveDeviceV2OpenApiVO**](OperationResponseGetActiveDeviceV2OpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetActiveApsV2ByVersionHeader
+
+> OperationResponseGetActiveDeviceV2OpenApiVO GetActiveApsV2ByVersionHeader(ctx, omadacId, siteId).Start(start).End(end).ApiVersion(apiVersion).DeviceNum(deviceNum).Execute()
+
+Get the most active EAP list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	deviceNum := int32(56) // int32 | The number of most active APs acquired.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.GetActiveApsV2ByVersionHeader(context.Background(), omadacId, siteId).Start(start).End(end).ApiVersion(apiVersion).DeviceNum(deviceNum).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetActiveApsV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetActiveApsV2ByVersionHeader`: OperationResponseGetActiveDeviceV2OpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetActiveApsV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetActiveApsV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **deviceNum** | **int32** | The number of most active APs acquired. | 
 
 ### Return type
 
@@ -574,6 +583,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetAllNetworkActivityList
+
+> OperationResponseNetworkActivityVO GetAllNetworkActivityList(ctx, omadacId, siteId).Start(start).End(end).Execute()
+
+Get grid dashboard open network activity statistic list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.GetAllNetworkActivityList(context.Background(), omadacId, siteId).Start(start).End(end).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetAllNetworkActivityList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAllNetworkActivityList`: OperationResponseNetworkActivityVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetAllNetworkActivityList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAllNetworkActivityListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+
+### Return type
+
+[**OperationResponseNetworkActivityVO**](OperationResponseNetworkActivityVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetCardTopology
 
 > OperationResponseListCardOverviewOpenApiVO GetCardTopology(ctx, omadacId, siteId).Execute()
@@ -720,11 +806,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGatewayIspLoad
+## GetGatewayIspLoadV2ByVersionHeader
 
-> OperationResponseDashboardIspLoadDetailVO GetGatewayIspLoad(ctx, omadacId, siteId).Execute()
+> OperationResponseDashboardIspLoadDetailV2VO GetGatewayIspLoadV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Execute()
 
-Get site dashboard isp load inform
+Get site dashboard ISP load inform and port info V2
 
 
 
@@ -743,16 +829,17 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DashboardAPI.GetGatewayIspLoad(context.Background(), omadacId, siteId).Execute()
+	resp, r, err := apiClient.DashboardAPI.GetGatewayIspLoadV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetGatewayIspLoad``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetGatewayIspLoadV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGatewayIspLoad`: OperationResponseDashboardIspLoadDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetGatewayIspLoad`: %v\n", resp)
+	// response from `GetGatewayIspLoadV2ByVersionHeader`: OperationResponseDashboardIspLoadDetailV2VO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetGatewayIspLoadV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -767,17 +854,18 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetGatewayIspLoadRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGatewayIspLoadV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
-[**OperationResponseDashboardIspLoadDetailVO**](OperationResponseDashboardIspLoadDetailVO.md)
+[**OperationResponseDashboardIspLoadDetailV2VO**](OperationResponseDashboardIspLoadDetailV2VO.md)
 
 ### Authorization
 
@@ -870,7 +958,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListDashboardVpnStats GetGridDashboardOpenVpnTunnelStats(ctx, omadacId, siteId).Type_(type_).Execute()
 
-Get grid dashboard open vpn tunnel statistic list
+Get grid dashboard open VPN tunnel statistic list
 
 
 
@@ -889,7 +977,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	type_ := int32(56) // int32 | type: 0:Server, 1:Client
+	type_ := int32(56) // int32 | Type should be a value as follows: 0:Server,1:Client
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -921,7 +1009,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **type_** | **int32** | type: 0:Server, 1:Client | 
+ **type_** | **int32** | Type should be a value as follows: 0:Server,1:Client | 
 
 ### Return type
 
@@ -1093,7 +1181,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListIspLoad GetIspLoad(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get isp load info
+Get ISP load info
 
 
 
@@ -1243,7 +1331,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListPoeUsage GetPoeUsage(ctx, omadacId, siteId).Execute()
 
-Get poe usage
+Get PoE usage
 
 
 
@@ -1389,6 +1477,233 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetServiceDetectionV2
+
+> OperationResponseOsgServiceDetectionVO GetServiceDetectionV2(ctx, omadacId, siteId).Execute()
+
+Get service latency detection list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.GetServiceDetectionV2(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetServiceDetectionV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetServiceDetectionV2`: OperationResponseOsgServiceDetectionVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetServiceDetectionV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetServiceDetectionV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseOsgServiceDetectionVO**](OperationResponseOsgServiceDetectionVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSpeedTestResult
+
+> OperationResponseSpeedTestV2ResultVO GetSpeedTestResult(ctx, omadacId, siteId, gatewayMac).Execute()
+
+Get speed test result
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.GetSpeedTestResult(context.Background(), omadacId, siteId, gatewayMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetSpeedTestResult``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSpeedTestResult`: OperationResponseSpeedTestV2ResultVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetSpeedTestResult`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSpeedTestResultRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseSpeedTestV2ResultVO**](OperationResponseSpeedTestV2ResultVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSpeedTestResultDateList
+
+> OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO GetSpeedTestResultDateList(ctx, omadacId, siteId, gatewayMac).OpenApiQuerySpeedTestDateListVO(openApiQuerySpeedTestDateListVO).Execute()
+
+List date list of speed test results
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	openApiQuerySpeedTestDateListVO := *openapiclient.NewOpenApiQuerySpeedTestDateListVO() // OpenApiQuerySpeedTestDateListVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.GetSpeedTestResultDateList(context.Background(), omadacId, siteId, gatewayMac).OpenApiQuerySpeedTestDateListVO(openApiQuerySpeedTestDateListVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.GetSpeedTestResultDateList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSpeedTestResultDateList`: OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.GetSpeedTestResultDateList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSpeedTestResultDateListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **openApiQuerySpeedTestDateListVO** | [**OpenApiQuerySpeedTestDateListVO**](OpenApiQuerySpeedTestDateListVO.md) |  | 
+
+### Return type
+
+[**OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO**](OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetSpeedTestV2Result
 
 > OperationResponseSpeedTestV2ResultVO GetSpeedTestV2Result(ctx, omadacId, siteId, gatewayMac).Execute()
@@ -1489,7 +1804,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	openApiQuerySpeedTestDateListVO := *openapiclient.NewOpenApiQuerySpeedTestDateListVO(int32(123), int32(123)) // OpenApiQuerySpeedTestDateListVO | 
+	openApiQuerySpeedTestDateListVO := *openapiclient.NewOpenApiQuerySpeedTestDateListVO() // OpenApiQuerySpeedTestDateListVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1624,7 +1939,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseTopApByRtDropVO GetTop5Aps(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get Top 5 Aps
+Get top 5 APs
 
 
 
@@ -1701,7 +2016,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListCpuUsage GetTopCpuUsageWithTimeRange(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get top device cpu usage
+Get top device CPU usage
 
 
 
@@ -2009,7 +2324,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWifiSummary GetWifiSummary(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get wifi summary
+Get Wi-Fi summary
 
 
 
@@ -2251,7 +2566,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	tabId := "tabId_example" // string | Tab ID
+	tabId := "tabId_example" // string | tab ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2273,7 +2588,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**tabId** | **string** | Tab ID | 
+**tabId** | **string** | tab ID | 
 
 ### Other Parameters
 
@@ -2297,6 +2612,84 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StartSpeedTest
+
+> OperationResponseStartSpeedTestV2ResultVO StartSpeedTest(ctx, omadacId, siteId, gatewayMac).OpenApiSpeedTestSelectPortsVO(openApiSpeedTestSelectPortsVO).Execute()
+
+Start speed test
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	openApiSpeedTestSelectPortsVO := *openapiclient.NewOpenApiSpeedTestSelectPortsVO() // OpenApiSpeedTestSelectPortsVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DashboardAPI.StartSpeedTest(context.Background(), omadacId, siteId, gatewayMac).OpenApiSpeedTestSelectPortsVO(openApiSpeedTestSelectPortsVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DashboardAPI.StartSpeedTest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StartSpeedTest`: OperationResponseStartSpeedTestV2ResultVO
+	fmt.Fprintf(os.Stdout, "Response from `DashboardAPI.StartSpeedTest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiStartSpeedTestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **openApiSpeedTestSelectPortsVO** | [**OpenApiSpeedTestSelectPortsVO**](OpenApiSpeedTestSelectPortsVO.md) |  | 
+
+### Return type
+
+[**OperationResponseStartSpeedTestV2ResultVO**](OperationResponseStartSpeedTestV2ResultVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2405,7 +2798,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	tabId := "tabId_example" // string | Tab ID
+	tabId := "tabId_example" // string | tab ID
 	updateTabOpenApiVO := *openapiclient.NewUpdateTabOpenApiVO() // UpdateTabOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2428,7 +2821,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**tabId** | **string** | Tab ID | 
+**tabId** | **string** | tab ID | 
 
 ### Other Parameters
 

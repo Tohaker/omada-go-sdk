@@ -17,7 +17,7 @@ import (
 // checks if the RoamingConsortiumOiOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RoamingConsortiumOiOpenApiVO{}
 
-// RoamingConsortiumOiOpenApiVO Roaming Consortium Oi list, enter the 802.11u roaming organization identifiers.<br />Note: Up to 3 entries are allowed for the Roaming Consortium Oi list.
+// RoamingConsortiumOiOpenApiVO struct for RoamingConsortiumOiOpenApiVO
 type RoamingConsortiumOiOpenApiVO struct {
 	// Roaming Consortium Operator Identifier.<br />Note: Roaming Consortium Oi should conform to XX-XX-XX or XX-XX-XX-XX-XX format(Hexadecimal).
 	Value *string `json:"value,omitempty"`

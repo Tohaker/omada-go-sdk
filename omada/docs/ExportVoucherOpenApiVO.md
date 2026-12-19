@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Format** | **int32** | Export file format, should be a value as follows: 0: csv, 1: xlsx | 
 **GroupIds** | Pointer to **[]string** | ID list of voucher groups. Voucher group can be created using &#39;Create Voucher Group&#39; interface, and Voucher Group ID can be obtained from &#39;Get Voucher Group list&#39; interface | [optional] 
-**QueryData** | Pointer to [**OpenApiQueryDataVO**](OpenApiQueryDataVO.md) |  | [optional] 
+**QueryData** | Pointer to [**OpenApiQueryDataVO**](OpenApiQueryDataVO.md) | Query criteria for voucher groups | [optional] 
 **Type** | **int32** | Select type. It should be a value as follows: 0: Represents selecting all voucher groups, this selection does not pass parameter [groupIds]. 1: Parameter [groupIds] includes the IDs of the voucher groups to be selected. 2: Parameter [groupIds] includes the IDs of the voucher groups not to be selected | 
 
 ## Methods

@@ -19,7 +19,7 @@ import (
 // checks if the DynamicIpv6SettingEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DynamicIpv6SettingEntity{}
 
-// DynamicIpv6SettingEntity Dynamic Ipv6 Setting(SLAAC/DHCPv6)
+// DynamicIpv6SettingEntity struct for DynamicIpv6SettingEntity
 type DynamicIpv6SettingEntity struct {
 	// only for \"dynamic\" mode (0: Get Dynamic DNS; 1: Use the Following DNS Addresses)
 	DnsMode int32 `json:"dnsMode"`

@@ -17,7 +17,7 @@ import (
 // checks if the SdWanLinksToHub type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanLinksToHub{}
 
-// SdWanLinksToHub A list of hub-spokes of the sdWan group
+// SdWanLinksToHub struct for SdWanLinksToHub
 type SdWanLinksToHub struct {
 	// The device MAC of the sdWan member.
 	DeviceMac *string `json:"deviceMac,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the MulticastExceptDeviceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MulticastExceptDeviceVO{}
 
-// MulticastExceptDeviceVO report suppression except device list
+// MulticastExceptDeviceVO struct for MulticastExceptDeviceVO
 type MulticastExceptDeviceVO struct {
 	// Model of device,for example:EAP225
 	DeviceModel *string `json:"deviceModel,omitempty"`

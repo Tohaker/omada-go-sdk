@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Fair** | Pointer to **int32** |  | [optional] 
-**Good** | Pointer to **int32** |  | [optional] 
-**NoData** | Pointer to **int32** |  | [optional] 
-**Offline** | Pointer to **int32** |  | [optional] 
-**Poor** | Pointer to **int32** |  | [optional] 
+**Fair** | Pointer to **int32** | Number of WANs with fair health | [optional] 
+**Good** | Pointer to **int32** | Number of WANs with good health | [optional] 
+**NoData** | Pointer to **int32** | Number of WANs without health data | [optional] 
+**Offline** | Pointer to **int32** | Number of offline WANs | [optional] 
+**Poor** | Pointer to **int32** | Number of WANs with poor health | [optional] 
 
 ## Methods
 

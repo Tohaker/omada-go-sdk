@@ -25,6 +25,7 @@ type ApGeneralConfig struct {
 	GpsEnable *bool `json:"gpsEnable,omitempty"`
 	// Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings.
 	LedSetting *int32 `json:"ledSetting,omitempty"`
+	// Device location.
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// Device name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`
@@ -34,6 +35,8 @@ type ApGeneralConfig struct {
 	RemoteReset *bool `json:"remoteReset,omitempty"`
 	// Rssi Led Setting.
 	RssiLedSettings []ApRssiLedSettingVO `json:"rssiLedSettings,omitempty"`
+	// Snmp Setting.
+	Snmp *ApSnmpVO `json:"snmp,omitempty"`
 	// Tag IDs.
 	TagIds []string `json:"tagIds,omitempty"`
 	// Whether the wifi Control function is enabled.
@@ -313,6 +316,38 @@ func (o *ApGeneralConfig) SetRssiLedSettings(v []ApRssiLedSettingVO) {
 	o.RssiLedSettings = v
 }
 
+// GetSnmp returns the Snmp field value if set, zero value otherwise.
+func (o *ApGeneralConfig) GetSnmp() ApSnmpVO {
+	if o == nil || IsNil(o.Snmp) {
+		var ret ApSnmpVO
+		return ret
+	}
+	return *o.Snmp
+}
+
+// GetSnmpOk returns a tuple with the Snmp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApGeneralConfig) GetSnmpOk() (*ApSnmpVO, bool) {
+	if o == nil || IsNil(o.Snmp) {
+		return nil, false
+	}
+	return o.Snmp, true
+}
+
+// HasSnmp returns a boolean if a field has been set.
+func (o *ApGeneralConfig) HasSnmp() bool {
+	if o != nil && !IsNil(o.Snmp) {
+		return true
+	}
+
+	return false
+}
+
+// SetSnmp gets a reference to the given ApSnmpVO and assigns it to the Snmp field.
+func (o *ApGeneralConfig) SetSnmp(v ApSnmpVO) {
+	o.Snmp = &v
+}
+
 // GetTagIds returns the TagIds field value if set, zero value otherwise.
 func (o *ApGeneralConfig) GetTagIds() []string {
 	if o == nil || IsNil(o.TagIds) {
@@ -410,6 +445,9 @@ func (o ApGeneralConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RssiLedSettings) {
 		toSerialize["rssiLedSettings"] = o.RssiLedSettings
+	}
+	if !IsNil(o.Snmp) {
+		toSerialize["snmp"] = o.Snmp
 	}
 	if !IsNil(o.TagIds) {
 		toSerialize["tagIds"] = o.TagIds

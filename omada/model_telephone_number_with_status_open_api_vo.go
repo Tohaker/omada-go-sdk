@@ -21,11 +21,13 @@ var _ MappedNullable = &TelephoneNumberWithStatusOpenApiVO{}
 type TelephoneNumberWithStatusOpenApiVO struct {
 	// Device MAC.
 	DeviceMac *string `json:"deviceMac,omitempty"`
+	// ID of phoneNumberId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// The telephone number.
 	Number *string `json:"number,omitempty"`
 	// Password.
 	Password *string `json:"password,omitempty"`
-	// The phoneNumber ID of telephone number.
+	// The phoneNumber ID of telephone number. This field will be removed in a future release; use id instead.
 	PhoneNumberId *string `json:"phoneNumberId,omitempty"`
 	// The prefix of telephone number.
 	Prefix *string `json:"prefix,omitempty"`
@@ -86,6 +88,38 @@ func (o *TelephoneNumberWithStatusOpenApiVO) HasDeviceMac() bool {
 // SetDeviceMac gets a reference to the given string and assigns it to the DeviceMac field.
 func (o *TelephoneNumberWithStatusOpenApiVO) SetDeviceMac(v string) {
 	o.DeviceMac = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *TelephoneNumberWithStatusOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TelephoneNumberWithStatusOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *TelephoneNumberWithStatusOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *TelephoneNumberWithStatusOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetNumber returns the Number field value if set, zero value otherwise.
@@ -356,6 +390,9 @@ func (o TelephoneNumberWithStatusOpenApiVO) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DeviceMac) {
 		toSerialize["deviceMac"] = o.DeviceMac
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Number) {
 		toSerialize["number"] = o.Number

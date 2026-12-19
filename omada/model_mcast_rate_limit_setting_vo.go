@@ -19,39 +19,39 @@ var _ MappedNullable = &McastRateLimitSettingVO{}
 
 // McastRateLimitSettingVO struct for McastRateLimitSettingVO
 type McastRateLimitSettingVO struct {
-	// Whether to enable ARP.
+	// Whether to enable ARP. true: ARP rate limiting is enabled; false: ARP rate limiting is disabled.
 	ArpEnable *bool `json:"arpEnable,omitempty"`
-	// Parameter [arpPps] indicates the number of ARP packets allowed to pass per second.
+	// Number of ARP packets allowed to pass per second. Value range: 64-1024.
 	ArpPps *int32 `json:"arpPps,omitempty"`
-	// Whether to enable DHCP.
+	// Whether to enable DHCP. true: DHCP rate limiting is enabled; false: DHCP rate limiting is disabled.
 	DhcpEnable *bool `json:"dhcpEnable,omitempty"`
-	// Parameter [dhcpPps] indicates the number of DHCP packets allowed to pass per second.
+	// Number of DHCP packets allowed to pass per second. Value range: 64-1024.
 	DhcpPps *int32 `json:"dhcpPps,omitempty"`
-	// Whether to enable DHCP v6.
+	// Whether to enable DHCPv6. true: DHCPv6 rate limiting is enabled; false: DHCPv6 rate limiting is disabled.
 	Dhcpv6Enable *bool `json:"dhcpv6Enable,omitempty"`
-	// Parameter [dhcpv6Pps] indicates the number of DHCP v6 packets allowed to pass per second.
+	// Number of DHCPv6 packets allowed to pass per second. Value range: 64-1024.
 	Dhcpv6Pps *int32 `json:"dhcpv6Pps,omitempty"`
-	// Parameter [enable] indicates whether to enable the multicast rate limiting function. True: on, false: off
+	// true: Multicast rate limiting is enabled; false: Multicast rate limiting is disabled.
 	Enable *bool `json:"enable,omitempty"`
-	// Whether to enable IGMP.
+	// Whether to enable IGMP. true: IGMP rate limiting is enabled; false: IGMP rate limiting is disabled.
 	IgmpEnable *bool `json:"igmpEnable,omitempty"`
-	// Parameter [igmpPps] indicates the number of IGMP packets allowed to pass per second.
+	// Number of IGMP packets allowed to pass per second. Value range: 64-1024.
 	IgmpPps *int32 `json:"igmpPps,omitempty"`
-	// Whether to enable MDNS.
+	// Whether to enable mDNS. true: mDNS rate limiting is enabled; false: mDNS rate limiting is disabled.
 	MdnsEnable *bool `json:"mdnsEnable,omitempty"`
-	// Parameter [mdnsPps] indicates the number of MDNS packets allowed to pass per second.
+	// Number of mDNS packets allowed to pass per second. Value range: 64-1024.
 	MdnsPps *int32 `json:"mdnsPps,omitempty"`
-	// Whether to enable ND.
+	// Whether to enable ND. true: ND rate limiting is enabled; false: ND rate limiting is disabled.
 	NdEnable *bool `json:"ndEnable,omitempty"`
-	// Parameter [ndPps] indicates the number of ND packets allowed to pass per second.
+	// Number of ND packets allowed to pass per second. Value range: 64-1024.
 	NdPps *int32 `json:"ndPps,omitempty"`
-	// Whether to enable OTHER BROADCAST.
+	// Whether to enable other broadcast rate limiting. true: Other broadcast rate limiting is enabled; false: Other broadcast rate limiting is disabled.
 	OtherBcastEnable *bool `json:"otherBcastEnable,omitempty"`
-	// Parameter [otherBcastPps] indicates the number of OTHER BROADCAST packets allowed to pass per second.
+	// Number of other broadcast packets allowed to pass per second. Value range: 0-1024.
 	OtherBcastPps *int32 `json:"otherBcastPps,omitempty"`
-	// Whether to enable OTHER MULTICAST.
+	// Whether to enable other multicast rate limiting. true: Other multicast rate limiting is enabled; false: Other multicast rate limiting is disabled.
 	OtherMcastEnable *bool `json:"otherMcastEnable,omitempty"`
-	// Parameter [otherMcastPps] indicates the number of OTHER MULTICAST packets allowed to pass per second.
+	// Number of other multicast packets allowed to pass per second. Value range: 0-1024.
 	OtherMcastPps *int32 `json:"otherMcastPps,omitempty"`
 }
 

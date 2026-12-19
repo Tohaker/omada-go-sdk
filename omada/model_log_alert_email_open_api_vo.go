@@ -17,7 +17,7 @@ import (
 // checks if the LogAlertEmailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LogAlertEmailOpenApiVO{}
 
-// LogAlertEmailOpenApiVO Log Event Email (This config applies to the log site view)
+// LogAlertEmailOpenApiVO struct for LogAlertEmailOpenApiVO
 type LogAlertEmailOpenApiVO struct {
 	// Log Enable or Disable email
 	AlertEmailEnable *bool `json:"alertEmailEnable,omitempty"`

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApDensityCurrentDetail** | Pointer to [**ApDensityCurrentDetailOpenApiVO**](ApDensityCurrentDetailOpenApiVO.md) |  | [optional] 
-**ApDensityTrendDetail** | Pointer to [**ApDensityTrendDetailOpenApiVO**](ApDensityTrendDetailOpenApiVO.md) |  | [optional] 
-**CciCurrentDetail** | Pointer to [**CciCurrentDetailOpenApiVO**](CciCurrentDetailOpenApiVO.md) |  | [optional] 
-**CciTrendDetail** | Pointer to [**CciTrendDetailOpenApiVO**](CciTrendDetailOpenApiVO.md) |  | [optional] 
+**ApDensityCurrentDetail** | Pointer to [**ApDensityCurrentDetailOpenApiVO**](ApDensityCurrentDetailOpenApiVO.md) | The current detail of ap density displayed on the WIFI Dashboard page. | [optional] 
+**ApDensityTrendDetail** | Pointer to [**ApDensityTrendDetailOpenApiVO**](ApDensityTrendDetailOpenApiVO.md) | The trend of ap density displayed on the WIFI Dashboard page. | [optional] 
+**CciCurrentDetail** | Pointer to [**CciCurrentDetailOpenApiVO**](CciCurrentDetailOpenApiVO.md) | The current detail of CCI metrics displayed on the WIFI Dashboard page. | [optional] 
+**CciTrendDetail** | Pointer to [**CciTrendDetailOpenApiVO**](CciTrendDetailOpenApiVO.md) | The trend of CCI metrics displayed on the WIFI Dashboard page. | [optional] 
 
 ## Methods
 

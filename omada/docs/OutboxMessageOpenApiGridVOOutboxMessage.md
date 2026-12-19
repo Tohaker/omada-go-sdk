@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CardStatus** | Pointer to **int32** | Sim card status. | [optional] 
+**CardStatus** | Pointer to **int32** | Sim card status should be a value as follows: 0: NO SIM; 1: UNKNOWN; 2: PIN_LOCK; 3: PIN_VERIFIED; 4: READY; 5: PUK_LOCK; 6: BLOCKED. | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]OutboxMessage**](OutboxMessage.md) |  | [optional] 
+**Data** | Pointer to [**[]OutboxMessage**](OutboxMessage.md) | Items on the current page. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

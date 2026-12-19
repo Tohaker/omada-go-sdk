@@ -19,7 +19,7 @@ var _ MappedNullable = &ExternalUserDetailOpenApiVO{}
 
 // ExternalUserDetailOpenApiVO struct for ExternalUserDetailOpenApiVO
 type ExternalUserDetailOpenApiVO struct {
-	// The end time of the user's validity period. time range: end timestamp (Millisecond).
+	// The end time of the user's validity period. time range: end timestamp (Millisecond). Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// External user ID.
 	Id *string `json:"id,omitempty"`
@@ -29,12 +29,13 @@ type ExternalUserDetailOpenApiVO struct {
 	IdpName *string `json:"idpName,omitempty"`
 	// External user name.
 	Name *string `json:"name,omitempty"`
+	// The site's privilege of this user.
 	Privilege *PrivilegeOpenApiVO `json:"privilege,omitempty"`
 	// The ID of role which is used by this user.
 	RoleId *string `json:"roleId,omitempty"`
 	// The name of role which is used by this user.
 	RoleName *string `json:"roleName,omitempty"`
-	// The start time of the user's validity period. time range: start timestamp (Millisecond).
+	// The start time of the user's validity period. time range: start timestamp (Millisecond). Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 	// Whether the user wants to enable the temporary worker permission
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`

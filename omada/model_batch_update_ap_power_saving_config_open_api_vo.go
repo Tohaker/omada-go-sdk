@@ -23,7 +23,7 @@ var _ MappedNullable = &BatchUpdateApPowerSavingConfigOpenApiVO{}
 type BatchUpdateApPowerSavingConfigOpenApiVO struct {
 	// AP mac list
 	ApMacList []string `json:"apMacList"`
-	// Parameter [bandEnable] can be TRUE only when [mode] = 1. Power Saving trigger by band config status. True: enable, false: disable.
+	// Parameter [bandEnable] can be true only when [mode] = 1. Power Saving trigger by band config status. True: enable, false: disable.
 	BandEnable *bool `json:"bandEnable,omitempty"`
 	// Select bands list config of trigger by band;It should be a value as follows: 0: 2.4GHz; 1: 5GHz; 2: 5G2Hz; 3: 6GHz;This field is required when Parameter [bandEnable] is true;Please note that the band filled in must be supported by the device, otherwise the modified configuration will not take effect properly
 	Bands []int32 `json:"bands,omitempty"`
@@ -31,9 +31,9 @@ type BatchUpdateApPowerSavingConfigOpenApiVO struct {
 	EndTimeH *int32 `json:"endTimeH,omitempty"`
 	// End time of trigger by time(unit: minute); It should be within the range of 0–59; This field is required when Parameter [timeEnable] is true.
 	EndTimeM *int32 `json:"endTimeM,omitempty"`
-	// Idle duration config of trigger by band(unit: minute); It should be within the range of 60–1440; This field is required when Parameter [bandEnable] is true.
+	// Idle duration config of trigger by band(unit: minute); . Unit: millisecond.It should be within the range of 60–1440; This field is required when Parameter [bandEnable] is true.
 	IdleDuration *int32 `json:"idleDuration,omitempty"`
-	// Parameter [mode] is Power Saving Mode of device and should not be null. 0: OFF, 1: Standard( based on the user‑specified time and/or band settings ), 2: Smart, 3: Deep Power‑Saving
+	// Parameter [mode] is Power Saving Mode of device and should not be null. 0: Off, 1: Standard( based on the user‑specified time and/or band settings ), 2: Smart, 3: Deep Power‑Saving
 	Mode *int32 `json:"mode,omitempty"`
 	// Start time of trigger by time(unit: hour); It should be within the range of 0–23; This field is required when Parameter [timeEnable] is true.
 	StartTimeH *int32 `json:"startTimeH,omitempty"`

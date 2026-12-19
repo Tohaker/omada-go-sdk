@@ -19,12 +19,13 @@ import (
 // checks if the PortalCustomizeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortalCustomizeOpenApiVO{}
 
-// PortalCustomizeOpenApiVO Portal Customize, required when parameter [pageType] is 1 or null
+// PortalCustomizeOpenApiVO struct for PortalCustomizeOpenApiVO
 type PortalCustomizeOpenApiVO struct {
+	// Advertisement setting
 	Advertisement *AdvertisementSetting `json:"advertisement,omitempty"`
 	// Background mask color. Hex color code such as: #ffffff.
 	BackgroundMaskColor *string `json:"backgroundMaskColor,omitempty"`
-	// Whether to enable multiple language.
+	// Whether to enable background mask.
 	BackgroundMaskEnable *bool `json:"backgroundMaskEnable,omitempty"`
 	// Background mask opacity, should be within the range of 0–100.
 	BackgroundMaskOpacity *int32 `json:"backgroundMaskOpacity,omitempty"`
@@ -32,6 +33,7 @@ type PortalCustomizeOpenApiVO struct {
 	BackgroundPictureId *string `json:"backgroundPictureId,omitempty"`
 	// Index of library background picture, should be within the range of 0-5.
 	BackgroundPictureIndex *int32 `json:"backgroundPictureIndex,omitempty"`
+	// Library background picture coordinates.
 	BgPicCoordinatesOfLibrary *BgPicCoordinatesOfLibraryOpenApiVO `json:"bgPicCoordinatesOfLibrary,omitempty"`
 	// Body container background blurriness, should be within the range of 0–10.
 	BodyContainerBgBlur *int32 `json:"bodyContainerBgBlur,omitempty"`
@@ -71,6 +73,8 @@ type PortalCustomizeOpenApiVO struct {
 	CopyrightTextOpacity *int32 `json:"copyrightTextOpacity,omitempty"`
 	// The controller automatically adjusts the language displayed on the Portal page according to the system language of the clients.If the language is not supported, the controller will use the default language specified here.<br/>1: en_US (English); 3: cs_CZ (Český); 4: de_DE (Deutsch); 5: da_DK (Dansk); 6: el_GR (ελληνικά);<br/>7: fr_FR (Français); 8: es_ES (Español); 9: nl_NL (Nederlands); 10: it_IT (Italiano); 11: pl_PL (Polski);<br/>12: pt_PT (Português); 13: ru_RU (Русский); 14: sv_SE (Svenska); 15: tr_TR (Türkçe);<br/>16: ar_SA (لغة عربية); <br/>17: ja_JP (日本語); 18: zh_TW (中文(繁體)); 19: th_TH (ไทย); 20: vi_VN (Tiếng Việt); 21: ko_KR (한국어)
 	DefaultLanguage int32 `json:"defaultLanguage"`
+	// Whether to show description.
+	DescriptionEnable *bool `json:"descriptionEnable,omitempty"`
 	// Description text, should contain 0 to 256 characters.
 	DescriptionText *string `json:"descriptionText,omitempty"`
 	// Description text color. Hex color code such as: #ffffff.
@@ -107,7 +111,10 @@ type PortalCustomizeOpenApiVO struct {
 	LogoHorizontalPosition *int32 `json:"logoHorizontalPosition,omitempty"`
 	// Logo picture ID
 	LogoPictureId *string `json:"logoPictureId,omitempty"`
+	// Library mobile background picture coordinates.
 	MobileBgPicCoordinatesOfLibrary *BgPicCoordinatesOfLibraryOpenApiVO `json:"mobileBgPicCoordinatesOfLibrary,omitempty"`
+	// Whether to enable multiple language.
+	MultipleLanguage *bool `json:"multipleLanguage,omitempty"`
 	// Position of pc align, 0: left; 1: medium; 2: right
 	PcAlign *int32 `json:"pcAlign,omitempty"`
 	// Whether to show redirection countdown after authorized.
@@ -976,6 +983,38 @@ func (o *PortalCustomizeOpenApiVO) SetDefaultLanguage(v int32) {
 	o.DefaultLanguage = v
 }
 
+// GetDescriptionEnable returns the DescriptionEnable field value if set, zero value otherwise.
+func (o *PortalCustomizeOpenApiVO) GetDescriptionEnable() bool {
+	if o == nil || IsNil(o.DescriptionEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.DescriptionEnable
+}
+
+// GetDescriptionEnableOk returns a tuple with the DescriptionEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortalCustomizeOpenApiVO) GetDescriptionEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.DescriptionEnable) {
+		return nil, false
+	}
+	return o.DescriptionEnable, true
+}
+
+// HasDescriptionEnable returns a boolean if a field has been set.
+func (o *PortalCustomizeOpenApiVO) HasDescriptionEnable() bool {
+	if o != nil && !IsNil(o.DescriptionEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetDescriptionEnable gets a reference to the given bool and assigns it to the DescriptionEnable field.
+func (o *PortalCustomizeOpenApiVO) SetDescriptionEnable(v bool) {
+	o.DescriptionEnable = &v
+}
+
 // GetDescriptionText returns the DescriptionText field value if set, zero value otherwise.
 func (o *PortalCustomizeOpenApiVO) GetDescriptionText() string {
 	if o == nil || IsNil(o.DescriptionText) {
@@ -1576,6 +1615,38 @@ func (o *PortalCustomizeOpenApiVO) SetMobileBgPicCoordinatesOfLibrary(v BgPicCoo
 	o.MobileBgPicCoordinatesOfLibrary = &v
 }
 
+// GetMultipleLanguage returns the MultipleLanguage field value if set, zero value otherwise.
+func (o *PortalCustomizeOpenApiVO) GetMultipleLanguage() bool {
+	if o == nil || IsNil(o.MultipleLanguage) {
+		var ret bool
+		return ret
+	}
+	return *o.MultipleLanguage
+}
+
+// GetMultipleLanguageOk returns a tuple with the MultipleLanguage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortalCustomizeOpenApiVO) GetMultipleLanguageOk() (*bool, bool) {
+	if o == nil || IsNil(o.MultipleLanguage) {
+		return nil, false
+	}
+	return o.MultipleLanguage, true
+}
+
+// HasMultipleLanguage returns a boolean if a field has been set.
+func (o *PortalCustomizeOpenApiVO) HasMultipleLanguage() bool {
+	if o != nil && !IsNil(o.MultipleLanguage) {
+		return true
+	}
+
+	return false
+}
+
+// SetMultipleLanguage gets a reference to the given bool and assigns it to the MultipleLanguage field.
+func (o *PortalCustomizeOpenApiVO) SetMultipleLanguage(v bool) {
+	o.MultipleLanguage = &v
+}
+
 // GetPcAlign returns the PcAlign field value if set, zero value otherwise.
 func (o *PortalCustomizeOpenApiVO) GetPcAlign() int32 {
 	if o == nil || IsNil(o.PcAlign) {
@@ -2060,6 +2131,9 @@ func (o PortalCustomizeOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["copyrightTextOpacity"] = o.CopyrightTextOpacity
 	}
 	toSerialize["defaultLanguage"] = o.DefaultLanguage
+	if !IsNil(o.DescriptionEnable) {
+		toSerialize["descriptionEnable"] = o.DescriptionEnable
+	}
 	if !IsNil(o.DescriptionText) {
 		toSerialize["descriptionText"] = o.DescriptionText
 	}
@@ -2114,6 +2188,9 @@ func (o PortalCustomizeOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MobileBgPicCoordinatesOfLibrary) {
 		toSerialize["mobileBgPicCoordinatesOfLibrary"] = o.MobileBgPicCoordinatesOfLibrary
+	}
+	if !IsNil(o.MultipleLanguage) {
+		toSerialize["multipleLanguage"] = o.MultipleLanguage
 	}
 	if !IsNil(o.PcAlign) {
 		toSerialize["pcAlign"] = o.PcAlign

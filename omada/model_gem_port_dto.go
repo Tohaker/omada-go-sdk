@@ -24,7 +24,7 @@ type GemPortDTO struct {
 	// Whether to enable data encryption feature. Encrypt should be a value as follows: ENABLE;DISABLE. Default value: DISABLE.
 	Encrypt string `json:"encrypt"`
 	// Gem Mapping Id using the gem port should be null
-	GemMappingId []int32 `json:"gemMappingId,omitempty"`
+	GemMappingIds []int32 `json:"gemMappingIds,omitempty"`
 	// Gem port ID should be within the range of 1 to 1023
 	GemPortId int32 `json:"gemPortId"`
 	// Whether the Gem Port is in use: if it is in use, deletion is not allowed. true indicates it is in use, while false indicates it is not in use. This field should not be provided.
@@ -81,36 +81,36 @@ func (o *GemPortDTO) SetEncrypt(v string) {
 	o.Encrypt = v
 }
 
-// GetGemMappingId returns the GemMappingId field value if set, zero value otherwise.
-func (o *GemPortDTO) GetGemMappingId() []int32 {
-	if o == nil || IsNil(o.GemMappingId) {
+// GetGemMappingIds returns the GemMappingIds field value if set, zero value otherwise.
+func (o *GemPortDTO) GetGemMappingIds() []int32 {
+	if o == nil || IsNil(o.GemMappingIds) {
 		var ret []int32
 		return ret
 	}
-	return o.GemMappingId
+	return o.GemMappingIds
 }
 
-// GetGemMappingIdOk returns a tuple with the GemMappingId field value if set, nil otherwise
+// GetGemMappingIdsOk returns a tuple with the GemMappingIds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GemPortDTO) GetGemMappingIdOk() ([]int32, bool) {
-	if o == nil || IsNil(o.GemMappingId) {
+func (o *GemPortDTO) GetGemMappingIdsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.GemMappingIds) {
 		return nil, false
 	}
-	return o.GemMappingId, true
+	return o.GemMappingIds, true
 }
 
-// HasGemMappingId returns a boolean if a field has been set.
-func (o *GemPortDTO) HasGemMappingId() bool {
-	if o != nil && !IsNil(o.GemMappingId) {
+// HasGemMappingIds returns a boolean if a field has been set.
+func (o *GemPortDTO) HasGemMappingIds() bool {
+	if o != nil && !IsNil(o.GemMappingIds) {
 		return true
 	}
 
 	return false
 }
 
-// SetGemMappingId gets a reference to the given []int32 and assigns it to the GemMappingId field.
-func (o *GemPortDTO) SetGemMappingId(v []int32) {
-	o.GemMappingId = v
+// SetGemMappingIds gets a reference to the given []int32 and assigns it to the GemMappingIds field.
+func (o *GemPortDTO) SetGemMappingIds(v []int32) {
+	o.GemMappingIds = v
 }
 
 // GetGemPortId returns the GemPortId field value
@@ -236,8 +236,8 @@ func (o GemPortDTO) MarshalJSON() ([]byte, error) {
 func (o GemPortDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["encrypt"] = o.Encrypt
-	if !IsNil(o.GemMappingId) {
-		toSerialize["gemMappingId"] = o.GemMappingId
+	if !IsNil(o.GemMappingIds) {
+		toSerialize["gemMappingIds"] = o.GemMappingIds
 	}
 	toSerialize["gemPortId"] = o.GemPortId
 	if !IsNil(o.IsInUse) {

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BlockName** | Pointer to **string** | IPS block name should not be empty when type is 0 or 1. | [optional] 
-**SignatureSuppression** | Pointer to [**SignatureSuppression**](SignatureSuppression.md) |  | [optional] 
+**SignatureSuppression** | Pointer to [**SignatureSuppression**](SignatureSuppression.md) | IPS Operate signature Suppression. | [optional] 
 **ThreatId** | Pointer to [**[]IpsOperateThreatIdAndTime**](IpsOperateThreatIdAndTime.md) | IPS signature type should be a value as follows: 0: all traffic; 1: packet tracking respectively. | [optional] 
 **Type** | **int32** | IPS Operate Threat type should be a value as follows: 0: block; 1:isolate device; 2: signature Suppression; 3: allow | 
 

@@ -19,7 +19,7 @@ import (
 // checks if the DhcpServersSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpServersSetting{}
 
-// DhcpServersSetting Legal DHCP Server
+// DhcpServersSetting struct for DhcpServersSetting
 type DhcpServersSetting struct {
 	// Primary DHCP Guarding IP
 	DhcpSvr1 *string `json:"dhcpSvr1,omitempty"`

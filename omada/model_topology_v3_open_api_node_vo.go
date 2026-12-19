@@ -17,145 +17,159 @@ import (
 // checks if the TopologyV3OpenApiNodeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyV3OpenApiNodeVO{}
 
-// TopologyV3OpenApiNodeVO Topology Nodes
+// TopologyV3OpenApiNodeVO Topology node returned by the device link topology API.
 type TopologyV3OpenApiNodeVO struct {
-	// Stack Abnormal Reason. 0: Not All Connected. 2: Not All Activated.
+	// Reason for stack abnormality: 0 when not all devices are connected and 2 when not all devices are activated.
 	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
-	// Whether The Device Is License Active Or Not
+	// Whether the device is activated by its license.
 	Active *bool `json:"active,omitempty"`
-	// Other Device Capability
+	// Capabilities reported by a third-party device.
 	Capability *string `json:"capability,omitempty"`
-	// channel2g
+	// Channel used by the 2 GHz radio.
 	Channel2g *int32 `json:"channel2g,omitempty"`
-	// channel5g
+	// Channel used by the 5 GHz radio.
 	Channel5g *int32 `json:"channel5g,omitempty"`
-	// channel5g2
+	// Channel used by the second 5 GHz radio.
 	Channel5g2 *int32 `json:"channel5g2,omitempty"`
-	// channel6g
+	// Channel used by the 6 GHz radio.
 	Channel6g *int32 `json:"channel6g,omitempty"`
-	// ChannelNum Of IPC/NVR
+	// Number of channels on an IPC or NVR device.
 	ChannelNum *int32 `json:"channelNum,omitempty"`
-	// Directly Connected Client Count
+	// Number of directly connected clients.
 	ClientCount *int32 `json:"clientCount,omitempty"`
+	// Aggregated health status of clients connected to the device.
 	ClientHealth *ClientAggHealthDTO `json:"clientHealth,omitempty"`
-	// Type of Third Party Device, if type is other
+	// Type of the third-party device when type is other.
 	ClientType *string `json:"clientType,omitempty"`
-	// Vlan Id Of Client That Exists In Topology As Other Device
+	// VLAN ID of the client represented as a third-party device in the topology.
 	ClientVlanId *int32 `json:"clientVlanId,omitempty"`
-	// The Compatibility Type Of Device Firmware And Controller
+	// Compatibility type between the device firmware and the controller.
 	Compatible *int32 `json:"compatible,omitempty"`
-	// Connected Channel Of IPC/NVR
+	// Channel connected to an IPC or NVR device.
 	ConnectedChannel *int32 `json:"connectedChannel,omitempty"`
-	// DadLink for mlag node
+	// DAD link ports for an MLAG node.
 	DadLink []WiredPortV3DTO `json:"dadLink,omitempty"`
-	// Other Device Description
+	// Whether the VIGI device data is from the database.
+	DataFromDb *bool `json:"dataFromDb,omitempty"`
+	// Description reported by a third-party device.
 	Description *string `json:"description,omitempty"`
-	// Device RxRate
+	// Device receive rate in bps.
 	DevRxRate *int64 `json:"devRxRate,omitempty"`
-	// Device TxRate
+	// Device transmit rate in bps.
 	DevTxRate *int64 `json:"devTxRate,omitempty"`
-	// Device Series Type
+	// VIGI device ID.
+	DeviceId *int64 `json:"deviceId,omitempty"`
+	// Device series type: 0 for advanced and 1 for pro.
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
-	// Whether The Device Is Disconnected Or Not
+	// Whether the device is disconnected.
 	Disconnected *bool `json:"disconnected,omitempty"`
-	// Device Protocol First Version
+	// First protocol version supported by the device.
 	EcspFirstVersion *int32 `json:"ecspFirstVersion,omitempty"`
-	// Exist Stp Loop Or Not
+	// Whether the node is in an STP loop.
 	ExistStpLoop *bool `json:"existStpLoop,omitempty"`
+	// Client counts by connection type.
 	FilterClientCount *TopologyFilterClientCountDTO `json:"filterClientCount,omitempty"`
-	// FirmwareVersion Of IPC/NVR
+	// Firmware version of an IPC or NVR device.
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-	// Health Score
+	// Device health score.
 	HealthScore *int32 `json:"healthScore,omitempty"`
-	// Device Ip
+	// Device IP address.
 	Ip *string `json:"ip,omitempty"`
-	// Directly Connected IPC Client Count
+	// Number of directly connected IPC clients.
 	IpcCount *int32 `json:"ipcCount,omitempty"`
-	// If Gateway Is Ippt Mode
+	// Whether the gateway uses IPPT mode.
 	Ippt *bool `json:"ippt,omitempty"`
-	// Whether The Client Group Is All Clients Or Just Other Clients
+	// Whether the client group contains all clients or only regular clients.
 	IsAllClients *bool `json:"isAllClients,omitempty"`
-	// Gateway Lan Port List
+	// List of gateway LAN ports and their link information.
 	LanPorts []LanPort `json:"lanPorts,omitempty"`
-	// Device Mac
+	// MAC address.
 	Mac *string `json:"mac,omitempty"`
-	// Device Macs
+	// MAC addresses of the device.
 	MacList []string `json:"macList,omitempty"`
-	// Mlag group id
+	// ID of the MLAG group.
 	MlagId *string `json:"mlagId,omitempty"`
-	// Device Model
+	// Device model.
 	Model *string `json:"model,omitempty"`
-	// Device ModelVersion
+	// Device model version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
-	// Mlag Or Vrrp Group All Members Client Query Parameter
+	// Client query parameters for all members of an MLAG or VRRP group.
 	MultiSwitchDownlinkClient []ClientsQueryMacAndFilterType `json:"multiSwitchDownlinkClient,omitempty"`
-	// All members for multiSwitchNode including mlag and vrrp node
+	// List of members in an MLAG or VRRP multi-switch node.
 	MultiSwitchList []TopologyV3OpenApiNodeVO `json:"multiSwitchList,omitempty"`
-	// Serial number for mlag and vrrp node members, which is unique
+	// Unique member number within an MLAG or VRRP multi-switch node.
 	MultiSwitchNum *int32 `json:"multiSwitchNum,omitempty"`
-	// Role for mlag and vrrp node members
+	// Role of a member in an MLAG or VRRP multi-switch node: 1 for primary, 2 for secondary, and 3 for master.
 	MultiSwitchRole *int32 `json:"multiSwitchRole,omitempty"`
-	// Device Name
+	// Device name.
 	Name *string `json:"name,omitempty"`
-	// Type of Omada Device, if type is other
+	// Omada device type identified for a third-party device.
 	OmadaDeviceType *string `json:"omadaDeviceType,omitempty"`
-	// PeerLink for mlag node
+	// Peer link ports for an MLAG node.
 	PeerLink []WiredPortV3DTO `json:"peerLink,omitempty"`
+	// LLDP port labels reported by a third-party device.
 	PortLabels *PortLabelDTO `json:"portLabels,omitempty"`
-	// rdMode2g
+	// Regulatory domain mode for the 2 GHz radio.
 	RdMode2g *string `json:"rdMode2g,omitempty"`
-	// rdMode5g
+	// Regulatory domain mode for the 5 GHz radio.
 	RdMode5g *string `json:"rdMode5g,omitempty"`
-	// rdMode5g2
+	// Regulatory domain mode for the second 5 GHz radio.
 	RdMode5g2 *string `json:"rdMode5g2,omitempty"`
-	// rdMode6g
+	// Regulatory domain mode for the 6 GHz radio.
 	RdMode6g *string `json:"rdMode6g,omitempty"`
-	// Identify Device Role In P2P Scenarios
+	// Device role in P2P scenarios: 1 for main AP and 2 for client AP.
 	Role *int32 `json:"role,omitempty"`
-	// Device Show Model
+	// Displayed device model.
 	ShowModel *string `json:"showModel,omitempty"`
-	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
+	// Special device model, for example, EAP225-Outdoor-1a20a950b8d950e8.
 	SpecialModel *string `json:"specialModel,omitempty"`
-	// SpecificOtherType for other device
+	// Specific type of a third-party device, such as gateway or switch.
 	SpecificOtherType *string `json:"specificOtherType,omitempty"`
-	// SpecificType for multiSwitchNode, 0 means mlag node and 1 means vrrp node
+	// Type of a multi-switch node: 0 for an MLAG node and 1 for a VRRP node.
 	SpecificType *int32 `json:"specificType,omitempty"`
-	// Whether The Switch Device Is Stack Group Or Not
+	// Whether the switch device is a stack group.
 	StackGroup *bool `json:"stackGroup,omitempty"`
-	// StackGroup Switch Device Id
+	// ID of the stack group switch device.
 	StackId *string `json:"stackId,omitempty"`
-	// Status of the Stack Group. 0: normal; 1: abnormal; 2: stack not ready.
+	// Stack group status: 0 for normal, 1 for abnormal, and 2 when the stack is not ready.
 	StackStatus *int32 `json:"stackStatus,omitempty"`
-	// Device Status
+	// Device status code.
 	Status *int32 `json:"status,omitempty"`
-	// Device Status Category
+	// Device status category code.
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
-	// Device Successors
+	// List of successor topology nodes.
 	Successors []TopologyV3OpenApiNodeVO `json:"successors,omitempty"`
-	// Whether The Device Supports 5g2 Or Not
+	// Whether the device supports the second 5 GHz radio.
 	Support5g2 *bool `json:"support5g2,omitempty"`
-	// Device Type
+	// Whether the device firmware supports health scoring for an easy switch.
+	SupportEsHealth *bool `json:"supportEsHealth,omitempty"`
+	// Whether the device supports health scoring.
+	SupportHealth *bool `json:"supportHealth,omitempty"`
+	// Device type.
 	Type *string `json:"type,omitempty"`
-	// Mlag Or Vrrp Group All Members Mac List
+	// MAC addresses of all members in an MLAG or VRRP group.
 	UplinkMacList []string `json:"uplinkMacList,omitempty"`
-	// If Vigi Is Managed By Vms
+	// Whether the VIGI device is managed by VMS.
 	VigiManaged *bool `json:"vigiManaged,omitempty"`
+	// Wireless VIGI uplink information.
 	VigiWirelessUpInfo *VigiWirelessUpInfoDTO `json:"vigiWirelessUpInfo,omitempty"`
-	// All vlans that vrrp member act as master
+	// VLANs for which the VRRP member acts as master.
 	VlansAsMaster *string `json:"vlansAsMaster,omitempty"`
-	// Vrrp node member's vrrp group information
+	// VRRP group information for a VRRP node member.
 	VrrpGroupList []VrrpGroupDTO `json:"vrrpGroupList,omitempty"`
-	// Vrrp members internal link
+	// Internal links between VRRP members.
 	VrrpLink []VrrpLinkDTO `json:"vrrpLink,omitempty"`
-	// Gateway Wan Port List
+	// List of gateway WAN ports and their link information.
 	WanPorts []WanPort `json:"wanPorts,omitempty"`
-	// Whether IPC/NVR Needs To Upgrade Firmware To Support Lldp Feature
+	// Whether an IPC or NVR device needs a firmware upgrade to support LLDP identification.
 	WarnNvrFirmware *bool `json:"warnNvrFirmware,omitempty"`
+	// Wired uplink information for the device.
 	WiredUpInfo *WiredUpInfoDTO `json:"wiredUpInfo,omitempty"`
-	// Multi wiredUpInfo for mlag and vrrp member or downlink device
+	// Wired uplink information for MLAG or VRRP members and downlink devices.
 	WiredUpInfos []WiredUpInfoDTO `json:"wiredUpInfos,omitempty"`
+	// Wireless uplink information for the device.
 	WirelessUpInfo *WirelessUpInfoDTO `json:"wirelessUpInfo,omitempty"`
-	// Whether The IPC/NVR Is Wireless Connected Or Not
+	// Whether the IPC or NVR device uses a wireless uplink.
 	WirelessUplink *bool `json:"wirelessUplink,omitempty"`
 }
 
@@ -656,6 +670,38 @@ func (o *TopologyV3OpenApiNodeVO) SetDadLink(v []WiredPortV3DTO) {
 	o.DadLink = v
 }
 
+// GetDataFromDb returns the DataFromDb field value if set, zero value otherwise.
+func (o *TopologyV3OpenApiNodeVO) GetDataFromDb() bool {
+	if o == nil || IsNil(o.DataFromDb) {
+		var ret bool
+		return ret
+	}
+	return *o.DataFromDb
+}
+
+// GetDataFromDbOk returns a tuple with the DataFromDb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyV3OpenApiNodeVO) GetDataFromDbOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataFromDb) {
+		return nil, false
+	}
+	return o.DataFromDb, true
+}
+
+// HasDataFromDb returns a boolean if a field has been set.
+func (o *TopologyV3OpenApiNodeVO) HasDataFromDb() bool {
+	if o != nil && !IsNil(o.DataFromDb) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataFromDb gets a reference to the given bool and assigns it to the DataFromDb field.
+func (o *TopologyV3OpenApiNodeVO) SetDataFromDb(v bool) {
+	o.DataFromDb = &v
+}
+
 // GetDescription returns the Description field value if set, zero value otherwise.
 func (o *TopologyV3OpenApiNodeVO) GetDescription() string {
 	if o == nil || IsNil(o.Description) {
@@ -750,6 +796,38 @@ func (o *TopologyV3OpenApiNodeVO) HasDevTxRate() bool {
 // SetDevTxRate gets a reference to the given int64 and assigns it to the DevTxRate field.
 func (o *TopologyV3OpenApiNodeVO) SetDevTxRate(v int64) {
 	o.DevTxRate = &v
+}
+
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise.
+func (o *TopologyV3OpenApiNodeVO) GetDeviceId() int64 {
+	if o == nil || IsNil(o.DeviceId) {
+		var ret int64
+		return ret
+	}
+	return *o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyV3OpenApiNodeVO) GetDeviceIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeviceId) {
+		return nil, false
+	}
+	return o.DeviceId, true
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *TopologyV3OpenApiNodeVO) HasDeviceId() bool {
+	if o != nil && !IsNil(o.DeviceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given int64 and assigns it to the DeviceId field.
+func (o *TopologyV3OpenApiNodeVO) SetDeviceId(v int64) {
+	o.DeviceId = &v
 }
 
 // GetDeviceSeriesType returns the DeviceSeriesType field value if set, zero value otherwise.
@@ -2064,6 +2142,70 @@ func (o *TopologyV3OpenApiNodeVO) SetSupport5g2(v bool) {
 	o.Support5g2 = &v
 }
 
+// GetSupportEsHealth returns the SupportEsHealth field value if set, zero value otherwise.
+func (o *TopologyV3OpenApiNodeVO) GetSupportEsHealth() bool {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportEsHealth
+}
+
+// GetSupportEsHealthOk returns a tuple with the SupportEsHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyV3OpenApiNodeVO) GetSupportEsHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		return nil, false
+	}
+	return o.SupportEsHealth, true
+}
+
+// HasSupportEsHealth returns a boolean if a field has been set.
+func (o *TopologyV3OpenApiNodeVO) HasSupportEsHealth() bool {
+	if o != nil && !IsNil(o.SupportEsHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportEsHealth gets a reference to the given bool and assigns it to the SupportEsHealth field.
+func (o *TopologyV3OpenApiNodeVO) SetSupportEsHealth(v bool) {
+	o.SupportEsHealth = &v
+}
+
+// GetSupportHealth returns the SupportHealth field value if set, zero value otherwise.
+func (o *TopologyV3OpenApiNodeVO) GetSupportHealth() bool {
+	if o == nil || IsNil(o.SupportHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHealth
+}
+
+// GetSupportHealthOk returns a tuple with the SupportHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyV3OpenApiNodeVO) GetSupportHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHealth) {
+		return nil, false
+	}
+	return o.SupportHealth, true
+}
+
+// HasSupportHealth returns a boolean if a field has been set.
+func (o *TopologyV3OpenApiNodeVO) HasSupportHealth() bool {
+	if o != nil && !IsNil(o.SupportHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHealth gets a reference to the given bool and assigns it to the SupportHealth field.
+func (o *TopologyV3OpenApiNodeVO) SetSupportHealth(v bool) {
+	o.SupportHealth = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *TopologyV3OpenApiNodeVO) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -2535,6 +2677,9 @@ func (o TopologyV3OpenApiNodeVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DadLink) {
 		toSerialize["dadLink"] = o.DadLink
 	}
+	if !IsNil(o.DataFromDb) {
+		toSerialize["dataFromDb"] = o.DataFromDb
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
@@ -2543,6 +2688,9 @@ func (o TopologyV3OpenApiNodeVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DevTxRate) {
 		toSerialize["devTxRate"] = o.DevTxRate
+	}
+	if !IsNil(o.DeviceId) {
+		toSerialize["deviceId"] = o.DeviceId
 	}
 	if !IsNil(o.DeviceSeriesType) {
 		toSerialize["deviceSeriesType"] = o.DeviceSeriesType
@@ -2666,6 +2814,12 @@ func (o TopologyV3OpenApiNodeVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Support5g2) {
 		toSerialize["support5g2"] = o.Support5g2
+	}
+	if !IsNil(o.SupportEsHealth) {
+		toSerialize["supportEsHealth"] = o.SupportEsHealth
+	}
+	if !IsNil(o.SupportHealth) {
+		toSerialize["supportHealth"] = o.SupportHealth
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

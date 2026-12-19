@@ -1,24 +1,28 @@
 # StatisticAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetDevice5MinStatistic**](StatisticAPI.md#getdevice5minstatistic) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/stat/{deviceMac}/5min | Get device statistic data 5 min
+[**GetDevice5MinStatisticByVersionHeader**](StatisticAPI.md#getdevice5minstatisticbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/5min | Query device statistic data 5 min V2
 [**GetDeviceDailyStatistic**](StatisticAPI.md#getdevicedailystatistic) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/stat/{deviceMac}/daily | Get device statistic data daily
+[**GetDeviceDailyStatisticByVersionHeader**](StatisticAPI.md#getdevicedailystatisticbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/daily | Query device statistic data daily V2
 [**GetDeviceHourlyStatistic**](StatisticAPI.md#getdevicehourlystatistic) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/stat/{deviceMac}/hourly | Get device statistic data hourly
-[**GetOltStatChart**](StatisticAPI.md#getoltstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/olts/{deviceMac}/chart | Get olt statistics chart
+[**GetDeviceHourlyStatisticByVersionHeader**](StatisticAPI.md#getdevicehourlystatisticbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/hourly | Query device statistic data hourly V2
+[**GetOltStatChart**](StatisticAPI.md#getoltstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/olts/{deviceMac}/chart | Query OLT statistics chart
 [**GetOswRankingCards**](StatisticAPI.md#getoswrankingcards) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards | Get switch ranking cards
-[**GetOswStackDetailStat**](StatisticAPI.md#getoswstackdetailstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} | Get switch stack statistics
-[**GetStackStatChart**](StatisticAPI.md#getstackstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId}/chart | Get stack statistics chart
+[**GetOswRankingCardsList**](StatisticAPI.md#getoswrankingcardslist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/health/switches/ranking-cards | Fetch switch ranking cards
+[**GetOswStackDetailStat**](StatisticAPI.md#getoswstackdetailstat) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId} | Query switch stack statistics
+[**GetStackStatChart**](StatisticAPI.md#getstackstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/stack/{stackId}/chart | Query stack statistics chart
 [**GetSwitchStat**](StatisticAPI.md#getswitchstat) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stat/switches/{deviceMac} | Get switch statistics
-[**GetSwitchStatChart**](StatisticAPI.md#getswitchstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/switches/{deviceMac}/chart | Get switch statistics chart
+[**GetSwitchStatChart**](StatisticAPI.md#getswitchstatchart) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/switches/{deviceMac}/chart | Query switch statistics chart
 
 
 
 ## GetDevice5MinStatistic
 
-> OperationResponseBaseDeviceStatDTO GetDevice5MinStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
+> OperationResponseListBaseDeviceStatDTO GetDevice5MinStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
 
 Get device statistic data 5 min
 
@@ -50,7 +54,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDevice5MinStatistic``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDevice5MinStatistic`: OperationResponseBaseDeviceStatDTO
+	// response from `GetDevice5MinStatistic`: OperationResponseListBaseDeviceStatDTO
 	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDevice5MinStatistic`: %v\n", resp)
 }
 ```
@@ -80,7 +84,89 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseBaseDeviceStatDTO**](OperationResponseBaseDeviceStatDTO.md)
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetDevice5MinStatisticByVersionHeader
+
+> OperationResponseListBaseDeviceStatDTO GetDevice5MinStatisticByVersionHeader(ctx, omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+
+Query device statistic data 5 min V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	type_ := "type__example" // string | Device Type. Supported type: ap, gateway, switch, olt.
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	statQueryVO := *openapiclient.NewStatQueryVO([]string{"Attrs_example"}, int64(123), int64(123)) // StatQueryVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StatisticAPI.GetDevice5MinStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDevice5MinStatisticByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetDevice5MinStatisticByVersionHeader`: OperationResponseListBaseDeviceStatDTO
+	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDevice5MinStatisticByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDevice5MinStatisticByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **type_** | **string** | Device Type. Supported type: ap, gateway, switch, olt. | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **statQueryVO** | [**StatQueryVO**](StatQueryVO.md) |  | 
+
+### Return type
+
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
 
 ### Authorization
 
@@ -98,7 +184,7 @@ Name | Type | Description  | Notes
 
 ## GetDeviceDailyStatistic
 
-> OperationResponseBaseDeviceStatDTO GetDeviceDailyStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
+> OperationResponseListBaseDeviceStatDTO GetDeviceDailyStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
 
 Get device statistic data daily
 
@@ -130,7 +216,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDeviceDailyStatistic``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDeviceDailyStatistic`: OperationResponseBaseDeviceStatDTO
+	// response from `GetDeviceDailyStatistic`: OperationResponseListBaseDeviceStatDTO
 	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDeviceDailyStatistic`: %v\n", resp)
 }
 ```
@@ -160,7 +246,89 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseBaseDeviceStatDTO**](OperationResponseBaseDeviceStatDTO.md)
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetDeviceDailyStatisticByVersionHeader
+
+> OperationResponseListBaseDeviceStatDTO GetDeviceDailyStatisticByVersionHeader(ctx, omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+
+Query device statistic data daily V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	type_ := "type__example" // string | Device Type. Supported type: ap, gateway, switch, olt.
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	statQueryVO := *openapiclient.NewStatQueryVO([]string{"Attrs_example"}, int64(123), int64(123)) // StatQueryVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StatisticAPI.GetDeviceDailyStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDeviceDailyStatisticByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetDeviceDailyStatisticByVersionHeader`: OperationResponseListBaseDeviceStatDTO
+	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDeviceDailyStatisticByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDeviceDailyStatisticByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **type_** | **string** | Device Type. Supported type: ap, gateway, switch, olt. | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **statQueryVO** | [**StatQueryVO**](StatQueryVO.md) |  | 
+
+### Return type
+
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
 
 ### Authorization
 
@@ -178,7 +346,7 @@ Name | Type | Description  | Notes
 
 ## GetDeviceHourlyStatistic
 
-> OperationResponseBaseDeviceStatDTO GetDeviceHourlyStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
+> OperationResponseListBaseDeviceStatDTO GetDeviceHourlyStatistic(ctx, omadacId, siteId, deviceMac).Type_(type_).StatQueryVO(statQueryVO).Execute()
 
 Get device statistic data hourly
 
@@ -210,7 +378,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDeviceHourlyStatistic``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDeviceHourlyStatistic`: OperationResponseBaseDeviceStatDTO
+	// response from `GetDeviceHourlyStatistic`: OperationResponseListBaseDeviceStatDTO
 	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDeviceHourlyStatistic`: %v\n", resp)
 }
 ```
@@ -240,7 +408,89 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseBaseDeviceStatDTO**](OperationResponseBaseDeviceStatDTO.md)
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetDeviceHourlyStatisticByVersionHeader
+
+> OperationResponseListBaseDeviceStatDTO GetDeviceHourlyStatisticByVersionHeader(ctx, omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+
+Query device statistic data hourly V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	type_ := "type__example" // string | Device Type. Supported type: ap, gateway, switch, olt.
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	statQueryVO := *openapiclient.NewStatQueryVO([]string{"Attrs_example"}, int64(123), int64(123)) // StatQueryVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StatisticAPI.GetDeviceHourlyStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Type_(type_).ApiVersion(apiVersion).StatQueryVO(statQueryVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetDeviceHourlyStatisticByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetDeviceHourlyStatisticByVersionHeader`: OperationResponseListBaseDeviceStatDTO
+	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetDeviceHourlyStatisticByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDeviceHourlyStatisticByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **type_** | **string** | Device Type. Supported type: ap, gateway, switch, olt. | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **statQueryVO** | [**StatQueryVO**](StatQueryVO.md) |  | 
+
+### Return type
+
+[**OperationResponseListBaseDeviceStatDTO**](OperationResponseListBaseDeviceStatDTO.md)
 
 ### Authorization
 
@@ -260,7 +510,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOltStatOpenApiVO GetOltStatChart(ctx, omadacId, siteId, deviceMac).OltStatQueryOpenApiDTO(oltStatQueryOpenApiDTO).Execute()
 
-Get olt statistics chart
+Query OLT statistics chart
 
 
 
@@ -409,11 +659,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOswRankingCardsList
+
+> OperationResponseOswRankingCardsOpenApiVO GetOswRankingCardsList(ctx, omadacId, siteId).TimeQueryOpenApiVO(timeQueryOpenApiVO).Execute()
+
+Fetch switch ranking cards
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	timeQueryOpenApiVO := *openapiclient.NewTimeQueryOpenApiVO(int64(123), int64(123)) // TimeQueryOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StatisticAPI.GetOswRankingCardsList(context.Background(), omadacId, siteId).TimeQueryOpenApiVO(timeQueryOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StatisticAPI.GetOswRankingCardsList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOswRankingCardsList`: OperationResponseOswRankingCardsOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `StatisticAPI.GetOswRankingCardsList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOswRankingCardsListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **timeQueryOpenApiVO** | [**TimeQueryOpenApiVO**](TimeQueryOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseOswRankingCardsOpenApiVO**](OperationResponseOswRankingCardsOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetOswStackDetailStat
 
 > OperationResponseListOswStackDetailStatVO GetOswStackDetailStat(ctx, omadacId, siteId, stackId).OswStackStatQueryVO(oswStackStatQueryVO).Execute()
 
-Get switch stack statistics
+Query switch stack statistics
 
 
 
@@ -491,7 +816,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswStackMemberStatVO GetStackStatChart(ctx, omadacId, siteId, stackId).OswStackStatQueryOpenApiDTO(oswStackStatQueryOpenApiDTO).Execute()
 
-Get stack statistics chart
+Query stack statistics chart
 
 
 
@@ -645,7 +970,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswStatOpenApiVO GetSwitchStatChart(ctx, omadacId, siteId, deviceMac).OswStatQueryOpenApiDTO(oswStatQueryOpenApiDTO).Execute()
 
-Get switch statistics chart
+Query switch statistics chart
 
 
 

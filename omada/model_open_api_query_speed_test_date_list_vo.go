@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the OpenApiQuerySpeedTestDateListVO type satisfies the MappedNullable interface at compile time
@@ -21,26 +19,26 @@ var _ MappedNullable = &OpenApiQuerySpeedTestDateListVO{}
 
 // OpenApiQuerySpeedTestDateListVO struct for OpenApiQuerySpeedTestDateListVO
 type OpenApiQuerySpeedTestDateListVO struct {
-	// Start from 1.
-	CurrentPage int32 `json:"currentPage"`
-	// It should be within the range of 1–100.
-	CurrentPageSize int32 `json:"currentPageSize"`
+	// Start from 1. Defaults to 1.
+	CurrentPage *int32 `json:"currentPage,omitempty"`
+	// It should be within the range of 1–100. Defaults to 20.
+	CurrentPageSize *int32 `json:"currentPageSize,omitempty"`
 	// Port Uuid. Only one of the parameters portUuid and virtualWanId can exist
 	PortUuid *string `json:"portUuid,omitempty"`
 	// Virtual Wan Id. Only one of the parameters portUuid and virtualWanId can exist
 	VirtualWanId *string `json:"virtualWanId,omitempty"`
 }
 
-type _OpenApiQuerySpeedTestDateListVO OpenApiQuerySpeedTestDateListVO
-
 // NewOpenApiQuerySpeedTestDateListVO instantiates a new OpenApiQuerySpeedTestDateListVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOpenApiQuerySpeedTestDateListVO(currentPage int32, currentPageSize int32) *OpenApiQuerySpeedTestDateListVO {
+func NewOpenApiQuerySpeedTestDateListVO() *OpenApiQuerySpeedTestDateListVO {
 	this := OpenApiQuerySpeedTestDateListVO{}
-	this.CurrentPage = currentPage
-	this.CurrentPageSize = currentPageSize
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 20
+	this.CurrentPageSize = &currentPageSize
 	return &this
 }
 
@@ -49,55 +47,75 @@ func NewOpenApiQuerySpeedTestDateListVO(currentPage int32, currentPageSize int32
 // but it doesn't guarantee that properties required by API are set
 func NewOpenApiQuerySpeedTestDateListVOWithDefaults() *OpenApiQuerySpeedTestDateListVO {
 	this := OpenApiQuerySpeedTestDateListVO{}
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 20
+	this.CurrentPageSize = &currentPageSize
 	return &this
 }
 
-// GetCurrentPage returns the CurrentPage field value
+// GetCurrentPage returns the CurrentPage field value if set, zero value otherwise.
 func (o *OpenApiQuerySpeedTestDateListVO) GetCurrentPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPage) {
 		var ret int32
 		return ret
 	}
-
-	return o.CurrentPage
+	return *o.CurrentPage
 }
 
-// GetCurrentPageOk returns a tuple with the CurrentPage field value
+// GetCurrentPageOk returns a tuple with the CurrentPage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OpenApiQuerySpeedTestDateListVO) GetCurrentPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPage) {
 		return nil, false
 	}
-	return &o.CurrentPage, true
+	return o.CurrentPage, true
 }
 
-// SetCurrentPage sets field value
+// HasCurrentPage returns a boolean if a field has been set.
+func (o *OpenApiQuerySpeedTestDateListVO) HasCurrentPage() bool {
+	if o != nil && !IsNil(o.CurrentPage) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentPage gets a reference to the given int32 and assigns it to the CurrentPage field.
 func (o *OpenApiQuerySpeedTestDateListVO) SetCurrentPage(v int32) {
-	o.CurrentPage = v
+	o.CurrentPage = &v
 }
 
-// GetCurrentPageSize returns the CurrentPageSize field value
+// GetCurrentPageSize returns the CurrentPageSize field value if set, zero value otherwise.
 func (o *OpenApiQuerySpeedTestDateListVO) GetCurrentPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.CurrentPageSize
+	return *o.CurrentPageSize
 }
 
-// GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field value
+// GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OpenApiQuerySpeedTestDateListVO) GetCurrentPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CurrentPageSize) {
 		return nil, false
 	}
-	return &o.CurrentPageSize, true
+	return o.CurrentPageSize, true
 }
 
-// SetCurrentPageSize sets field value
+// HasCurrentPageSize returns a boolean if a field has been set.
+func (o *OpenApiQuerySpeedTestDateListVO) HasCurrentPageSize() bool {
+	if o != nil && !IsNil(o.CurrentPageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentPageSize gets a reference to the given int32 and assigns it to the CurrentPageSize field.
 func (o *OpenApiQuerySpeedTestDateListVO) SetCurrentPageSize(v int32) {
-	o.CurrentPageSize = v
+	o.CurrentPageSize = &v
 }
 
 // GetPortUuid returns the PortUuid field value if set, zero value otherwise.
@@ -174,8 +192,12 @@ func (o OpenApiQuerySpeedTestDateListVO) MarshalJSON() ([]byte, error) {
 
 func (o OpenApiQuerySpeedTestDateListVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["currentPage"] = o.CurrentPage
-	toSerialize["currentPageSize"] = o.CurrentPageSize
+	if !IsNil(o.CurrentPage) {
+		toSerialize["currentPage"] = o.CurrentPage
+	}
+	if !IsNil(o.CurrentPageSize) {
+		toSerialize["currentPageSize"] = o.CurrentPageSize
+	}
 	if !IsNil(o.PortUuid) {
 		toSerialize["portUuid"] = o.PortUuid
 	}
@@ -183,44 +205,6 @@ func (o OpenApiQuerySpeedTestDateListVO) ToMap() (map[string]interface{}, error)
 		toSerialize["virtualWanId"] = o.VirtualWanId
 	}
 	return toSerialize, nil
-}
-
-func (o *OpenApiQuerySpeedTestDateListVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"currentPage",
-		"currentPageSize",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varOpenApiQuerySpeedTestDateListVO := _OpenApiQuerySpeedTestDateListVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOpenApiQuerySpeedTestDateListVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = OpenApiQuerySpeedTestDateListVO(varOpenApiQuerySpeedTestDateListVO)
-
-	return err
 }
 
 type NullableOpenApiQuerySpeedTestDateListVO struct {

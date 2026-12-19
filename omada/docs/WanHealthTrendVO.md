@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**[]WanScoreVO**](WanScoreVO.md) |  | [optional] 
+**Data** | Pointer to [**[]WanScoreVO**](WanScoreVO.md) | WAN health score data | [optional] 
 **PortId** | Pointer to **string** | Port Id | [optional] 
 **PortName** | Pointer to **string** | Port name | [optional] 
 

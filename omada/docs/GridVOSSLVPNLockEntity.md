@@ -1,4 +1,4 @@
-# GridVOSSLVPNLockEntity
+# GridVOSslVpnLockEntity
 
 ## Properties
 
@@ -6,125 +6,125 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]SSLVPNLockEntity**](SSLVPNLockEntity.md) |  | [optional] 
+**Data** | Pointer to [**[]SslVpnLockEntity**](SslVpnLockEntity.md) | Items on the current page. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods
 
-### NewGridVOSSLVPNLockEntity
+### NewGridVOSslVpnLockEntity
 
-`func NewGridVOSSLVPNLockEntity() *GridVOSSLVPNLockEntity`
+`func NewGridVOSslVpnLockEntity() *GridVOSslVpnLockEntity`
 
-NewGridVOSSLVPNLockEntity instantiates a new GridVOSSLVPNLockEntity object
+NewGridVOSslVpnLockEntity instantiates a new GridVOSslVpnLockEntity object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewGridVOSSLVPNLockEntityWithDefaults
+### NewGridVOSslVpnLockEntityWithDefaults
 
-`func NewGridVOSSLVPNLockEntityWithDefaults() *GridVOSSLVPNLockEntity`
+`func NewGridVOSslVpnLockEntityWithDefaults() *GridVOSslVpnLockEntity`
 
-NewGridVOSSLVPNLockEntityWithDefaults instantiates a new GridVOSSLVPNLockEntity object
+NewGridVOSslVpnLockEntityWithDefaults instantiates a new GridVOSslVpnLockEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetCurrentPage
 
-`func (o *GridVOSSLVPNLockEntity) GetCurrentPage() int32`
+`func (o *GridVOSslVpnLockEntity) GetCurrentPage() int32`
 
 GetCurrentPage returns the CurrentPage field if non-nil, zero value otherwise.
 
 ### GetCurrentPageOk
 
-`func (o *GridVOSSLVPNLockEntity) GetCurrentPageOk() (*int32, bool)`
+`func (o *GridVOSslVpnLockEntity) GetCurrentPageOk() (*int32, bool)`
 
 GetCurrentPageOk returns a tuple with the CurrentPage field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCurrentPage
 
-`func (o *GridVOSSLVPNLockEntity) SetCurrentPage(v int32)`
+`func (o *GridVOSslVpnLockEntity) SetCurrentPage(v int32)`
 
 SetCurrentPage sets CurrentPage field to given value.
 
 ### HasCurrentPage
 
-`func (o *GridVOSSLVPNLockEntity) HasCurrentPage() bool`
+`func (o *GridVOSslVpnLockEntity) HasCurrentPage() bool`
 
 HasCurrentPage returns a boolean if a field has been set.
 
 ### GetCurrentSize
 
-`func (o *GridVOSSLVPNLockEntity) GetCurrentSize() int32`
+`func (o *GridVOSslVpnLockEntity) GetCurrentSize() int32`
 
 GetCurrentSize returns the CurrentSize field if non-nil, zero value otherwise.
 
 ### GetCurrentSizeOk
 
-`func (o *GridVOSSLVPNLockEntity) GetCurrentSizeOk() (*int32, bool)`
+`func (o *GridVOSslVpnLockEntity) GetCurrentSizeOk() (*int32, bool)`
 
 GetCurrentSizeOk returns a tuple with the CurrentSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCurrentSize
 
-`func (o *GridVOSSLVPNLockEntity) SetCurrentSize(v int32)`
+`func (o *GridVOSslVpnLockEntity) SetCurrentSize(v int32)`
 
 SetCurrentSize sets CurrentSize field to given value.
 
 ### HasCurrentSize
 
-`func (o *GridVOSSLVPNLockEntity) HasCurrentSize() bool`
+`func (o *GridVOSslVpnLockEntity) HasCurrentSize() bool`
 
 HasCurrentSize returns a boolean if a field has been set.
 
 ### GetData
 
-`func (o *GridVOSSLVPNLockEntity) GetData() []SSLVPNLockEntity`
+`func (o *GridVOSslVpnLockEntity) GetData() []SslVpnLockEntity`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *GridVOSSLVPNLockEntity) GetDataOk() (*[]SSLVPNLockEntity, bool)`
+`func (o *GridVOSslVpnLockEntity) GetDataOk() (*[]SslVpnLockEntity, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *GridVOSSLVPNLockEntity) SetData(v []SSLVPNLockEntity)`
+`func (o *GridVOSslVpnLockEntity) SetData(v []SslVpnLockEntity)`
 
 SetData sets Data field to given value.
 
 ### HasData
 
-`func (o *GridVOSSLVPNLockEntity) HasData() bool`
+`func (o *GridVOSslVpnLockEntity) HasData() bool`
 
 HasData returns a boolean if a field has been set.
 
 ### GetTotalRows
 
-`func (o *GridVOSSLVPNLockEntity) GetTotalRows() int64`
+`func (o *GridVOSslVpnLockEntity) GetTotalRows() int64`
 
 GetTotalRows returns the TotalRows field if non-nil, zero value otherwise.
 
 ### GetTotalRowsOk
 
-`func (o *GridVOSSLVPNLockEntity) GetTotalRowsOk() (*int64, bool)`
+`func (o *GridVOSslVpnLockEntity) GetTotalRowsOk() (*int64, bool)`
 
 GetTotalRowsOk returns a tuple with the TotalRows field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalRows
 
-`func (o *GridVOSSLVPNLockEntity) SetTotalRows(v int64)`
+`func (o *GridVOSslVpnLockEntity) SetTotalRows(v int64)`
 
 SetTotalRows sets TotalRows field to given value.
 
 ### HasTotalRows
 
-`func (o *GridVOSSLVPNLockEntity) HasTotalRows() bool`
+`func (o *GridVOSslVpnLockEntity) HasTotalRows() bool`
 
 HasTotalRows returns a boolean if a field has been set.
 

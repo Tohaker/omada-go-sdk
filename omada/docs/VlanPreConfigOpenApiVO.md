@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AffectedDeviceList** | Pointer to [**[]SelectDeviceForVlanVO**](SelectDeviceForVlanVO.md) | Affected device list | [optional] 
 **AffectedStackList** | Pointer to [**[]SelectStackForVlanVO**](SelectStackForVlanVO.md) | Affected stack list | [optional] 
-**DeviceConfig** | Pointer to [**SelectPortBindingBriefVO**](SelectPortBindingBriefVO.md) |  | [optional] 
-**LanNetwork** | Pointer to [**LanNetworkQueryOpenApiV3VO**](LanNetworkQueryOpenApiV3VO.md) |  | [optional] 
+**DeviceConfig** | Pointer to [**SelectPortBindingBriefVO**](SelectPortBindingBriefVO.md) | Device config | [optional] 
+**LanNetwork** | Pointer to [**LanNetworkQueryOpenApiV3VO**](LanNetworkQueryOpenApiV3VO.md) | Lan network | [optional] 
 **NetworkSegmentChanged** | Pointer to **bool** | Indicate whether the network segment change when modifying network | [optional] 
-**TotalAffectedDeviceNum** | Pointer to **int32** | Indicate total affected devices num, including devices with ports that have Network Tags Setting set to Allow all | [optional] 
+**TotalAffectedDevicesNum** | Pointer to **int32** | Indicate total affected devices num, including devices with ports that have Network Tags Setting set to Allow all | [optional] 
 
 ## Methods
 
@@ -155,30 +155,30 @@ SetNetworkSegmentChanged sets NetworkSegmentChanged field to given value.
 
 HasNetworkSegmentChanged returns a boolean if a field has been set.
 
-### GetTotalAffectedDeviceNum
+### GetTotalAffectedDevicesNum
 
-`func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDeviceNum() int32`
+`func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDevicesNum() int32`
 
-GetTotalAffectedDeviceNum returns the TotalAffectedDeviceNum field if non-nil, zero value otherwise.
+GetTotalAffectedDevicesNum returns the TotalAffectedDevicesNum field if non-nil, zero value otherwise.
 
-### GetTotalAffectedDeviceNumOk
+### GetTotalAffectedDevicesNumOk
 
-`func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDeviceNumOk() (*int32, bool)`
+`func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDevicesNumOk() (*int32, bool)`
 
-GetTotalAffectedDeviceNumOk returns a tuple with the TotalAffectedDeviceNum field if it's non-nil, zero value otherwise
+GetTotalAffectedDevicesNumOk returns a tuple with the TotalAffectedDevicesNum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTotalAffectedDeviceNum
+### SetTotalAffectedDevicesNum
 
-`func (o *VlanPreConfigOpenApiVO) SetTotalAffectedDeviceNum(v int32)`
+`func (o *VlanPreConfigOpenApiVO) SetTotalAffectedDevicesNum(v int32)`
 
-SetTotalAffectedDeviceNum sets TotalAffectedDeviceNum field to given value.
+SetTotalAffectedDevicesNum sets TotalAffectedDevicesNum field to given value.
 
-### HasTotalAffectedDeviceNum
+### HasTotalAffectedDevicesNum
 
-`func (o *VlanPreConfigOpenApiVO) HasTotalAffectedDeviceNum() bool`
+`func (o *VlanPreConfigOpenApiVO) HasTotalAffectedDevicesNum() bool`
 
-HasTotalAffectedDeviceNum returns a boolean if a field has been set.
+HasTotalAffectedDevicesNum returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

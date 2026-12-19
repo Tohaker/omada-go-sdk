@@ -25,10 +25,11 @@ type UpgradeLogOpenApiInfo struct {
 	FailedDeviceNum *int32 `json:"failedDeviceNum,omitempty"`
 	// Upgrade log ID.
 	Id *string `json:"id,omitempty"`
+	// Model type information.
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
 	// Operator.
 	Operator *string `json:"operator,omitempty"`
-	// Whether the log is rolled back or not. The logs that are rolled back cannot be rolled back repeatedly.
+	// Whether the log is rolled back or not. true: rolled back; false: not rolled back. The logs that are rolled back cannot be rolled back repeatedly.
 	Rollbacked *bool `json:"rollbacked,omitempty"`
 	// The siteName lists where the model belongs.
 	SiteNames []string `json:"siteNames,omitempty"`
@@ -36,7 +37,7 @@ type UpgradeLogOpenApiInfo struct {
 	SiteNum *int32 `json:"siteNum,omitempty"`
 	// Model firmware version after device upgrade, such as \"2.5.1 Build 20190118 Rel. 64821\". This field is the same as \"CURRENT VERSION\" in Controller Upgrade Logs
 	TargetVersion *string `json:"targetVersion,omitempty"`
-	// The time when the upgrade is complete.
+	// The time when the upgrade is complete. Unit: millisecond.
 	UpgradeTime *string `json:"upgradeTime,omitempty"`
 }
 

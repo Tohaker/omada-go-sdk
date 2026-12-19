@@ -17,7 +17,7 @@ import (
 // checks if the VlanNetworkDevicePortSupportVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanNetworkDevicePortSupportVO{}
 
-// VlanNetworkDevicePortSupportVO Port list
+// VlanNetworkDevicePortSupportVO struct for VlanNetworkDevicePortSupportVO
 type VlanNetworkDevicePortSupportVO struct {
 	// Lag Id
 	LagId *string `json:"lagId,omitempty"`

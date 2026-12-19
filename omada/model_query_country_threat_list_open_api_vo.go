@@ -21,11 +21,11 @@ var _ MappedNullable = &QueryCountryThreatListOpenApiVO{}
 type QueryCountryThreatListOpenApiVO struct {
 	// Country.
 	Country *string `json:"country,omitempty"`
-	// Current Page.
+	// Start from 1. Defaults to 1.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
-	// Current Page Size.
+	// It should be within the range of 1–100. Defaults to 10.
 	CurrentPageSize *int32 `json:"currentPageSize,omitempty"`
-	// End Time.
+	// The timestamp for the end time is in milliseconds. Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// Specify the search domain, separated by commas, such as \"clientMac,clientName\".Can be null, in which case the default search domain should be used.
 	SearchField *string `json:"searchField,omitempty"`
@@ -37,7 +37,7 @@ type QueryCountryThreatListOpenApiVO struct {
 	Sites *string `json:"sites,omitempty"`
 	// sorts.
 	Sorts *string `json:"sorts,omitempty"`
-	// The timestamp for the start time is in milliseconds.
+	// The timestamp for the start time is in milliseconds. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 }
 
@@ -47,6 +47,10 @@ type QueryCountryThreatListOpenApiVO struct {
 // will change when the set of required properties is changed
 func NewQueryCountryThreatListOpenApiVO() *QueryCountryThreatListOpenApiVO {
 	this := QueryCountryThreatListOpenApiVO{}
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 10
+	this.CurrentPageSize = &currentPageSize
 	return &this
 }
 
@@ -55,6 +59,10 @@ func NewQueryCountryThreatListOpenApiVO() *QueryCountryThreatListOpenApiVO {
 // but it doesn't guarantee that properties required by API are set
 func NewQueryCountryThreatListOpenApiVOWithDefaults() *QueryCountryThreatListOpenApiVO {
 	this := QueryCountryThreatListOpenApiVO{}
+	var currentPage int32 = 1
+	this.CurrentPage = &currentPage
+	var currentPageSize int32 = 10
+	this.CurrentPageSize = &currentPageSize
 	return &this
 }
 

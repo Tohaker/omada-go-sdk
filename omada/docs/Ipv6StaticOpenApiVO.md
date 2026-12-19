@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Address** | **string** |  | 
-**DefaultGateway** | **string** |  | 
+**Address** | **string** | IPv6 address | 
+**DefaultGateway** | **string** | Default gateway IPv6 address | 
 **PrefixLen** | **int32** | It should be within the range of 1–128 | 
-**PrimaryDns** | **string** |  | 
-**SecondaryDns** | Pointer to **string** |  | [optional] 
+**PrimaryDns** | **string** | Primary DNS server IPv6 address | 
+**SecondaryDns** | Pointer to **string** | Secondary DNS server IPv6 address | [optional] 
 
 ## Methods
 

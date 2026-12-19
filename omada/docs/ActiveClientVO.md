@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mac** | Pointer to **string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**TotalTraffic** | Pointer to **int64** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
-**Wireless** | Pointer to **bool** |  | [optional] 
+**Mac** | Pointer to **string** | Client MAC address, returned in the MAC display format configured for the system. | [optional] 
+**Model** | Pointer to **string** | Client device model. | [optional] 
+**Name** | Pointer to **string** | Client name. | [optional] 
+**TotalTraffic** | Pointer to **int64** | Total client upload and download traffic, in bytes. | [optional] 
+**Type** | Pointer to **string** | Client device type. | [optional] 
+**Wireless** | Pointer to **bool** | Whether the client is wireless. | [optional] 
 
 ## Methods
 

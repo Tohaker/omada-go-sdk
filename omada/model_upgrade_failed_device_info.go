@@ -25,6 +25,7 @@ type UpgradeFailedDeviceInfo struct {
 	DeviceName *string `json:"deviceName,omitempty"`
 	// Mac address of device which upgrade failed.
 	Mac *string `json:"mac,omitempty"`
+	// Model type information of upgrade failed device.
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
 	// The siteName of the device which upgrade failed.
 	SiteName *string `json:"siteName,omitempty"`

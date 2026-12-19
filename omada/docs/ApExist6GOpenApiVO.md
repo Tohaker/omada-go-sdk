@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Exist6GAp** | Pointer to **bool** | The site exists 6G ap | [optional] 
+**Exist6GAp** | Pointer to **bool** | Whether the site has a 6G AP. true: a 6G AP exists; false: no 6G AP exists. | [optional] 
 
 ## Methods
 

@@ -25,6 +25,7 @@ type ExportVoucherOpenApiVO struct {
 	Format int32 `json:"format"`
 	// ID list of voucher groups. Voucher group can be created using 'Create Voucher Group' interface, and Voucher Group ID can be obtained from 'Get Voucher Group list' interface
 	GroupIds []string `json:"groupIds,omitempty"`
+	// Query criteria for voucher groups
 	QueryData *OpenApiQueryDataVO `json:"queryData,omitempty"`
 	// Select type. It should be a value as follows: 0: Represents selecting all voucher groups, this selection does not pass parameter [groupIds]. 1: Parameter [groupIds] includes the IDs of the voucher groups to be selected. 2: Parameter [groupIds] includes the IDs of the voucher groups not to be selected
 	Type int32 `json:"type"`

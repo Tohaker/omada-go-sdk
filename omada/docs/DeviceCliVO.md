@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **DeviceModel** | Pointer to **string** | Model of device | [optional] 
 **DeviceName** | Pointer to **string** | Device name | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device | [optional] 
-**VariableMap** | Pointer to **map[string]string** | The values of different user-defined variables. | [optional] 
+**VariableMap** | Pointer to **map[string]string** | Values of the user-defined CLI variables. The map key is the variable name, and the map value is the variable value. | [optional] 
 
 ## Methods
 

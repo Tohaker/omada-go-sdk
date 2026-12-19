@@ -19,11 +19,17 @@ var _ MappedNullable = &CallLogStatisticVO{}
 
 // CallLogStatisticVO struct for CallLogStatisticVO
 type CallLogStatisticVO struct {
+	// Total number of calls.
 	All *int32 `json:"all,omitempty"`
+	// Number of forwarded calls.
 	Forwarding *int32 `json:"forwarding,omitempty"`
+	// Number of incoming calls.
 	Incoming *int32 `json:"incoming,omitempty"`
+	// Number of missed calls.
 	Missed *int32 `json:"missed,omitempty"`
+	// Number of outgoing calls.
 	Outgoing *int32 `json:"outgoing,omitempty"`
+	// Number of rejected calls.
 	Rejected *int32 `json:"rejected,omitempty"`
 }
 

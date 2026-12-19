@@ -54,6 +54,70 @@ func Test_omada_OLTServicePortProfileAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTServicePortProfileAPIService BatchDeleteServicePortProfileDetails", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortProfileAPI.BatchDeleteServicePortProfileDetails(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTServicePortProfileAPIService BatchDeleteServicePortProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortProfileAPI.BatchDeleteServicePortProfiles(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTServicePortProfileAPIService CreateDetails", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortProfileAPI.CreateDetails(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTServicePortProfileAPIService CreateServicePortProfile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortProfileAPI.CreateServicePortProfile(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTServicePortProfileAPIService DeleteServicePortProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

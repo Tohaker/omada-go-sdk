@@ -41,7 +41,9 @@ type LanMulticastVO struct {
 	RouterPortEnable *bool `json:"routerPortEnable,omitempty"`
 	// The specific list of router ports info,including network, devices and the ports on them.
 	RouterPorts []RouterPortVO `json:"routerPorts,omitempty"`
+	// The snoop config model.
 	SnoopConfig *SnoopConfigVO `json:"snoopConfig,omitempty"`
+	// UnknownMulticastConfigVO.
 	UnknownMulticastExceptDevice *UnknownMulticastConfigVO `json:"unknownMulticastExceptDevice,omitempty"`
 	// When it selects 0,then send forward, it selects 1,then discard info, it selects 2,then route port first.
 	UnknownMulticastRule *int32 `json:"unknownMulticastRule,omitempty"`

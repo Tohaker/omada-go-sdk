@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceMac** | **string** |  | 
-**DeviceName** | Pointer to **string** |  | [optional] 
-**LagInfo** | Pointer to [**[]LagInfoVO**](LagInfoVO.md) |  | [optional] 
-**LagList** | Pointer to **[]int32** |  | [optional] 
-**LanList** | Pointer to **[]string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**PortList** | Pointer to **[]int32** |  | [optional] 
-**StackId** | Pointer to **string** |  | [optional] 
-**StackName** | Pointer to **string** |  | [optional] 
-**StackPortList** | Pointer to **[]string** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
+**DeviceMac** | **string** | The MAC address of the device. For a stack device, it is the MAC address of the master device. | 
+**DeviceName** | Pointer to **string** | The name of the device. | [optional] 
+**LagInfo** | Pointer to [**[]LagInfoVO**](LagInfoVO.md) | The detailed information of the selected LAGs of the device. | [optional] 
+**LagList** | Pointer to **[]int32** | The list of selected LAG IDs of the device. | [optional] 
+**LanList** | Pointer to **[]string** | The list of selected LAN ports of the device. | [optional] 
+**Model** | Pointer to **string** | The model of the device. | [optional] 
+**ModelVersion** | Pointer to **string** | The model version of the device. | [optional] 
+**PortList** | Pointer to **[]int32** | The list of selected port numbers of the device. | [optional] 
+**StackId** | Pointer to **string** | The ID of the stack. Only valid when the device is a stack. | [optional] 
+**StackName** | Pointer to **string** | The name of the stack. Only valid when the device is a stack. | [optional] 
+**StackPortList** | Pointer to **[]string** | The list of selected ports of the stack device. | [optional] 
+**Type** | Pointer to **string** | The type of the device. It should be a value as follows: stack; switch | [optional] 
 
 ## Methods
 

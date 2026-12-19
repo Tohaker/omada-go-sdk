@@ -17,10 +17,13 @@ import (
 // checks if the SiteDeviceSubHealthScoreVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteDeviceSubHealthScoreVO{}
 
-// SiteDeviceSubHealthScoreVO Device health score detail
+// SiteDeviceSubHealthScoreVO struct for SiteDeviceSubHealthScoreVO
 type SiteDeviceSubHealthScoreVO struct {
+	// AP health score detail
 	ApHealthScoreDetail *HealthStatisticsScoreVO `json:"apHealthScoreDetail,omitempty"`
+	// Gateway health score detail
 	OsgHealthScoreDetail *HealthStatisticsScoreVO `json:"osgHealthScoreDetail,omitempty"`
+	// Switch health score detail
 	OswHealthScoreDetail *HealthStatisticsScoreVO `json:"oswHealthScoreDetail,omitempty"`
 }
 

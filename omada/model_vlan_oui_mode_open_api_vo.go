@@ -19,7 +19,7 @@ import (
 // checks if the VlanOuiModeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanOuiModeOpenApiVO{}
 
-// VlanOuiModeOpenApiVO Basic vlan-oui-priority configuration of oui based rule. Cannot be empty.
+// VlanOuiModeOpenApiVO struct for VlanOuiModeOpenApiVO
 type VlanOuiModeOpenApiVO struct {
 	// Oui profile ID.
 	OuiProfileId string `json:"ouiProfileId"`

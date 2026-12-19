@@ -21,7 +21,7 @@ var _ MappedNullable = &ApLldpConfigOpenApiVO{}
 type ApLldpConfigOpenApiVO struct {
 	// Parameter [lldpEnable] should be a value as follows: 0:off; 1:on; 2:Use Site Settings.
 	LldpEnable *int32 `json:"lldpEnable,omitempty"`
-	// Whether the lldp function is supported.
+	// true: The AP supports the LLDP function; false: The AP does not support the LLDP function.
 	SupportLldp *bool `json:"supportLldp,omitempty"`
 }
 

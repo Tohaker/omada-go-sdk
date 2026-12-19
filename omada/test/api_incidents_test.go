@@ -22,6 +22,51 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test IncidentsAPIService AddAnomalySettingIgnoredMacs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.AddAnomalySettingIgnoredMacs(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService BatchDeleteAggregateIncident", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.BatchDeleteAggregateIncident(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService BatchDeleteIncidents", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.BatchDeleteIncidents(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test IncidentsAPIService DeleteAggregateIncident", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -30,6 +75,21 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.IncidentsAPI.DeleteAggregateIncident(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService DeleteAnomalySettingIgnoredMacs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.DeleteAnomalySettingIgnoredMacs(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,6 +127,70 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test IncidentsAPIService GetAnomalySettingIgnorableClients", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var anomalyCode string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetAnomalySettingIgnorableClients(context.Background(), omadacId, siteId, anomalyCode).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService GetAnomalySettingIgnorableDevices", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var anomalyCode string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetAnomalySettingIgnorableDevices(context.Background(), omadacId, siteId, anomalyCode).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService GetAnomalySettingIgnoredClientsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var anomalyCode string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetAnomalySettingIgnoredClientsList(context.Background(), omadacId, siteId, anomalyCode).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService GetAnomalySettingIgnoredDevicesList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var anomalyCode string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetAnomalySettingIgnoredDevicesList(context.Background(), omadacId, siteId, anomalyCode).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test IncidentsAPIService GetCategoryEventCount", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -82,38 +206,7 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test IncidentsAPIService GetGridDeviceIncidentList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var mac string
-
-		resp, httpRes, err := apiClient.IncidentsAPI.GetGridDeviceIncidentList(context.Background(), omadacId, siteId, mac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test IncidentsAPIService GetGridIncidentList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.IncidentsAPI.GetGridIncidentList(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test IncidentsAPIService GetGridStackIncidentList", func(t *testing.T) {
+	t.Run("Test IncidentsAPIService GetGridStackIncidentListV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -121,7 +214,7 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 		var siteId string
 		var stackId string
 
-		resp, httpRes, err := apiClient.IncidentsAPI.GetGridStackIncidentList(context.Background(), omadacId, siteId, stackId).Execute()
+		resp, httpRes, err := apiClient.IncidentsAPI.GetGridStackIncidentListV2(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -153,6 +246,21 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.IncidentsAPI.GetIncidentDistribution(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService GetIncidentsListV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetIncidentsListV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -222,7 +330,7 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test IncidentsAPIService GetObjectHealthIncident", func(t *testing.T) {
+	t.Run("Test IncidentsAPIService GetObjectGridIncidentV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -230,7 +338,23 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 		var siteId string
 		var mac string
 
-		resp, httpRes, err := apiClient.IncidentsAPI.GetObjectHealthIncident(context.Background(), omadacId, siteId, mac).Execute()
+		resp, httpRes, err := apiClient.IncidentsAPI.GetObjectGridIncidentV2ByVersionHeader(context.Background(), omadacId, siteId, mac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService GetObjectHealthIncidentV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var mac string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.GetObjectHealthIncidentV2(context.Background(), omadacId, siteId, mac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -336,6 +460,21 @@ func Test_omada_IncidentsAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.IncidentsAPI.ModifyNotification(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IncidentsAPIService ModifySetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IncidentsAPI.ModifySetting(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

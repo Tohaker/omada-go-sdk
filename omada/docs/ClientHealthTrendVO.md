@@ -5,13 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Average** | Pointer to **int32** | Fair health count | [optional] 
+**Calculating** | Pointer to **int32** | Calculating count | [optional] 
+**Disconnected** | Pointer to **int32** | Disconnected count | [optional] 
 **Good** | Pointer to **int32** | Good health count | [optional] 
 **NoData** | Pointer to **int32** | No data count | [optional] 
 **Poor** | Pointer to **int32** | Poor health count | [optional] 
 **Time** | Pointer to **int64** | Timestamp | [optional] 
 **Total** | Pointer to **int32** | Total client count | [optional] 
-**Wired** | Pointer to [**ClientHealthCategoryVO**](ClientHealthCategoryVO.md) |  | [optional] 
-**Wireless** | Pointer to [**ClientHealthCategoryVO**](ClientHealthCategoryVO.md) |  | [optional] 
+**Wired** | Pointer to [**ClientHealthCategoryVO**](ClientHealthCategoryVO.md) | Wired client health | [optional] 
+**Wireless** | Pointer to [**ClientHealthCategoryVO**](ClientHealthCategoryVO.md) | Wireless client health | [optional] 
 
 ## Methods
 
@@ -56,6 +58,56 @@ SetAverage sets Average field to given value.
 `func (o *ClientHealthTrendVO) HasAverage() bool`
 
 HasAverage returns a boolean if a field has been set.
+
+### GetCalculating
+
+`func (o *ClientHealthTrendVO) GetCalculating() int32`
+
+GetCalculating returns the Calculating field if non-nil, zero value otherwise.
+
+### GetCalculatingOk
+
+`func (o *ClientHealthTrendVO) GetCalculatingOk() (*int32, bool)`
+
+GetCalculatingOk returns a tuple with the Calculating field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculating
+
+`func (o *ClientHealthTrendVO) SetCalculating(v int32)`
+
+SetCalculating sets Calculating field to given value.
+
+### HasCalculating
+
+`func (o *ClientHealthTrendVO) HasCalculating() bool`
+
+HasCalculating returns a boolean if a field has been set.
+
+### GetDisconnected
+
+`func (o *ClientHealthTrendVO) GetDisconnected() int32`
+
+GetDisconnected returns the Disconnected field if non-nil, zero value otherwise.
+
+### GetDisconnectedOk
+
+`func (o *ClientHealthTrendVO) GetDisconnectedOk() (*int32, bool)`
+
+GetDisconnectedOk returns a tuple with the Disconnected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisconnected
+
+`func (o *ClientHealthTrendVO) SetDisconnected(v int32)`
+
+SetDisconnected sets Disconnected field to given value.
+
+### HasDisconnected
+
+`func (o *ClientHealthTrendVO) HasDisconnected() bool`
+
+HasDisconnected returns a boolean if a field has been set.
 
 ### GetGood
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **BridgeSsidPassword** | Pointer to **string** | Bridge SSID password. It should contain 8-63 printable ASCII characters. | [optional] 
 **HwSwitch** | Pointer to **int32** | Bridge DIP Switch config status. 0: disable, 1: enable. | [optional] 
 **ParingCode** | Pointer to **int32** | Bridge paring code. | [optional] 
-**TdmaConfig** | Pointer to [**ApBridgeTdmaSettingOpenApiVO**](ApBridgeTdmaSettingOpenApiVO.md) |  | [optional] 
+**TdmaConfig** | Pointer to [**ApBridgeTdmaSettingOpenApiVO**](ApBridgeTdmaSettingOpenApiVO.md) | Bridge TDMA config. | [optional] 
 
 ## Methods
 

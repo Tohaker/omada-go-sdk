@@ -1,17 +1,18 @@
 # AuthenticationAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddPortal**](AuthenticationAPI.md#addportal) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/portal | Add portal
 [**DeletePortal**](AuthenticationAPI.md#deleteportal) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/portal/{portalId} | Delete portal
 [**GetEapDot1xCandidates**](AuthenticationAPI.md#geteapdot1xcandidates) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dot1x/eap/candidates | Get site EAP 802.1x setting candidates
-[**GetEapDot1xSetting**](AuthenticationAPI.md#geteapdot1xsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dot1x/eap | Get site eap 802.1x setting
-[**GetGlobalPortalDomainSetting**](AuthenticationAPI.md#getglobalportaldomainsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portal/setting/domain | Get Portal Domain
-[**GetMacAuthSetting1**](AuthenticationAPI.md#getmacauthsetting1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth | Get site MAC-Based Authentication info
-[**GetMacAuthSsids1**](AuthenticationAPI.md#getmacauthssids1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth/ssids | Get ssids that support MAC auth
-[**GetPortalCandidates**](AuthenticationAPI.md#getportalcandidates) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/portal/candidates | Get portal SSIDs and networks
+[**GetEapDot1xSetting**](AuthenticationAPI.md#geteapdot1xsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dot1x/eap | Get site EAP 802.1x setting
+[**GetGlobalPortalDomainSetting**](AuthenticationAPI.md#getglobalportaldomainsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portal/setting/domain | Get portal domain
+[**GetMacAuthSetting1**](AuthenticationAPI.md#getmacauthsetting1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth | Get site MAC-Based authentication info
+[**GetMacAuthSsids1**](AuthenticationAPI.md#getmacauthssids1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth/ssids | Get SSIDs that support MAC auth
+[**GetOswSelectableInterfaces**](AuthenticationAPI.md#getoswselectableinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dot1x/selectable-interfaces/{switchMac} | Get selectable VLAN interfaces for site switch 802.1X settings
+[**GetPortalCandidates**](AuthenticationAPI.md#getportalcandidates) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/portal/candidates | Query portal SSIDs and networks
 [**GetPortalCustomization**](AuthenticationAPI.md#getportalcustomization) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portal/{portalId}/customization | Get portal customization
 [**GetPortalDetail**](AuthenticationAPI.md#getportaldetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portal/{portalId} | Get portal detail
 [**GetPortalList**](AuthenticationAPI.md#getportallist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portals | Get portal list in a site
@@ -20,7 +21,7 @@ Method | HTTP request | Description
 [**GetSwitchDot1xSetting**](AuthenticationAPI.md#getswitchdot1xsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dot1x | Get site switch 802.1x setting
 [**ModifyPortal**](AuthenticationAPI.md#modifyportal) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/portal/{portalId} | Modify portal
 [**UpdateEapDot1xSetting**](AuthenticationAPI.md#updateeapdot1xsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/dot1x/eap | Modify site EAP 802.1x setting
-[**UpdateMacAuthSetting1**](AuthenticationAPI.md#updatemacauthsetting1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth | Update site MAC-Based Authentication info
+[**UpdateMacAuthSetting1**](AuthenticationAPI.md#updatemacauthsetting1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/mac-auth | Update site MAC-Based authentication info
 [**UpdateSwitchDot1xSetting**](AuthenticationAPI.md#updateswitchdot1xsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/dot1x | Modify site switch 802.1x setting
 [**UploadPortalPage**](AuthenticationAPI.md#uploadportalpage) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/portal/page | Import portal page
 [**UploadPortalPic**](AuthenticationAPI.md#uploadportalpic) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/portal/pics | Upload portal picture
@@ -255,7 +256,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDot1xBasicInfoEapOpenApiVO GetEapDot1xSetting(ctx, omadacId, siteId).Execute()
 
-Get site eap 802.1x setting
+Get site EAP 802.1x setting
 
 
 
@@ -328,7 +329,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGlobalPortalDomainOpenApiVO GetGlobalPortalDomainSetting(ctx, omadacId, siteId).Execute()
 
-Get Portal Domain
+Get portal domain
 
 
 
@@ -401,7 +402,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseMacAuthOpenApiVO GetMacAuthSetting1(ctx, omadacId, siteId).Execute()
 
-Get site MAC-Based Authentication info
+Get site MAC-Based authentication info
 
 
 
@@ -474,7 +475,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListWlanSimpleOpenApiVO GetMacAuthSsids1(ctx, omadacId, siteId).Execute()
 
-Get ssids that support MAC auth
+Get SSIDs that support MAC auth
 
 
 
@@ -543,11 +544,89 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOswSelectableInterfaces
+
+> OperationResponseListVlanInterfaceVO GetOswSelectableInterfaces(ctx, omadacId, siteId, switchMac).VrfId(vrfId).Execute()
+
+Get selectable VLAN interfaces for site switch 802.1X settings
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	vrfId := "vrfId_example" // string | VRF ID (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.GetOswSelectableInterfaces(context.Background(), omadacId, siteId, switchMac).VrfId(vrfId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.GetOswSelectableInterfaces``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOswSelectableInterfaces`: OperationResponseListVlanInterfaceVO
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.GetOswSelectableInterfaces`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOswSelectableInterfacesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **vrfId** | **string** | VRF ID | 
+
+### Return type
+
+[**OperationResponseListVlanInterfaceVO**](OperationResponseListVlanInterfaceVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetPortalCandidates
 
 > OperationResponsePortalCandidatesResOpenApiVO GetPortalCandidates(ctx, omadacId, siteId).PortalCandidatesOpenApiVO(portalCandidatesOpenApiVO).Execute()
 
-Get portal SSIDs and networks
+Query portal SSIDs and networks
 
 
 
@@ -1219,7 +1298,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateMacAuthSetting1(ctx, omadacId, siteId).UpdateMacAuthOpenApiVO(updateMacAuthOpenApiVO).Execute()
 
-Update site MAC-Based Authentication info
+Update site MAC-Based authentication info
 
 
 

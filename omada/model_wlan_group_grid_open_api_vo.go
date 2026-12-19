@@ -19,14 +19,15 @@ var _ MappedNullable = &WlanGroupGridOpenApiVO{}
 
 // WlanGroupGridOpenApiVO struct for WlanGroupGridOpenApiVO
 type WlanGroupGridOpenApiVO struct {
+	// Paginated grid of WLAN groups.
 	GridWlanGroup *GridVOWlanGroupOpenApiVO `json:"gridWlanGroup,omitempty"`
-	// 2G radio max Ssid number in group
+	// 2G radio max SSID number in group
 	MaxSsids2G *int32 `json:"maxSsids2G,omitempty"`
-	// 5G radio max Ssid number in group
+	// 5G radio max SSID number in group
 	MaxSsids5G *int32 `json:"maxSsids5G,omitempty"`
-	// 6G radio max Ssid number in group
+	// 6G radio max SSID number in group
 	MaxSsids6G *int32 `json:"maxSsids6G,omitempty"`
-	// max Mlo Ssid number in group
+	// Max MLO SSID number in group
 	MaxSsidsMlo *int32 `json:"maxSsidsMlo,omitempty"`
 }
 

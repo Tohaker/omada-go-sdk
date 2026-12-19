@@ -8,8 +8,9 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Reboot Schedule ID. | [optional] 
 **Name** | **string** | Reboot Schedule name should contain 1 to 128 characters. | 
 **NextExecute** | Pointer to **int64** | Reboot Schedule next execution timestamp(ms). | [optional] 
+**OswStackIds** | Pointer to **[]string** | OSW Stack ID of the selected devices. | [optional] 
 **Status** | **bool** | Reboot Schedule status. | 
-**Time** | [**RebootScheduleTimeOpenApiVO**](RebootScheduleTimeOpenApiVO.md) |  | 
+**Time** | [**RebootScheduleTimeOpenApiVO**](RebootScheduleTimeOpenApiVO.md) | Execution time setting. | 
 
 ## Methods
 
@@ -119,6 +120,31 @@ SetNextExecute sets NextExecute field to given value.
 `func (o *RebootScheduleQueryOpenApiVO) HasNextExecute() bool`
 
 HasNextExecute returns a boolean if a field has been set.
+
+### GetOswStackIds
+
+`func (o *RebootScheduleQueryOpenApiVO) GetOswStackIds() []string`
+
+GetOswStackIds returns the OswStackIds field if non-nil, zero value otherwise.
+
+### GetOswStackIdsOk
+
+`func (o *RebootScheduleQueryOpenApiVO) GetOswStackIdsOk() (*[]string, bool)`
+
+GetOswStackIdsOk returns a tuple with the OswStackIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOswStackIds
+
+`func (o *RebootScheduleQueryOpenApiVO) SetOswStackIds(v []string)`
+
+SetOswStackIds sets OswStackIds field to given value.
+
+### HasOswStackIds
+
+`func (o *RebootScheduleQueryOpenApiVO) HasOswStackIds() bool`
+
+HasOswStackIds returns a boolean if a field has been set.
 
 ### GetStatus
 

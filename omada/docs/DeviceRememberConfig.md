@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Remember** | Pointer to **int32** | The remember configuration of the device, 0 means disable, 1 means enable, 2 means follow site. | [optional] 
+**Remember** | Pointer to **int32** | The remember configuration of the device, it should be a value as follows: 0 means disable, 1 means enable, 2 means follow site. | [optional] 
 
 ## Methods
 

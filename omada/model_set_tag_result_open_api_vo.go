@@ -17,8 +17,9 @@ import (
 // checks if the SetTagResultOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SetTagResultOpenApiVO{}
 
-// SetTagResultOpenApiVO batch set tag result
+// SetTagResultOpenApiVO struct for SetTagResultOpenApiVO
 type SetTagResultOpenApiVO struct {
+	// MAC address of the device whose tag is set.
 	Mac *string `json:"mac,omitempty"`
 	// 0: success, 1: failed
 	Status *int32 `json:"status,omitempty"`

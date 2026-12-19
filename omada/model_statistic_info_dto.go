@@ -19,7 +19,7 @@ import (
 // checks if the StatisticInfoDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StatisticInfoDTO{}
 
-// StatisticInfoDTO Content
+// StatisticInfoDTO struct for StatisticInfoDTO
 type StatisticInfoDTO struct {
 	// Octets received
 	OctetsRx *int64 `json:"octetsRx,omitempty"`

@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DefaultProfile** | Pointer to **bool** | Whether the digit map profile is the default one. | [optional] 
 **DigitMap** | Pointer to **string** | Digit map | [optional] 
+**Id** | Pointer to **string** | Digit map profile ID, unified primary ID | [optional] 
 **OmadacId** | Pointer to **string** | Omadac ID | [optional] 
-**ProfileId** | Pointer to **string** | Digit map profile ID | [optional] 
+**ProfileId** | Pointer to **string** | Digit map profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **ProfileName** | Pointer to **string** | Digit map profile name | [optional] 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 
@@ -79,6 +80,31 @@ SetDigitMap sets DigitMap field to given value.
 `func (o *DigitMapProfileInfo) HasDigitMap() bool`
 
 HasDigitMap returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *DigitMapProfileInfo) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *DigitMapProfileInfo) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *DigitMapProfileInfo) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *DigitMapProfileInfo) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetOmadacId
 

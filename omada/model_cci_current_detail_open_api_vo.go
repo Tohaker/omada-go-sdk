@@ -17,7 +17,7 @@ import (
 // checks if the CciCurrentDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CciCurrentDetailOpenApiVO{}
 
-// CciCurrentDetailOpenApiVO The current detail of CCI metrics displayed on the WIFI Dashboard page.
+// CciCurrentDetailOpenApiVO struct for CciCurrentDetailOpenApiVO
 type CciCurrentDetailOpenApiVO struct {
 	// The current detail of high CCI metrics displayed on the WIFI Dashboard page.
 	CurrentHighCciInfoList []ApDetailCciInfoOpenApiOpenApiVO `json:"currentHighCciInfoList,omitempty"`

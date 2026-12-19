@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeauthEn** | Pointer to **bool** | Wireless IPS deauthenticate config status; true:enable, false:disable. | [optional] 
 **DynamicEn** | Pointer to **bool** | Wireless IPS dynamic block list config status; true:enable, false:disable. | [optional] 
-**LockTime** | Pointer to **int32** | Wireless IPS device locking duration config status; It should be within the range of 300–36000; this field is required when parameter [dynamicEn] is true. | [optional] 
+**LockTime** | Pointer to **int32** | Wireless IPS device locking duration config status; It should be within the range of 300–36000 seconds. Returned when parameter [dynamicEn] is true. Unit: second. | [optional] 
 **Status** | Pointer to **bool** | Wireless IPS config status; true:enable, false:disable. | [optional] 
 
 ## Methods

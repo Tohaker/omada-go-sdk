@@ -27,7 +27,10 @@ type RFPlanningResult struct {
 	BeforeIndex *int32 `json:"beforeIndex,omitempty"`
 	// Type of failure. 0: Failure before deployment. 1: Failure after deployment.
 	FailType *int32 `json:"failType,omitempty"`
-	// Planning histroy ID.
+	// Planning histroy ID, unified primary ID
+	Id *string `json:"id,omitempty"`
+	// Planning histroy ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	PlanningHistroyId *string `json:"planningHistroyId,omitempty"`
 	// 0: Not in scanning status and a WLAN Optimization has been just successfully executed. 1: Not in scanning status and there's no WLAN Optimization result. 2: In RF planning status. 3: In RF planning canceling status.
 	Status int32 `json:"status"`
@@ -149,7 +152,40 @@ func (o *RFPlanningResult) SetFailType(v int32) {
 	o.FailType = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RFPlanningResult) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RFPlanningResult) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RFPlanningResult) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RFPlanningResult) SetId(v string) {
+	o.Id = &v
+}
+
 // GetPlanningHistroyId returns the PlanningHistroyId field value if set, zero value otherwise.
+// Deprecated
 func (o *RFPlanningResult) GetPlanningHistroyId() string {
 	if o == nil || IsNil(o.PlanningHistroyId) {
 		var ret string
@@ -160,6 +196,7 @@ func (o *RFPlanningResult) GetPlanningHistroyId() string {
 
 // GetPlanningHistroyIdOk returns a tuple with the PlanningHistroyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RFPlanningResult) GetPlanningHistroyIdOk() (*string, bool) {
 	if o == nil || IsNil(o.PlanningHistroyId) {
 		return nil, false
@@ -177,6 +214,7 @@ func (o *RFPlanningResult) HasPlanningHistroyId() bool {
 }
 
 // SetPlanningHistroyId gets a reference to the given string and assigns it to the PlanningHistroyId field.
+// Deprecated
 func (o *RFPlanningResult) SetPlanningHistroyId(v string) {
 	o.PlanningHistroyId = &v
 }
@@ -223,6 +261,9 @@ func (o RFPlanningResult) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FailType) {
 		toSerialize["failType"] = o.FailType
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.PlanningHistroyId) {
 		toSerialize["planningHistroyId"] = o.PlanningHistroyId

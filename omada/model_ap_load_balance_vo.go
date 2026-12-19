@@ -19,7 +19,9 @@ var _ MappedNullable = &ApLoadBalanceVO{}
 
 // ApLoadBalanceVO struct for ApLoadBalanceVO
 type ApLoadBalanceVO struct {
+	// Enable or disable load balancing.
 	LbEnable *bool `json:"lbEnable,omitempty"`
+	// Maximum number of associated clients, from 1 to 512.
 	MaxClients *int32 `json:"maxClients,omitempty"`
 }
 

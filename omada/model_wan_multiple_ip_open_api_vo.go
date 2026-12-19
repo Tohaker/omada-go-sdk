@@ -21,7 +21,9 @@ var _ MappedNullable = &WanMultipleIpOpenApiVO{}
 
 // WanMultipleIpOpenApiVO struct for WanMultipleIpOpenApiVO
 type WanMultipleIpOpenApiVO struct {
+	// Whether this alias IP is enabled
 	Enable bool `json:"enable"`
+	// Alias IP address
 	Ip string `json:"ip"`
 }
 

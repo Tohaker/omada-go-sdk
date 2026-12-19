@@ -19,15 +19,21 @@ var _ MappedNullable = &PortalDetailResOpenApiVO{}
 
 // PortalDetailResOpenApiVO struct for PortalDetailResOpenApiVO
 type PortalDetailResOpenApiVO struct {
+	// Portal auth timeout setting.Not null when auth type is [No Authentication, Simple Password, RADIUS Server].
 	AuthTimeout *AuthTimeOpenApiVO `json:"authTimeout,omitempty"`
 	// Auth Type, should be a value as follows: <br/>0：No Authentication; 1：Simple Password;<br/>2: External RADIUS Server; 4：External Portal Server;<br/>11：Hotspot; 15: Ldap; 16: Social Login.
 	AuthType *int32 `json:"authType,omitempty"`
 	// Portal enable status
 	Enable *bool `json:"enable,omitempty"`
+	// External Server Portal setting, required when [authType] is 4.
 	ExternalPortal *ExternalServerPortalSetting `json:"externalPortal,omitempty"`
+	// External RADIUS Portal setting, required when [authType] is 2.
 	ExternalRadius *ExternalRadiusSettingResOpenApiVO `json:"externalRadius,omitempty"`
+	// Google OAuth setting, required when [authType] is 16 and social auth [enabledTypes] contains 17.
 	Google *GoogleOAuthSettingOpenApiVO `json:"google,omitempty"`
+	// Hotspot enabled type setting, required when Parameter[authType] is 11.
 	Hotspot *HotspotSetting `json:"hotspot,omitempty"`
+	// Hotspot: RADIUS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 8.
 	HotspotRadius *HotspotRadiusSettingResOpenApiVO `json:"hotspotRadius,omitempty"`
 	// With this option enabled, unauthenticated clients will be redirected to the Portal page when they are trying to browse HTTPS websites.
 	HttpsRedirectEnable *bool `json:"httpsRedirectEnable,omitempty"`
@@ -39,16 +45,21 @@ type PortalDetailResOpenApiVO struct {
 	LandingUrl *string `json:"landingUrl,omitempty"`
 	// If Parameter [landingPage] is 2(Redirect to Promotional URL),this Parameter is requested, content is http or https.
 	LandingUrlScheme *string `json:"landingUrlScheme,omitempty"`
+	// LDAP Portal setting, required when [authType] is 15.
 	Ldap *LdapSetting `json:"ldap,omitempty"`
 	// Portal name, should contain 1 to 128 characters
 	Name *string `json:"name,omitempty"`
 	// Lan network ID list bound with this Portal. LAN Network can be created using 'Create LAN network' ('Create LAN network template') interface, and LAN Network ID can be obtained from 'Get LAN network list' ('Get LAN network template list') interface
 	NetworkList []string `json:"networkList,omitempty"`
+	// No Auth Portal setting, required when Parameter[authType] is 0.
 	NoAuth *NoAuthSetting `json:"noAuth,omitempty"`
 	// Portal form ID, required when [authType] is 11 and hotspot [enabledTypes] contains 12. Portal form can be created using 'Create a new authentication survey' interface, and Portal form ID can be obtained from 'Get authentication survey list' interface
 	PortalFormId *string `json:"portalFormId,omitempty"`
+	// Simple Password Portal setting, required when Parameter[authType] is 1.
 	SimplePassword *SimplePasswordSetting `json:"simplePassword,omitempty"`
+	// Hotspot: SMS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 6.
 	Sms *SmsSettingResOpenApiVO `json:"sms,omitempty"`
+	// Social login setting, required when Parameter[authType] is 16. Should be a value as follows:<br/>17：Google social login
 	SocialLogin *SocialLoginSettingOpenApiVO `json:"socialLogin,omitempty"`
 	// SSID ID list bound with this Portal. SSID can be created using 'Create new SSID' ('Create new SSID template') interface, and SSID ID can be obtained from 'Get SSID list' ('Get SSID template list') interface
 	SsidList []string `json:"ssidList,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the RetryEap type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RetryEap{}
 
-// RetryEap AP list of retransmission packet rates tab, in descending order of average
+// RetryEap struct for RetryEap
 type RetryEap struct {
 	// AP MAC
 	ApMac *string `json:"apMac,omitempty"`

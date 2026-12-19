@@ -19,9 +19,13 @@ var _ MappedNullable = &AuthedClientNumVO{}
 
 // AuthedClientNumVO struct for AuthedClientNumVO
 type AuthedClientNumVO struct {
+	// End time of the interval as a UNIX timestamp. unit: millisecond
 	EndTime *int64 `json:"endTime,omitempty"`
+	// Number of existing or continuously authenticated clients during the interval.
 	ExistingNum *int32 `json:"existingNum,omitempty"`
+	// Number of newly authenticated clients during the interval.
 	NewNum *int32 `json:"newNum,omitempty"`
+	// Start time of the interval as a UNIX timestamp. unit: millisecond
 	StartTime *int64 `json:"startTime,omitempty"`
 }
 

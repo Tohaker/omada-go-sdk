@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]EventLogOpenApiVO**](EventLogOpenApiVO.md) |  | [optional] 
-**EventLogStat** | Pointer to [**EventLogStatOpenApiVO**](EventLogStatOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]EventLogOpenApiVO**](EventLogOpenApiVO.md) | Items on the current page. | [optional] 
+**EventLogStat** | Pointer to [**EventLogStatOpenApiVO**](EventLogStatOpenApiVO.md) | Event log statistic. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Clients2gNum** | Pointer to **int32** | Total number of wireless clients in the 2G band. | [optional] 
 **Clients5gNum** | Pointer to **int32** | Total number of wireless clients in the 5G band. | [optional] 
 **Clients6gNum** | Pointer to **int32** | Total number of wireless clients in the 6G band. | [optional] 
-**ClientsSsidDistribution** | Pointer to [**SsidDistribution**](SsidDistribution.md) |  | [optional] 
+**ClientsSsidDistribution** | Pointer to [**SsidDistribution**](SsidDistribution.md) | Distribution of the number of clients on SSID. | [optional] 
 **TotalClientsNum** | Pointer to **int32** | Total number of all clients. | [optional] 
 **WiredClientsNum** | Pointer to **int32** | Total number of all wired clients. | [optional] 
 **WirelessClientsNum** | Pointer to **int32** | Total number of all wireless clients. | [optional] 

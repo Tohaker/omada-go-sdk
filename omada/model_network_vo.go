@@ -17,9 +17,12 @@ import (
 // checks if the NetworkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NetworkVO{}
 
-// NetworkVO The collection of snooping network ids related to this multicast snooping config.
+// NetworkVO struct for NetworkVO
 type NetworkVO struct {
 	// The id for the network.
+	Id *string `json:"id,omitempty"`
+	// kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	NetworkId *string `json:"networkId,omitempty"`
 	// The name of the network.
 	NetworkName *string `json:"networkName,omitempty"`
@@ -46,7 +49,40 @@ func NewNetworkVOWithDefaults() *NetworkVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *NetworkVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *NetworkVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *NetworkVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetNetworkId returns the NetworkId field value if set, zero value otherwise.
+// Deprecated
 func (o *NetworkVO) GetNetworkId() string {
 	if o == nil || IsNil(o.NetworkId) {
 		var ret string
@@ -57,6 +93,7 @@ func (o *NetworkVO) GetNetworkId() string {
 
 // GetNetworkIdOk returns a tuple with the NetworkId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *NetworkVO) GetNetworkIdOk() (*string, bool) {
 	if o == nil || IsNil(o.NetworkId) {
 		return nil, false
@@ -74,6 +111,7 @@ func (o *NetworkVO) HasNetworkId() bool {
 }
 
 // SetNetworkId gets a reference to the given string and assigns it to the NetworkId field.
+// Deprecated
 func (o *NetworkVO) SetNetworkId(v string) {
 	o.NetworkId = &v
 }
@@ -184,6 +222,9 @@ func (o NetworkVO) MarshalJSON() ([]byte, error) {
 
 func (o NetworkVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.NetworkId) {
 		toSerialize["networkId"] = o.NetworkId
 	}

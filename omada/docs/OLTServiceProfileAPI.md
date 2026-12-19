@@ -1,10 +1,12 @@
 # OLTServiceProfileAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddServiceProfile**](OLTServiceProfileAPI.md#addserviceprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/add | Create new service profile
+[**BatchDeleteServiceProfiles**](OLTServiceProfileAPI.md#batchdeleteserviceprofiles) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/batch-delete | Batch delete existing service profiles
+[**CreateServiceProfile**](OLTServiceProfileAPI.md#createserviceprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles | Create new service profile
 [**DeleteServiceProfile**](OLTServiceProfileAPI.md#deleteserviceprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/delete | Delete an existing service profile
 [**EditServiceProfile**](OLTServiceProfileAPI.md#editserviceprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/edit | Modify an existing service profile
 [**GetServiceProfileList**](OLTServiceProfileAPI.md#getserviceprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/profiles/list | Get service profile list
@@ -90,11 +92,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteServiceProfile
+## BatchDeleteServiceProfiles
 
-> OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO DeleteServiceProfile(ctx, omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
+> OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO BatchDeleteServiceProfiles(ctx, omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
 
-Delete an existing service profile
+Batch delete existing service profiles
 
 
 
@@ -118,6 +120,162 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTServiceProfileAPI.BatchDeleteServiceProfiles(context.Background(), omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTServiceProfileAPI.BatchDeleteServiceProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteServiceProfiles`: OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTServiceProfileAPI.BatchDeleteServiceProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteServiceProfilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **intIdListRequest** | [**IntIdListRequest**](IntIdListRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO**](OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateServiceProfile
+
+> OperationResponseDeviceResponseBodyServiceProfileDTO CreateServiceProfile(ctx, omadacId, siteId, deviceMac).ServiceProfileDTO(serviceProfileDTO).Execute()
+
+Create new service profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	serviceProfileDTO := *openapiclient.NewServiceProfileDTO(int32(123), "MacLearning_example", "MulticastForward_example", "MulticastMode_example", "NativeVlan_example", int32(123), int32(123)) // ServiceProfileDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTServiceProfileAPI.CreateServiceProfile(context.Background(), omadacId, siteId, deviceMac).ServiceProfileDTO(serviceProfileDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTServiceProfileAPI.CreateServiceProfile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateServiceProfile`: OperationResponseDeviceResponseBodyServiceProfileDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTServiceProfileAPI.CreateServiceProfile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateServiceProfileRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **serviceProfileDTO** | [**ServiceProfileDTO**](ServiceProfileDTO.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyServiceProfileDTO**](OperationResponseDeviceResponseBodyServiceProfileDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteServiceProfile
+
+> OperationResponseDeviceResponseBodyServiceProfileDeleteResultDTO DeleteServiceProfile(ctx, omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
+
+Delete an existing service profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | 
+	siteId := "siteId_example" // string | 
+	deviceMac := "deviceMac_example" // string | 
+	intIdListRequest := *openapiclient.NewIntIdListRequest([]int32{int32(123)}) // IntIdListRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
 	resp, r, err := apiClient.OLTServiceProfileAPI.DeleteServiceProfile(context.Background(), omadacId, siteId, deviceMac).IntIdListRequest(intIdListRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServiceProfileAPI.DeleteServiceProfile``: %v\n", err)
@@ -134,9 +292,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**omadacId** | **string** |  | 
+**siteId** | **string** |  | 
+**deviceMac** | **string** |  | 
 
 ### Other Parameters
 
@@ -248,7 +406,7 @@ Name | Type | Description  | Notes
 
 ## GetServiceProfileList
 
-> OperationResponseListServiceProfileVO GetServiceProfileList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListServiceProfileVO GetServiceProfileList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get service profile list
 
@@ -270,11 +428,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewServiceProfileListQueryDTO() // ServiceProfileListQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServiceProfileAPI.GetServiceProfileList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServiceProfileAPI.GetServiceProfileList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServiceProfileAPI.GetServiceProfileList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -304,7 +461,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**ServiceProfileListQueryDTO**](ServiceProfileListQueryDTO.md) |  | 
 
 ### Return type
 
@@ -326,7 +482,7 @@ Name | Type | Description  | Notes
 
 ## GetServiceProfilePage
 
-> OperationResponsePageResponseServiceProfileVO GetServiceProfilePage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseServiceProfileVO GetServiceProfilePage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get service profile page
 
@@ -348,11 +504,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewServiceProfilePageQueryDTO() // ServiceProfilePageQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTServiceProfileAPI.GetServiceProfilePage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTServiceProfileAPI.GetServiceProfilePage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTServiceProfileAPI.GetServiceProfilePage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -382,7 +537,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**ServiceProfilePageQueryDTO**](ServiceProfilePageQueryDTO.md) |  | 
 
 ### Return type
 

@@ -23,7 +23,9 @@ type ApplicationGridVOApplicationStatTraffic struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []ApplicationStatTraffic `json:"data,omitempty"`
+	// Application statistics.
 	Stat *ApplicationStatVO `json:"stat,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

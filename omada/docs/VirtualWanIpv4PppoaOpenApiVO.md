@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Connect** | Pointer to **string** |  | [optional] 
+**Connect** | Pointer to **string** | PPPoA connection configuration. | [optional] 
 **Dns1** | Pointer to **string** | Primary DNS server. | [optional] 
 **Dns2** | Pointer to **string** | Secondary DNS server. | [optional] 
 **EndTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Mtu** | **int32** | Parameter [mtu] should be a value between 576 and 1492. | 
 **Netmask** | Pointer to **string** | Subnet mask. | [optional] 
 **Password** | **string** | Password. Parameter [password] should contain 1 to 255 ASCII characters. | 
-**RedialInterval** | **int32** | It is required when [linkType] is 0. Unit: Second. | 
+**RedialInterval** | **int32** | It is required when [linkType] is 0. Unit: second. | 
 **Service** | Pointer to **string** | Parameter [service] should be 1 ~ 128 visible ASCII characters. | [optional] 
 **StartTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
 **UserName** | **string** | Username. Parameter [userName] should contain 1 to 255 ASCII characters. | 

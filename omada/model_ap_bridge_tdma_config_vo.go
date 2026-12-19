@@ -19,7 +19,7 @@ import (
 // checks if the ApBridgeTdmaConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApBridgeTdmaConfigVO{}
 
-// ApBridgeTdmaConfigVO Bridge TDMA config.
+// ApBridgeTdmaConfigVO struct for ApBridgeTdmaConfigVO
 type ApBridgeTdmaConfigVO struct {
 	// Bridge TDMA Client config.
 	Clients []BridgeClientApConfigVO `json:"clients,omitempty"`

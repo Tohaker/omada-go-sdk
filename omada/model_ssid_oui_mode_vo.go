@@ -19,7 +19,9 @@ var _ MappedNullable = &SsidOuiModeVO{}
 
 // SsidOuiModeVO struct for SsidOuiModeVO
 type SsidOuiModeVO struct {
+	// The ID of the SSID.
 	SsidId *string `json:"ssidId,omitempty"`
+	// The name of the SSID.
 	SsidName *string `json:"ssidName,omitempty"`
 }
 

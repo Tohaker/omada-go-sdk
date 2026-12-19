@@ -19,7 +19,10 @@ var _ MappedNullable = &CreateRoleResultVO{}
 
 // CreateRoleResultVO struct for CreateRoleResultVO
 type CreateRoleResultVO struct {
-	// Role ID
+	// The unique identifier of the created role.
+	Id *string `json:"id,omitempty"`
+	// Role ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	RoleId *string `json:"roleId,omitempty"`
 }
 
@@ -40,7 +43,40 @@ func NewCreateRoleResultVOWithDefaults() *CreateRoleResultVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CreateRoleResultVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateRoleResultVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CreateRoleResultVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CreateRoleResultVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetRoleId returns the RoleId field value if set, zero value otherwise.
+// Deprecated
 func (o *CreateRoleResultVO) GetRoleId() string {
 	if o == nil || IsNil(o.RoleId) {
 		var ret string
@@ -51,6 +87,7 @@ func (o *CreateRoleResultVO) GetRoleId() string {
 
 // GetRoleIdOk returns a tuple with the RoleId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CreateRoleResultVO) GetRoleIdOk() (*string, bool) {
 	if o == nil || IsNil(o.RoleId) {
 		return nil, false
@@ -68,6 +105,7 @@ func (o *CreateRoleResultVO) HasRoleId() bool {
 }
 
 // SetRoleId gets a reference to the given string and assigns it to the RoleId field.
+// Deprecated
 func (o *CreateRoleResultVO) SetRoleId(v string) {
 	o.RoleId = &v
 }
@@ -82,6 +120,9 @@ func (o CreateRoleResultVO) MarshalJSON() ([]byte, error) {
 
 func (o CreateRoleResultVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.RoleId) {
 		toSerialize["roleId"] = o.RoleId
 	}

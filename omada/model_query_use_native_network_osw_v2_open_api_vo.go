@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the QueryUseNativeNetworkOswV2OpenApiVO type satisfies the MappedNullable interface at compile time
@@ -23,24 +21,24 @@ var _ MappedNullable = &QueryUseNativeNetworkOswV2OpenApiVO{}
 type QueryUseNativeNetworkOswV2OpenApiVO struct {
 	// List of VLAN and Interface network IDs. The valid network IDs can be obtained from \"Get LAN network list\".
 	Ids []string `json:"ids,omitempty"`
-	// Start from 1.
-	Page int32 `json:"page"`
-	// It should be within the range of 1–1000.
-	PageSize int32 `json:"pageSize"`
+	// Start from 1. Defaults to 1.
+	Page *int32 `json:"page,omitempty"`
+	// It should be within the range of 1–1000. Defaults to 20.
+	PageSize *int32 `json:"pageSize,omitempty"`
 	// selectType should be a value as follows: all: select all; include: include ids; exclude: exclude ids.
 	SelectType *string `json:"selectType,omitempty"`
 }
-
-type _QueryUseNativeNetworkOswV2OpenApiVO QueryUseNativeNetworkOswV2OpenApiVO
 
 // NewQueryUseNativeNetworkOswV2OpenApiVO instantiates a new QueryUseNativeNetworkOswV2OpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQueryUseNativeNetworkOswV2OpenApiVO(page int32, pageSize int32) *QueryUseNativeNetworkOswV2OpenApiVO {
+func NewQueryUseNativeNetworkOswV2OpenApiVO() *QueryUseNativeNetworkOswV2OpenApiVO {
 	this := QueryUseNativeNetworkOswV2OpenApiVO{}
-	this.Page = page
-	this.PageSize = pageSize
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -49,6 +47,10 @@ func NewQueryUseNativeNetworkOswV2OpenApiVO(page int32, pageSize int32) *QueryUs
 // but it doesn't guarantee that properties required by API are set
 func NewQueryUseNativeNetworkOswV2OpenApiVOWithDefaults() *QueryUseNativeNetworkOswV2OpenApiVO {
 	this := QueryUseNativeNetworkOswV2OpenApiVO{}
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -84,52 +86,68 @@ func (o *QueryUseNativeNetworkOswV2OpenApiVO) SetIds(v []string) {
 	o.Ids = v
 }
 
-// GetPage returns the Page field value
+// GetPage returns the Page field value if set, zero value otherwise.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) GetPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		var ret int32
 		return ret
 	}
-
-	return o.Page
+	return *o.Page
 }
 
-// GetPageOk returns a tuple with the Page field value
+// GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) GetPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
-	return &o.Page, true
+	return o.Page, true
 }
 
-// SetPage sets field value
+// HasPage returns a boolean if a field has been set.
+func (o *QueryUseNativeNetworkOswV2OpenApiVO) HasPage() bool {
+	if o != nil && !IsNil(o.Page) {
+		return true
+	}
+
+	return false
+}
+
+// SetPage gets a reference to the given int32 and assigns it to the Page field.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) SetPage(v int32) {
-	o.Page = v
+	o.Page = &v
 }
 
-// GetPageSize returns the PageSize field value
+// GetPageSize returns the PageSize field value if set, zero value otherwise.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) GetPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.PageSize
+	return *o.PageSize
 }
 
-// GetPageSizeOk returns a tuple with the PageSize field value
+// GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) GetPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
-	return &o.PageSize, true
+	return o.PageSize, true
 }
 
-// SetPageSize sets field value
+// HasPageSize returns a boolean if a field has been set.
+func (o *QueryUseNativeNetworkOswV2OpenApiVO) HasPageSize() bool {
+	if o != nil && !IsNil(o.PageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
 func (o *QueryUseNativeNetworkOswV2OpenApiVO) SetPageSize(v int32) {
-	o.PageSize = v
+	o.PageSize = &v
 }
 
 // GetSelectType returns the SelectType field value if set, zero value otherwise.
@@ -177,50 +195,16 @@ func (o QueryUseNativeNetworkOswV2OpenApiVO) ToMap() (map[string]interface{}, er
 	if !IsNil(o.Ids) {
 		toSerialize["ids"] = o.Ids
 	}
-	toSerialize["page"] = o.Page
-	toSerialize["pageSize"] = o.PageSize
+	if !IsNil(o.Page) {
+		toSerialize["page"] = o.Page
+	}
+	if !IsNil(o.PageSize) {
+		toSerialize["pageSize"] = o.PageSize
+	}
 	if !IsNil(o.SelectType) {
 		toSerialize["selectType"] = o.SelectType
 	}
 	return toSerialize, nil
-}
-
-func (o *QueryUseNativeNetworkOswV2OpenApiVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"page",
-		"pageSize",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varQueryUseNativeNetworkOswV2OpenApiVO := _QueryUseNativeNetworkOswV2OpenApiVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varQueryUseNativeNetworkOswV2OpenApiVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = QueryUseNativeNetworkOswV2OpenApiVO(varQueryUseNativeNetworkOswV2OpenApiVO)
-
-	return err
 }
 
 type NullableQueryUseNativeNetworkOswV2OpenApiVO struct {

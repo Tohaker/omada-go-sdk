@@ -25,6 +25,8 @@ type RadiusUserOpenApiVO struct {
 	DownLimit *int64 `json:"downLimit,omitempty"`
 	// Build-in RADIUS profile user downlink rate limit, unit: Kbps
 	DownRateLimit *int64 `json:"downRateLimit,omitempty"`
+	// Build-in RADIUS profile user ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Build-in RADIUS profile user password, when parameter [type] is 1, [password] is the MAC address
 	Password *string `json:"password,omitempty"`
 	// Session timeout
@@ -35,7 +37,8 @@ type RadiusUserOpenApiVO struct {
 	UpLimit *int64 `json:"upLimit,omitempty"`
 	// Build-in RADIUS profile user uplink rate limit, unit: Kbps
 	UpRateLimit *int64 `json:"upRateLimit,omitempty"`
-	// Build-in RADIUS profile user ID
+	// Build-in RADIUS profile user ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	UserId *string `json:"userId,omitempty"`
 	// Build-in RADIUS profile user name, when parameter [type] is 1, [username] is the MAC address
 	Username *string `json:"username,omitempty"`
@@ -154,6 +157,38 @@ func (o *RadiusUserOpenApiVO) HasDownRateLimit() bool {
 // SetDownRateLimit gets a reference to the given int64 and assigns it to the DownRateLimit field.
 func (o *RadiusUserOpenApiVO) SetDownRateLimit(v int64) {
 	o.DownRateLimit = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RadiusUserOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RadiusUserOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RadiusUserOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RadiusUserOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise.
@@ -317,6 +352,7 @@ func (o *RadiusUserOpenApiVO) SetUpRateLimit(v int64) {
 }
 
 // GetUserId returns the UserId field value if set, zero value otherwise.
+// Deprecated
 func (o *RadiusUserOpenApiVO) GetUserId() string {
 	if o == nil || IsNil(o.UserId) {
 		var ret string
@@ -327,6 +363,7 @@ func (o *RadiusUserOpenApiVO) GetUserId() string {
 
 // GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RadiusUserOpenApiVO) GetUserIdOk() (*string, bool) {
 	if o == nil || IsNil(o.UserId) {
 		return nil, false
@@ -344,6 +381,7 @@ func (o *RadiusUserOpenApiVO) HasUserId() bool {
 }
 
 // SetUserId gets a reference to the given string and assigns it to the UserId field.
+// Deprecated
 func (o *RadiusUserOpenApiVO) SetUserId(v string) {
 	o.UserId = &v
 }
@@ -430,6 +468,9 @@ func (o RadiusUserOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DownRateLimit) {
 		toSerialize["downRateLimit"] = o.DownRateLimit
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password

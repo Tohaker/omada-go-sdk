@@ -19,10 +19,15 @@ var _ MappedNullable = &OsgConfigRadiosopenApiVO{}
 
 // OsgConfigRadiosopenApiVO struct for OsgConfigRadiosopenApiVO
 type OsgConfigRadiosopenApiVO struct {
+	// Radio setting of 2.4 GHz.
 	RadioSetting2g *ApRadioSettingopenApiVO `json:"radioSetting2g,omitempty"`
+	// Radio setting of 5 GHz.
 	RadioSetting5g *ApRadioSettingopenApiVO `json:"radioSetting5g,omitempty"`
+	// Radio setting of 5 GHz-1.
 	RadioSetting5g1 *ApRadioSettingopenApiVO `json:"radioSetting5g1,omitempty"`
+	// Radio setting of 5 GHz-2.
 	RadioSetting5g2 *ApRadioSettingopenApiVO `json:"radioSetting5g2,omitempty"`
+	// Radio setting of 6 GHz.
 	RadioSetting6g *ApRadioSettingopenApiVO `json:"radioSetting6g,omitempty"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the AutoSelectDeviceForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AutoSelectDeviceForVlanVO{}
 
-// AutoSelectDeviceForVlanVO Auto select device list.
+// AutoSelectDeviceForVlanVO struct for AutoSelectDeviceForVlanVO
 type AutoSelectDeviceForVlanVO struct {
 	// It should be a value as follows: 1: need confirm when deleting gateway
 	ConfirmType *int32 `json:"confirmType,omitempty"`

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Leasetime** | **int32** | Lease time should be within the range of 2–2880 | 
 **Netmask** | Pointer to **string** | Parameter [netmask] should be within the range of 1-31 | [optional] 
 **Option138** | Pointer to **string** | option138 ip, like 192.168.0.1 | [optional] 
-**Options** | Pointer to [**[]CustomDHCPOptions**](CustomDHCPOptions.md) | Custom DHCP options. | [optional] 
+**Options** | Pointer to [**[]DhcpOptionVO**](DhcpOptionVO.md) | Custom DHCP options. | [optional] 
 **PriDns** | **string** | Primary DNS, like 192.0.0.1 | 
 **Range** | Pointer to [**[]OswDhcpServerRangeVO**](OswDhcpServerRangeVO.md) | The list of DHCP Range | [optional] 
 **SndDns** | Pointer to **string** | Second DNS, like 8.8.8.8 | [optional] 
@@ -182,20 +182,20 @@ HasOption138 returns a boolean if a field has been set.
 
 ### GetOptions
 
-`func (o *OswDhcpServerVO) GetOptions() []CustomDHCPOptions`
+`func (o *OswDhcpServerVO) GetOptions() []DhcpOptionVO`
 
 GetOptions returns the Options field if non-nil, zero value otherwise.
 
 ### GetOptionsOk
 
-`func (o *OswDhcpServerVO) GetOptionsOk() (*[]CustomDHCPOptions, bool)`
+`func (o *OswDhcpServerVO) GetOptionsOk() (*[]DhcpOptionVO, bool)`
 
 GetOptionsOk returns a tuple with the Options field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOptions
 
-`func (o *OswDhcpServerVO) SetOptions(v []CustomDHCPOptions)`
+`func (o *OswDhcpServerVO) SetOptions(v []DhcpOptionVO)`
 
 SetOptions sets Options field to given value.
 

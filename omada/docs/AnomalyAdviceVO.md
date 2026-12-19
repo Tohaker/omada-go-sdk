@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ContentParams** | Pointer to **map[string]string** | Content parameter map for rendering the advice content template. | [optional] 
+**ContentParams** | Pointer to **map[string]string** | Content parameters for rendering the advice content template. The map key is the parameter name, and the map value is the parameter value. | [optional] 
 **Devices** | Pointer to [**map[string]DeviceObjectDTO**](DeviceObjectDTO.md) | Device objects map used by this advice. Key is MAC address, value is device info. | [optional] 
 **Helpful** | Pointer to **int32** | Whether the advice is helpful. 0: Not set, 1: Helpful, 2: Not helpful. | [optional] 
 

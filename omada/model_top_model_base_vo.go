@@ -31,6 +31,7 @@ type TopModelBaseVO struct {
 	Mac *string `json:"mac,omitempty"`
 	// Device model
 	Model *string `json:"model,omitempty"`
+	// Device model type
 	ModelType *string `json:"modelType,omitempty"`
 	// Device model version
 	ModelVersion *string `json:"modelVersion,omitempty"`

@@ -22,20 +22,6 @@ func Test_omada_CloudUserAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test CloudUserAPIService BindMspOwner", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.CloudUserAPI.BindMspOwner(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test CloudUserAPIService BindOwner", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -43,20 +29,6 @@ func Test_omada_CloudUserAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.CloudUserAPI.BindOwner(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CloudUserAPIService CloudOwnerUnbindMspOwner", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.CloudUserAPI.CloudOwnerUnbindMspOwner(context.Background(), mspId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -106,13 +78,13 @@ func Test_omada_CloudUserAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test CloudUserAPIService GetMspCloudAccessStatus", func(t *testing.T) {
+	t.Run("Test CloudUserAPIService GetCloudUserInfoV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
+		var omadacId string
 
-		resp, httpRes, err := apiClient.CloudUserAPI.GetMspCloudAccessStatus(context.Background(), mspId).Execute()
+		resp, httpRes, err := apiClient.CloudUserAPI.GetCloudUserInfoV2(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -127,20 +99,6 @@ func Test_omada_CloudUserAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.CloudUserAPI.GetRemoteBindingStatus(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CloudUserAPIService UnbindMspOwner", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.CloudUserAPI.UnbindMspOwner(context.Background(), mspId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

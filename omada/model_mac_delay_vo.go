@@ -17,9 +17,9 @@ import (
 // checks if the MacDelayVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MacDelayVO{}
 
-// MacDelayVO Mac Delay
+// MacDelayVO struct for MacDelayVO
 type MacDelayVO struct {
-	// DelayTime should be within the range of 0–60
+	// DelayTime should be within the range of 0–60. Unit: second.
 	DelayTime *int32 `json:"delayTime,omitempty"`
 	// Enable
 	Enable *bool `json:"enable,omitempty"`

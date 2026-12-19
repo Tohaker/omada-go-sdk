@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PvId** | Pointer to **int32** |  | [optional] 
-**PvName** | Pointer to **string** |  | [optional] 
-**QosTagEnable** | Pointer to **bool** |  | [optional] 
+**PvId** | Pointer to **int32** | VLAN identifier. | [optional] 
+**PvName** | Pointer to **string** | VLAN name. | [optional] 
+**QosTagEnable** | Pointer to **bool** | QoS tag enabled status. | [optional] 
 
 ## Methods
 

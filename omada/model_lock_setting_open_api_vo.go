@@ -19,13 +19,13 @@ import (
 // checks if the LockSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LockSettingOpenApiVO{}
 
-// LockSettingOpenApiVO IP lock config. It is required when parameter [status] is true.
+// LockSettingOpenApiVO struct for LockSettingOpenApiVO
 type LockSettingOpenApiVO struct {
-	// Lock duration should be within the range of 1–1080(min).
+	// Lock duration should be within the range of 1–1080. Unit: minute.
 	Duration *int32 `json:"duration,omitempty"`
-	// Status of the SSL VPN server name lock or IP lock.
+	// Status of the SSL VPN server name lock or IP lock. true: enabled; false: disabled. Required.
 	Status bool `json:"status"`
-	// The number of login failures that trigger the lock. It is required when parameter [status] is true, and it should be within the range of 1–10
+	// The number of login failures that trigger the lock. It is required when parameter [status] is true, and it should be within the range of 1–10.
 	Times *int32 `json:"times,omitempty"`
 }
 

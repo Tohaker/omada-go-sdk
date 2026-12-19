@@ -86,23 +86,6 @@ func Test_omada_GatewayAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test GatewayAPIService ChangeOduModeForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var gatewayMac string
-
-		resp, httpRes, err := apiClient.GatewayAPI.ChangeOduModeForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test GatewayAPIService ChangePinSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -183,6 +166,55 @@ func Test_omada_GatewayAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test GatewayAPIService GetGatewayOverview", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.GatewayAPI.GetGatewayOverview(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GatewayAPIService GetGatewayPortDetails", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.GatewayAPI.GetGatewayPortDetails(context.Background(), omadacId, siteId, gatewayMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GatewayAPIService GetGatewayPortVlan1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+		var networkId string
+		var vlan int32
+
+		resp, httpRes, err := apiClient.GatewayAPI.GetGatewayPortVlan1(context.Background(), omadacId, siteId, gatewayMac, networkId, vlan).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test GatewayAPIService GetGeneralConfig1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -192,6 +224,22 @@ func Test_omada_GatewayAPIService(t *testing.T) {
 		var gatewayMac string
 
 		resp, httpRes, err := apiClient.GatewayAPI.GetGeneralConfig1(context.Background(), omadacId, siteId, gatewayMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GatewayAPIService GetGridArpTable", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.GatewayAPI.GetGridArpTable(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -501,40 +549,6 @@ func Test_omada_GatewayAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test GatewayAPIService ModifyOsgConfigForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var gatewayMac string
-
-		resp, httpRes, err := apiClient.GatewayAPI.ModifyOsgConfigForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test GatewayAPIService ModifyOsgConfigGeneralForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var gatewayMac string
-
-		resp, httpRes, err := apiClient.GatewayAPI.ModifyOsgConfigGeneralForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test GatewayAPIService ModifyPortConfig1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -617,15 +631,15 @@ func Test_omada_GatewayAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test GatewayAPIService MspMoveToCustomer2", func(t *testing.T) {
+	t.Run("Test GatewayAPIService ReEnablePorts", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
-		var customerId string
+		var omadacId string
 		var siteId string
+		var gatewayMac string
 
-		resp, httpRes, err := apiClient.GatewayAPI.MspMoveToCustomer2(context.Background(), mspId, customerId, siteId).Execute()
+		resp, httpRes, err := apiClient.GatewayAPI.ReEnablePorts(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

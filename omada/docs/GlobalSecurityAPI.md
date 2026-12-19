@@ -1,20 +1,23 @@
 # GlobalSecurityAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddBlockedCountry**](GlobalSecurityAPI.md#addblockedcountry) | **Post** /openapi/v1/{omadacId}/security/blocked-country/add | Add Blocked Country
+[**BatchDeleteGlobalThreatList**](GlobalSecurityAPI.md#batchdeleteglobalthreatlist) | **Post** /openapi/v1/{omadacId}/ips/threat/batch-delete | Batch delete global threat list
+[**CreateBatchAdd**](GlobalSecurityAPI.md#createbatchadd) | **Post** /openapi/v1/{omadacId}/security/blocked-country/batch-add | Add blocked Country
 [**DelBlockedCountry**](GlobalSecurityAPI.md#delblockedcountry) | **Delete** /openapi/v1/{omadacId}/security/blocked-country | Delete blocked countries.
-[**DeleteGlobalThreatList**](GlobalSecurityAPI.md#deleteglobalthreatlist) | **Post** /openapi/v1/{omadacId}/ips/threat | Delete Global Threat List
-[**GetBlockedCountries**](GlobalSecurityAPI.md#getblockedcountries) | **Post** /openapi/v1/{omadacId}/security/blocked-country | Get Blocked Countries
-[**GetCountryThreats**](GlobalSecurityAPI.md#getcountrythreats) | **Post** /openapi/v1/{omadacId}/security/threat-map/threats | Get Country Threats
-[**GetGlobalCategory**](GlobalSecurityAPI.md#getglobalcategory) | **Post** /openapi/v1/{omadacId}/security/threat-map/threat-count | Get Global Category
-[**GetGlobalThreatList**](GlobalSecurityAPI.md#getglobalthreatlist) | **Get** /openapi/v1/{omadacId}/security/threat-management | Get Global Threat List
-[**GetGlobalThreatMap**](GlobalSecurityAPI.md#getglobalthreatmap) | **Post** /openapi/v1/{omadacId}/security/threat-map | Get Global Threat Map
-[**GetGlobalTopThreatList**](GlobalSecurityAPI.md#getglobaltopthreatlist) | **Get** /openapi/v1/{omadacId}/security/threat-management/top | Get Global Top Threat List
-[**GetThreatCount**](GlobalSecurityAPI.md#getthreatcount) | **Get** /openapi/v1/{omadacId}/security/threat-management/severity | Get Threat Count
-[**OperateGlobalThreats**](GlobalSecurityAPI.md#operateglobalthreats) | **Post** /openapi/v1/{omadacId}/ips/threat/ops | Operate Global Threats
+[**DeleteBlockedCountries**](GlobalSecurityAPI.md#deleteblockedcountries) | **Post** /openapi/v1/{omadacId}/security/blocked-country/batch-delete | Batch delete existing blocked countries
+[**DeleteGlobalThreatList**](GlobalSecurityAPI.md#deleteglobalthreatlist) | **Post** /openapi/v1/{omadacId}/ips/threat | Delete global threat list
+[**GetBlockedCountries**](GlobalSecurityAPI.md#getblockedcountries) | **Post** /openapi/v1/{omadacId}/security/blocked-country | Query blocked countries
+[**GetCountryThreats**](GlobalSecurityAPI.md#getcountrythreats) | **Post** /openapi/v1/{omadacId}/security/threat-map/threats | Query Country Threats
+[**GetGlobalCategory**](GlobalSecurityAPI.md#getglobalcategory) | **Post** /openapi/v1/{omadacId}/security/threat-map/threat-count | Query global category
+[**GetGlobalThreatList**](GlobalSecurityAPI.md#getglobalthreatlist) | **Get** /openapi/v1/{omadacId}/security/threat-management | Get global threat list
+[**GetGlobalThreatMap**](GlobalSecurityAPI.md#getglobalthreatmap) | **Post** /openapi/v1/{omadacId}/security/threat-map | Query global threat map
+[**GetGlobalTopThreatList**](GlobalSecurityAPI.md#getglobaltopthreatlist) | **Get** /openapi/v1/{omadacId}/security/threat-management/top | Get global top threat list
+[**GetThreatCount**](GlobalSecurityAPI.md#getthreatcount) | **Get** /openapi/v1/{omadacId}/security/threat-management/severity | Get threat count
+[**OperateGlobalThreats**](GlobalSecurityAPI.md#operateglobalthreats) | **Post** /openapi/v1/{omadacId}/ips/threat/ops | Operate global Threats
 
 
 
@@ -65,6 +68,150 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiAddBlockedCountryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **opsBlockedCountryOpenApiVO** | [**OpsBlockedCountryOpenApiVO**](OpsBlockedCountryOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteGlobalThreatList
+
+> OperationResponse BatchDeleteGlobalThreatList(ctx, omadacId).DeleteGlobalThreatOpenApiVO(deleteGlobalThreatOpenApiVO).Execute()
+
+Batch delete global threat list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	deleteGlobalThreatOpenApiVO := *openapiclient.NewDeleteGlobalThreatOpenApiVO() // DeleteGlobalThreatOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GlobalSecurityAPI.BatchDeleteGlobalThreatList(context.Background(), omadacId).DeleteGlobalThreatOpenApiVO(deleteGlobalThreatOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GlobalSecurityAPI.BatchDeleteGlobalThreatList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteGlobalThreatList`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `GlobalSecurityAPI.BatchDeleteGlobalThreatList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteGlobalThreatListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **deleteGlobalThreatOpenApiVO** | [**DeleteGlobalThreatOpenApiVO**](DeleteGlobalThreatOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateBatchAdd
+
+> OperationResponse CreateBatchAdd(ctx, omadacId).OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO).Execute()
+
+Add blocked Country
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	opsBlockedCountryOpenApiVO := *openapiclient.NewOpsBlockedCountryOpenApiVO() // OpsBlockedCountryOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GlobalSecurityAPI.CreateBatchAdd(context.Background(), omadacId).OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GlobalSecurityAPI.CreateBatchAdd``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateBatchAdd`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `GlobalSecurityAPI.CreateBatchAdd`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBatchAddRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -162,11 +309,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteBlockedCountries
+
+> OperationResponseWithoutResult DeleteBlockedCountries(ctx, omadacId).OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO).Execute()
+
+Batch delete existing blocked countries
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	opsBlockedCountryOpenApiVO := *openapiclient.NewOpsBlockedCountryOpenApiVO() // OpsBlockedCountryOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GlobalSecurityAPI.DeleteBlockedCountries(context.Background(), omadacId).OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GlobalSecurityAPI.DeleteBlockedCountries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteBlockedCountries`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `GlobalSecurityAPI.DeleteBlockedCountries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteBlockedCountriesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **opsBlockedCountryOpenApiVO** | [**OpsBlockedCountryOpenApiVO**](OpsBlockedCountryOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteGlobalThreatList
 
 > OperationResponse DeleteGlobalThreatList(ctx, omadacId).DeleteGlobalThreatOpenApiVO(deleteGlobalThreatOpenApiVO).Execute()
 
-Delete Global Threat List
+Delete global threat list
 
 
 
@@ -238,7 +457,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseBlockedCountryOpenApiVO GetBlockedCountries(ctx, omadacId).SiteListOpenApiVO(siteListOpenApiVO).Execute()
 
-Get Blocked Countries
+Query blocked countries
 
 
 
@@ -310,7 +529,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOIpsThreatOpenApiVO GetCountryThreats(ctx, omadacId).QueryCountryThreatListOpenApiVO(queryCountryThreatListOpenApiVO).Execute()
 
-Get Country Threats
+Query Country Threats
 
 
 
@@ -382,7 +601,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseThreatMapCategoryOpenApiVO GetGlobalCategory(ctx, omadacId).QueryThreatMapOpenApiVO(queryThreatMapOpenApiVO).Execute()
 
-Get Global Category
+Query global category
 
 
 
@@ -452,9 +671,9 @@ Name | Type | Description  | Notes
 
 ## GetGlobalThreatList
 
-> OperationResponseGridVOIpsThreatOpenApiVO GetGlobalThreatList(ctx, omadacId).Archived(archived).Page(page).PageSize(pageSize).FiltersStartTime(filtersStartTime).FiltersEndTime(filtersEndTime).SiteList(siteList).FiltersSeverity(filtersSeverity).SortsTime(sortsTime).SearchKey(searchKey).Execute()
+> OperationResponseGridVOIpsThreatOpenApiVO GetGlobalThreatList(ctx, omadacId).Archived(archived).FiltersStartTime(filtersStartTime).FiltersEndTime(filtersEndTime).SiteList(siteList).Page(page).PageSize(pageSize).FiltersSeverity(filtersSeverity).SortsTime(sortsTime).SearchKey(searchKey).Execute()
 
-Get Global Threat List
+Get global threat list
 
 
 
@@ -473,18 +692,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	archived := true // bool | archived
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	filtersStartTime := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
-	filtersEndTime := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	filtersStartTime := int64(789) // int64 | Start time in milliseconds
+	filtersEndTime := int64(789) // int64 | End time in milliseconds
 	siteList := "siteList_example" // string | sites are separated by ','. If no value is passed, all sites are selected by default. (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	filtersSeverity := int32(56) // int32 | Threat Severity, such as 0:Critical, 1: Major, 2:Moderate, 3:Minor, 4:Low (optional)
 	sortsTime := "sortsTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field Threat Description/Classification/Classification Description (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GlobalSecurityAPI.GetGlobalThreatList(context.Background(), omadacId).Archived(archived).Page(page).PageSize(pageSize).FiltersStartTime(filtersStartTime).FiltersEndTime(filtersEndTime).SiteList(siteList).FiltersSeverity(filtersSeverity).SortsTime(sortsTime).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.GlobalSecurityAPI.GetGlobalThreatList(context.Background(), omadacId).Archived(archived).FiltersStartTime(filtersStartTime).FiltersEndTime(filtersEndTime).SiteList(siteList).Page(page).PageSize(pageSize).FiltersSeverity(filtersSeverity).SortsTime(sortsTime).SearchKey(searchKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GlobalSecurityAPI.GetGlobalThreatList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -511,11 +730,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **archived** | **bool** | archived | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **filtersStartTime** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
- **filtersEndTime** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **filtersStartTime** | **int64** | Start time in milliseconds | 
+ **filtersEndTime** | **int64** | End time in milliseconds | 
  **siteList** | **string** | sites are separated by &#39;,&#39;. If no value is passed, all sites are selected by default. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **filtersSeverity** | **int32** | Threat Severity, such as 0:Critical, 1: Major, 2:Moderate, 3:Minor, 4:Low | 
  **sortsTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field Threat Description/Classification/Classification Description | 
@@ -542,7 +761,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGetThreatMapOpenApiVO GetGlobalThreatMap(ctx, omadacId).QueryThreatMapOpenApiVO(queryThreatMapOpenApiVO).Execute()
 
-Get Global Threat Map
+Query global threat map
 
 
 
@@ -614,7 +833,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseTop5ThreatNumOpenApiVO GetGlobalTopThreatList(ctx, omadacId).StartTime(startTime).EndTime(endTime).Execute()
 
-Get Global Top Threat List
+Get global top threat list
 
 
 
@@ -632,8 +851,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	startTime := int64(789) // int64 | Start Time
-	endTime := int64(789) // int64 | End Time
+	startTime := int64(789) // int64 | Start time of the query range, in milliseconds.
+	endTime := int64(789) // int64 | End time of the query range, in milliseconds.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -663,8 +882,8 @@ Other parameters are passed through a pointer to a apiGetGlobalTopThreatListRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **startTime** | **int64** | Start Time | 
- **endTime** | **int64** | End Time | 
+ **startTime** | **int64** | Start time of the query range, in milliseconds. | 
+ **endTime** | **int64** | End time of the query range, in milliseconds. | 
 
 ### Return type
 
@@ -688,7 +907,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseThreatSeverityOpenApiVO GetThreatCount(ctx, omadacId).StartTime(startTime).EndTime(endTime).Execute()
 
-Get Threat Count
+Get threat count
 
 
 
@@ -706,8 +925,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	startTime := int64(789) // int64 | Start Time
-	endTime := int64(789) // int64 | End Time
+	startTime := int64(789) // int64 | Start time of the query range, in milliseconds.
+	endTime := int64(789) // int64 | End time of the query range, in milliseconds.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -737,8 +956,8 @@ Other parameters are passed through a pointer to a apiGetThreatCountRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **startTime** | **int64** | Start Time | 
- **endTime** | **int64** | End Time | 
+ **startTime** | **int64** | Start time of the query range, in milliseconds. | 
+ **endTime** | **int64** | End time of the query range, in milliseconds. | 
 
 ### Return type
 
@@ -762,7 +981,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse OperateGlobalThreats(ctx, omadacId).OperateGlobalThreatOpenApiVO(operateGlobalThreatOpenApiVO).Execute()
 
-Operate Global Threats
+Operate global Threats
 
 
 

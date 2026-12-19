@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AreaId** | **string** | The 32 bit unsigned integer that uniquely identifies the area. It can be in decimal format or dotted decimal format. | 
+**AreaId** | Pointer to **string** | kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **AreaType** | **int32** | OSPF area type should be a value as follows: 0: Normal, 1: Stub, or 2: NSSA. | 
+**Id** | **string** | The 32 bit unsigned integer that uniquely identifies the area. It can be in decimal format or dotted decimal format. | 
 **NetworkList** | Pointer to [**[]OspfProcessAreaNetworkOpenApiVO**](OspfProcessAreaNetworkOpenApiVO.md) | Up to 16 entries are allowed for the networkList. | [optional] 
 
 ## Methods
 
 ### NewOspfProcessAreaOpenApiVO
 
-`func NewOspfProcessAreaOpenApiVO(areaId string, areaType int32, ) *OspfProcessAreaOpenApiVO`
+`func NewOspfProcessAreaOpenApiVO(areaType int32, id string, ) *OspfProcessAreaOpenApiVO`
 
 NewOspfProcessAreaOpenApiVO instantiates a new OspfProcessAreaOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -46,6 +47,11 @@ and a boolean to check if the value has been set.
 
 SetAreaId sets AreaId field to given value.
 
+### HasAreaId
+
+`func (o *OspfProcessAreaOpenApiVO) HasAreaId() bool`
+
+HasAreaId returns a boolean if a field has been set.
 
 ### GetAreaType
 
@@ -65,6 +71,26 @@ and a boolean to check if the value has been set.
 `func (o *OspfProcessAreaOpenApiVO) SetAreaType(v int32)`
 
 SetAreaType sets AreaType field to given value.
+
+
+### GetId
+
+`func (o *OspfProcessAreaOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OspfProcessAreaOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OspfProcessAreaOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
 
 
 ### GetNetworkList

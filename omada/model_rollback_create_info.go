@@ -29,9 +29,9 @@ type RollbackCreateInfo struct {
 	Minute *int32 `json:"minute,omitempty"`
 	// The month of the year selected by the user, It should be within the range of 1-12
 	MonthOfYear *int32 `json:"monthOfYear,omitempty"`
-	// The type of execution time for the upgrade, where 0 represents now and 1 represents the specified time
+	// The type of execution time for the upgrade, where 0 represents now and 1 represents the specified time. Required.
 	ScheduleType int32 `json:"scheduleType"`
-	// User selected rollback version, It should not be null
+	// User selected rollback version, It should not be null. Required.
 	TargetVersion string `json:"targetVersion"`
 	// User selected year
 	Year *int32 `json:"year,omitempty"`

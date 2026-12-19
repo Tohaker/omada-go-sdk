@@ -17,23 +17,40 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
 type LocalUserAPI interface {
 
 	/*
-	ClearLocalUserDynamicMac Clear dynamic mac
+	BatchDeleteLocalUsers Batch delete local users
 
-	Clear dynamic mac with the given omadacId, siteId, localuserId. The mac address binding type should be dynamic binding.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete multiple local users by operation type and the selected IDs.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Local user ID
+	@return LocalUserAPIBatchDeleteLocalUsersRequest
+	*/
+	BatchDeleteLocalUsers(ctx context.Context, omadacId string, siteId string) LocalUserAPIBatchDeleteLocalUsersRequest
+
+	// BatchDeleteLocalUsersExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteLocalUsersExecute(r LocalUserAPIBatchDeleteLocalUsersRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ClearLocalUserDynamicMac Clear dynamic MAC
+
+	Clear dynamic mac with the given omadacId, siteId, localuserId. The mac address binding type should be dynamic binding.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param localUserId Local user ID
 	@return LocalUserAPIClearLocalUserDynamicMacRequest
 	*/
-	ClearLocalUserDynamicMac(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIClearLocalUserDynamicMacRequest
+	ClearLocalUserDynamicMac(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIClearLocalUserDynamicMacRequest
 
 	// ClearLocalUserDynamicMacExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -42,7 +59,7 @@ type LocalUserAPI interface {
 	/*
 	CreateLocalUser Create a new local user
 
-	Create a local user with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42012  -  The number of local users has reached the limit. New local users cannot be created.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Create a local user with the given params. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42012  -  The number of local users has reached the limit. New local users cannot be created.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,15 +75,15 @@ type LocalUserAPI interface {
 	/*
 	DeleteLocalUser Delete an existing localuser
 
-	Delete an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Local user ID
+	@param localUserId Local user ID
 	@return LocalUserAPIDeleteLocalUserRequest
 	*/
-	DeleteLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIDeleteLocalUserRequest
+	DeleteLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIDeleteLocalUserRequest
 
 	// DeleteLocalUserExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -75,23 +92,26 @@ type LocalUserAPI interface {
 	/*
 	DeleteSelectedLocalUsers Batch delete local users
 
-	Delete multiple local users by operation type and the selected IDs.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Deprecated batch/delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return LocalUserAPIDeleteSelectedLocalUsersRequest
+
+	Deprecated
 	*/
 	DeleteSelectedLocalUsers(ctx context.Context, omadacId string, siteId string) LocalUserAPIDeleteSelectedLocalUsersRequest
 
 	// DeleteSelectedLocalUsersExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteSelectedLocalUsersExecute(r LocalUserAPIDeleteSelectedLocalUsersRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DownloadLocalUsers Download local user file (excel or csv) by localhost
+	DownloadLocalUsers Download local user file (excel or CSV) by localhost
 
-	Download local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.
+	Download local user file (excel or csv) by localhost. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -107,15 +127,15 @@ type LocalUserAPI interface {
 	/*
 	GetLocalUser Get a local user for given localuserId
 
-	Get a local user with the given omadacId, siteId, local user ID.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get a local user with the given omadacId, siteId, local user ID.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id local user ID
+	@param localUserId Local user ID
 	@return LocalUserAPIGetLocalUserRequest
 	*/
-	GetLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIGetLocalUserRequest
+	GetLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIGetLocalUserRequest
 
 	// GetLocalUserExecute executes the request
 	//  @return OperationResponseLocalUserOpenApiVO
@@ -124,7 +144,7 @@ type LocalUserAPI interface {
 	/*
 	GetLocalUsers Get local user list
 
-	Get local user list in a site with the given omadacId, siteId, params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get local user list in a site with the given omadacId, siteId, params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -140,24 +160,24 @@ type LocalUserAPI interface {
 	/*
 	ModifyLocalUser Modify an existing localuser
 
-	Modify an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Modify an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Local user ID
+	@param localUserId Local user ID
 	@return LocalUserAPIModifyLocalUserRequest
 	*/
-	ModifyLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIModifyLocalUserRequest
+	ModifyLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIModifyLocalUserRequest
 
 	// ModifyLocalUserExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyLocalUserExecute(r LocalUserAPIModifyLocalUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UploadLocalUsers Upload local user file (excel or csv) by localhost
+	UploadLocalUsers Upload local user file (excel or CSV) by localhost
 
-	Upload local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-7131  -  Controller ID not exist.
+	Upload local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -174,12 +194,144 @@ type LocalUserAPI interface {
 // LocalUserAPIService LocalUserAPI service
 type LocalUserAPIService service
 
+type LocalUserAPIBatchDeleteLocalUsersRequest struct {
+	ctx context.Context
+	ApiService LocalUserAPI
+	omadacId string
+	siteId string
+	selectLocalUsersOpenApiVO *SelectLocalUsersOpenApiVO
+}
+
+func (r LocalUserAPIBatchDeleteLocalUsersRequest) SelectLocalUsersOpenApiVO(selectLocalUsersOpenApiVO SelectLocalUsersOpenApiVO) LocalUserAPIBatchDeleteLocalUsersRequest {
+	r.selectLocalUsersOpenApiVO = &selectLocalUsersOpenApiVO
+	return r
+}
+
+func (r LocalUserAPIBatchDeleteLocalUsersRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteLocalUsersExecute(r)
+}
+
+/*
+BatchDeleteLocalUsers Batch delete local users
+
+Delete multiple local users by operation type and the selected IDs.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return LocalUserAPIBatchDeleteLocalUsersRequest
+*/
+func (a *LocalUserAPIService) BatchDeleteLocalUsers(ctx context.Context, omadacId string, siteId string) LocalUserAPIBatchDeleteLocalUsersRequest {
+	return LocalUserAPIBatchDeleteLocalUsersRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *LocalUserAPIService) BatchDeleteLocalUsersExecute(r LocalUserAPIBatchDeleteLocalUsersRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocalUserAPIService.BatchDeleteLocalUsers")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectLocalUsersOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("selectLocalUsersOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.selectLocalUsersOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type LocalUserAPIClearLocalUserDynamicMacRequest struct {
 	ctx context.Context
 	ApiService LocalUserAPI
 	omadacId string
 	siteId string
-	id string
+	localUserId string
 }
 
 func (r LocalUserAPIClearLocalUserDynamicMacRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -187,23 +339,23 @@ func (r LocalUserAPIClearLocalUserDynamicMacRequest) Execute() (*OperationRespon
 }
 
 /*
-ClearLocalUserDynamicMac Clear dynamic mac
+ClearLocalUserDynamicMac Clear dynamic MAC
 
-Clear dynamic mac with the given omadacId, siteId, localuserId. The mac address binding type should be dynamic binding.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Clear dynamic mac with the given omadacId, siteId, localuserId. The mac address binding type should be dynamic binding.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Local user ID
+ @param localUserId Local user ID
  @return LocalUserAPIClearLocalUserDynamicMacRequest
 */
-func (a *LocalUserAPIService) ClearLocalUserDynamicMac(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIClearLocalUserDynamicMacRequest {
+func (a *LocalUserAPIService) ClearLocalUserDynamicMac(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIClearLocalUserDynamicMacRequest {
 	return LocalUserAPIClearLocalUserDynamicMacRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		localUserId: localUserId,
 	}
 }
 
@@ -222,10 +374,10 @@ func (a *LocalUserAPIService) ClearLocalUserDynamicMacExecute(r LocalUserAPIClea
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id}/clear-dynamic-mac"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId}/clear-dynamic-mac"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"localUserId"+"}", url.PathEscape(parameterValueToString(r.localUserId, "localUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -319,7 +471,7 @@ func (r LocalUserAPICreateLocalUserRequest) Execute() (*OperationResponseCreated
 /*
 CreateLocalUser Create a new local user
 
-Create a local user with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42012  -  The number of local users has reached the limit. New local users cannot be created.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Create a local user with the given params. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42012  -  The number of local users has reached the limit. New local users cannot be created.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -436,7 +588,7 @@ type LocalUserAPIDeleteLocalUserRequest struct {
 	ApiService LocalUserAPI
 	omadacId string
 	siteId string
-	id string
+	localUserId string
 }
 
 func (r LocalUserAPIDeleteLocalUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -446,21 +598,21 @@ func (r LocalUserAPIDeleteLocalUserRequest) Execute() (*OperationResponseWithout
 /*
 DeleteLocalUser Delete an existing localuser
 
-Delete an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Local user ID
+ @param localUserId Local user ID
  @return LocalUserAPIDeleteLocalUserRequest
 */
-func (a *LocalUserAPIService) DeleteLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIDeleteLocalUserRequest {
+func (a *LocalUserAPIService) DeleteLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIDeleteLocalUserRequest {
 	return LocalUserAPIDeleteLocalUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		localUserId: localUserId,
 	}
 }
 
@@ -479,10 +631,10 @@ func (a *LocalUserAPIService) DeleteLocalUserExecute(r LocalUserAPIDeleteLocalUs
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"localUserId"+"}", url.PathEscape(parameterValueToString(r.localUserId, "localUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -576,12 +728,14 @@ func (r LocalUserAPIDeleteSelectedLocalUsersRequest) Execute() (*OperationRespon
 /*
 DeleteSelectedLocalUsers Batch delete local users
 
-Delete multiple local users by operation type and the selected IDs.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Deprecated batch/delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return LocalUserAPIDeleteSelectedLocalUsersRequest
+
+Deprecated
 */
 func (a *LocalUserAPIService) DeleteSelectedLocalUsers(ctx context.Context, omadacId string, siteId string) LocalUserAPIDeleteSelectedLocalUsersRequest {
 	return LocalUserAPIDeleteSelectedLocalUsersRequest{
@@ -594,6 +748,7 @@ func (a *LocalUserAPIService) DeleteSelectedLocalUsers(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *LocalUserAPIService) DeleteSelectedLocalUsersExecute(r LocalUserAPIDeleteSelectedLocalUsersRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -721,9 +876,9 @@ func (r LocalUserAPIDownloadLocalUsersRequest) Execute() (*OperationResponse, *h
 }
 
 /*
-DownloadLocalUsers Download local user file (excel or csv) by localhost
+DownloadLocalUsers Download local user file (excel or CSV) by localhost
 
-Download local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.
+Download local user file (excel or csv) by localhost. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -846,7 +1001,7 @@ type LocalUserAPIGetLocalUserRequest struct {
 	ApiService LocalUserAPI
 	omadacId string
 	siteId string
-	id string
+	localUserId string
 }
 
 func (r LocalUserAPIGetLocalUserRequest) Execute() (*OperationResponseLocalUserOpenApiVO, *http.Response, error) {
@@ -856,21 +1011,21 @@ func (r LocalUserAPIGetLocalUserRequest) Execute() (*OperationResponseLocalUserO
 /*
 GetLocalUser Get a local user for given localuserId
 
-Get a local user with the given omadacId, siteId, local user ID.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get a local user with the given omadacId, siteId, local user ID.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id local user ID
+ @param localUserId Local user ID
  @return LocalUserAPIGetLocalUserRequest
 */
-func (a *LocalUserAPIService) GetLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIGetLocalUserRequest {
+func (a *LocalUserAPIService) GetLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIGetLocalUserRequest {
 	return LocalUserAPIGetLocalUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		localUserId: localUserId,
 	}
 }
 
@@ -889,10 +1044,10 @@ func (a *LocalUserAPIService) GetLocalUserExecute(r LocalUserAPIGetLocalUserRequ
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"localUserId"+"}", url.PathEscape(parameterValueToString(r.localUserId, "localUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -977,13 +1132,13 @@ type LocalUserAPIGetLocalUsersRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r LocalUserAPIGetLocalUsersRequest) Page(page int32) LocalUserAPIGetLocalUsersRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r LocalUserAPIGetLocalUsersRequest) PageSize(pageSize int32) LocalUserAPIGetLocalUsersRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1008,7 +1163,7 @@ func (r LocalUserAPIGetLocalUsersRequest) Execute() (*OperationResponseGridVOLoc
 /*
 GetLocalUsers Get local user list
 
-Get local user list in a site with the given omadacId, siteId, params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get local user list in a site with the given omadacId, siteId, params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1046,15 +1201,21 @@ func (a *LocalUserAPIService) GetLocalUsersExecute(r LocalUserAPIGetLocalUsersRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -1134,7 +1295,7 @@ type LocalUserAPIModifyLocalUserRequest struct {
 	ApiService LocalUserAPI
 	omadacId string
 	siteId string
-	id string
+	localUserId string
 	modifyLocalUserOpenApiVO *ModifyLocalUserOpenApiVO
 }
 
@@ -1150,21 +1311,21 @@ func (r LocalUserAPIModifyLocalUserRequest) Execute() (*OperationResponseWithout
 /*
 ModifyLocalUser Modify an existing localuser
 
-Modify an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Modify an existing local user with the given omadacId, siteId, localuserId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42013  -  Local user already exists.<br/>-42020  -  The MAC address that is bound to the local user account is invalid.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-42039  -  Failed to bind to the portals. Please select the portals with local user authentication enabled.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Local user ID
+ @param localUserId Local user ID
  @return LocalUserAPIModifyLocalUserRequest
 */
-func (a *LocalUserAPIService) ModifyLocalUser(ctx context.Context, omadacId string, siteId string, id string) LocalUserAPIModifyLocalUserRequest {
+func (a *LocalUserAPIService) ModifyLocalUser(ctx context.Context, omadacId string, siteId string, localUserId string) LocalUserAPIModifyLocalUserRequest {
 	return LocalUserAPIModifyLocalUserRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		localUserId: localUserId,
 	}
 }
 
@@ -1183,10 +1344,10 @@ func (a *LocalUserAPIService) ModifyLocalUserExecute(r LocalUserAPIModifyLocalUs
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"localUserId"+"}", url.PathEscape(parameterValueToString(r.localUserId, "localUserId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1270,11 +1431,18 @@ type LocalUserAPIUploadLocalUsersRequest struct {
 	ApiService LocalUserAPI
 	omadacId string
 	siteId string
-	uploadLocalUsersRequest *UploadLocalUsersRequest
+	config *HotspotPortalsOpenApiVO
+	file *os.File
 }
 
-func (r LocalUserAPIUploadLocalUsersRequest) UploadLocalUsersRequest(uploadLocalUsersRequest UploadLocalUsersRequest) LocalUserAPIUploadLocalUsersRequest {
-	r.uploadLocalUsersRequest = &uploadLocalUsersRequest
+func (r LocalUserAPIUploadLocalUsersRequest) Config(config HotspotPortalsOpenApiVO) LocalUserAPIUploadLocalUsersRequest {
+	r.config = &config
+	return r
+}
+
+// The uploaded file must comply with the format and size limits defined by this interface.
+func (r LocalUserAPIUploadLocalUsersRequest) File(file *os.File) LocalUserAPIUploadLocalUsersRequest {
+	r.file = file
 	return r
 }
 
@@ -1283,9 +1451,9 @@ func (r LocalUserAPIUploadLocalUsersRequest) Execute() (*OperationResponse, *htt
 }
 
 /*
-UploadLocalUsers Upload local user file (excel or csv) by localhost
+UploadLocalUsers Upload local user file (excel or CSV) by localhost
 
-Upload local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-7131  -  Controller ID not exist.
+Upload local user file (excel or csv) by localhost.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-42037  -  Please select at least one portal before creating local users.<br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1323,9 +1491,15 @@ func (a *LocalUserAPIService) UploadLocalUsersExecute(r LocalUserAPIUploadLocalU
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.config == nil {
+		return localVarReturnValue, nil, reportError("config is required and must be specified")
+	}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1341,8 +1515,22 @@ func (a *LocalUserAPIService) UploadLocalUsersExecute(r LocalUserAPIUploadLocalU
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.uploadLocalUsersRequest
+	parameterAddToHeaderOrQuery(localVarFormParams, "config", r.config, "", "")
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

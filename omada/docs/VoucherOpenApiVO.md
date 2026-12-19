@@ -6,26 +6,28 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Code** | Pointer to **string** | Voucher code | [optional] 
 **CreatedTime** | Pointer to **int64** | Create timestamp for the voucher, unit: millisecond | [optional] 
-**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide. | [optional] 
+**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **Description** | Pointer to **string** | Description of the voucher | [optional] 
 **Duration** | Pointer to **int64** | Duration of one use, unit: minute. It should be within the range of 1–14400000. | [optional] 
 **DurationType** | Pointer to **int32** | The duration type of the voucher. It should be a value as follows: 0: Client duration, each client expires after the duration is used. 1: Voucher duration, after reaching the voucher duration, clients using the voucher will expire | [optional] 
 **EffectiveTime** | Pointer to **int64** | The timestamp when the voucher takes effect, unit: millisecond | [optional] 
-**EndTime** | Pointer to **int64** | The expiration date of the voucher | [optional] 
+**EndTime** | Pointer to **int64** | The expiration date of the voucher. unit: millisecond | [optional] 
 **ExpirationTime** | Pointer to **int64** | The timestamp of the expiration of the voucher, unit: millisecond | [optional] 
 **Id** | Pointer to **string** | Voucher ID | [optional] 
 **LimitNum** | Pointer to **int32** | The number of limitations. It should be within the range of 1–999. If Parameter [limitType] is 0 or 1, [limitNum] should not be null.When Parameter [limitType] is 0, [limitNum] represents the maximum number of times this voucher can be used.When Parameter [limitType] is 1, [limitNum] represents the maximum number of users this voucher can be used at the same time. | [optional] 
 **LimitType** | Pointer to **int32** | The limitations of the voucher. It should be a value as follows: 0: Limited Usage Counts, 1: Limited Online Users, 2: Unlimited | [optional] 
 **LogoSize** | Pointer to **int32** | Size of logo on the pattern of the voucher. It should be within the range of 12-18. | [optional] 
 **Logout** | Pointer to **bool** | Whether the voucher support portal logout functionality | [optional] 
-**NetworkNameList** | Pointer to **[]string** | Networks for voucher | [optional] 
+**NetworkList** | Pointer to **[]string** | Networks for voucher | [optional] 
+**NetworkNameList** | Pointer to **[]string** | Network name for voucher | [optional] 
 **PicId** | Pointer to **string** | Voucher logo picture ID | [optional] 
 **PortalNames** | Pointer to **[]string** | Bound portal name list | [optional] 
 **Position** | Pointer to **int32** | Position for logo or title | [optional] 
 **PrintComments** | Pointer to **string** | Customized print information for voters | [optional] 
-**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) |  | [optional] 
-**SsidNameList** | Pointer to **[]string** | SSIDs for voucher | [optional] 
-**StartTime** | Pointer to **int64** | The time when the voucher was first used, 0 represents it hasn&#39;t started using yet | [optional] 
+**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) | Rate limit configuring. | [optional] 
+**SsidList** | Pointer to **[]string** | SSIDs for voucher | [optional] 
+**SsidNameList** | Pointer to **[]string** | Ssid name for voucher | [optional] 
+**StartTime** | Pointer to **int64** | The time when the voucher was first used, 0 represents it hasn&#39;t started using yet. unit: millisecond | [optional] 
 **TimingType** | Pointer to **int32** | The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage | [optional] 
 **Title** | Pointer to **string** | Title for voucher | [optional] 
 **TitleSize** | Pointer to **int32** | Size of title on the pattern of the voucher. It should be within the range of 50-175 | [optional] 
@@ -408,6 +410,31 @@ SetLogout sets Logout field to given value.
 
 HasLogout returns a boolean if a field has been set.
 
+### GetNetworkList
+
+`func (o *VoucherOpenApiVO) GetNetworkList() []string`
+
+GetNetworkList returns the NetworkList field if non-nil, zero value otherwise.
+
+### GetNetworkListOk
+
+`func (o *VoucherOpenApiVO) GetNetworkListOk() (*[]string, bool)`
+
+GetNetworkListOk returns a tuple with the NetworkList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkList
+
+`func (o *VoucherOpenApiVO) SetNetworkList(v []string)`
+
+SetNetworkList sets NetworkList field to given value.
+
+### HasNetworkList
+
+`func (o *VoucherOpenApiVO) HasNetworkList() bool`
+
+HasNetworkList returns a boolean if a field has been set.
+
 ### GetNetworkNameList
 
 `func (o *VoucherOpenApiVO) GetNetworkNameList() []string`
@@ -557,6 +584,31 @@ SetRateLimit sets RateLimit field to given value.
 `func (o *VoucherOpenApiVO) HasRateLimit() bool`
 
 HasRateLimit returns a boolean if a field has been set.
+
+### GetSsidList
+
+`func (o *VoucherOpenApiVO) GetSsidList() []string`
+
+GetSsidList returns the SsidList field if non-nil, zero value otherwise.
+
+### GetSsidListOk
+
+`func (o *VoucherOpenApiVO) GetSsidListOk() (*[]string, bool)`
+
+GetSsidListOk returns a tuple with the SsidList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSsidList
+
+`func (o *VoucherOpenApiVO) SetSsidList(v []string)`
+
+SetSsidList sets SsidList field to given value.
+
+### HasSsidList
+
+`func (o *VoucherOpenApiVO) HasSsidList() bool`
+
+HasSsidList returns a boolean if a field has been set.
 
 ### GetSsidNameList
 

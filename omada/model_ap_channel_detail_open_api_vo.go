@@ -17,7 +17,7 @@ import (
 // checks if the ApChannelDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApChannelDetailOpenApiVO{}
 
-// ApChannelDetailOpenApiVO channels detail supported by device configuration.
+// ApChannelDetailOpenApiVO struct for ApChannelDetailOpenApiVO
 type ApChannelDetailOpenApiVO struct {
 	// Available bandwidth list for the channel configuration; For example: [20, 40, 80, 160, 240, 320].
 	AvailableChannelWidthList []int32 `json:"availableChannelWidthList,omitempty"`

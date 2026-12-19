@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]LanNetworkQueryOpenApiV2VO**](LanNetworkQueryOpenApiV2VO.md) |  | [optional] 
+**Data** | Pointer to [**[]LanNetworkQueryOpenApiV2VO**](LanNetworkQueryOpenApiV2VO.md) | Items on the current page. | [optional] 
 **DhcpRangePoolSize** | Pointer to **int32** | The size of DHCP range pool supported by the lan network DHCP. | [optional] 
 **SupportArpDetection** | Pointer to **bool** | Whether ARP Detection is supported of the lan network. | [optional] 
 **SupportCustomDhcpOption** | Pointer to **bool** | Whether custom DHCP option configuration is supported of the lan netowrk. | [optional] 

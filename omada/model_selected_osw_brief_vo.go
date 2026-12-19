@@ -19,6 +19,7 @@ var _ MappedNullable = &SelectedOswBriefVO{}
 
 // SelectedOswBriefVO struct for SelectedOswBriefVO
 type SelectedOswBriefVO struct {
+	// Switch capabilities.
 	DevCap *OswDevCapVO `json:"devCap,omitempty"`
 	// Switch lag List.
 	Lags []OswLagVO `json:"lags,omitempty"`
@@ -30,6 +31,7 @@ type SelectedOswBriefVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Switch name.
 	Name *string `json:"name,omitempty"`
+	// oswStackData
 	OswStackData *OswStackDataVO `json:"oswStackData,omitempty"`
 	// Switch port List.
 	Ports []OswPortVO `json:"ports,omitempty"`

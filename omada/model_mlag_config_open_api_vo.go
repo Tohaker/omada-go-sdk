@@ -21,8 +21,8 @@ var _ MappedNullable = &MlagConfigOpenApiVO{}
 
 // MlagConfigOpenApiVO struct for MlagConfigOpenApiVO
 type MlagConfigOpenApiVO struct {
-	// M-LAG group members configuration
-	MembersConfig []MlagMemberConfigVO `json:"membersConfig,omitempty"`
+	// M-LAG group members configuration, it should contain 1 to 2 members.
+	MembersConfig []MlagMemberConfigVO `json:"membersConfig"`
 	// MLAG group name should be between 1 and 31 characters. Only letters, numbers, and the following symbols are allowed: - . / : @ _ + #
 	Name string `json:"name"`
 }
@@ -33,8 +33,9 @@ type _MlagConfigOpenApiVO MlagConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMlagConfigOpenApiVO(name string) *MlagConfigOpenApiVO {
+func NewMlagConfigOpenApiVO(membersConfig []MlagMemberConfigVO, name string) *MlagConfigOpenApiVO {
 	this := MlagConfigOpenApiVO{}
+	this.MembersConfig = membersConfig
 	this.Name = name
 	return &this
 }
@@ -47,34 +48,26 @@ func NewMlagConfigOpenApiVOWithDefaults() *MlagConfigOpenApiVO {
 	return &this
 }
 
-// GetMembersConfig returns the MembersConfig field value if set, zero value otherwise.
+// GetMembersConfig returns the MembersConfig field value
 func (o *MlagConfigOpenApiVO) GetMembersConfig() []MlagMemberConfigVO {
-	if o == nil || IsNil(o.MembersConfig) {
+	if o == nil {
 		var ret []MlagMemberConfigVO
 		return ret
 	}
+
 	return o.MembersConfig
 }
 
-// GetMembersConfigOk returns a tuple with the MembersConfig field value if set, nil otherwise
+// GetMembersConfigOk returns a tuple with the MembersConfig field value
 // and a boolean to check if the value has been set.
 func (o *MlagConfigOpenApiVO) GetMembersConfigOk() ([]MlagMemberConfigVO, bool) {
-	if o == nil || IsNil(o.MembersConfig) {
+	if o == nil {
 		return nil, false
 	}
 	return o.MembersConfig, true
 }
 
-// HasMembersConfig returns a boolean if a field has been set.
-func (o *MlagConfigOpenApiVO) HasMembersConfig() bool {
-	if o != nil && !IsNil(o.MembersConfig) {
-		return true
-	}
-
-	return false
-}
-
-// SetMembersConfig gets a reference to the given []MlagMemberConfigVO and assigns it to the MembersConfig field.
+// SetMembersConfig sets field value
 func (o *MlagConfigOpenApiVO) SetMembersConfig(v []MlagMemberConfigVO) {
 	o.MembersConfig = v
 }
@@ -113,9 +106,7 @@ func (o MlagConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o MlagConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.MembersConfig) {
-		toSerialize["membersConfig"] = o.MembersConfig
-	}
+	toSerialize["membersConfig"] = o.MembersConfig
 	toSerialize["name"] = o.Name
 	return toSerialize, nil
 }
@@ -125,6 +116,7 @@ func (o *MlagConfigOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"membersConfig",
 		"name",
 	}
 

@@ -17,7 +17,7 @@ import (
 // checks if the OswPeerPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPeerPortVO{}
 
-// OswPeerPortVO Downlink Port Info
+// OswPeerPortVO struct for OswPeerPortVO
 type OswPeerPortVO struct {
 	// Blocked Type
 	BlockedType *int32 `json:"blockedType,omitempty"`
@@ -34,7 +34,7 @@ type OswPeerPortVO struct {
 	// Port total rx bytes
 	Rx *int64 `json:"rx,omitempty"`
 	// Port rx Rate
-	RxRate *int64 `json:"rx Rate,omitempty"`
+	RxRate *int64 `json:"rxRate,omitempty"`
 	// Standard Port, unit/slot/port
 	StPort *string `json:"stPort,omitempty"`
 	// STP Discarding
@@ -42,7 +42,7 @@ type OswPeerPortVO struct {
 	// Port total tx bytes
 	Tx *int64 `json:"tx,omitempty"`
 	// Port tx Rate
-	TxRate *int64 `json:"tx Rate,omitempty"`
+	TxRate *int64 `json:"txRate,omitempty"`
 }
 
 // NewOswPeerPortVO instantiates a new OswPeerPortVO object
@@ -478,7 +478,7 @@ func (o OswPeerPortVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["rx"] = o.Rx
 	}
 	if !IsNil(o.RxRate) {
-		toSerialize["rx Rate"] = o.RxRate
+		toSerialize["rxRate"] = o.RxRate
 	}
 	if !IsNil(o.StPort) {
 		toSerialize["stPort"] = o.StPort
@@ -490,7 +490,7 @@ func (o OswPeerPortVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["tx"] = o.Tx
 	}
 	if !IsNil(o.TxRate) {
-		toSerialize["tx Rate"] = o.TxRate
+		toSerialize["txRate"] = o.TxRate
 	}
 	return toSerialize, nil
 }

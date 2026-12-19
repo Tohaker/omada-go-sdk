@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) | BandCtrl | [optional] 
 **BandWidthCtrlType** | **int32** | BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control | 
-**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) |  | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) | DHCPL2Relay Settings | [optional] 
 **Dot1pPriority** | Pointer to **int32** | 802.1p Priority | [optional] 
 **Dot1x** | **int32** | Dot1x should be a value as follows: 0: force unauthorized, 1: force authorized, 2:auto | 
 **EeeEnable** | Pointer to **bool** | EEE enable status | [optional] 
@@ -25,8 +25,8 @@ Name | Type | Description | Notes
 **Poe** | **int32** | PoE should be a value as follows: 0: off, 1: on, 2: \&quot;do not modify\&quot; | 
 **PortIsolationEnable** | **bool** | Port-isolation enable status | 
 **SpanningTreeEnable** | **bool** | SpanningTree enable status | 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) |  | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Settings | [optional] 
+**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) | StormCtrl | [optional] 
 **SupportESEnable** | Pointer to **bool** | Agile Series Switch enable status. The default value is false | [optional] 
 **TagNetworkIds** | Pointer to **[]string** | Tag network IDs | [optional] 
 **TopoNotifyEnable** | Pointer to **bool** | TopoNotify enable status | [optional] 

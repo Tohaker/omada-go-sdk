@@ -9,16 +9,16 @@ Name | Type | Description | Notes
 **DataReady** | Pointer to **bool** | Whether the port optical module is in an available state. | [optional] 
 **LossOfSignal** | Pointer to **bool** | Whether the local optical module signal is distorted. | [optional] 
 **Port** | Pointer to **string** | OLT optical ports, including Ethernet optical ports and PON ports. | [optional] 
-**RxPowerDbm** | Pointer to **string** | Port optical module received power(dbm). | [optional] 
-**RxPowerMW** | Pointer to **float64** | Port optical module received power(mW). | [optional] 
+**RxPower** | Pointer to **string** | Port optical module received power(dbm). | [optional] 
 **RxPowerFlag** | Pointer to **int32** | Port optical module received power alert information. | [optional] 
+**RxPowerMw** | Pointer to **float64** | Port optical module received power(mW). | [optional] 
 **Temperature** | Pointer to **string** | Temperature of the port optical module. | [optional] 
-**TemperatureFahrenheit** | Pointer to **float64** | Temperature(Fahrenheit) of the port optical module. | [optional] 
+**TemperatureFah** | Pointer to **float64** | Temperature(Fahrenheit) of the port optical module. | [optional] 
 **TemperatureFlag** | Pointer to **int32** | Port optical module temperature alert information. | [optional] 
 **TransmitFault** | Pointer to **int32** | Weather the signal from the remote optical module is distorted | [optional] 
-**TxPowerDbm** | Pointer to **string** | Port optical module transmission power(dbm). | [optional] 
-**TxPowerMW** | Pointer to **float64** | Port optical module transmission power(mW). | [optional] 
+**TxPower** | Pointer to **string** | Port optical module transmission power(dbm). | [optional] 
 **TxPowerFlag** | Pointer to **int32** | Port optical module transmission power alert information. | [optional] 
+**TxPowerMw** | Pointer to **float64** | Port optical module transmission power(mW). | [optional] 
 **Voltage** | Pointer to **string** | Port optical module voltage. | [optional] 
 **VoltageFlag** | Pointer to **int32** | Port optical module voltage alert information. | [optional] 
 
@@ -166,55 +166,30 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### GetRxPowerDbm
+### GetRxPower
 
-`func (o *DDMStatusResultVO) GetRxPowerDbm() string`
+`func (o *DDMStatusResultVO) GetRxPower() string`
 
-GetRxPowerDbm returns the RxPowerDbm field if non-nil, zero value otherwise.
+GetRxPower returns the RxPower field if non-nil, zero value otherwise.
 
-### GetRxPowerDbmOk
+### GetRxPowerOk
 
-`func (o *DDMStatusResultVO) GetRxPowerDbmOk() (*string, bool)`
+`func (o *DDMStatusResultVO) GetRxPowerOk() (*string, bool)`
 
-GetRxPowerDbmOk returns a tuple with the RxPowerDbm field if it's non-nil, zero value otherwise
+GetRxPowerOk returns a tuple with the RxPower field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRxPowerDbm
+### SetRxPower
 
-`func (o *DDMStatusResultVO) SetRxPowerDbm(v string)`
+`func (o *DDMStatusResultVO) SetRxPower(v string)`
 
-SetRxPowerDbm sets RxPowerDbm field to given value.
+SetRxPower sets RxPower field to given value.
 
-### HasRxPowerDbm
+### HasRxPower
 
-`func (o *DDMStatusResultVO) HasRxPowerDbm() bool`
+`func (o *DDMStatusResultVO) HasRxPower() bool`
 
-HasRxPowerDbm returns a boolean if a field has been set.
-
-### GetRxPowerMW
-
-`func (o *DDMStatusResultVO) GetRxPowerMW() float64`
-
-GetRxPowerMW returns the RxPowerMW field if non-nil, zero value otherwise.
-
-### GetRxPowerMWOk
-
-`func (o *DDMStatusResultVO) GetRxPowerMWOk() (*float64, bool)`
-
-GetRxPowerMWOk returns a tuple with the RxPowerMW field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRxPowerMW
-
-`func (o *DDMStatusResultVO) SetRxPowerMW(v float64)`
-
-SetRxPowerMW sets RxPowerMW field to given value.
-
-### HasRxPowerMW
-
-`func (o *DDMStatusResultVO) HasRxPowerMW() bool`
-
-HasRxPowerMW returns a boolean if a field has been set.
+HasRxPower returns a boolean if a field has been set.
 
 ### GetRxPowerFlag
 
@@ -241,6 +216,31 @@ SetRxPowerFlag sets RxPowerFlag field to given value.
 
 HasRxPowerFlag returns a boolean if a field has been set.
 
+### GetRxPowerMw
+
+`func (o *DDMStatusResultVO) GetRxPowerMw() float64`
+
+GetRxPowerMw returns the RxPowerMw field if non-nil, zero value otherwise.
+
+### GetRxPowerMwOk
+
+`func (o *DDMStatusResultVO) GetRxPowerMwOk() (*float64, bool)`
+
+GetRxPowerMwOk returns a tuple with the RxPowerMw field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRxPowerMw
+
+`func (o *DDMStatusResultVO) SetRxPowerMw(v float64)`
+
+SetRxPowerMw sets RxPowerMw field to given value.
+
+### HasRxPowerMw
+
+`func (o *DDMStatusResultVO) HasRxPowerMw() bool`
+
+HasRxPowerMw returns a boolean if a field has been set.
+
 ### GetTemperature
 
 `func (o *DDMStatusResultVO) GetTemperature() string`
@@ -266,30 +266,30 @@ SetTemperature sets Temperature field to given value.
 
 HasTemperature returns a boolean if a field has been set.
 
-### GetTemperatureFahrenheit
+### GetTemperatureFah
 
-`func (o *DDMStatusResultVO) GetTemperatureFahrenheit() float64`
+`func (o *DDMStatusResultVO) GetTemperatureFah() float64`
 
-GetTemperatureFahrenheit returns the TemperatureFahrenheit field if non-nil, zero value otherwise.
+GetTemperatureFah returns the TemperatureFah field if non-nil, zero value otherwise.
 
-### GetTemperatureFahrenheitOk
+### GetTemperatureFahOk
 
-`func (o *DDMStatusResultVO) GetTemperatureFahrenheitOk() (*float64, bool)`
+`func (o *DDMStatusResultVO) GetTemperatureFahOk() (*float64, bool)`
 
-GetTemperatureFahrenheitOk returns a tuple with the TemperatureFahrenheit field if it's non-nil, zero value otherwise
+GetTemperatureFahOk returns a tuple with the TemperatureFah field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTemperatureFahrenheit
+### SetTemperatureFah
 
-`func (o *DDMStatusResultVO) SetTemperatureFahrenheit(v float64)`
+`func (o *DDMStatusResultVO) SetTemperatureFah(v float64)`
 
-SetTemperatureFahrenheit sets TemperatureFahrenheit field to given value.
+SetTemperatureFah sets TemperatureFah field to given value.
 
-### HasTemperatureFahrenheit
+### HasTemperatureFah
 
-`func (o *DDMStatusResultVO) HasTemperatureFahrenheit() bool`
+`func (o *DDMStatusResultVO) HasTemperatureFah() bool`
 
-HasTemperatureFahrenheit returns a boolean if a field has been set.
+HasTemperatureFah returns a boolean if a field has been set.
 
 ### GetTemperatureFlag
 
@@ -341,55 +341,30 @@ SetTransmitFault sets TransmitFault field to given value.
 
 HasTransmitFault returns a boolean if a field has been set.
 
-### GetTxPowerDbm
+### GetTxPower
 
-`func (o *DDMStatusResultVO) GetTxPowerDbm() string`
+`func (o *DDMStatusResultVO) GetTxPower() string`
 
-GetTxPowerDbm returns the TxPowerDbm field if non-nil, zero value otherwise.
+GetTxPower returns the TxPower field if non-nil, zero value otherwise.
 
-### GetTxPowerDbmOk
+### GetTxPowerOk
 
-`func (o *DDMStatusResultVO) GetTxPowerDbmOk() (*string, bool)`
+`func (o *DDMStatusResultVO) GetTxPowerOk() (*string, bool)`
 
-GetTxPowerDbmOk returns a tuple with the TxPowerDbm field if it's non-nil, zero value otherwise
+GetTxPowerOk returns a tuple with the TxPower field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTxPowerDbm
+### SetTxPower
 
-`func (o *DDMStatusResultVO) SetTxPowerDbm(v string)`
+`func (o *DDMStatusResultVO) SetTxPower(v string)`
 
-SetTxPowerDbm sets TxPowerDbm field to given value.
+SetTxPower sets TxPower field to given value.
 
-### HasTxPowerDbm
+### HasTxPower
 
-`func (o *DDMStatusResultVO) HasTxPowerDbm() bool`
+`func (o *DDMStatusResultVO) HasTxPower() bool`
 
-HasTxPowerDbm returns a boolean if a field has been set.
-
-### GetTxPowerMW
-
-`func (o *DDMStatusResultVO) GetTxPowerMW() float64`
-
-GetTxPowerMW returns the TxPowerMW field if non-nil, zero value otherwise.
-
-### GetTxPowerMWOk
-
-`func (o *DDMStatusResultVO) GetTxPowerMWOk() (*float64, bool)`
-
-GetTxPowerMWOk returns a tuple with the TxPowerMW field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTxPowerMW
-
-`func (o *DDMStatusResultVO) SetTxPowerMW(v float64)`
-
-SetTxPowerMW sets TxPowerMW field to given value.
-
-### HasTxPowerMW
-
-`func (o *DDMStatusResultVO) HasTxPowerMW() bool`
-
-HasTxPowerMW returns a boolean if a field has been set.
+HasTxPower returns a boolean if a field has been set.
 
 ### GetTxPowerFlag
 
@@ -415,6 +390,31 @@ SetTxPowerFlag sets TxPowerFlag field to given value.
 `func (o *DDMStatusResultVO) HasTxPowerFlag() bool`
 
 HasTxPowerFlag returns a boolean if a field has been set.
+
+### GetTxPowerMw
+
+`func (o *DDMStatusResultVO) GetTxPowerMw() float64`
+
+GetTxPowerMw returns the TxPowerMw field if non-nil, zero value otherwise.
+
+### GetTxPowerMwOk
+
+`func (o *DDMStatusResultVO) GetTxPowerMwOk() (*float64, bool)`
+
+GetTxPowerMwOk returns a tuple with the TxPowerMw field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxPowerMw
+
+`func (o *DDMStatusResultVO) SetTxPowerMw(v float64)`
+
+SetTxPowerMw sets TxPowerMw field to given value.
+
+### HasTxPowerMw
+
+`func (o *DDMStatusResultVO) HasTxPowerMw() bool`
+
+HasTxPowerMw returns a boolean if a field has been set.
 
 ### GetVoltage
 

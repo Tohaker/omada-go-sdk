@@ -19,6 +19,7 @@ var _ MappedNullable = &WanHealthTrendVO{}
 
 // WanHealthTrendVO struct for WanHealthTrendVO
 type WanHealthTrendVO struct {
+	// WAN health score data
 	Data []WanScoreVO `json:"data,omitempty"`
 	// Port Id
 	PortId *string `json:"portId,omitempty"`

@@ -17,12 +17,16 @@ import (
 // checks if the OltDetailDownlinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OltDetailDownlinkVO{}
 
-// OltDetailDownlinkVO Down-link list
+// OltDetailDownlinkVO struct for OltDetailDownlinkVO
 type OltDetailDownlinkVO struct {
+	// Duplex
+	Duplex *int32 `json:"duplex,omitempty"`
 	// Ip address
 	Ip *string `json:"ip,omitempty"`
 	// Ipv6
 	Ipv6 *string `json:"ipv6,omitempty"`
+	// Link Speed
+	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 	// Link status should be a value as follows: 0:LINK_DOWN;1:LINK_UP
 	LinkStatus *int32 `json:"linkStatus,omitempty"`
 	// Mac of the device
@@ -56,6 +60,38 @@ func NewOltDetailDownlinkVO() *OltDetailDownlinkVO {
 func NewOltDetailDownlinkVOWithDefaults() *OltDetailDownlinkVO {
 	this := OltDetailDownlinkVO{}
 	return &this
+}
+
+// GetDuplex returns the Duplex field value if set, zero value otherwise.
+func (o *OltDetailDownlinkVO) GetDuplex() int32 {
+	if o == nil || IsNil(o.Duplex) {
+		var ret int32
+		return ret
+	}
+	return *o.Duplex
+}
+
+// GetDuplexOk returns a tuple with the Duplex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailDownlinkVO) GetDuplexOk() (*int32, bool) {
+	if o == nil || IsNil(o.Duplex) {
+		return nil, false
+	}
+	return o.Duplex, true
+}
+
+// HasDuplex returns a boolean if a field has been set.
+func (o *OltDetailDownlinkVO) HasDuplex() bool {
+	if o != nil && !IsNil(o.Duplex) {
+		return true
+	}
+
+	return false
+}
+
+// SetDuplex gets a reference to the given int32 and assigns it to the Duplex field.
+func (o *OltDetailDownlinkVO) SetDuplex(v int32) {
+	o.Duplex = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -120,6 +156,38 @@ func (o *OltDetailDownlinkVO) HasIpv6() bool {
 // SetIpv6 gets a reference to the given string and assigns it to the Ipv6 field.
 func (o *OltDetailDownlinkVO) SetIpv6(v string) {
 	o.Ipv6 = &v
+}
+
+// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
+func (o *OltDetailDownlinkVO) GetLinkSpeed() int32 {
+	if o == nil || IsNil(o.LinkSpeed) {
+		var ret int32
+		return ret
+	}
+	return *o.LinkSpeed
+}
+
+// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailDownlinkVO) GetLinkSpeedOk() (*int32, bool) {
+	if o == nil || IsNil(o.LinkSpeed) {
+		return nil, false
+	}
+	return o.LinkSpeed, true
+}
+
+// HasLinkSpeed returns a boolean if a field has been set.
+func (o *OltDetailDownlinkVO) HasLinkSpeed() bool {
+	if o != nil && !IsNil(o.LinkSpeed) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkSpeed gets a reference to the given int32 and assigns it to the LinkSpeed field.
+func (o *OltDetailDownlinkVO) SetLinkSpeed(v int32) {
+	o.LinkSpeed = &v
 }
 
 // GetLinkStatus returns the LinkStatus field value if set, zero value otherwise.
@@ -388,11 +456,17 @@ func (o OltDetailDownlinkVO) MarshalJSON() ([]byte, error) {
 
 func (o OltDetailDownlinkVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Duplex) {
+		toSerialize["duplex"] = o.Duplex
+	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
 	if !IsNil(o.Ipv6) {
 		toSerialize["ipv6"] = o.Ipv6
+	}
+	if !IsNil(o.LinkSpeed) {
+		toSerialize["linkSpeed"] = o.LinkSpeed
 	}
 	if !IsNil(o.LinkStatus) {
 		toSerialize["linkStatus"] = o.LinkStatus

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Categories** | Pointer to [**[]CategoryTrafficDetailVO**](CategoryTrafficDetailVO.md) |  | [optional] 
+**Categories** | Pointer to [**[]CategoryTrafficDetailVO**](CategoryTrafficDetailVO.md) | Application category traffic details | [optional] 
 **TotalTraffic** | Pointer to **int64** | total traffic | [optional] 
 
 ## Methods

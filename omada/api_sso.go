@@ -25,7 +25,7 @@ type SSOAPI interface {
 	/*
 	CreateExternalUserGroup Create new external user group
 
-	Create new external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
+	Create new external user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -38,9 +38,9 @@ type SSOAPI interface {
 	CreateExternalUserGroupExecute(r SSOAPICreateExternalUserGroupRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
-	CreateIdpMetadata Create new idp
+	CreateIdpMetadata Create new IDP
 
-	Create new idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
+	Create new IDP. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,7 +55,7 @@ type SSOAPI interface {
 	/*
 	DeleteExternalUserGroup Delete an existing external user group
 
-	Delete an existing external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify
+	Delete an existing external user group.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -69,9 +69,9 @@ type SSOAPI interface {
 	DeleteExternalUserGroupExecute(r SSOAPIDeleteExternalUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteIdpMetadata Delete an existing idp
+	DeleteIdpMetadata Delete an existing IDP
 
-	Delete an existing idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify
+	Delete an existing IDP.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -87,7 +87,7 @@ type SSOAPI interface {
 	/*
 	GetExternalUserGroupList Get external user group list
 
-	Get external user group list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager View Only
+	Get external user group list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -102,7 +102,7 @@ type SSOAPI interface {
 	/*
 	GetExternalUserList Get external user list
 
-	Get external user list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Users Manager View Only
+	Get external user list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML User Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -115,9 +115,9 @@ type SSOAPI interface {
 	GetExternalUserListExecute(r SSOAPIGetExternalUserListRequest) (*OperationResponseGridVOExternalUserDetailOpenApiVO, *http.Response, error)
 
 	/*
-	GetIdpMetadataList Get idp list
+	GetIdpMetadataList Get IDP list
 
-	Get idp list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager View Only
+	Get IDP list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -132,7 +132,7 @@ type SSOAPI interface {
 	/*
 	ModifyExternalUserGroup Modify an existing external user group
 
-	Modify an existing external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
+	Modify an existing external user group.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -146,13 +146,13 @@ type SSOAPI interface {
 	ModifyExternalUserGroupExecute(r SSOAPIModifyExternalUserGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIdpMetadata Modify an existing idp
+	ModifyIdpMetadata Modify an existing IDP
 
-	Modify an existing idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
+	Modify an existing IDP.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param idpId IdP id
+	@param idpId IdP ID
 	@return SSOAPIModifyIdpMetadataRequest
 	*/
 	ModifyIdpMetadata(ctx context.Context, omadacId string, idpId string) SSOAPIModifyIdpMetadataRequest
@@ -184,7 +184,7 @@ func (r SSOAPICreateExternalUserGroupRequest) Execute() (*OperationResponseRespo
 /*
 CreateExternalUserGroup Create new external user group
 
-Create new external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
+Create new external user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.<br/>-30179  -  The SAML User Group number has reached the upper limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -310,9 +310,9 @@ func (r SSOAPICreateIdpMetadataRequest) Execute() (*OperationResponseResponseIdV
 }
 
 /*
-CreateIdpMetadata Create new idp
+CreateIdpMetadata Create new IDP
 
-Create new idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
+Create new IDP. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.<br/>-30178  -  The SAML sso number has reached the upper limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -435,7 +435,7 @@ func (r SSOAPIDeleteExternalUserGroupRequest) Execute() (*OperationResponseWitho
 /*
 DeleteExternalUserGroup Delete an existing external user group
 
-Delete an existing external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify
+Delete an existing external user group.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -554,9 +554,9 @@ func (r SSOAPIDeleteIdpMetadataRequest) Execute() (*OperationResponseWithoutResu
 }
 
 /*
-DeleteIdpMetadata Delete an existing idp
+DeleteIdpMetadata Delete an existing IDP
 
-Delete an existing idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify
+Delete an existing IDP.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -669,25 +669,18 @@ type SSOAPIGetExternalUserGroupListRequest struct {
 	omadacId string
 	page *int32
 	pageSize *int32
-	sortsName *string
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSOAPIGetExternalUserGroupListRequest) Page(page int32) SSOAPIGetExternalUserGroupListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSOAPIGetExternalUserGroupListRequest) PageSize(pageSize int32) SSOAPIGetExternalUserGroupListRequest {
 	r.pageSize = &pageSize
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r SSOAPIGetExternalUserGroupListRequest) SortsName(sortsName string) SSOAPIGetExternalUserGroupListRequest {
-	r.sortsName = &sortsName
 	return r
 }
 
@@ -704,7 +697,7 @@ func (r SSOAPIGetExternalUserGroupListRequest) Execute() (*OperationResponseGrid
 /*
 GetExternalUserGroupList Get external user group list
 
-Get external user group list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager View Only
+Get external user group list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -739,17 +732,20 @@ func (a *SSOAPIService) GetExternalUserGroupListExecute(r SSOAPIGetExternalUserG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.sortsName != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
@@ -832,13 +828,13 @@ type SSOAPIGetExternalUserListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSOAPIGetExternalUserListRequest) Page(page int32) SSOAPIGetExternalUserListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SSOAPIGetExternalUserListRequest) PageSize(pageSize int32) SSOAPIGetExternalUserListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -863,7 +859,7 @@ func (r SSOAPIGetExternalUserListRequest) Execute() (*OperationResponseGridVOExt
 /*
 GetExternalUserList Get external user list
 
-Get external user list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Users Manager View Only
+Get external user list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML User Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -898,15 +894,21 @@ func (a *SSOAPIService) GetExternalUserListExecute(r SSOAPIGetExternalUserListRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsUserName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.userName", r.sortsUserName, "form", "")
 	}
@@ -990,13 +992,13 @@ type SSOAPIGetIdpMetadataListRequest struct {
 	sortsIdpName *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SSOAPIGetIdpMetadataListRequest) Page(page int32) SSOAPIGetIdpMetadataListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r SSOAPIGetIdpMetadataListRequest) PageSize(pageSize int32) SSOAPIGetIdpMetadataListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1013,9 +1015,9 @@ func (r SSOAPIGetIdpMetadataListRequest) Execute() (*OperationResponseGridVOIdpM
 }
 
 /*
-GetIdpMetadataList Get idp list
+GetIdpMetadataList Get IDP list
 
-Get idp list.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager View Only
+Get IDP list.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1050,15 +1052,21 @@ func (a *SSOAPIService) GetIdpMetadataListExecute(r SSOAPIGetIdpMetadataListRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsIdpName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.idpName", r.sortsIdpName, "form", "")
 	}
@@ -1150,7 +1158,7 @@ func (r SSOAPIModifyExternalUserGroupRequest) Execute() (*OperationResponseWitho
 /*
 ModifyExternalUserGroup Modify an existing external user group
 
-Modify an existing external user group.<br/><br/>The interface requires one of the permissions: <br/>Global Saml Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
+Modify an existing external user group.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML Roles Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30172  -  The SAML User Group name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1280,13 +1288,13 @@ func (r SSOAPIModifyIdpMetadataRequest) Execute() (*OperationResponseWithoutResu
 }
 
 /*
-ModifyIdpMetadata Modify an existing idp
+ModifyIdpMetadata Modify an existing IDP
 
-Modify an existing idp.<br/><br/>The interface requires one of the permissions: <br/>Global Saml SSO Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
+Modify an existing IDP.<br/><br/>This interface is available only on the following controller models: OC300 V1, OC400 V1. <br/><br/>The interface requires one of the permissions: <br/>Global SAML SSO Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30170  -  The SAML sso metadata entityId already exists.<br/>-30171  -  The SAML sso metadata name already exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param idpId IdP id
+ @param idpId IdP ID
  @return SSOAPIModifyIdpMetadataRequest
 */
 func (a *SSOAPIService) ModifyIdpMetadata(ctx context.Context, omadacId string, idpId string) SSOAPIModifyIdpMetadataRequest {

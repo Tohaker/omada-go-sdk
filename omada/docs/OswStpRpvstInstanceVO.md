@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **int32** | Enable | [optional] 
+**Enable** | Pointer to **int32** | Enable, should be a value as follows: 0: disable; 1: enable. | [optional] 
 **Priority** | Pointer to **int32** | Priority | [optional] 
 **Vlan** | Pointer to **string** | Vlan | [optional] 
 

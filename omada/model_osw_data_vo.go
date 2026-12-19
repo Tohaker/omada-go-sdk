@@ -45,15 +45,23 @@ type OswDataVO struct {
 	StackId *string `json:"stackId,omitempty"`
 	// Stack name
 	StackName *string `json:"stackName,omitempty"`
+	// stackOswData
 	StackOswData *OswStackDataVOOswDataVO `json:"stackOswData,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
+	// Whether the device supports ARP detection.
+	SupportArpDetection *bool `json:"supportArpDetection,omitempty"`
+	// Whether the device supports IP source guard.
+	SupportIpSourceGuard *bool `json:"supportIpSourceGuard,omitempty"`
+	// Whether the device supports IP source guard for lag.
+	SupportIpSourceGuardLag *bool `json:"supportIpSourceGuardLag,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
 	// The unSelectedable ports of the device.
 	UnSelectedablePorts []PortVO `json:"unSelectedablePorts,omitempty"`
 	// Unit
 	Unit *int32 `json:"unit,omitempty"`
+	// Uplink Omada device
 	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 }
 
@@ -554,6 +562,102 @@ func (o *OswDataVO) SetStatus(v int32) {
 	o.Status = &v
 }
 
+// GetSupportArpDetection returns the SupportArpDetection field value if set, zero value otherwise.
+func (o *OswDataVO) GetSupportArpDetection() bool {
+	if o == nil || IsNil(o.SupportArpDetection) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportArpDetection
+}
+
+// GetSupportArpDetectionOk returns a tuple with the SupportArpDetection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDataVO) GetSupportArpDetectionOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportArpDetection) {
+		return nil, false
+	}
+	return o.SupportArpDetection, true
+}
+
+// HasSupportArpDetection returns a boolean if a field has been set.
+func (o *OswDataVO) HasSupportArpDetection() bool {
+	if o != nil && !IsNil(o.SupportArpDetection) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportArpDetection gets a reference to the given bool and assigns it to the SupportArpDetection field.
+func (o *OswDataVO) SetSupportArpDetection(v bool) {
+	o.SupportArpDetection = &v
+}
+
+// GetSupportIpSourceGuard returns the SupportIpSourceGuard field value if set, zero value otherwise.
+func (o *OswDataVO) GetSupportIpSourceGuard() bool {
+	if o == nil || IsNil(o.SupportIpSourceGuard) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportIpSourceGuard
+}
+
+// GetSupportIpSourceGuardOk returns a tuple with the SupportIpSourceGuard field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDataVO) GetSupportIpSourceGuardOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportIpSourceGuard) {
+		return nil, false
+	}
+	return o.SupportIpSourceGuard, true
+}
+
+// HasSupportIpSourceGuard returns a boolean if a field has been set.
+func (o *OswDataVO) HasSupportIpSourceGuard() bool {
+	if o != nil && !IsNil(o.SupportIpSourceGuard) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportIpSourceGuard gets a reference to the given bool and assigns it to the SupportIpSourceGuard field.
+func (o *OswDataVO) SetSupportIpSourceGuard(v bool) {
+	o.SupportIpSourceGuard = &v
+}
+
+// GetSupportIpSourceGuardLag returns the SupportIpSourceGuardLag field value if set, zero value otherwise.
+func (o *OswDataVO) GetSupportIpSourceGuardLag() bool {
+	if o == nil || IsNil(o.SupportIpSourceGuardLag) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportIpSourceGuardLag
+}
+
+// GetSupportIpSourceGuardLagOk returns a tuple with the SupportIpSourceGuardLag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDataVO) GetSupportIpSourceGuardLagOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportIpSourceGuardLag) {
+		return nil, false
+	}
+	return o.SupportIpSourceGuardLag, true
+}
+
+// HasSupportIpSourceGuardLag returns a boolean if a field has been set.
+func (o *OswDataVO) HasSupportIpSourceGuardLag() bool {
+	if o != nil && !IsNil(o.SupportIpSourceGuardLag) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportIpSourceGuardLag gets a reference to the given bool and assigns it to the SupportIpSourceGuardLag field.
+func (o *OswDataVO) SetSupportIpSourceGuardLag(v bool) {
+	o.SupportIpSourceGuardLag = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *OswDataVO) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -736,6 +840,15 @@ func (o OswDataVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.SupportArpDetection) {
+		toSerialize["supportArpDetection"] = o.SupportArpDetection
+	}
+	if !IsNil(o.SupportIpSourceGuard) {
+		toSerialize["supportIpSourceGuard"] = o.SupportIpSourceGuard
+	}
+	if !IsNil(o.SupportIpSourceGuardLag) {
+		toSerialize["supportIpSourceGuardLag"] = o.SupportIpSourceGuardLag
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

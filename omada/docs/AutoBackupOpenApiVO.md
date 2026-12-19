@@ -4,19 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Occurrence** | Pointer to [**BaseScheduleTimeVO**](BaseScheduleTimeVO.md) |  | [optional] 
 **AvailablePaths** | Pointer to **[]string** | Available paths for backup schedule | [optional] 
 **DataSheets** | Pointer to **[]string** | Data to backup, values are as follows: knowClient, omadaLog, auditLog. | [optional] 
 **Enable** | **bool** | Whether enable backup schedule task | 
-**FileServerConfig** | Pointer to [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | [optional] 
+**FileNamePrefix** | Pointer to **string** | File name prefix of auto backup files. It should contain 1 to 32 letters or digits (&#39;-&#39; is not allowed). The generated file name will be {fileNamePrefix}-autobackup_xxx. Null or empty string means no prefix. | [optional] 
+**FileServerConfig** | Pointer to [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. | [optional] 
 **MaxNumberOfFile** | Pointer to **int32** | Max number of schedule backup files | [optional] 
+**Occurrence** | Pointer to [**BaseScheduleTimeVO**](BaseScheduleTimeVO.md) | Backup schedule time occurrence | [optional] 
 **RetainAuthRecord** | Pointer to **bool** | Whether retain auth record when backup. | [optional] 
 **RetainFirmwareLog** | Pointer to **bool** | Whether retain firmware log when backup. | [optional] 
 **RetainSetting** | Pointer to **bool** | Whether retain setting when backup. | [optional] 
 **RetainUser** | Pointer to **bool** | Whether retain user when backup. | [optional] 
 **Retention** | Pointer to **int32** | Retention setting for data, values are as follows: -1 retention settings only, 0 backup all data, only for software controller, 7 retention backup data for 7 days, 30 retention backup data for 30 days, 60 retention backup data for 60 days, 90 retention backup data for 90 days, 180 retention backup data for 180 days, 365 retention backup data for 365 days | [optional] 
 **SavingPath** | Pointer to **string** | Saving path for backup schedule | [optional] 
-**StorageType** | Pointer to **int32** | Storage type, values are as follows: 0 for file server, 1 for cloud server(only for Cloud based controller), 2 for local disk, null for default path | [optional] 
+**StorageType** | Pointer to **int32** | Storage type, values are as follows: 0 for file server, 1 for cloud server(only for Cloud based controller), 2 for local disk(only for local controller), 3 for cloud backup(only for local controller), null for default path | [optional] 
 
 ## Methods
 
@@ -36,31 +37,6 @@ will change when the set of required properties is changed
 NewAutoBackupOpenApiVOWithDefaults instantiates a new AutoBackupOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetOccurrence
-
-`func (o *AutoBackupOpenApiVO) GetOccurrence() BaseScheduleTimeVO`
-
-GetOccurrence returns the Occurrence field if non-nil, zero value otherwise.
-
-### GetOccurrenceOk
-
-`func (o *AutoBackupOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeVO, bool)`
-
-GetOccurrenceOk returns a tuple with the Occurrence field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOccurrence
-
-`func (o *AutoBackupOpenApiVO) SetOccurrence(v BaseScheduleTimeVO)`
-
-SetOccurrence sets Occurrence field to given value.
-
-### HasOccurrence
-
-`func (o *AutoBackupOpenApiVO) HasOccurrence() bool`
-
-HasOccurrence returns a boolean if a field has been set.
 
 ### GetAvailablePaths
 
@@ -132,6 +108,31 @@ and a boolean to check if the value has been set.
 SetEnable sets Enable field to given value.
 
 
+### GetFileNamePrefix
+
+`func (o *AutoBackupOpenApiVO) GetFileNamePrefix() string`
+
+GetFileNamePrefix returns the FileNamePrefix field if non-nil, zero value otherwise.
+
+### GetFileNamePrefixOk
+
+`func (o *AutoBackupOpenApiVO) GetFileNamePrefixOk() (*string, bool)`
+
+GetFileNamePrefixOk returns a tuple with the FileNamePrefix field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFileNamePrefix
+
+`func (o *AutoBackupOpenApiVO) SetFileNamePrefix(v string)`
+
+SetFileNamePrefix sets FileNamePrefix field to given value.
+
+### HasFileNamePrefix
+
+`func (o *AutoBackupOpenApiVO) HasFileNamePrefix() bool`
+
+HasFileNamePrefix returns a boolean if a field has been set.
+
 ### GetFileServerConfig
 
 `func (o *AutoBackupOpenApiVO) GetFileServerConfig() FileServerOpenApiVO`
@@ -181,6 +182,31 @@ SetMaxNumberOfFile sets MaxNumberOfFile field to given value.
 `func (o *AutoBackupOpenApiVO) HasMaxNumberOfFile() bool`
 
 HasMaxNumberOfFile returns a boolean if a field has been set.
+
+### GetOccurrence
+
+`func (o *AutoBackupOpenApiVO) GetOccurrence() BaseScheduleTimeVO`
+
+GetOccurrence returns the Occurrence field if non-nil, zero value otherwise.
+
+### GetOccurrenceOk
+
+`func (o *AutoBackupOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeVO, bool)`
+
+GetOccurrenceOk returns a tuple with the Occurrence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOccurrence
+
+`func (o *AutoBackupOpenApiVO) SetOccurrence(v BaseScheduleTimeVO)`
+
+SetOccurrence sets Occurrence field to given value.
+
+### HasOccurrence
+
+`func (o *AutoBackupOpenApiVO) HasOccurrence() bool`
+
+HasOccurrence returns a boolean if a field has been set.
 
 ### GetRetainAuthRecord
 

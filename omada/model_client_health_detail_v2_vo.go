@@ -19,13 +19,21 @@ var _ MappedNullable = &ClientHealthDetailV2VO{}
 
 // ClientHealthDetailV2VO struct for ClientHealthDetailV2VO
 type ClientHealthDetailV2VO struct {
+	// RSSI health info and score by 2.4 GHz, 5 GHz, and 6 GHz band. RSSI values are in dBm.
 	BandRssi *ChannelSubHealthInfoDetailVO `json:"bandRssi,omitempty"`
+	// Connect score and connection status for wired clients only. Status values: 1 Offline, 2 Online but no IP, 3 Online with IP but authentication failed, 4 Online.
 	ConnectScore *ConnectScoreSubHealthInfoDetailVO `json:"connectScore,omitempty"`
+	// Negotiation transmit and receive rate health info and score. Rate values are in Kbps.
 	DataRate *ClientDataRateSubHealthDetailVO `json:"dataRate,omitempty"`
+	// Incident health info and score for wireless clients only. incidentNum is the number of related incidents and is null when the incident score is unavailable.
 	Incident *IncidentSubHealthInfoDetailVO `json:"incident,omitempty"`
+	// Link error health score and error-packet time series for wired clients only.
 	LinkErrorScore *CommonSubHealthInfoDetailVO `json:"linkErrorScore,omitempty"`
+	// Onboarding time health info and score, including association, authorization, DHCP, and DNS phases. Average phase values are in seconds.
 	OnboardingTime *OnBoardingTimeSubHealthDetailVO `json:"onboardingTime,omitempty"`
+	// Overall client health score. Valid score range is 0-10; -1 means no data.
 	Score *int32 `json:"score,omitempty"`
+	// Signal-to-noise ratio health info and score for wireless clients. SNR values are in dB.
 	Snr *CommonSubHealthInfoDetailVO `json:"snr,omitempty"`
 }
 

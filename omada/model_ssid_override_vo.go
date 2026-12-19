@@ -21,20 +21,34 @@ var _ MappedNullable = &SsidOverrideVO{}
 
 // SsidOverrideVO struct for SsidOverrideVO
 type SsidOverrideVO struct {
+	// SSID band. This field is deprecated; use supportBands instead.
 	// Deprecated
 	BandInfo *int32 `json:"bandInfo,omitempty"`
+	// Whether SSID override is enabled.
 	Enable bool `json:"enable"`
+	// Source SSID name.
 	GlobalSsid *string `json:"globalSsid,omitempty"`
+	// Whether the Personal SSID password is hidden.
 	HidePwd *bool `json:"hidePwd,omitempty"`
+	// Source SSID ID.
 	Index int32 `json:"index"`
+	// WPA-Personal PSK. It is applied only when the original SSID uses WPA-Personal.
 	Psk *string `json:"psk,omitempty"`
+	// Source SSID security mode.
 	Security *int32 `json:"security,omitempty"`
+	// Override SSID name.
 	Ssid *string `json:"ssid,omitempty"`
+	// Whether the SSID is configurable.
 	SsidConfigurable *bool `json:"ssidConfigurable,omitempty"`
+	// Whether the SSID is enabled. Null indicates enabled by default.
 	SsidEnable *bool `json:"ssidEnable,omitempty"`
+	// Supported SSID bands. 0: 2.4GHz, 1: 5GHz, 2: 6GHz.
 	SupportBands []int32 `json:"supportBands,omitempty"`
+	// Whether VLAN is enabled.
 	VlanEnable *bool `json:"vlanEnable,omitempty"`
+	// VLAN ID.
 	VlanId *int32 `json:"vlanId,omitempty"`
+	// VLAN Pool IDs.
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 

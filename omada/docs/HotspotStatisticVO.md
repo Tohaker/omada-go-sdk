@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTypeDistribution** | Pointer to [**AuthTypeDistributionVO**](AuthTypeDistributionVO.md) |  | [optional] 
-**HotspotDistribution** | Pointer to [**HotspotTypeDistributionVO**](HotspotTypeDistributionVO.md) |  | [optional] 
-**LastConnection** | Pointer to [**[]AuthedClientNumVO**](AuthedClientNumVO.md) |  | [optional] 
+**AuthTypeDistribution** | Pointer to [**AuthTypeDistributionVO**](AuthTypeDistributionVO.md) | Distribution of authentication counts by authentication type. | [optional] 
+**HotspotDistribution** | Pointer to [**HotspotTypeDistributionVO**](HotspotTypeDistributionVO.md) | Distribution of authentication counts by hotspot authentication subtype. | [optional] 
+**LastConnection** | Pointer to [**[]AuthedClientNumVO**](AuthedClientNumVO.md) | Time-series list of recently authenticated client counts. | [optional] 
 
 ## Methods
 

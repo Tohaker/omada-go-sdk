@@ -19,17 +19,27 @@ var _ MappedNullable = &OsgHealthDetailVO{}
 
 // OsgHealthDetailVO struct for OsgHealthDetailVO
 type OsgHealthDetailVO struct {
+	// Channel utilization rate health info and score
 	ChannelUtil *ChannelSubHealthInfoDetailVO `json:"channelUtil,omitempty"`
+	// CPU health info and score.
 	Cpu *CommonSubHealthInfoDetailVO `json:"cpu,omitempty"`
+	// incident health info and score
 	Incident *IncidentSubHealthInfoDetailVO `json:"incident,omitempty"`
+	// Link error info and score
 	LinkError *LinkErrorHealthInfoDetailVO `json:"linkError,omitempty"`
+	// Memory health info and score
 	Memory *CommonSubHealthInfoDetailVO `json:"memory,omitempty"`
 	// Device health score.
 	Score *int32 `json:"score,omitempty"`
+	// Channel utilization rate health info and score of supported channel, exists only when the device is a wireless router
 	SupportedChannelUtil *ChannelSubHealthInfoDetailVO `json:"supportedChannelUtil,omitempty"`
+	// Temperature health info and score
 	Temperature *CommonSubHealthInfoDetailVO `json:"temperature,omitempty"`
+	// wireless transmission quality health info and score
 	Transmission *TransmissionSubHealthInfoDetailVO `json:"transmission,omitempty"`
+	// WAN latency health info and score
 	WanLatency *CommonSubHealthInfoDetailVO `json:"wanLatency,omitempty"`
+	// WAN health info and score
 	WanStatus *WanSubHealthInfoDetailVO `json:"wanStatus,omitempty"`
 }
 

@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Gateway** | Pointer to **string** |  | [optional] 
-**Gateway2** | Pointer to **string** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Ip2** | Pointer to **string** |  | [optional] 
-**PriDns** | Pointer to **string** |  | [optional] 
-**PriDns2** | Pointer to **string** |  | [optional] 
-**SndDns** | Pointer to **string** |  | [optional] 
-**SndDns2** | Pointer to **string** |  | [optional] 
+**Gateway** | Pointer to **string** | Primary connection gateway address. | [optional] 
+**Gateway2** | Pointer to **string** | Second connection gateway address. | [optional] 
+**Ip** | Pointer to **string** | Primary connection IP address. | [optional] 
+**Ip2** | Pointer to **string** | Second connection IP address. | [optional] 
+**PriDns** | Pointer to **string** | Primary connection primary DNS server. | [optional] 
+**PriDns2** | Pointer to **string** | Second connection primary DNS server. | [optional] 
+**SndDns** | Pointer to **string** | Primary connection secondary DNS server. | [optional] 
+**SndDns2** | Pointer to **string** | Second connection secondary DNS server. | [optional] 
 
 ## Methods
 

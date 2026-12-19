@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DefaultGateway** | **string** |  | 
+**DefaultGateway** | **string** | The default gateway for the WAN port. | 
 **IpAddress** | **string** | IP address | 
 **Mtu** | **int32** | 576-1500, default:1500 | 
 **PrimaryDns** | Pointer to **string** | Primary DNS | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS | [optional] 
-**SubnetMask** | **string** |  | 
-**WanMultipleIps** | Pointer to [**[]WanMultipleIpOpenApiVO**](WanMultipleIpOpenApiVO.md) |  | [optional] 
+**SubnetMask** | **string** | The subnet mask for the WAN port. | 
+**WanMultipleIps** | Pointer to [**[]WanMultipleIpOpenApiVO**](WanMultipleIpOpenApiVO.md) | The list of multiple WAN IP addresses. | [optional] 
 
 ## Methods
 

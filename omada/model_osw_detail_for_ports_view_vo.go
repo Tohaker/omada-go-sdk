@@ -19,12 +19,14 @@ var _ MappedNullable = &OswDetailForPortsViewVO{}
 
 // OswDetailForPortsViewVO struct for OswDetailForPortsViewVO
 type OswDetailForPortsViewVO struct {
-	// Site of the device
-	Site *string `json:"Site,omitempty"`
 	// whether to active the device(cloud base exclusive)
 	Active *bool `json:"active,omitempty"`
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error
+	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
+	// Whether to enable Bluetooth
+	BluetoothEnable *bool `json:"bluetoothEnable,omitempty"`
 	// Whether the device is bound to device template
 	BoundDeviceTemplate *bool `json:"boundDeviceTemplate,omitempty"`
 	// Whether the site where the device is located is bound to a site template
@@ -63,6 +65,8 @@ type OswDetailForPortsViewVO struct {
 	Eost *int64 `json:"eost,omitempty"`
 	// Whether the device is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// Whether the device is factory
+	Factory *bool `json:"factory,omitempty"`
 	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	// Forget ID of device
@@ -81,10 +85,13 @@ type OswDetailForPortsViewVO struct {
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
 	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
+	// Whether locate function is enabled
+	LocateEnable *bool `json:"locateEnable,omitempty"`
 	// Locating switch ports, effective when parameter[locateEnable] is true and device is not a member of stack
 	LocatingPorts []int32 `json:"locatingPorts,omitempty"`
 	// Locating switch standard ports, effective when parameter[locateEnable] is true and device is a member of stack
 	LocatingStandardPorts []string `json:"locatingStandardPorts,omitempty"`
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
@@ -98,16 +105,21 @@ type OswDetailForPortsViewVO struct {
 	Name *string `json:"name,omitempty"`
 	// OmadacId of the device
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
 	// Whether to remember the device(deprecated)
 	// Deprecated
 	Remember *bool `json:"remember,omitempty"`
 	// Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// Details of Replace Device.
 	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
 	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// Site of the device
+	Site *string `json:"site,omitempty"`
 	// Site name of the device
 	SiteName *string `json:"siteName,omitempty"`
 	// Template ID bound to the site
@@ -118,8 +130,9 @@ type OswDetailForPortsViewVO struct {
 	Sn *string `json:"sn,omitempty"`
 	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
+	// Stack Message
 	StackMsg *StackMsgVO `json:"stackMsg,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
@@ -137,6 +150,7 @@ type OswDetailForPortsViewVO struct {
 	TemplateName *string `json:"templateName,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
+	// Uplink Omada device
 	Uplink *OswUplinkVO `json:"uplink,omitempty"`
 	// Simplified version of firmware,for example:2.5.0
 	Version *string `json:"version,omitempty"`
@@ -157,38 +171,6 @@ func NewOswDetailForPortsViewVO() *OswDetailForPortsViewVO {
 func NewOswDetailForPortsViewVOWithDefaults() *OswDetailForPortsViewVO {
 	this := OswDetailForPortsViewVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswDetailForPortsViewVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswDetailForPortsViewVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswDetailForPortsViewVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswDetailForPortsViewVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -253,6 +235,70 @@ func (o *OswDetailForPortsViewVO) HasAddedInAdvanced() bool {
 // SetAddedInAdvanced gets a reference to the given bool and assigns it to the AddedInAdvanced field.
 func (o *OswDetailForPortsViewVO) SetAddedInAdvanced(v bool) {
 	o.AddedInAdvanced = &v
+}
+
+// GetAdoptFailType returns the AdoptFailType field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetAdoptFailType() int32 {
+	if o == nil || IsNil(o.AdoptFailType) {
+		var ret int32
+		return ret
+	}
+	return *o.AdoptFailType
+}
+
+// GetAdoptFailTypeOk returns a tuple with the AdoptFailType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetAdoptFailTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.AdoptFailType) {
+		return nil, false
+	}
+	return o.AdoptFailType, true
+}
+
+// HasAdoptFailType returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasAdoptFailType() bool {
+	if o != nil && !IsNil(o.AdoptFailType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptFailType gets a reference to the given int32 and assigns it to the AdoptFailType field.
+func (o *OswDetailForPortsViewVO) SetAdoptFailType(v int32) {
+	o.AdoptFailType = &v
+}
+
+// GetBluetoothEnable returns the BluetoothEnable field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetBluetoothEnable() bool {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.BluetoothEnable
+}
+
+// GetBluetoothEnableOk returns a tuple with the BluetoothEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetBluetoothEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		return nil, false
+	}
+	return o.BluetoothEnable, true
+}
+
+// HasBluetoothEnable returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasBluetoothEnable() bool {
+	if o != nil && !IsNil(o.BluetoothEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBluetoothEnable gets a reference to the given bool and assigns it to the BluetoothEnable field.
+func (o *OswDetailForPortsViewVO) SetBluetoothEnable(v bool) {
+	o.BluetoothEnable = &v
 }
 
 // GetBoundDeviceTemplate returns the BoundDeviceTemplate field value if set, zero value otherwise.
@@ -863,6 +909,38 @@ func (o *OswDetailForPortsViewVO) SetEs(v bool) {
 	o.Es = &v
 }
 
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *OswDetailForPortsViewVO) SetFactory(v bool) {
+	o.Factory = &v
+}
+
 // GetFirmwareVersion returns the FirmwareVersion field value if set, zero value otherwise.
 func (o *OswDetailForPortsViewVO) GetFirmwareVersion() string {
 	if o == nil || IsNil(o.FirmwareVersion) {
@@ -1149,6 +1227,38 @@ func (o *OswDetailForPortsViewVO) HasLicenseUnbindingLimit() bool {
 // SetLicenseUnbindingLimit gets a reference to the given int32 and assigns it to the LicenseUnbindingLimit field.
 func (o *OswDetailForPortsViewVO) SetLicenseUnbindingLimit(v int32) {
 	o.LicenseUnbindingLimit = &v
+}
+
+// GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetLocateEnable() bool {
+	if o == nil || IsNil(o.LocateEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.LocateEnable
+}
+
+// GetLocateEnableOk returns a tuple with the LocateEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetLocateEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.LocateEnable) {
+		return nil, false
+	}
+	return o.LocateEnable, true
+}
+
+// HasLocateEnable returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasLocateEnable() bool {
+	if o != nil && !IsNil(o.LocateEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
+func (o *OswDetailForPortsViewVO) SetLocateEnable(v bool) {
+	o.LocateEnable = &v
 }
 
 // GetLocatingPorts returns the LocatingPorts field value if set, zero value otherwise.
@@ -1439,6 +1549,38 @@ func (o *OswDetailForPortsViewVO) SetOmadacId(v string) {
 	o.OmadacId = &v
 }
 
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *OswDetailForPortsViewVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
+}
+
 // GetRemember returns the Remember field value if set, zero value otherwise.
 // Deprecated
 func (o *OswDetailForPortsViewVO) GetRemember() bool {
@@ -1600,6 +1742,38 @@ func (o *OswDetailForPortsViewVO) HasShowModel() bool {
 // SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
 func (o *OswDetailForPortsViewVO) SetShowModel(v string) {
 	o.ShowModel = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswDetailForPortsViewVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDetailForPortsViewVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswDetailForPortsViewVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswDetailForPortsViewVO) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetSiteName returns the SiteName field value if set, zero value otherwise.
@@ -2156,14 +2330,17 @@ func (o OswDetailForPortsViewVO) MarshalJSON() ([]byte, error) {
 
 func (o OswDetailForPortsViewVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
 	if !IsNil(o.AddedInAdvanced) {
 		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
+	}
+	if !IsNil(o.AdoptFailType) {
+		toSerialize["adoptFailType"] = o.AdoptFailType
+	}
+	if !IsNil(o.BluetoothEnable) {
+		toSerialize["bluetoothEnable"] = o.BluetoothEnable
 	}
 	if !IsNil(o.BoundDeviceTemplate) {
 		toSerialize["boundDeviceTemplate"] = o.BoundDeviceTemplate
@@ -2222,6 +2399,9 @@ func (o OswDetailForPortsViewVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
 	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
 	if !IsNil(o.FirmwareVersion) {
 		toSerialize["firmwareVersion"] = o.FirmwareVersion
 	}
@@ -2248,6 +2428,9 @@ func (o OswDetailForPortsViewVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LicenseUnbindingLimit) {
 		toSerialize["licenseUnbindingLimit"] = o.LicenseUnbindingLimit
+	}
+	if !IsNil(o.LocateEnable) {
+		toSerialize["locateEnable"] = o.LocateEnable
 	}
 	if !IsNil(o.LocatingPorts) {
 		toSerialize["locatingPorts"] = o.LocatingPorts
@@ -2276,6 +2459,9 @@ func (o OswDetailForPortsViewVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OmadacId) {
 		toSerialize["omadacId"] = o.OmadacId
 	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
+	}
 	if !IsNil(o.Remember) {
 		toSerialize["remember"] = o.Remember
 	}
@@ -2290,6 +2476,9 @@ func (o OswDetailForPortsViewVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.SiteName) {
 		toSerialize["siteName"] = o.SiteName

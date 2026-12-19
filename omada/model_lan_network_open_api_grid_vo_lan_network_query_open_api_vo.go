@@ -23,6 +23,7 @@ type LanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []LanNetworkQueryOpenApiVO `json:"data,omitempty"`
 	// Whether custom DHCP option configuration is supported of the lan netowrk.
 	SupportCustomDhcpOption *bool `json:"supportCustomDhcpOption,omitempty"`

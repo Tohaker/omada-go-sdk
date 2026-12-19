@@ -23,14 +23,15 @@ type ApGroupGridVOApGroupOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []ApGroupOpenApiVO `json:"data,omitempty"`
-	// 2G radio max Ssid number in group
+	// 2G radio max SSID number in group
 	MaxSsids2G *int32 `json:"maxSsids2G,omitempty"`
-	// 5G radio max Ssid number in group
+	// 5G radio max SSID number in group
 	MaxSsids5G *int32 `json:"maxSsids5G,omitempty"`
-	// 6G radio max Ssid number in group
+	// 6G radio max SSID number in group
 	MaxSsids6G *int32 `json:"maxSsids6G,omitempty"`
-	// max Mlo Ssid number in group
+	// Max MLO SSID number in group
 	MaxSsidsMlo *int32 `json:"maxSsidsMlo,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

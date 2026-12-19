@@ -25,7 +25,7 @@ type OutboxMessage struct {
 	Id *int32 `json:"id,omitempty"`
 	// Receiver.
 	Receiver *string `json:"receiver,omitempty"`
-	// Time.
+	// Time, unit:second.
 	Time *int64 `json:"time,omitempty"`
 }
 

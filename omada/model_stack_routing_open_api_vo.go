@@ -25,6 +25,8 @@ type StackRoutingOpenApiVO struct {
 	DestinationIp *string `json:"destinationIp,omitempty"`
 	// Distance.
 	Distance *int32 `json:"distance,omitempty"`
+	// Routing ID.
+	Id *int32 `json:"id,omitempty"`
 	// Interface Name
 	InterfaceName []string `json:"interfaceName,omitempty"`
 	// Metric
@@ -156,6 +158,38 @@ func (o *StackRoutingOpenApiVO) HasDistance() bool {
 // SetDistance gets a reference to the given int32 and assigns it to the Distance field.
 func (o *StackRoutingOpenApiVO) SetDistance(v int32) {
 	o.Distance = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *StackRoutingOpenApiVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackRoutingOpenApiVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *StackRoutingOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *StackRoutingOpenApiVO) SetId(v int32) {
+	o.Id = &v
 }
 
 // GetInterfaceName returns the InterfaceName field value if set, zero value otherwise.
@@ -464,6 +498,9 @@ func (o StackRoutingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Distance) {
 		toSerialize["distance"] = o.Distance
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.InterfaceName) {
 		toSerialize["interfaceName"] = o.InterfaceName

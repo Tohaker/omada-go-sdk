@@ -17,7 +17,7 @@ import (
 // checks if the CreateSitePrivilegeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CreateSitePrivilegeVO{}
 
-// CreateSitePrivilegeVO User site privileges
+// CreateSitePrivilegeVO struct for CreateSitePrivilegeVO
 type CreateSitePrivilegeVO struct {
 	// Whether user has all site permission, including new created site.
 	All *bool `json:"all,omitempty"`

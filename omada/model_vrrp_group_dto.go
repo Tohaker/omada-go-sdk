@@ -17,10 +17,15 @@ import (
 // checks if the VrrpGroupDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VrrpGroupDTO{}
 
-// VrrpGroupDTO Vrrp node member's vrrp group information
+// VrrpGroupDTO VRRP group information for a topology node member.
 type VrrpGroupDTO struct {
+	// Whether the VRRP member is the master for this group.
 	IsMaster *bool `json:"isMaster,omitempty"`
+	// vlan interface Id of VRRP
+	VlanId *int32 `json:"vlanId,omitempty"`
+	// VRRP group ID.
 	VrrpId *int32 `json:"vrrpId,omitempty"`
+	// VRRP group name.
 	VrrpName *string `json:"vrrpName,omitempty"`
 }
 
@@ -71,6 +76,38 @@ func (o *VrrpGroupDTO) HasIsMaster() bool {
 // SetIsMaster gets a reference to the given bool and assigns it to the IsMaster field.
 func (o *VrrpGroupDTO) SetIsMaster(v bool) {
 	o.IsMaster = &v
+}
+
+// GetVlanId returns the VlanId field value if set, zero value otherwise.
+func (o *VrrpGroupDTO) GetVlanId() int32 {
+	if o == nil || IsNil(o.VlanId) {
+		var ret int32
+		return ret
+	}
+	return *o.VlanId
+}
+
+// GetVlanIdOk returns a tuple with the VlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VrrpGroupDTO) GetVlanIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.VlanId) {
+		return nil, false
+	}
+	return o.VlanId, true
+}
+
+// HasVlanId returns a boolean if a field has been set.
+func (o *VrrpGroupDTO) HasVlanId() bool {
+	if o != nil && !IsNil(o.VlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetVlanId gets a reference to the given int32 and assigns it to the VlanId field.
+func (o *VrrpGroupDTO) SetVlanId(v int32) {
+	o.VlanId = &v
 }
 
 // GetVrrpId returns the VrrpId field value if set, zero value otherwise.
@@ -149,6 +186,9 @@ func (o VrrpGroupDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.IsMaster) {
 		toSerialize["isMaster"] = o.IsMaster
+	}
+	if !IsNil(o.VlanId) {
+		toSerialize["vlanId"] = o.VlanId
 	}
 	if !IsNil(o.VrrpId) {
 		toSerialize["vrrpId"] = o.VrrpId

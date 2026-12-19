@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DomainName** | Pointer to **string** | Dynamic DNS domainName, valid when parameter [service] is 0, 1 or 4 | [optional] 
 **InterfacePortId** | **string** | This field represents interface Port ID | 
-**Interval** | Pointer to [**DdnsIntervalOpenApiVO**](DdnsIntervalOpenApiVO.md) |  | [optional] 
+**Interval** | Pointer to [**DdnsIntervalOpenApiVO**](DdnsIntervalOpenApiVO.md) | Dynamic DNS interval configuration. Required when [service] is not 5. When [service] is 2 or 3, only [updateInterval] is allowed. When [service] is 0, 1 or 4, configure either [updateInterval] or [customInterval]. | [optional] 
 **Password** | **string** | Dynamic DNS password. Password should contain 1 to 128 characters | 
-**Service** | **int32** | Dynamic DNS service type. Service should be a value as follows: 0: DynDNS, 1: NO-IP, 2: Peanuthull, 3: Comexe, 4: Custom, 5: TP-Link DDNS | 
+**Service** | **int32** | Dynamic DNS service type. service should be a value as follows: 0: DynDNS; 1: NO-IP; 2: Peanuthull; 3: Comexe; 4: Custom; 5: TP-Link DDNS. Required. | 
 **Status** | **bool** | Dynamic DNS enable status | 
 **UpdateUrl** | Pointer to **string** | Dynamic DNS updateUrl, valid when parameter [service] is 4. Update URL must contain [USERNAME], [PASSWORD] and [DOMAIN], and Update-URL will be applied to all custom entries | [optional] 
 **Username** | **string** | Dynamic DNS username. Username should contain 1 to 128 characters | 

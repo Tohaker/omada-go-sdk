@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProfileName** | **string** | Provider profile name | 
-**ProviderSettings** | [**ProviderSettingVO**](ProviderSettingVO.md) |  | 
+**ProviderSettings** | [**ProviderSettingVO**](ProviderSettingVO.md) | Telephony provider settings | 
 
 ## Methods
 

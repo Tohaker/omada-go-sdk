@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DispatchTime** | Pointer to **int64** | Webhook Dispatch Log Time, Unit (ms) | [optional] 
+**DispatchTime** | Pointer to **int64** | Webhook Dispatch Log Time. unit: millisecond | [optional] 
 **Url** | Pointer to **string** | Webhook URL | [optional] 
-**WebhookMessage** | Pointer to [**OpenApiWebhookMessageVO**](OpenApiWebhookMessageVO.md) |  | [optional] 
+**WebhookMessage** | Pointer to [**OpenApiWebhookMessageVO**](OpenApiWebhookMessageVO.md) | Webhook Message | [optional] 
 
 ## Methods
 

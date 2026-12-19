@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | The id of the oui based vlan rule, unified primary ID | [optional] 
 **NetworkId** | Pointer to **string** | The id for the network. | [optional] 
 **NetworkName** | Pointer to **string** | The name of the network. | [optional] 
-**OuiBasedVlanId** | Pointer to **string** | The id of the oui based vlan rule. | [optional] 
+**OuiBasedVlanId** | Pointer to **string** | The id of the oui based vlan rule. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **OuiBasedVlanName** | Pointer to **string** | The name of the oui based vlan rule. | [optional] 
 **RuleMode** | Pointer to **int32** | The mode of the oui based vlan rule. 0 represents all device ports ,1 represents custom. | [optional] 
 **Vlan** | Pointer to **int32** | The vlan of one network that multicast config used. | [optional] 
@@ -30,6 +31,31 @@ will change when the set of required properties is changed
 NewOuiBasedVlanNetworkVOWithDefaults instantiates a new OuiBasedVlanNetworkVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *OuiBasedVlanNetworkVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OuiBasedVlanNetworkVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OuiBasedVlanNetworkVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OuiBasedVlanNetworkVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNetworkId
 

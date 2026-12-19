@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FilterMode** | **int32** | Filter mode should be a value as follows: 0: allow; 1: deny. | 
+**FilterMode** | **int32** | Filter mode should be a value as follows: 0: allow; 1: deny. Required. | 
 **Id** | Pointer to **string** | ID of the MAC filtering entity. | [optional] 
 **MacAddresses** | Pointer to [**[]OsgMacFilterAddressOpenApiVO**](OsgMacFilterAddressOpenApiVO.md) | MAC addresses of the MAC filtering entity. | [optional] 
 **MacGroupIds** | Pointer to **[]string** | MAC groups of the MAC filtering entity. MAC group can be created using &#39;Create a new group profile&#39; interface, and MAC group ID can be obtained from &#39;Get group profile list&#39; interface. | [optional] 
-**Name** | **string** | Name of the MAC filtering entity. | 
-**Type** | **int32** | Type should be a value as follows: 0: macAddresses; 1: macGroupIds. | 
+**Name** | **string** | Name of the MAC filtering entity. Required. | 
+**Type** | **int32** | Type should be a value as follows: 0: macAddresses; 1: macGroupIds. Required. | 
 
 ## Methods
 

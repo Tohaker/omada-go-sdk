@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Contact** | Pointer to **string** | Contact | [optional] 
-**Location** | Pointer to **string** | Location | [optional] 
+**Contact** | Pointer to **string** | Contact, contact should contain 0 to 128 ASCII characters, spaces are not allowed. ? and \&quot; are not allowed. | [optional] 
+**Location** | Pointer to **string** | Location, location should contain 0 to 128 ASCII characters, spaces are allowed, and leading and trailing spaces are not allowed. ? and \&quot; are not allowed. | [optional] 
 **Type** | Pointer to **int32** | SNMP config type, 0: use site setting, 1:custom | [optional] 
 
 ## Methods

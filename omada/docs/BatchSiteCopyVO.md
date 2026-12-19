@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SiteNamePrefix** | **string** | Site name prefix, new sites name will use this prefix. Parameter [siteNamePrefix] should be 1 - 128 ASCII characters. | 
-**SourceSiteId** | **string** | Source site ID to be copied. | 
-**TargetSiteNum** | **int32** | Site num to be created should between 1 and 300. | 
+**SiteNamePrefix** | **string** | Site name prefix, new sites name will use this prefix. Parameter [siteNamePrefix] should be 1 - 128 ASCII characters. Required. | 
+**SourceSiteId** | **string** | Source site ID to be copied. Required. | 
+**TargetSiteNum** | **int32** | Site num to be created should between 1 and 300. Required. | 
 
 ## Methods
 

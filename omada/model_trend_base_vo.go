@@ -17,7 +17,7 @@ import (
 // checks if the TrendBaseVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TrendBaseVO{}
 
-// TrendBaseVO Alert trend
+// TrendBaseVO struct for TrendBaseVO
 type TrendBaseVO struct {
 	// Number of trend
 	Count *int32 `json:"count,omitempty"`

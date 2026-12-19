@@ -37,6 +37,21 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RemoteAccessAPIService CreateTunnels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.CreateTunnels(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RemoteAccessAPIService DeleteTunnel", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -53,6 +68,22 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RemoteAccessAPIService DeleteTunnels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tunnelId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.DeleteTunnels(context.Background(), omadacId, siteId, tunnelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RemoteAccessAPIService EditTunnel", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -62,6 +93,38 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 		var tunnelId string
 
 		resp, httpRes, err := apiClient.RemoteAccessAPI.EditTunnel(context.Background(), omadacId, siteId, tunnelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RemoteAccessAPIService GetDeviceTunnel", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var localMac string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.GetDeviceTunnel(context.Background(), omadacId, siteId, localMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RemoteAccessAPIService GetEwebInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tunnelId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.GetEwebInfo(context.Background(), omadacId, siteId, tunnelId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -116,6 +179,37 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RemoteAccessAPIService GetTunnelStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tunnelId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.GetTunnelStatusNew(context.Background(), omadacId, siteId, tunnelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RemoteAccessAPIService GetTunnels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.GetTunnels(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RemoteAccessAPIService GetTunnelsEwebInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -147,6 +241,21 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RemoteAccessAPIService GetTunnelsStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.GetTunnelsStatusNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RemoteAccessAPIService ModifyTunnel", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -156,6 +265,38 @@ func Test_omada_RemoteAccessAPIService(t *testing.T) {
 		var tunnelId string
 
 		resp, httpRes, err := apiClient.RemoteAccessAPI.ModifyTunnel(context.Background(), omadacId, siteId, tunnelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RemoteAccessAPIService ModifyTunnelStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tunnelId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.ModifyTunnelStatusNew(context.Background(), omadacId, siteId, tunnelId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RemoteAccessAPIService ModifyTunnels", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tunnelId string
+
+		resp, httpRes, err := apiClient.RemoteAccessAPI.ModifyTunnels(context.Background(), omadacId, siteId, tunnelId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

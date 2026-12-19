@@ -25,7 +25,7 @@ type IPTVAPI interface {
 	/*
 	GetIgmp Get the IGMP settings
 
-	Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type IPTVAPI interface {
 	/*
 	GetIptv Get IPTV setting
 
-	Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +57,7 @@ type IPTVAPI interface {
 	/*
 	GetMld Get the MLD settings
 
-	Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,7 +73,7 @@ type IPTVAPI interface {
 	/*
 	ModifyIgmp Modify the IGMP settings
 
-	Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,7 +89,7 @@ type IPTVAPI interface {
 	/*
 	ModifyIptv Modify IPTV setting
 
-	Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
+	Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN already exists in one site.<br/>-34517  -  The VLAN ID already exists. Please enter again.<br/>-34518  -  The VLAN IDs cannot be the same.<br/>-34519  -  At least one Internet port is required.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,7 +105,7 @@ type IPTVAPI interface {
 	/*
 	ModifyMld Modify the MLD settings
 
-	Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
+	Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -136,7 +136,7 @@ func (r IPTVAPIGetIgmpRequest) Execute() (*OperationResponseIgmpOpenApiVO, *http
 /*
 GetIgmp Get the IGMP settings
 
-Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the IGMP settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -257,7 +257,7 @@ func (r IPTVAPIGetIptvRequest) Execute() (*OperationResponseIptvOpenApiVO, *http
 /*
 GetIptv Get IPTV setting
 
-Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get IPTV setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -378,7 +378,7 @@ func (r IPTVAPIGetMldRequest) Execute() (*OperationResponseMldOpenApiVO, *http.R
 /*
 GetMld Get the MLD settings
 
-Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the MLD settings of the site with the given Omada ID and Site ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -505,7 +505,7 @@ func (r IPTVAPIModifyIgmpRequest) Execute() (*OperationResponseWithoutResult, *h
 /*
 ModifyIgmp Modify the IGMP settings
 
-Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify the IGMP settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -637,7 +637,7 @@ func (r IPTVAPIModifyIptvRequest) Execute() (*OperationResponseWithoutResult, *h
 /*
 ModifyIptv Modify IPTV setting
 
-Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-34517  -  This VLAN ID is already used by the LAN interface.<br/>-34518  -  This VLAN ID is already used by the IPTV interface.<br/>-34519  -  At least one Internet port is required.
+Modify IPTV setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33501  -  This VLAN already exists in one site.<br/>-34517  -  The VLAN ID already exists. Please enter again.<br/>-34518  -  The VLAN IDs cannot be the same.<br/>-34519  -  At least one Internet port is required.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -769,7 +769,7 @@ func (r IPTVAPIModifyMldRequest) Execute() (*OperationResponseWithoutResult, *ht
 /*
 ModifyMld Modify the MLD settings
 
-Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
+Modify the MLD settings of the site with the given parameters.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33477  -  Only IPv6-enabled WAN ports can be selected as MLD Interface.<br/>-33478  -  MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

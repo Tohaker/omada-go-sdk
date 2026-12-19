@@ -19,8 +19,11 @@ var _ MappedNullable = &ClientCorrectionOptionVO{}
 
 // ClientCorrectionOptionVO struct for ClientCorrectionOptionVO
 type ClientCorrectionOptionVO struct {
+	// Icon identifier or icon name of the client correction option.
 	Icon *string `json:"icon,omitempty"`
+	// Unique key of the client correction option.
 	Key *string `json:"key,omitempty"`
+	// Display name of the client correction option.
 	Name *string `json:"name,omitempty"`
 }
 

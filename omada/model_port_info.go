@@ -19,7 +19,7 @@ import (
 // checks if the PortInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortInfo{}
 
-// PortInfo Port List
+// PortInfo struct for PortInfo
 type PortInfo struct {
 	// Whether this port exists in a LAG
 	LagPort bool `json:"lagPort"`

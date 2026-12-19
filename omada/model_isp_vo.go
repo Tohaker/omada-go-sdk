@@ -17,7 +17,7 @@ import (
 // checks if the IspVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspVO{}
 
-// IspVO Isp info detail.
+// IspVO struct for IspVO
 type IspVO struct {
 	// Download utilization.
 	DownloadPercent *float64 `json:"downloadPercent,omitempty"`

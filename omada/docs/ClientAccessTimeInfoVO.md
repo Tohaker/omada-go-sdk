@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssociationTime** | Pointer to **int32** | Association time | [optional] 
-**AuthTime** | Pointer to **int32** | Authorization time | [optional] 
+**AssociationTime** | Pointer to **int32** | Association time. unit: millisecond | [optional] 
+**AuthTime** | Pointer to **int32** | Authorization time. unit: millisecond | [optional] 
 **ClientModel** | Pointer to **string** | Client model for icon display | [optional] 
 **ClientName** | Pointer to **string** | Client name | [optional] 
 **ClientType** | Pointer to **string** | Client type for icon display (e.g. Mobile, Laptop, IPC) | [optional] 
 **DeviceType** | Pointer to **string** | Client-connected device type | [optional] 
-**DhcpTime** | Pointer to **int32** | DHCP time | [optional] 
-**DnsTime** | Pointer to **int32** | DNS time | [optional] 
+**DhcpTime** | Pointer to **int32** | DHCP time. unit: millisecond | [optional] 
+**DnsTime** | Pointer to **int32** | DNS time. unit: millisecond | [optional] 
 **Incidents** | Pointer to **int32** | Incident counts | [optional] 
 **Ip** | Pointer to **string** | ip | [optional] 
 **Mac** | Pointer to **string** | Mac address | [optional] 
-**TotalTime** | Pointer to **int32** | Total access time, only including associationTime now | [optional] 
+**TotalTime** | Pointer to **int32** | Total access time, only including associationTime now. unit: millisecond | [optional] 
 
 ## Methods
 

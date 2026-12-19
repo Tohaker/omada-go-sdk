@@ -17,18 +17,20 @@ import (
 // checks if the SelectStackMemberForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectStackMemberForVlanVO{}
 
-// SelectStackMemberForVlanVO Stack Members
+// SelectStackMemberForVlanVO struct for SelectStackMemberForVlanVO
 type SelectStackMemberForVlanVO struct {
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
 	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
+	// Ports affected by VLAN combinations. The map key is the affected VLAN combination on ports, and the map value is the ports corresponding to that combination. Only valid when the VLAN type is multiple.
+	ContainedAffectedVlansForPorts *map[string][]int32 `json:"containedAffectedVlansForPorts,omitempty"`
 	// Device Mac
 	Mac *string `json:"mac,omitempty"`
-	// Device Model Version
-	ModeVersion *string `json:"modeVersion,omitempty"`
 	// Device Model
 	Model *string `json:"model,omitempty"`
+	// Device Model Version
+	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device Name
 	Name *string `json:"name,omitempty"`
 	// Ports
@@ -120,6 +122,38 @@ func (o *SelectStackMemberForVlanVO) SetCompatible(v int32) {
 	o.Compatible = &v
 }
 
+// GetContainedAffectedVlansForPorts returns the ContainedAffectedVlansForPorts field value if set, zero value otherwise.
+func (o *SelectStackMemberForVlanVO) GetContainedAffectedVlansForPorts() map[string][]int32 {
+	if o == nil || IsNil(o.ContainedAffectedVlansForPorts) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.ContainedAffectedVlansForPorts
+}
+
+// GetContainedAffectedVlansForPortsOk returns a tuple with the ContainedAffectedVlansForPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectStackMemberForVlanVO) GetContainedAffectedVlansForPortsOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.ContainedAffectedVlansForPorts) {
+		return nil, false
+	}
+	return o.ContainedAffectedVlansForPorts, true
+}
+
+// HasContainedAffectedVlansForPorts returns a boolean if a field has been set.
+func (o *SelectStackMemberForVlanVO) HasContainedAffectedVlansForPorts() bool {
+	if o != nil && !IsNil(o.ContainedAffectedVlansForPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainedAffectedVlansForPorts gets a reference to the given map[string][]int32 and assigns it to the ContainedAffectedVlansForPorts field.
+func (o *SelectStackMemberForVlanVO) SetContainedAffectedVlansForPorts(v map[string][]int32) {
+	o.ContainedAffectedVlansForPorts = &v
+}
+
 // GetMac returns the Mac field value if set, zero value otherwise.
 func (o *SelectStackMemberForVlanVO) GetMac() string {
 	if o == nil || IsNil(o.Mac) {
@@ -152,38 +186,6 @@ func (o *SelectStackMemberForVlanVO) SetMac(v string) {
 	o.Mac = &v
 }
 
-// GetModeVersion returns the ModeVersion field value if set, zero value otherwise.
-func (o *SelectStackMemberForVlanVO) GetModeVersion() string {
-	if o == nil || IsNil(o.ModeVersion) {
-		var ret string
-		return ret
-	}
-	return *o.ModeVersion
-}
-
-// GetModeVersionOk returns a tuple with the ModeVersion field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SelectStackMemberForVlanVO) GetModeVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.ModeVersion) {
-		return nil, false
-	}
-	return o.ModeVersion, true
-}
-
-// HasModeVersion returns a boolean if a field has been set.
-func (o *SelectStackMemberForVlanVO) HasModeVersion() bool {
-	if o != nil && !IsNil(o.ModeVersion) {
-		return true
-	}
-
-	return false
-}
-
-// SetModeVersion gets a reference to the given string and assigns it to the ModeVersion field.
-func (o *SelectStackMemberForVlanVO) SetModeVersion(v string) {
-	o.ModeVersion = &v
-}
-
 // GetModel returns the Model field value if set, zero value otherwise.
 func (o *SelectStackMemberForVlanVO) GetModel() string {
 	if o == nil || IsNil(o.Model) {
@@ -214,6 +216,38 @@ func (o *SelectStackMemberForVlanVO) HasModel() bool {
 // SetModel gets a reference to the given string and assigns it to the Model field.
 func (o *SelectStackMemberForVlanVO) SetModel(v string) {
 	o.Model = &v
+}
+
+// GetModelVersion returns the ModelVersion field value if set, zero value otherwise.
+func (o *SelectStackMemberForVlanVO) GetModelVersion() string {
+	if o == nil || IsNil(o.ModelVersion) {
+		var ret string
+		return ret
+	}
+	return *o.ModelVersion
+}
+
+// GetModelVersionOk returns a tuple with the ModelVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectStackMemberForVlanVO) GetModelVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.ModelVersion) {
+		return nil, false
+	}
+	return o.ModelVersion, true
+}
+
+// HasModelVersion returns a boolean if a field has been set.
+func (o *SelectStackMemberForVlanVO) HasModelVersion() bool {
+	if o != nil && !IsNil(o.ModelVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetModelVersion gets a reference to the given string and assigns it to the ModelVersion field.
+func (o *SelectStackMemberForVlanVO) SetModelVersion(v string) {
+	o.ModelVersion = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -360,14 +394,17 @@ func (o SelectStackMemberForVlanVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Compatible) {
 		toSerialize["compatible"] = o.Compatible
 	}
+	if !IsNil(o.ContainedAffectedVlansForPorts) {
+		toSerialize["containedAffectedVlansForPorts"] = o.ContainedAffectedVlansForPorts
+	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}
-	if !IsNil(o.ModeVersion) {
-		toSerialize["modeVersion"] = o.ModeVersion
-	}
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model
+	}
+	if !IsNil(o.ModelVersion) {
+		toSerialize["modelVersion"] = o.ModelVersion
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

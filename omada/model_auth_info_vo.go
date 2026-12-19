@@ -19,7 +19,9 @@ var _ MappedNullable = &AuthInfoVO{}
 
 // AuthInfoVO struct for AuthInfoVO
 type AuthInfoVO struct {
+	// Client authentication type.
 	AuthType *int32 `json:"authType,omitempty"`
+	// Detailed client authentication information.
 	Info *string `json:"info,omitempty"`
 }
 

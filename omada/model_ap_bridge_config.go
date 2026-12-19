@@ -25,6 +25,7 @@ type ApBridgeConfig struct {
 	BridgeSsidPassword *string `json:"bridgeSsidPassword,omitempty"`
 	// Bridge DIP Switch config status. 0: disable, 1: enable.
 	HwSwitch *int32 `json:"hwSwitch,omitempty"`
+	// Bridge TDMA config.
 	TdmaConfig *ApBridgeTdmaConfigVO `json:"tdmaConfig,omitempty"`
 }
 

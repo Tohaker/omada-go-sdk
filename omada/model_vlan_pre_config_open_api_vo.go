@@ -23,12 +23,14 @@ type VlanPreConfigOpenApiVO struct {
 	AffectedDeviceList []SelectDeviceForVlanVO `json:"affectedDeviceList,omitempty"`
 	// Affected stack list
 	AffectedStackList []SelectStackForVlanVO `json:"affectedStackList,omitempty"`
+	// Device config
 	DeviceConfig *SelectPortBindingBriefVO `json:"deviceConfig,omitempty"`
+	// Lan network
 	LanNetwork *LanNetworkQueryOpenApiV3VO `json:"lanNetwork,omitempty"`
 	// Indicate whether the network segment change when modifying network
 	NetworkSegmentChanged *bool `json:"networkSegmentChanged,omitempty"`
 	// Indicate total affected devices num, including devices with ports that have Network Tags Setting set to Allow all
-	TotalAffectedDeviceNum *int32 `json:"totalAffectedDeviceNum,omitempty"`
+	TotalAffectedDevicesNum *int32 `json:"totalAffectedDevicesNum,omitempty"`
 }
 
 // NewVlanPreConfigOpenApiVO instantiates a new VlanPreConfigOpenApiVO object
@@ -208,36 +210,36 @@ func (o *VlanPreConfigOpenApiVO) SetNetworkSegmentChanged(v bool) {
 	o.NetworkSegmentChanged = &v
 }
 
-// GetTotalAffectedDeviceNum returns the TotalAffectedDeviceNum field value if set, zero value otherwise.
-func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDeviceNum() int32 {
-	if o == nil || IsNil(o.TotalAffectedDeviceNum) {
+// GetTotalAffectedDevicesNum returns the TotalAffectedDevicesNum field value if set, zero value otherwise.
+func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDevicesNum() int32 {
+	if o == nil || IsNil(o.TotalAffectedDevicesNum) {
 		var ret int32
 		return ret
 	}
-	return *o.TotalAffectedDeviceNum
+	return *o.TotalAffectedDevicesNum
 }
 
-// GetTotalAffectedDeviceNumOk returns a tuple with the TotalAffectedDeviceNum field value if set, nil otherwise
+// GetTotalAffectedDevicesNumOk returns a tuple with the TotalAffectedDevicesNum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDeviceNumOk() (*int32, bool) {
-	if o == nil || IsNil(o.TotalAffectedDeviceNum) {
+func (o *VlanPreConfigOpenApiVO) GetTotalAffectedDevicesNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.TotalAffectedDevicesNum) {
 		return nil, false
 	}
-	return o.TotalAffectedDeviceNum, true
+	return o.TotalAffectedDevicesNum, true
 }
 
-// HasTotalAffectedDeviceNum returns a boolean if a field has been set.
-func (o *VlanPreConfigOpenApiVO) HasTotalAffectedDeviceNum() bool {
-	if o != nil && !IsNil(o.TotalAffectedDeviceNum) {
+// HasTotalAffectedDevicesNum returns a boolean if a field has been set.
+func (o *VlanPreConfigOpenApiVO) HasTotalAffectedDevicesNum() bool {
+	if o != nil && !IsNil(o.TotalAffectedDevicesNum) {
 		return true
 	}
 
 	return false
 }
 
-// SetTotalAffectedDeviceNum gets a reference to the given int32 and assigns it to the TotalAffectedDeviceNum field.
-func (o *VlanPreConfigOpenApiVO) SetTotalAffectedDeviceNum(v int32) {
-	o.TotalAffectedDeviceNum = &v
+// SetTotalAffectedDevicesNum gets a reference to the given int32 and assigns it to the TotalAffectedDevicesNum field.
+func (o *VlanPreConfigOpenApiVO) SetTotalAffectedDevicesNum(v int32) {
+	o.TotalAffectedDevicesNum = &v
 }
 
 func (o VlanPreConfigOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -265,8 +267,8 @@ func (o VlanPreConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NetworkSegmentChanged) {
 		toSerialize["networkSegmentChanged"] = o.NetworkSegmentChanged
 	}
-	if !IsNil(o.TotalAffectedDeviceNum) {
-		toSerialize["totalAffectedDeviceNum"] = o.TotalAffectedDeviceNum
+	if !IsNil(o.TotalAffectedDevicesNum) {
+		toSerialize["totalAffectedDevicesNum"] = o.TotalAffectedDevicesNum
 	}
 	return toSerialize, nil
 }

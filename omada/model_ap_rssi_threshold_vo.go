@@ -19,7 +19,9 @@ var _ MappedNullable = &ApRssiThresholdVO{}
 
 // ApRssiThresholdVO struct for ApRssiThresholdVO
 type ApRssiThresholdVO struct {
+	// Rssi Threshold enabled or not.
 	RssiEnable *bool `json:"rssiEnable,omitempty"`
+	// Value of rssi threshold.
 	Threshold *int32 `json:"threshold,omitempty"`
 }
 

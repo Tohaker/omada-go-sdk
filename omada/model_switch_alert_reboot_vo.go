@@ -19,7 +19,9 @@ var _ MappedNullable = &SwitchAlertRebootVO{}
 
 // SwitchAlertRebootVO struct for SwitchAlertRebootVO
 type SwitchAlertRebootVO struct {
+	// Switch alert
 	SwitchAlert *SwitchAlertVO `json:"switchAlert,omitempty"`
+	// Switch reboot times
 	SwitchRebootTimes *SwitchRebootTimesVO `json:"switchRebootTimes,omitempty"`
 }
 

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApGroupId** | Pointer to **string** | AP Group Id | [optional] 
 **ApGroupName** | Pointer to **string** | AP Group Name | [optional] 
-**SsidOverrides** | [**[]SsidOverrideConfigOpenApiV2VO**](SsidOverrideConfigOpenApiV2VO.md) | SsidOverride Config List | 
+**SsidOverrides** | [**[]SsidOverrideConfigOpenApiV2VO**](SsidOverrideConfigOpenApiV2VO.md) | SSID override config list | 
 
 ## Methods
 

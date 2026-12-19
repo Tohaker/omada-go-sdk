@@ -19,11 +19,17 @@ var _ MappedNullable = &Afc6gPowerDetailVO{}
 
 // Afc6gPowerDetailVO struct for Afc6gPowerDetailVO
 type Afc6gPowerDetailVO struct {
+	// Channel value used by the application.
 	ChannelValue *int32 `json:"channelValue,omitempty"`
+	// Channel bandwidth: 2: 20MHz; 3: 40MHz; 5: 80MHz; 7: 160MHz; 10: 320MHz.
 	ChannelWidth *int32 `json:"channelWidth,omitempty"`
+	// Maximum transmit power.
 	MaxPow *int32 `json:"maxPow,omitempty"`
+	// Minimum transmit power.
 	MinPow *int32 `json:"minPow,omitempty"`
+	// Whether high-power mode is supported.
 	PowerMode *bool `json:"powerMode,omitempty"`
+	// Channel number.
 	Value *int32 `json:"value,omitempty"`
 }
 

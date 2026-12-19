@@ -21,20 +21,28 @@ var _ MappedNullable = &PortOrPoeScheduleOpenApiVO{}
 
 // PortOrPoeScheduleOpenApiVO struct for PortOrPoeScheduleOpenApiVO
 type PortOrPoeScheduleOpenApiVO struct {
+	// Schedule ID.
+	Id *string `json:"id,omitempty"`
 	// Port Schedule Name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Show PoE Schedule next execution timestamp.
+	// Show PoE Schedule next execution timestamp in milliseconds
 	NextExecute *int64 `json:"nextExecute,omitempty"`
 	// When notInDst is true, not displayed in DST.
 	NotInDst *bool `json:"notInDst,omitempty"`
-	// Key:Mac(\"String\"), Value:Set of Ports(\"Integer\")
+	// Execution occurrence setting. Required when poeScheduleType is 1. timingType should be between 1 and 4 (1: Daily; 2: Weekly; 3: Monthly; 4: Yearly); hour should be between 0 and 23; minute should be between 0 and 59; dayOfWeek should be between 0 and 6; dayOfMonth should be between 1 and 31; monthOfYear should be between 1 and 12.
+	Occurrence *BaseScheduleTimeVO `json:"occurrence,omitempty"`
+	// PoE Schedule Type should be a value as follows: 0: PoE Supply Time Period; 1: PoE Reboot Time. Only used when scheduleType is 0.
+	PoeScheduleType *int32 `json:"poeScheduleType,omitempty"`
+	// Ports configured in this schedule. The map key is the switch MAC address, and the map value is the set of port IDs.
 	PortsMap map[string][]int32 `json:"portsMap"`
-	// Port Schedule Type should be 0 or 1.
+	// Port Schedule Type should be 0 for Poe Schedule or 1 for  Port Enable Schedule.
 	ScheduleType int32 `json:"scheduleType"`
+	// Site ID
+	SiteId *string `json:"siteId,omitempty"`
 	// Port Schedule Status.
 	Status bool `json:"status"`
-	// Time Range ID, cannot be empty.
-	TurnOnTime string `json:"turnOnTime"`
+	// Time Range ID, cannot be empty when poeScheduleType is 0.
+	TurnOnTime *string `json:"turnOnTime,omitempty"`
 }
 
 type _PortOrPoeScheduleOpenApiVO PortOrPoeScheduleOpenApiVO
@@ -43,13 +51,12 @@ type _PortOrPoeScheduleOpenApiVO PortOrPoeScheduleOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPortOrPoeScheduleOpenApiVO(name string, portsMap map[string][]int32, scheduleType int32, status bool, turnOnTime string) *PortOrPoeScheduleOpenApiVO {
+func NewPortOrPoeScheduleOpenApiVO(name string, portsMap map[string][]int32, scheduleType int32, status bool) *PortOrPoeScheduleOpenApiVO {
 	this := PortOrPoeScheduleOpenApiVO{}
 	this.Name = name
 	this.PortsMap = portsMap
 	this.ScheduleType = scheduleType
 	this.Status = status
-	this.TurnOnTime = turnOnTime
 	return &this
 }
 
@@ -59,6 +66,38 @@ func NewPortOrPoeScheduleOpenApiVO(name string, portsMap map[string][]int32, sch
 func NewPortOrPoeScheduleOpenApiVOWithDefaults() *PortOrPoeScheduleOpenApiVO {
 	this := PortOrPoeScheduleOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *PortOrPoeScheduleOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortOrPoeScheduleOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *PortOrPoeScheduleOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *PortOrPoeScheduleOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetName returns the Name field value
@@ -149,6 +188,70 @@ func (o *PortOrPoeScheduleOpenApiVO) SetNotInDst(v bool) {
 	o.NotInDst = &v
 }
 
+// GetOccurrence returns the Occurrence field value if set, zero value otherwise.
+func (o *PortOrPoeScheduleOpenApiVO) GetOccurrence() BaseScheduleTimeVO {
+	if o == nil || IsNil(o.Occurrence) {
+		var ret BaseScheduleTimeVO
+		return ret
+	}
+	return *o.Occurrence
+}
+
+// GetOccurrenceOk returns a tuple with the Occurrence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortOrPoeScheduleOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeVO, bool) {
+	if o == nil || IsNil(o.Occurrence) {
+		return nil, false
+	}
+	return o.Occurrence, true
+}
+
+// HasOccurrence returns a boolean if a field has been set.
+func (o *PortOrPoeScheduleOpenApiVO) HasOccurrence() bool {
+	if o != nil && !IsNil(o.Occurrence) {
+		return true
+	}
+
+	return false
+}
+
+// SetOccurrence gets a reference to the given BaseScheduleTimeVO and assigns it to the Occurrence field.
+func (o *PortOrPoeScheduleOpenApiVO) SetOccurrence(v BaseScheduleTimeVO) {
+	o.Occurrence = &v
+}
+
+// GetPoeScheduleType returns the PoeScheduleType field value if set, zero value otherwise.
+func (o *PortOrPoeScheduleOpenApiVO) GetPoeScheduleType() int32 {
+	if o == nil || IsNil(o.PoeScheduleType) {
+		var ret int32
+		return ret
+	}
+	return *o.PoeScheduleType
+}
+
+// GetPoeScheduleTypeOk returns a tuple with the PoeScheduleType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortOrPoeScheduleOpenApiVO) GetPoeScheduleTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PoeScheduleType) {
+		return nil, false
+	}
+	return o.PoeScheduleType, true
+}
+
+// HasPoeScheduleType returns a boolean if a field has been set.
+func (o *PortOrPoeScheduleOpenApiVO) HasPoeScheduleType() bool {
+	if o != nil && !IsNil(o.PoeScheduleType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoeScheduleType gets a reference to the given int32 and assigns it to the PoeScheduleType field.
+func (o *PortOrPoeScheduleOpenApiVO) SetPoeScheduleType(v int32) {
+	o.PoeScheduleType = &v
+}
+
 // GetPortsMap returns the PortsMap field value
 func (o *PortOrPoeScheduleOpenApiVO) GetPortsMap() map[string][]int32 {
 	if o == nil {
@@ -197,6 +300,38 @@ func (o *PortOrPoeScheduleOpenApiVO) SetScheduleType(v int32) {
 	o.ScheduleType = v
 }
 
+// GetSiteId returns the SiteId field value if set, zero value otherwise.
+func (o *PortOrPoeScheduleOpenApiVO) GetSiteId() string {
+	if o == nil || IsNil(o.SiteId) {
+		var ret string
+		return ret
+	}
+	return *o.SiteId
+}
+
+// GetSiteIdOk returns a tuple with the SiteId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortOrPoeScheduleOpenApiVO) GetSiteIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SiteId) {
+		return nil, false
+	}
+	return o.SiteId, true
+}
+
+// HasSiteId returns a boolean if a field has been set.
+func (o *PortOrPoeScheduleOpenApiVO) HasSiteId() bool {
+	if o != nil && !IsNil(o.SiteId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteId gets a reference to the given string and assigns it to the SiteId field.
+func (o *PortOrPoeScheduleOpenApiVO) SetSiteId(v string) {
+	o.SiteId = &v
+}
+
 // GetStatus returns the Status field value
 func (o *PortOrPoeScheduleOpenApiVO) GetStatus() bool {
 	if o == nil {
@@ -221,28 +356,36 @@ func (o *PortOrPoeScheduleOpenApiVO) SetStatus(v bool) {
 	o.Status = v
 }
 
-// GetTurnOnTime returns the TurnOnTime field value
+// GetTurnOnTime returns the TurnOnTime field value if set, zero value otherwise.
 func (o *PortOrPoeScheduleOpenApiVO) GetTurnOnTime() string {
-	if o == nil {
+	if o == nil || IsNil(o.TurnOnTime) {
 		var ret string
 		return ret
 	}
-
-	return o.TurnOnTime
+	return *o.TurnOnTime
 }
 
-// GetTurnOnTimeOk returns a tuple with the TurnOnTime field value
+// GetTurnOnTimeOk returns a tuple with the TurnOnTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PortOrPoeScheduleOpenApiVO) GetTurnOnTimeOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TurnOnTime) {
 		return nil, false
 	}
-	return &o.TurnOnTime, true
+	return o.TurnOnTime, true
 }
 
-// SetTurnOnTime sets field value
+// HasTurnOnTime returns a boolean if a field has been set.
+func (o *PortOrPoeScheduleOpenApiVO) HasTurnOnTime() bool {
+	if o != nil && !IsNil(o.TurnOnTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetTurnOnTime gets a reference to the given string and assigns it to the TurnOnTime field.
 func (o *PortOrPoeScheduleOpenApiVO) SetTurnOnTime(v string) {
-	o.TurnOnTime = v
+	o.TurnOnTime = &v
 }
 
 func (o PortOrPoeScheduleOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -255,6 +398,9 @@ func (o PortOrPoeScheduleOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o PortOrPoeScheduleOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.NextExecute) {
 		toSerialize["nextExecute"] = o.NextExecute
@@ -262,10 +408,21 @@ func (o PortOrPoeScheduleOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NotInDst) {
 		toSerialize["notInDst"] = o.NotInDst
 	}
+	if !IsNil(o.Occurrence) {
+		toSerialize["occurrence"] = o.Occurrence
+	}
+	if !IsNil(o.PoeScheduleType) {
+		toSerialize["poeScheduleType"] = o.PoeScheduleType
+	}
 	toSerialize["portsMap"] = o.PortsMap
 	toSerialize["scheduleType"] = o.ScheduleType
+	if !IsNil(o.SiteId) {
+		toSerialize["siteId"] = o.SiteId
+	}
 	toSerialize["status"] = o.Status
-	toSerialize["turnOnTime"] = o.TurnOnTime
+	if !IsNil(o.TurnOnTime) {
+		toSerialize["turnOnTime"] = o.TurnOnTime
+	}
 	return toSerialize, nil
 }
 
@@ -278,7 +435,6 @@ func (o *PortOrPoeScheduleOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 		"portsMap",
 		"scheduleType",
 		"status",
-		"turnOnTime",
 	}
 
 	allProperties := make(map[string]interface{})

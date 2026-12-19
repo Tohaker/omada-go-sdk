@@ -19,6 +19,7 @@ var _ MappedNullable = &OswPoeResultOpenApiVO{}
 
 // OswPoeResultOpenApiVO struct for OswPoeResultOpenApiVO
 type OswPoeResultOpenApiVO struct {
+	// PoE recovery result returned by devices.
 	DeviceResult *PoeRecoverDeviceOpenApiVO `json:"deviceResult,omitempty"`
 	// PoE recovery progress.
 	Process *int32 `json:"process,omitempty"`

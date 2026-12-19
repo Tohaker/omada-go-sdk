@@ -17,7 +17,7 @@ import (
 // checks if the TopOswErrorPacketOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopOswErrorPacketOpenApiVO{}
 
-// TopOswErrorPacketOpenApiVO Packet error information list
+// TopOswErrorPacketOpenApiVO struct for TopOswErrorPacketOpenApiVO
 type TopOswErrorPacketOpenApiVO struct {
 	// Device series type should be a value as follows: 0:advanced, 1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`

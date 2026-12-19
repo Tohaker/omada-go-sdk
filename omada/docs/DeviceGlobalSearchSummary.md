@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** |  | [optional] 
-**Active** | Pointer to **bool** |  | [optional] 
-**AddedInAdvance** | Pointer to **bool** |  | [optional] 
-**FwDownload** | Pointer to **bool** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**NeedUpgrade** | Pointer to **bool** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
-**StatusCategory** | Pointer to **int32** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
+**Active** | Pointer to **bool** | Whether the device license is activated. | [optional] 
+**AddedInAdvance** | Pointer to **bool** | Whether the device is added in advance (offline). If true, it shows the pre-configured status. | [optional] 
+**FwDownload** | Pointer to **bool** | Whether the device firmware is currently being downloaded. | [optional] 
+**Mac** | Pointer to **string** | Device MAC address. | [optional] 
+**Model** | Pointer to **string** | Device model. | [optional] 
+**ModelVersion** | Pointer to **string** | Device model version. | [optional] 
+**Name** | Pointer to **string** | Device name. | [optional] 
+**NeedUpgrade** | Pointer to **bool** | Whether the device needs a firmware upgrade. | [optional] 
+**Site** | Pointer to **string** | Identity of the site that the device belongs to. | [optional] 
+**Status** | Pointer to **int32** | Device status code. | [optional] 
+**StatusCategory** | Pointer to **int32** | Device status category. | [optional] 
+**Type** | Pointer to **string** | Device type, should be a value as follows: ap, switch, gateway. | [optional] 
 
 ## Methods
 
@@ -35,31 +35,6 @@ will change when the set of required properties is changed
 NewDeviceGlobalSearchSummaryWithDefaults instantiates a new DeviceGlobalSearchSummary object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *DeviceGlobalSearchSummary) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *DeviceGlobalSearchSummary) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *DeviceGlobalSearchSummary) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *DeviceGlobalSearchSummary) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetActive
 
@@ -260,6 +235,31 @@ SetNeedUpgrade sets NeedUpgrade field to given value.
 `func (o *DeviceGlobalSearchSummary) HasNeedUpgrade() bool`
 
 HasNeedUpgrade returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *DeviceGlobalSearchSummary) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *DeviceGlobalSearchSummary) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *DeviceGlobalSearchSummary) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *DeviceGlobalSearchSummary) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStatus
 

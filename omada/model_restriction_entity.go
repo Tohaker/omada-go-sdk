@@ -23,9 +23,9 @@ var _ MappedNullable = &RestrictionEntity{}
 type RestrictionEntity struct {
 	// Filter ID can be obtained from 'Get filter list' interface.
 	FilterId int32 `json:"filterId"`
-	// Network ID. It should be the ID of lan network. It can be queried by request: Get LAN network list.
+	// Network ID. It should be the ID of lan network. It can be queried by request: Get LAN network list V2.
 	NetworkId *string `json:"networkId,omitempty"`
-	// Network name. It should be the name of LAN network, can be obtained from 'Get LAN network list' interface.
+	// Network name. It should be the name of LAN network, can be obtained from 'Get LAN network list V2' interface.
 	NetworkName string `json:"networkName"`
 }
 

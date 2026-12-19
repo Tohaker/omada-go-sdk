@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssociationTime** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) |  | [optional] 
-**ConnectScore** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) |  | [optional] 
-**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) |  | [optional] 
-**LinkErrorScore** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) |  | [optional] 
-**Rate** | Pointer to [**CommonSubHealthInfoDetailVOLong**](CommonSubHealthInfoDetailVOLong.md) |  | [optional] 
-**Rssi** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) |  | [optional] 
-**Score** | Pointer to **int32** |  | [optional] 
-**Snr** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) |  | [optional] 
+**AssociationTime** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) | Association time health info and score | [optional] 
+**ConnectScore** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) | Connect score info (wired clients only) | [optional] 
+**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) | incident health info and score | [optional] 
+**LinkErrorScore** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) | Link error score info (wired clients only) | [optional] 
+**Rate** | Pointer to [**CommonSubHealthInfoDetailVOLong**](CommonSubHealthInfoDetailVOLong.md) | Negotiation rate health info and score | [optional] 
+**Rssi** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) | Rssi health info and score | [optional] 
+**Score** | Pointer to **int32** | Overall client health score | [optional] 
+**Snr** | Pointer to [**CommonSubHealthInfoDetailVOInteger**](CommonSubHealthInfoDetailVOInteger.md) | SNR health info and score | [optional] 
 
 ## Methods
 

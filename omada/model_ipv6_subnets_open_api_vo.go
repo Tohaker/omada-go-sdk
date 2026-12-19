@@ -19,7 +19,7 @@ import (
 // checks if the IPv6SubnetsOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IPv6SubnetsOpenApiVO{}
 
-// IPv6SubnetsOpenApiVO IPv6 subnet info list. [type] value of 3 or 4 is required
+// IPv6SubnetsOpenApiVO struct for IPv6SubnetsOpenApiVO
 type IPv6SubnetsOpenApiVO struct {
 	// IPv6 description, description should contain 1 to 512 characters.
 	Description *string `json:"description,omitempty"`

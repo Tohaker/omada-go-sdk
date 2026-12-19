@@ -21,9 +21,11 @@ var _ MappedNullable = &OswPortSettingOpenApiVO{}
 
 // OswPortSettingOpenApiVO struct for OswPortSettingOpenApiVO
 type OswPortSettingOpenApiVO struct {
+	// Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit).
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
-	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
+	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false or operation is aggregating (or mirroring, for Storm Control only): 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true.
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Dot1p Priority
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
@@ -39,6 +41,7 @@ type OswPortSettingOpenApiVO struct {
 	FlowControlEnable *bool `json:"flowControlEnable,omitempty"`
 	// Indicates whether igmp fast leave is enabled
 	IgmpFastLeaveEnable *bool `json:"igmpFastLeaveEnable,omitempty"`
+	// Basic configuration of the LAG to which the current port belongs. Required (with lagId/id and lagType) when operation is \"aggregating\".
 	LagSetting *OswLagBasicVO `json:"lagSetting,omitempty"`
 	// LinkSpeed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G; 7: 25G; 8: 100G; 9: 40G.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -56,9 +59,9 @@ type OswPortSettingOpenApiVO struct {
 	MirroredPorts []int32 `json:"mirroredPorts,omitempty"`
 	// Indicates whether mld fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
-	// Port name
+	// Port name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \", should not start with +, @, = or -, and should not contain emoji characters.
 	Name *string `json:"name,omitempty"`
-	// Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING
+	// Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING. When operation is \"aggregating\", lagSetting, lagSetting.lagId (or id) and lagSetting.lagType are required.
 	Operation *string `json:"operation,omitempty"`
 	// PoE switch should be a value as follows: 0: Off; 1: 802.3at/af
 	Poe *int32 `json:"poe,omitempty"`
@@ -70,8 +73,11 @@ type OswPortSettingOpenApiVO struct {
 	ProfileOverrideEnable bool `json:"profileOverrideEnable"`
 	// SpanningTree enable status
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// Port Stack Setting
 	StackSetting *OswPortStackSettingVO `json:"stackSetting,omitempty"`
+	// Storm Control. Required when bandWidthCtrlType is 2 (Storming Control).
 	StormCtrl *OswStormCtrlOpenApiVO `json:"stormCtrl,omitempty"`
 	// TopoNotify enable status
 	TopoNotifyEnable *bool `json:"topoNotifyEnable,omitempty"`

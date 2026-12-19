@@ -21,10 +21,13 @@ var _ MappedNullable = &InternetPortOpenApiVO{}
 
 // InternetPortOpenApiVO struct for InternetPortOpenApiVO
 type InternetPortOpenApiVO struct {
+	// The setting of the WAN lte.
 	LteWanSetting *LteWanSettingOpenApiVO `json:"lteWanSetting,omitempty"`
 	// The Type of the Internet port as follows: 0: WAN; 1: USB; 2: LTE; 3: DSL.
 	Type int32 `json:"type"`
+	// The setting of the USB lte.
 	UsbLteSetting *UsbLteSettingOpenApiVO `json:"usbLteSetting,omitempty"`
+	// The setting of the WAN port.
 	WanPortSetting *WanPortSettingOpenApiVO `json:"wanPortSetting,omitempty"`
 }
 

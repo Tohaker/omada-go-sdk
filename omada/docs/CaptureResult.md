@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **int32** | The Status of package capturing. 0: Ongoing, 1: Some error occurs, 2: Local mode capture done, which can download capture file, 3: Default status, which can not download capture file. | [optional] 
+**Status** | Pointer to **int32** | status should be a value as follows: 0: Ongoing; 1: Some error occurs; 2: Local mode capture done, which can download capture file; 3: Default status, which cannot download capture file. | [optional] 
 
 ## Methods
 

@@ -23,16 +23,16 @@ type ClientDeleteFilter struct {
 	Block *bool `json:"block,omitempty"`
 	// Connect success, filter by connectSuccess field if provided.
 	ConnectSuccess *bool `json:"connectSuccess,omitempty"`
-	// End timestamp, in seconds, such as 1682000000.
-	End *int64 `json:"end,omitempty"`
 	// Guest, filter by guest field if provided.
 	Guest *bool `json:"guest,omitempty"`
 	// RateLimit, filter by rateLimit field if provided.
 	RateLimit *bool `json:"rateLimit,omitempty"`
 	// Searching for clients to delete, Searching by client mac, client name.
 	SearchKey *string `json:"searchKey,omitempty"`
+	// End timestamp, in seconds, such as 1682000000.
+	TimeEnd *int64 `json:"timeEnd,omitempty"`
 	// Start timestamp, in seconds, such as 1682000000.
-	Start *int64 `json:"start,omitempty"`
+	TimeStart *int64 `json:"timeStart,omitempty"`
 	// Wireless, filter by wireless field if provided.
 	Wireless *bool `json:"wireless,omitempty"`
 }
@@ -116,38 +116,6 @@ func (o *ClientDeleteFilter) HasConnectSuccess() bool {
 // SetConnectSuccess gets a reference to the given bool and assigns it to the ConnectSuccess field.
 func (o *ClientDeleteFilter) SetConnectSuccess(v bool) {
 	o.ConnectSuccess = &v
-}
-
-// GetEnd returns the End field value if set, zero value otherwise.
-func (o *ClientDeleteFilter) GetEnd() int64 {
-	if o == nil || IsNil(o.End) {
-		var ret int64
-		return ret
-	}
-	return *o.End
-}
-
-// GetEndOk returns a tuple with the End field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ClientDeleteFilter) GetEndOk() (*int64, bool) {
-	if o == nil || IsNil(o.End) {
-		return nil, false
-	}
-	return o.End, true
-}
-
-// HasEnd returns a boolean if a field has been set.
-func (o *ClientDeleteFilter) HasEnd() bool {
-	if o != nil && !IsNil(o.End) {
-		return true
-	}
-
-	return false
-}
-
-// SetEnd gets a reference to the given int64 and assigns it to the End field.
-func (o *ClientDeleteFilter) SetEnd(v int64) {
-	o.End = &v
 }
 
 // GetGuest returns the Guest field value if set, zero value otherwise.
@@ -246,36 +214,68 @@ func (o *ClientDeleteFilter) SetSearchKey(v string) {
 	o.SearchKey = &v
 }
 
-// GetStart returns the Start field value if set, zero value otherwise.
-func (o *ClientDeleteFilter) GetStart() int64 {
-	if o == nil || IsNil(o.Start) {
+// GetTimeEnd returns the TimeEnd field value if set, zero value otherwise.
+func (o *ClientDeleteFilter) GetTimeEnd() int64 {
+	if o == nil || IsNil(o.TimeEnd) {
 		var ret int64
 		return ret
 	}
-	return *o.Start
+	return *o.TimeEnd
 }
 
-// GetStartOk returns a tuple with the Start field value if set, nil otherwise
+// GetTimeEndOk returns a tuple with the TimeEnd field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientDeleteFilter) GetStartOk() (*int64, bool) {
-	if o == nil || IsNil(o.Start) {
+func (o *ClientDeleteFilter) GetTimeEndOk() (*int64, bool) {
+	if o == nil || IsNil(o.TimeEnd) {
 		return nil, false
 	}
-	return o.Start, true
+	return o.TimeEnd, true
 }
 
-// HasStart returns a boolean if a field has been set.
-func (o *ClientDeleteFilter) HasStart() bool {
-	if o != nil && !IsNil(o.Start) {
+// HasTimeEnd returns a boolean if a field has been set.
+func (o *ClientDeleteFilter) HasTimeEnd() bool {
+	if o != nil && !IsNil(o.TimeEnd) {
 		return true
 	}
 
 	return false
 }
 
-// SetStart gets a reference to the given int64 and assigns it to the Start field.
-func (o *ClientDeleteFilter) SetStart(v int64) {
-	o.Start = &v
+// SetTimeEnd gets a reference to the given int64 and assigns it to the TimeEnd field.
+func (o *ClientDeleteFilter) SetTimeEnd(v int64) {
+	o.TimeEnd = &v
+}
+
+// GetTimeStart returns the TimeStart field value if set, zero value otherwise.
+func (o *ClientDeleteFilter) GetTimeStart() int64 {
+	if o == nil || IsNil(o.TimeStart) {
+		var ret int64
+		return ret
+	}
+	return *o.TimeStart
+}
+
+// GetTimeStartOk returns a tuple with the TimeStart field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientDeleteFilter) GetTimeStartOk() (*int64, bool) {
+	if o == nil || IsNil(o.TimeStart) {
+		return nil, false
+	}
+	return o.TimeStart, true
+}
+
+// HasTimeStart returns a boolean if a field has been set.
+func (o *ClientDeleteFilter) HasTimeStart() bool {
+	if o != nil && !IsNil(o.TimeStart) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeStart gets a reference to the given int64 and assigns it to the TimeStart field.
+func (o *ClientDeleteFilter) SetTimeStart(v int64) {
+	o.TimeStart = &v
 }
 
 // GetWireless returns the Wireless field value if set, zero value otherwise.
@@ -326,9 +326,6 @@ func (o ClientDeleteFilter) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ConnectSuccess) {
 		toSerialize["connectSuccess"] = o.ConnectSuccess
 	}
-	if !IsNil(o.End) {
-		toSerialize["end"] = o.End
-	}
 	if !IsNil(o.Guest) {
 		toSerialize["guest"] = o.Guest
 	}
@@ -338,8 +335,11 @@ func (o ClientDeleteFilter) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SearchKey) {
 		toSerialize["searchKey"] = o.SearchKey
 	}
-	if !IsNil(o.Start) {
-		toSerialize["start"] = o.Start
+	if !IsNil(o.TimeEnd) {
+		toSerialize["timeEnd"] = o.TimeEnd
+	}
+	if !IsNil(o.TimeStart) {
+		toSerialize["timeStart"] = o.TimeStart
 	}
 	if !IsNil(o.Wireless) {
 		toSerialize["wireless"] = o.Wireless

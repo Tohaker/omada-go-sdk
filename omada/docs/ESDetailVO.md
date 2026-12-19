@@ -4,114 +4,122 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site of the device | [optional] 
 **Active** | Pointer to **bool** | whether to active the device(cloud base exclusive) | [optional] 
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
+**AdoptFailType** | Pointer to **int32** | Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error | [optional] 
 **Block** | Pointer to **string** | Block information | [optional] 
 **BlockNum** | Pointer to **int32** | Block Num | [optional] 
+**BluetoothEnable** | Pointer to **bool** | Whether to enable Bluetooth | [optional] 
 **BoundDeviceTemplate** | Pointer to **bool** | Whether the device is bound to device template | [optional] 
 **BoundSiteTemplate** | Pointer to **bool** | Whether the site where the device is located is bound to a site template | [optional] 
+**BpduGuardTimer** | Pointer to **int32** | STP BPDU guard timer. | [optional] 
 **Category** | Pointer to **string** | Category of license | [optional] 
 **Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
 **CompoundModel** | Pointer to **string** | Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0 | [optional] 
-**CpuUtil** | Pointer to **int32** |  | [optional] 
+**CpuUtil** | Pointer to **int32** | Real-time CPU usage. | [optional] 
 **CustomId** | Pointer to **string** | Customer ID | [optional] 
 **CustomName** | Pointer to **string** | Customer name | [optional] 
 **Description** | Pointer to **string** | Description of the device | [optional] 
-**DevCap** | Pointer to [**OswDevCapVO**](OswDevCapVO.md) |  | [optional] 
-**DeviceMisc** | Pointer to [**OswDeviceMiscVO**](OswDeviceMiscVO.md) |  | [optional] 
+**DevCap** | Pointer to [**OswDevCapVO**](OswDevCapVO.md) | Device capability. | [optional] 
+**DeviceMisc** | Pointer to [**OswDeviceMiscVO**](OswDeviceMiscVO.md) | Device miscellaneous information. | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device series type.DeviceSeriesType should be a value as follows: 0:advanced;1:pro | [optional] 
 **DeviceTemplateAvailable** | Pointer to **bool** | Whether there is an available device template for the device; it is false if the model is not supported or the site template has not created the corresponding device template. | [optional] 
 **DisableHwReset** | Pointer to **bool** | Whether to disable hardware reset | [optional] 
-**DownlinkList** | Pointer to [**[]OswDownlinkVO**](OswDownlinkVO.md) |  | [optional] 
-**Download** | Pointer to **int64** |  | [optional] 
+**DownlinkList** | Pointer to [**[]OswDownlinkVO**](OswDownlinkVO.md) | Downlink Omada device list. | [optional] 
+**Download** | Pointer to **int64** | Real-time total downstream traffic (bytes). | [optional] 
 **DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive) | [optional] 
 **DueTimeLeft** | Pointer to **int64** | Milliseconds from the current moment to the expiration time(cloud base exclusive) | [optional] 
 **EcspFirstVersion** | Pointer to **int32** | Ecsp first version | [optional] 
 **Eos** | Pointer to **int64** | End of support time of device(CBC exclusive) | [optional] 
 **Eost** | Pointer to **int64** | End of service time of device(CBC exclusive) | [optional] 
 **Es** | Pointer to **bool** | Whether the device is Agile Series Switch | [optional] 
-**FanStatus** | Pointer to **int32** |  | [optional] 
+**Factory** | Pointer to **bool** | Whether the device is factory | [optional] 
+**FanStatus** | Pointer to **int32** | FanStatus should be a value as follows: 0: normal; 1: fault; 2: no fan. | [optional] 
 **FirmwareVersion** | Pointer to **string** | Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821 | [optional] 
 **ForgetId** | Pointer to **string** | Forget ID of device | [optional] 
-**ForwardDelay** | Pointer to **int32** |  | [optional] 
+**ForwardDelay** | Pointer to **int32** | STP forward delay. | [optional] 
 **HwVersion** | Pointer to **string** | Version of hardware,for example 1.0 | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
+**Id** | Pointer to **string** | Switch ID. | [optional] 
 **InWhitelist** | Pointer to **bool** | Whether the device is in white list | [optional] 
 **InitialUnbindingLimit** | Pointer to **int32** | Initial unbind count for license(cloud base exclusive) | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**IpSetting** | Pointer to [**IpSettingVO**](IpSettingVO.md) |  | [optional] 
-**JumboEnable** | Pointer to **bool** |  | [optional] 
-**Lags** | Pointer to [**[]OswLagVO**](OswLagVO.md) |  | [optional] 
-**LastSeen** | Pointer to **int64** |  | [optional] 
+**Ip** | Pointer to **string** | IP address, such as 192.168.0.105. | [optional] 
+**IpSetting** | Pointer to [**IpSettingVO**](IpSettingVO.md) | IP setting of the switch. | [optional] 
+**JumboEnable** | Pointer to **bool** | Whether jumbo frame is enabled. Enabled by default. | [optional] 
+**Lags** | Pointer to [**[]OswLagVO**](OswLagVO.md) | LAG information. | [optional] 
+**LastSeen** | Pointer to **int64** | Last active time. | [optional] 
 **LatestVersion** | Pointer to **string** | Latest firmware version | [optional] 
-**LedSetting** | Pointer to **int32** |  | [optional] 
+**LedSetting** | Pointer to **int32** | LED setting should be a value as follows: 0: Off; 1: On; 2: Follow site. Default is follow site. | [optional] 
 **LicenseId** | Pointer to **string** | License key on detail page of device(cloud base exclusive) | [optional] 
 **LicenseStatus** | Pointer to **int32** | License status(cloud base exclusive).LicenseStatus should be a value as follows: 0:unActive 1:Unbind 2:Expired 3:active | [optional] 
 **LicenseUnbindingLimit** | Pointer to **int32** | Remaining unbind count for license on detail Page of device(cloud base exclusive) | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
-**Loop** | Pointer to **string** |  | [optional] 
-**LoopbackDetectEnable** | Pointer to **bool** |  | [optional] 
-**LoopbackNum** | Pointer to **int32** |  | [optional] 
+**LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
+**Loop** | Pointer to **string** | Loop information. | [optional] 
+**LoopbackDetectEnable** | Pointer to **bool** | Whether loopback detection is enabled. | [optional] 
+**LoopbackNum** | Pointer to **int32** | Number of loops. | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
-**ManagerMark** | Pointer to **int32** |  | [optional] 
-**MaxAge** | Pointer to **int32** |  | [optional] 
-**MemUtil** | Pointer to **int32** |  | [optional] 
+**ManagerMark** | Pointer to **int32** | Status of the pending switch. | [optional] 
+**MaxAge** | Pointer to **int32** | STP max age. | [optional] 
+**MemUtil** | Pointer to **int32** | Real-time memory usage. | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **MoveSiteId** | Pointer to **string** | Record that the device is in a moveSite operation; if it is null, then it is not in the moveSite operation. | [optional] 
-**Multicast** | Pointer to [**OswLanMulticastVO**](OswLanMulticastVO.md) |  | [optional] 
-**MvlanBridgeVlan** | Pointer to **int32** |  | [optional] 
-**MvlanNetworkId** | Pointer to **string** |  | [optional] 
+**Multicast** | Pointer to [**OswLanMulticastVO**](OswLanMulticastVO.md) | Multicast configuration of the switch. | [optional] 
+**MvlanBridgeVlan** | Pointer to **int32** | Bridge VLAN of the management VLAN. Only present when mvlanNetworkId is a bridge VLAN. | [optional] 
+**MvlanNetworkId** | Pointer to **string** | Network ID of the management VLAN. | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
-**NeedUpgrade** | Pointer to **bool** |  | [optional] 
-**NetworkNotify** | Pointer to **bool** |  | [optional] 
+**NeedUpgrade** | Pointer to **bool** | Whether the device needs upgrade. | [optional] 
+**NetworkNotify** | Pointer to **bool** | Whether to show a prompt in the Network section of the detail page. True when a port or LAG uses the All profile, the profile exceeds the network limit of the Easy Managed Switch, and the prompt has not been viewed. | [optional] 
 **OmadacId** | Pointer to **string** | OmadacId of the device | [optional] 
-**PoeRemain** | Pointer to **float64** |  | [optional] 
-**PoeRemainPercent** | Pointer to **float64** |  | [optional] 
-**PoeTotalPower** | Pointer to **float64** |  | [optional] 
-**Ports** | Pointer to [**[]OswPortVO**](OswPortVO.md) |  | [optional] 
-**PowerAlertEnable** | Pointer to **bool** |  | [optional] 
-**PowerStatusList** | Pointer to [**[]OswPortAlertStatusVO**](OswPortAlertStatusVO.md) |  | [optional] 
-**Priority** | Pointer to **int32** |  | [optional] 
-**PublicIp** | Pointer to **string** |  | [optional] 
+**OutOfSync** | Pointer to **int32** | Whether the device is out of sync. 1: out of sync | [optional] 
+**PoeRemain** | Pointer to **float64** | PoE remaining power (W). | [optional] 
+**PoeRemainPercent** | Pointer to **float64** | PoE remaining power percentage. | [optional] 
+**PoeTotalPower** | Pointer to **float64** | PoE total power (W). | [optional] 
+**Ports** | Pointer to [**[]OswPortVO**](OswPortVO.md) | Ports information, including port configuration and real-time port status. | [optional] 
+**PowerAlertEnable** | Pointer to **bool** | Whether power alert is enabled. | [optional] 
+**PowerStatusList** | Pointer to [**[]OswPortAlertStatusVO**](OswPortAlertStatusVO.md) | Status list of the power supplies. | [optional] 
+**Priority** | Pointer to **int32** | STP priority. | [optional] 
+**PublicIp** | Pointer to **string** | Public IP address. | [optional] 
 **Remember** | Pointer to **bool** | Whether to remember the device(deprecated) | [optional] 
 **RememberDevice** | Pointer to **int32** | Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site | [optional] 
-**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) |  | [optional] 
+**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) | Details of Replace Device. | [optional] 
 **Resource** | Pointer to **int32** | Data source.Resource should be a value as follows: 0:new created;1:from template;2:override | [optional] 
 **RxRate** | Pointer to **int64** | Rx Rate | [optional] 
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
+**Site** | Pointer to **string** | Site of the device | [optional] 
 **SiteName** | Pointer to **string** | Site name of the device | [optional] 
 **SiteTemplateId** | Pointer to **string** | Template ID bound to the site | [optional] 
 **SiteTemplateName** | Pointer to **string** | Template name bound to the site | [optional] 
-**Sn** | Pointer to **string** |  | [optional] 
+**Sn** | Pointer to **string** | SN code of the device. | [optional] 
 **SpecialModel** | Pointer to **string** | Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8 | [optional] 
-**Speeds** | Pointer to **[]int32** |  | [optional] 
-**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
+**Speeds** | Pointer to **[]int32** | Supported rate list for all ports. Each item should be a value as follows: 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G; 6: 5G. | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
-**Stp** | Pointer to **int32** |  | [optional] 
+**Stp** | Pointer to **int32** | Spanning Tree Protocol should be a value as follows: 0: Off; 1: STP; 2: RSTP; 3: MSTP. | [optional] 
 **SupportAnomaly** | Pointer to **bool** | Whether the device firmware support intelligent anomaly detection | [optional] 
 **SupportAutoAddOuiBasedVlan** | Pointer to **bool** | Whether support auto add oui based vlan. | [optional] 
-**SupportCableTest** | Pointer to **bool** |  | [optional] 
-**SupportGetOspfNeighborTable** | Pointer to **bool** |  | [optional] 
+**SupportCableTest** | Pointer to **bool** | Whether the switch supports cable test. | [optional] 
+**SupportGetOspfNeighborTable** | Pointer to **bool** | Whether the switch supports getting the OSPF neighbor table. | [optional] 
 **SupportHealth** | Pointer to **bool** | Support health | [optional] 
 **SupportLocatePort** | Pointer to **bool** | Whether the device supports locating port | [optional] 
-**SupportPortAlert** | Pointer to **bool** |  | [optional] 
-**SupportPowerAlert** | Pointer to **bool** |  | [optional] 
-**SupportStp** | Pointer to **bool** |  | [optional] 
-**TagIds** | Pointer to **[]string** |  | [optional] 
+**SupportPortAlert** | Pointer to **bool** | Whether the switch supports port alert. | [optional] 
+**SupportPowerAlert** | Pointer to **bool** | Whether the switch supports power alert. | [optional] 
+**SupportStp** | Pointer to **bool** | Whether the switch supports STP. | [optional] 
+**TagIds** | Pointer to **[]string** | IDs of the tags bound to the switch. | [optional] 
 **TemplateId** | Pointer to **string** | ID of the template bound to the device | [optional] 
 **TemplateName** | Pointer to **string** | Name of the template bound to the device | [optional] 
-**TemplateSettings** | Pointer to **[]int32** |  | [optional] 
+**TemplateSettings** | Pointer to **[]int32** | Configuration items selected in the switch template. | [optional] 
 **TerminalPrefix** | Pointer to **string** | TerminalPrefix represents the device name within the terminal function, designed to prevent terminal command recognition errors when device name contains illegal characters such as &#39;#&#39;. | [optional] 
-**TxHoldCount** | Pointer to **int32** |  | [optional] 
+**TxHoldCount** | Pointer to **int32** | STP transmit hold count. | [optional] 
 **TxRate** | Pointer to **int64** | Tx Rate | [optional] 
 **Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
-**UnknownMulticastRule** | Pointer to **int32** |  | [optional] 
-**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) |  | [optional] 
-**Upload** | Pointer to **int64** |  | [optional] 
-**Uptime** | Pointer to **string** |  | [optional] 
-**UptimeLong** | Pointer to **int64** |  | [optional] 
+**UnknownMulticastRule** | Pointer to **int32** | Action for unknown multicast groups should be a value as follows: 0: forward; 1: discard. Default is forward. | [optional] 
+**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) | Uplink Omada device. | [optional] 
+**UplinkPort** | Pointer to **int32** | Uplink port | [optional] 
+**UplinkStPort** | Pointer to **string** | Uplink standard port,unit/slot/port | [optional] 
+**Upload** | Pointer to **int64** | Real-time total upstream traffic (bytes). | [optional] 
+**Uptime** | Pointer to **string** | Device uptime. | [optional] 
+**UptimeLong** | Pointer to **int64** | Device uptime, in seconds (s). | [optional] 
 **Version** | Pointer to **string** | Simplified version of firmware,for example:2.5.0 | [optional] 
 
 ## Methods
@@ -132,31 +140,6 @@ will change when the set of required properties is changed
 NewESDetailVOWithDefaults instantiates a new ESDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *ESDetailVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *ESDetailVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *ESDetailVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *ESDetailVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetActive
 
@@ -208,6 +191,31 @@ SetAddedInAdvanced sets AddedInAdvanced field to given value.
 
 HasAddedInAdvanced returns a boolean if a field has been set.
 
+### GetAdoptFailType
+
+`func (o *ESDetailVO) GetAdoptFailType() int32`
+
+GetAdoptFailType returns the AdoptFailType field if non-nil, zero value otherwise.
+
+### GetAdoptFailTypeOk
+
+`func (o *ESDetailVO) GetAdoptFailTypeOk() (*int32, bool)`
+
+GetAdoptFailTypeOk returns a tuple with the AdoptFailType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdoptFailType
+
+`func (o *ESDetailVO) SetAdoptFailType(v int32)`
+
+SetAdoptFailType sets AdoptFailType field to given value.
+
+### HasAdoptFailType
+
+`func (o *ESDetailVO) HasAdoptFailType() bool`
+
+HasAdoptFailType returns a boolean if a field has been set.
+
 ### GetBlock
 
 `func (o *ESDetailVO) GetBlock() string`
@@ -258,6 +266,31 @@ SetBlockNum sets BlockNum field to given value.
 
 HasBlockNum returns a boolean if a field has been set.
 
+### GetBluetoothEnable
+
+`func (o *ESDetailVO) GetBluetoothEnable() bool`
+
+GetBluetoothEnable returns the BluetoothEnable field if non-nil, zero value otherwise.
+
+### GetBluetoothEnableOk
+
+`func (o *ESDetailVO) GetBluetoothEnableOk() (*bool, bool)`
+
+GetBluetoothEnableOk returns a tuple with the BluetoothEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBluetoothEnable
+
+`func (o *ESDetailVO) SetBluetoothEnable(v bool)`
+
+SetBluetoothEnable sets BluetoothEnable field to given value.
+
+### HasBluetoothEnable
+
+`func (o *ESDetailVO) HasBluetoothEnable() bool`
+
+HasBluetoothEnable returns a boolean if a field has been set.
+
 ### GetBoundDeviceTemplate
 
 `func (o *ESDetailVO) GetBoundDeviceTemplate() bool`
@@ -307,6 +340,31 @@ SetBoundSiteTemplate sets BoundSiteTemplate field to given value.
 `func (o *ESDetailVO) HasBoundSiteTemplate() bool`
 
 HasBoundSiteTemplate returns a boolean if a field has been set.
+
+### GetBpduGuardTimer
+
+`func (o *ESDetailVO) GetBpduGuardTimer() int32`
+
+GetBpduGuardTimer returns the BpduGuardTimer field if non-nil, zero value otherwise.
+
+### GetBpduGuardTimerOk
+
+`func (o *ESDetailVO) GetBpduGuardTimerOk() (*int32, bool)`
+
+GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBpduGuardTimer
+
+`func (o *ESDetailVO) SetBpduGuardTimer(v int32)`
+
+SetBpduGuardTimer sets BpduGuardTimer field to given value.
+
+### HasBpduGuardTimer
+
+`func (o *ESDetailVO) HasBpduGuardTimer() bool`
+
+HasBpduGuardTimer returns a boolean if a field has been set.
 
 ### GetCategory
 
@@ -808,6 +866,31 @@ SetEs sets Es field to given value.
 
 HasEs returns a boolean if a field has been set.
 
+### GetFactory
+
+`func (o *ESDetailVO) GetFactory() bool`
+
+GetFactory returns the Factory field if non-nil, zero value otherwise.
+
+### GetFactoryOk
+
+`func (o *ESDetailVO) GetFactoryOk() (*bool, bool)`
+
+GetFactoryOk returns a tuple with the Factory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactory
+
+`func (o *ESDetailVO) SetFactory(v bool)`
+
+SetFactory sets Factory field to given value.
+
+### HasFactory
+
+`func (o *ESDetailVO) HasFactory() bool`
+
+HasFactory returns a boolean if a field has been set.
+
 ### GetFanStatus
 
 `func (o *ESDetailVO) GetFanStatus() int32`
@@ -1257,6 +1340,31 @@ SetLicenseUnbindingLimit sets LicenseUnbindingLimit field to given value.
 `func (o *ESDetailVO) HasLicenseUnbindingLimit() bool`
 
 HasLicenseUnbindingLimit returns a boolean if a field has been set.
+
+### GetLocateEnable
+
+`func (o *ESDetailVO) GetLocateEnable() bool`
+
+GetLocateEnable returns the LocateEnable field if non-nil, zero value otherwise.
+
+### GetLocateEnableOk
+
+`func (o *ESDetailVO) GetLocateEnableOk() (*bool, bool)`
+
+GetLocateEnableOk returns a tuple with the LocateEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocateEnable
+
+`func (o *ESDetailVO) SetLocateEnable(v bool)`
+
+SetLocateEnable sets LocateEnable field to given value.
+
+### HasLocateEnable
+
+`func (o *ESDetailVO) HasLocateEnable() bool`
+
+HasLocateEnable returns a boolean if a field has been set.
 
 ### GetLocation
 
@@ -1708,6 +1816,31 @@ SetOmadacId sets OmadacId field to given value.
 
 HasOmadacId returns a boolean if a field has been set.
 
+### GetOutOfSync
+
+`func (o *ESDetailVO) GetOutOfSync() int32`
+
+GetOutOfSync returns the OutOfSync field if non-nil, zero value otherwise.
+
+### GetOutOfSyncOk
+
+`func (o *ESDetailVO) GetOutOfSyncOk() (*int32, bool)`
+
+GetOutOfSyncOk returns a tuple with the OutOfSync field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutOfSync
+
+`func (o *ESDetailVO) SetOutOfSync(v int32)`
+
+SetOutOfSync sets OutOfSync field to given value.
+
+### HasOutOfSync
+
+`func (o *ESDetailVO) HasOutOfSync() bool`
+
+HasOutOfSync returns a boolean if a field has been set.
+
 ### GetPoeRemain
 
 `func (o *ESDetailVO) GetPoeRemain() float64`
@@ -2057,6 +2190,31 @@ SetShowModel sets ShowModel field to given value.
 `func (o *ESDetailVO) HasShowModel() bool`
 
 HasShowModel returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *ESDetailVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *ESDetailVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *ESDetailVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *ESDetailVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetSiteName
 
@@ -2757,6 +2915,56 @@ SetUplink sets Uplink field to given value.
 `func (o *ESDetailVO) HasUplink() bool`
 
 HasUplink returns a boolean if a field has been set.
+
+### GetUplinkPort
+
+`func (o *ESDetailVO) GetUplinkPort() int32`
+
+GetUplinkPort returns the UplinkPort field if non-nil, zero value otherwise.
+
+### GetUplinkPortOk
+
+`func (o *ESDetailVO) GetUplinkPortOk() (*int32, bool)`
+
+GetUplinkPortOk returns a tuple with the UplinkPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUplinkPort
+
+`func (o *ESDetailVO) SetUplinkPort(v int32)`
+
+SetUplinkPort sets UplinkPort field to given value.
+
+### HasUplinkPort
+
+`func (o *ESDetailVO) HasUplinkPort() bool`
+
+HasUplinkPort returns a boolean if a field has been set.
+
+### GetUplinkStPort
+
+`func (o *ESDetailVO) GetUplinkStPort() string`
+
+GetUplinkStPort returns the UplinkStPort field if non-nil, zero value otherwise.
+
+### GetUplinkStPortOk
+
+`func (o *ESDetailVO) GetUplinkStPortOk() (*string, bool)`
+
+GetUplinkStPortOk returns a tuple with the UplinkStPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUplinkStPort
+
+`func (o *ESDetailVO) SetUplinkStPort(v string)`
+
+SetUplinkStPort sets UplinkStPort field to given value.
+
+### HasUplinkStPort
+
+`func (o *ESDetailVO) HasUplinkStPort() bool`
+
+HasUplinkStPort returns a boolean if a field has been set.
 
 ### GetUpload
 

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VirtualWanInfoOpenApiVO**](VirtualWanInfoOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]VirtualWanInfoOpenApiVO**](VirtualWanInfoOpenApiVO.md) | Items on the current page. | [optional] 
 **NumReachLimit** | Pointer to **bool** | Whether the virtual WAN reaches number limit. | [optional] 
 **SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. | [optional] 
 **SupportMssClamping** | Pointer to **bool** | Whether the pppoe supports mss clamping. | [optional] 

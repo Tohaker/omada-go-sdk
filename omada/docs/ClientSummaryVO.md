@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | Pointer to **int32** |  | [optional] 
-**WiredClient** | Pointer to **int32** |  | [optional] 
-**WirelessClient** | Pointer to **int32** |  | [optional] 
+**Total** | Pointer to **int32** | Total number of clients. | [optional] 
+**WiredClient** | Pointer to **int32** | Number of wired clients. | [optional] 
+**WirelessClient** | Pointer to **int32** | Number of wireless clients. | [optional] 
 
 ## Methods
 

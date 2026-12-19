@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BridgeVlan** | Pointer to **int32** | bridgeVlan. If support vlan pool, use lanNetworkVlanIds instead.  If customMode&#x3D;1, this filed must be null. | [optional] 
+**BridgeVlan** | Pointer to **int32** | bridgeVlan. If customMode&#x3D;1, this field must be null. | [optional] 
 **CustomMode** | **int32** | If mode&#x3D;1, this field must be entered.If a device does not support multiple VLANs, the smallest VLAN you configured will be applied to the SSID. customMode should be a value as follows: 0:by Network; 1:by Vlan. | 
-**LanNetworkId** | Pointer to **string** | lanNetworkId. If support vlan pool, use lanNetworkVlanIds instead. If customMode&#x3D;1, this filed must be null. If both lanNetwork and lanNetworkVlanIds parameters exist, the vlanId will actually take effect with the lanNetwork with the smallest vlanId in the lanNetworkVlanIds parameter. | [optional] 
-**VlanId** | Pointer to **int32** | vlanId. If support vlanPool, use vlanPoolIds instead. If customMode&#x3D;0, this filed must be null. If both the vlanId and vlanPoolIds parameters exist, the vlanId will actually take effect at the minimum value in the vlanPoolIds parameter. | [optional] 
+**LanNetworkId** | Pointer to **string** | lanNetworkId. If customMode&#x3D;1, this field must be null. | [optional] 
+**VlanId** | Pointer to **int32** | vlanId. If customMode&#x3D;0, this field must be null.  | [optional] 
 
 ## Methods
 

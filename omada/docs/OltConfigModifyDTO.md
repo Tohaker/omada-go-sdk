@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
 **TagIds** | Pointer to **[]string** | Tag ID list | [optional] 
 

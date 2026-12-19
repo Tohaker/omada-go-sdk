@@ -19,7 +19,9 @@ var _ MappedNullable = &UpdateSsidRateLimitOpenApiVO{}
 
 // UpdateSsidRateLimitOpenApiVO struct for UpdateSsidRateLimitOpenApiVO
 type UpdateSsidRateLimitOpenApiVO struct {
+	// Client rate limit config.
 	ClientRateLimit *RateLimitSettingOpenApiVO `json:"clientRateLimit,omitempty"`
+	// SSID rate limit config.
 	SsidRateLimit *RateLimitSettingOpenApiVO `json:"ssidRateLimit,omitempty"`
 }
 

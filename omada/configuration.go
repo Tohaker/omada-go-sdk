@@ -93,7 +93,7 @@ func NewConfiguration() *Configuration {
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
-				URL: "https://use1-omada-northbound.tplinkcloud.com",
+				URL: "http://localhost:8088",
 				Description: "Generated server url",
 			},
 		},

@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Advices** | Pointer to [**map[string]AnomalyAdviceVO**](AnomalyAdviceVO.md) |  | [optional] 
-**Clients** | Pointer to [**map[string]ClientObjectDTO**](ClientObjectDTO.md) |  | [optional] 
-**ContentParams** | Pointer to **map[string]string** |  | [optional] 
-**Detail** | Pointer to **map[string]map[string]interface{}** |  | [optional] 
-**Devices** | Pointer to [**map[string]DeviceObjectDTO**](DeviceObjectDTO.md) |  | [optional] 
-**TitleParams** | Pointer to **map[string]string** |  | [optional] 
+**Advices** | Pointer to [**map[string]AnomalyAdviceVO**](AnomalyAdviceVO.md) | Operation advices of the cause. The map key is the advice code; the map value is the advice. | [optional] 
+**Clients** | Pointer to [**map[string]ClientObjectDTO**](ClientObjectDTO.md) | Client objects map. The map key is the client MAC address; the map value is the client object. | [optional] 
+**ContentParams** | Pointer to **map[string]string** | Parameters used by the cause content. The map key is a parameter name; the map value is the parameter value. Available parameters differ per event. | [optional] 
+**Detail** | Pointer to **map[string]map[string]interface{}** | Chart data of the cause, such as curve, timeline, list, bar chart, protocol replay and port PoE. The map key is a chart name; the map value is the chart data, whose structure depends on the chart type. | [optional] 
+**Devices** | Pointer to [**map[string]DeviceObjectDTO**](DeviceObjectDTO.md) | Device objects map. The map key is the device MAC address; the map value is the device object. | [optional] 
+**TitleParams** | Pointer to **map[string]string** | Parameters used by the cause title. The map key is a parameter name; the map value is the parameter value. | [optional] 
 
 ## Methods
 

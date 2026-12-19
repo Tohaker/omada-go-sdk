@@ -19,7 +19,7 @@ import (
 // checks if the RadiusUserInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadiusUserInfoOpenApiVO{}
 
-// RadiusUserInfoOpenApiVO User name and password, required when parameter [type] is 0.
+// RadiusUserInfoOpenApiVO struct for RadiusUserInfoOpenApiVO
 type RadiusUserInfoOpenApiVO struct {
 	// Build-in RADIUS profile user password. Password should contain 1 to 64 characters
 	Password string `json:"password"`

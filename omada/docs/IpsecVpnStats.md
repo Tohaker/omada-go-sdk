@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** |  | [optional] 
 **Direction** | Pointer to **string** | SA direction should be a value as follows: in; out | [optional] 
 **Id** | Pointer to **int32** | VPN ID | [optional] 
 **LocalPeerIp** | Pointer to **string** | IP address of the local peer | [optional] 
@@ -12,6 +11,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | VPN name | [optional] 
 **RemotePeerIp** | Pointer to **string** | IP address of the remote peer | [optional] 
 **RemoteSa** | Pointer to **string** | Remote network segment of SA Cover | [optional] 
+**Site** | Pointer to **string** | site Id | [optional] 
 **Status** | Pointer to **bool** | VPN status, whether to enable VPN  | [optional] 
 
 ## Methods
@@ -32,31 +32,6 @@ will change when the set of required properties is changed
 NewIpsecVpnStatsWithDefaults instantiates a new IpsecVpnStats object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *IpsecVpnStats) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *IpsecVpnStats) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *IpsecVpnStats) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *IpsecVpnStats) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetDirection
 
@@ -232,6 +207,31 @@ SetRemoteSa sets RemoteSa field to given value.
 `func (o *IpsecVpnStats) HasRemoteSa() bool`
 
 HasRemoteSa returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *IpsecVpnStats) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *IpsecVpnStats) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *IpsecVpnStats) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *IpsecVpnStats) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStatus
 

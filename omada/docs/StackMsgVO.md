@@ -6,10 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AbnormalReason** | Pointer to **int32** | Causes of abnormal | [optional] 
 **AccountVrfId** | Pointer to **string** | The VRF ID for account traffic | [optional] 
+**AcctSourceVlanId** | Pointer to **int32** | The source VLAN ID for account traffic | [optional] 
+**AuthSourceVlanId** | Pointer to **int32** | The source VLAN ID for auth traffic | [optional] 
 **AuthVrfId** | Pointer to **string** | The VRF ID for auth traffic | [optional] 
+**Id** | Pointer to **string** | Stack ID, unified primary ID | [optional] 
 **MasterMac** | Pointer to **string** | Stack masterMac | [optional] 
 **Priority** | Pointer to **int32** | Stack priority | [optional] 
-**StackId** | Pointer to **string** | Stack ID | [optional] 
+**StackId** | Pointer to **string** | Stack ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **StackName** | Pointer to **string** | Stack name | [optional] 
 **StackPorts** | Pointer to [**[]OswStackPortGroupVO**](OswStackPortGroupVO.md) | The stack port that has been configured on the current unit | [optional] 
 **StackStatus** | Pointer to **int32** | StackStatus should be a value as follows: 0: normal; 1: abnormal; 2: stack not ready | [optional] 
@@ -84,6 +87,56 @@ SetAccountVrfId sets AccountVrfId field to given value.
 
 HasAccountVrfId returns a boolean if a field has been set.
 
+### GetAcctSourceVlanId
+
+`func (o *StackMsgVO) GetAcctSourceVlanId() int32`
+
+GetAcctSourceVlanId returns the AcctSourceVlanId field if non-nil, zero value otherwise.
+
+### GetAcctSourceVlanIdOk
+
+`func (o *StackMsgVO) GetAcctSourceVlanIdOk() (*int32, bool)`
+
+GetAcctSourceVlanIdOk returns a tuple with the AcctSourceVlanId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAcctSourceVlanId
+
+`func (o *StackMsgVO) SetAcctSourceVlanId(v int32)`
+
+SetAcctSourceVlanId sets AcctSourceVlanId field to given value.
+
+### HasAcctSourceVlanId
+
+`func (o *StackMsgVO) HasAcctSourceVlanId() bool`
+
+HasAcctSourceVlanId returns a boolean if a field has been set.
+
+### GetAuthSourceVlanId
+
+`func (o *StackMsgVO) GetAuthSourceVlanId() int32`
+
+GetAuthSourceVlanId returns the AuthSourceVlanId field if non-nil, zero value otherwise.
+
+### GetAuthSourceVlanIdOk
+
+`func (o *StackMsgVO) GetAuthSourceVlanIdOk() (*int32, bool)`
+
+GetAuthSourceVlanIdOk returns a tuple with the AuthSourceVlanId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthSourceVlanId
+
+`func (o *StackMsgVO) SetAuthSourceVlanId(v int32)`
+
+SetAuthSourceVlanId sets AuthSourceVlanId field to given value.
+
+### HasAuthSourceVlanId
+
+`func (o *StackMsgVO) HasAuthSourceVlanId() bool`
+
+HasAuthSourceVlanId returns a boolean if a field has been set.
+
 ### GetAuthVrfId
 
 `func (o *StackMsgVO) GetAuthVrfId() string`
@@ -108,6 +161,31 @@ SetAuthVrfId sets AuthVrfId field to given value.
 `func (o *StackMsgVO) HasAuthVrfId() bool`
 
 HasAuthVrfId returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *StackMsgVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *StackMsgVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *StackMsgVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *StackMsgVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetMasterMac
 

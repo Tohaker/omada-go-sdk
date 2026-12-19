@@ -17,7 +17,7 @@ import (
 // checks if the IncidentVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncidentVO{}
 
-// IncidentVO Incident statistics
+// IncidentVO struct for IncidentVO
 type IncidentVO struct {
 	// Critical incident count
 	Critical *int32 `json:"critical,omitempty"`

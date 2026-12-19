@@ -19,13 +19,19 @@ import (
 // checks if the OswNetworkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswNetworkVO{}
 
-// OswNetworkVO VLAN Interface.
+// OswNetworkVO struct for OswNetworkVO
 type OswNetworkVO struct {
+	// Network DHCP relay settings.
 	DhcpRelay *OswDhcpRelayVO `json:"dhcpRelay,omitempty"`
+	// Network DHCP server settings.
 	DhcpServer *OswDhcpServerVO `json:"dhcpServer,omitempty"`
 	// Network ID
 	Id *string `json:"id,omitempty"`
+	// Interface runtime information, including IPv4/IPv6, OSPF and VRRP.
+	InterfaceInfo *OswInterfaceInfoVO `json:"interfaceInfo,omitempty"`
+	// Network IP setting.
 	Ip *OswIpSettingVO `json:"ip,omitempty"`
+	// Network IPV6 setting.
 	Ipv6 *OswIpv6SettingVO `json:"ipv6,omitempty"`
 	// Enable IPV6 or not.
 	Ipv6Enable *bool `json:"ipv6Enable,omitempty"`
@@ -159,6 +165,38 @@ func (o *OswNetworkVO) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *OswNetworkVO) SetId(v string) {
 	o.Id = &v
+}
+
+// GetInterfaceInfo returns the InterfaceInfo field value if set, zero value otherwise.
+func (o *OswNetworkVO) GetInterfaceInfo() OswInterfaceInfoVO {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		var ret OswInterfaceInfoVO
+		return ret
+	}
+	return *o.InterfaceInfo
+}
+
+// GetInterfaceInfoOk returns a tuple with the InterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswNetworkVO) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool) {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		return nil, false
+	}
+	return o.InterfaceInfo, true
+}
+
+// HasInterfaceInfo returns a boolean if a field has been set.
+func (o *OswNetworkVO) HasInterfaceInfo() bool {
+	if o != nil && !IsNil(o.InterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetInterfaceInfo gets a reference to the given OswInterfaceInfoVO and assigns it to the InterfaceInfo field.
+func (o *OswNetworkVO) SetInterfaceInfo(v OswInterfaceInfoVO) {
+	o.InterfaceInfo = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -491,6 +529,9 @@ func (o OswNetworkVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.InterfaceInfo) {
+		toSerialize["interfaceInfo"] = o.InterfaceInfo
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip

@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ForwardDelay** | Pointer to **int32** | forwardDelay should be between 4 and 30. | [optional] 
-**HelloTime** | Pointer to **int32** | helloTime should be between 1 and 10. | [optional] 
+**BpduGuardTimer** | Pointer to **int32** | STP BPDU Guard Timer. 0:manual recovery,10-50000(seconds): auto recovery | [optional] 
+**ForwardDelay** | Pointer to **int32** | forwardDelay should be between 4 and 30. Required when stp is not 0. | [optional] 
+**HelloTime** | Pointer to **int32** | helloTime should be between 1 and 10. Required when stp is not 0. | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | LoopbackDetectEnable | [optional] 
-**MaxAge** | Pointer to **int32** | maxAge should be between 6 and 40. | [optional] 
-**MaxHops** | Pointer to **int32** | maxHops should be between 1 and 40. maxHops is only allowed when the STP type is MSTP. | [optional] 
-**Mstp** | Pointer to [**OswStpMstpConfigOpenApiVO**](OswStpMstpConfigOpenApiVO.md) |  | [optional] 
-**Priority** | Pointer to **int32** | Parameter [priority] should be an integer from 0 to 61440 and divisible by 4096. | [optional] 
-**Rpvst** | Pointer to [**OswStpRpvstVO**](OswStpRpvstVO.md) |  | [optional] 
+**MaxAge** | Pointer to **int32** | maxAge should be between 6 and 40. Required when stp is not 0. | [optional] 
+**MaxHops** | Pointer to **int32** | maxHops should be between 1 and 40. Required when stp is 3. | [optional] 
+**Mstp** | Pointer to [**OswStpMstpConfigOpenApiVO**](OswStpMstpConfigOpenApiVO.md) | STP MSTP Config, must not be null when stp is 3. | [optional] 
+**Priority** | Pointer to **int32** | Parameter [priority] should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1, 2 or 3. | [optional] 
+**Rpvst** | Pointer to [**OswStpRpvstVO**](OswStpRpvstVO.md) | STP RPVST Config, must not be null when stp is 4. | [optional] 
 **Stp** | Pointer to **int32** | STP should be a value as follows: 0: OFF 1: STP 2: RSTP 3: MSTP 4: RPVST  | [optional] 
-**TxHoldCount** | Pointer to **int32** | txHoldCount should be between 1 and 20. | [optional] 
+**TxHoldCount** | Pointer to **int32** | txHoldCount should be between 1 and 20. Required when stp is not 0. | [optional] 
 
 ## Methods
 
@@ -33,6 +34,31 @@ will change when the set of required properties is changed
 NewSwitchLoopbackControlWithDefaults instantiates a new SwitchLoopbackControl object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBpduGuardTimer
+
+`func (o *SwitchLoopbackControl) GetBpduGuardTimer() int32`
+
+GetBpduGuardTimer returns the BpduGuardTimer field if non-nil, zero value otherwise.
+
+### GetBpduGuardTimerOk
+
+`func (o *SwitchLoopbackControl) GetBpduGuardTimerOk() (*int32, bool)`
+
+GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBpduGuardTimer
+
+`func (o *SwitchLoopbackControl) SetBpduGuardTimer(v int32)`
+
+SetBpduGuardTimer sets BpduGuardTimer field to given value.
+
+### HasBpduGuardTimer
+
+`func (o *SwitchLoopbackControl) HasBpduGuardTimer() bool`
+
+HasBpduGuardTimer returns a boolean if a field has been set.
 
 ### GetForwardDelay
 

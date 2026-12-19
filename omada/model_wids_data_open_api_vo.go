@@ -27,7 +27,7 @@ type WidsDataOpenApiVO struct {
 	DetectMac *string `json:"detectMac,omitempty"`
 	// Detection event level (0:Alert,1:Major,2:Normal).
 	Level *int32 `json:"level,omitempty"`
-	// Detection time.
+	// Detection time. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 	// MAC address of the device that triggered the event.
 	StationMac *string `json:"stationMac,omitempty"`

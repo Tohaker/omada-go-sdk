@@ -25,6 +25,7 @@ type ExcludedAPsConfig struct {
 	Delete bool `json:"delete"`
 	// Parameter [excludeAps] should not be null when parameter [delete] is true. It contains device MAC that should not be excluded. MAC should be concatenated with ','. 
 	ExcludeAps *string `json:"excludeAps,omitempty"`
+	// Parameter [selectMacs] should not be null when parameter [delete] is false. 
 	SelectMacs *SelectMacsVO `json:"selectMacs,omitempty"`
 }
 

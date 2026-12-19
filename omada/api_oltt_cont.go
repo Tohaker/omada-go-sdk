@@ -25,7 +25,7 @@ type OLTTContAPI interface {
 	/*
 	AddTcont Create new t-cont
 
-	Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the t-conts collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -33,35 +33,77 @@ type OLTTContAPI interface {
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param lineProfileId Line Profile ID should be a number between 0-512
 	@return OLTTContAPIAddTcontRequest
+
+	Deprecated
 	*/
 	AddTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIAddTcontRequest
 
 	// AddTcontExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	AddTcontExecute(r OLTTContAPIAddTcontRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	DeleteTcont Delete an existing t-cont
+	BatchDeleteTconts Batch delete existing T-CONTs
 
-	Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing t-cont<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param lineProfileId Line Profile ID should be a number between 0-512
+	@return OLTTContAPIBatchDeleteTcontsRequest
+	*/
+	BatchDeleteTconts(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIBatchDeleteTcontsRequest
+
+	// BatchDeleteTcontsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+	BatchDeleteTcontsExecute(r OLTTContAPIBatchDeleteTcontsRequest) (*OperationResponseDeviceResponseBodyTcontDeleteResultDTO, *http.Response, error)
+
+	/*
+	CreateTConts Create new t-cont
+
+	Create new t-cont. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param lineProfileId Line Profile ID should be a number between 0-512
+	@return OLTTContAPICreateTContsRequest
+	*/
+	CreateTConts(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPICreateTContsRequest
+
+	// CreateTContsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	CreateTContsExecute(r OLTTContAPICreateTContsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	DeleteTcont Delete an existing t-cont
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param deviceMac
+	@param lineProfileId
 	@return OLTTContAPIDeleteTcontRequest
+
+	Deprecated
 	*/
 	DeleteTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIDeleteTcontRequest
 
 	// DeleteTcontExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+	// Deprecated
 	DeleteTcontExecute(r OLTTContAPIDeleteTcontRequest) (*OperationResponseDeviceResponseBodyTcontDeleteResultDTO, *http.Response, error)
 
 	/*
 	EditTcont Modify an existing t-cont
 
-	Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing t-cont<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -79,7 +121,7 @@ type OLTTContAPI interface {
 	/*
 	GetTcontList Get t-cont list
 
-	Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get t-cont list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -97,7 +139,7 @@ type OLTTContAPI interface {
 	/*
 	GetTcontPage Get t-cont page
 
-	Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get t-cont page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +180,7 @@ func (r OLTTContAPIAddTcontRequest) Execute() (*OperationResponseDeviceResponseB
 /*
 AddTcont Create new t-cont
 
-Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the t-conts collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -146,6 +188,8 @@ Create new t-cont<br/><br/>The interface requires one of the permissions: <br/>S
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @param lineProfileId Line Profile ID should be a number between 0-512
  @return OLTTContAPIAddTcontRequest
+
+Deprecated
 */
 func (a *OLTTContAPIService) AddTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIAddTcontRequest {
 	return OLTTContAPIAddTcontRequest{
@@ -160,6 +204,7 @@ func (a *OLTTContAPIService) AddTcont(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTTContAPIService) AddTcontExecute(r OLTTContAPIAddTcontRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -174,6 +219,286 @@ func (a *OLTTContAPIService) AddTcontExecute(r OLTTContAPIAddTcontRequest) (*Ope
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lineProfileId"+"}", url.PathEscape(parameterValueToString(r.lineProfileId, "lineProfileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.tcontDTO == nil {
+		return localVarReturnValue, nil, reportError("tcontDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.tcontDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTTContAPIBatchDeleteTcontsRequest struct {
+	ctx context.Context
+	ApiService OLTTContAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	lineProfileId string
+	tcontDeleteDTO *TcontDeleteDTO
+}
+
+func (r OLTTContAPIBatchDeleteTcontsRequest) TcontDeleteDTO(tcontDeleteDTO TcontDeleteDTO) OLTTContAPIBatchDeleteTcontsRequest {
+	r.tcontDeleteDTO = &tcontDeleteDTO
+	return r
+}
+
+func (r OLTTContAPIBatchDeleteTcontsRequest) Execute() (*OperationResponseDeviceResponseBodyTcontDeleteResultDTO, *http.Response, error) {
+	return r.ApiService.BatchDeleteTcontsExecute(r)
+}
+
+/*
+BatchDeleteTconts Batch delete existing T-CONTs
+
+Delete an existing t-cont<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param lineProfileId Line Profile ID should be a number between 0-512
+ @return OLTTContAPIBatchDeleteTcontsRequest
+*/
+func (a *OLTTContAPIService) BatchDeleteTconts(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIBatchDeleteTcontsRequest {
+	return OLTTContAPIBatchDeleteTcontsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		lineProfileId: lineProfileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+func (a *OLTTContAPIService) BatchDeleteTcontsExecute(r OLTTContAPIBatchDeleteTcontsRequest) (*OperationResponseDeviceResponseBodyTcontDeleteResultDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTTContAPIService.BatchDeleteTconts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lineProfileId"+"}", url.PathEscape(parameterValueToString(r.lineProfileId, "lineProfileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.tcontDeleteDTO == nil {
+		return localVarReturnValue, nil, reportError("tcontDeleteDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.tcontDeleteDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTTContAPICreateTContsRequest struct {
+	ctx context.Context
+	ApiService OLTTContAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	lineProfileId string
+	tcontDTO *TcontDTO
+}
+
+func (r OLTTContAPICreateTContsRequest) TcontDTO(tcontDTO TcontDTO) OLTTContAPICreateTContsRequest {
+	r.tcontDTO = &tcontDTO
+	return r
+}
+
+func (r OLTTContAPICreateTContsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.CreateTContsExecute(r)
+}
+
+/*
+CreateTConts Create new t-cont
+
+Create new t-cont. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param lineProfileId Line Profile ID should be a number between 0-512
+ @return OLTTContAPICreateTContsRequest
+*/
+func (a *OLTTContAPIService) CreateTConts(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPICreateTContsRequest {
+	return OLTTContAPICreateTContsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		lineProfileId: lineProfileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTTContAPIService) CreateTContsExecute(r OLTTContAPICreateTContsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTTContAPIService.CreateTConts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
@@ -278,14 +603,16 @@ func (r OLTTContAPIDeleteTcontRequest) Execute() (*OperationResponseDeviceRespon
 /*
 DeleteTcont Delete an existing t-cont
 
-Delete an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param lineProfileId Line Profile ID should be a number between 0-512
+ @param omadacId
+ @param siteId
+ @param deviceMac
+ @param lineProfileId
  @return OLTTContAPIDeleteTcontRequest
+
+Deprecated
 */
 func (a *OLTTContAPIService) DeleteTcont(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTTContAPIDeleteTcontRequest {
 	return OLTTContAPIDeleteTcontRequest{
@@ -300,6 +627,7 @@ func (a *OLTTContAPIService) DeleteTcont(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+// Deprecated
 func (a *OLTTContAPIService) DeleteTcontExecute(r OLTTContAPIDeleteTcontRequest) (*OperationResponseDeviceResponseBodyTcontDeleteResultDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -418,7 +746,7 @@ func (r OLTTContAPIEditTcontRequest) Execute() (*OperationResponseDeviceResponse
 /*
 EditTcont Modify an existing t-cont
 
-Modify an existing t-cont<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing t-cont<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -543,12 +871,6 @@ type OLTTContAPIGetTcontListRequest struct {
 	siteId string
 	deviceMac string
 	lineProfileId string
-	queryParam *TcontListQueryDTO
-}
-
-func (r OLTTContAPIGetTcontListRequest) QueryParam(queryParam TcontListQueryDTO) OLTTContAPIGetTcontListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTTContAPIGetTcontListRequest) Execute() (*OperationResponseListTcontVO, *http.Response, error) {
@@ -558,7 +880,7 @@ func (r OLTTContAPIGetTcontListRequest) Execute() (*OperationResponseListTcontVO
 /*
 GetTcontList Get t-cont list
 
-Get t-cont list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get t-cont list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -602,11 +924,7 @@ func (a *OLTTContAPIService) GetTcontListExecute(r OLTTContAPIGetTcontListReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -682,12 +1000,6 @@ type OLTTContAPIGetTcontPageRequest struct {
 	siteId string
 	deviceMac string
 	lineProfileId string
-	queryParam *TcontPageQueryDTO
-}
-
-func (r OLTTContAPIGetTcontPageRequest) QueryParam(queryParam TcontPageQueryDTO) OLTTContAPIGetTcontPageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTTContAPIGetTcontPageRequest) Execute() (*OperationResponsePageResponseTcontVO, *http.Response, error) {
@@ -697,7 +1009,7 @@ func (r OLTTContAPIGetTcontPageRequest) Execute() (*OperationResponsePageRespons
 /*
 GetTcontPage Get t-cont page
 
-Get t-cont page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get t-cont page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -741,11 +1053,7 @@ func (a *OLTTContAPIService) GetTcontPageExecute(r OLTTContAPIGetTcontPageReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

@@ -10,15 +10,15 @@ Name | Type | Description | Notes
 **Gateway** | Pointer to **string** | Gateway IP. | [optional] 
 **IpFromIsp** | **string** | Get IP address from ISP. | 
 **Ipaddr** | Pointer to **string** | IP address. | [optional] 
-**Ipv4Connection2** | [**VirtualWanIpv4Connection2OpenApiVO**](VirtualWanIpv4Connection2OpenApiVO.md) |  | 
+**Ipv4Connection2** | [**VirtualWanIpv4Connection2OpenApiVO**](VirtualWanIpv4Connection2OpenApiVO.md) | Secondary IPv4 connection configuration for PPPoE. | 
 **LinkType** | **string** | Connection Mode. Parameter [linkType] should be as follows: auto: Connect Automatically; demand: Connect Manually; time: Time-based. | 
-**Mru** | **int32** | Parameter [mru] should be a value between 576 and 1492 | 
-**MssClampingType** | **int32** |  | 
-**MssClampingValue** | Pointer to **int32** |  | [optional] 
-**Mtu** | **int32** | Parameter [mtu] should be a value between 576 and 1492 | 
+**Mru** | **int32** | Parameter [mru] should be a value between 576 and 1540. Values greater than 1492 require the device to support extendedFrame (jumbo frame). | 
+**MssClampingType** | **int32** | MSS clamping mode. 0: Disable; 1: Auto; 2: Custom. | 
+**MssClampingValue** | Pointer to **int32** | Custom MSS clamping value. Required when [mssClampingType] is 2. Range: 536-1500. | [optional] 
+**Mtu** | **int32** | Parameter [mtu] should be a value between 576 and 1540. Values greater than 1492 require the device to support extendedFrame (jumbo frame). | 
 **Netmask** | Pointer to **string** | Subnet mask. | [optional] 
 **Password** | **string** | Password. Parameter [password] should contain 1 to 255 ASCII characters. | 
-**RedialInterval** | **int32** | It is required when [linkType] is auto. Unit: Second | 
+**RedialInterval** | **int32** | It is required when [linkType] is auto. Unit: second. Unit: millisecond. | 
 **Service** | Pointer to **string** | Service name. Keep parameter [service] blank unless your ISP requires you to configure it. | [optional] 
 **StartTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
 **UserName** | **string** | Username. Parameter [userName] should contain 1 to 255 ASCII characters. | 

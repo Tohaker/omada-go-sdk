@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) |  | [optional] 
+**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) | Portal auth timeout setting. | [optional] 
 **AuthToken** | Pointer to **string** | Twilio auth token | [optional] 
 **CountryCode** | Pointer to **string** | Preset Contry code. String value such as \&quot;+86\&quot;. | [optional] 
 **MaxVerificationCodeEnable** | Pointer to **bool** | Whether to control the limit of authentication for the same phone number. | [optional] 

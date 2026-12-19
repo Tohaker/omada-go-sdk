@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Critical** | Pointer to **int32** |  | [optional] 
-**Error** | Pointer to **int32** |  | [optional] 
-**Info** | Pointer to **int32** |  | [optional] 
-**Warning** | Pointer to **int32** |  | [optional] 
+**Critical** | Pointer to **int32** | Number of critical anomalies | [optional] 
+**Error** | Pointer to **int32** | Number of error anomalies | [optional] 
+**Info** | Pointer to **int32** | Number of informational anomalies | [optional] 
+**Warning** | Pointer to **int32** | Number of warning anomalies | [optional] 
 
 ## Methods
 

@@ -19,21 +19,37 @@ var _ MappedNullable = &OswPortStatDTO{}
 
 // OswPortStatDTO struct for OswPortStatDTO
 type OswPortStatDTO struct {
+	// Number of dropped packets of the port.
 	DropPkts *int64 `json:"dropPkts,omitempty"`
+	// Number of times the port has been linked down.
 	LinkDownCnt *int32 `json:"linkDownCnt,omitempty"`
+	// Port number.
 	Port *int32 `json:"port,omitempty"`
+	// Received traffic of the port, in bytes.
 	Rx *int64 `json:"rx,omitempty"`
+	// Number of received broadcast packets of the port.
 	RxBroadPkts *int64 `json:"rxBroadPkts,omitempty"`
+	// Number of receive error packets of the port.
 	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
+	// Number of received multicast packets of the port.
 	RxMultiPkts *int64 `json:"rxMultiPkts,omitempty"`
+	// Number of received packets of the port.
 	RxPkts *int64 `json:"rxPkts,omitempty"`
+	// Receive rate of the port, in bytes per second.
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Standard port in the format of unit/slot/port, used to identify ports of stack members.
 	StandardPort *string `json:"standardPort,omitempty"`
+	// Transmitted traffic of the port, in bytes.
 	Tx *int64 `json:"tx,omitempty"`
+	// Number of transmitted broadcast packets of the port.
 	TxBroadPkts *int64 `json:"txBroadPkts,omitempty"`
+	// Number of transmit error packets of the port.
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// Number of transmitted multicast packets of the port.
 	TxMultiPkts *int64 `json:"txMultiPkts,omitempty"`
+	// Number of transmitted packets of the port.
 	TxPkts *int64 `json:"txPkts,omitempty"`
+	// Transmit rate of the port, in bytes per second.
 	TxRate *int64 `json:"txRate,omitempty"`
 }
 

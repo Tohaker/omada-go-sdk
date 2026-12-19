@@ -7,14 +7,17 @@ Name | Type | Description | Notes
 **AccountVrfId** | Pointer to **string** | Account VRF ID | [optional] 
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added offline | [optional] 
 **AuthVrfId** | Pointer to **string** | Auth VRF ID | [optional] 
+**HybridAuthPorts** | Pointer to **[]int32** | List of ports using both 802.1X and MAB authentication (perform 802.1X first, and perform MAB after 802.1X fails), corresponding to ports whose authType is 3. | [optional] 
 **Mac** | Pointer to **string** | Switch MAC address | [optional] 
 **Model** | Pointer to **string** | Switch model | [optional] 
 **Name** | Pointer to **string** | Switch name | [optional] 
 **PortConfigured** | Pointer to **bool** | Is there any port configured with 802.1x or MAB authentication. | [optional] 
 **Ports** | Pointer to [**[]Dot1xPortInfoOpenApiVO**](Dot1xPortInfoOpenApiVO.md) | Switch port information | [optional] 
+**SingleMabAuthPorts** | Pointer to **[]int32** | List of ports that support single MAB Authentication. | [optional] 
 **Status** | Pointer to **string** | Device status | [optional] 
 **StatusCategory** | Pointer to **int32** | Device status category, 0: Disconnected, 1: Connected, 2: Pending,3: Heartbeat Missed, 4: Isolated | [optional] 
 **SupportSingleMabAuth** | Pointer to **bool** | Whether the switch supports single MAB Authentication.If not supported, it will not take effect when configuring single MAB authentication for the port of the switch. | [optional] 
+**SupportVlanAssignmentByMac** | Pointer to **bool** | Whether the switch supports enabling both Mac-based and VLAN assignment simultaneously. | [optional] 
 **SupportVrf** | Pointer to **bool** | Whether the switch supports VRF | [optional] 
 **Version** | Pointer to **string** | Switch firmwareVersion | [optional] 
 
@@ -111,6 +114,31 @@ SetAuthVrfId sets AuthVrfId field to given value.
 `func (o *Dot1xSwitchInfoOpenApiVO) HasAuthVrfId() bool`
 
 HasAuthVrfId returns a boolean if a field has been set.
+
+### GetHybridAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetHybridAuthPorts() []int32`
+
+GetHybridAuthPorts returns the HybridAuthPorts field if non-nil, zero value otherwise.
+
+### GetHybridAuthPortsOk
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetHybridAuthPortsOk() (*[]int32, bool)`
+
+GetHybridAuthPortsOk returns a tuple with the HybridAuthPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHybridAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) SetHybridAuthPorts(v []int32)`
+
+SetHybridAuthPorts sets HybridAuthPorts field to given value.
+
+### HasHybridAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) HasHybridAuthPorts() bool`
+
+HasHybridAuthPorts returns a boolean if a field has been set.
 
 ### GetMac
 
@@ -237,6 +265,31 @@ SetPorts sets Ports field to given value.
 
 HasPorts returns a boolean if a field has been set.
 
+### GetSingleMabAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetSingleMabAuthPorts() []int32`
+
+GetSingleMabAuthPorts returns the SingleMabAuthPorts field if non-nil, zero value otherwise.
+
+### GetSingleMabAuthPortsOk
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetSingleMabAuthPortsOk() (*[]int32, bool)`
+
+GetSingleMabAuthPortsOk returns a tuple with the SingleMabAuthPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSingleMabAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) SetSingleMabAuthPorts(v []int32)`
+
+SetSingleMabAuthPorts sets SingleMabAuthPorts field to given value.
+
+### HasSingleMabAuthPorts
+
+`func (o *Dot1xSwitchInfoOpenApiVO) HasSingleMabAuthPorts() bool`
+
+HasSingleMabAuthPorts returns a boolean if a field has been set.
+
 ### GetStatus
 
 `func (o *Dot1xSwitchInfoOpenApiVO) GetStatus() string`
@@ -311,6 +364,31 @@ SetSupportSingleMabAuth sets SupportSingleMabAuth field to given value.
 `func (o *Dot1xSwitchInfoOpenApiVO) HasSupportSingleMabAuth() bool`
 
 HasSupportSingleMabAuth returns a boolean if a field has been set.
+
+### GetSupportVlanAssignmentByMac
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetSupportVlanAssignmentByMac() bool`
+
+GetSupportVlanAssignmentByMac returns the SupportVlanAssignmentByMac field if non-nil, zero value otherwise.
+
+### GetSupportVlanAssignmentByMacOk
+
+`func (o *Dot1xSwitchInfoOpenApiVO) GetSupportVlanAssignmentByMacOk() (*bool, bool)`
+
+GetSupportVlanAssignmentByMacOk returns a tuple with the SupportVlanAssignmentByMac field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportVlanAssignmentByMac
+
+`func (o *Dot1xSwitchInfoOpenApiVO) SetSupportVlanAssignmentByMac(v bool)`
+
+SetSupportVlanAssignmentByMac sets SupportVlanAssignmentByMac field to given value.
+
+### HasSupportVlanAssignmentByMac
+
+`func (o *Dot1xSwitchInfoOpenApiVO) HasSupportVlanAssignmentByMac() bool`
+
+HasSupportVlanAssignmentByMac returns a boolean if a field has been set.
 
 ### GetSupportVrf
 

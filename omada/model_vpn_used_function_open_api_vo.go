@@ -17,7 +17,7 @@ import (
 // checks if the VpnUsedFunctionOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VpnUsedFunctionOpenApiVO{}
 
-// VpnUsedFunctionOpenApiVO List of VPNs that have used the function.
+// VpnUsedFunctionOpenApiVO struct for VpnUsedFunctionOpenApiVO
 type VpnUsedFunctionOpenApiVO struct {
 	// List of functions used by VPN.
 	Functions []string `json:"functions,omitempty"`

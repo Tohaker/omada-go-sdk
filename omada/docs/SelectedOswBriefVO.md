@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DevCap** | Pointer to [**OswDevCapVO**](OswDevCapVO.md) |  | [optional] 
+**DevCap** | Pointer to [**OswDevCapVO**](OswDevCapVO.md) | Switch capabilities. | [optional] 
 **Lags** | Pointer to [**[]OswLagVO**](OswLagVO.md) | Switch lag List. | [optional] 
 **Mac** | Pointer to **string** | Switch mac address. | [optional] 
 **Model** | Pointer to **string** | Switch model. | [optional] 
 **ModelVersion** | Pointer to **string** | Switch model version. | [optional] 
 **Name** | Pointer to **string** | Switch name. | [optional] 
-**OswStackData** | Pointer to [**OswStackDataVO**](OswStackDataVO.md) |  | [optional] 
+**OswStackData** | Pointer to [**OswStackDataVO**](OswStackDataVO.md) | oswStackData | [optional] 
 **Ports** | Pointer to [**[]OswPortVO**](OswPortVO.md) | Switch port List. | [optional] 
 **ShowModel** | Pointer to **string** | Switch show model. | [optional] 
 **StackDevice** | Pointer to **bool** | Indicate whether this device is a stacked device. | [optional] 

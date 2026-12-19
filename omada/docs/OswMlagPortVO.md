@@ -4,10 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Port** | Pointer to **int32** |  | [optional] 
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
 **Selectable** | Pointer to **bool** | whether the port can be selected to configure DAD Port or Peer Link Port. | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 
 ## Methods
 
@@ -27,31 +26,6 @@ will change when the set of required properties is changed
 NewOswMlagPortVOWithDefaults instantiates a new OswMlagPortVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetPort
-
-`func (o *OswMlagPortVO) GetPort() int32`
-
-GetPort returns the Port field if non-nil, zero value otherwise.
-
-### GetPortOk
-
-`func (o *OswMlagPortVO) GetPortOk() (*int32, bool)`
-
-GetPortOk returns a tuple with the Port field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPort
-
-`func (o *OswMlagPortVO) SetPort(v int32)`
-
-SetPort sets Port field to given value.
-
-### HasPort
-
-`func (o *OswMlagPortVO) HasPort() bool`
-
-HasPort returns a boolean if a field has been set.
 
 ### GetPortStatus
 

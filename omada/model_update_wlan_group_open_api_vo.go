@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateWlanGroupOpenApiVO{}
 
 // UpdateWlanGroupOpenApiVO struct for UpdateWlanGroupOpenApiVO
 type UpdateWlanGroupOpenApiVO struct {
-	// WLAN group name should contain 1 to 128 characters.
+	// WLAN group name should contain 1 to 128 characters. Required.
 	Name string `json:"name"`
 }
 

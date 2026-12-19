@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ClientHealthEnable** | Pointer to **bool** | Whether client health is enabled. When enabled, client health data will be recorded, which may consume a significant amount of storage space. | [optional] 
 **ClientHistory** | Pointer to **int32** | Retention configuration of client History(only effective in local controller), clientHistory should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **ClientRecognitionEnable** | Pointer to **bool** | Whether client recognition is enabled. With the feature enabled, network devices will report client information in real time to ensure the accuracy of client recognition. Cloud Access is required for client recognition. | [optional] 
-**ClientsDataEnable** | **bool** | Whether the clients&#39; history data is recorded. | 
+**ClientsDataEnable** | Pointer to **bool** | Deprecated legacy switch; it does not gate clientHistory retention. | [optional] 
 **Daily** | Pointer to **int32** | Retention configuration of time series with daily granularity, daily should be a value as follows: 90: 90days; 180: 180days; 365: 365days(Fixed value in Cloud Based Controller as 365 days). | [optional] 
 **KnownClient** | Pointer to **int32** | Retention configuration of known client Data, knownClient should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 1: 1day; 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **Log** | Pointer to **int32** | Retention Configuration of log data(only effective in local controller), log should be a value as follows: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
@@ -17,13 +17,13 @@ Name | Type | Description | Notes
 **PortalAuth** | Pointer to **int32** | Retention configuration of portal authentication records, portalAuth should be a value as follows: 0: All Time(Windows, Linux Only); 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **RogueAp** | Pointer to **int32** | Retention Configuration of rogue ap data, rogueAp should be a value as follows: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **Weekly** | Pointer to **int32** | Retention configuration of time series with weekly granularity, weekly should be a value as follows: 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
-**WidsData** | Pointer to **int32** | Retention Configuration of wids data(only effective in local pro controller), widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days. | [optional] 
+**WidsData** | Pointer to **int32** | Retention Configuration of wids data, widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days. | [optional] 
 
 ## Methods
 
 ### NewModifyHistoryRetentionOpenApiVO
 
-`func NewModifyHistoryRetentionOpenApiVO(clientsDataEnable bool, ) *ModifyHistoryRetentionOpenApiVO`
+`func NewModifyHistoryRetentionOpenApiVO() *ModifyHistoryRetentionOpenApiVO`
 
 NewModifyHistoryRetentionOpenApiVO instantiates a new ModifyHistoryRetentionOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -182,6 +182,11 @@ and a boolean to check if the value has been set.
 
 SetClientsDataEnable sets ClientsDataEnable field to given value.
 
+### HasClientsDataEnable
+
+`func (o *ModifyHistoryRetentionOpenApiVO) HasClientsDataEnable() bool`
+
+HasClientsDataEnable returns a boolean if a field has been set.
 
 ### GetDaily
 

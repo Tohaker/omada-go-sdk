@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | **string** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | 
+**AnomalyCode** | **string** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | 
 **Enable** | Pointer to **bool** | Whether to detect anomaly events | [optional] 
 **Level** | Pointer to **int32** | Anomaly event level, it should be a value as follows: 0:Critical, 1:Error, 2:Warning, 3: Info | [optional] 
-**Params** | Pointer to **map[string]int32** | For the values of Anomaly event params, refer to section 5.7.2.1 of the Open API Access | [optional] 
+**Params** | Pointer to **map[string]int32** | The map key is the anomaly event parameter name, and the map value is the parameter value. For the value range of each parameter, refer to section 7.7.2.1 of the OpenAPI Access Guide. | [optional] 
 
 ## Methods
 

@@ -19,17 +19,17 @@ import (
 // checks if the MeshSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MeshSettingVO{}
 
-// MeshSettingVO Site mesh.
+// MeshSettingVO struct for MeshSettingVO
 type MeshSettingVO struct {
-	// Whether to enable auto failover
+	// Whether to enable auto failover. true: automatic failover is enabled; false: automatic failover is disabled.
 	AutoFailoverEnable *bool `json:"autoFailoverEnable,omitempty"`
-	// Connectivity detection, parameter defGatewayEnable should be a value as follows: true: Auto(Recommended) ; false: Customer IP
+	// Connectivity detection mode. Supported values: true: Automatic (recommended); false: Customer IP.
 	DefGatewayEnable *bool `json:"defGatewayEnable,omitempty"`
-	// Whether to enable full-sector DFS
+	// Whether to enable full-sector DFS. true: full-sector DFS is enabled; false: full-sector DFS is disabled.
 	FullSector *bool `json:"fullSector,omitempty"`
 	// Customer IP
 	Gateway *string `json:"gateway,omitempty"`
-	// Whether to enable mesh
+	// Whether to enable mesh. true: mesh is enabled; false: mesh is disabled. Required.
 	MeshEnable bool `json:"meshEnable"`
 }
 

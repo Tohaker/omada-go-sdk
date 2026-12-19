@@ -21,7 +21,7 @@ var _ MappedNullable = &DeviceMoveSiteOpenApiVO{}
 
 // DeviceMoveSiteOpenApiVO struct for DeviceMoveSiteOpenApiVO
 type DeviceMoveSiteOpenApiVO struct {
-	// Target site ID
+	// Target site ID. Required.
 	TargetSite string `json:"targetSite"`
 }
 

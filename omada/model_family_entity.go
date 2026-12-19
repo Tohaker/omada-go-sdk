@@ -21,10 +21,13 @@ var _ MappedNullable = &FamilyEntity{}
 type FamilyEntity struct {
 	// Description of family
 	Description *string `json:"description,omitempty"`
-	// Family ID
-	FamilyId *int32 `json:"familyId,omitempty"`
 	// Family name
-	FamilyName *string `json:"familyName,omitempty"`
+	Family *string `json:"family,omitempty"`
+	// The id of the family. This field will be removed in a future release; use id instead.
+	// Deprecated
+	FamilyId *int32 `json:"familyId,omitempty"`
+	// Family ID, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
 }
 
 // NewFamilyEntity instantiates a new FamilyEntity object
@@ -76,7 +79,40 @@ func (o *FamilyEntity) SetDescription(v string) {
 	o.Description = &v
 }
 
+// GetFamily returns the Family field value if set, zero value otherwise.
+func (o *FamilyEntity) GetFamily() string {
+	if o == nil || IsNil(o.Family) {
+		var ret string
+		return ret
+	}
+	return *o.Family
+}
+
+// GetFamilyOk returns a tuple with the Family field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FamilyEntity) GetFamilyOk() (*string, bool) {
+	if o == nil || IsNil(o.Family) {
+		return nil, false
+	}
+	return o.Family, true
+}
+
+// HasFamily returns a boolean if a field has been set.
+func (o *FamilyEntity) HasFamily() bool {
+	if o != nil && !IsNil(o.Family) {
+		return true
+	}
+
+	return false
+}
+
+// SetFamily gets a reference to the given string and assigns it to the Family field.
+func (o *FamilyEntity) SetFamily(v string) {
+	o.Family = &v
+}
+
 // GetFamilyId returns the FamilyId field value if set, zero value otherwise.
+// Deprecated
 func (o *FamilyEntity) GetFamilyId() int32 {
 	if o == nil || IsNil(o.FamilyId) {
 		var ret int32
@@ -87,6 +123,7 @@ func (o *FamilyEntity) GetFamilyId() int32 {
 
 // GetFamilyIdOk returns a tuple with the FamilyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *FamilyEntity) GetFamilyIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.FamilyId) {
 		return nil, false
@@ -104,40 +141,41 @@ func (o *FamilyEntity) HasFamilyId() bool {
 }
 
 // SetFamilyId gets a reference to the given int32 and assigns it to the FamilyId field.
+// Deprecated
 func (o *FamilyEntity) SetFamilyId(v int32) {
 	o.FamilyId = &v
 }
 
-// GetFamilyName returns the FamilyName field value if set, zero value otherwise.
-func (o *FamilyEntity) GetFamilyName() string {
-	if o == nil || IsNil(o.FamilyName) {
-		var ret string
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *FamilyEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
 		return ret
 	}
-	return *o.FamilyName
+	return *o.Id
 }
 
-// GetFamilyNameOk returns a tuple with the FamilyName field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *FamilyEntity) GetFamilyNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FamilyName) {
+func (o *FamilyEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.FamilyName, true
+	return o.Id, true
 }
 
-// HasFamilyName returns a boolean if a field has been set.
-func (o *FamilyEntity) HasFamilyName() bool {
-	if o != nil && !IsNil(o.FamilyName) {
+// HasId returns a boolean if a field has been set.
+func (o *FamilyEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetFamilyName gets a reference to the given string and assigns it to the FamilyName field.
-func (o *FamilyEntity) SetFamilyName(v string) {
-	o.FamilyName = &v
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *FamilyEntity) SetId(v int32) {
+	o.Id = &v
 }
 
 func (o FamilyEntity) MarshalJSON() ([]byte, error) {
@@ -153,11 +191,14 @@ func (o FamilyEntity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+	if !IsNil(o.Family) {
+		toSerialize["family"] = o.Family
+	}
 	if !IsNil(o.FamilyId) {
 		toSerialize["familyId"] = o.FamilyId
 	}
-	if !IsNil(o.FamilyName) {
-		toSerialize["familyName"] = o.FamilyName
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

@@ -17,9 +17,9 @@ import (
 // checks if the OpenApiWebhookAttemptMessageVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OpenApiWebhookAttemptMessageVO{}
 
-// OpenApiWebhookAttemptMessageVO Attempt Message of Dispatch Log Detail
+// OpenApiWebhookAttemptMessageVO struct for OpenApiWebhookAttemptMessageVO
 type OpenApiWebhookAttemptMessageVO struct {
-	// Webhook Attempt Push Time, Unit (ms)
+	// Webhook Attempt Push Time. unit: millisecond
 	AttemptTime *int64 `json:"attemptTime,omitempty"`
 	// Http Message Code of Webhook Attempt Push
 	MessageCode *int32 `json:"messageCode,omitempty"`

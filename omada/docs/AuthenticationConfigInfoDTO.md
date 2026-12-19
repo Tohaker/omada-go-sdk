@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdminStatus** | Pointer to **string** | Admin status of ONU.AdminStatus should be a value as follows:ACTIVE,DEACTIVE | [optional] 
-**AuthenticationMethod** | **string** | Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH | 
+**AuthenticationMethod** | **string** | Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH. | 
 **ConfigStatus** | Pointer to **string** | Whether OLT has successfully delivered configurations to ONU.ConfigStatus should be a value as follows:FAILED,SUCCESS | [optional] 
 **Description** | Pointer to **string** | Display the configured port description.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed. | [optional] 
-**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON  | [optional] 
+**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON. | [optional] 
 **LineProfile** | **string** | Line profile id bound to the ONU | 
 **Loid** | Pointer to **string** | Loid set by automatic discovery of the ONT, loid should be 1-32 characters, including letters, numbers, and symbols (-@_:/.). | [optional] 
 **LoidPassword** | Pointer to **string** | Loid password set by automatic discovery of the ONT,loidPassword should be ASCII characters from \\x21 to \\x7e | [optional] 
 **OnlineStatus** | Pointer to **string** | Online status should be a value as follows:DISABLE,ENABLE | [optional] 
 **Password** | Pointer to **string** | Automatic discovery ONT Authentication Password.Password should contain 1 to 10 characters in ASCII (from \\x21 to \\x7e) or 1 to 20 characters in hexadecimal. | [optional] 
-**PasswordType** | Pointer to **string** | Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX | [optional] 
+**PasswordType** | Pointer to **string** | Password type should be a value as follows: ASCII; HEX. | [optional] 
 **ReRegisterAuthentication** | Pointer to **string** | Re-Register-Authentication | [optional] 
 **SerialNumber** | Pointer to **string** | SerialNumber of ONU, serialNumber should contain 12, 13, or 16 characters, in the format XXXXXXXXXXXX,XXXX-XXXXXXXX,XXXXXXXXXXXXXXXX.When the serialNumber contains 16 characters, the first 8 characters will be grouped into pairs of two, resulting in 4 hexadecimal characters, and each hexadecimal character must fall within the range of 0x21 to 0x7E. | [optional] 
 **ServicePortProfile** | Pointer to **string** | Service port profile id bound to the ONU | [optional] 

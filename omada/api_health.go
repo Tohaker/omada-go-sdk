@@ -23,9 +23,9 @@ import (
 type HealthAPI interface {
 
 	/*
-	GetApHealthDetail Get ap health detail
+	GetApHealthDetail Get AP health detail
 
-	Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,9 +40,25 @@ type HealthAPI interface {
 	GetApHealthDetailExecute(r HealthAPIGetApHealthDetailRequest) (*OperationResponseApHealthDetailVO, *http.Response, error)
 
 	/*
-	GetApHealthTimeList Get ap health time line
+	GetApHealthDetailInBatch Batch get ap health detail
 
-	Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Batch get ap health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return HealthAPIGetApHealthDetailInBatchRequest
+	*/
+	GetApHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetApHealthDetailInBatchRequest
+
+	// GetApHealthDetailInBatchExecute executes the request
+	//  @return OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO
+	GetApHealthDetailInBatchExecute(r HealthAPIGetApHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO, *http.Response, error)
+
+	/*
+	GetApHealthTimeList Get AP health time line
+
+	Get AP health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,46 +73,46 @@ type HealthAPI interface {
 	GetApHealthTimeListExecute(r HealthAPIGetApHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
 
 	/*
-	GetClientHealthDetail Get client health detail
+	GetClientHealthDetailByVersionHeader Get client health detail V2
 
-	Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	Get client health detail. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetClientHealthDetailRequest
-
-	Deprecated
+	@return HealthAPIGetClientHealthDetailByVersionHeaderRequest
 	*/
-	GetClientHealthDetail(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailRequest
+	GetClientHealthDetailByVersionHeader(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailByVersionHeaderRequest
 
-	// GetClientHealthDetailExecute executes the request
-	//  @return OperationResponseClientHealthDetailVO
-	// Deprecated
-	GetClientHealthDetailExecute(r HealthAPIGetClientHealthDetailRequest) (*OperationResponseClientHealthDetailVO, *http.Response, error)
+	// GetClientHealthDetailByVersionHeaderExecute executes the request
+	//  @return OperationResponseClientHealthDetailV2VO
+	GetClientHealthDetailByVersionHeaderExecute(r HealthAPIGetClientHealthDetailByVersionHeaderRequest) (*OperationResponseClientHealthDetailV2VO, *http.Response, error)
 
 	/*
 	GetClientHealthDetailV2 Get client health detail (V2)
 
-	Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	Get client health detail (V2).<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return HealthAPIGetClientHealthDetailV2Request
+
+	Deprecated
 	*/
 	GetClientHealthDetailV2(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailV2Request
 
 	// GetClientHealthDetailV2Execute executes the request
 	//  @return OperationResponseClientHealthDetailV2VO
+	// Deprecated
 	GetClientHealthDetailV2Execute(r HealthAPIGetClientHealthDetailV2Request) (*OperationResponseClientHealthDetailV2VO, *http.Response, error)
 
 	/*
 	GetClientHealthTimeList Get client health time line
 
-	Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	Get client health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -111,117 +127,25 @@ type HealthAPI interface {
 	GetClientHealthTimeListExecute(r HealthAPIGetClientHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
 
 	/*
-	GetMspApHealthDetail Get msp ap health detail
+	GetGatewayHealthDetailInBatch Batch get gateway health detail
 
-	Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspApHealthDetailRequest
-	*/
-	GetMspApHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, apMac string) HealthAPIGetMspApHealthDetailRequest
-
-	// GetMspApHealthDetailExecute executes the request
-	//  @return OperationResponseApHealthDetailVO
-	GetMspApHealthDetailExecute(r HealthAPIGetMspApHealthDetailRequest) (*OperationResponseApHealthDetailVO, *http.Response, error)
-
-	/*
-	GetMspApHealthTimeList Get msp ap health time line
-
-	Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Batch get gateway health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
+	@param omadacId Omada ID
 	@param siteId Site ID
-	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspApHealthTimeListRequest
+	@return HealthAPIGetGatewayHealthDetailInBatchRequest
 	*/
-	GetMspApHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, apMac string) HealthAPIGetMspApHealthTimeListRequest
+	GetGatewayHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetGatewayHealthDetailInBatchRequest
 
-	// GetMspApHealthTimeListExecute executes the request
-	//  @return OperationResponseTimeScoreListVO
-	GetMspApHealthTimeListExecute(r HealthAPIGetMspApHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
-
-	/*
-	GetMspOsgHealthDetail Get msp gateway health detail
-
-	Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspOsgHealthDetailRequest
-	*/
-	GetMspOsgHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) HealthAPIGetMspOsgHealthDetailRequest
-
-	// GetMspOsgHealthDetailExecute executes the request
-	//  @return OperationResponseOsgHealthDetailVO
-	GetMspOsgHealthDetailExecute(r HealthAPIGetMspOsgHealthDetailRequest) (*OperationResponseOsgHealthDetailVO, *http.Response, error)
-
-	/*
-	GetMspOsgHealthTimeList Get msp gateway health time line
-
-	Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspOsgHealthTimeListRequest
-	*/
-	GetMspOsgHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) HealthAPIGetMspOsgHealthTimeListRequest
-
-	// GetMspOsgHealthTimeListExecute executes the request
-	//  @return OperationResponseTimeScoreListVO
-	GetMspOsgHealthTimeListExecute(r HealthAPIGetMspOsgHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
-
-	/*
-	GetMspOswHealthDetail Get msp switch health detail
-
-	Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspOswHealthDetailRequest
-	*/
-	GetMspOswHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, switchMac string) HealthAPIGetMspOswHealthDetailRequest
-
-	// GetMspOswHealthDetailExecute executes the request
-	//  @return OperationResponseOswHealthDetailVO
-	GetMspOswHealthDetailExecute(r HealthAPIGetMspOswHealthDetailRequest) (*OperationResponseOswHealthDetailVO, *http.Response, error)
-
-	/*
-	GetMspOswHealthTimeList Get msp switch health time line
-
-	Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@return HealthAPIGetMspOswHealthTimeListRequest
-	*/
-	GetMspOswHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, switchMac string) HealthAPIGetMspOswHealthTimeListRequest
-
-	// GetMspOswHealthTimeListExecute executes the request
-	//  @return OperationResponseTimeScoreListVO
-	GetMspOswHealthTimeListExecute(r HealthAPIGetMspOswHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
+	// GetGatewayHealthDetailInBatchExecute executes the request
+	//  @return OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO
+	GetGatewayHealthDetailInBatchExecute(r HealthAPIGetGatewayHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO, *http.Response, error)
 
 	/*
 	GetMultiOswHealthTimeList Batch get switch health time line
 
-	Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Batch get switch health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -237,7 +161,7 @@ type HealthAPI interface {
 	/*
 	GetOsgHealthDetail Get gateway health detail
 
-	Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get gateway health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -254,7 +178,7 @@ type HealthAPI interface {
 	/*
 	GetOsgHealthTimeList Get gateway health time line
 
-	Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get gateway health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -271,7 +195,7 @@ type HealthAPI interface {
 	/*
 	GetOswHealthDetail Get switch health detail
 
-	Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get switch health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -288,7 +212,7 @@ type HealthAPI interface {
 	/*
 	GetOswHealthTimeList Get switch health time line
 
-	Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get switch health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -305,7 +229,7 @@ type HealthAPI interface {
 	/*
 	GetSiteClientHealthTimeList Get site client health time line
 
-	Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get site client health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -321,7 +245,7 @@ type HealthAPI interface {
 	/*
 	GetSiteHealthTimeList Get site health time line
 
-	Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get site health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -335,9 +259,25 @@ type HealthAPI interface {
 	GetSiteHealthTimeListExecute(r HealthAPIGetSiteHealthTimeListRequest) (*OperationResponseSiteScoreTimelineListVO, *http.Response, error)
 
 	/*
-	GetWifiClientInfoList Get site wifi top k device/client 
+	GetSwitchHealthDetailInBatch Batch get switch health detail
 
-	Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Batch get switch health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return HealthAPIGetSwitchHealthDetailInBatchRequest
+	*/
+	GetSwitchHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetSwitchHealthDetailInBatchRequest
+
+	// GetSwitchHealthDetailInBatchExecute executes the request
+	//  @return OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO
+	GetSwitchHealthDetailInBatchExecute(r HealthAPIGetSwitchHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO, *http.Response, error)
+
+	/*
+	GetWifiClientInfoList Query site Wi-Fi top k device/client
+
+	Get site Wi-Fi top k device/client<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -347,13 +287,13 @@ type HealthAPI interface {
 	GetWifiClientInfoList(ctx context.Context, omadacId string, siteId string) HealthAPIGetWifiClientInfoListRequest
 
 	// GetWifiClientInfoListExecute executes the request
-	//  @return WifiClientInfoVO
-	GetWifiClientInfoListExecute(r HealthAPIGetWifiClientInfoListRequest) (*WifiClientInfoVO, *http.Response, error)
+	//  @return OperationResponseWifiClientInfoVO
+	GetWifiClientInfoListExecute(r HealthAPIGetWifiClientInfoListRequest) (*OperationResponseWifiClientInfoVO, *http.Response, error)
 
 	/*
-	GetWifiHealthTimeList Get site wifi health time line
+	GetWifiHealthTimeList Get site Wi-Fi health time line
 
-	Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get site Wi-Fi health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -367,9 +307,9 @@ type HealthAPI interface {
 	GetWifiHealthTimeListExecute(r HealthAPIGetWifiHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error)
 
 	/*
-	GetWifiSubHealthTimeList Get site wifi sub health detail 
+	GetWifiSubHealthTimeList Get site Wi-Fi sub health detail 
 
-	Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get site Wi-Fi sub health detail <br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -379,8 +319,8 @@ type HealthAPI interface {
 	GetWifiSubHealthTimeList(ctx context.Context, omadacId string, siteId string) HealthAPIGetWifiSubHealthTimeListRequest
 
 	// GetWifiSubHealthTimeListExecute executes the request
-	//  @return WifiHealthDetailVO
-	GetWifiSubHealthTimeListExecute(r HealthAPIGetWifiSubHealthTimeListRequest) (*WifiHealthDetailVO, *http.Response, error)
+	//  @return OperationResponseWifiHealthDetailVO
+	GetWifiSubHealthTimeListExecute(r HealthAPIGetWifiSubHealthTimeListRequest) (*OperationResponseWifiHealthDetailVO, *http.Response, error)
 }
 
 // HealthAPIService HealthAPI service
@@ -396,7 +336,7 @@ type HealthAPIGetApHealthDetailRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetApHealthDetailRequest) Start(start int64) HealthAPIGetApHealthDetailRequest {
 	r.start = &start
 	return r
@@ -413,9 +353,9 @@ func (r HealthAPIGetApHealthDetailRequest) Execute() (*OperationResponseApHealth
 }
 
 /*
-GetApHealthDetail Get ap health detail
+GetApHealthDetail Get AP health detail
 
-Get ap health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -533,6 +473,138 @@ func (a *HealthAPIService) GetApHealthDetailExecute(r HealthAPIGetApHealthDetail
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type HealthAPIGetApHealthDetailInBatchRequest struct {
+	ctx context.Context
+	ApiService HealthAPI
+	omadacId string
+	siteId string
+	deviceHealthDetailBatchQueryVO *DeviceHealthDetailBatchQueryVO
+}
+
+func (r HealthAPIGetApHealthDetailInBatchRequest) DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO DeviceHealthDetailBatchQueryVO) HealthAPIGetApHealthDetailInBatchRequest {
+	r.deviceHealthDetailBatchQueryVO = &deviceHealthDetailBatchQueryVO
+	return r
+}
+
+func (r HealthAPIGetApHealthDetailInBatchRequest) Execute() (*OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO, *http.Response, error) {
+	return r.ApiService.GetApHealthDetailInBatchExecute(r)
+}
+
+/*
+GetApHealthDetailInBatch Batch get ap health detail
+
+Batch get ap health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return HealthAPIGetApHealthDetailInBatchRequest
+*/
+func (a *HealthAPIService) GetApHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetApHealthDetailInBatchRequest {
+	return HealthAPIGetApHealthDetailInBatchRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO
+func (a *HealthAPIService) GetApHealthDetailInBatchExecute(r HealthAPIGetApHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetApHealthDetailInBatch")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/eaps/health/detail"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deviceHealthDetailBatchQueryVO == nil {
+		return localVarReturnValue, nil, reportError("deviceHealthDetailBatchQueryVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deviceHealthDetailBatchQueryVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type HealthAPIGetApHealthTimeListRequest struct {
 	ctx context.Context
 	ApiService HealthAPI
@@ -543,7 +615,7 @@ type HealthAPIGetApHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetApHealthTimeListRequest) Start(start int64) HealthAPIGetApHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -560,9 +632,9 @@ func (r HealthAPIGetApHealthTimeListRequest) Execute() (*OperationResponseTimeSc
 }
 
 /*
-GetApHealthTimeList Get ap health time line
+GetApHealthTimeList Get AP health time line
 
-Get ap health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -680,7 +752,7 @@ func (a *HealthAPIService) GetApHealthTimeListExecute(r HealthAPIGetApHealthTime
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type HealthAPIGetClientHealthDetailRequest struct {
+type HealthAPIGetClientHealthDetailByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService HealthAPI
 	omadacId string
@@ -688,39 +760,44 @@ type HealthAPIGetClientHealthDetailRequest struct {
 	clientMac string
 	start *int64
 	end *int64
+	apiVersion *string
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetClientHealthDetailRequest) Start(start int64) HealthAPIGetClientHealthDetailRequest {
+// Start timestamp, in milliseconds, such as 1749513600000
+func (r HealthAPIGetClientHealthDetailByVersionHeaderRequest) Start(start int64) HealthAPIGetClientHealthDetailByVersionHeaderRequest {
 	r.start = &start
 	return r
 }
 
 // End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetClientHealthDetailRequest) End(end int64) HealthAPIGetClientHealthDetailRequest {
+func (r HealthAPIGetClientHealthDetailByVersionHeaderRequest) End(end int64) HealthAPIGetClientHealthDetailByVersionHeaderRequest {
 	r.end = &end
 	return r
 }
 
-func (r HealthAPIGetClientHealthDetailRequest) Execute() (*OperationResponseClientHealthDetailVO, *http.Response, error) {
-	return r.ApiService.GetClientHealthDetailExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r HealthAPIGetClientHealthDetailByVersionHeaderRequest) ApiVersion(apiVersion string) HealthAPIGetClientHealthDetailByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r HealthAPIGetClientHealthDetailByVersionHeaderRequest) Execute() (*OperationResponseClientHealthDetailV2VO, *http.Response, error) {
+	return r.ApiService.GetClientHealthDetailByVersionHeaderExecute(r)
 }
 
 /*
-GetClientHealthDetail Get client health detail
+GetClientHealthDetailByVersionHeader Get client health detail V2
 
-Get client health detail<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+Get client health detail. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetClientHealthDetailRequest
-
-Deprecated
+ @return HealthAPIGetClientHealthDetailByVersionHeaderRequest
 */
-func (a *HealthAPIService) GetClientHealthDetail(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailRequest {
-	return HealthAPIGetClientHealthDetailRequest{
+func (a *HealthAPIService) GetClientHealthDetailByVersionHeader(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailByVersionHeaderRequest {
+	return HealthAPIGetClientHealthDetailByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -730,17 +807,16 @@ func (a *HealthAPIService) GetClientHealthDetail(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponseClientHealthDetailVO
-// Deprecated
-func (a *HealthAPIService) GetClientHealthDetailExecute(r HealthAPIGetClientHealthDetailRequest) (*OperationResponseClientHealthDetailVO, *http.Response, error) {
+//  @return OperationResponseClientHealthDetailV2VO
+func (a *HealthAPIService) GetClientHealthDetailByVersionHeaderExecute(r HealthAPIGetClientHealthDetailByVersionHeaderRequest) (*OperationResponseClientHealthDetailV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseClientHealthDetailVO
+		localVarReturnValue  *OperationResponseClientHealthDetailV2VO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetClientHealthDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetClientHealthDetailByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -758,6 +834,9 @@ func (a *HealthAPIService) GetClientHealthDetailExecute(r HealthAPIGetClientHeal
 	}
 	if r.end == nil {
 		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
@@ -779,6 +858,7 @@ func (a *HealthAPIService) GetClientHealthDetailExecute(r HealthAPIGetClientHeal
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -840,7 +920,7 @@ type HealthAPIGetClientHealthDetailV2Request struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetClientHealthDetailV2Request) Start(start int64) HealthAPIGetClientHealthDetailV2Request {
 	r.start = &start
 	return r
@@ -859,13 +939,15 @@ func (r HealthAPIGetClientHealthDetailV2Request) Execute() (*OperationResponseCl
 /*
 GetClientHealthDetailV2 Get client health detail (V2)
 
-Get client health detail (V2)<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+Get client health detail (V2).<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return HealthAPIGetClientHealthDetailV2Request
+
+Deprecated
 */
 func (a *HealthAPIService) GetClientHealthDetailV2(ctx context.Context, omadacId string, siteId string, clientMac string) HealthAPIGetClientHealthDetailV2Request {
 	return HealthAPIGetClientHealthDetailV2Request{
@@ -879,6 +961,7 @@ func (a *HealthAPIService) GetClientHealthDetailV2(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseClientHealthDetailV2VO
+// Deprecated
 func (a *HealthAPIService) GetClientHealthDetailV2Execute(r HealthAPIGetClientHealthDetailV2Request) (*OperationResponseClientHealthDetailV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -987,7 +1070,7 @@ type HealthAPIGetClientHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetClientHealthTimeListRequest) Start(start int64) HealthAPIGetClientHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -1006,7 +1089,7 @@ func (r HealthAPIGetClientHealthTimeListRequest) Execute() (*OperationResponseTi
 /*
 GetClientHealthTimeList Get client health time line
 
-Get client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+Get client health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1124,91 +1207,70 @@ func (a *HealthAPIService) GetClientHealthTimeListExecute(r HealthAPIGetClientHe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type HealthAPIGetMspApHealthDetailRequest struct {
+type HealthAPIGetGatewayHealthDetailInBatchRequest struct {
 	ctx context.Context
 	ApiService HealthAPI
-	mspId string
-	customerId string
+	omadacId string
 	siteId string
-	apMac string
-	start *int64
-	end *int64
+	deviceHealthDetailBatchQueryVO *DeviceHealthDetailBatchQueryVO
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspApHealthDetailRequest) Start(start int64) HealthAPIGetMspApHealthDetailRequest {
-	r.start = &start
+func (r HealthAPIGetGatewayHealthDetailInBatchRequest) DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO DeviceHealthDetailBatchQueryVO) HealthAPIGetGatewayHealthDetailInBatchRequest {
+	r.deviceHealthDetailBatchQueryVO = &deviceHealthDetailBatchQueryVO
 	return r
 }
 
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspApHealthDetailRequest) End(end int64) HealthAPIGetMspApHealthDetailRequest {
-	r.end = &end
-	return r
-}
-
-func (r HealthAPIGetMspApHealthDetailRequest) Execute() (*OperationResponseApHealthDetailVO, *http.Response, error) {
-	return r.ApiService.GetMspApHealthDetailExecute(r)
+func (r HealthAPIGetGatewayHealthDetailInBatchRequest) Execute() (*OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO, *http.Response, error) {
+	return r.ApiService.GetGatewayHealthDetailInBatchExecute(r)
 }
 
 /*
-GetMspApHealthDetail Get msp ap health detail
+GetGatewayHealthDetailInBatch Batch get gateway health detail
 
-Get msp ap health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Batch get gateway health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
+ @param omadacId Omada ID
  @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspApHealthDetailRequest
+ @return HealthAPIGetGatewayHealthDetailInBatchRequest
 */
-func (a *HealthAPIService) GetMspApHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, apMac string) HealthAPIGetMspApHealthDetailRequest {
-	return HealthAPIGetMspApHealthDetailRequest{
+func (a *HealthAPIService) GetGatewayHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetGatewayHealthDetailInBatchRequest {
+	return HealthAPIGetGatewayHealthDetailInBatchRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
-		apMac: apMac,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseApHealthDetailVO
-func (a *HealthAPIService) GetMspApHealthDetailExecute(r HealthAPIGetMspApHealthDetailRequest) (*OperationResponseApHealthDetailVO, *http.Response, error) {
+//  @return OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO
+func (a *HealthAPIService) GetGatewayHealthDetailInBatchExecute(r HealthAPIGetGatewayHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
+		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseApHealthDetailVO
+		localVarReturnValue  *OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspApHealthDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetGatewayHealthDetailInBatch")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/detail"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/health/detail"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	if r.deviceHealthDetailBatchQueryVO == nil {
+		return localVarReturnValue, nil, reportError("deviceHealthDetailBatchQueryVO is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1224,771 +1286,8 @@ func (a *HealthAPIService) GetMspApHealthDetailExecute(r HealthAPIGetMspApHealth
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type HealthAPIGetMspApHealthTimeListRequest struct {
-	ctx context.Context
-	ApiService HealthAPI
-	mspId string
-	customerId string
-	siteId string
-	apMac string
-	start *int64
-	end *int64
-}
-
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspApHealthTimeListRequest) Start(start int64) HealthAPIGetMspApHealthTimeListRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspApHealthTimeListRequest) End(end int64) HealthAPIGetMspApHealthTimeListRequest {
-	r.end = &end
-	return r
-}
-
-func (r HealthAPIGetMspApHealthTimeListRequest) Execute() (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	return r.ApiService.GetMspApHealthTimeListExecute(r)
-}
-
-/*
-GetMspApHealthTimeList Get msp ap health time line
-
-Get msp ap health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspApHealthTimeListRequest
-*/
-func (a *HealthAPIService) GetMspApHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, apMac string) HealthAPIGetMspApHealthTimeListRequest {
-	return HealthAPIGetMspApHealthTimeListRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		apMac: apMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseTimeScoreListVO
-func (a *HealthAPIService) GetMspApHealthTimeListExecute(r HealthAPIGetMspApHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTimeScoreListVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspApHealthTimeList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type HealthAPIGetMspOsgHealthDetailRequest struct {
-	ctx context.Context
-	ApiService HealthAPI
-	mspId string
-	customerId string
-	siteId string
-	gatewayMac string
-	start *int64
-	end *int64
-	wirelessRouter *bool
-}
-
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspOsgHealthDetailRequest) Start(start int64) HealthAPIGetMspOsgHealthDetailRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspOsgHealthDetailRequest) End(end int64) HealthAPIGetMspOsgHealthDetailRequest {
-	r.end = &end
-	return r
-}
-
-// Whether the device is a wireless router
-func (r HealthAPIGetMspOsgHealthDetailRequest) WirelessRouter(wirelessRouter bool) HealthAPIGetMspOsgHealthDetailRequest {
-	r.wirelessRouter = &wirelessRouter
-	return r
-}
-
-func (r HealthAPIGetMspOsgHealthDetailRequest) Execute() (*OperationResponseOsgHealthDetailVO, *http.Response, error) {
-	return r.ApiService.GetMspOsgHealthDetailExecute(r)
-}
-
-/*
-GetMspOsgHealthDetail Get msp gateway health detail
-
-Get msp gateway health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspOsgHealthDetailRequest
-*/
-func (a *HealthAPIService) GetMspOsgHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) HealthAPIGetMspOsgHealthDetailRequest {
-	return HealthAPIGetMspOsgHealthDetailRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		gatewayMac: gatewayMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseOsgHealthDetailVO
-func (a *HealthAPIService) GetMspOsgHealthDetailExecute(r HealthAPIGetMspOsgHealthDetailRequest) (*OperationResponseOsgHealthDetailVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseOsgHealthDetailVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspOsgHealthDetail")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/detail"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	if r.wirelessRouter != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "wirelessRouter", r.wirelessRouter, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type HealthAPIGetMspOsgHealthTimeListRequest struct {
-	ctx context.Context
-	ApiService HealthAPI
-	mspId string
-	customerId string
-	siteId string
-	gatewayMac string
-	start *int64
-	end *int64
-}
-
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspOsgHealthTimeListRequest) Start(start int64) HealthAPIGetMspOsgHealthTimeListRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspOsgHealthTimeListRequest) End(end int64) HealthAPIGetMspOsgHealthTimeListRequest {
-	r.end = &end
-	return r
-}
-
-func (r HealthAPIGetMspOsgHealthTimeListRequest) Execute() (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	return r.ApiService.GetMspOsgHealthTimeListExecute(r)
-}
-
-/*
-GetMspOsgHealthTimeList Get msp gateway health time line
-
-Get msp gateway health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspOsgHealthTimeListRequest
-*/
-func (a *HealthAPIService) GetMspOsgHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) HealthAPIGetMspOsgHealthTimeListRequest {
-	return HealthAPIGetMspOsgHealthTimeListRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		gatewayMac: gatewayMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseTimeScoreListVO
-func (a *HealthAPIService) GetMspOsgHealthTimeListExecute(r HealthAPIGetMspOsgHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTimeScoreListVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspOsgHealthTimeList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type HealthAPIGetMspOswHealthDetailRequest struct {
-	ctx context.Context
-	ApiService HealthAPI
-	mspId string
-	customerId string
-	siteId string
-	switchMac string
-	start *int64
-	end *int64
-}
-
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspOswHealthDetailRequest) Start(start int64) HealthAPIGetMspOswHealthDetailRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspOswHealthDetailRequest) End(end int64) HealthAPIGetMspOswHealthDetailRequest {
-	r.end = &end
-	return r
-}
-
-func (r HealthAPIGetMspOswHealthDetailRequest) Execute() (*OperationResponseOswHealthDetailVO, *http.Response, error) {
-	return r.ApiService.GetMspOswHealthDetailExecute(r)
-}
-
-/*
-GetMspOswHealthDetail Get msp switch health detail
-
-Get msp switch health detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspOswHealthDetailRequest
-*/
-func (a *HealthAPIService) GetMspOswHealthDetail(ctx context.Context, mspId string, customerId string, siteId string, switchMac string) HealthAPIGetMspOswHealthDetailRequest {
-	return HealthAPIGetMspOswHealthDetailRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		switchMac: switchMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseOswHealthDetailVO
-func (a *HealthAPIService) GetMspOswHealthDetailExecute(r HealthAPIGetMspOswHealthDetailRequest) (*OperationResponseOswHealthDetailVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseOswHealthDetailVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspOswHealthDetail")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/detail"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type HealthAPIGetMspOswHealthTimeListRequest struct {
-	ctx context.Context
-	ApiService HealthAPI
-	mspId string
-	customerId string
-	siteId string
-	switchMac string
-	start *int64
-	end *int64
-}
-
-// Start timestamp, in milliseconds, such as 174951360000
-func (r HealthAPIGetMspOswHealthTimeListRequest) Start(start int64) HealthAPIGetMspOswHealthTimeListRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in milliseconds, such as 1749600000000
-func (r HealthAPIGetMspOswHealthTimeListRequest) End(end int64) HealthAPIGetMspOswHealthTimeListRequest {
-	r.end = &end
-	return r
-}
-
-func (r HealthAPIGetMspOswHealthTimeListRequest) Execute() (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	return r.ApiService.GetMspOswHealthTimeListExecute(r)
-}
-
-/*
-GetMspOswHealthTimeList Get msp switch health time line
-
-Get msp switch health time line<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @return HealthAPIGetMspOswHealthTimeListRequest
-*/
-func (a *HealthAPIService) GetMspOswHealthTimeList(ctx context.Context, mspId string, customerId string, siteId string, switchMac string) HealthAPIGetMspOswHealthTimeListRequest {
-	return HealthAPIGetMspOswHealthTimeListRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		switchMac: switchMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseTimeScoreListVO
-func (a *HealthAPIService) GetMspOswHealthTimeListExecute(r HealthAPIGetMspOswHealthTimeListRequest) (*OperationResponseTimeScoreListVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTimeScoreListVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetMspOswHealthTimeList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
+	// body params
+	localVarPostBody = r.deviceHealthDetailBatchQueryVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2056,7 +1355,7 @@ func (r HealthAPIGetMultiOswHealthTimeListRequest) Macs(macs string) HealthAPIGe
 	return r
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetMultiOswHealthTimeListRequest) Start(start int64) HealthAPIGetMultiOswHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -2075,7 +1374,7 @@ func (r HealthAPIGetMultiOswHealthTimeListRequest) Execute() (*OperationResponse
 /*
 GetMultiOswHealthTimeList Batch get switch health time line
 
-Batch get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Batch get switch health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2205,7 +1504,7 @@ type HealthAPIGetOsgHealthDetailRequest struct {
 	wirelessRouter *bool
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetOsgHealthDetailRequest) Start(start int64) HealthAPIGetOsgHealthDetailRequest {
 	r.start = &start
 	return r
@@ -2230,7 +1529,7 @@ func (r HealthAPIGetOsgHealthDetailRequest) Execute() (*OperationResponseOsgHeal
 /*
 GetOsgHealthDetail Get gateway health detail
 
-Get gateway health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get gateway health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2361,7 +1660,7 @@ type HealthAPIGetOsgHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetOsgHealthTimeListRequest) Start(start int64) HealthAPIGetOsgHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -2380,7 +1679,7 @@ func (r HealthAPIGetOsgHealthTimeListRequest) Execute() (*OperationResponseTimeS
 /*
 GetOsgHealthTimeList Get gateway health time line
 
-Get gateway health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get gateway health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2508,7 +1807,7 @@ type HealthAPIGetOswHealthDetailRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetOswHealthDetailRequest) Start(start int64) HealthAPIGetOswHealthDetailRequest {
 	r.start = &start
 	return r
@@ -2527,7 +1826,7 @@ func (r HealthAPIGetOswHealthDetailRequest) Execute() (*OperationResponseOswHeal
 /*
 GetOswHealthDetail Get switch health detail
 
-Get switch health detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get switch health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2655,7 +1954,7 @@ type HealthAPIGetOswHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetOswHealthTimeListRequest) Start(start int64) HealthAPIGetOswHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -2674,7 +1973,7 @@ func (r HealthAPIGetOswHealthTimeListRequest) Execute() (*OperationResponseTimeS
 /*
 GetOswHealthTimeList Get switch health time line
 
-Get switch health time line<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get switch health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2801,7 +2100,7 @@ type HealthAPIGetSiteClientHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetSiteClientHealthTimeListRequest) Start(start int64) HealthAPIGetSiteClientHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -2820,7 +2119,7 @@ func (r HealthAPIGetSiteClientHealthTimeListRequest) Execute() (*OperationRespon
 /*
 GetSiteClientHealthTimeList Get site client health time line
 
-Get site client health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get site client health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2944,7 +2243,7 @@ type HealthAPIGetSiteHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetSiteHealthTimeListRequest) Start(start int64) HealthAPIGetSiteHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -2963,7 +2262,7 @@ func (r HealthAPIGetSiteHealthTimeListRequest) Execute() (*OperationResponseSite
 /*
 GetSiteHealthTimeList Get site health time line
 
-Get site health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get site health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3078,6 +2377,138 @@ func (a *HealthAPIService) GetSiteHealthTimeListExecute(r HealthAPIGetSiteHealth
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type HealthAPIGetSwitchHealthDetailInBatchRequest struct {
+	ctx context.Context
+	ApiService HealthAPI
+	omadacId string
+	siteId string
+	deviceHealthDetailBatchQueryVO *DeviceHealthDetailBatchQueryVO
+}
+
+func (r HealthAPIGetSwitchHealthDetailInBatchRequest) DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO DeviceHealthDetailBatchQueryVO) HealthAPIGetSwitchHealthDetailInBatchRequest {
+	r.deviceHealthDetailBatchQueryVO = &deviceHealthDetailBatchQueryVO
+	return r
+}
+
+func (r HealthAPIGetSwitchHealthDetailInBatchRequest) Execute() (*OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO, *http.Response, error) {
+	return r.ApiService.GetSwitchHealthDetailInBatchExecute(r)
+}
+
+/*
+GetSwitchHealthDetailInBatch Batch get switch health detail
+
+Batch get switch health detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return HealthAPIGetSwitchHealthDetailInBatchRequest
+*/
+func (a *HealthAPIService) GetSwitchHealthDetailInBatch(ctx context.Context, omadacId string, siteId string) HealthAPIGetSwitchHealthDetailInBatchRequest {
+	return HealthAPIGetSwitchHealthDetailInBatchRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO
+func (a *HealthAPIService) GetSwitchHealthDetailInBatchExecute(r HealthAPIGetSwitchHealthDetailInBatchRequest) (*OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetSwitchHealthDetailInBatch")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/health/detail"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deviceHealthDetailBatchQueryVO == nil {
+		return localVarReturnValue, nil, reportError("deviceHealthDetailBatchQueryVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deviceHealthDetailBatchQueryVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type HealthAPIGetWifiClientInfoListRequest struct {
 	ctx context.Context
 	ApiService HealthAPI
@@ -3091,14 +2522,14 @@ func (r HealthAPIGetWifiClientInfoListRequest) WifiDeviceAndClientQueryVO(wifiDe
 	return r
 }
 
-func (r HealthAPIGetWifiClientInfoListRequest) Execute() (*WifiClientInfoVO, *http.Response, error) {
+func (r HealthAPIGetWifiClientInfoListRequest) Execute() (*OperationResponseWifiClientInfoVO, *http.Response, error) {
 	return r.ApiService.GetWifiClientInfoListExecute(r)
 }
 
 /*
-GetWifiClientInfoList Get site wifi top k device/client 
+GetWifiClientInfoList Query site Wi-Fi top k device/client
 
-Get site wifi top k device/client<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get site Wi-Fi top k device/client<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3115,13 +2546,13 @@ func (a *HealthAPIService) GetWifiClientInfoList(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return WifiClientInfoVO
-func (a *HealthAPIService) GetWifiClientInfoListExecute(r HealthAPIGetWifiClientInfoListRequest) (*WifiClientInfoVO, *http.Response, error) {
+//  @return OperationResponseWifiClientInfoVO
+func (a *HealthAPIService) GetWifiClientInfoListExecute(r HealthAPIGetWifiClientInfoListRequest) (*OperationResponseWifiClientInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *WifiClientInfoVO
+		localVarReturnValue  *OperationResponseWifiClientInfoVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetWifiClientInfoList")
@@ -3219,7 +2650,7 @@ type HealthAPIGetWifiHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetWifiHealthTimeListRequest) Start(start int64) HealthAPIGetWifiHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -3236,9 +2667,9 @@ func (r HealthAPIGetWifiHealthTimeListRequest) Execute() (*OperationResponseTime
 }
 
 /*
-GetWifiHealthTimeList Get site wifi health time line
+GetWifiHealthTimeList Get site Wi-Fi health time line
 
-Get site wifi health time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get site Wi-Fi health time line<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3362,7 +2793,7 @@ type HealthAPIGetWifiSubHealthTimeListRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r HealthAPIGetWifiSubHealthTimeListRequest) Start(start int64) HealthAPIGetWifiSubHealthTimeListRequest {
 	r.start = &start
 	return r
@@ -3374,14 +2805,14 @@ func (r HealthAPIGetWifiSubHealthTimeListRequest) End(end int64) HealthAPIGetWif
 	return r
 }
 
-func (r HealthAPIGetWifiSubHealthTimeListRequest) Execute() (*WifiHealthDetailVO, *http.Response, error) {
+func (r HealthAPIGetWifiSubHealthTimeListRequest) Execute() (*OperationResponseWifiHealthDetailVO, *http.Response, error) {
 	return r.ApiService.GetWifiSubHealthTimeListExecute(r)
 }
 
 /*
-GetWifiSubHealthTimeList Get site wifi sub health detail 
+GetWifiSubHealthTimeList Get site Wi-Fi sub health detail 
 
-Get site wifi sub health detail <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get site Wi-Fi sub health detail <br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3398,13 +2829,13 @@ func (a *HealthAPIService) GetWifiSubHealthTimeList(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return WifiHealthDetailVO
-func (a *HealthAPIService) GetWifiSubHealthTimeListExecute(r HealthAPIGetWifiSubHealthTimeListRequest) (*WifiHealthDetailVO, *http.Response, error) {
+//  @return OperationResponseWifiHealthDetailVO
+func (a *HealthAPIService) GetWifiSubHealthTimeListExecute(r HealthAPIGetWifiSubHealthTimeListRequest) (*OperationResponseWifiHealthDetailVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *WifiHealthDetailVO
+		localVarReturnValue  *OperationResponseWifiHealthDetailVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HealthAPIService.GetWifiSubHealthTimeList")

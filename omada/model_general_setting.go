@@ -21,12 +21,13 @@ var _ MappedNullable = &GeneralSetting{}
 
 // GeneralSetting struct for GeneralSetting
 type GeneralSetting struct {
+	// Daylight Saving Time
 	Dst *DstOpenApiVO `json:"dst,omitempty"`
 	// General setting name should be visible ASCII, between 1 and 32 characters.
 	Name string `json:"name"`
 	// Country/Region of the controller
 	Region string `json:"region"`
-	// For the values of timeZone, refer to section 5.1 of the Open API Access Guide.
+	// For the values of timeZone, refer to section 7.1 of the OpenAPI Access Guide.
 	TimeZone string `json:"timeZone"`
 }
 

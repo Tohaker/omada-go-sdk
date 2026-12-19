@@ -21,14 +21,16 @@ var _ MappedNullable = &VpnSiteToSiteManualConfigOpenApiVO{}
 
 // VpnSiteToSiteManualConfigOpenApiVO struct for VpnSiteToSiteManualConfigOpenApiVO
 type VpnSiteToSiteManualConfigOpenApiVO struct {
-	AdvancedSetting VpnAdvancedSettingOpenApiVO `json:"advancedSetting"`
+	// Advanced setting list of the VPN, only for IPSec type.
+	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Custom networks of the VPN.
 	CustomNetwork []VpnIPSubnetsOpenApiVO `json:"customNetwork,omitempty"`
 	// Whether Local Network Type is Custom.
 	ExistCustomNetwork *bool `json:"existCustomNetwork,omitempty"`
+	// Setting of the IPSec failover.
 	FailoverSetting *IPsecFailoverSettingOpenApiVO `json:"failoverSetting,omitempty"`
-	// The MTU of WireGuard VPN should be within the range of 576-1440.
-	Mtu int32 `json:"mtu"`
+	// The MTU of WireGuard VPN should be within the range of 576-1440. Parameter [mtu] is required when [vpnType] is 4 (WireGuard).
+	Mtu *int32 `json:"mtu,omitempty"`
 	// Name should contain 1 to 63 characters.
 	Name string `json:"name"`
 	// Network list of the VPN. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface.
@@ -37,24 +39,24 @@ type VpnSiteToSiteManualConfigOpenApiVO struct {
 	NetworkType *int32 `json:"networkType,omitempty"`
 	// List of Site-To-Site manual WireGuard peer Configuration.
 	Peers []SiteToSiteManualWgPeerConfigVO `json:"peers,omitempty"`
-	// Pre-shared key of the VPN.
-	PreSharedKey string `json:"preSharedKey"`
-	// The private key of WireGuard VPN must have 44 character of base64 and end with '='.
-	PrivateKey string `json:"privateKey"`
-	// Remote IP of the VPN.
-	RemoteIp string `json:"remoteIp"`
-	// Remote subnet of the VPN.
-	RemoteSubnet []string `json:"remoteSubnet"`
-	// Service port should be within the range of 1–65535.
-	ServicePort int32 `json:"servicePort"`
+	// Pre-shared key of the VPN. Parameter [preSharedKey] is required when [vpnType] is 2 (IPSec).
+	PreSharedKey *string `json:"preSharedKey,omitempty"`
+	// The private key of WireGuard VPN must have 44 character of base64 and end with '='. Parameter [privateKey] is required when [vpnType] is 4 (WireGuard).
+	PrivateKey *string `json:"privateKey,omitempty"`
+	// Remote IP of the VPN. Parameter [remoteIp] is required when [vpnType] is 2 (IPSec).
+	RemoteIp *string `json:"remoteIp,omitempty"`
+	// Remote subnet of the VPN. Parameter [remoteSubnet] is required when [vpnType] is 2 (IPSec).
+	RemoteSubnet []string `json:"remoteSubnet,omitempty"`
+	// Service port should be within the range of 1–65535. Parameter [servicePort] is required when [vpnType] is 4 (WireGuard).
+	ServicePort *int32 `json:"servicePort,omitempty"`
 	// Status of the VPN.
 	Status bool `json:"status"`
-	// IP address.
-	TunnelIp string `json:"tunnelIp"`
+	// IP address. Parameter [tunnelIp] is required when [vpnType] is 4 (WireGuard).
+	TunnelIp *string `json:"tunnelIp,omitempty"`
 	// Vpn type should be a value as follows: 2: IPSec; 4: WireGuard.
 	VpnType int32 `json:"vpnType"`
-	// WAN list of the VPN, only for Manual IPSec type. WAN port ID can be obtained from 'Get internet basic info' interface.
-	Wans []string `json:"wans"`
+	// WAN list of the VPN. Required when [vpnType] is 2 (IPSec). WAN port ID can be obtained from 'Get internet basic info' interface.
+	Wans []string `json:"wans,omitempty"`
 }
 
 type _VpnSiteToSiteManualConfigOpenApiVO VpnSiteToSiteManualConfigOpenApiVO
@@ -63,20 +65,11 @@ type _VpnSiteToSiteManualConfigOpenApiVO VpnSiteToSiteManualConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVpnSiteToSiteManualConfigOpenApiVO(advancedSetting VpnAdvancedSettingOpenApiVO, mtu int32, name string, preSharedKey string, privateKey string, remoteIp string, remoteSubnet []string, servicePort int32, status bool, tunnelIp string, vpnType int32, wans []string) *VpnSiteToSiteManualConfigOpenApiVO {
+func NewVpnSiteToSiteManualConfigOpenApiVO(name string, status bool, vpnType int32) *VpnSiteToSiteManualConfigOpenApiVO {
 	this := VpnSiteToSiteManualConfigOpenApiVO{}
-	this.AdvancedSetting = advancedSetting
-	this.Mtu = mtu
 	this.Name = name
-	this.PreSharedKey = preSharedKey
-	this.PrivateKey = privateKey
-	this.RemoteIp = remoteIp
-	this.RemoteSubnet = remoteSubnet
-	this.ServicePort = servicePort
 	this.Status = status
-	this.TunnelIp = tunnelIp
 	this.VpnType = vpnType
-	this.Wans = wans
 	return &this
 }
 
@@ -88,28 +81,36 @@ func NewVpnSiteToSiteManualConfigOpenApiVOWithDefaults() *VpnSiteToSiteManualCon
 	return &this
 }
 
-// GetAdvancedSetting returns the AdvancedSetting field value
+// GetAdvancedSetting returns the AdvancedSetting field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetAdvancedSetting() VpnAdvancedSettingOpenApiVO {
-	if o == nil {
+	if o == nil || IsNil(o.AdvancedSetting) {
 		var ret VpnAdvancedSettingOpenApiVO
 		return ret
 	}
-
-	return o.AdvancedSetting
+	return *o.AdvancedSetting
 }
 
-// GetAdvancedSettingOk returns a tuple with the AdvancedSetting field value
+// GetAdvancedSettingOk returns a tuple with the AdvancedSetting field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetAdvancedSettingOk() (*VpnAdvancedSettingOpenApiVO, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AdvancedSetting) {
 		return nil, false
 	}
-	return &o.AdvancedSetting, true
+	return o.AdvancedSetting, true
 }
 
-// SetAdvancedSetting sets field value
+// HasAdvancedSetting returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasAdvancedSetting() bool {
+	if o != nil && !IsNil(o.AdvancedSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdvancedSetting gets a reference to the given VpnAdvancedSettingOpenApiVO and assigns it to the AdvancedSetting field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetAdvancedSetting(v VpnAdvancedSettingOpenApiVO) {
-	o.AdvancedSetting = v
+	o.AdvancedSetting = &v
 }
 
 // GetCustomNetwork returns the CustomNetwork field value if set, zero value otherwise.
@@ -208,28 +209,36 @@ func (o *VpnSiteToSiteManualConfigOpenApiVO) SetFailoverSetting(v IPsecFailoverS
 	o.FailoverSetting = &v
 }
 
-// GetMtu returns the Mtu field value
+// GetMtu returns the Mtu field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetMtu() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Mtu) {
 		var ret int32
 		return ret
 	}
-
-	return o.Mtu
+	return *o.Mtu
 }
 
-// GetMtuOk returns a tuple with the Mtu field value
+// GetMtuOk returns a tuple with the Mtu field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetMtuOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Mtu) {
 		return nil, false
 	}
-	return &o.Mtu, true
+	return o.Mtu, true
 }
 
-// SetMtu sets field value
+// HasMtu returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasMtu() bool {
+	if o != nil && !IsNil(o.Mtu) {
+		return true
+	}
+
+	return false
+}
+
+// SetMtu gets a reference to the given int32 and assigns it to the Mtu field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetMtu(v int32) {
-	o.Mtu = v
+	o.Mtu = &v
 }
 
 // GetName returns the Name field value
@@ -352,124 +361,164 @@ func (o *VpnSiteToSiteManualConfigOpenApiVO) SetPeers(v []SiteToSiteManualWgPeer
 	o.Peers = v
 }
 
-// GetPreSharedKey returns the PreSharedKey field value
+// GetPreSharedKey returns the PreSharedKey field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetPreSharedKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.PreSharedKey) {
 		var ret string
 		return ret
 	}
-
-	return o.PreSharedKey
+	return *o.PreSharedKey
 }
 
-// GetPreSharedKeyOk returns a tuple with the PreSharedKey field value
+// GetPreSharedKeyOk returns a tuple with the PreSharedKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetPreSharedKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PreSharedKey) {
 		return nil, false
 	}
-	return &o.PreSharedKey, true
+	return o.PreSharedKey, true
 }
 
-// SetPreSharedKey sets field value
+// HasPreSharedKey returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasPreSharedKey() bool {
+	if o != nil && !IsNil(o.PreSharedKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreSharedKey gets a reference to the given string and assigns it to the PreSharedKey field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetPreSharedKey(v string) {
-	o.PreSharedKey = v
+	o.PreSharedKey = &v
 }
 
-// GetPrivateKey returns the PrivateKey field value
+// GetPrivateKey returns the PrivateKey field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetPrivateKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.PrivateKey) {
 		var ret string
 		return ret
 	}
-
-	return o.PrivateKey
+	return *o.PrivateKey
 }
 
-// GetPrivateKeyOk returns a tuple with the PrivateKey field value
+// GetPrivateKeyOk returns a tuple with the PrivateKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetPrivateKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PrivateKey) {
 		return nil, false
 	}
-	return &o.PrivateKey, true
+	return o.PrivateKey, true
 }
 
-// SetPrivateKey sets field value
+// HasPrivateKey returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasPrivateKey() bool {
+	if o != nil && !IsNil(o.PrivateKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivateKey gets a reference to the given string and assigns it to the PrivateKey field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetPrivateKey(v string) {
-	o.PrivateKey = v
+	o.PrivateKey = &v
 }
 
-// GetRemoteIp returns the RemoteIp field value
+// GetRemoteIp returns the RemoteIp field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetRemoteIp() string {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteIp) {
 		var ret string
 		return ret
 	}
-
-	return o.RemoteIp
+	return *o.RemoteIp
 }
 
-// GetRemoteIpOk returns a tuple with the RemoteIp field value
+// GetRemoteIpOk returns a tuple with the RemoteIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetRemoteIpOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteIp) {
 		return nil, false
 	}
-	return &o.RemoteIp, true
+	return o.RemoteIp, true
 }
 
-// SetRemoteIp sets field value
+// HasRemoteIp returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasRemoteIp() bool {
+	if o != nil && !IsNil(o.RemoteIp) {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoteIp gets a reference to the given string and assigns it to the RemoteIp field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetRemoteIp(v string) {
-	o.RemoteIp = v
+	o.RemoteIp = &v
 }
 
-// GetRemoteSubnet returns the RemoteSubnet field value
+// GetRemoteSubnet returns the RemoteSubnet field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetRemoteSubnet() []string {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteSubnet) {
 		var ret []string
 		return ret
 	}
-
 	return o.RemoteSubnet
 }
 
-// GetRemoteSubnetOk returns a tuple with the RemoteSubnet field value
+// GetRemoteSubnetOk returns a tuple with the RemoteSubnet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetRemoteSubnetOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteSubnet) {
 		return nil, false
 	}
 	return o.RemoteSubnet, true
 }
 
-// SetRemoteSubnet sets field value
+// HasRemoteSubnet returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasRemoteSubnet() bool {
+	if o != nil && !IsNil(o.RemoteSubnet) {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoteSubnet gets a reference to the given []string and assigns it to the RemoteSubnet field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetRemoteSubnet(v []string) {
 	o.RemoteSubnet = v
 }
 
-// GetServicePort returns the ServicePort field value
+// GetServicePort returns the ServicePort field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetServicePort() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.ServicePort) {
 		var ret int32
 		return ret
 	}
-
-	return o.ServicePort
+	return *o.ServicePort
 }
 
-// GetServicePortOk returns a tuple with the ServicePort field value
+// GetServicePortOk returns a tuple with the ServicePort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetServicePortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ServicePort) {
 		return nil, false
 	}
-	return &o.ServicePort, true
+	return o.ServicePort, true
 }
 
-// SetServicePort sets field value
+// HasServicePort returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasServicePort() bool {
+	if o != nil && !IsNil(o.ServicePort) {
+		return true
+	}
+
+	return false
+}
+
+// SetServicePort gets a reference to the given int32 and assigns it to the ServicePort field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetServicePort(v int32) {
-	o.ServicePort = v
+	o.ServicePort = &v
 }
 
 // GetStatus returns the Status field value
@@ -496,28 +545,36 @@ func (o *VpnSiteToSiteManualConfigOpenApiVO) SetStatus(v bool) {
 	o.Status = v
 }
 
-// GetTunnelIp returns the TunnelIp field value
+// GetTunnelIp returns the TunnelIp field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetTunnelIp() string {
-	if o == nil {
+	if o == nil || IsNil(o.TunnelIp) {
 		var ret string
 		return ret
 	}
-
-	return o.TunnelIp
+	return *o.TunnelIp
 }
 
-// GetTunnelIpOk returns a tuple with the TunnelIp field value
+// GetTunnelIpOk returns a tuple with the TunnelIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetTunnelIpOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TunnelIp) {
 		return nil, false
 	}
-	return &o.TunnelIp, true
+	return o.TunnelIp, true
 }
 
-// SetTunnelIp sets field value
+// HasTunnelIp returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasTunnelIp() bool {
+	if o != nil && !IsNil(o.TunnelIp) {
+		return true
+	}
+
+	return false
+}
+
+// SetTunnelIp gets a reference to the given string and assigns it to the TunnelIp field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetTunnelIp(v string) {
-	o.TunnelIp = v
+	o.TunnelIp = &v
 }
 
 // GetVpnType returns the VpnType field value
@@ -544,26 +601,34 @@ func (o *VpnSiteToSiteManualConfigOpenApiVO) SetVpnType(v int32) {
 	o.VpnType = v
 }
 
-// GetWans returns the Wans field value
+// GetWans returns the Wans field value if set, zero value otherwise.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetWans() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Wans) {
 		var ret []string
 		return ret
 	}
-
 	return o.Wans
 }
 
-// GetWansOk returns a tuple with the Wans field value
+// GetWansOk returns a tuple with the Wans field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) GetWansOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Wans) {
 		return nil, false
 	}
 	return o.Wans, true
 }
 
-// SetWans sets field value
+// HasWans returns a boolean if a field has been set.
+func (o *VpnSiteToSiteManualConfigOpenApiVO) HasWans() bool {
+	if o != nil && !IsNil(o.Wans) {
+		return true
+	}
+
+	return false
+}
+
+// SetWans gets a reference to the given []string and assigns it to the Wans field.
 func (o *VpnSiteToSiteManualConfigOpenApiVO) SetWans(v []string) {
 	o.Wans = v
 }
@@ -578,7 +643,9 @@ func (o VpnSiteToSiteManualConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o VpnSiteToSiteManualConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["advancedSetting"] = o.AdvancedSetting
+	if !IsNil(o.AdvancedSetting) {
+		toSerialize["advancedSetting"] = o.AdvancedSetting
+	}
 	if !IsNil(o.CustomNetwork) {
 		toSerialize["customNetwork"] = o.CustomNetwork
 	}
@@ -588,7 +655,9 @@ func (o VpnSiteToSiteManualConfigOpenApiVO) ToMap() (map[string]interface{}, err
 	if !IsNil(o.FailoverSetting) {
 		toSerialize["failoverSetting"] = o.FailoverSetting
 	}
-	toSerialize["mtu"] = o.Mtu
+	if !IsNil(o.Mtu) {
+		toSerialize["mtu"] = o.Mtu
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.NetworkList) {
 		toSerialize["networkList"] = o.NetworkList
@@ -599,15 +668,29 @@ func (o VpnSiteToSiteManualConfigOpenApiVO) ToMap() (map[string]interface{}, err
 	if !IsNil(o.Peers) {
 		toSerialize["peers"] = o.Peers
 	}
-	toSerialize["preSharedKey"] = o.PreSharedKey
-	toSerialize["privateKey"] = o.PrivateKey
-	toSerialize["remoteIp"] = o.RemoteIp
-	toSerialize["remoteSubnet"] = o.RemoteSubnet
-	toSerialize["servicePort"] = o.ServicePort
+	if !IsNil(o.PreSharedKey) {
+		toSerialize["preSharedKey"] = o.PreSharedKey
+	}
+	if !IsNil(o.PrivateKey) {
+		toSerialize["privateKey"] = o.PrivateKey
+	}
+	if !IsNil(o.RemoteIp) {
+		toSerialize["remoteIp"] = o.RemoteIp
+	}
+	if !IsNil(o.RemoteSubnet) {
+		toSerialize["remoteSubnet"] = o.RemoteSubnet
+	}
+	if !IsNil(o.ServicePort) {
+		toSerialize["servicePort"] = o.ServicePort
+	}
 	toSerialize["status"] = o.Status
-	toSerialize["tunnelIp"] = o.TunnelIp
+	if !IsNil(o.TunnelIp) {
+		toSerialize["tunnelIp"] = o.TunnelIp
+	}
 	toSerialize["vpnType"] = o.VpnType
-	toSerialize["wans"] = o.Wans
+	if !IsNil(o.Wans) {
+		toSerialize["wans"] = o.Wans
+	}
 	return toSerialize, nil
 }
 
@@ -616,18 +699,9 @@ func (o *VpnSiteToSiteManualConfigOpenApiVO) UnmarshalJSON(data []byte) (err err
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"advancedSetting",
-		"mtu",
 		"name",
-		"preSharedKey",
-		"privateKey",
-		"remoteIp",
-		"remoteSubnet",
-		"servicePort",
 		"status",
-		"tunnelIp",
 		"vpnType",
-		"wans",
 	}
 
 	allProperties := make(map[string]interface{})

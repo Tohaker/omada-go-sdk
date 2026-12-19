@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateSsidEnableStatusOpenApiVO{}
 
 // UpdateSsidEnableStatusOpenApiVO struct for UpdateSsidEnableStatusOpenApiVO
 type UpdateSsidEnableStatusOpenApiVO struct {
-	// Enable or disable the SSID
+	// Enable or disable the SSID. true: enabled; false: disabled. Required.
 	SsidEnable bool `json:"ssidEnable"`
 }
 

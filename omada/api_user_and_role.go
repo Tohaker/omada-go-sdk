@@ -23,9 +23,25 @@ import (
 type UserAndRoleAPI interface {
 
 	/*
+	BatchDeleteUsers Batch delete existing users
+
+	Batch delete existing users by request body. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param userID User ID
+	@return UserAndRoleAPIBatchDeleteUsersRequest
+	*/
+	BatchDeleteUsers(ctx context.Context, omadacId string, userID string) UserAndRoleAPIBatchDeleteUsersRequest
+
+	// BatchDeleteUsersExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteUsersExecute(r UserAndRoleAPIBatchDeleteUsersRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	CreateNewRole Create new role
 
-	Create new role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+	Create new role. This interface is not idempotent. Duplicate requests may create multiple resources. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,7 +56,7 @@ type UserAndRoleAPI interface {
 	/*
 	CreateNewUser Create new user
 
-	Create new user.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.<br/>-30190  -  You do not have the All Customers permission. Cannot grant sub-users the Modify Customers permission.<br/>-30192  -  You do not have the All Site permission. Cannot grant sub-users the Modify Sites permission.<br/>-30196  -  MSP role and customer role must be both super admin or both not super admin.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/>-7101  -  Cloud access is not enabled.<br/>-7106  -  Bind TP-Link ID first.
+	Create new user. This interface is not idempotent. Duplicate requests may create multiple resources. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.<br/>-30190  -  You do not have the All Customers permission. Cannot grant sub-users the Modify Customers permission.<br/>-30192  -  You do not have the All Site permission. Cannot grant sub-users the Modify Sites permission.<br/>-30196  -  MSP role and customer role must be both super admin or both not super admin.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.<br/>-7101  -  Cloud Access is not enabled on the controller.<br/>-7106  -  Bind TP-Link ID first.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,7 +71,7 @@ type UserAndRoleAPI interface {
 	/*
 	DeleteRole Delete an existing role
 
-	Delete an existing role. Only user with all permissions modify can use this interface<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+	Delete an existing role. Only user with all permissions modify can use this interface<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,23 +87,26 @@ type UserAndRoleAPI interface {
 	/*
 	DeleteUser Delete an existing user
 
-	Delete an existing user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	Delete an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param userID User ID
 	@return UserAndRoleAPIDeleteUserRequest
+
+	Deprecated
 	*/
 	DeleteUser(ctx context.Context, omadacId string, userID string) UserAndRoleAPIDeleteUserRequest
 
 	// DeleteUserExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteUserExecute(r UserAndRoleAPIDeleteUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetAllCloudUsersExcludeRoot Get all cloud users exclude owner
 
-	Get all cloud users exclude owner<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+	Get all cloud users exclude owner. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -102,7 +121,7 @@ type UserAndRoleAPI interface {
 	/*
 	GetAllLocalUsersExcludeRoot Get all local users exclude owner
 
-	Get all local users exclude owner<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+	Get all local users exclude owner. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -117,7 +136,7 @@ type UserAndRoleAPI interface {
 	/*
 	GetAllRoles Get role list
 
-	Get role list<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+	Get role list<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -130,24 +149,9 @@ type UserAndRoleAPI interface {
 	GetAllRolesExecute(r UserAndRoleAPIGetAllRolesRequest) (*OperationResponseListControllerRoleDetailVO, *http.Response, error)
 
 	/*
-	GetAppGridUsers Get user list for app
-
-	Get user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@return UserAndRoleAPIGetAppGridUsersRequest
-	*/
-	GetAppGridUsers(ctx context.Context, omadacId string) UserAndRoleAPIGetAppGridUsersRequest
-
-	// GetAppGridUsersExecute executes the request
-	//  @return OperationResponseGridVOControllerUserAppVO
-	GetAppGridUsersExecute(r UserAndRoleAPIGetAppGridUsersRequest) (*OperationResponseGridVOControllerUserAppVO, *http.Response, error)
-
-	/*
 	GetAvailableRole Get available roles for creating new user
 
-	Get available roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+	Get available roles for creating new user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -160,7 +164,7 @@ type UserAndRoleAPI interface {
 	GetAvailableRoleExecute(r UserAndRoleAPIGetAvailableRoleRequest) (*OperationResponseListRoleBriefVO, *http.Response, error)
 
 	/*
-	GetGlobalMFAStatus Get the status of the system's Two-Factor Authentication.
+	GetGlobalMFAStatus Get the status of the system's Two-Factor authentication
 
 	Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
@@ -171,13 +175,13 @@ type UserAndRoleAPI interface {
 	GetGlobalMFAStatus(ctx context.Context, omadacId string) UserAndRoleAPIGetGlobalMFAStatusRequest
 
 	// GetGlobalMFAStatusExecute executes the request
-	//  @return OperationResponse
-	GetGlobalMFAStatusExecute(r UserAndRoleAPIGetGlobalMFAStatusRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseMFAConfigOpenApiVO
+	GetGlobalMFAStatusExecute(r UserAndRoleAPIGetGlobalMFAStatusRequest) (*OperationResponseMFAConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridUsers Get user list
 
-	Get user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	Get user list. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -192,7 +196,7 @@ type UserAndRoleAPI interface {
 	/*
 	GetRole Get role info
 
-	Get role info<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+	Get role info<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -208,7 +212,7 @@ type UserAndRoleAPI interface {
 	/*
 	GetUser Get user info
 
-	Get user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	Get user info. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -222,7 +226,7 @@ type UserAndRoleAPI interface {
 	GetUserExecute(r UserAndRoleAPIGetUserRequest) (*OperationResponseUserDetailVO, *http.Response, error)
 
 	/*
-	ModifyGlobalMFAStatus Modify the status of the system's Two-Factor Authentication.
+	ModifyGlobalMFAStatus Modify the status of the system's Two-Factor authentication
 
 	Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 
@@ -233,13 +237,13 @@ type UserAndRoleAPI interface {
 	ModifyGlobalMFAStatus(ctx context.Context, omadacId string) UserAndRoleAPIModifyGlobalMFAStatusRequest
 
 	// ModifyGlobalMFAStatusExecute executes the request
-	//  @return OperationResponse
-	ModifyGlobalMFAStatusExecute(r UserAndRoleAPIModifyGlobalMFAStatusRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	ModifyGlobalMFAStatusExecute(r UserAndRoleAPIModifyGlobalMFAStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyRole Modify an existing role
 
-	Modify an existing role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
+	Modify an existing role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -249,13 +253,13 @@ type UserAndRoleAPI interface {
 	ModifyRole(ctx context.Context, omadacId string, roleId string) UserAndRoleAPIModifyRoleRequest
 
 	// ModifyRoleExecute executes the request
-	//  @return OperationResponse
-	ModifyRoleExecute(r UserAndRoleAPIModifyRoleRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	ModifyRoleExecute(r UserAndRoleAPIModifyRoleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyUser Modify an existing user
 
-	Modify an existing user.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	Modify an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer? If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -265,13 +269,13 @@ type UserAndRoleAPI interface {
 	ModifyUser(ctx context.Context, omadacId string, userID string) UserAndRoleAPIModifyUserRequest
 
 	// ModifyUserExecute executes the request
-	//  @return OperationResponse
-	ModifyUserExecute(r UserAndRoleAPIModifyUserRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	ModifyUserExecute(r UserAndRoleAPIModifyUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyUserBatch Batch modify users.
+	ModifyUserBatch Batch modify users
 
-	Batch modify users.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify
+	Batch modify users.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -286,7 +290,7 @@ type UserAndRoleAPI interface {
 	/*
 	Reinvite Re-Invite an existing user
 
-	Re-Invite an existing user<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+	Re-Invite an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -296,28 +300,13 @@ type UserAndRoleAPI interface {
 	Reinvite(ctx context.Context, omadacId string, userID string) UserAndRoleAPIReinviteRequest
 
 	// ReinviteExecute executes the request
-	//  @return OperationResponse
-	ReinviteExecute(r UserAndRoleAPIReinviteRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	TransferMspRoot Transfer MSP owner permission to an existing user
-
-	Transfer MSP owner permission to an existing user. Only Owner of current MSP controller can use this interface.This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return UserAndRoleAPITransferMspRootRequest
-	*/
-	TransferMspRoot(ctx context.Context, mspId string) UserAndRoleAPITransferMspRootRequest
-
-	// TransferMspRootExecute executes the request
 	//  @return OperationResponseWithoutResult
-	TransferMspRootExecute(r UserAndRoleAPITransferMspRootRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ReinviteExecute(r UserAndRoleAPIReinviteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	TransferRoot Transfer owner permission to an existing user
 
-	 Only Owner of current controller can use this interface.This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+	 Only Owner of current controller can use this interface.This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -332,6 +321,138 @@ type UserAndRoleAPI interface {
 
 // UserAndRoleAPIService UserAndRoleAPI service
 type UserAndRoleAPIService service
+
+type UserAndRoleAPIBatchDeleteUsersRequest struct {
+	ctx context.Context
+	ApiService UserAndRoleAPI
+	omadacId string
+	userID string
+	deleteUserVO *DeleteUserVO
+}
+
+func (r UserAndRoleAPIBatchDeleteUsersRequest) DeleteUserVO(deleteUserVO DeleteUserVO) UserAndRoleAPIBatchDeleteUsersRequest {
+	r.deleteUserVO = &deleteUserVO
+	return r
+}
+
+func (r UserAndRoleAPIBatchDeleteUsersRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteUsersExecute(r)
+}
+
+/*
+BatchDeleteUsers Batch delete existing users
+
+Batch delete existing users by request body. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param userID User ID
+ @return UserAndRoleAPIBatchDeleteUsersRequest
+*/
+func (a *UserAndRoleAPIService) BatchDeleteUsers(ctx context.Context, omadacId string, userID string) UserAndRoleAPIBatchDeleteUsersRequest {
+	return UserAndRoleAPIBatchDeleteUsersRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		userID: userID,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *UserAndRoleAPIService) BatchDeleteUsersExecute(r UserAndRoleAPIBatchDeleteUsersRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.BatchDeleteUsers")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/users/{userID}/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userID"+"}", url.PathEscape(parameterValueToString(r.userID, "userID")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteUserVO == nil {
+		return localVarReturnValue, nil, reportError("deleteUserVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteUserVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type UserAndRoleAPICreateNewRoleRequest struct {
 	ctx context.Context
@@ -352,7 +473,7 @@ func (r UserAndRoleAPICreateNewRoleRequest) Execute() (*OperationResponseCreateR
 /*
 CreateNewRole Create new role
 
-Create new role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
+Create new role. This interface is not idempotent. Duplicate requests may create multiple resources. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30156  -  This role already exists.<br/>-30158  -  An error occurred while creating the role.<br/>-30161  -  The number of roles has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -480,7 +601,7 @@ func (r UserAndRoleAPICreateNewUserRequest) Execute() (*OperationResponseCreateU
 /*
 CreateNewUser Create new user
 
-Create new user.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.<br/>-30190  -  You do not have the All Customers permission. Cannot grant sub-users the Modify Customers permission.<br/>-30192  -  You do not have the All Site permission. Cannot grant sub-users the Modify Sites permission.<br/>-30196  -  MSP role and customer role must be both super admin or both not super admin.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/>-7101  -  Cloud access is not enabled.<br/>-7106  -  Bind TP-Link ID first.
+Create new user. This interface is not idempotent. Duplicate requests may create multiple resources. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30124  -  The number of users has reached the limit.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.<br/>-30190  -  You do not have the All Customers permission. Cannot grant sub-users the Modify Customers permission.<br/>-30192  -  You do not have the All Site permission. Cannot grant sub-users the Modify Sites permission.<br/>-30196  -  MSP role and customer role must be both super admin or both not super admin.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.<br/>-7101  -  Cloud Access is not enabled on the controller.<br/>-7106  -  Bind TP-Link ID first.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -603,7 +724,7 @@ func (r UserAndRoleAPIDeleteRoleRequest) Execute() (*OperationResponseWithoutRes
 /*
 DeleteRole Delete an existing role
 
-Delete an existing role. Only user with all permissions modify can use this interface<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
+Delete an existing role. Only user with all permissions modify can use this interface<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30153  -  The default role cannot be deleted.<br/>-30154  -  An error occurred while deleting the role.<br/>-30155  -  The role cannot be deleted since someone has bound to it.<br/>-30173  -  The SSO bound role cannot be deleted!
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -730,12 +851,14 @@ func (r UserAndRoleAPIDeleteUserRequest) Execute() (*OperationResponseWithoutRes
 /*
 DeleteUser Delete an existing user
 
-Delete an existing user. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+Delete an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param userID User ID
  @return UserAndRoleAPIDeleteUserRequest
+
+Deprecated
 */
 func (a *UserAndRoleAPIService) DeleteUser(ctx context.Context, omadacId string, userID string) UserAndRoleAPIDeleteUserRequest {
 	return UserAndRoleAPIDeleteUserRequest{
@@ -748,6 +871,7 @@ func (a *UserAndRoleAPIService) DeleteUser(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *UserAndRoleAPIService) DeleteUserExecute(r UserAndRoleAPIDeleteUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -855,7 +979,7 @@ func (r UserAndRoleAPIGetAllCloudUsersExcludeRootRequest) Execute() (*OperationR
 /*
 GetAllCloudUsersExcludeRoot Get all cloud users exclude owner
 
-Get all cloud users exclude owner<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+Get all cloud users exclude owner. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -972,7 +1096,7 @@ func (r UserAndRoleAPIGetAllLocalUsersExcludeRootRequest) Execute() (*OperationR
 /*
 GetAllLocalUsersExcludeRoot Get all local users exclude owner
 
-Get all local users exclude owner<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+Get all local users exclude owner. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1089,7 +1213,7 @@ func (r UserAndRoleAPIGetAllRolesRequest) Execute() (*OperationResponseListContr
 /*
 GetAllRoles Get role list
 
-Get role list<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+Get role list<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1193,185 +1317,6 @@ func (a *UserAndRoleAPIService) GetAllRolesExecute(r UserAndRoleAPIGetAllRolesRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type UserAndRoleAPIGetAppGridUsersRequest struct {
-	ctx context.Context
-	ApiService UserAndRoleAPI
-	omadacId string
-	page *int32
-	pageSize *int32
-	sortsName *string
-	sortsRoleId *string
-	sortsEmail *string
-	searchKey *string
-}
-
-// Start page number. Start from 1.
-func (r UserAndRoleAPIGetAppGridUsersRequest) Page(page int32) UserAndRoleAPIGetAppGridUsersRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r UserAndRoleAPIGetAppGridUsersRequest) PageSize(pageSize int32) UserAndRoleAPIGetAppGridUsersRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r UserAndRoleAPIGetAppGridUsersRequest) SortsName(sortsName string) UserAndRoleAPIGetAppGridUsersRequest {
-	r.sortsName = &sortsName
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r UserAndRoleAPIGetAppGridUsersRequest) SortsRoleId(sortsRoleId string) UserAndRoleAPIGetAppGridUsersRequest {
-	r.sortsRoleId = &sortsRoleId
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r UserAndRoleAPIGetAppGridUsersRequest) SortsEmail(sortsEmail string) UserAndRoleAPIGetAppGridUsersRequest {
-	r.sortsEmail = &sortsEmail
-	return r
-}
-
-// Fuzzy query parameters, support field userName
-func (r UserAndRoleAPIGetAppGridUsersRequest) SearchKey(searchKey string) UserAndRoleAPIGetAppGridUsersRequest {
-	r.searchKey = &searchKey
-	return r
-}
-
-func (r UserAndRoleAPIGetAppGridUsersRequest) Execute() (*OperationResponseGridVOControllerUserAppVO, *http.Response, error) {
-	return r.ApiService.GetAppGridUsersExecute(r)
-}
-
-/*
-GetAppGridUsers Get user list for app
-
-Get user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @return UserAndRoleAPIGetAppGridUsersRequest
-*/
-func (a *UserAndRoleAPIService) GetAppGridUsers(ctx context.Context, omadacId string) UserAndRoleAPIGetAppGridUsersRequest {
-	return UserAndRoleAPIGetAppGridUsersRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseGridVOControllerUserAppVO
-func (a *UserAndRoleAPIService) GetAppGridUsersExecute(r UserAndRoleAPIGetAppGridUsersRequest) (*OperationResponseGridVOControllerUserAppVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOControllerUserAppVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.GetAppGridUsers")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/all-users"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.sortsName != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
-	}
-	if r.sortsRoleId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.roleId", r.sortsRoleId, "form", "")
-	}
-	if r.sortsEmail != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.email", r.sortsEmail, "form", "")
-	}
-	if r.searchKey != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type UserAndRoleAPIGetAvailableRoleRequest struct {
 	ctx context.Context
 	ApiService UserAndRoleAPI
@@ -1385,7 +1330,7 @@ func (r UserAndRoleAPIGetAvailableRoleRequest) Execute() (*OperationResponseList
 /*
 GetAvailableRole Get available roles for creating new user
 
-Get available roles for creating new user.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+Get available roles for creating new user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1495,12 +1440,12 @@ type UserAndRoleAPIGetGlobalMFAStatusRequest struct {
 	omadacId string
 }
 
-func (r UserAndRoleAPIGetGlobalMFAStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r UserAndRoleAPIGetGlobalMFAStatusRequest) Execute() (*OperationResponseMFAConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGlobalMFAStatusExecute(r)
 }
 
 /*
-GetGlobalMFAStatus Get the status of the system's Two-Factor Authentication.
+GetGlobalMFAStatus Get the status of the system's Two-Factor authentication
 
 Get the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
@@ -1517,13 +1462,13 @@ func (a *UserAndRoleAPIService) GetGlobalMFAStatus(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *UserAndRoleAPIService) GetGlobalMFAStatusExecute(r UserAndRoleAPIGetGlobalMFAStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseMFAConfigOpenApiVO
+func (a *UserAndRoleAPIService) GetGlobalMFAStatusExecute(r UserAndRoleAPIGetGlobalMFAStatusRequest) (*OperationResponseMFAConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseMFAConfigOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.GetGlobalMFAStatus")
@@ -1618,13 +1563,13 @@ type UserAndRoleAPIGetGridUsersRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r UserAndRoleAPIGetGridUsersRequest) Page(page int32) UserAndRoleAPIGetGridUsersRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r UserAndRoleAPIGetGridUsersRequest) PageSize(pageSize int32) UserAndRoleAPIGetGridUsersRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1661,7 +1606,7 @@ func (r UserAndRoleAPIGetGridUsersRequest) Execute() (*OperationResponseGridVOUs
 /*
 GetGridUsers Get user list
 
-Get user list. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+Get user list. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1696,15 +1641,21 @@ func (a *UserAndRoleAPIService) GetGridUsersExecute(r UserAndRoleAPIGetGridUsers
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -1799,7 +1750,7 @@ func (r UserAndRoleAPIGetRoleRequest) Execute() (*OperationResponseControllerRol
 /*
 GetRole Get role info
 
-Get role info<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager View Only
+Get role info<br/><br/>The interface requires one of the permissions: <br/>Global Role Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1920,7 +1871,7 @@ func (r UserAndRoleAPIGetUserRequest) Execute() (*OperationResponseUserDetailVO,
 /*
 GetUser Get user info
 
-Get user info. This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+Get user info. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2039,12 +1990,12 @@ func (r UserAndRoleAPIModifyGlobalMFAStatusRequest) MFAConfigOpenApiVO(mFAConfig
 	return r
 }
 
-func (r UserAndRoleAPIModifyGlobalMFAStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r UserAndRoleAPIModifyGlobalMFAStatusRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyGlobalMFAStatusExecute(r)
 }
 
 /*
-ModifyGlobalMFAStatus Modify the status of the system's Two-Factor Authentication.
+ModifyGlobalMFAStatus Modify the status of the system's Two-Factor authentication
 
 Modify the status of the system's Two-Factor Authentication.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 
@@ -2061,13 +2012,13 @@ func (a *UserAndRoleAPIService) ModifyGlobalMFAStatus(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *UserAndRoleAPIService) ModifyGlobalMFAStatusExecute(r UserAndRoleAPIModifyGlobalMFAStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *UserAndRoleAPIService) ModifyGlobalMFAStatusExecute(r UserAndRoleAPIModifyGlobalMFAStatusRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.ModifyGlobalMFAStatus")
@@ -2168,14 +2119,14 @@ func (r UserAndRoleAPIModifyRoleRequest) ModifyControllerRoleVO(modifyController
 	return r
 }
 
-func (r UserAndRoleAPIModifyRoleRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r UserAndRoleAPIModifyRoleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyRoleExecute(r)
 }
 
 /*
 ModifyRole Modify an existing role
 
-Modify an existing role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Roles Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
+Modify an existing role. Only user with all permissions modify can use this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Role Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30102  -  This role does not exist.<br/>-30156  -  This role already exists.<br/>-30157  -  An error occurred while modifying the role.<br/>-30159  -  The default role cannot be modified.<br/>-30162  -  Cannot change the target account. An account with user management permission must have a role permission scope that covers its sub-users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2192,13 +2143,13 @@ func (a *UserAndRoleAPIService) ModifyRole(ctx context.Context, omadacId string,
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *UserAndRoleAPIService) ModifyRoleExecute(r UserAndRoleAPIModifyRoleRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *UserAndRoleAPIService) ModifyRoleExecute(r UserAndRoleAPIModifyRoleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.ModifyRole")
@@ -2300,14 +2251,14 @@ func (r UserAndRoleAPIModifyUserRequest) ModifyUserVO(modifyUserVO ModifyUserVO)
 	return r
 }
 
-func (r UserAndRoleAPIModifyUserRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r UserAndRoleAPIModifyUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyUserExecute(r)
 }
 
 /*
 ModifyUser Modify an existing user
 
-Modify an existing user.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer?If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+Modify an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30103  -  Invalid email address.<br/>-30104  -  Invalid username.<br/>-30105  -  Invalid password.<br/>-30106  -  This username is already registered.<br/>-30108  -  This username does not exist.<br/>-30133  -  The account should not have privileges to fewer sites than its sub-users.<br/>-30134  -  Failed to add Site. Sub-users should not have privileges to more sites than their parent account.<br/>-30135  -  Are you sure you want to change the role of %Username% from Administrator to Viewer? If its role is changed, the viewer accounts it has created will be moved to your account.<br/>-30136  -  Failed to save. If the editing is saved, the viewer account will have privileges to more sites than that of its immediate superior account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2324,13 +2275,13 @@ func (a *UserAndRoleAPIService) ModifyUser(ctx context.Context, omadacId string,
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *UserAndRoleAPIService) ModifyUserExecute(r UserAndRoleAPIModifyUserRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *UserAndRoleAPIService) ModifyUserExecute(r UserAndRoleAPIModifyUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.ModifyUser")
@@ -2436,9 +2387,9 @@ func (r UserAndRoleAPIModifyUserBatchRequest) Execute() (*OperationResponseBatch
 }
 
 /*
-ModifyUserBatch Batch modify users.
+ModifyUserBatch Batch modify users
 
-Batch modify users.<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager Modify
+Batch modify users.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2554,14 +2505,14 @@ type UserAndRoleAPIReinviteRequest struct {
 	userID string
 }
 
-func (r UserAndRoleAPIReinviteRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r UserAndRoleAPIReinviteRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ReinviteExecute(r)
 }
 
 /*
 Reinvite Re-Invite an existing user
 
-Re-Invite an existing user<br/><br/>The interface requires one of the permissions: <br/>Global Users Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.
+Re-Invite an existing user. This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30112  -  This user does not exist.<br/>-30114  -  An error occurred while deleting the user.<br/>-30132  -  Are you sure you want to delete the account %Username%? Once deleted, all sub-users created by this account will be transferred to your account.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2578,13 +2529,13 @@ func (a *UserAndRoleAPIService) Reinvite(ctx context.Context, omadacId string, u
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *UserAndRoleAPIService) ReinviteExecute(r UserAndRoleAPIReinviteRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *UserAndRoleAPIService) ReinviteExecute(r UserAndRoleAPIReinviteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.Reinvite")
@@ -2668,134 +2619,6 @@ func (a *UserAndRoleAPIService) ReinviteExecute(r UserAndRoleAPIReinviteRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type UserAndRoleAPITransferMspRootRequest struct {
-	ctx context.Context
-	ApiService UserAndRoleAPI
-	mspId string
-	transferRootOpenApiVO *TransferRootOpenApiVO
-}
-
-func (r UserAndRoleAPITransferMspRootRequest) TransferRootOpenApiVO(transferRootOpenApiVO TransferRootOpenApiVO) UserAndRoleAPITransferMspRootRequest {
-	r.transferRootOpenApiVO = &transferRootOpenApiVO
-	return r
-}
-
-func (r UserAndRoleAPITransferMspRootRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.TransferMspRootExecute(r)
-}
-
-/*
-TransferMspRoot Transfer MSP owner permission to an existing user
-
-Transfer MSP owner permission to an existing user. Only Owner of current MSP controller can use this interface.This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return UserAndRoleAPITransferMspRootRequest
-*/
-func (a *UserAndRoleAPIService) TransferMspRoot(ctx context.Context, mspId string) UserAndRoleAPITransferMspRootRequest {
-	return UserAndRoleAPITransferMspRootRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *UserAndRoleAPIService) TransferMspRootExecute(r UserAndRoleAPITransferMspRootRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UserAndRoleAPIService.TransferMspRoot")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/owner/transfer"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.transferRootOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("transferRootOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.transferRootOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type UserAndRoleAPITransferRootRequest struct {
 	ctx context.Context
 	ApiService UserAndRoleAPI
@@ -2815,7 +2638,7 @@ func (r UserAndRoleAPITransferRootRequest) Execute() (*OperationResponseWithoutR
 /*
 TransferRoot Transfer owner permission to an existing user
 
- Only Owner of current controller can use this interface.This interface only supports the authorization code mode, not the client mode. Please call this interface in authorization code mode.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.
+ Only Owner of current controller can use this interface.This interface only supports the authorization code mode. It cannot be called with client credentials or API Key.<br/><br/>The interface requires one of the permissions: <br/>Global User Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30194  -  This user does not exist.<br/>-44118  -  This interface only supports the authorization code mode, not the client mode or the API Key mode. Please call this interface in authorization code mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

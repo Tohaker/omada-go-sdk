@@ -25,7 +25,7 @@ type ListTabs struct {
 	Id *string `json:"id,omitempty"`
 	// Name cannot be duplicated on the dashboard page, it should contain 1 to 64 characters.
 	Name *string `json:"name,omitempty"`
-	// Type should be a value as follows: 1: Network; 2: Clients; 3: Customized.
+	// Type should be a value as follows: 1: Network; 2: Clients; 3: Customized(Deprecated from 6.4).
 	Type *int32 `json:"type,omitempty"`
 }
 

@@ -19,16 +19,27 @@ var _ MappedNullable = &EapClientVO{}
 
 // EapClientVO struct for EapClientVO
 type EapClientVO struct {
+	// Number of clients on the 2.4 GHz band of this AP.
 	Clients2g *int32 `json:"clients2g,omitempty"`
+	// Number of clients on the 5 GHz band of this AP.
 	Clients5g *int32 `json:"clients5g,omitempty"`
+	// Number of clients on the 6 GHz band of this AP.
 	Clients6g *int32 `json:"clients6g,omitempty"`
+	// Percentage of this AP's clients on the 2.4 GHz band.
 	Distribution2g *float64 `json:"distribution2g,omitempty"`
+	// Percentage of this AP's clients on the 5 GHz band.
 	Distribution5g *float64 `json:"distribution5g,omitempty"`
+	// Percentage of this AP's clients on the 6 GHz band.
 	Distribution6g *float64 `json:"distribution6g,omitempty"`
+	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Number of clients on this device.
 	TotalClients *int32 `json:"totalClients,omitempty"`
+	// Percentage of this device's clients among all clients on devices of the same type.
 	TotalDistribution *float64 `json:"totalDistribution,omitempty"`
+	// Number of wired clients on this AP.
 	WiredClients *int32 `json:"wiredClients,omitempty"`
+	// Percentage of this AP's clients that are wired.
 	WiredDistribution *float64 `json:"wiredDistribution,omitempty"`
 }
 

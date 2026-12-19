@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Object** | Pointer to **string** | Device or client MAC, multiple MACs separated by comma. Required when selectAll is true. | [optional] 
 **SelectAll** | Pointer to **bool** | Whether to select all incidents. If true, &#39;incidents&#39; list items are excluded; otherwise only listed items are processed. | [optional] 
 **Start** | Pointer to **int64** | Start time in seconds. If both start and end are omitted, the server defaults to the last 30 days. | [optional] 
-**Status** | Pointer to **int32** | Current event status. 0: Unresolved, 1: Resolved, 2: Ignored. 3：Ongoing | [optional] 
+**Status** | Pointer to **int32** | Current event status. 0: Unresolved, 1: Resolved, 2: Ignored, 3：Ongoing, 4：Mac Ignored | [optional] 
 
 ## Methods
 

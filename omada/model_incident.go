@@ -17,7 +17,7 @@ import (
 // checks if the Incident type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Incident{}
 
-// Incident Incident counts for the requested devices.
+// Incident struct for Incident
 type Incident struct {
 	// Incident counts.
 	IncidentCounts *int32 `json:"incidentCounts,omitempty"`

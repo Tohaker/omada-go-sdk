@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Event** | Pointer to **bool** | Log Notification Enable or Disable Event | [optional] 
 **Key** | Pointer to **string** | Log Notification Key | [optional] 
 **ShortMsg** | Pointer to **string** | Log Notification Short Message | [optional] 
-**Webhook** | Pointer to **bool** | Log Notification Enable or Disable Webhook (This config applies to the Omada Pro Controller only) | [optional] 
+**Webhook** | Pointer to **bool** | Log Notification Enable or Disable Webhook | [optional] 
 
 ## Methods
 

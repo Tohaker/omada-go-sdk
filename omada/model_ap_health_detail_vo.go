@@ -19,15 +19,23 @@ var _ MappedNullable = &ApHealthDetailVO{}
 
 // ApHealthDetailVO struct for ApHealthDetailVO
 type ApHealthDetailVO struct {
+	// Channel interference rate health info and score
 	ChannelInterf *ChannelSubHealthInfoDetailVO `json:"channelInterf,omitempty"`
+	// Channel utilization rate health info and score
 	ChannelUtil *ChannelSubHealthInfoDetailVO `json:"channelUtil,omitempty"`
+	// CPU health info and score.
 	Cpu *CommonSubHealthInfoDetailVO `json:"cpu,omitempty"`
+	// incident health info and score
 	Incident *IncidentSubHealthInfoDetailVO `json:"incident,omitempty"`
+	// Memory health info and score
 	Memory *CommonSubHealthInfoDetailVO `json:"memory,omitempty"`
 	// Device health score.
 	Score *int32 `json:"score,omitempty"`
+	// Channel interference rate health info and score of supported channel
 	SupportedChannelInterf *ChannelInterferenceSubHealthDetailVO `json:"supportedChannelInterf,omitempty"`
+	// Channel utilization rate health info and score of supported channel
 	SupportedChannelUtil *ChannelSubHealthInfoDetailVO `json:"supportedChannelUtil,omitempty"`
+	// wireless transmission quality health info and score
 	Transmission *TransmissionSubHealthInfoDetailVO `json:"transmission,omitempty"`
 }
 

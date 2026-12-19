@@ -57,27 +57,27 @@ type DeviceCaptureInfo struct {
 	ScanStatus *int32 `json:"scanStatus,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
-	// Parameter [stack] indicates whether the device supports stacking.
+	// true: The device supports stacking; false: The device does not support stacking; null: The information is unavailable.
 	Stack *bool `json:"stack,omitempty"`
 	// Stack ID.
 	StackId *string `json:"stackId,omitempty"`
-	// Whether the device supports 2.4GHz.
+	// true: The device supports 2.4GHz; false: The device does not support 2.4GHz; null: The information is unavailable.
 	Support2g *bool `json:"support2g,omitempty"`
-	// Whether the device supports 5GHz.
+	// true: The device supports 5GHz; false: The device does not support 5GHz; null: The information is unavailable.
 	Support5g *bool `json:"support5g,omitempty"`
-	// Whether the device supports 5GHz frequency splitting into two parts.
+	// true: The device supports the second 5GHz radio; false: The device does not support the second 5GHz radio; null: The information is unavailable.
 	Support5g2 *bool `json:"support5g2,omitempty"`
-	// Whether the device supports 6GHz.
+	// true: The device supports 6GHz; false: The device does not support 6GHz; null: The information is unavailable.
 	Support6g *bool `json:"support6g,omitempty"`
-	// Parameter [supportCapture] indicates whether the device supports packet capture.
+	// true: The device supports packet capture; false: The device does not support packet capture; null: The information is unavailable.
 	SupportCapture *bool `json:"supportCapture,omitempty"`
-	// Parameter [supportLanCapture] indicates whether the device supports LAN port packet capture.
+	// true: The device supports LAN port packet capture; false or null: The device does not support LAN port packet capture.
 	SupportLanCapture *bool `json:"supportLanCapture,omitempty"`
-	// Parameter [supportOTACapture] indicates whether the device supports air interface packet capture and flow-mode packet capture.
+	// true: The device supports air interface packet capture and flow-mode packet capture; false: The device does not support air interface packet capture and flow-mode packet capture; null: The information is unavailable.
 	SupportOTACapture *bool `json:"supportOTACapture,omitempty"`
-	// Parameter [supportScanRadio] indicates whether the device has independent radio frequency capabilities.
+	// true: The device has independent radio frequency capabilities; false: The device does not have independent radio frequency capabilities; null: The information is unavailable.
 	SupportScanRadio *bool `json:"supportScanRadio,omitempty"`
-	// Parameter [supportStreamCapture] indicates whether the device supports flow-mode packet capture.
+	// true: The device supports flow-mode packet capture; false: The device does not support flow-mode packet capture; null: The information is unavailable.
 	SupportStreamCapture *bool `json:"supportStreamCapture,omitempty"`
 	// Device Type.
 	Type *string `json:"type,omitempty"`

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**EnableAdd** | Pointer to **bool** | Whether the DHCP user can be added to DHCP reservation | [optional] 
 **IpAddress** | Pointer to **string** | IP Address | [optional] 
-**IpLong** | Pointer to **int64** |  | [optional] 
 **LeftLeaseTime** | Pointer to **string** | Left Lease Time | [optional] 
 **MacAddress** | Pointer to **string** | Mac Address | [optional] 
 **Model** | Pointer to **string** | device Model | [optional] 
@@ -39,6 +39,31 @@ NewDhcpUserVOWithDefaults instantiates a new DhcpUserVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetEnableAdd
+
+`func (o *DhcpUserVO) GetEnableAdd() bool`
+
+GetEnableAdd returns the EnableAdd field if non-nil, zero value otherwise.
+
+### GetEnableAddOk
+
+`func (o *DhcpUserVO) GetEnableAddOk() (*bool, bool)`
+
+GetEnableAddOk returns a tuple with the EnableAdd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnableAdd
+
+`func (o *DhcpUserVO) SetEnableAdd(v bool)`
+
+SetEnableAdd sets EnableAdd field to given value.
+
+### HasEnableAdd
+
+`func (o *DhcpUserVO) HasEnableAdd() bool`
+
+HasEnableAdd returns a boolean if a field has been set.
+
 ### GetIpAddress
 
 `func (o *DhcpUserVO) GetIpAddress() string`
@@ -63,31 +88,6 @@ SetIpAddress sets IpAddress field to given value.
 `func (o *DhcpUserVO) HasIpAddress() bool`
 
 HasIpAddress returns a boolean if a field has been set.
-
-### GetIpLong
-
-`func (o *DhcpUserVO) GetIpLong() int64`
-
-GetIpLong returns the IpLong field if non-nil, zero value otherwise.
-
-### GetIpLongOk
-
-`func (o *DhcpUserVO) GetIpLongOk() (*int64, bool)`
-
-GetIpLongOk returns a tuple with the IpLong field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIpLong
-
-`func (o *DhcpUserVO) SetIpLong(v int64)`
-
-SetIpLong sets IpLong field to given value.
-
-### HasIpLong
-
-`func (o *DhcpUserVO) HasIpLong() bool`
-
-HasIpLong returns a boolean if a field has been set.
 
 ### GetLeftLeaseTime
 

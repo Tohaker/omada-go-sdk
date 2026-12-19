@@ -17,16 +17,195 @@ import (
 // checks if the DeviceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceVO{}
 
-// DeviceVO The devices selected to create entries.
+// DeviceVO struct for DeviceVO
 type DeviceVO struct {
-	// The impbs selected.
-	Impbs []ImpbVO `json:"impbs,omitempty"`
-	// The mac of the general device.
+	// Mark whether the device is activated: When license (specific to cloud base) is false, the status column shows the pre-bound status. When it is true or null, the status column displays as it originally did.
+	Active *bool `json:"active,omitempty"`
+	// Whether the device is added in advanced.
+	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// Address
+	Address *string `json:"address,omitempty"`
+	// Adopt fail reason should be a value as follows: -1:adopt timeout;-2:user/password error
+	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
+	// Time when the device was adopted.
+	AdoptedTime *int64 `json:"adoptedTime,omitempty"`
+	// Category of license.When activating in bulk for the pro site, the front end can only select the same type for bulk activation.
+	Category *string `json:"category,omitempty"`
+	// List of child devices of this device.
+	ChildrenList []DeviceVO `json:"childrenList,omitempty"`
+	// Number of clients.
+	ClientNum *int32 `json:"clientNum,omitempty"`
+	// Is it an combined gateway?
+	CombinedGateway *bool `json:"combinedGateway,omitempty"`
+	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
+	Compatible *int32 `json:"compatible,omitempty"`
+	// Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0
+	CompoundModel *string `json:"compoundModel,omitempty"`
+	// Device configuration synchronization status , including: 0: noConfig (No configuration) 1: success (Success) 2: fail (Failure) 3: info (Information) 4: configuring (Configuring) 5: preConfig (Pre-configuration)
+	ConfigSyncStatus *int32 `json:"configSyncStatus,omitempty"`
+	// Cpu utilization
+	CpuUtil *int32 `json:"cpuUtil,omitempty"`
+	// Customer ID
+	CustomId *string `json:"customId,omitempty"`
+	// Customer name displayed in MSP mode
+	CustomName *string `json:"customName,omitempty"`
+	// Whether the data is read from the database.
+	DataFromDb *bool `json:"dataFromDb,omitempty"`
+	// Device description.
+	Description *string `json:"description,omitempty"`
+	// Device ID.
+	DeviceId *int64 `json:"deviceId,omitempty"`
+	// Unique key of the device.
+	DeviceKey *string `json:"deviceKey,omitempty"`
+	// Device type should be a value as follows:0:advanced,1:pro
+	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
+	// Real-time total downstream traffic (bytes).
+	Download *int64 `json:"download,omitempty"`
+	// Expire timestamp of license(cloud base exclusive)
+	DueTime *int64 `json:"dueTime,omitempty"`
+	// Milliseconds from the current moment to the expiration time(cloud base exclusive)
+	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`
+	// Duplex should be a value as follows:0:Auto,1:Half, 2:Full
+	Duplex *int32 `json:"duplex,omitempty"`
+	// Ecsp first version
+	EcspFirstVersion *int32 `json:"ecspFirstVersion,omitempty"`
+	// End of support time of device(CBC exclusive)
+	Eos *int64 `json:"eos,omitempty"`
+	// End of service time of device(CBC exclusive)
+	Eost *int64 `json:"eost,omitempty"`
+	// Whether it is Agile Series Switch
+	Es *bool `json:"es,omitempty"`
+	// Whether the device is a factory device.
+	Factory *bool `json:"factory,omitempty"`
+	// Functions that need to be restricted under the current power supply mode.
+	FeatureLimit *ApFeatureLimitVO `json:"featureLimit,omitempty"`
+	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
+	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
+	// Whether the device is downloading firmware
+	FwDownload *bool `json:"fwDownload,omitempty"`
+	// -4: calculating; -3: disconnected; -2: no managed; -1~0: no data; 1~3: poor; 4~7: fair; 8~10 good.
+	HealthScore *int32 `json:"healthScore,omitempty"`
+	// The time of healthScore
+	HealthScoreTime *int64 `json:"healthScoreTime,omitempty"`
+	// Version of hardware,for example 1.0
+	HwVersion *string `json:"hwVersion,omitempty"`
+	// Whether the device is in white list
+	InWhitelist *bool `json:"inWhitelist,omitempty"`
+	// incident number
+	Incidents *int32 `json:"incidents,omitempty"`
+	// Ip address,such as 192.168.0.105
+	Ip *string `json:"ip,omitempty"`
+	// Whether it is LTE Backup
+	Ippt *bool `json:"ippt,omitempty"`
+	// Whether the device is pre-configured in IPPT mode.
+	IpptPreconfig *bool `json:"ipptPreconfig,omitempty"`
+	// Ipv6 address List
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Last active time.
+	LastSeen *int64 `json:"lastSeen,omitempty"`
+	// Latest firmware version
+	LatestVersion *string `json:"latestVersion,omitempty"`
+	// License status should be a value as follows:0: unActive 1: Unbind 2: Expired 3: active If there is a value and it is not 3, display the Active button. license (specific to cloud base).
+	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
+	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
+	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
+	// Link speed
+	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Whether locate function is enabled
+	LocateEnable *bool `json:"locateEnable,omitempty"`
+	// Device location information on the map; null indicates unplaced.
+	Location *LocationVO `json:"location,omitempty"`
+	// The long-term status of a device refers to the statuses in DeviceStatusEnum other than the device's transitional status
+	LongTermStatus *int32 `json:"longTermStatus,omitempty"`
+	// Mac address
 	Mac *string `json:"mac,omitempty"`
-	// The ports selected.
-	Ports []PortVO `json:"ports,omitempty"`
-	// The stack of the stack device.
-	StackId *string `json:"stackId,omitempty"`
+	// Memory utilization
+	MemUtil *int32 `json:"memUtil,omitempty"`
+	// Model, such as EAP225.
+	Model *string `json:"model,omitempty"`
+	// Model version of device,for example:3.0
+	ModelVersion *string `json:"modelVersion,omitempty"`
+	// Default uses the MAC address as the name.
+	Name *string `json:"name,omitempty"`
+	// Whether the device needs upgrade
+	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
+	// Device online upgrade status should be a value as follows: 0:IDLE,1:DOWNLOADING,2:UPGRADING
+	OnlineUpgradeStatus *int32 `json:"onlineUpgradeStatus,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
+	// Packet capture status of the device. Default is 0.
+	PackageCaptureStatus *int32 `json:"packageCaptureStatus,omitempty"`
+	// Custom tip shown when the device power supply is insufficient.
+	PowerInsufficientTips *string `json:"powerInsufficientTips,omitempty"`
+	// AP power mode.The power supply types are as follows: 0: DC power supply 1: 802.3bt power supply 2: 802.3at power supply 3: 802.3af power supply 4: Switch power supply (display restart)
+	PowerMode *int32 `json:"powerMode,omitempty"`
+	// Indicating the power supply modes for AP devices across frequency bands, with array indices corresponding to the frequency bands: 0: 2.4G 1: 5G/5G1 2: 5G2 3: 6G. The corresponding values for power supply modes are: 0: Normal operation 1: Power limited 2: Frequency band disabled
+	PowerModeList []int32 `json:"powerModeList,omitempty"`
+	// Device overall power status: 0 sufficient, 1 insufficient.
+	PowerStatus *int32 `json:"powerStatus,omitempty"`
+	// When the pre-added devices cannot properly pass through, an error will be returned.
+	PreConfigErrorCode *int32 `json:"preConfigErrorCode,omitempty"`
+	// When retrying the path through, if there is a value, the front end will display a retry button. The types are: 1:Requires password input.2: No password input needed.
+	PreConfigRetryType *int32 `json:"preConfigRetryType,omitempty"`
+	// Public ip address
+	PublicIp *string `json:"publicIp,omitempty"`
+	// Information about the device replacement settings.
+	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
+	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
+	Resource *int32 `json:"resource,omitempty"`
+	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
+	ShowModel *string `json:"showModel,omitempty"`
+	// \"Site of the device\"
+	Site *string `json:"site,omitempty"`
+	// Site name
+	SiteName *string `json:"siteName,omitempty"`
+	// SN code of device
+	Sn *string `json:"sn,omitempty"`
+	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
+	SpecialModel *string `json:"specialModel,omitempty"`
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
+	Status *int32 `json:"status,omitempty"`
+	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
+	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Device subtype, indicating a special device type for wireless routers. This field is not present for ordinary devices, where 1 represents a wireless router.
+	SubDevType *int32 `json:"subDevType,omitempty"`
+	// Whether the device firmware support intelligent anomaly detection
+	SupportAnomaly *bool `json:"supportAnomaly,omitempty"`
+	// Whether the device firmware support health, only for easy switch device
+	SupportEsHealth *bool `json:"supportEsHealth,omitempty"`
+	// Whether the device firmware support health
+	SupportHealth *bool `json:"supportHealth,omitempty"`
+	// Whether the device supports IPPT mode.
+	SupportIppt *bool `json:"supportIppt,omitempty"`
+	// Whether the device supports show running config.
+	SupportRunningConfig *bool `json:"supportRunningConfig,omitempty"`
+	// Whether the device can be adopted by the site.
+	SwitchConsistent *bool `json:"switchConsistent,omitempty"`
+	// Device tag name
+	TagName *string `json:"tagName,omitempty"`
+	// Device tag name list
+	TagNameList []string `json:"tagNameList,omitempty"`
+	// Device type:ap、gateway、switch、olt
+	Type *string `json:"type,omitempty"`
+	// Uplink device mac
+	// Deprecated
+	UplinkDeviceMac *string `json:"uplinkDeviceMac,omitempty"`
+	// Uplink device mac name
+	// Deprecated
+	UplinkDeviceName *string `json:"uplinkDeviceName,omitempty"`
+	// Uplink device port
+	// Deprecated
+	UplinkDevicePort *string `json:"uplinkDevicePort,omitempty"`
+	// Real-time total upstream traffic (bytes).
+	Upload *int64 `json:"upload,omitempty"`
+	// Device uptime
+	Uptime *string `json:"uptime,omitempty"`
+	// Runtime duration, in seconds (s).
+	UptimeLong *int64 `json:"uptimeLong,omitempty"`
+	// Software version, such as \"2.5.0,\" extracted from DeviceDO.firmwareVersion - \"2.5.0 Build 20190118 Rel. 64821.\"
+	Version *string `json:"version,omitempty"`
+	// Indicates whether it is a wireless router; it is true only when this device is a wireless router.
+	WirelessRouter *bool `json:"wirelessRouter,omitempty"`
 }
 
 // NewDeviceVO instantiates a new DeviceVO object
@@ -46,36 +225,1572 @@ func NewDeviceVOWithDefaults() *DeviceVO {
 	return &this
 }
 
-// GetImpbs returns the Impbs field value if set, zero value otherwise.
-func (o *DeviceVO) GetImpbs() []ImpbVO {
-	if o == nil || IsNil(o.Impbs) {
-		var ret []ImpbVO
+// GetActive returns the Active field value if set, zero value otherwise.
+func (o *DeviceVO) GetActive() bool {
+	if o == nil || IsNil(o.Active) {
+		var ret bool
 		return ret
 	}
-	return o.Impbs
+	return *o.Active
 }
 
-// GetImpbsOk returns a tuple with the Impbs field value if set, nil otherwise
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceVO) GetImpbsOk() ([]ImpbVO, bool) {
-	if o == nil || IsNil(o.Impbs) {
+func (o *DeviceVO) GetActiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.Active) {
 		return nil, false
 	}
-	return o.Impbs, true
+	return o.Active, true
 }
 
-// HasImpbs returns a boolean if a field has been set.
-func (o *DeviceVO) HasImpbs() bool {
-	if o != nil && !IsNil(o.Impbs) {
+// HasActive returns a boolean if a field has been set.
+func (o *DeviceVO) HasActive() bool {
+	if o != nil && !IsNil(o.Active) {
 		return true
 	}
 
 	return false
 }
 
-// SetImpbs gets a reference to the given []ImpbVO and assigns it to the Impbs field.
-func (o *DeviceVO) SetImpbs(v []ImpbVO) {
-	o.Impbs = v
+// SetActive gets a reference to the given bool and assigns it to the Active field.
+func (o *DeviceVO) SetActive(v bool) {
+	o.Active = &v
+}
+
+// GetAddedInAdvanced returns the AddedInAdvanced field value if set, zero value otherwise.
+func (o *DeviceVO) GetAddedInAdvanced() bool {
+	if o == nil || IsNil(o.AddedInAdvanced) {
+		var ret bool
+		return ret
+	}
+	return *o.AddedInAdvanced
+}
+
+// GetAddedInAdvancedOk returns a tuple with the AddedInAdvanced field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetAddedInAdvancedOk() (*bool, bool) {
+	if o == nil || IsNil(o.AddedInAdvanced) {
+		return nil, false
+	}
+	return o.AddedInAdvanced, true
+}
+
+// HasAddedInAdvanced returns a boolean if a field has been set.
+func (o *DeviceVO) HasAddedInAdvanced() bool {
+	if o != nil && !IsNil(o.AddedInAdvanced) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddedInAdvanced gets a reference to the given bool and assigns it to the AddedInAdvanced field.
+func (o *DeviceVO) SetAddedInAdvanced(v bool) {
+	o.AddedInAdvanced = &v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise.
+func (o *DeviceVO) GetAddress() string {
+	if o == nil || IsNil(o.Address) {
+		var ret string
+		return ret
+	}
+	return *o.Address
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetAddressOk() (*string, bool) {
+	if o == nil || IsNil(o.Address) {
+		return nil, false
+	}
+	return o.Address, true
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *DeviceVO) HasAddress() bool {
+	if o != nil && !IsNil(o.Address) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given string and assigns it to the Address field.
+func (o *DeviceVO) SetAddress(v string) {
+	o.Address = &v
+}
+
+// GetAdoptFailType returns the AdoptFailType field value if set, zero value otherwise.
+func (o *DeviceVO) GetAdoptFailType() int32 {
+	if o == nil || IsNil(o.AdoptFailType) {
+		var ret int32
+		return ret
+	}
+	return *o.AdoptFailType
+}
+
+// GetAdoptFailTypeOk returns a tuple with the AdoptFailType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetAdoptFailTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.AdoptFailType) {
+		return nil, false
+	}
+	return o.AdoptFailType, true
+}
+
+// HasAdoptFailType returns a boolean if a field has been set.
+func (o *DeviceVO) HasAdoptFailType() bool {
+	if o != nil && !IsNil(o.AdoptFailType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptFailType gets a reference to the given int32 and assigns it to the AdoptFailType field.
+func (o *DeviceVO) SetAdoptFailType(v int32) {
+	o.AdoptFailType = &v
+}
+
+// GetAdoptedTime returns the AdoptedTime field value if set, zero value otherwise.
+func (o *DeviceVO) GetAdoptedTime() int64 {
+	if o == nil || IsNil(o.AdoptedTime) {
+		var ret int64
+		return ret
+	}
+	return *o.AdoptedTime
+}
+
+// GetAdoptedTimeOk returns a tuple with the AdoptedTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetAdoptedTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.AdoptedTime) {
+		return nil, false
+	}
+	return o.AdoptedTime, true
+}
+
+// HasAdoptedTime returns a boolean if a field has been set.
+func (o *DeviceVO) HasAdoptedTime() bool {
+	if o != nil && !IsNil(o.AdoptedTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptedTime gets a reference to the given int64 and assigns it to the AdoptedTime field.
+func (o *DeviceVO) SetAdoptedTime(v int64) {
+	o.AdoptedTime = &v
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise.
+func (o *DeviceVO) GetCategory() string {
+	if o == nil || IsNil(o.Category) {
+		var ret string
+		return ret
+	}
+	return *o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCategoryOk() (*string, bool) {
+	if o == nil || IsNil(o.Category) {
+		return nil, false
+	}
+	return o.Category, true
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *DeviceVO) HasCategory() bool {
+	if o != nil && !IsNil(o.Category) {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given string and assigns it to the Category field.
+func (o *DeviceVO) SetCategory(v string) {
+	o.Category = &v
+}
+
+// GetChildrenList returns the ChildrenList field value if set, zero value otherwise.
+func (o *DeviceVO) GetChildrenList() []DeviceVO {
+	if o == nil || IsNil(o.ChildrenList) {
+		var ret []DeviceVO
+		return ret
+	}
+	return o.ChildrenList
+}
+
+// GetChildrenListOk returns a tuple with the ChildrenList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetChildrenListOk() ([]DeviceVO, bool) {
+	if o == nil || IsNil(o.ChildrenList) {
+		return nil, false
+	}
+	return o.ChildrenList, true
+}
+
+// HasChildrenList returns a boolean if a field has been set.
+func (o *DeviceVO) HasChildrenList() bool {
+	if o != nil && !IsNil(o.ChildrenList) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildrenList gets a reference to the given []DeviceVO and assigns it to the ChildrenList field.
+func (o *DeviceVO) SetChildrenList(v []DeviceVO) {
+	o.ChildrenList = v
+}
+
+// GetClientNum returns the ClientNum field value if set, zero value otherwise.
+func (o *DeviceVO) GetClientNum() int32 {
+	if o == nil || IsNil(o.ClientNum) {
+		var ret int32
+		return ret
+	}
+	return *o.ClientNum
+}
+
+// GetClientNumOk returns a tuple with the ClientNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetClientNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.ClientNum) {
+		return nil, false
+	}
+	return o.ClientNum, true
+}
+
+// HasClientNum returns a boolean if a field has been set.
+func (o *DeviceVO) HasClientNum() bool {
+	if o != nil && !IsNil(o.ClientNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientNum gets a reference to the given int32 and assigns it to the ClientNum field.
+func (o *DeviceVO) SetClientNum(v int32) {
+	o.ClientNum = &v
+}
+
+// GetCombinedGateway returns the CombinedGateway field value if set, zero value otherwise.
+func (o *DeviceVO) GetCombinedGateway() bool {
+	if o == nil || IsNil(o.CombinedGateway) {
+		var ret bool
+		return ret
+	}
+	return *o.CombinedGateway
+}
+
+// GetCombinedGatewayOk returns a tuple with the CombinedGateway field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCombinedGatewayOk() (*bool, bool) {
+	if o == nil || IsNil(o.CombinedGateway) {
+		return nil, false
+	}
+	return o.CombinedGateway, true
+}
+
+// HasCombinedGateway returns a boolean if a field has been set.
+func (o *DeviceVO) HasCombinedGateway() bool {
+	if o != nil && !IsNil(o.CombinedGateway) {
+		return true
+	}
+
+	return false
+}
+
+// SetCombinedGateway gets a reference to the given bool and assigns it to the CombinedGateway field.
+func (o *DeviceVO) SetCombinedGateway(v bool) {
+	o.CombinedGateway = &v
+}
+
+// GetCompatible returns the Compatible field value if set, zero value otherwise.
+func (o *DeviceVO) GetCompatible() int32 {
+	if o == nil || IsNil(o.Compatible) {
+		var ret int32
+		return ret
+	}
+	return *o.Compatible
+}
+
+// GetCompatibleOk returns a tuple with the Compatible field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCompatibleOk() (*int32, bool) {
+	if o == nil || IsNil(o.Compatible) {
+		return nil, false
+	}
+	return o.Compatible, true
+}
+
+// HasCompatible returns a boolean if a field has been set.
+func (o *DeviceVO) HasCompatible() bool {
+	if o != nil && !IsNil(o.Compatible) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompatible gets a reference to the given int32 and assigns it to the Compatible field.
+func (o *DeviceVO) SetCompatible(v int32) {
+	o.Compatible = &v
+}
+
+// GetCompoundModel returns the CompoundModel field value if set, zero value otherwise.
+func (o *DeviceVO) GetCompoundModel() string {
+	if o == nil || IsNil(o.CompoundModel) {
+		var ret string
+		return ret
+	}
+	return *o.CompoundModel
+}
+
+// GetCompoundModelOk returns a tuple with the CompoundModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCompoundModelOk() (*string, bool) {
+	if o == nil || IsNil(o.CompoundModel) {
+		return nil, false
+	}
+	return o.CompoundModel, true
+}
+
+// HasCompoundModel returns a boolean if a field has been set.
+func (o *DeviceVO) HasCompoundModel() bool {
+	if o != nil && !IsNil(o.CompoundModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompoundModel gets a reference to the given string and assigns it to the CompoundModel field.
+func (o *DeviceVO) SetCompoundModel(v string) {
+	o.CompoundModel = &v
+}
+
+// GetConfigSyncStatus returns the ConfigSyncStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetConfigSyncStatus() int32 {
+	if o == nil || IsNil(o.ConfigSyncStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.ConfigSyncStatus
+}
+
+// GetConfigSyncStatusOk returns a tuple with the ConfigSyncStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetConfigSyncStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.ConfigSyncStatus) {
+		return nil, false
+	}
+	return o.ConfigSyncStatus, true
+}
+
+// HasConfigSyncStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasConfigSyncStatus() bool {
+	if o != nil && !IsNil(o.ConfigSyncStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfigSyncStatus gets a reference to the given int32 and assigns it to the ConfigSyncStatus field.
+func (o *DeviceVO) SetConfigSyncStatus(v int32) {
+	o.ConfigSyncStatus = &v
+}
+
+// GetCpuUtil returns the CpuUtil field value if set, zero value otherwise.
+func (o *DeviceVO) GetCpuUtil() int32 {
+	if o == nil || IsNil(o.CpuUtil) {
+		var ret int32
+		return ret
+	}
+	return *o.CpuUtil
+}
+
+// GetCpuUtilOk returns a tuple with the CpuUtil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCpuUtilOk() (*int32, bool) {
+	if o == nil || IsNil(o.CpuUtil) {
+		return nil, false
+	}
+	return o.CpuUtil, true
+}
+
+// HasCpuUtil returns a boolean if a field has been set.
+func (o *DeviceVO) HasCpuUtil() bool {
+	if o != nil && !IsNil(o.CpuUtil) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpuUtil gets a reference to the given int32 and assigns it to the CpuUtil field.
+func (o *DeviceVO) SetCpuUtil(v int32) {
+	o.CpuUtil = &v
+}
+
+// GetCustomId returns the CustomId field value if set, zero value otherwise.
+func (o *DeviceVO) GetCustomId() string {
+	if o == nil || IsNil(o.CustomId) {
+		var ret string
+		return ret
+	}
+	return *o.CustomId
+}
+
+// GetCustomIdOk returns a tuple with the CustomId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCustomIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CustomId) {
+		return nil, false
+	}
+	return o.CustomId, true
+}
+
+// HasCustomId returns a boolean if a field has been set.
+func (o *DeviceVO) HasCustomId() bool {
+	if o != nil && !IsNil(o.CustomId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomId gets a reference to the given string and assigns it to the CustomId field.
+func (o *DeviceVO) SetCustomId(v string) {
+	o.CustomId = &v
+}
+
+// GetCustomName returns the CustomName field value if set, zero value otherwise.
+func (o *DeviceVO) GetCustomName() string {
+	if o == nil || IsNil(o.CustomName) {
+		var ret string
+		return ret
+	}
+	return *o.CustomName
+}
+
+// GetCustomNameOk returns a tuple with the CustomName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetCustomNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CustomName) {
+		return nil, false
+	}
+	return o.CustomName, true
+}
+
+// HasCustomName returns a boolean if a field has been set.
+func (o *DeviceVO) HasCustomName() bool {
+	if o != nil && !IsNil(o.CustomName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomName gets a reference to the given string and assigns it to the CustomName field.
+func (o *DeviceVO) SetCustomName(v string) {
+	o.CustomName = &v
+}
+
+// GetDataFromDb returns the DataFromDb field value if set, zero value otherwise.
+func (o *DeviceVO) GetDataFromDb() bool {
+	if o == nil || IsNil(o.DataFromDb) {
+		var ret bool
+		return ret
+	}
+	return *o.DataFromDb
+}
+
+// GetDataFromDbOk returns a tuple with the DataFromDb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDataFromDbOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataFromDb) {
+		return nil, false
+	}
+	return o.DataFromDb, true
+}
+
+// HasDataFromDb returns a boolean if a field has been set.
+func (o *DeviceVO) HasDataFromDb() bool {
+	if o != nil && !IsNil(o.DataFromDb) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataFromDb gets a reference to the given bool and assigns it to the DataFromDb field.
+func (o *DeviceVO) SetDataFromDb(v bool) {
+	o.DataFromDb = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *DeviceVO) GetDescription() string {
+	if o == nil || IsNil(o.Description) {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.Description) {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *DeviceVO) HasDescription() bool {
+	if o != nil && !IsNil(o.Description) {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *DeviceVO) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise.
+func (o *DeviceVO) GetDeviceId() int64 {
+	if o == nil || IsNil(o.DeviceId) {
+		var ret int64
+		return ret
+	}
+	return *o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDeviceIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeviceId) {
+		return nil, false
+	}
+	return o.DeviceId, true
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *DeviceVO) HasDeviceId() bool {
+	if o != nil && !IsNil(o.DeviceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given int64 and assigns it to the DeviceId field.
+func (o *DeviceVO) SetDeviceId(v int64) {
+	o.DeviceId = &v
+}
+
+// GetDeviceKey returns the DeviceKey field value if set, zero value otherwise.
+func (o *DeviceVO) GetDeviceKey() string {
+	if o == nil || IsNil(o.DeviceKey) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceKey
+}
+
+// GetDeviceKeyOk returns a tuple with the DeviceKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDeviceKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.DeviceKey) {
+		return nil, false
+	}
+	return o.DeviceKey, true
+}
+
+// HasDeviceKey returns a boolean if a field has been set.
+func (o *DeviceVO) HasDeviceKey() bool {
+	if o != nil && !IsNil(o.DeviceKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceKey gets a reference to the given string and assigns it to the DeviceKey field.
+func (o *DeviceVO) SetDeviceKey(v string) {
+	o.DeviceKey = &v
+}
+
+// GetDeviceSeriesType returns the DeviceSeriesType field value if set, zero value otherwise.
+func (o *DeviceVO) GetDeviceSeriesType() int32 {
+	if o == nil || IsNil(o.DeviceSeriesType) {
+		var ret int32
+		return ret
+	}
+	return *o.DeviceSeriesType
+}
+
+// GetDeviceSeriesTypeOk returns a tuple with the DeviceSeriesType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDeviceSeriesTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceSeriesType) {
+		return nil, false
+	}
+	return o.DeviceSeriesType, true
+}
+
+// HasDeviceSeriesType returns a boolean if a field has been set.
+func (o *DeviceVO) HasDeviceSeriesType() bool {
+	if o != nil && !IsNil(o.DeviceSeriesType) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceSeriesType gets a reference to the given int32 and assigns it to the DeviceSeriesType field.
+func (o *DeviceVO) SetDeviceSeriesType(v int32) {
+	o.DeviceSeriesType = &v
+}
+
+// GetDownload returns the Download field value if set, zero value otherwise.
+func (o *DeviceVO) GetDownload() int64 {
+	if o == nil || IsNil(o.Download) {
+		var ret int64
+		return ret
+	}
+	return *o.Download
+}
+
+// GetDownloadOk returns a tuple with the Download field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDownloadOk() (*int64, bool) {
+	if o == nil || IsNil(o.Download) {
+		return nil, false
+	}
+	return o.Download, true
+}
+
+// HasDownload returns a boolean if a field has been set.
+func (o *DeviceVO) HasDownload() bool {
+	if o != nil && !IsNil(o.Download) {
+		return true
+	}
+
+	return false
+}
+
+// SetDownload gets a reference to the given int64 and assigns it to the Download field.
+func (o *DeviceVO) SetDownload(v int64) {
+	o.Download = &v
+}
+
+// GetDueTime returns the DueTime field value if set, zero value otherwise.
+func (o *DeviceVO) GetDueTime() int64 {
+	if o == nil || IsNil(o.DueTime) {
+		var ret int64
+		return ret
+	}
+	return *o.DueTime
+}
+
+// GetDueTimeOk returns a tuple with the DueTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDueTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.DueTime) {
+		return nil, false
+	}
+	return o.DueTime, true
+}
+
+// HasDueTime returns a boolean if a field has been set.
+func (o *DeviceVO) HasDueTime() bool {
+	if o != nil && !IsNil(o.DueTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetDueTime gets a reference to the given int64 and assigns it to the DueTime field.
+func (o *DeviceVO) SetDueTime(v int64) {
+	o.DueTime = &v
+}
+
+// GetDueTimeLeft returns the DueTimeLeft field value if set, zero value otherwise.
+func (o *DeviceVO) GetDueTimeLeft() int64 {
+	if o == nil || IsNil(o.DueTimeLeft) {
+		var ret int64
+		return ret
+	}
+	return *o.DueTimeLeft
+}
+
+// GetDueTimeLeftOk returns a tuple with the DueTimeLeft field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDueTimeLeftOk() (*int64, bool) {
+	if o == nil || IsNil(o.DueTimeLeft) {
+		return nil, false
+	}
+	return o.DueTimeLeft, true
+}
+
+// HasDueTimeLeft returns a boolean if a field has been set.
+func (o *DeviceVO) HasDueTimeLeft() bool {
+	if o != nil && !IsNil(o.DueTimeLeft) {
+		return true
+	}
+
+	return false
+}
+
+// SetDueTimeLeft gets a reference to the given int64 and assigns it to the DueTimeLeft field.
+func (o *DeviceVO) SetDueTimeLeft(v int64) {
+	o.DueTimeLeft = &v
+}
+
+// GetDuplex returns the Duplex field value if set, zero value otherwise.
+func (o *DeviceVO) GetDuplex() int32 {
+	if o == nil || IsNil(o.Duplex) {
+		var ret int32
+		return ret
+	}
+	return *o.Duplex
+}
+
+// GetDuplexOk returns a tuple with the Duplex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetDuplexOk() (*int32, bool) {
+	if o == nil || IsNil(o.Duplex) {
+		return nil, false
+	}
+	return o.Duplex, true
+}
+
+// HasDuplex returns a boolean if a field has been set.
+func (o *DeviceVO) HasDuplex() bool {
+	if o != nil && !IsNil(o.Duplex) {
+		return true
+	}
+
+	return false
+}
+
+// SetDuplex gets a reference to the given int32 and assigns it to the Duplex field.
+func (o *DeviceVO) SetDuplex(v int32) {
+	o.Duplex = &v
+}
+
+// GetEcspFirstVersion returns the EcspFirstVersion field value if set, zero value otherwise.
+func (o *DeviceVO) GetEcspFirstVersion() int32 {
+	if o == nil || IsNil(o.EcspFirstVersion) {
+		var ret int32
+		return ret
+	}
+	return *o.EcspFirstVersion
+}
+
+// GetEcspFirstVersionOk returns a tuple with the EcspFirstVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetEcspFirstVersionOk() (*int32, bool) {
+	if o == nil || IsNil(o.EcspFirstVersion) {
+		return nil, false
+	}
+	return o.EcspFirstVersion, true
+}
+
+// HasEcspFirstVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasEcspFirstVersion() bool {
+	if o != nil && !IsNil(o.EcspFirstVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetEcspFirstVersion gets a reference to the given int32 and assigns it to the EcspFirstVersion field.
+func (o *DeviceVO) SetEcspFirstVersion(v int32) {
+	o.EcspFirstVersion = &v
+}
+
+// GetEos returns the Eos field value if set, zero value otherwise.
+func (o *DeviceVO) GetEos() int64 {
+	if o == nil || IsNil(o.Eos) {
+		var ret int64
+		return ret
+	}
+	return *o.Eos
+}
+
+// GetEosOk returns a tuple with the Eos field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetEosOk() (*int64, bool) {
+	if o == nil || IsNil(o.Eos) {
+		return nil, false
+	}
+	return o.Eos, true
+}
+
+// HasEos returns a boolean if a field has been set.
+func (o *DeviceVO) HasEos() bool {
+	if o != nil && !IsNil(o.Eos) {
+		return true
+	}
+
+	return false
+}
+
+// SetEos gets a reference to the given int64 and assigns it to the Eos field.
+func (o *DeviceVO) SetEos(v int64) {
+	o.Eos = &v
+}
+
+// GetEost returns the Eost field value if set, zero value otherwise.
+func (o *DeviceVO) GetEost() int64 {
+	if o == nil || IsNil(o.Eost) {
+		var ret int64
+		return ret
+	}
+	return *o.Eost
+}
+
+// GetEostOk returns a tuple with the Eost field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetEostOk() (*int64, bool) {
+	if o == nil || IsNil(o.Eost) {
+		return nil, false
+	}
+	return o.Eost, true
+}
+
+// HasEost returns a boolean if a field has been set.
+func (o *DeviceVO) HasEost() bool {
+	if o != nil && !IsNil(o.Eost) {
+		return true
+	}
+
+	return false
+}
+
+// SetEost gets a reference to the given int64 and assigns it to the Eost field.
+func (o *DeviceVO) SetEost(v int64) {
+	o.Eost = &v
+}
+
+// GetEs returns the Es field value if set, zero value otherwise.
+func (o *DeviceVO) GetEs() bool {
+	if o == nil || IsNil(o.Es) {
+		var ret bool
+		return ret
+	}
+	return *o.Es
+}
+
+// GetEsOk returns a tuple with the Es field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetEsOk() (*bool, bool) {
+	if o == nil || IsNil(o.Es) {
+		return nil, false
+	}
+	return o.Es, true
+}
+
+// HasEs returns a boolean if a field has been set.
+func (o *DeviceVO) HasEs() bool {
+	if o != nil && !IsNil(o.Es) {
+		return true
+	}
+
+	return false
+}
+
+// SetEs gets a reference to the given bool and assigns it to the Es field.
+func (o *DeviceVO) SetEs(v bool) {
+	o.Es = &v
+}
+
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *DeviceVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *DeviceVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *DeviceVO) SetFactory(v bool) {
+	o.Factory = &v
+}
+
+// GetFeatureLimit returns the FeatureLimit field value if set, zero value otherwise.
+func (o *DeviceVO) GetFeatureLimit() ApFeatureLimitVO {
+	if o == nil || IsNil(o.FeatureLimit) {
+		var ret ApFeatureLimitVO
+		return ret
+	}
+	return *o.FeatureLimit
+}
+
+// GetFeatureLimitOk returns a tuple with the FeatureLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetFeatureLimitOk() (*ApFeatureLimitVO, bool) {
+	if o == nil || IsNil(o.FeatureLimit) {
+		return nil, false
+	}
+	return o.FeatureLimit, true
+}
+
+// HasFeatureLimit returns a boolean if a field has been set.
+func (o *DeviceVO) HasFeatureLimit() bool {
+	if o != nil && !IsNil(o.FeatureLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureLimit gets a reference to the given ApFeatureLimitVO and assigns it to the FeatureLimit field.
+func (o *DeviceVO) SetFeatureLimit(v ApFeatureLimitVO) {
+	o.FeatureLimit = &v
+}
+
+// GetFirmwareVersion returns the FirmwareVersion field value if set, zero value otherwise.
+func (o *DeviceVO) GetFirmwareVersion() string {
+	if o == nil || IsNil(o.FirmwareVersion) {
+		var ret string
+		return ret
+	}
+	return *o.FirmwareVersion
+}
+
+// GetFirmwareVersionOk returns a tuple with the FirmwareVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetFirmwareVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.FirmwareVersion) {
+		return nil, false
+	}
+	return o.FirmwareVersion, true
+}
+
+// HasFirmwareVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasFirmwareVersion() bool {
+	if o != nil && !IsNil(o.FirmwareVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetFirmwareVersion gets a reference to the given string and assigns it to the FirmwareVersion field.
+func (o *DeviceVO) SetFirmwareVersion(v string) {
+	o.FirmwareVersion = &v
+}
+
+// GetFwDownload returns the FwDownload field value if set, zero value otherwise.
+func (o *DeviceVO) GetFwDownload() bool {
+	if o == nil || IsNil(o.FwDownload) {
+		var ret bool
+		return ret
+	}
+	return *o.FwDownload
+}
+
+// GetFwDownloadOk returns a tuple with the FwDownload field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetFwDownloadOk() (*bool, bool) {
+	if o == nil || IsNil(o.FwDownload) {
+		return nil, false
+	}
+	return o.FwDownload, true
+}
+
+// HasFwDownload returns a boolean if a field has been set.
+func (o *DeviceVO) HasFwDownload() bool {
+	if o != nil && !IsNil(o.FwDownload) {
+		return true
+	}
+
+	return false
+}
+
+// SetFwDownload gets a reference to the given bool and assigns it to the FwDownload field.
+func (o *DeviceVO) SetFwDownload(v bool) {
+	o.FwDownload = &v
+}
+
+// GetHealthScore returns the HealthScore field value if set, zero value otherwise.
+func (o *DeviceVO) GetHealthScore() int32 {
+	if o == nil || IsNil(o.HealthScore) {
+		var ret int32
+		return ret
+	}
+	return *o.HealthScore
+}
+
+// GetHealthScoreOk returns a tuple with the HealthScore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetHealthScoreOk() (*int32, bool) {
+	if o == nil || IsNil(o.HealthScore) {
+		return nil, false
+	}
+	return o.HealthScore, true
+}
+
+// HasHealthScore returns a boolean if a field has been set.
+func (o *DeviceVO) HasHealthScore() bool {
+	if o != nil && !IsNil(o.HealthScore) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthScore gets a reference to the given int32 and assigns it to the HealthScore field.
+func (o *DeviceVO) SetHealthScore(v int32) {
+	o.HealthScore = &v
+}
+
+// GetHealthScoreTime returns the HealthScoreTime field value if set, zero value otherwise.
+func (o *DeviceVO) GetHealthScoreTime() int64 {
+	if o == nil || IsNil(o.HealthScoreTime) {
+		var ret int64
+		return ret
+	}
+	return *o.HealthScoreTime
+}
+
+// GetHealthScoreTimeOk returns a tuple with the HealthScoreTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetHealthScoreTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.HealthScoreTime) {
+		return nil, false
+	}
+	return o.HealthScoreTime, true
+}
+
+// HasHealthScoreTime returns a boolean if a field has been set.
+func (o *DeviceVO) HasHealthScoreTime() bool {
+	if o != nil && !IsNil(o.HealthScoreTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthScoreTime gets a reference to the given int64 and assigns it to the HealthScoreTime field.
+func (o *DeviceVO) SetHealthScoreTime(v int64) {
+	o.HealthScoreTime = &v
+}
+
+// GetHwVersion returns the HwVersion field value if set, zero value otherwise.
+func (o *DeviceVO) GetHwVersion() string {
+	if o == nil || IsNil(o.HwVersion) {
+		var ret string
+		return ret
+	}
+	return *o.HwVersion
+}
+
+// GetHwVersionOk returns a tuple with the HwVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetHwVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.HwVersion) {
+		return nil, false
+	}
+	return o.HwVersion, true
+}
+
+// HasHwVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasHwVersion() bool {
+	if o != nil && !IsNil(o.HwVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetHwVersion gets a reference to the given string and assigns it to the HwVersion field.
+func (o *DeviceVO) SetHwVersion(v string) {
+	o.HwVersion = &v
+}
+
+// GetInWhitelist returns the InWhitelist field value if set, zero value otherwise.
+func (o *DeviceVO) GetInWhitelist() bool {
+	if o == nil || IsNil(o.InWhitelist) {
+		var ret bool
+		return ret
+	}
+	return *o.InWhitelist
+}
+
+// GetInWhitelistOk returns a tuple with the InWhitelist field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetInWhitelistOk() (*bool, bool) {
+	if o == nil || IsNil(o.InWhitelist) {
+		return nil, false
+	}
+	return o.InWhitelist, true
+}
+
+// HasInWhitelist returns a boolean if a field has been set.
+func (o *DeviceVO) HasInWhitelist() bool {
+	if o != nil && !IsNil(o.InWhitelist) {
+		return true
+	}
+
+	return false
+}
+
+// SetInWhitelist gets a reference to the given bool and assigns it to the InWhitelist field.
+func (o *DeviceVO) SetInWhitelist(v bool) {
+	o.InWhitelist = &v
+}
+
+// GetIncidents returns the Incidents field value if set, zero value otherwise.
+func (o *DeviceVO) GetIncidents() int32 {
+	if o == nil || IsNil(o.Incidents) {
+		var ret int32
+		return ret
+	}
+	return *o.Incidents
+}
+
+// GetIncidentsOk returns a tuple with the Incidents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetIncidentsOk() (*int32, bool) {
+	if o == nil || IsNil(o.Incidents) {
+		return nil, false
+	}
+	return o.Incidents, true
+}
+
+// HasIncidents returns a boolean if a field has been set.
+func (o *DeviceVO) HasIncidents() bool {
+	if o != nil && !IsNil(o.Incidents) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncidents gets a reference to the given int32 and assigns it to the Incidents field.
+func (o *DeviceVO) SetIncidents(v int32) {
+	o.Incidents = &v
+}
+
+// GetIp returns the Ip field value if set, zero value otherwise.
+func (o *DeviceVO) GetIp() string {
+	if o == nil || IsNil(o.Ip) {
+		var ret string
+		return ret
+	}
+	return *o.Ip
+}
+
+// GetIpOk returns a tuple with the Ip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetIpOk() (*string, bool) {
+	if o == nil || IsNil(o.Ip) {
+		return nil, false
+	}
+	return o.Ip, true
+}
+
+// HasIp returns a boolean if a field has been set.
+func (o *DeviceVO) HasIp() bool {
+	if o != nil && !IsNil(o.Ip) {
+		return true
+	}
+
+	return false
+}
+
+// SetIp gets a reference to the given string and assigns it to the Ip field.
+func (o *DeviceVO) SetIp(v string) {
+	o.Ip = &v
+}
+
+// GetIppt returns the Ippt field value if set, zero value otherwise.
+func (o *DeviceVO) GetIppt() bool {
+	if o == nil || IsNil(o.Ippt) {
+		var ret bool
+		return ret
+	}
+	return *o.Ippt
+}
+
+// GetIpptOk returns a tuple with the Ippt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetIpptOk() (*bool, bool) {
+	if o == nil || IsNil(o.Ippt) {
+		return nil, false
+	}
+	return o.Ippt, true
+}
+
+// HasIppt returns a boolean if a field has been set.
+func (o *DeviceVO) HasIppt() bool {
+	if o != nil && !IsNil(o.Ippt) {
+		return true
+	}
+
+	return false
+}
+
+// SetIppt gets a reference to the given bool and assigns it to the Ippt field.
+func (o *DeviceVO) SetIppt(v bool) {
+	o.Ippt = &v
+}
+
+// GetIpptPreconfig returns the IpptPreconfig field value if set, zero value otherwise.
+func (o *DeviceVO) GetIpptPreconfig() bool {
+	if o == nil || IsNil(o.IpptPreconfig) {
+		var ret bool
+		return ret
+	}
+	return *o.IpptPreconfig
+}
+
+// GetIpptPreconfigOk returns a tuple with the IpptPreconfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetIpptPreconfigOk() (*bool, bool) {
+	if o == nil || IsNil(o.IpptPreconfig) {
+		return nil, false
+	}
+	return o.IpptPreconfig, true
+}
+
+// HasIpptPreconfig returns a boolean if a field has been set.
+func (o *DeviceVO) HasIpptPreconfig() bool {
+	if o != nil && !IsNil(o.IpptPreconfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpptPreconfig gets a reference to the given bool and assigns it to the IpptPreconfig field.
+func (o *DeviceVO) SetIpptPreconfig(v bool) {
+	o.IpptPreconfig = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *DeviceVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *DeviceVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *DeviceVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
+}
+
+// GetLastSeen returns the LastSeen field value if set, zero value otherwise.
+func (o *DeviceVO) GetLastSeen() int64 {
+	if o == nil || IsNil(o.LastSeen) {
+		var ret int64
+		return ret
+	}
+	return *o.LastSeen
+}
+
+// GetLastSeenOk returns a tuple with the LastSeen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLastSeenOk() (*int64, bool) {
+	if o == nil || IsNil(o.LastSeen) {
+		return nil, false
+	}
+	return o.LastSeen, true
+}
+
+// HasLastSeen returns a boolean if a field has been set.
+func (o *DeviceVO) HasLastSeen() bool {
+	if o != nil && !IsNil(o.LastSeen) {
+		return true
+	}
+
+	return false
+}
+
+// SetLastSeen gets a reference to the given int64 and assigns it to the LastSeen field.
+func (o *DeviceVO) SetLastSeen(v int64) {
+	o.LastSeen = &v
+}
+
+// GetLatestVersion returns the LatestVersion field value if set, zero value otherwise.
+func (o *DeviceVO) GetLatestVersion() string {
+	if o == nil || IsNil(o.LatestVersion) {
+		var ret string
+		return ret
+	}
+	return *o.LatestVersion
+}
+
+// GetLatestVersionOk returns a tuple with the LatestVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLatestVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.LatestVersion) {
+		return nil, false
+	}
+	return o.LatestVersion, true
+}
+
+// HasLatestVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasLatestVersion() bool {
+	if o != nil && !IsNil(o.LatestVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestVersion gets a reference to the given string and assigns it to the LatestVersion field.
+func (o *DeviceVO) SetLatestVersion(v string) {
+	o.LatestVersion = &v
+}
+
+// GetLicenseStatus returns the LicenseStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetLicenseStatus() int32 {
+	if o == nil || IsNil(o.LicenseStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.LicenseStatus
+}
+
+// GetLicenseStatusOk returns a tuple with the LicenseStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLicenseStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.LicenseStatus) {
+		return nil, false
+	}
+	return o.LicenseStatus, true
+}
+
+// HasLicenseStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasLicenseStatus() bool {
+	if o != nil && !IsNil(o.LicenseStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseStatus gets a reference to the given int32 and assigns it to the LicenseStatus field.
+func (o *DeviceVO) SetLicenseStatus(v int32) {
+	o.LicenseStatus = &v
+}
+
+// GetLicenseUnbindingLimit returns the LicenseUnbindingLimit field value if set, zero value otherwise.
+func (o *DeviceVO) GetLicenseUnbindingLimit() int32 {
+	if o == nil || IsNil(o.LicenseUnbindingLimit) {
+		var ret int32
+		return ret
+	}
+	return *o.LicenseUnbindingLimit
+}
+
+// GetLicenseUnbindingLimitOk returns a tuple with the LicenseUnbindingLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLicenseUnbindingLimitOk() (*int32, bool) {
+	if o == nil || IsNil(o.LicenseUnbindingLimit) {
+		return nil, false
+	}
+	return o.LicenseUnbindingLimit, true
+}
+
+// HasLicenseUnbindingLimit returns a boolean if a field has been set.
+func (o *DeviceVO) HasLicenseUnbindingLimit() bool {
+	if o != nil && !IsNil(o.LicenseUnbindingLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenseUnbindingLimit gets a reference to the given int32 and assigns it to the LicenseUnbindingLimit field.
+func (o *DeviceVO) SetLicenseUnbindingLimit(v int32) {
+	o.LicenseUnbindingLimit = &v
+}
+
+// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
+func (o *DeviceVO) GetLinkSpeed() int32 {
+	if o == nil || IsNil(o.LinkSpeed) {
+		var ret int32
+		return ret
+	}
+	return *o.LinkSpeed
+}
+
+// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLinkSpeedOk() (*int32, bool) {
+	if o == nil || IsNil(o.LinkSpeed) {
+		return nil, false
+	}
+	return o.LinkSpeed, true
+}
+
+// HasLinkSpeed returns a boolean if a field has been set.
+func (o *DeviceVO) HasLinkSpeed() bool {
+	if o != nil && !IsNil(o.LinkSpeed) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkSpeed gets a reference to the given int32 and assigns it to the LinkSpeed field.
+func (o *DeviceVO) SetLinkSpeed(v int32) {
+	o.LinkSpeed = &v
+}
+
+// GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
+func (o *DeviceVO) GetLocateEnable() bool {
+	if o == nil || IsNil(o.LocateEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.LocateEnable
+}
+
+// GetLocateEnableOk returns a tuple with the LocateEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLocateEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.LocateEnable) {
+		return nil, false
+	}
+	return o.LocateEnable, true
+}
+
+// HasLocateEnable returns a boolean if a field has been set.
+func (o *DeviceVO) HasLocateEnable() bool {
+	if o != nil && !IsNil(o.LocateEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
+func (o *DeviceVO) SetLocateEnable(v bool) {
+	o.LocateEnable = &v
+}
+
+// GetLocation returns the Location field value if set, zero value otherwise.
+func (o *DeviceVO) GetLocation() LocationVO {
+	if o == nil || IsNil(o.Location) {
+		var ret LocationVO
+		return ret
+	}
+	return *o.Location
+}
+
+// GetLocationOk returns a tuple with the Location field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLocationOk() (*LocationVO, bool) {
+	if o == nil || IsNil(o.Location) {
+		return nil, false
+	}
+	return o.Location, true
+}
+
+// HasLocation returns a boolean if a field has been set.
+func (o *DeviceVO) HasLocation() bool {
+	if o != nil && !IsNil(o.Location) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocation gets a reference to the given LocationVO and assigns it to the Location field.
+func (o *DeviceVO) SetLocation(v LocationVO) {
+	o.Location = &v
+}
+
+// GetLongTermStatus returns the LongTermStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetLongTermStatus() int32 {
+	if o == nil || IsNil(o.LongTermStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.LongTermStatus
+}
+
+// GetLongTermStatusOk returns a tuple with the LongTermStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetLongTermStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.LongTermStatus) {
+		return nil, false
+	}
+	return o.LongTermStatus, true
+}
+
+// HasLongTermStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasLongTermStatus() bool {
+	if o != nil && !IsNil(o.LongTermStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetLongTermStatus gets a reference to the given int32 and assigns it to the LongTermStatus field.
+func (o *DeviceVO) SetLongTermStatus(v int32) {
+	o.LongTermStatus = &v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -110,68 +1825,1357 @@ func (o *DeviceVO) SetMac(v string) {
 	o.Mac = &v
 }
 
-// GetPorts returns the Ports field value if set, zero value otherwise.
-func (o *DeviceVO) GetPorts() []PortVO {
-	if o == nil || IsNil(o.Ports) {
-		var ret []PortVO
+// GetMemUtil returns the MemUtil field value if set, zero value otherwise.
+func (o *DeviceVO) GetMemUtil() int32 {
+	if o == nil || IsNil(o.MemUtil) {
+		var ret int32
 		return ret
 	}
-	return o.Ports
+	return *o.MemUtil
 }
 
-// GetPortsOk returns a tuple with the Ports field value if set, nil otherwise
+// GetMemUtilOk returns a tuple with the MemUtil field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceVO) GetPortsOk() ([]PortVO, bool) {
-	if o == nil || IsNil(o.Ports) {
+func (o *DeviceVO) GetMemUtilOk() (*int32, bool) {
+	if o == nil || IsNil(o.MemUtil) {
 		return nil, false
 	}
-	return o.Ports, true
+	return o.MemUtil, true
 }
 
-// HasPorts returns a boolean if a field has been set.
-func (o *DeviceVO) HasPorts() bool {
-	if o != nil && !IsNil(o.Ports) {
+// HasMemUtil returns a boolean if a field has been set.
+func (o *DeviceVO) HasMemUtil() bool {
+	if o != nil && !IsNil(o.MemUtil) {
 		return true
 	}
 
 	return false
 }
 
-// SetPorts gets a reference to the given []PortVO and assigns it to the Ports field.
-func (o *DeviceVO) SetPorts(v []PortVO) {
-	o.Ports = v
+// SetMemUtil gets a reference to the given int32 and assigns it to the MemUtil field.
+func (o *DeviceVO) SetMemUtil(v int32) {
+	o.MemUtil = &v
 }
 
-// GetStackId returns the StackId field value if set, zero value otherwise.
-func (o *DeviceVO) GetStackId() string {
-	if o == nil || IsNil(o.StackId) {
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *DeviceVO) GetModel() string {
+	if o == nil || IsNil(o.Model) {
 		var ret string
 		return ret
 	}
-	return *o.StackId
+	return *o.Model
 }
 
-// GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceVO) GetStackIdOk() (*string, bool) {
-	if o == nil || IsNil(o.StackId) {
+func (o *DeviceVO) GetModelOk() (*string, bool) {
+	if o == nil || IsNil(o.Model) {
 		return nil, false
 	}
-	return o.StackId, true
+	return o.Model, true
 }
 
-// HasStackId returns a boolean if a field has been set.
-func (o *DeviceVO) HasStackId() bool {
-	if o != nil && !IsNil(o.StackId) {
+// HasModel returns a boolean if a field has been set.
+func (o *DeviceVO) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
 		return true
 	}
 
 	return false
 }
 
-// SetStackId gets a reference to the given string and assigns it to the StackId field.
-func (o *DeviceVO) SetStackId(v string) {
-	o.StackId = &v
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *DeviceVO) SetModel(v string) {
+	o.Model = &v
+}
+
+// GetModelVersion returns the ModelVersion field value if set, zero value otherwise.
+func (o *DeviceVO) GetModelVersion() string {
+	if o == nil || IsNil(o.ModelVersion) {
+		var ret string
+		return ret
+	}
+	return *o.ModelVersion
+}
+
+// GetModelVersionOk returns a tuple with the ModelVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetModelVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.ModelVersion) {
+		return nil, false
+	}
+	return o.ModelVersion, true
+}
+
+// HasModelVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasModelVersion() bool {
+	if o != nil && !IsNil(o.ModelVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetModelVersion gets a reference to the given string and assigns it to the ModelVersion field.
+func (o *DeviceVO) SetModelVersion(v string) {
+	o.ModelVersion = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *DeviceVO) GetName() string {
+	if o == nil || IsNil(o.Name) {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *DeviceVO) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *DeviceVO) SetName(v string) {
+	o.Name = &v
+}
+
+// GetNeedUpgrade returns the NeedUpgrade field value if set, zero value otherwise.
+func (o *DeviceVO) GetNeedUpgrade() bool {
+	if o == nil || IsNil(o.NeedUpgrade) {
+		var ret bool
+		return ret
+	}
+	return *o.NeedUpgrade
+}
+
+// GetNeedUpgradeOk returns a tuple with the NeedUpgrade field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetNeedUpgradeOk() (*bool, bool) {
+	if o == nil || IsNil(o.NeedUpgrade) {
+		return nil, false
+	}
+	return o.NeedUpgrade, true
+}
+
+// HasNeedUpgrade returns a boolean if a field has been set.
+func (o *DeviceVO) HasNeedUpgrade() bool {
+	if o != nil && !IsNil(o.NeedUpgrade) {
+		return true
+	}
+
+	return false
+}
+
+// SetNeedUpgrade gets a reference to the given bool and assigns it to the NeedUpgrade field.
+func (o *DeviceVO) SetNeedUpgrade(v bool) {
+	o.NeedUpgrade = &v
+}
+
+// GetOnlineUpgradeStatus returns the OnlineUpgradeStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetOnlineUpgradeStatus() int32 {
+	if o == nil || IsNil(o.OnlineUpgradeStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.OnlineUpgradeStatus
+}
+
+// GetOnlineUpgradeStatusOk returns a tuple with the OnlineUpgradeStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetOnlineUpgradeStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.OnlineUpgradeStatus) {
+		return nil, false
+	}
+	return o.OnlineUpgradeStatus, true
+}
+
+// HasOnlineUpgradeStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasOnlineUpgradeStatus() bool {
+	if o != nil && !IsNil(o.OnlineUpgradeStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnlineUpgradeStatus gets a reference to the given int32 and assigns it to the OnlineUpgradeStatus field.
+func (o *DeviceVO) SetOnlineUpgradeStatus(v int32) {
+	o.OnlineUpgradeStatus = &v
+}
+
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *DeviceVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *DeviceVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *DeviceVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
+}
+
+// GetPackageCaptureStatus returns the PackageCaptureStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetPackageCaptureStatus() int32 {
+	if o == nil || IsNil(o.PackageCaptureStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.PackageCaptureStatus
+}
+
+// GetPackageCaptureStatusOk returns a tuple with the PackageCaptureStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPackageCaptureStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.PackageCaptureStatus) {
+		return nil, false
+	}
+	return o.PackageCaptureStatus, true
+}
+
+// HasPackageCaptureStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasPackageCaptureStatus() bool {
+	if o != nil && !IsNil(o.PackageCaptureStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetPackageCaptureStatus gets a reference to the given int32 and assigns it to the PackageCaptureStatus field.
+func (o *DeviceVO) SetPackageCaptureStatus(v int32) {
+	o.PackageCaptureStatus = &v
+}
+
+// GetPowerInsufficientTips returns the PowerInsufficientTips field value if set, zero value otherwise.
+func (o *DeviceVO) GetPowerInsufficientTips() string {
+	if o == nil || IsNil(o.PowerInsufficientTips) {
+		var ret string
+		return ret
+	}
+	return *o.PowerInsufficientTips
+}
+
+// GetPowerInsufficientTipsOk returns a tuple with the PowerInsufficientTips field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPowerInsufficientTipsOk() (*string, bool) {
+	if o == nil || IsNil(o.PowerInsufficientTips) {
+		return nil, false
+	}
+	return o.PowerInsufficientTips, true
+}
+
+// HasPowerInsufficientTips returns a boolean if a field has been set.
+func (o *DeviceVO) HasPowerInsufficientTips() bool {
+	if o != nil && !IsNil(o.PowerInsufficientTips) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerInsufficientTips gets a reference to the given string and assigns it to the PowerInsufficientTips field.
+func (o *DeviceVO) SetPowerInsufficientTips(v string) {
+	o.PowerInsufficientTips = &v
+}
+
+// GetPowerMode returns the PowerMode field value if set, zero value otherwise.
+func (o *DeviceVO) GetPowerMode() int32 {
+	if o == nil || IsNil(o.PowerMode) {
+		var ret int32
+		return ret
+	}
+	return *o.PowerMode
+}
+
+// GetPowerModeOk returns a tuple with the PowerMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPowerModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PowerMode) {
+		return nil, false
+	}
+	return o.PowerMode, true
+}
+
+// HasPowerMode returns a boolean if a field has been set.
+func (o *DeviceVO) HasPowerMode() bool {
+	if o != nil && !IsNil(o.PowerMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerMode gets a reference to the given int32 and assigns it to the PowerMode field.
+func (o *DeviceVO) SetPowerMode(v int32) {
+	o.PowerMode = &v
+}
+
+// GetPowerModeList returns the PowerModeList field value if set, zero value otherwise.
+func (o *DeviceVO) GetPowerModeList() []int32 {
+	if o == nil || IsNil(o.PowerModeList) {
+		var ret []int32
+		return ret
+	}
+	return o.PowerModeList
+}
+
+// GetPowerModeListOk returns a tuple with the PowerModeList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPowerModeListOk() ([]int32, bool) {
+	if o == nil || IsNil(o.PowerModeList) {
+		return nil, false
+	}
+	return o.PowerModeList, true
+}
+
+// HasPowerModeList returns a boolean if a field has been set.
+func (o *DeviceVO) HasPowerModeList() bool {
+	if o != nil && !IsNil(o.PowerModeList) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerModeList gets a reference to the given []int32 and assigns it to the PowerModeList field.
+func (o *DeviceVO) SetPowerModeList(v []int32) {
+	o.PowerModeList = v
+}
+
+// GetPowerStatus returns the PowerStatus field value if set, zero value otherwise.
+func (o *DeviceVO) GetPowerStatus() int32 {
+	if o == nil || IsNil(o.PowerStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.PowerStatus
+}
+
+// GetPowerStatusOk returns a tuple with the PowerStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPowerStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.PowerStatus) {
+		return nil, false
+	}
+	return o.PowerStatus, true
+}
+
+// HasPowerStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasPowerStatus() bool {
+	if o != nil && !IsNil(o.PowerStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerStatus gets a reference to the given int32 and assigns it to the PowerStatus field.
+func (o *DeviceVO) SetPowerStatus(v int32) {
+	o.PowerStatus = &v
+}
+
+// GetPreConfigErrorCode returns the PreConfigErrorCode field value if set, zero value otherwise.
+func (o *DeviceVO) GetPreConfigErrorCode() int32 {
+	if o == nil || IsNil(o.PreConfigErrorCode) {
+		var ret int32
+		return ret
+	}
+	return *o.PreConfigErrorCode
+}
+
+// GetPreConfigErrorCodeOk returns a tuple with the PreConfigErrorCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPreConfigErrorCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PreConfigErrorCode) {
+		return nil, false
+	}
+	return o.PreConfigErrorCode, true
+}
+
+// HasPreConfigErrorCode returns a boolean if a field has been set.
+func (o *DeviceVO) HasPreConfigErrorCode() bool {
+	if o != nil && !IsNil(o.PreConfigErrorCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreConfigErrorCode gets a reference to the given int32 and assigns it to the PreConfigErrorCode field.
+func (o *DeviceVO) SetPreConfigErrorCode(v int32) {
+	o.PreConfigErrorCode = &v
+}
+
+// GetPreConfigRetryType returns the PreConfigRetryType field value if set, zero value otherwise.
+func (o *DeviceVO) GetPreConfigRetryType() int32 {
+	if o == nil || IsNil(o.PreConfigRetryType) {
+		var ret int32
+		return ret
+	}
+	return *o.PreConfigRetryType
+}
+
+// GetPreConfigRetryTypeOk returns a tuple with the PreConfigRetryType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPreConfigRetryTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PreConfigRetryType) {
+		return nil, false
+	}
+	return o.PreConfigRetryType, true
+}
+
+// HasPreConfigRetryType returns a boolean if a field has been set.
+func (o *DeviceVO) HasPreConfigRetryType() bool {
+	if o != nil && !IsNil(o.PreConfigRetryType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreConfigRetryType gets a reference to the given int32 and assigns it to the PreConfigRetryType field.
+func (o *DeviceVO) SetPreConfigRetryType(v int32) {
+	o.PreConfigRetryType = &v
+}
+
+// GetPublicIp returns the PublicIp field value if set, zero value otherwise.
+func (o *DeviceVO) GetPublicIp() string {
+	if o == nil || IsNil(o.PublicIp) {
+		var ret string
+		return ret
+	}
+	return *o.PublicIp
+}
+
+// GetPublicIpOk returns a tuple with the PublicIp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetPublicIpOk() (*string, bool) {
+	if o == nil || IsNil(o.PublicIp) {
+		return nil, false
+	}
+	return o.PublicIp, true
+}
+
+// HasPublicIp returns a boolean if a field has been set.
+func (o *DeviceVO) HasPublicIp() bool {
+	if o != nil && !IsNil(o.PublicIp) {
+		return true
+	}
+
+	return false
+}
+
+// SetPublicIp gets a reference to the given string and assigns it to the PublicIp field.
+func (o *DeviceVO) SetPublicIp(v string) {
+	o.PublicIp = &v
+}
+
+// GetReplaceDeviceInfo returns the ReplaceDeviceInfo field value if set, zero value otherwise.
+func (o *DeviceVO) GetReplaceDeviceInfo() DeviceReplaceSettingVO {
+	if o == nil || IsNil(o.ReplaceDeviceInfo) {
+		var ret DeviceReplaceSettingVO
+		return ret
+	}
+	return *o.ReplaceDeviceInfo
+}
+
+// GetReplaceDeviceInfoOk returns a tuple with the ReplaceDeviceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetReplaceDeviceInfoOk() (*DeviceReplaceSettingVO, bool) {
+	if o == nil || IsNil(o.ReplaceDeviceInfo) {
+		return nil, false
+	}
+	return o.ReplaceDeviceInfo, true
+}
+
+// HasReplaceDeviceInfo returns a boolean if a field has been set.
+func (o *DeviceVO) HasReplaceDeviceInfo() bool {
+	if o != nil && !IsNil(o.ReplaceDeviceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetReplaceDeviceInfo gets a reference to the given DeviceReplaceSettingVO and assigns it to the ReplaceDeviceInfo field.
+func (o *DeviceVO) SetReplaceDeviceInfo(v DeviceReplaceSettingVO) {
+	o.ReplaceDeviceInfo = &v
+}
+
+// GetResource returns the Resource field value if set, zero value otherwise.
+func (o *DeviceVO) GetResource() int32 {
+	if o == nil || IsNil(o.Resource) {
+		var ret int32
+		return ret
+	}
+	return *o.Resource
+}
+
+// GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetResourceOk() (*int32, bool) {
+	if o == nil || IsNil(o.Resource) {
+		return nil, false
+	}
+	return o.Resource, true
+}
+
+// HasResource returns a boolean if a field has been set.
+func (o *DeviceVO) HasResource() bool {
+	if o != nil && !IsNil(o.Resource) {
+		return true
+	}
+
+	return false
+}
+
+// SetResource gets a reference to the given int32 and assigns it to the Resource field.
+func (o *DeviceVO) SetResource(v int32) {
+	o.Resource = &v
+}
+
+// GetShowModel returns the ShowModel field value if set, zero value otherwise.
+func (o *DeviceVO) GetShowModel() string {
+	if o == nil || IsNil(o.ShowModel) {
+		var ret string
+		return ret
+	}
+	return *o.ShowModel
+}
+
+// GetShowModelOk returns a tuple with the ShowModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetShowModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ShowModel) {
+		return nil, false
+	}
+	return o.ShowModel, true
+}
+
+// HasShowModel returns a boolean if a field has been set.
+func (o *DeviceVO) HasShowModel() bool {
+	if o != nil && !IsNil(o.ShowModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
+func (o *DeviceVO) SetShowModel(v string) {
+	o.ShowModel = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *DeviceVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *DeviceVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *DeviceVO) SetSite(v string) {
+	o.Site = &v
+}
+
+// GetSiteName returns the SiteName field value if set, zero value otherwise.
+func (o *DeviceVO) GetSiteName() string {
+	if o == nil || IsNil(o.SiteName) {
+		var ret string
+		return ret
+	}
+	return *o.SiteName
+}
+
+// GetSiteNameOk returns a tuple with the SiteName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSiteNameOk() (*string, bool) {
+	if o == nil || IsNil(o.SiteName) {
+		return nil, false
+	}
+	return o.SiteName, true
+}
+
+// HasSiteName returns a boolean if a field has been set.
+func (o *DeviceVO) HasSiteName() bool {
+	if o != nil && !IsNil(o.SiteName) {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteName gets a reference to the given string and assigns it to the SiteName field.
+func (o *DeviceVO) SetSiteName(v string) {
+	o.SiteName = &v
+}
+
+// GetSn returns the Sn field value if set, zero value otherwise.
+func (o *DeviceVO) GetSn() string {
+	if o == nil || IsNil(o.Sn) {
+		var ret string
+		return ret
+	}
+	return *o.Sn
+}
+
+// GetSnOk returns a tuple with the Sn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSnOk() (*string, bool) {
+	if o == nil || IsNil(o.Sn) {
+		return nil, false
+	}
+	return o.Sn, true
+}
+
+// HasSn returns a boolean if a field has been set.
+func (o *DeviceVO) HasSn() bool {
+	if o != nil && !IsNil(o.Sn) {
+		return true
+	}
+
+	return false
+}
+
+// SetSn gets a reference to the given string and assigns it to the Sn field.
+func (o *DeviceVO) SetSn(v string) {
+	o.Sn = &v
+}
+
+// GetSpecialModel returns the SpecialModel field value if set, zero value otherwise.
+func (o *DeviceVO) GetSpecialModel() string {
+	if o == nil || IsNil(o.SpecialModel) {
+		var ret string
+		return ret
+	}
+	return *o.SpecialModel
+}
+
+// GetSpecialModelOk returns a tuple with the SpecialModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSpecialModelOk() (*string, bool) {
+	if o == nil || IsNil(o.SpecialModel) {
+		return nil, false
+	}
+	return o.SpecialModel, true
+}
+
+// HasSpecialModel returns a boolean if a field has been set.
+func (o *DeviceVO) HasSpecialModel() bool {
+	if o != nil && !IsNil(o.SpecialModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpecialModel gets a reference to the given string and assigns it to the SpecialModel field.
+func (o *DeviceVO) SetSpecialModel(v string) {
+	o.SpecialModel = &v
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *DeviceVO) GetStatus() int32 {
+	if o == nil || IsNil(o.Status) {
+		var ret int32
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.Status) {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *DeviceVO) HasStatus() bool {
+	if o != nil && !IsNil(o.Status) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given int32 and assigns it to the Status field.
+func (o *DeviceVO) SetStatus(v int32) {
+	o.Status = &v
+}
+
+// GetStatusCategory returns the StatusCategory field value if set, zero value otherwise.
+func (o *DeviceVO) GetStatusCategory() int32 {
+	if o == nil || IsNil(o.StatusCategory) {
+		var ret int32
+		return ret
+	}
+	return *o.StatusCategory
+}
+
+// GetStatusCategoryOk returns a tuple with the StatusCategory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetStatusCategoryOk() (*int32, bool) {
+	if o == nil || IsNil(o.StatusCategory) {
+		return nil, false
+	}
+	return o.StatusCategory, true
+}
+
+// HasStatusCategory returns a boolean if a field has been set.
+func (o *DeviceVO) HasStatusCategory() bool {
+	if o != nil && !IsNil(o.StatusCategory) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatusCategory gets a reference to the given int32 and assigns it to the StatusCategory field.
+func (o *DeviceVO) SetStatusCategory(v int32) {
+	o.StatusCategory = &v
+}
+
+// GetSubDevType returns the SubDevType field value if set, zero value otherwise.
+func (o *DeviceVO) GetSubDevType() int32 {
+	if o == nil || IsNil(o.SubDevType) {
+		var ret int32
+		return ret
+	}
+	return *o.SubDevType
+}
+
+// GetSubDevTypeOk returns a tuple with the SubDevType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSubDevTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.SubDevType) {
+		return nil, false
+	}
+	return o.SubDevType, true
+}
+
+// HasSubDevType returns a boolean if a field has been set.
+func (o *DeviceVO) HasSubDevType() bool {
+	if o != nil && !IsNil(o.SubDevType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubDevType gets a reference to the given int32 and assigns it to the SubDevType field.
+func (o *DeviceVO) SetSubDevType(v int32) {
+	o.SubDevType = &v
+}
+
+// GetSupportAnomaly returns the SupportAnomaly field value if set, zero value otherwise.
+func (o *DeviceVO) GetSupportAnomaly() bool {
+	if o == nil || IsNil(o.SupportAnomaly) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportAnomaly
+}
+
+// GetSupportAnomalyOk returns a tuple with the SupportAnomaly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSupportAnomalyOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportAnomaly) {
+		return nil, false
+	}
+	return o.SupportAnomaly, true
+}
+
+// HasSupportAnomaly returns a boolean if a field has been set.
+func (o *DeviceVO) HasSupportAnomaly() bool {
+	if o != nil && !IsNil(o.SupportAnomaly) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportAnomaly gets a reference to the given bool and assigns it to the SupportAnomaly field.
+func (o *DeviceVO) SetSupportAnomaly(v bool) {
+	o.SupportAnomaly = &v
+}
+
+// GetSupportEsHealth returns the SupportEsHealth field value if set, zero value otherwise.
+func (o *DeviceVO) GetSupportEsHealth() bool {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportEsHealth
+}
+
+// GetSupportEsHealthOk returns a tuple with the SupportEsHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSupportEsHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportEsHealth) {
+		return nil, false
+	}
+	return o.SupportEsHealth, true
+}
+
+// HasSupportEsHealth returns a boolean if a field has been set.
+func (o *DeviceVO) HasSupportEsHealth() bool {
+	if o != nil && !IsNil(o.SupportEsHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportEsHealth gets a reference to the given bool and assigns it to the SupportEsHealth field.
+func (o *DeviceVO) SetSupportEsHealth(v bool) {
+	o.SupportEsHealth = &v
+}
+
+// GetSupportHealth returns the SupportHealth field value if set, zero value otherwise.
+func (o *DeviceVO) GetSupportHealth() bool {
+	if o == nil || IsNil(o.SupportHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHealth
+}
+
+// GetSupportHealthOk returns a tuple with the SupportHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSupportHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHealth) {
+		return nil, false
+	}
+	return o.SupportHealth, true
+}
+
+// HasSupportHealth returns a boolean if a field has been set.
+func (o *DeviceVO) HasSupportHealth() bool {
+	if o != nil && !IsNil(o.SupportHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHealth gets a reference to the given bool and assigns it to the SupportHealth field.
+func (o *DeviceVO) SetSupportHealth(v bool) {
+	o.SupportHealth = &v
+}
+
+// GetSupportIppt returns the SupportIppt field value if set, zero value otherwise.
+func (o *DeviceVO) GetSupportIppt() bool {
+	if o == nil || IsNil(o.SupportIppt) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportIppt
+}
+
+// GetSupportIpptOk returns a tuple with the SupportIppt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSupportIpptOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportIppt) {
+		return nil, false
+	}
+	return o.SupportIppt, true
+}
+
+// HasSupportIppt returns a boolean if a field has been set.
+func (o *DeviceVO) HasSupportIppt() bool {
+	if o != nil && !IsNil(o.SupportIppt) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportIppt gets a reference to the given bool and assigns it to the SupportIppt field.
+func (o *DeviceVO) SetSupportIppt(v bool) {
+	o.SupportIppt = &v
+}
+
+// GetSupportRunningConfig returns the SupportRunningConfig field value if set, zero value otherwise.
+func (o *DeviceVO) GetSupportRunningConfig() bool {
+	if o == nil || IsNil(o.SupportRunningConfig) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportRunningConfig
+}
+
+// GetSupportRunningConfigOk returns a tuple with the SupportRunningConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSupportRunningConfigOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportRunningConfig) {
+		return nil, false
+	}
+	return o.SupportRunningConfig, true
+}
+
+// HasSupportRunningConfig returns a boolean if a field has been set.
+func (o *DeviceVO) HasSupportRunningConfig() bool {
+	if o != nil && !IsNil(o.SupportRunningConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportRunningConfig gets a reference to the given bool and assigns it to the SupportRunningConfig field.
+func (o *DeviceVO) SetSupportRunningConfig(v bool) {
+	o.SupportRunningConfig = &v
+}
+
+// GetSwitchConsistent returns the SwitchConsistent field value if set, zero value otherwise.
+func (o *DeviceVO) GetSwitchConsistent() bool {
+	if o == nil || IsNil(o.SwitchConsistent) {
+		var ret bool
+		return ret
+	}
+	return *o.SwitchConsistent
+}
+
+// GetSwitchConsistentOk returns a tuple with the SwitchConsistent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetSwitchConsistentOk() (*bool, bool) {
+	if o == nil || IsNil(o.SwitchConsistent) {
+		return nil, false
+	}
+	return o.SwitchConsistent, true
+}
+
+// HasSwitchConsistent returns a boolean if a field has been set.
+func (o *DeviceVO) HasSwitchConsistent() bool {
+	if o != nil && !IsNil(o.SwitchConsistent) {
+		return true
+	}
+
+	return false
+}
+
+// SetSwitchConsistent gets a reference to the given bool and assigns it to the SwitchConsistent field.
+func (o *DeviceVO) SetSwitchConsistent(v bool) {
+	o.SwitchConsistent = &v
+}
+
+// GetTagName returns the TagName field value if set, zero value otherwise.
+func (o *DeviceVO) GetTagName() string {
+	if o == nil || IsNil(o.TagName) {
+		var ret string
+		return ret
+	}
+	return *o.TagName
+}
+
+// GetTagNameOk returns a tuple with the TagName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetTagNameOk() (*string, bool) {
+	if o == nil || IsNil(o.TagName) {
+		return nil, false
+	}
+	return o.TagName, true
+}
+
+// HasTagName returns a boolean if a field has been set.
+func (o *DeviceVO) HasTagName() bool {
+	if o != nil && !IsNil(o.TagName) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagName gets a reference to the given string and assigns it to the TagName field.
+func (o *DeviceVO) SetTagName(v string) {
+	o.TagName = &v
+}
+
+// GetTagNameList returns the TagNameList field value if set, zero value otherwise.
+func (o *DeviceVO) GetTagNameList() []string {
+	if o == nil || IsNil(o.TagNameList) {
+		var ret []string
+		return ret
+	}
+	return o.TagNameList
+}
+
+// GetTagNameListOk returns a tuple with the TagNameList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetTagNameListOk() ([]string, bool) {
+	if o == nil || IsNil(o.TagNameList) {
+		return nil, false
+	}
+	return o.TagNameList, true
+}
+
+// HasTagNameList returns a boolean if a field has been set.
+func (o *DeviceVO) HasTagNameList() bool {
+	if o != nil && !IsNil(o.TagNameList) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagNameList gets a reference to the given []string and assigns it to the TagNameList field.
+func (o *DeviceVO) SetTagNameList(v []string) {
+	o.TagNameList = v
+}
+
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *DeviceVO) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *DeviceVO) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *DeviceVO) SetType(v string) {
+	o.Type = &v
+}
+
+// GetUplinkDeviceMac returns the UplinkDeviceMac field value if set, zero value otherwise.
+// Deprecated
+func (o *DeviceVO) GetUplinkDeviceMac() string {
+	if o == nil || IsNil(o.UplinkDeviceMac) {
+		var ret string
+		return ret
+	}
+	return *o.UplinkDeviceMac
+}
+
+// GetUplinkDeviceMacOk returns a tuple with the UplinkDeviceMac field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *DeviceVO) GetUplinkDeviceMacOk() (*string, bool) {
+	if o == nil || IsNil(o.UplinkDeviceMac) {
+		return nil, false
+	}
+	return o.UplinkDeviceMac, true
+}
+
+// HasUplinkDeviceMac returns a boolean if a field has been set.
+func (o *DeviceVO) HasUplinkDeviceMac() bool {
+	if o != nil && !IsNil(o.UplinkDeviceMac) {
+		return true
+	}
+
+	return false
+}
+
+// SetUplinkDeviceMac gets a reference to the given string and assigns it to the UplinkDeviceMac field.
+// Deprecated
+func (o *DeviceVO) SetUplinkDeviceMac(v string) {
+	o.UplinkDeviceMac = &v
+}
+
+// GetUplinkDeviceName returns the UplinkDeviceName field value if set, zero value otherwise.
+// Deprecated
+func (o *DeviceVO) GetUplinkDeviceName() string {
+	if o == nil || IsNil(o.UplinkDeviceName) {
+		var ret string
+		return ret
+	}
+	return *o.UplinkDeviceName
+}
+
+// GetUplinkDeviceNameOk returns a tuple with the UplinkDeviceName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *DeviceVO) GetUplinkDeviceNameOk() (*string, bool) {
+	if o == nil || IsNil(o.UplinkDeviceName) {
+		return nil, false
+	}
+	return o.UplinkDeviceName, true
+}
+
+// HasUplinkDeviceName returns a boolean if a field has been set.
+func (o *DeviceVO) HasUplinkDeviceName() bool {
+	if o != nil && !IsNil(o.UplinkDeviceName) {
+		return true
+	}
+
+	return false
+}
+
+// SetUplinkDeviceName gets a reference to the given string and assigns it to the UplinkDeviceName field.
+// Deprecated
+func (o *DeviceVO) SetUplinkDeviceName(v string) {
+	o.UplinkDeviceName = &v
+}
+
+// GetUplinkDevicePort returns the UplinkDevicePort field value if set, zero value otherwise.
+// Deprecated
+func (o *DeviceVO) GetUplinkDevicePort() string {
+	if o == nil || IsNil(o.UplinkDevicePort) {
+		var ret string
+		return ret
+	}
+	return *o.UplinkDevicePort
+}
+
+// GetUplinkDevicePortOk returns a tuple with the UplinkDevicePort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *DeviceVO) GetUplinkDevicePortOk() (*string, bool) {
+	if o == nil || IsNil(o.UplinkDevicePort) {
+		return nil, false
+	}
+	return o.UplinkDevicePort, true
+}
+
+// HasUplinkDevicePort returns a boolean if a field has been set.
+func (o *DeviceVO) HasUplinkDevicePort() bool {
+	if o != nil && !IsNil(o.UplinkDevicePort) {
+		return true
+	}
+
+	return false
+}
+
+// SetUplinkDevicePort gets a reference to the given string and assigns it to the UplinkDevicePort field.
+// Deprecated
+func (o *DeviceVO) SetUplinkDevicePort(v string) {
+	o.UplinkDevicePort = &v
+}
+
+// GetUpload returns the Upload field value if set, zero value otherwise.
+func (o *DeviceVO) GetUpload() int64 {
+	if o == nil || IsNil(o.Upload) {
+		var ret int64
+		return ret
+	}
+	return *o.Upload
+}
+
+// GetUploadOk returns a tuple with the Upload field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetUploadOk() (*int64, bool) {
+	if o == nil || IsNil(o.Upload) {
+		return nil, false
+	}
+	return o.Upload, true
+}
+
+// HasUpload returns a boolean if a field has been set.
+func (o *DeviceVO) HasUpload() bool {
+	if o != nil && !IsNil(o.Upload) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpload gets a reference to the given int64 and assigns it to the Upload field.
+func (o *DeviceVO) SetUpload(v int64) {
+	o.Upload = &v
+}
+
+// GetUptime returns the Uptime field value if set, zero value otherwise.
+func (o *DeviceVO) GetUptime() string {
+	if o == nil || IsNil(o.Uptime) {
+		var ret string
+		return ret
+	}
+	return *o.Uptime
+}
+
+// GetUptimeOk returns a tuple with the Uptime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetUptimeOk() (*string, bool) {
+	if o == nil || IsNil(o.Uptime) {
+		return nil, false
+	}
+	return o.Uptime, true
+}
+
+// HasUptime returns a boolean if a field has been set.
+func (o *DeviceVO) HasUptime() bool {
+	if o != nil && !IsNil(o.Uptime) {
+		return true
+	}
+
+	return false
+}
+
+// SetUptime gets a reference to the given string and assigns it to the Uptime field.
+func (o *DeviceVO) SetUptime(v string) {
+	o.Uptime = &v
+}
+
+// GetUptimeLong returns the UptimeLong field value if set, zero value otherwise.
+func (o *DeviceVO) GetUptimeLong() int64 {
+	if o == nil || IsNil(o.UptimeLong) {
+		var ret int64
+		return ret
+	}
+	return *o.UptimeLong
+}
+
+// GetUptimeLongOk returns a tuple with the UptimeLong field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetUptimeLongOk() (*int64, bool) {
+	if o == nil || IsNil(o.UptimeLong) {
+		return nil, false
+	}
+	return o.UptimeLong, true
+}
+
+// HasUptimeLong returns a boolean if a field has been set.
+func (o *DeviceVO) HasUptimeLong() bool {
+	if o != nil && !IsNil(o.UptimeLong) {
+		return true
+	}
+
+	return false
+}
+
+// SetUptimeLong gets a reference to the given int64 and assigns it to the UptimeLong field.
+func (o *DeviceVO) SetUptimeLong(v int64) {
+	o.UptimeLong = &v
+}
+
+// GetVersion returns the Version field value if set, zero value otherwise.
+func (o *DeviceVO) GetVersion() string {
+	if o == nil || IsNil(o.Version) {
+		var ret string
+		return ret
+	}
+	return *o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.Version) {
+		return nil, false
+	}
+	return o.Version, true
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *DeviceVO) HasVersion() bool {
+	if o != nil && !IsNil(o.Version) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given string and assigns it to the Version field.
+func (o *DeviceVO) SetVersion(v string) {
+	o.Version = &v
+}
+
+// GetWirelessRouter returns the WirelessRouter field value if set, zero value otherwise.
+func (o *DeviceVO) GetWirelessRouter() bool {
+	if o == nil || IsNil(o.WirelessRouter) {
+		var ret bool
+		return ret
+	}
+	return *o.WirelessRouter
+}
+
+// GetWirelessRouterOk returns a tuple with the WirelessRouter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceVO) GetWirelessRouterOk() (*bool, bool) {
+	if o == nil || IsNil(o.WirelessRouter) {
+		return nil, false
+	}
+	return o.WirelessRouter, true
+}
+
+// HasWirelessRouter returns a boolean if a field has been set.
+func (o *DeviceVO) HasWirelessRouter() bool {
+	if o != nil && !IsNil(o.WirelessRouter) {
+		return true
+	}
+
+	return false
+}
+
+// SetWirelessRouter gets a reference to the given bool and assigns it to the WirelessRouter field.
+func (o *DeviceVO) SetWirelessRouter(v bool) {
+	o.WirelessRouter = &v
 }
 
 func (o DeviceVO) MarshalJSON() ([]byte, error) {
@@ -184,17 +3188,281 @@ func (o DeviceVO) MarshalJSON() ([]byte, error) {
 
 func (o DeviceVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Impbs) {
-		toSerialize["impbs"] = o.Impbs
+	if !IsNil(o.Active) {
+		toSerialize["active"] = o.Active
+	}
+	if !IsNil(o.AddedInAdvanced) {
+		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
+	}
+	if !IsNil(o.Address) {
+		toSerialize["address"] = o.Address
+	}
+	if !IsNil(o.AdoptFailType) {
+		toSerialize["adoptFailType"] = o.AdoptFailType
+	}
+	if !IsNil(o.AdoptedTime) {
+		toSerialize["adoptedTime"] = o.AdoptedTime
+	}
+	if !IsNil(o.Category) {
+		toSerialize["category"] = o.Category
+	}
+	if !IsNil(o.ChildrenList) {
+		toSerialize["childrenList"] = o.ChildrenList
+	}
+	if !IsNil(o.ClientNum) {
+		toSerialize["clientNum"] = o.ClientNum
+	}
+	if !IsNil(o.CombinedGateway) {
+		toSerialize["combinedGateway"] = o.CombinedGateway
+	}
+	if !IsNil(o.Compatible) {
+		toSerialize["compatible"] = o.Compatible
+	}
+	if !IsNil(o.CompoundModel) {
+		toSerialize["compoundModel"] = o.CompoundModel
+	}
+	if !IsNil(o.ConfigSyncStatus) {
+		toSerialize["configSyncStatus"] = o.ConfigSyncStatus
+	}
+	if !IsNil(o.CpuUtil) {
+		toSerialize["cpuUtil"] = o.CpuUtil
+	}
+	if !IsNil(o.CustomId) {
+		toSerialize["customId"] = o.CustomId
+	}
+	if !IsNil(o.CustomName) {
+		toSerialize["customName"] = o.CustomName
+	}
+	if !IsNil(o.DataFromDb) {
+		toSerialize["dataFromDb"] = o.DataFromDb
+	}
+	if !IsNil(o.Description) {
+		toSerialize["description"] = o.Description
+	}
+	if !IsNil(o.DeviceId) {
+		toSerialize["deviceId"] = o.DeviceId
+	}
+	if !IsNil(o.DeviceKey) {
+		toSerialize["deviceKey"] = o.DeviceKey
+	}
+	if !IsNil(o.DeviceSeriesType) {
+		toSerialize["deviceSeriesType"] = o.DeviceSeriesType
+	}
+	if !IsNil(o.Download) {
+		toSerialize["download"] = o.Download
+	}
+	if !IsNil(o.DueTime) {
+		toSerialize["dueTime"] = o.DueTime
+	}
+	if !IsNil(o.DueTimeLeft) {
+		toSerialize["dueTimeLeft"] = o.DueTimeLeft
+	}
+	if !IsNil(o.Duplex) {
+		toSerialize["duplex"] = o.Duplex
+	}
+	if !IsNil(o.EcspFirstVersion) {
+		toSerialize["ecspFirstVersion"] = o.EcspFirstVersion
+	}
+	if !IsNil(o.Eos) {
+		toSerialize["eos"] = o.Eos
+	}
+	if !IsNil(o.Eost) {
+		toSerialize["eost"] = o.Eost
+	}
+	if !IsNil(o.Es) {
+		toSerialize["es"] = o.Es
+	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
+	if !IsNil(o.FeatureLimit) {
+		toSerialize["featureLimit"] = o.FeatureLimit
+	}
+	if !IsNil(o.FirmwareVersion) {
+		toSerialize["firmwareVersion"] = o.FirmwareVersion
+	}
+	if !IsNil(o.FwDownload) {
+		toSerialize["fwDownload"] = o.FwDownload
+	}
+	if !IsNil(o.HealthScore) {
+		toSerialize["healthScore"] = o.HealthScore
+	}
+	if !IsNil(o.HealthScoreTime) {
+		toSerialize["healthScoreTime"] = o.HealthScoreTime
+	}
+	if !IsNil(o.HwVersion) {
+		toSerialize["hwVersion"] = o.HwVersion
+	}
+	if !IsNil(o.InWhitelist) {
+		toSerialize["inWhitelist"] = o.InWhitelist
+	}
+	if !IsNil(o.Incidents) {
+		toSerialize["incidents"] = o.Incidents
+	}
+	if !IsNil(o.Ip) {
+		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ippt) {
+		toSerialize["ippt"] = o.Ippt
+	}
+	if !IsNil(o.IpptPreconfig) {
+		toSerialize["ipptPreconfig"] = o.IpptPreconfig
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
+	}
+	if !IsNil(o.LastSeen) {
+		toSerialize["lastSeen"] = o.LastSeen
+	}
+	if !IsNil(o.LatestVersion) {
+		toSerialize["latestVersion"] = o.LatestVersion
+	}
+	if !IsNil(o.LicenseStatus) {
+		toSerialize["licenseStatus"] = o.LicenseStatus
+	}
+	if !IsNil(o.LicenseUnbindingLimit) {
+		toSerialize["licenseUnbindingLimit"] = o.LicenseUnbindingLimit
+	}
+	if !IsNil(o.LinkSpeed) {
+		toSerialize["linkSpeed"] = o.LinkSpeed
+	}
+	if !IsNil(o.LocateEnable) {
+		toSerialize["locateEnable"] = o.LocateEnable
+	}
+	if !IsNil(o.Location) {
+		toSerialize["location"] = o.Location
+	}
+	if !IsNil(o.LongTermStatus) {
+		toSerialize["longTermStatus"] = o.LongTermStatus
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}
-	if !IsNil(o.Ports) {
-		toSerialize["ports"] = o.Ports
+	if !IsNil(o.MemUtil) {
+		toSerialize["memUtil"] = o.MemUtil
 	}
-	if !IsNil(o.StackId) {
-		toSerialize["stackId"] = o.StackId
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
+	}
+	if !IsNil(o.ModelVersion) {
+		toSerialize["modelVersion"] = o.ModelVersion
+	}
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.NeedUpgrade) {
+		toSerialize["needUpgrade"] = o.NeedUpgrade
+	}
+	if !IsNil(o.OnlineUpgradeStatus) {
+		toSerialize["onlineUpgradeStatus"] = o.OnlineUpgradeStatus
+	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
+	}
+	if !IsNil(o.PackageCaptureStatus) {
+		toSerialize["packageCaptureStatus"] = o.PackageCaptureStatus
+	}
+	if !IsNil(o.PowerInsufficientTips) {
+		toSerialize["powerInsufficientTips"] = o.PowerInsufficientTips
+	}
+	if !IsNil(o.PowerMode) {
+		toSerialize["powerMode"] = o.PowerMode
+	}
+	if !IsNil(o.PowerModeList) {
+		toSerialize["powerModeList"] = o.PowerModeList
+	}
+	if !IsNil(o.PowerStatus) {
+		toSerialize["powerStatus"] = o.PowerStatus
+	}
+	if !IsNil(o.PreConfigErrorCode) {
+		toSerialize["preConfigErrorCode"] = o.PreConfigErrorCode
+	}
+	if !IsNil(o.PreConfigRetryType) {
+		toSerialize["preConfigRetryType"] = o.PreConfigRetryType
+	}
+	if !IsNil(o.PublicIp) {
+		toSerialize["publicIp"] = o.PublicIp
+	}
+	if !IsNil(o.ReplaceDeviceInfo) {
+		toSerialize["replaceDeviceInfo"] = o.ReplaceDeviceInfo
+	}
+	if !IsNil(o.Resource) {
+		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.ShowModel) {
+		toSerialize["showModel"] = o.ShowModel
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
+	}
+	if !IsNil(o.SiteName) {
+		toSerialize["siteName"] = o.SiteName
+	}
+	if !IsNil(o.Sn) {
+		toSerialize["sn"] = o.Sn
+	}
+	if !IsNil(o.SpecialModel) {
+		toSerialize["specialModel"] = o.SpecialModel
+	}
+	if !IsNil(o.Status) {
+		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.StatusCategory) {
+		toSerialize["statusCategory"] = o.StatusCategory
+	}
+	if !IsNil(o.SubDevType) {
+		toSerialize["subDevType"] = o.SubDevType
+	}
+	if !IsNil(o.SupportAnomaly) {
+		toSerialize["supportAnomaly"] = o.SupportAnomaly
+	}
+	if !IsNil(o.SupportEsHealth) {
+		toSerialize["supportEsHealth"] = o.SupportEsHealth
+	}
+	if !IsNil(o.SupportHealth) {
+		toSerialize["supportHealth"] = o.SupportHealth
+	}
+	if !IsNil(o.SupportIppt) {
+		toSerialize["supportIppt"] = o.SupportIppt
+	}
+	if !IsNil(o.SupportRunningConfig) {
+		toSerialize["supportRunningConfig"] = o.SupportRunningConfig
+	}
+	if !IsNil(o.SwitchConsistent) {
+		toSerialize["switchConsistent"] = o.SwitchConsistent
+	}
+	if !IsNil(o.TagName) {
+		toSerialize["tagName"] = o.TagName
+	}
+	if !IsNil(o.TagNameList) {
+		toSerialize["tagNameList"] = o.TagNameList
+	}
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.UplinkDeviceMac) {
+		toSerialize["uplinkDeviceMac"] = o.UplinkDeviceMac
+	}
+	if !IsNil(o.UplinkDeviceName) {
+		toSerialize["uplinkDeviceName"] = o.UplinkDeviceName
+	}
+	if !IsNil(o.UplinkDevicePort) {
+		toSerialize["uplinkDevicePort"] = o.UplinkDevicePort
+	}
+	if !IsNil(o.Upload) {
+		toSerialize["upload"] = o.Upload
+	}
+	if !IsNil(o.Uptime) {
+		toSerialize["uptime"] = o.Uptime
+	}
+	if !IsNil(o.UptimeLong) {
+		toSerialize["uptimeLong"] = o.UptimeLong
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
+	}
+	if !IsNil(o.WirelessRouter) {
+		toSerialize["wirelessRouter"] = o.WirelessRouter
 	}
 	return toSerialize, nil
 }

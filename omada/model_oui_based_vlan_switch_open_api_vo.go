@@ -25,11 +25,11 @@ type OuiBasedVlanSwitchOpenApiVO struct {
 	DeviceList []DeviceOuiModeOpenApiVO `json:"deviceList,omitempty"`
 	// Switch Rule state.
 	Enable bool `json:"enable"`
-	// Switch Rule type. 0:\"All device port\", 1:\"Custom device port\"
+	// Switch Rule type, should be 0 or 1. 0:\"All device port\", 1:\"Custom device port\"
 	Mode int32 `json:"mode"`
 	// Switch Rule name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Basic vlan-oui-priority configuration of oui based rule. Cannot be empty.
+	// Basic vlan-oui-priority configuration of oui based rule. Cannot be empty, and should contain at most 256 entries.
 	RuleCombine []VlanOuiModeOpenApiVO `json:"ruleCombine"`
 }
 

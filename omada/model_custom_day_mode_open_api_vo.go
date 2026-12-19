@@ -19,7 +19,7 @@ import (
 // checks if the CustomDayModeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomDayModeOpenApiVO{}
 
-// CustomDayModeOpenApiVO Time range profile custom day mode, this field is required when parameter [dayMode] is 3.
+// CustomDayModeOpenApiVO struct for CustomDayModeOpenApiVO
 type CustomDayModeOpenApiVO struct {
 	// Whether to enable Friday of time range profile.
 	DayFri bool `json:"dayFri"`

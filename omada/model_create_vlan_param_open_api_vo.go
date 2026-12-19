@@ -21,7 +21,9 @@ var _ MappedNullable = &CreateVlanParamOpenApiVO{}
 
 // CreateVlanParamOpenApiVO CreateVlanParamOpenApiVO
 type CreateVlanParamOpenApiVO struct {
+	// Devcie config.
 	DeviceConfig SelectPortBindingBriefVO `json:"deviceConfig"`
+	// Lan network.
 	LanNetwork LanNetworkOpenApiV3VO `json:"lanNetwork"`
 }
 

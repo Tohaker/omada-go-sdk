@@ -19,9 +19,9 @@ var _ MappedNullable = &WlanGroupStatusOpenApiVO{}
 
 // WlanGroupStatusOpenApiVO struct for WlanGroupStatusOpenApiVO
 type WlanGroupStatusOpenApiVO struct {
-	// whether the number of WLAN groups exceeds the limit
+	// Whether the number of WLAN groups exceeds the limit. true: exceeded; false: not exceeded.
 	Exceeded *bool `json:"exceeded,omitempty"`
-	// the number of wlan groups
+	// The number of WLAN groups
 	WlanGroupNum *int64 `json:"wlanGroupNum,omitempty"`
 }
 

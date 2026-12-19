@@ -25,21 +25,21 @@ type OswVrrpConfigOpenApiVO struct {
 	AdvertiseTimer int32 `json:"advertiseTimer"`
 	// Authentication type should be a value as follows: 0: NONE, 1: Simple, 2: MD5
 	Authentication int32 `json:"authentication"`
-	// DelayTime should be within the range of 0-255, default setting is 0 and the unit is second
+	// DelayTime should be within the range of 0-255, default setting is 0. Unit: second. and the unit is second
 	DelayTime int32 `json:"delayTime"`
-	// Up to 8 entries are allowed for the deviceList, and it cannot be empty.
-	DeviceList []OswVrrpDeviceConfigOpenApiVO `json:"deviceList,omitempty"`
+	// Up to 8 entries are allowed for the deviceList, and it cannot be null or empty.
+	DeviceList []OswVrrpDeviceConfigOpenApiVO `json:"deviceList"`
 	// Up to 15 entries are allowed for the ipV6Global.
 	IpV6Global []string `json:"ipV6Global,omitempty"`
 	// Virtual IpV6LinkLocal Address
 	IpV6LinkLocal *string `json:"ipV6LinkLocal,omitempty"`
-	// Key of VRRP
+	// Key of VRRP. It should contain 1 to 8 characters, consisting of letters, digits and the special characters \"-./:_@\". It is required when authentication is not 0 and must be absent when authentication is 0.
 	Key *string `json:"key,omitempty"`
 	// VRRP name, it should be visible ASCII, and should contain 1 to 64 characters.
 	Name string `json:"name"`
 	// Whether the preemption mode is enabled or not, it defaults to enabled.
 	PreemptMode bool `json:"preemptMode"`
-	// Up to 32 entries are allowed for the virtualIpv4s.
+	// Up to 32 entries are allowed for the virtualIpv4s. Each entry should be a valid, non-duplicate IPv4 address within the subnet of the VLAN interface.
 	VirtualIpv4s []string `json:"virtualIpv4s,omitempty"`
 	// Virtual Router ID, its value should be within the range of 1-255.
 	VrId int32 `json:"vrId"`
@@ -51,11 +51,12 @@ type _OswVrrpConfigOpenApiVO OswVrrpConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOswVrrpConfigOpenApiVO(advertiseTimer int32, authentication int32, delayTime int32, name string, preemptMode bool, vrId int32) *OswVrrpConfigOpenApiVO {
+func NewOswVrrpConfigOpenApiVO(advertiseTimer int32, authentication int32, delayTime int32, deviceList []OswVrrpDeviceConfigOpenApiVO, name string, preemptMode bool, vrId int32) *OswVrrpConfigOpenApiVO {
 	this := OswVrrpConfigOpenApiVO{}
 	this.AdvertiseTimer = advertiseTimer
 	this.Authentication = authentication
 	this.DelayTime = delayTime
+	this.DeviceList = deviceList
 	this.Name = name
 	this.PreemptMode = preemptMode
 	this.VrId = vrId
@@ -142,34 +143,26 @@ func (o *OswVrrpConfigOpenApiVO) SetDelayTime(v int32) {
 	o.DelayTime = v
 }
 
-// GetDeviceList returns the DeviceList field value if set, zero value otherwise.
+// GetDeviceList returns the DeviceList field value
 func (o *OswVrrpConfigOpenApiVO) GetDeviceList() []OswVrrpDeviceConfigOpenApiVO {
-	if o == nil || IsNil(o.DeviceList) {
+	if o == nil {
 		var ret []OswVrrpDeviceConfigOpenApiVO
 		return ret
 	}
+
 	return o.DeviceList
 }
 
-// GetDeviceListOk returns a tuple with the DeviceList field value if set, nil otherwise
+// GetDeviceListOk returns a tuple with the DeviceList field value
 // and a boolean to check if the value has been set.
 func (o *OswVrrpConfigOpenApiVO) GetDeviceListOk() ([]OswVrrpDeviceConfigOpenApiVO, bool) {
-	if o == nil || IsNil(o.DeviceList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.DeviceList, true
 }
 
-// HasDeviceList returns a boolean if a field has been set.
-func (o *OswVrrpConfigOpenApiVO) HasDeviceList() bool {
-	if o != nil && !IsNil(o.DeviceList) {
-		return true
-	}
-
-	return false
-}
-
-// SetDeviceList gets a reference to the given []OswVrrpDeviceConfigOpenApiVO and assigns it to the DeviceList field.
+// SetDeviceList sets field value
 func (o *OswVrrpConfigOpenApiVO) SetDeviceList(v []OswVrrpDeviceConfigOpenApiVO) {
 	o.DeviceList = v
 }
@@ -387,9 +380,7 @@ func (o OswVrrpConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["advertiseTimer"] = o.AdvertiseTimer
 	toSerialize["authentication"] = o.Authentication
 	toSerialize["delayTime"] = o.DelayTime
-	if !IsNil(o.DeviceList) {
-		toSerialize["deviceList"] = o.DeviceList
-	}
+	toSerialize["deviceList"] = o.DeviceList
 	if !IsNil(o.IpV6Global) {
 		toSerialize["ipV6Global"] = o.IpV6Global
 	}
@@ -416,6 +407,7 @@ func (o *OswVrrpConfigOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 		"advertiseTimer",
 		"authentication",
 		"delayTime",
+		"deviceList",
 		"name",
 		"preemptMode",
 		"vrId",

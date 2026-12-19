@@ -19,20 +19,21 @@ import (
 // checks if the UIInterface type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UIInterface{}
 
-// UIInterface struct for UIInterface
+// UIInterface Global user interface settings.
 type UIInterface struct {
+	// MAC address format.
 	MacFormat *int32 `json:"macFormat,omitempty"`
-	// Enable customer labeling of controller, this configuration applies to Omada Pro Controller only
+	// true: Private labeling is enabled; false: Private labeling is disabled. 
 	PrivateLabelingEnable *bool `json:"privateLabelingEnable,omitempty"`
-	// The file id of labeling image, this configuration applies to Omada Pro Controller only
+	// File ID of the private labeling image. 
 	PrivateLabelingFileId *string `json:"privateLabelingFileId,omitempty"`
-	// The file name of labeling image, this configuration applies to Omada Pro Controller only
+	// File name of the private labeling image. 
 	PrivateLabelingFileName *string `json:"privateLabelingFileName,omitempty"`
-	// The redirection url of labeling image, this configuration applies to Omada Pro Controller only
+	// URL to redirect to when the private labeling image is clicked. 
 	PrivateLabelingUrl *string `json:"privateLabelingUrl,omitempty"`
-	// Refresh rate should be a value as follows: 0: 15 seconds;1: 1 minute; 2: 2 minutes; 3: 5 minutes; 4: never refresh.
+	// Refresh rate should be a value as follows: 0: 15 seconds; 1: 1 minute; 2: 2 minutes; 3: 5 minutes; 4: Never refresh.
 	RefreshRate int32 `json:"refreshRate"`
-	// Time zone should be a value as follows: 0: Site's; 1: Browser's; 2: Controller's; 3: UTC
+	// Time zone should be a value as follows: 0: Site; 1: Browser; 2: Controller; 3: UTC.
 	TimeZone *int32 `json:"timeZone,omitempty"`
 }
 

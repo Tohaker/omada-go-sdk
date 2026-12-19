@@ -17,10 +17,10 @@ import (
 // checks if the DeviceTrafficActivity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceTrafficActivity{}
 
-// DeviceTrafficActivity Wired network total traffic timing list
+// DeviceTrafficActivity struct for DeviceTrafficActivity
 type DeviceTrafficActivity struct {
 	// Downlink traffic in MB
-	RxData *float64 `json:"rxData,omitempty"`
+	DxData *float64 `json:"dxData,omitempty"`
 	// The timestamp of this data sample, in seconds, such as 1682000000
 	Time *int64 `json:"time,omitempty"`
 	// Uplink traffic in MB
@@ -44,36 +44,36 @@ func NewDeviceTrafficActivityWithDefaults() *DeviceTrafficActivity {
 	return &this
 }
 
-// GetRxData returns the RxData field value if set, zero value otherwise.
-func (o *DeviceTrafficActivity) GetRxData() float64 {
-	if o == nil || IsNil(o.RxData) {
+// GetDxData returns the DxData field value if set, zero value otherwise.
+func (o *DeviceTrafficActivity) GetDxData() float64 {
+	if o == nil || IsNil(o.DxData) {
 		var ret float64
 		return ret
 	}
-	return *o.RxData
+	return *o.DxData
 }
 
-// GetRxDataOk returns a tuple with the RxData field value if set, nil otherwise
+// GetDxDataOk returns a tuple with the DxData field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceTrafficActivity) GetRxDataOk() (*float64, bool) {
-	if o == nil || IsNil(o.RxData) {
+func (o *DeviceTrafficActivity) GetDxDataOk() (*float64, bool) {
+	if o == nil || IsNil(o.DxData) {
 		return nil, false
 	}
-	return o.RxData, true
+	return o.DxData, true
 }
 
-// HasRxData returns a boolean if a field has been set.
-func (o *DeviceTrafficActivity) HasRxData() bool {
-	if o != nil && !IsNil(o.RxData) {
+// HasDxData returns a boolean if a field has been set.
+func (o *DeviceTrafficActivity) HasDxData() bool {
+	if o != nil && !IsNil(o.DxData) {
 		return true
 	}
 
 	return false
 }
 
-// SetRxData gets a reference to the given float64 and assigns it to the RxData field.
-func (o *DeviceTrafficActivity) SetRxData(v float64) {
-	o.RxData = &v
+// SetDxData gets a reference to the given float64 and assigns it to the DxData field.
+func (o *DeviceTrafficActivity) SetDxData(v float64) {
+	o.DxData = &v
 }
 
 // GetTime returns the Time field value if set, zero value otherwise.
@@ -150,8 +150,8 @@ func (o DeviceTrafficActivity) MarshalJSON() ([]byte, error) {
 
 func (o DeviceTrafficActivity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.RxData) {
-		toSerialize["rxData"] = o.RxData
+	if !IsNil(o.DxData) {
+		toSerialize["dxData"] = o.DxData
 	}
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time

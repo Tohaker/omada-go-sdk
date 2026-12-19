@@ -19,7 +19,7 @@ var _ MappedNullable = &DhcpReservationErrorVO{}
 
 // DhcpReservationErrorVO struct for DhcpReservationErrorVO
 type DhcpReservationErrorVO struct {
-	// Error details when importing some entries fails: 0: The imported MAC entries conflict; 1: The server device's user list has reached its limit.
+	// Error details when importing some entries fails. The map key is the MAC address of the failed entry, and the map value is the error code: 0: The imported MAC entries conflict; 1: The server device's user list has reached its limit.
 	ErrorMap *map[string]int32 `json:"errorMap,omitempty"`
 }
 

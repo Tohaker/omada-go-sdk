@@ -17,10 +17,12 @@ import (
 // checks if the OswPortSpeedCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortSpeedCapVO{}
 
-// OswPortSpeedCapVO Port Speed Capability
+// OswPortSpeedCapVO struct for OswPortSpeedCapVO
 type OswPortSpeedCapVO struct {
-	LinkSpeed *PortSpeedCapVO `json:"Link Speed,omitempty"`
+	// Duplex
 	Duplex *PortSpeedCapVO `json:"duplex,omitempty"`
+	// Link Speed
+	LinkSpeed *PortSpeedCapVO `json:"linkSpeed,omitempty"`
 }
 
 // NewOswPortSpeedCapVO instantiates a new OswPortSpeedCapVO object
@@ -38,38 +40,6 @@ func NewOswPortSpeedCapVO() *OswPortSpeedCapVO {
 func NewOswPortSpeedCapVOWithDefaults() *OswPortSpeedCapVO {
 	this := OswPortSpeedCapVO{}
 	return &this
-}
-
-// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
-func (o *OswPortSpeedCapVO) GetLinkSpeed() PortSpeedCapVO {
-	if o == nil || IsNil(o.LinkSpeed) {
-		var ret PortSpeedCapVO
-		return ret
-	}
-	return *o.LinkSpeed
-}
-
-// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswPortSpeedCapVO) GetLinkSpeedOk() (*PortSpeedCapVO, bool) {
-	if o == nil || IsNil(o.LinkSpeed) {
-		return nil, false
-	}
-	return o.LinkSpeed, true
-}
-
-// HasLinkSpeed returns a boolean if a field has been set.
-func (o *OswPortSpeedCapVO) HasLinkSpeed() bool {
-	if o != nil && !IsNil(o.LinkSpeed) {
-		return true
-	}
-
-	return false
-}
-
-// SetLinkSpeed gets a reference to the given PortSpeedCapVO and assigns it to the LinkSpeed field.
-func (o *OswPortSpeedCapVO) SetLinkSpeed(v PortSpeedCapVO) {
-	o.LinkSpeed = &v
 }
 
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
@@ -104,6 +74,38 @@ func (o *OswPortSpeedCapVO) SetDuplex(v PortSpeedCapVO) {
 	o.Duplex = &v
 }
 
+// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
+func (o *OswPortSpeedCapVO) GetLinkSpeed() PortSpeedCapVO {
+	if o == nil || IsNil(o.LinkSpeed) {
+		var ret PortSpeedCapVO
+		return ret
+	}
+	return *o.LinkSpeed
+}
+
+// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortSpeedCapVO) GetLinkSpeedOk() (*PortSpeedCapVO, bool) {
+	if o == nil || IsNil(o.LinkSpeed) {
+		return nil, false
+	}
+	return o.LinkSpeed, true
+}
+
+// HasLinkSpeed returns a boolean if a field has been set.
+func (o *OswPortSpeedCapVO) HasLinkSpeed() bool {
+	if o != nil && !IsNil(o.LinkSpeed) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkSpeed gets a reference to the given PortSpeedCapVO and assigns it to the LinkSpeed field.
+func (o *OswPortSpeedCapVO) SetLinkSpeed(v PortSpeedCapVO) {
+	o.LinkSpeed = &v
+}
+
 func (o OswPortSpeedCapVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -114,11 +116,11 @@ func (o OswPortSpeedCapVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortSpeedCapVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.LinkSpeed) {
-		toSerialize["Link Speed"] = o.LinkSpeed
-	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
+	}
+	if !IsNil(o.LinkSpeed) {
+		toSerialize["linkSpeed"] = o.LinkSpeed
 	}
 	return toSerialize, nil
 }

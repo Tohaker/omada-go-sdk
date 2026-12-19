@@ -19,6 +19,7 @@ var _ MappedNullable = &ApWiredUplink{}
 
 // ApWiredUplink struct for ApWiredUplink
 type ApWiredUplink struct {
+	// Wired uplink info
 	WiredUplink *ApWiredUplinkInfo `json:"wiredUplink,omitempty"`
 }
 

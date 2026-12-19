@@ -23,9 +23,9 @@ import (
 type ACLAPI interface {
 
 	/*
-	BatchDeleteOsgCustomAcls batch Delete Osg Custom Acls
+	BatchDeleteOsgCustomAcls Batch delete existing OSG custom ACLs
 
-	batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	batch Delete Osg Custom ACLs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type ACLAPI interface {
 	BatchDeleteOsgCustomAclsExecute(r ACLAPIBatchDeleteOsgCustomAclsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchEditOsgCustomAclStatus batch Edit Osg Custom Acls
+	BatchEditOsgCustomAclStatus Batch edit OSG custom ACLs
 
-	batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	batch Edit Osg Custom ACLs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,25 +55,9 @@ type ACLAPI interface {
 	BatchEditOsgCustomAclStatusExecute(r ACLAPIBatchEditOsgCustomAclStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ClearOsgAclHitCounts Clear gateway ACL hit counts
-
-	Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return ACLAPIClearOsgAclHitCountsRequest
-	*/
-	ClearOsgAclHitCounts(ctx context.Context, omadacId string, siteId string) ACLAPIClearOsgAclHitCountsRequest
-
-	// ClearOsgAclHitCountsExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ClearOsgAclHitCountsExecute(r ACLAPIClearOsgAclHitCountsRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ClearOsgHitCounts Clear gateway custom ACL hit counts
 
-	Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,7 +73,7 @@ type ACLAPI interface {
 	/*
 	CreateEapAcl Create new EAP ACL
 
-	Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Create new EAP ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,7 +89,7 @@ type ACLAPI interface {
 	/*
 	CreateOsgAcl Create new gateway ACL
 
-	Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,7 +105,7 @@ type ACLAPI interface {
 	/*
 	CreateOswAcl Create new switch ACL
 
-	Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Create new switch ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,7 +121,7 @@ type ACLAPI interface {
 	/*
 	DeleteAcl Delete ACL
 
-	Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -154,7 +138,7 @@ type ACLAPI interface {
 	/*
 	ExportOsgCustomAcl Export gateway custom ACL rules
 
-	Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Export gateway custom ACL rules. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -170,7 +154,7 @@ type ACLAPI interface {
 	/*
 	GetAclConfigTypeSetting Get gateway ACL config mode
 
-	Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -186,7 +170,7 @@ type ACLAPI interface {
 	/*
 	GetEapAclList Get EAP ACL list
 
-	Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -202,7 +186,7 @@ type ACLAPI interface {
 	/*
 	GetOsgAclList Get gateway ACL list
 
-	Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -216,9 +200,9 @@ type ACLAPI interface {
 	GetOsgAclListExecute(r ACLAPIGetOsgAclListRequest) (*OperationResponseGridVOGatewayACLInfo, *http.Response, error)
 
 	/*
-	GetOsgCustomAclList Get osg custom ACL
+	GetOsgCustomAclList Get OSG custom ACL
 
-	Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -234,7 +218,7 @@ type ACLAPI interface {
 	/*
 	GetOswAclList Get switch ACL list
 
-	Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -248,9 +232,25 @@ type ACLAPI interface {
 	GetOswAclListExecute(r ACLAPIGetOswAclListRequest) (*OperationResponseGridVOSwitchACLInfo, *http.Response, error)
 
 	/*
+	GetOswAclSelectableNetworks Get switch ACL selectable networks
+
+	Get switch ACL selectable networks.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ACLAPIGetOswAclSelectableNetworksRequest
+	*/
+	GetOswAclSelectableNetworks(ctx context.Context, omadacId string, siteId string) ACLAPIGetOswAclSelectableNetworksRequest
+
+	// GetOswAclSelectableNetworksExecute executes the request
+	//  @return OperationResponseOswAclSelectableNetworksOpenApiVO
+	GetOswAclSelectableNetworksExecute(r ACLAPIGetOswAclSelectableNetworksRequest) (*OperationResponseOswAclSelectableNetworksOpenApiVO, *http.Response, error)
+
+	/*
 	ModifyAclConfigTypeSetting Modify gateway ACL config mode
 
-	Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -266,23 +266,26 @@ type ACLAPI interface {
 	/*
 	ModifyAclIndex Modify ACL Index
 
-	Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ACLAPIModifyAclIndexRequest
+
+	Deprecated
 	*/
 	ModifyAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyAclIndexRequest
 
 	// ModifyAclIndexExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyAclIndexExecute(r ACLAPIModifyAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyEapAcl Modify an  EAP ACL
 
-	Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -297,9 +300,41 @@ type ACLAPI interface {
 	ModifyEapAclExecute(r ACLAPIModifyEapAclRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	ModifyGatewayAclIndex Modify ACL index
+
+	Modify ACL index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ACLAPIModifyGatewayAclIndexRequest
+	*/
+	ModifyGatewayAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyGatewayAclIndexRequest
+
+	// ModifyGatewayAclIndexExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyGatewayAclIndexExecute(r ACLAPIModifyGatewayAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyGatewayCustomAclIndex Modify gateway custom ACL index
+
+	Modify gateway custom ACL index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ACLAPIModifyGatewayCustomAclIndexRequest
+	*/
+	ModifyGatewayCustomAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyGatewayCustomAclIndexRequest
+
+	// ModifyGatewayCustomAclIndexExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyGatewayCustomAclIndexExecute(r ACLAPIModifyGatewayCustomAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	ModifyOsgAcl Modify a gateway ACL
 
-	Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -316,23 +351,26 @@ type ACLAPI interface {
 	/*
 	ModifyOsgCustomAclIndex Modify gateway custom ACL index
 
-	Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ACLAPIModifyOsgCustomAclIndexRequest
+
+	Deprecated
 	*/
 	ModifyOsgCustomAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyOsgCustomAclIndexRequest
 
 	// ModifyOsgCustomAclIndexExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyOsgCustomAclIndexExecute(r ACLAPIModifyOsgCustomAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyOswAcl Modify a switch ACL
 
-	Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -347,9 +385,9 @@ type ACLAPI interface {
 	ModifyOswAclExecute(r ACLAPIModifyOswAclRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateOsgCustomAcls Update osg custom ACLs
+	UpdateOsgCustomAcls Update OSG custom ACLs
 
-	Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+	Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -384,9 +422,9 @@ func (r ACLAPIBatchDeleteOsgCustomAclsRequest) Execute() (*OperationResponseWith
 }
 
 /*
-BatchDeleteOsgCustomAcls batch Delete Osg Custom Acls
+BatchDeleteOsgCustomAcls Batch delete existing OSG custom ACLs
 
-batch Delete Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+batch Delete Osg Custom ACLs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -516,9 +554,9 @@ func (r ACLAPIBatchEditOsgCustomAclStatusRequest) Execute() (*OperationResponseW
 }
 
 /*
-BatchEditOsgCustomAclStatus batch Edit Osg Custom Acls
+BatchEditOsgCustomAclStatus Batch edit OSG custom ACLs
 
-batch Edit Osg Custom Acls<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+batch Edit Osg Custom ACLs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -630,127 +668,6 @@ func (a *ACLAPIService) BatchEditOsgCustomAclStatusExecute(r ACLAPIBatchEditOsgC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ACLAPIClearOsgAclHitCountsRequest struct {
-	ctx context.Context
-	ApiService ACLAPI
-	omadacId string
-	siteId string
-}
-
-func (r ACLAPIClearOsgAclHitCountsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ClearOsgAclHitCountsExecute(r)
-}
-
-/*
-ClearOsgAclHitCounts Clear gateway ACL hit counts
-
-Clear gateway ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return ACLAPIClearOsgAclHitCountsRequest
-*/
-func (a *ACLAPIService) ClearOsgAclHitCounts(ctx context.Context, omadacId string, siteId string) ACLAPIClearOsgAclHitCountsRequest {
-	return ACLAPIClearOsgAclHitCountsRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ACLAPIService) ClearOsgAclHitCountsExecute(r ACLAPIClearOsgAclHitCountsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ACLAPIService.ClearOsgAclHitCounts")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ACLAPIClearOsgHitCountsRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
@@ -765,7 +682,7 @@ func (r ACLAPIClearOsgHitCountsRequest) Execute() (*OperationResponseWithoutResu
 /*
 ClearOsgHitCounts Clear gateway custom ACL hit counts
 
-Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Clear gateway custom ACL hit counts<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -892,7 +809,7 @@ func (r ACLAPICreateEapAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateEapAcl Create new EAP ACL
 
-Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Create new EAP ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1024,7 +941,7 @@ func (r ACLAPICreateOsgAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateOsgAcl Create new gateway ACL
 
-Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Create new gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1156,7 +1073,7 @@ func (r ACLAPICreateOswAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateOswAcl Create new switch ACL
 
-Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Create new switch ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1283,7 +1200,7 @@ func (r ACLAPIDeleteAclRequest) Execute() (*OperationResponseWithoutResult, *htt
 /*
 DeleteAcl Delete ACL
 
-Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1407,7 +1324,7 @@ func (r ACLAPIExportOsgCustomAclRequest) Execute() (*OperationResponse, *http.Re
 /*
 ExportOsgCustomAcl Export gateway custom ACL rules
 
-Export gateway custom ACL rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Export gateway custom ACL rules. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1528,7 +1445,7 @@ func (r ACLAPIGetAclConfigTypeSettingRequest) Execute() (*OperationResponseGatew
 /*
 GetAclConfigTypeSetting Get gateway ACL config mode
 
-Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1638,19 +1555,19 @@ func (a *ACLAPIService) GetAclConfigTypeSettingExecute(r ACLAPIGetAclConfigTypeS
 type ACLAPIGetEapAclListRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ACLAPIGetEapAclListRequest) Page(page int32) ACLAPIGetEapAclListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ACLAPIGetEapAclListRequest) PageSize(pageSize int32) ACLAPIGetEapAclListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1663,7 +1580,7 @@ func (r ACLAPIGetEapAclListRequest) Execute() (*OperationResponseGridVOEapACLInf
 /*
 GetEapAclList Get EAP ACL list
 
-Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get EAP ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1701,15 +1618,21 @@ func (a *ACLAPIService) GetEapAclListExecute(r ACLAPIGetEapAclListRequest) (*Ope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1781,19 +1704,19 @@ func (a *ACLAPIService) GetEapAclListExecute(r ACLAPIGetEapAclListRequest) (*Ope
 type ACLAPIGetOsgAclListRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ACLAPIGetOsgAclListRequest) Page(page int32) ACLAPIGetOsgAclListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ACLAPIGetOsgAclListRequest) PageSize(pageSize int32) ACLAPIGetOsgAclListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1806,7 +1729,7 @@ func (r ACLAPIGetOsgAclListRequest) Execute() (*OperationResponseGridVOGatewayAC
 /*
 GetOsgAclList Get gateway ACL list
 
-Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get gateway ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1844,15 +1767,21 @@ func (a *ACLAPIService) GetOsgAclListExecute(r ACLAPIGetOsgAclListRequest) (*Ope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1924,19 +1853,19 @@ func (a *ACLAPIService) GetOsgAclListExecute(r ACLAPIGetOsgAclListRequest) (*Ope
 type ACLAPIGetOsgCustomAclListRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ACLAPIGetOsgCustomAclListRequest) Page(page int32) ACLAPIGetOsgCustomAclListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ACLAPIGetOsgCustomAclListRequest) PageSize(pageSize int32) ACLAPIGetOsgCustomAclListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1947,9 +1876,9 @@ func (r ACLAPIGetOsgCustomAclListRequest) Execute() (*OperationResponseGridVOGat
 }
 
 /*
-GetOsgCustomAclList Get osg custom ACL
+GetOsgCustomAclList Get OSG custom ACL
 
-Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Get osg custom ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1987,15 +1916,21 @@ func (a *ACLAPIService) GetOsgCustomAclListExecute(r ACLAPIGetOsgCustomAclListRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2067,19 +2002,19 @@ func (a *ACLAPIService) GetOsgCustomAclListExecute(r ACLAPIGetOsgCustomAclListRe
 type ACLAPIGetOswAclListRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ACLAPIGetOswAclListRequest) Page(page int32) ACLAPIGetOswAclListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ACLAPIGetOswAclListRequest) PageSize(pageSize int32) ACLAPIGetOswAclListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2092,7 +2027,7 @@ func (r ACLAPIGetOswAclListRequest) Execute() (*OperationResponseGridVOSwitchACL
 /*
 GetOswAclList Get switch ACL list
 
-Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get switch ACL list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2130,15 +2065,142 @@ func (a *ACLAPIService) GetOswAclListExecute(r ACLAPIGetOswAclListRequest) (*Ope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ACLAPIGetOswAclSelectableNetworksRequest struct {
+	ctx context.Context
+	ApiService ACLAPI
+	omadacId string
+	siteId string
+}
+
+func (r ACLAPIGetOswAclSelectableNetworksRequest) Execute() (*OperationResponseOswAclSelectableNetworksOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetOswAclSelectableNetworksExecute(r)
+}
+
+/*
+GetOswAclSelectableNetworks Get switch ACL selectable networks
+
+Get switch ACL selectable networks.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ACLAPIGetOswAclSelectableNetworksRequest
+*/
+func (a *ACLAPIService) GetOswAclSelectableNetworks(ctx context.Context, omadacId string, siteId string) ACLAPIGetOswAclSelectableNetworksRequest {
+	return ACLAPIGetOswAclSelectableNetworksRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswAclSelectableNetworksOpenApiVO
+func (a *ACLAPIService) GetOswAclSelectableNetworksExecute(r ACLAPIGetOswAclSelectableNetworksRequest) (*OperationResponseOswAclSelectableNetworksOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswAclSelectableNetworksOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ACLAPIService.GetOswAclSelectableNetworks")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/acls/osw-selectable-networks"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2227,7 +2289,7 @@ func (r ACLAPIModifyAclConfigTypeSettingRequest) Execute() (*OperationResponseWi
 /*
 ModifyAclConfigTypeSetting Modify gateway ACL config mode
 
-Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Modify gateway ACL config mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2359,12 +2421,14 @@ func (r ACLAPIModifyAclIndexRequest) Execute() (*OperationResponseWithoutResult,
 /*
 ModifyAclIndex Modify ACL Index
 
-Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify ACL Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ACLAPIModifyAclIndexRequest
+
+Deprecated
 */
 func (a *ACLAPIService) ModifyAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyAclIndexRequest {
 	return ACLAPIModifyAclIndexRequest{
@@ -2377,6 +2441,7 @@ func (a *ACLAPIService) ModifyAclIndex(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ACLAPIService) ModifyAclIndexExecute(r ACLAPIModifyAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2492,7 +2557,7 @@ func (r ACLAPIModifyEapAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 ModifyEapAcl Modify an  EAP ACL
 
-Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify an EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2607,6 +2672,270 @@ func (a *ACLAPIService) ModifyEapAclExecute(r ACLAPIModifyEapAclRequest) (*Opera
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ACLAPIModifyGatewayAclIndexRequest struct {
+	ctx context.Context
+	ApiService ACLAPI
+	omadacId string
+	siteId string
+	dragSortIndexOpenapiVO *DragSortIndexOpenapiVO
+}
+
+func (r ACLAPIModifyGatewayAclIndexRequest) DragSortIndexOpenapiVO(dragSortIndexOpenapiVO DragSortIndexOpenapiVO) ACLAPIModifyGatewayAclIndexRequest {
+	r.dragSortIndexOpenapiVO = &dragSortIndexOpenapiVO
+	return r
+}
+
+func (r ACLAPIModifyGatewayAclIndexRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyGatewayAclIndexExecute(r)
+}
+
+/*
+ModifyGatewayAclIndex Modify ACL index
+
+Modify ACL index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ACLAPIModifyGatewayAclIndexRequest
+*/
+func (a *ACLAPIService) ModifyGatewayAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyGatewayAclIndexRequest {
+	return ACLAPIModifyGatewayAclIndexRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ACLAPIService) ModifyGatewayAclIndexExecute(r ACLAPIModifyGatewayAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ACLAPIService.ModifyGatewayAclIndex")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/acls/index"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.dragSortIndexOpenapiVO == nil {
+		return localVarReturnValue, nil, reportError("dragSortIndexOpenapiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.dragSortIndexOpenapiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ACLAPIModifyGatewayCustomAclIndexRequest struct {
+	ctx context.Context
+	ApiService ACLAPI
+	omadacId string
+	siteId string
+	gatewayCustomAclIndexOpenApiVO *GatewayCustomAclIndexOpenApiVO
+}
+
+func (r ACLAPIModifyGatewayCustomAclIndexRequest) GatewayCustomAclIndexOpenApiVO(gatewayCustomAclIndexOpenApiVO GatewayCustomAclIndexOpenApiVO) ACLAPIModifyGatewayCustomAclIndexRequest {
+	r.gatewayCustomAclIndexOpenApiVO = &gatewayCustomAclIndexOpenApiVO
+	return r
+}
+
+func (r ACLAPIModifyGatewayCustomAclIndexRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyGatewayCustomAclIndexExecute(r)
+}
+
+/*
+ModifyGatewayCustomAclIndex Modify gateway custom ACL index
+
+Modify gateway custom ACL index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ACLAPIModifyGatewayCustomAclIndexRequest
+*/
+func (a *ACLAPIService) ModifyGatewayCustomAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyGatewayCustomAclIndexRequest {
+	return ACLAPIModifyGatewayCustomAclIndexRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ACLAPIService) ModifyGatewayCustomAclIndexExecute(r ACLAPIModifyGatewayCustomAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ACLAPIService.ModifyGatewayCustomAclIndex")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/index"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.gatewayCustomAclIndexOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("gatewayCustomAclIndexOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.gatewayCustomAclIndexOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ACLAPIModifyOsgAclRequest struct {
 	ctx context.Context
 	ApiService ACLAPI
@@ -2628,7 +2957,7 @@ func (r ACLAPIModifyOsgAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 ModifyOsgAcl Modify a gateway ACL
 
-Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify a gateway ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2763,12 +3092,14 @@ func (r ACLAPIModifyOsgCustomAclIndexRequest) Execute() (*OperationResponseWitho
 /*
 ModifyOsgCustomAclIndex Modify gateway custom ACL index
 
-Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify gateway custom ACL index<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ACLAPIModifyOsgCustomAclIndexRequest
+
+Deprecated
 */
 func (a *ACLAPIService) ModifyOsgCustomAclIndex(ctx context.Context, omadacId string, siteId string) ACLAPIModifyOsgCustomAclIndexRequest {
 	return ACLAPIModifyOsgCustomAclIndexRequest{
@@ -2781,6 +3112,7 @@ func (a *ACLAPIService) ModifyOsgCustomAclIndex(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ACLAPIService) ModifyOsgCustomAclIndexExecute(r ACLAPIModifyOsgCustomAclIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2896,7 +3228,7 @@ func (r ACLAPIModifyOswAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 ModifyOswAcl Modify a switch ACL
 
-Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify a switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3029,9 +3361,9 @@ func (r ACLAPIUpdateOsgCustomAclsRequest) Execute() (*OperationResponseWithoutRe
 }
 
 /*
-UpdateOsgCustomAcls Update osg custom ACLs
+UpdateOsgCustomAcls Update OSG custom ACLs
 
-Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44119  -  This interface applies to the Omada Pro only. Please do not use it for non-Pro controllers or sites.
+Update osg custom ACLs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

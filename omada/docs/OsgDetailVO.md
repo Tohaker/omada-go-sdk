@@ -4,188 +4,201 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site of the device | [optional] 
 **Active** | Pointer to **bool** | whether to active the device(cloud base exclusive) | [optional] 
-**AddByTemplate** | Pointer to **bool** |  | [optional] 
+**AddByTemplate** | Pointer to **bool** | Whether the offline device was added with a device template. | [optional] 
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
-**AdvancedResource** | Pointer to **int32** |  | [optional] 
+**AdoptFailType** | Pointer to **int32** | Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error | [optional] 
+**AdvancedResource** | Pointer to **int32** | Advanced configuration source. | [optional] 
+**Block** | Pointer to **string** | Blocked port information. | [optional] 
+**BluetoothEnable** | Pointer to **bool** | Whether to enable Bluetooth | [optional] 
 **BoundDeviceTemplate** | Pointer to **bool** | Whether the device is bound to device template | [optional] 
 **BoundSiteTemplate** | Pointer to **bool** | Whether the site where the device is located is bound to a site template | [optional] 
 **Category** | Pointer to **string** | Category of license | [optional] 
-**ChannelLimitType** | Pointer to **int32** |  | [optional] 
-**CombinedGateway** | Pointer to **bool** |  | [optional] 
-**CommonAdvancedResource** | Pointer to **int32** |  | [optional] 
+**ChannelLimitType** | Pointer to **int32** | Channel limit type, 0: default, 1: indoor, 2: outdoor. | [optional] 
+**CombinedGateway** | Pointer to **bool** | Whether the gateway is a combined gateway. | [optional] 
+**CommonAdvancedResource** | Pointer to **int32** | Gateway advanced configuration source. | [optional] 
 **Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
 **CompoundModel** | Pointer to **string** | Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0 | [optional] 
-**ContainNetType5G** | Pointer to **bool** |  | [optional] 
-**ControllerId** | Pointer to **string** |  | [optional] 
-**CpuUtil** | Pointer to **int32** |  | [optional] 
+**ContainNetType5G** | Pointer to **bool** | Whether 5G network type is included. | [optional] 
+**ControllerId** | Pointer to **string** | Controller identifier. | [optional] 
+**CpuUtil** | Pointer to **int32** | CPU utilization. | [optional] 
 **CustomId** | Pointer to **string** | Customer ID | [optional] 
 **CustomName** | Pointer to **string** | Customer name | [optional] 
 **Description** | Pointer to **string** | Description of the device | [optional] 
-**DevCap** | Pointer to [**OsgCapVO**](OsgCapVO.md) |  | [optional] 
-**DeviceMisc** | Pointer to [**WirelessRouterMiscVO**](WirelessRouterMiscVO.md) |  | [optional] 
+**DevCap** | Pointer to [**OsgCapVO**](OsgCapVO.md) | Gateway device capabilities. | [optional] 
+**DeviceMisc** | Pointer to [**WirelessRouterMiscVO**](WirelessRouterMiscVO.md) | Wireless router miscellaneous information. | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device series type.DeviceSeriesType should be a value as follows: 0:advanced;1:pro | [optional] 
 **DeviceTemplateAvailable** | Pointer to **bool** | Whether there is an available device template for the device; it is false if the model is not supported or the site template has not created the corresponding device template. | [optional] 
 **DisableHwReset** | Pointer to **bool** | Whether to disable hardware reset | [optional] 
-**DownlinkList** | Pointer to [**[]OsgDownLinkVO**](OsgDownLinkVO.md) |  | [optional] 
-**Download** | Pointer to **int64** |  | [optional] 
+**DownlinkList** | Pointer to [**[]OsgDownLinkVO**](OsgDownLinkVO.md) | Downlink device information. | [optional] 
+**Download** | Pointer to **int64** | Total real-time downstream traffic in bytes. | [optional] 
 **DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive) | [optional] 
 **DueTimeLeft** | Pointer to **int64** | Milliseconds from the current moment to the expiration time(cloud base exclusive) | [optional] 
-**EchoServer** | Pointer to **string** |  | [optional] 
+**EchoServer** | Pointer to **string** | Echo server IP address. | [optional] 
 **EcspFirstVersion** | Pointer to **int32** | Ecsp first version | [optional] 
 **Eos** | Pointer to **int64** | End of support time of device(CBC exclusive) | [optional] 
 **Eost** | Pointer to **int64** | End of service time of device(CBC exclusive) | [optional] 
 **Es** | Pointer to **bool** | Whether the device is Agile Series Switch | [optional] 
-**Fan** | Pointer to [**[]OsgFanStatusVO**](OsgFanStatusVO.md) |  | [optional] 
+**Factory** | Pointer to **bool** | Whether the device is factory | [optional] 
+**Fan** | Pointer to [**[]OsgFanStatusVO**](OsgFanStatusVO.md) | Fan statuses. | [optional] 
 **FirmwareVersion** | Pointer to **string** | Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821 | [optional] 
 **ForgetId** | Pointer to **string** | Forget ID of device | [optional] 
-**GuestNum** | Pointer to **int32** |  | [optional] 
-**HwOffloadEnable** | Pointer to **bool** |  | [optional] 
+**GuestNum** | Pointer to **int32** | Number of guest users. | [optional] 
+**HwOffloadEnable** | Pointer to **bool** | Hardware offload enabled status. | [optional] 
 **HwVersion** | Pointer to **string** | Version of hardware,for example 1.0 | [optional] 
 **InWhitelist** | Pointer to **bool** | Whether the device is in white list | [optional] 
 **InitialUnbindingLimit** | Pointer to **int32** | Initial unbind count for license(cloud base exclusive) | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Ippt** | Pointer to **bool** |  | [optional] 
-**IpptPreconfig** | Pointer to **bool** |  | [optional] 
-**IptvSetting** | Pointer to [**OsgIptvVO**](OsgIptvVO.md) |  | [optional] 
-**Ipv6List** | Pointer to **[]string** |  | [optional] 
-**JumboOptions** | Pointer to **[]int32** |  | [optional] 
-**JumboSize** | Pointer to **int32** |  | [optional] 
-**LanClientStats** | Pointer to [**[]OsgLanStatVO**](OsgLanStatVO.md) |  | [optional] 
-**LastSeen** | Pointer to **int64** |  | [optional] 
+**Ip** | Pointer to **string** | Device IP address. | [optional] 
+**Ippt** | Pointer to **bool** | Whether 5G ODU IP passthrough mode is enabled. | [optional] 
+**IpptPreconfig** | Pointer to **bool** | Whether 5G ODU IP passthrough mode is preconfigured. | [optional] 
+**IptvSetting** | Pointer to [**OsgIptvVO**](OsgIptvVO.md) | Deprecated device-level IPTV setting. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Device IPv6 addresses. | [optional] 
+**JumboOptions** | Pointer to **[]int32** | Supported jumbo frame sizes. | [optional] 
+**JumboSize** | Pointer to **int32** | Jumbo frame size. | [optional] 
+**LanClientStats** | Pointer to [**[]OsgLanStatVO**](OsgLanStatVO.md) | LAN client statistics. | [optional] 
+**LastSeen** | Pointer to **int64** | Last seen time. | [optional] 
 **LatestVersion** | Pointer to **string** | Latest firmware version | [optional] 
-**LbSetting2g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) |  | [optional] 
-**LbSetting5g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) |  | [optional] 
-**LbSetting5g2** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) |  | [optional] 
-**LbSetting6g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) |  | [optional] 
-**LedSetting** | Pointer to **int32** |  | [optional] 
+**LbSetting2g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) | 2.4 GHz load balancing settings. | [optional] 
+**LbSetting5g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) | 5 GHz load balancing settings. | [optional] 
+**LbSetting5g2** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) | Second 5 GHz load balancing settings. | [optional] 
+**LbSetting6g** | Pointer to [**ApLoadBalanceVO**](ApLoadBalanceVO.md) | 6 GHz load balancing settings. | [optional] 
+**LedSetting** | Pointer to **int32** | LED setting, 0: off, 1: on, 2: follow site configuration. | [optional] 
 **LicenseId** | Pointer to **string** | License key on detail page of device(cloud base exclusive) | [optional] 
 **LicenseStatus** | Pointer to **int32** | License status(cloud base exclusive).LicenseStatus should be a value as follows: 0:unActive 1:Unbind 2:Expired 3:active | [optional] 
 **LicenseUnbindingLimit** | Pointer to **int32** | Remaining unbind count for license on detail Page of device(cloud base exclusive) | [optional] 
-**LldpEnable** | Pointer to **bool** |  | [optional] 
-**LldpSetting** | Pointer to **int32** |  | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**LldpEnable** | Pointer to **bool** | LLDP enabled status. | [optional] 
+**LldpSetting** | Pointer to **int32** | LLDP setting, 0: off, 1: on, 2: follow site configuration. | [optional] 
+**LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
+**Loop** | Pointer to **string** | Loop information. | [optional] 
+**LoopbackNum** | Pointer to **int32** | Number of loops. | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
-**MemUtil** | Pointer to **int32** |  | [optional] 
+**MemUtil** | Pointer to **int32** | Memory utilization. | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **MoveSiteId** | Pointer to **string** | Record that the device is in a moveSite operation; if it is null, then it is not in the moveSite operation. | [optional] 
-**MultiChipGateway** | Pointer to **bool** |  | [optional] 
-**MultiChipInfos** | Pointer to **[][]int32** |  | [optional] 
+**MultiChipGateway** | Pointer to **bool** | Whether the gateway has multiple switch chips. | [optional] 
+**MultiChipInfos** | Pointer to **[][]int32** | Port groups by switch chip. | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
-**NeedUpgrade** | Pointer to **bool** |  | [optional] 
-**NetworkComptent** | Pointer to **int32** |  | [optional] 
-**NonPscEnable** | Pointer to **bool** |  | [optional] 
-**OfdmaEnable2g** | Pointer to **bool** |  | [optional] 
-**OfdmaEnable5g** | Pointer to **bool** |  | [optional] 
-**OfdmaEnable5g2** | Pointer to **bool** |  | [optional] 
-**OfdmaEnable6g** | Pointer to **bool** |  | [optional] 
+**NeedUpgrade** | Pointer to **bool** | Whether the device needs an upgrade. | [optional] 
+**NetworkComptent** | Pointer to **int32** | Gateway LAN network component version. | [optional] 
+**NonPscEnable** | Pointer to **bool** | Non-PSC channel enabled status. | [optional] 
+**OfdmaEnable2g** | Pointer to **bool** | 2.4 GHz OFDMA enabled status. | [optional] 
+**OfdmaEnable5g** | Pointer to **bool** | 5 GHz OFDMA enabled status. | [optional] 
+**OfdmaEnable5g2** | Pointer to **bool** | Second 5 GHz OFDMA enabled status. | [optional] 
+**OfdmaEnable6g** | Pointer to **bool** | 6 GHz OFDMA enabled status. | [optional] 
 **OmadacId** | Pointer to **string** | OmadacId of the device | [optional] 
-**OsgCap** | Pointer to [**SiteSettingCapVO**](SiteSettingCapVO.md) |  | [optional] 
-**OsgExist** | Pointer to [**ExistSiteSettingVO**](ExistSiteSettingVO.md) |  | [optional] 
-**PinSetting** | Pointer to [**OsgLtePinSettingVO**](OsgLtePinSettingVO.md) |  | [optional] 
-**PoeLimit** | Pointer to **float64** |  | [optional] 
-**PoeRemain** | Pointer to **float64** |  | [optional] 
-**PoeRemainPercent** | Pointer to **float64** |  | [optional] 
-**PoeSettings** | Pointer to [**[]OsgPortPoeVO**](OsgPortPoeVO.md) |  | [optional] 
-**PortConfigs** | Pointer to [**[]OsgPortConfigVO**](OsgPortConfigVO.md) |  | [optional] 
-**PortGeneralConfigs** | Pointer to [**[]OsgPortGeneralConfigVO**](OsgPortGeneralConfigVO.md) |  | [optional] 
-**PortNum** | Pointer to **int32** |  | [optional] 
-**PortStats** | Pointer to [**[]OsgPortStatVO**](OsgPortStatVO.md) |  | [optional] 
-**PublicIp** | Pointer to **string** |  | [optional] 
-**QosSetting2g** | Pointer to [**ApQosVO**](ApQosVO.md) |  | [optional] 
-**QosSetting5g** | Pointer to [**ApQosVO**](ApQosVO.md) |  | [optional] 
-**QosSetting5g2** | Pointer to [**ApQosVO**](ApQosVO.md) |  | [optional] 
-**QosSetting6g** | Pointer to [**ApQosVO**](ApQosVO.md) |  | [optional] 
-**RadioSetting2g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting5g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting5g2** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting6g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioTraffic2g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic5g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic5g2** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic6g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadiosResource** | Pointer to **int32** |  | [optional] 
+**OsgCap** | Pointer to [**SiteSettingCapVO**](SiteSettingCapVO.md) | Device site-setting capabilities. | [optional] 
+**OsgExist** | Pointer to [**ExistSiteSettingVO**](ExistSiteSettingVO.md) | Device site-setting visibility information. | [optional] 
+**OutOfSync** | Pointer to **int32** | Whether the device is out of sync. 1: out of sync | [optional] 
+**PinSetting** | Pointer to [**OsgLtePinSettingVO**](OsgLtePinSettingVO.md) | LTE PIN setting. | [optional] 
+**PoeLimit** | Pointer to **float64** | PoE power limit in W. | [optional] 
+**PoeRemain** | Pointer to **float64** | Remaining PoE power in W. | [optional] 
+**PoeRemainPercent** | Pointer to **float64** | Remaining PoE power percentage. | [optional] 
+**PoeSettings** | Pointer to [**[]OsgPortPoeVO**](OsgPortPoeVO.md) | Port PoE settings. | [optional] 
+**PortConfigs** | Pointer to [**[]OsgPortConfigVO**](OsgPortConfigVO.md) | Port-specific configurations. | [optional] 
+**PortGeneralConfigs** | Pointer to [**[]OsgPortGeneralConfigVO**](OsgPortGeneralConfigVO.md) | General port configurations. | [optional] 
+**PortNum** | Pointer to **int32** | Number of device ports. | [optional] 
+**PortStats** | Pointer to [**[]OsgPortStatVO**](OsgPortStatVO.md) | Port statistics. | [optional] 
+**PublicIp** | Pointer to **string** | Device public IP address. | [optional] 
+**QosSetting2g** | Pointer to [**ApQosVO**](ApQosVO.md) | 2.4 GHz QoS settings. | [optional] 
+**QosSetting5g** | Pointer to [**ApQosVO**](ApQosVO.md) | 5 GHz QoS settings. | [optional] 
+**QosSetting5g2** | Pointer to [**ApQosVO**](ApQosVO.md) | Second 5 GHz QoS settings. | [optional] 
+**QosSetting6g** | Pointer to [**ApQosVO**](ApQosVO.md) | 6 GHz QoS settings. | [optional] 
+**RadioSetting2g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | 2.4 GHz radio settings. | [optional] 
+**RadioSetting5g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | 5 GHz radio settings. | [optional] 
+**RadioSetting5g2** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Second 5 GHz radio settings. | [optional] 
+**RadioSetting6g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | 6 GHz radio settings. | [optional] 
+**RadioTraffic2g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | 2.4 GHz radio traffic. | [optional] 
+**RadioTraffic5g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | 5 GHz radio traffic. | [optional] 
+**RadioTraffic5g2** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | Second 5 GHz radio traffic. | [optional] 
+**RadioTraffic6g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | 6 GHz radio traffic. | [optional] 
+**RadiosResource** | Pointer to **int32** | Radio configuration source. | [optional] 
 **Remember** | Pointer to **bool** | Whether to remember the device(deprecated) | [optional] 
 **RememberDevice** | Pointer to **int32** | Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site | [optional] 
-**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) |  | [optional] 
+**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) | Details of Replace Device. | [optional] 
 **Resource** | Pointer to **int32** | Data source.Resource should be a value as follows: 0:new created;1:from template;2:override | [optional] 
-**Rps** | Pointer to [**[]OsgRpsStatusVO**](OsgRpsStatusVO.md) |  | [optional] 
-**RssiSetting2g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) |  | [optional] 
-**RssiSetting5g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) |  | [optional] 
-**RssiSetting5g2** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) |  | [optional] 
-**RssiSetting6g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) |  | [optional] 
-**RxRate** | Pointer to **int64** |  | [optional] 
-**ServicesResource** | Pointer to **int32** |  | [optional] 
+**Rps** | Pointer to [**[]OsgRpsStatusVO**](OsgRpsStatusVO.md) | Redundant power supply statuses. | [optional] 
+**RssiSetting2g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) | 2.4 GHz RSSI threshold settings. | [optional] 
+**RssiSetting5g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) | 5 GHz RSSI threshold settings. | [optional] 
+**RssiSetting5g2** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) | Second 5 GHz RSSI threshold settings. | [optional] 
+**RssiSetting6g** | Pointer to [**ApRssiThresholdVO**](ApRssiThresholdVO.md) | 6 GHz RSSI threshold settings. | [optional] 
+**RxRate** | Pointer to **int64** | Real-time downstream rate in bps. | [optional] 
+**ServicesResource** | Pointer to **int32** | Services configuration source. | [optional] 
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
+**Site** | Pointer to **string** | Site of the device | [optional] 
 **SiteName** | Pointer to **string** | Site name of the device | [optional] 
 **SiteTemplateId** | Pointer to **string** | Template ID bound to the site | [optional] 
 **SiteTemplateName** | Pointer to **string** | Template name bound to the site | [optional] 
 **Sn** | Pointer to **string** | SN code of device | [optional] 
-**SnmpSeting** | Pointer to [**OsgSnmpVO**](OsgSnmpVO.md) |  | [optional] 
+**SnmpSeting** | Pointer to [**OsgSnmpVO**](OsgSnmpVO.md) | SNMP setting. | [optional] 
 **SpecialModel** | Pointer to **string** | Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8 | [optional] 
-**Speeds** | Pointer to **[]int32** |  | [optional] 
-**SshSetting** | Pointer to [**SshSettingVO**](SshSettingVO.md) |  | [optional] 
-**SsidOverrides** | Pointer to [**[]SsidOverrideVO**](SsidOverrideVO.md) |  | [optional] 
-**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
+**Speeds** | Pointer to **[]int32** | Supported port speeds. | [optional] 
+**SshSetting** | Pointer to [**SshSettingVO**](SshSettingVO.md) | SSH setting. | [optional] 
+**SsidOverrides** | Pointer to [**[]SsidOverrideVO**](SsidOverrideVO.md) | SSID override settings. | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
 **SupportAnomaly** | Pointer to **bool** | Whether the device firmware support intelligent anomaly detection | [optional] 
-**SupportBandScan** | Pointer to **bool** |  | [optional] 
-**SupportBandWidthCtrl** | Pointer to **bool** |  | [optional] 
-**SupportBatchEdit** | Pointer to **bool** |  | [optional] 
-**SupportChannelUtilizationStatus** | Pointer to **bool** |  | [optional] 
-**SupportDroppedPacketsStatus** | Pointer to **bool** |  | [optional] 
-**SupportDsl** | Pointer to **bool** |  | [optional] 
-**SupportDualSim** | Pointer to **int32** |  | [optional] 
-**SupportFlowControl** | Pointer to **bool** |  | [optional] 
-**SupportHwOffload** | Pointer to **bool** |  | [optional] 
-**SupportIpMacBinding** | Pointer to **bool** |  | [optional] 
-**SupportIppt** | Pointer to **bool** |  | [optional] 
-**SupportJumbo** | Pointer to **bool** |  | [optional] 
-**SupportLanClientStats** | Pointer to **bool** |  | [optional] 
+**SupportBandScan** | Pointer to **bool** | Whether band scan is supported. | [optional] 
+**SupportBandWidthCtrl** | Pointer to **bool** | Whether bandwidth control is supported. | [optional] 
+**SupportBatchEdit** | Pointer to **bool** | Whether batch editing is supported. | [optional] 
+**SupportChannelUtilizationStatus** | Pointer to **bool** | Whether channel utilization status is supported. | [optional] 
+**SupportDroppedPacketsStatus** | Pointer to **bool** | Whether dropped packet status is supported. | [optional] 
+**SupportDsl** | Pointer to **bool** | Whether DSL is supported. | [optional] 
+**SupportDualSim** | Pointer to **int32** | Dual-SIM support indicator, 0: not supported, 1: dual-SIM single-standby supported. | [optional] 
+**SupportFlowControl** | Pointer to **bool** | Whether flow control is supported. | [optional] 
+**SupportHwOffload** | Pointer to **bool** | Whether hardware offload configuration is supported. | [optional] 
+**SupportIpMacBinding** | Pointer to **bool** | Whether legacy IP-MAC binding is supported. | [optional] 
+**SupportIppt** | Pointer to **bool** | Whether IP passthrough mode is supported. | [optional] 
+**SupportJumbo** | Pointer to **bool** | Whether jumbo frame configuration is supported. | [optional] 
+**SupportLanClientStats** | Pointer to **bool** | Whether LAN client statistics are supported. | [optional] 
 **SupportLocatePort** | Pointer to **bool** | Whether the device supports locating port | [optional] 
-**SupportLoopbackControl** | Pointer to **bool** |  | [optional] 
-**SupportLte** | Pointer to **bool** |  | [optional] 
-**SupportMirror** | Pointer to **bool** |  | [optional] 
-**SupportNetworkSearch** | Pointer to **bool** |  | [optional] 
-**SupportNewIpMacBinding** | Pointer to **bool** |  | [optional] 
-**SupportPoe** | Pointer to **bool** |  | [optional] 
-**SupportPortControl** | Pointer to **bool** |  | [optional] 
-**SupportPortForwardingStatus** | Pointer to **bool** |  | [optional] 
-**SupportPortIsolation** | Pointer to **bool** |  | [optional] 
-**SupportPvid** | Pointer to **bool** |  | [optional] 
-**SupportRFScan** | Pointer to **bool** |  | [optional] 
-**SupportRetriedPacketsStatus** | Pointer to **bool** |  | [optional] 
-**SupportSessionLimitStatus** | Pointer to **bool** |  | [optional] 
-**SupportSnmp** | Pointer to **bool** |  | [optional] 
-**SupportSpeedDuplex** | Pointer to **bool** |  | [optional] 
-**SupportStormCtrlAction** | Pointer to **bool** |  | [optional] 
-**SupportVirtualWan** | Pointer to **bool** |  | [optional] 
-**SupportWanSetPvid** | Pointer to **bool** |  | [optional] 
-**TagIds** | Pointer to **[]string** |  | [optional] 
-**Temp** | Pointer to **int32** |  | [optional] 
+**SupportLoopbackControl** | Pointer to **bool** | Whether loopback control is supported. | [optional] 
+**SupportLte** | Pointer to **bool** | Whether LTE is supported. | [optional] 
+**SupportMirror** | Pointer to **bool** | Whether port mirroring is supported. | [optional] 
+**SupportModifyName** | Pointer to **bool** | Whether the device name can be modified. | [optional] 
+**SupportNetworkSearch** | Pointer to **bool** | Whether network search is supported. | [optional] 
+**SupportNewIpMacBinding** | Pointer to **bool** | Whether new IP-MAC binding is supported. | [optional] 
+**SupportPoe** | Pointer to **bool** | Whether port PoE configuration is supported. | [optional] 
+**SupportPortControl** | Pointer to **bool** | Whether port control is supported. | [optional] 
+**SupportPortForwardingStatus** | Pointer to **bool** | Whether port forwarding status is supported. | [optional] 
+**SupportPortIsolation** | Pointer to **bool** | Whether port isolation is supported. | [optional] 
+**SupportPortReEnable** | Pointer to **bool** | Whether port re-enable is supported. | [optional] 
+**SupportPvid** | Pointer to **bool** | Whether PVID configuration is supported. | [optional] 
+**SupportRFScan** | Pointer to **bool** | Whether RF scan is supported. | [optional] 
+**SupportRateLimit** | Pointer to **bool** | Whether rate limiting is supported. | [optional] 
+**SupportRetriedPacketsStatus** | Pointer to **bool** | Whether retried packet status is supported. | [optional] 
+**SupportSessionLimitStatus** | Pointer to **bool** | Whether session limit status is supported. | [optional] 
+**SupportSnmp** | Pointer to **bool** | Whether SNMP is supported. | [optional] 
+**SupportSpeedDuplex** | Pointer to **bool** | Whether port speed and duplex configuration is supported. | [optional] 
+**SupportStormCtrl** | Pointer to **bool** | Whether storm control is supported. | [optional] 
+**SupportStormCtrlAction** | Pointer to **bool** | Whether storm control action configuration is supported. | [optional] 
+**SupportVirtualWan** | Pointer to **bool** | Whether virtual WAN is supported. | [optional] 
+**SupportWanSetPvid** | Pointer to **bool** | Whether WAN port PVID configuration is supported. | [optional] 
+**SupportWifiInterference** | Pointer to **bool** | Whether Wi-Fi interference detection is supported. | [optional] 
+**TagIds** | Pointer to **[]string** | Bound tag identifiers. | [optional] 
+**Temp** | Pointer to **int32** | Device temperature. | [optional] 
 **TemplateId** | Pointer to **string** | ID of the template bound to the device | [optional] 
 **TemplateName** | Pointer to **string** | Name of the template bound to the device | [optional] 
-**TemplateSettings** | Pointer to **[]int32** |  | [optional] 
-**TxRate** | Pointer to **int64** |  | [optional] 
+**TemplateSettings** | Pointer to **[]int32** | Configuration items selected by the device template. | [optional] 
+**TxRate** | Pointer to **int64** | Real-time upstream rate in bps. | [optional] 
 **Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
-**UnsupportedPorts** | Pointer to **[]int32** |  | [optional] 
-**Upload** | Pointer to **int64** |  | [optional] 
-**Uptime** | Pointer to **string** |  | [optional] 
-**UptimeLong** | Pointer to **int64** |  | [optional] 
-**UserNum** | Pointer to **int32** |  | [optional] 
+**UnsupportedPorts** | Pointer to **[]int32** | Unsupported port numbers. | [optional] 
+**Upload** | Pointer to **int64** | Total real-time upstream traffic in bytes. | [optional] 
+**Uptime** | Pointer to **string** | Device uptime. | [optional] 
+**UptimeLong** | Pointer to **int64** | Device uptime. | [optional] 
+**UserNum** | Pointer to **int32** | Number of users. | [optional] 
 **Version** | Pointer to **string** | Simplified version of firmware,for example:2.5.0 | [optional] 
-**VirtualWanStats** | Pointer to [**[]OsgVirtualWanStatVO**](OsgVirtualWanStatVO.md) |  | [optional] 
-**WirelessAdvancedResource** | Pointer to **int32** |  | [optional] 
-**WirelessHealth** | Pointer to **bool** |  | [optional] 
-**WirelessRouter** | Pointer to **bool** |  | [optional] 
-**WlanId** | Pointer to **string** |  | [optional] 
-**WlansResource** | Pointer to **int32** |  | [optional] 
-**Wp2g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp5g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp5g2** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp6g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
+**VirtualWanStats** | Pointer to [**[]OsgVirtualWanStatVO**](OsgVirtualWanStatVO.md) | Virtual WAN statistics. | [optional] 
+**WirelessAdvancedResource** | Pointer to **int32** | Wireless router advanced configuration source. | [optional] 
+**WirelessHealth** | Pointer to **bool** | Whether wireless health information is supported. | [optional] 
+**WirelessRouter** | Pointer to **bool** | Whether the device is a wireless router. | [optional] 
+**WlanId** | Pointer to **string** | WLAN identifier. | [optional] 
+**WlansResource** | Pointer to **int32** | WLAN configuration source | [optional] 
+**Wp2g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Wireless parameters for 2.4 GHz. | [optional] 
+**Wp5g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Wireless parameters for 5 GHz. | [optional] 
+**Wp5g2** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Wireless parameters for secondary 5 GHz. | [optional] 
+**Wp6g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Wireless parameters for 6 GHz. | [optional] 
 
 ## Methods
 
@@ -205,31 +218,6 @@ will change when the set of required properties is changed
 NewOsgDetailVOWithDefaults instantiates a new OsgDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OsgDetailVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OsgDetailVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OsgDetailVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OsgDetailVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetActive
 
@@ -306,6 +294,31 @@ SetAddedInAdvanced sets AddedInAdvanced field to given value.
 
 HasAddedInAdvanced returns a boolean if a field has been set.
 
+### GetAdoptFailType
+
+`func (o *OsgDetailVO) GetAdoptFailType() int32`
+
+GetAdoptFailType returns the AdoptFailType field if non-nil, zero value otherwise.
+
+### GetAdoptFailTypeOk
+
+`func (o *OsgDetailVO) GetAdoptFailTypeOk() (*int32, bool)`
+
+GetAdoptFailTypeOk returns a tuple with the AdoptFailType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdoptFailType
+
+`func (o *OsgDetailVO) SetAdoptFailType(v int32)`
+
+SetAdoptFailType sets AdoptFailType field to given value.
+
+### HasAdoptFailType
+
+`func (o *OsgDetailVO) HasAdoptFailType() bool`
+
+HasAdoptFailType returns a boolean if a field has been set.
+
 ### GetAdvancedResource
 
 `func (o *OsgDetailVO) GetAdvancedResource() int32`
@@ -330,6 +343,56 @@ SetAdvancedResource sets AdvancedResource field to given value.
 `func (o *OsgDetailVO) HasAdvancedResource() bool`
 
 HasAdvancedResource returns a boolean if a field has been set.
+
+### GetBlock
+
+`func (o *OsgDetailVO) GetBlock() string`
+
+GetBlock returns the Block field if non-nil, zero value otherwise.
+
+### GetBlockOk
+
+`func (o *OsgDetailVO) GetBlockOk() (*string, bool)`
+
+GetBlockOk returns a tuple with the Block field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBlock
+
+`func (o *OsgDetailVO) SetBlock(v string)`
+
+SetBlock sets Block field to given value.
+
+### HasBlock
+
+`func (o *OsgDetailVO) HasBlock() bool`
+
+HasBlock returns a boolean if a field has been set.
+
+### GetBluetoothEnable
+
+`func (o *OsgDetailVO) GetBluetoothEnable() bool`
+
+GetBluetoothEnable returns the BluetoothEnable field if non-nil, zero value otherwise.
+
+### GetBluetoothEnableOk
+
+`func (o *OsgDetailVO) GetBluetoothEnableOk() (*bool, bool)`
+
+GetBluetoothEnableOk returns a tuple with the BluetoothEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBluetoothEnable
+
+`func (o *OsgDetailVO) SetBluetoothEnable(v bool)`
+
+SetBluetoothEnable sets BluetoothEnable field to given value.
+
+### HasBluetoothEnable
+
+`func (o *OsgDetailVO) HasBluetoothEnable() bool`
+
+HasBluetoothEnable returns a boolean if a field has been set.
 
 ### GetBoundDeviceTemplate
 
@@ -1031,6 +1094,31 @@ SetEs sets Es field to given value.
 
 HasEs returns a boolean if a field has been set.
 
+### GetFactory
+
+`func (o *OsgDetailVO) GetFactory() bool`
+
+GetFactory returns the Factory field if non-nil, zero value otherwise.
+
+### GetFactoryOk
+
+`func (o *OsgDetailVO) GetFactoryOk() (*bool, bool)`
+
+GetFactoryOk returns a tuple with the Factory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactory
+
+`func (o *OsgDetailVO) SetFactory(v bool)`
+
+SetFactory sets Factory field to given value.
+
+### HasFactory
+
+`func (o *OsgDetailVO) HasFactory() bool`
+
+HasFactory returns a boolean if a field has been set.
+
 ### GetFan
 
 `func (o *OsgDetailVO) GetFan() []OsgFanStatusVO`
@@ -1731,6 +1819,31 @@ SetLldpSetting sets LldpSetting field to given value.
 
 HasLldpSetting returns a boolean if a field has been set.
 
+### GetLocateEnable
+
+`func (o *OsgDetailVO) GetLocateEnable() bool`
+
+GetLocateEnable returns the LocateEnable field if non-nil, zero value otherwise.
+
+### GetLocateEnableOk
+
+`func (o *OsgDetailVO) GetLocateEnableOk() (*bool, bool)`
+
+GetLocateEnableOk returns a tuple with the LocateEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocateEnable
+
+`func (o *OsgDetailVO) SetLocateEnable(v bool)`
+
+SetLocateEnable sets LocateEnable field to given value.
+
+### HasLocateEnable
+
+`func (o *OsgDetailVO) HasLocateEnable() bool`
+
+HasLocateEnable returns a boolean if a field has been set.
+
 ### GetLocation
 
 `func (o *OsgDetailVO) GetLocation() DeviceLocationDetailVO`
@@ -1755,6 +1868,56 @@ SetLocation sets Location field to given value.
 `func (o *OsgDetailVO) HasLocation() bool`
 
 HasLocation returns a boolean if a field has been set.
+
+### GetLoop
+
+`func (o *OsgDetailVO) GetLoop() string`
+
+GetLoop returns the Loop field if non-nil, zero value otherwise.
+
+### GetLoopOk
+
+`func (o *OsgDetailVO) GetLoopOk() (*string, bool)`
+
+GetLoopOk returns a tuple with the Loop field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoop
+
+`func (o *OsgDetailVO) SetLoop(v string)`
+
+SetLoop sets Loop field to given value.
+
+### HasLoop
+
+`func (o *OsgDetailVO) HasLoop() bool`
+
+HasLoop returns a boolean if a field has been set.
+
+### GetLoopbackNum
+
+`func (o *OsgDetailVO) GetLoopbackNum() int32`
+
+GetLoopbackNum returns the LoopbackNum field if non-nil, zero value otherwise.
+
+### GetLoopbackNumOk
+
+`func (o *OsgDetailVO) GetLoopbackNumOk() (*int32, bool)`
+
+GetLoopbackNumOk returns a tuple with the LoopbackNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoopbackNum
+
+`func (o *OsgDetailVO) SetLoopbackNum(v int32)`
+
+SetLoopbackNum sets LoopbackNum field to given value.
+
+### HasLoopbackNum
+
+`func (o *OsgDetailVO) HasLoopbackNum() bool`
+
+HasLoopbackNum returns a boolean if a field has been set.
 
 ### GetMac
 
@@ -2205,6 +2368,31 @@ SetOsgExist sets OsgExist field to given value.
 `func (o *OsgDetailVO) HasOsgExist() bool`
 
 HasOsgExist returns a boolean if a field has been set.
+
+### GetOutOfSync
+
+`func (o *OsgDetailVO) GetOutOfSync() int32`
+
+GetOutOfSync returns the OutOfSync field if non-nil, zero value otherwise.
+
+### GetOutOfSyncOk
+
+`func (o *OsgDetailVO) GetOutOfSyncOk() (*int32, bool)`
+
+GetOutOfSyncOk returns a tuple with the OutOfSync field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutOfSync
+
+`func (o *OsgDetailVO) SetOutOfSync(v int32)`
+
+SetOutOfSync sets OutOfSync field to given value.
+
+### HasOutOfSync
+
+`func (o *OsgDetailVO) HasOutOfSync() bool`
+
+HasOutOfSync returns a boolean if a field has been set.
 
 ### GetPinSetting
 
@@ -3081,6 +3269,31 @@ SetShowModel sets ShowModel field to given value.
 
 HasShowModel returns a boolean if a field has been set.
 
+### GetSite
+
+`func (o *OsgDetailVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OsgDetailVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OsgDetailVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OsgDetailVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
+
 ### GetSiteName
 
 `func (o *OsgDetailVO) GetSiteName() string`
@@ -3806,6 +4019,31 @@ SetSupportMirror sets SupportMirror field to given value.
 
 HasSupportMirror returns a boolean if a field has been set.
 
+### GetSupportModifyName
+
+`func (o *OsgDetailVO) GetSupportModifyName() bool`
+
+GetSupportModifyName returns the SupportModifyName field if non-nil, zero value otherwise.
+
+### GetSupportModifyNameOk
+
+`func (o *OsgDetailVO) GetSupportModifyNameOk() (*bool, bool)`
+
+GetSupportModifyNameOk returns a tuple with the SupportModifyName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportModifyName
+
+`func (o *OsgDetailVO) SetSupportModifyName(v bool)`
+
+SetSupportModifyName sets SupportModifyName field to given value.
+
+### HasSupportModifyName
+
+`func (o *OsgDetailVO) HasSupportModifyName() bool`
+
+HasSupportModifyName returns a boolean if a field has been set.
+
 ### GetSupportNetworkSearch
 
 `func (o *OsgDetailVO) GetSupportNetworkSearch() bool`
@@ -3956,6 +4194,31 @@ SetSupportPortIsolation sets SupportPortIsolation field to given value.
 
 HasSupportPortIsolation returns a boolean if a field has been set.
 
+### GetSupportPortReEnable
+
+`func (o *OsgDetailVO) GetSupportPortReEnable() bool`
+
+GetSupportPortReEnable returns the SupportPortReEnable field if non-nil, zero value otherwise.
+
+### GetSupportPortReEnableOk
+
+`func (o *OsgDetailVO) GetSupportPortReEnableOk() (*bool, bool)`
+
+GetSupportPortReEnableOk returns a tuple with the SupportPortReEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportPortReEnable
+
+`func (o *OsgDetailVO) SetSupportPortReEnable(v bool)`
+
+SetSupportPortReEnable sets SupportPortReEnable field to given value.
+
+### HasSupportPortReEnable
+
+`func (o *OsgDetailVO) HasSupportPortReEnable() bool`
+
+HasSupportPortReEnable returns a boolean if a field has been set.
+
 ### GetSupportPvid
 
 `func (o *OsgDetailVO) GetSupportPvid() bool`
@@ -4005,6 +4268,31 @@ SetSupportRFScan sets SupportRFScan field to given value.
 `func (o *OsgDetailVO) HasSupportRFScan() bool`
 
 HasSupportRFScan returns a boolean if a field has been set.
+
+### GetSupportRateLimit
+
+`func (o *OsgDetailVO) GetSupportRateLimit() bool`
+
+GetSupportRateLimit returns the SupportRateLimit field if non-nil, zero value otherwise.
+
+### GetSupportRateLimitOk
+
+`func (o *OsgDetailVO) GetSupportRateLimitOk() (*bool, bool)`
+
+GetSupportRateLimitOk returns a tuple with the SupportRateLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportRateLimit
+
+`func (o *OsgDetailVO) SetSupportRateLimit(v bool)`
+
+SetSupportRateLimit sets SupportRateLimit field to given value.
+
+### HasSupportRateLimit
+
+`func (o *OsgDetailVO) HasSupportRateLimit() bool`
+
+HasSupportRateLimit returns a boolean if a field has been set.
 
 ### GetSupportRetriedPacketsStatus
 
@@ -4106,6 +4394,31 @@ SetSupportSpeedDuplex sets SupportSpeedDuplex field to given value.
 
 HasSupportSpeedDuplex returns a boolean if a field has been set.
 
+### GetSupportStormCtrl
+
+`func (o *OsgDetailVO) GetSupportStormCtrl() bool`
+
+GetSupportStormCtrl returns the SupportStormCtrl field if non-nil, zero value otherwise.
+
+### GetSupportStormCtrlOk
+
+`func (o *OsgDetailVO) GetSupportStormCtrlOk() (*bool, bool)`
+
+GetSupportStormCtrlOk returns a tuple with the SupportStormCtrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportStormCtrl
+
+`func (o *OsgDetailVO) SetSupportStormCtrl(v bool)`
+
+SetSupportStormCtrl sets SupportStormCtrl field to given value.
+
+### HasSupportStormCtrl
+
+`func (o *OsgDetailVO) HasSupportStormCtrl() bool`
+
+HasSupportStormCtrl returns a boolean if a field has been set.
+
 ### GetSupportStormCtrlAction
 
 `func (o *OsgDetailVO) GetSupportStormCtrlAction() bool`
@@ -4180,6 +4493,31 @@ SetSupportWanSetPvid sets SupportWanSetPvid field to given value.
 `func (o *OsgDetailVO) HasSupportWanSetPvid() bool`
 
 HasSupportWanSetPvid returns a boolean if a field has been set.
+
+### GetSupportWifiInterference
+
+`func (o *OsgDetailVO) GetSupportWifiInterference() bool`
+
+GetSupportWifiInterference returns the SupportWifiInterference field if non-nil, zero value otherwise.
+
+### GetSupportWifiInterferenceOk
+
+`func (o *OsgDetailVO) GetSupportWifiInterferenceOk() (*bool, bool)`
+
+GetSupportWifiInterferenceOk returns a tuple with the SupportWifiInterference field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportWifiInterference
+
+`func (o *OsgDetailVO) SetSupportWifiInterference(v bool)`
+
+SetSupportWifiInterference sets SupportWifiInterference field to given value.
+
+### HasSupportWifiInterference
+
+`func (o *OsgDetailVO) HasSupportWifiInterference() bool`
+
+HasSupportWifiInterference returns a boolean if a field has been set.
 
 ### GetTagIds
 

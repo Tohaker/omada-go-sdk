@@ -19,19 +19,33 @@ var _ MappedNullable = &VpnCertificateVO{}
 
 // VpnCertificateVO struct for VpnCertificateVO
 type VpnCertificateVO struct {
+	// Allowed server addresses parsed from the WireGuard configuration.
 	AllowedServerAddress []string `json:"allowedServerAddress,omitempty"`
+	// Primary DNS server parsed from the WireGuard configuration.
 	Dns1 *string `json:"dns1,omitempty"`
+	// Secondary DNS server parsed from the WireGuard configuration.
 	Dns2 *string `json:"dns2,omitempty"`
+	// Original VPN certificate file name.
 	FileName *string `json:"fileName,omitempty"`
+	// ID of the VPN certificate.
 	Id *string `json:"id,omitempty"`
+	// WireGuard persistent keepalive interval. Range: 0-65535 seconds.
 	KeepAlive *int32 `json:"keepAlive,omitempty"`
+	// Tunnel IP address parsed from the WireGuard configuration.
 	LocalIp *string `json:"localIp,omitempty"`
+	// OpenVPN authentication mode. 0: certificate only; 1: certificate and user.
 	OpenVpnMode *int32 `json:"openVpnMode,omitempty"`
+	// Pre-shared key parsed from the WireGuard configuration.
 	PreSharedKey *string `json:"preSharedKey,omitempty"`
+	// Private key parsed from the WireGuard configuration.
 	PrivateKey *string `json:"privateKey,omitempty"`
+	// Public key derived from the WireGuard private key.
 	PublicKey *string `json:"publicKey,omitempty"`
+	// Remote IP address parsed from the OpenVPN certificate or WireGuard configuration.
 	RemoteIp *string `json:"remoteIp,omitempty"`
+	// Server public key parsed from the WireGuard configuration.
 	ServerPublicKey *string `json:"serverPublicKey,omitempty"`
+	// Remote service port parsed from the OpenVPN certificate or WireGuard configuration.
 	ServicePort *int32 `json:"servicePort,omitempty"`
 }
 

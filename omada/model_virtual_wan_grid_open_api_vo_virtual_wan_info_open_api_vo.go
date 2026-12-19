@@ -23,6 +23,7 @@ type VirtualWanGridOpenApiVOVirtualWanInfoOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VirtualWanInfoOpenApiVO `json:"data,omitempty"`
 	// Whether the virtual WAN reaches number limit.
 	NumReachLimit *bool `json:"numReachLimit,omitempty"`

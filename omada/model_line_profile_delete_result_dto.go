@@ -17,7 +17,7 @@ import (
 // checks if the LineProfileDeleteResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LineProfileDeleteResultDTO{}
 
-// LineProfileDeleteResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// LineProfileDeleteResultDTO struct for LineProfileDeleteResultDTO
 type LineProfileDeleteResultDTO struct {
 	// A list of Line Profile IDs that failed to delete because they are in use.
 	ProfilesInUse []int32 `json:"profilesInUse,omitempty"`

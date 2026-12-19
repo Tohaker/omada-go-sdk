@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) |  | [optional] 
+**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) | Advanced setting list of the VPN, only for IPSec type. | [optional] 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN. | [optional] 
-**FailoverSetting** | Pointer to [**IPsecFailoverSettingOpenApiVO**](IPsecFailoverSettingOpenApiVO.md) |  | [optional] 
+**FailoverSetting** | Pointer to [**IPsecFailoverSettingOpenApiVO**](IPsecFailoverSettingOpenApiVO.md) | Setting of the IPSec failover. | [optional] 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
 **Mtu** | Pointer to **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. | [optional] 

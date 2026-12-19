@@ -23,8 +23,9 @@ type ModelLatestFwInfo struct {
 	Id *string `json:"id,omitempty"`
 	// Latest version
 	LatestVersion *string `json:"latestVersion,omitempty"`
+	// Model type information
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
-	// Latest version release time, timestamp ms
+	// Latest version release time, timestamp ms. Unit: millisecond.
 	ReleaseTime *int64 `json:"releaseTime,omitempty"`
 }
 

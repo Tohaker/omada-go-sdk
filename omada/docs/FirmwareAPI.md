@@ -1,12 +1,12 @@
 # FirmwareAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CheckUploadUpgradeFirmwareLimit**](FirmwareAPI.md#checkuploadupgradefirmwarelimit) | **Post** /openapi/v1/{omadacId}/upgrade/firmware-size/{firmwareSize} | Check the limit of the firmware pool
 [**CreateAutoCheckUpgrade**](FirmwareAPI.md#createautocheckupgrade) | **Post** /openapi/v1/{omadacId}/upgrade/autoCheck | Create autocheck upgrade plan
-[**CreateFailedDeviceModelPlan**](FirmwareAPI.md#createfaileddevicemodelplan) | **Post** /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan | Create Upgrade Plan for Failed Device
+[**CreateFailedDeviceModelPlan**](FirmwareAPI.md#createfaileddevicemodelplan) | **Post** /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-plan | Create upgrade plan for failed device
 [**CreateFirmwareUpgradePlan**](FirmwareAPI.md#createfirmwareupgradeplan) | **Post** /openapi/v1/{omadacId}/firmwares/{firmwareId}/upgrade/plan | Create firmware upgrade plan based on manually uploaded firmware
 [**CreateRollback**](FirmwareAPI.md#createrollback) | **Post** /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/rollback | Create rollback plan
 [**CreateUpgradePlan**](FirmwareAPI.md#createupgradeplan) | **Post** /openapi/v1/{omadacId}/upgrade/overview/plans | Create firmware upgrade plan
@@ -16,25 +16,25 @@ Method | HTTP request | Description
 [**EditAutoCheckUpgrade**](FirmwareAPI.md#editautocheckupgrade) | **Patch** /openapi/v1/{omadacId}/autoCheck/{autoCheckId}/upgrade | Edit autoCheck upgrade plan
 [**EditFirmwareUpgrade**](FirmwareAPI.md#editfirmwareupgrade) | **Post** /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId} | Edit the uploaded firmware
 [**EditUpgradePlan**](FirmwareAPI.md#editupgradeplan) | **Patch** /openapi/v1/{omadacId}/plans/{planId}/upgrade/overview | Edit firmware upgrade plan
-[**GetEmailReminderSwitchStatus**](FirmwareAPI.md#getemailreminderswitchstatus) | **Get** /openapi/v1/{omadacId}/upgrade/overview/mail/reminder | Get Email Reminder Switch Status
+[**GetEmailReminderSwitchStatus**](FirmwareAPI.md#getemailreminderswitchstatus) | **Get** /openapi/v1/{omadacId}/upgrade/overview/mail/reminder | Get email Reminder switch status
 [**GetGridAutoCheckUpgrade**](FirmwareAPI.md#getgridautocheckupgrade) | **Get** /openapi/v1/{omadacId}/upgrade/autoCheck | Get autocheck upgrade plan
 [**GetGridFirmwareList**](FirmwareAPI.md#getgridfirmwarelist) | **Get** /openapi/v1/{omadacId}/upgrade/firmwares | Get the uploaded firmware list
 [**GetGridFirmwarePoolList**](FirmwareAPI.md#getgridfirmwarepoollist) | **Get** /openapi/v1/{omadacId}/upgrade/overview/firmwares | Get firmware pool list
 [**GetGridPlanUpgradeModelList**](FirmwareAPI.md#getgridplanupgrademodellist) | **Get** /openapi/v1/{omadacId}/upgrade/plan/models | Get the list of models
-[**GetGridPlanUpgradeSiteList**](FirmwareAPI.md#getgridplanupgradesitelist) | **Post** /openapi/v1/{omadacId}/upgrade/plan/sites | Get the sites of the selected model
+[**GetGridPlanUpgradeSiteList**](FirmwareAPI.md#getgridplanupgradesitelist) | **Post** /openapi/v1/{omadacId}/upgrade/plan/sites | Query the sites of the selected model
 [**GetGridUpgradeLogs**](FirmwareAPI.md#getgridupgradelogs) | **Get** /openapi/v1/{omadacId}/upgrade/overview/logs | Get firmware upgrade logs
 [**GetGridUpgradePlans**](FirmwareAPI.md#getgridupgradeplans) | **Get** /openapi/v1/{omadacId}/upgrade/overview/plans | Get firmware upgrade plans
-[**GetModelBySites**](FirmwareAPI.md#getmodelbysites) | **Post** /openapi/v1/{omadacId}/upgrade/models | Get the model of the specified site
-[**GetModelFirmwareReleaseNotes**](FirmwareAPI.md#getmodelfirmwarereleasenotes) | **Post** /openapi/v1/{omadacId}/upgrade/overview/firmwares/release-note | Get release notes information
-[**GetPlanUpgradeModelInfo**](FirmwareAPI.md#getplanupgrademodelinfo) | **Post** /openapi/v1/{omadacId}/upgrade/plan/firmware | Get the upgradeable information of the selected model
+[**GetModelBySites**](FirmwareAPI.md#getmodelbysites) | **Post** /openapi/v1/{omadacId}/upgrade/models | Query the model of the specified site
+[**GetModelFirmwareReleaseNotes**](FirmwareAPI.md#getmodelfirmwarereleasenotes) | **Post** /openapi/v1/{omadacId}/upgrade/overview/firmwares/release-note | Fetch release notes information
+[**GetPlanUpgradeModelInfo**](FirmwareAPI.md#getplanupgrademodelinfo) | **Post** /openapi/v1/{omadacId}/upgrade/plan/firmware | Query the upgradeable information of the selected model
 [**GetTargetFirmwareAllSites**](FirmwareAPI.md#gettargetfirmwareallsites) | **Get** /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}/target-sites | Get all sites of target firmware
-[**GetTryBetaChannel**](FirmwareAPI.md#gettrybetachannel) | **Get** /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel | Get try-beta Channel Info
+[**GetTryBetaChannel**](FirmwareAPI.md#gettrybetachannel) | **Get** /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel | Get try-beta channel info
 [**GetTryBetaStatus**](FirmwareAPI.md#gettrybetastatus) | **Get** /openapi/v1/{omadacId}/upgrade/overview/try-beta | Get try-beta switch status
 [**GetUpgradeFailedDeviceFirmwareInfo**](FirmwareAPI.md#getupgradefaileddevicefirmwareinfo) | **Get** /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-model-firmware | Get firmware information about the failed device to be upgraded
 [**GetUpgradeFailedDeviceInfos**](FirmwareAPI.md#getupgradefaileddeviceinfos) | **Get** /openapi/v1/{omadacId}/logs/{upgradeLogId}/upgrade/overview/failed-devices | Get the list of devices which upgrade failed
 [**GetcriticalModelNum**](FirmwareAPI.md#getcriticalmodelnum) | **Get** /openapi/v1/{omadacId}/upgrade/overview/critical | Get the number of critical models
-[**ModifyEmailReminderSwitchStatus**](FirmwareAPI.md#modifyemailreminderswitchstatus) | **Patch** /openapi/v1/{omadacId}/upgrade/overview/mail/reminder | Modify Email Reminder Switch Status
-[**ModifyTryBetaChannel**](FirmwareAPI.md#modifytrybetachannel) | **Patch** /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel | Modify try-beta Channel Info
+[**ModifyEmailReminderSwitchStatus**](FirmwareAPI.md#modifyemailreminderswitchstatus) | **Patch** /openapi/v1/{omadacId}/upgrade/overview/mail/reminder | Modify email Reminder switch status
+[**ModifyTryBetaChannel**](FirmwareAPI.md#modifytrybetachannel) | **Patch** /openapi/v1/{omadacId}/upgrade/overview/try-beta/channel | Modify try-beta channel info
 [**ModifyTryBetaStatus**](FirmwareAPI.md#modifytrybetastatus) | **Patch** /openapi/v1/{omadacId}/upgrade/overview/try-beta | Modify try-beta switch status
 [**UploadUpgradeFirmware**](FirmwareAPI.md#uploadupgradefirmware) | **Post** /openapi/v1/{omadacId}/files/upgrade/firmware | Upload upgrade firmware
 
@@ -135,7 +135,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	autoCheckUpgradeCreateInfo := *openapiclient.NewAutoCheckUpgradeCreateInfo(int32(123), []openapiclient.ModelTypeInfoOpenApiVO{*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example")}, []string{"SiteIds_example"}) // AutoCheckUpgradeCreateInfo | 
+	autoCheckUpgradeCreateInfo := *openapiclient.NewAutoCheckUpgradeCreateInfo(int32(123), []openapiclient.ModelTypeInfoOpenApiVO{*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example")}, *openapiclient.NewUpgradeBaseScheduleTimeOpenApiVO(int32(123), int32(123), int32(123)), []string{"SiteIds_example"}) // AutoCheckUpgradeCreateInfo | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -189,7 +189,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseCreateFailedDeviceUpgradePlan CreateFailedDeviceModelPlan(ctx, omadacId, upgradeLogId).FailedCreateModelPlanUpgradeInfo(failedCreateModelPlanUpgradeInfo).Execute()
 
-Create Upgrade Plan for Failed Device
+Create upgrade plan for failed device
 
 
 
@@ -724,7 +724,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	autoCheckId := "autoCheckId_example" // string | Auto Check ID
-	autoCheckUpgradeCreateInfo := *openapiclient.NewAutoCheckUpgradeCreateInfo(int32(123), []openapiclient.ModelTypeInfoOpenApiVO{*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example")}, []string{"SiteIds_example"}) // AutoCheckUpgradeCreateInfo | 
+	autoCheckUpgradeCreateInfo := *openapiclient.NewAutoCheckUpgradeCreateInfo(int32(123), []openapiclient.ModelTypeInfoOpenApiVO{*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example")}, *openapiclient.NewUpgradeBaseScheduleTimeOpenApiVO(int32(123), int32(123), int32(123)), []string{"SiteIds_example"}) // AutoCheckUpgradeCreateInfo | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -930,7 +930,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseUpgradeSettingEmailReminder GetEmailReminderSwitchStatus(ctx, omadacId).Execute()
 
-Get Email Reminder Switch Status
+Get email Reminder switch status
 
 
 
@@ -1018,8 +1018,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsAutoCheckTime := "sortsAutoCheckTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field upgrade (optional)
 
@@ -1051,8 +1051,8 @@ Other parameters are passed through a pointer to a apiGetGridAutoCheckUpgradeReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsAutoCheckTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field upgrade | 
 
@@ -1096,8 +1096,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsModelTypeInfo := "sortsModelTypeInfo_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsUploadTime := "sortsUploadTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field upgrade (optional)
@@ -1130,8 +1130,8 @@ Other parameters are passed through a pointer to a apiGetGridFirmwareListRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsModelTypeInfo** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsUploadTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field upgrade | 
@@ -1177,8 +1177,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	channel := int32(56) // int32 | Channel should be a value as follows: 0: stable; 1: Release Candidate(RC); 2: Beta.
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	sortsModelTypeInfo := "sortsModelTypeInfo_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsReleaseTime := "sortsReleaseTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
@@ -1211,8 +1211,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **channel** | **int32** | Channel should be a value as follows: 0: stable; 1: Release Candidate(RC); 2: Beta. | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **sortsModelTypeInfo** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsReleaseTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
@@ -1256,8 +1256,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsModelTypeInfo := "sortsModelTypeInfo_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field upgrade (optional)
 
@@ -1289,8 +1289,8 @@ Other parameters are passed through a pointer to a apiGetGridPlanUpgradeModelLis
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsModelTypeInfo** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field upgrade | 
 
@@ -1316,7 +1316,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseModelUpgradeSiteInfo GetGridPlanUpgradeSiteList(ctx, omadacId).ModelUpgradeSiteReqInfo(modelUpgradeSiteReqInfo).Execute()
 
-Get the sites of the selected model
+Query the sites of the selected model
 
 
 
@@ -1334,7 +1334,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	modelUpgradeSiteReqInfo := *openapiclient.NewModelUpgradeSiteReqInfo(int32(123), int32(123), []openapiclient.ModelBaseInfo{*openapiclient.NewModelBaseInfo(*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example"))}) // ModelUpgradeSiteReqInfo | 
+	modelUpgradeSiteReqInfo := *openapiclient.NewModelUpgradeSiteReqInfo([]openapiclient.ModelBaseInfo{*openapiclient.NewModelBaseInfo(*openapiclient.NewModelTypeInfoOpenApiVO("CompoundModel_example", "ShowModel_example"))}) // ModelUpgradeSiteReqInfo | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1406,8 +1406,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsUpgradeTime := "sortsUpgradeTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsModelTypeInfo := "sortsModelTypeInfo_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
@@ -1439,8 +1439,8 @@ Other parameters are passed through a pointer to a apiGetGridUpgradeLogsRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsUpgradeTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsModelTypeInfo** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
@@ -1484,8 +1484,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsScheduledUpgradeTime := "sortsScheduledUpgradeTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsModelTypeInfo := "sortsModelTypeInfo_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
@@ -1517,8 +1517,8 @@ Other parameters are passed through a pointer to a apiGetGridUpgradePlansRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsScheduledUpgradeTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsModelTypeInfo** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
@@ -1544,7 +1544,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseUpgradeSiteModelInfo GetModelBySites(ctx, omadacId).UpgradeSiteModelReqInfo(upgradeSiteModelReqInfo).Execute()
 
-Get the model of the specified site
+Query the model of the specified site
 
 
 
@@ -1616,7 +1616,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseModelFwOemReleaseNoteInfo GetModelFirmwareReleaseNotes(ctx, omadacId).ModelFwReleaseNoteReqInfo(modelFwReleaseNoteReqInfo).Execute()
 
-Get release notes information
+Fetch release notes information
 
 
 
@@ -1688,7 +1688,7 @@ Name | Type | Description  | Notes
 
 > OperationResponsePlanUpgradeModelInfo GetPlanUpgradeModelInfo(ctx, omadacId).ModelUpgradeInfo(modelUpgradeInfo).Execute()
 
-Get the upgradeable information of the selected model
+Query the upgradeable information of the selected model
 
 
 
@@ -1833,7 +1833,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseUpgradeSettingTryBetaChannel GetTryBetaChannel(ctx, omadacId).Execute()
 
-Get try-beta Channel Info
+Get try-beta channel info
 
 
 
@@ -2065,8 +2065,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	upgradeLogId := "upgradeLogId_example" // string |  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2098,8 +2098,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2193,7 +2193,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyEmailReminderSwitchStatus(ctx, omadacId).UpgradeSettingEmailReminder(upgradeSettingEmailReminder).Execute()
 
-Modify Email Reminder Switch Status
+Modify email Reminder switch status
 
 
 
@@ -2265,7 +2265,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyTryBetaChannel(ctx, omadacId).UpgradeSettingTryBetaChannel(upgradeSettingTryBetaChannel).Execute()
 
-Modify try-beta Channel Info
+Modify try-beta channel info
 
 
 
@@ -2407,7 +2407,7 @@ Name | Type | Description  | Notes
 
 ## UploadUpgradeFirmware
 
-> OperationResponseUploadFirmwareResInfo UploadUpgradeFirmware(ctx, omadacId).Description(description).ShowModel(showModel).CompoundModel(compoundModel).TargetEnable(targetEnable).TargetSites(targetSites).UploadUpgradeFirmwareRequest(uploadUpgradeFirmwareRequest).Execute()
+> OperationResponseUploadFirmwareResInfo UploadUpgradeFirmware(ctx, omadacId).File(file).Description(description).ShowModel(showModel).CompoundModel(compoundModel).TargetEnable(targetEnable).TargetSites(targetSites).Execute()
 
 Upload upgrade firmware
 
@@ -2427,16 +2427,16 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	description := "description_example" // string | Description of upload firmware
-	showModel := "showModel_example" // string | ShowModel of upload firmware, you can also get this field throw: \"Get the model of the specified site\"
-	compoundModel := "compoundModel_example" // string | CompoundModel of upload firmware, you can also get this field throw: \"Get the model of the specified site\"
-	targetEnable := true // bool | Do the sites set up specified firmware, it should be a value as follows: true, false
+	file := os.NewFile(1234, "some_file") // *os.File | Firmware file in multipart/form-data format. The file size must not exceed the controller's configured upload limit.
+	description := "description_example" // string | Description of upload firmware (optional)
+	showModel := "showModel_example" // string | ShowModel of upload firmware, you can also get this field throw: \"Get the model of the specified site\". \"showModel\" and \"compoundModel\" should be both null or both filled, or \"Invalid showModel or compoundModel\" error will be returned. (optional)
+	compoundModel := "compoundModel_example" // string | CompoundModel of upload firmware, you can also get this field throw: \"Get the model of the specified site\". \"showModel\" and \"compoundModel\" should be both null or both filled, or \"Invalid showModel or compoundModel\" error will be returned. (optional)
+	targetEnable := true // bool | Do the sites set up specified firmware. true: target sites use the specified firmware; false(Default): no target sites are specified. (optional)
 	targetSites := "targetSites_example" // string | A string of target site IDs separated by commas, exists when 'targetEnable' is true. (optional)
-	uploadUpgradeFirmwareRequest := *openapiclient.NewUploadUpgradeFirmwareRequest() // UploadUpgradeFirmwareRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.FirmwareAPI.UploadUpgradeFirmware(context.Background(), omadacId).Description(description).ShowModel(showModel).CompoundModel(compoundModel).TargetEnable(targetEnable).TargetSites(targetSites).UploadUpgradeFirmwareRequest(uploadUpgradeFirmwareRequest).Execute()
+	resp, r, err := apiClient.FirmwareAPI.UploadUpgradeFirmware(context.Background(), omadacId).File(file).Description(description).ShowModel(showModel).CompoundModel(compoundModel).TargetEnable(targetEnable).TargetSites(targetSites).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FirmwareAPI.UploadUpgradeFirmware``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2462,12 +2462,12 @@ Other parameters are passed through a pointer to a apiUploadUpgradeFirmwareReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **file** | ***os.File** | Firmware file in multipart/form-data format. The file size must not exceed the controller&#39;s configured upload limit. | 
  **description** | **string** | Description of upload firmware | 
- **showModel** | **string** | ShowModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot; | 
- **compoundModel** | **string** | CompoundModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot; | 
- **targetEnable** | **bool** | Do the sites set up specified firmware, it should be a value as follows: true, false | 
+ **showModel** | **string** | ShowModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. \&quot;showModel\&quot; and \&quot;compoundModel\&quot; should be both null or both filled, or \&quot;Invalid showModel or compoundModel\&quot; error will be returned. | 
+ **compoundModel** | **string** | CompoundModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. \&quot;showModel\&quot; and \&quot;compoundModel\&quot; should be both null or both filled, or \&quot;Invalid showModel or compoundModel\&quot; error will be returned. | 
+ **targetEnable** | **bool** | Do the sites set up specified firmware. true: target sites use the specified firmware; false(Default): no target sites are specified. | 
  **targetSites** | **string** | A string of target site IDs separated by commas, exists when &#39;targetEnable&#39; is true. | 
- **uploadUpgradeFirmwareRequest** | [**UploadUpgradeFirmwareRequest**](UploadUpgradeFirmwareRequest.md) |  | 
 
 ### Return type
 
@@ -2479,7 +2479,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: multipart/form-data
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

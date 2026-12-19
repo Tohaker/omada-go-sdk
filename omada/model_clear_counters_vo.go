@@ -21,6 +21,7 @@ var _ MappedNullable = &ClearCountersVO{}
 
 // ClearCountersVO struct for ClearCountersVO
 type ClearCountersVO struct {
+	// Ports whose counters are to be cleared. Each item contains the port number and the switch MAC.
 	PortList []PortParamVO `json:"portList"`
 }
 

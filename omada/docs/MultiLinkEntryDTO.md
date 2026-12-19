@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Channel** | Pointer to **int32** | MLO Channel | [optional] 
-**Radio** | Pointer to **int32** | MLO Radio | [optional] 
+**Channel** | Pointer to **int32** | MLO channel. | [optional] 
+**Radio** | Pointer to **int32** | MLO radio band. | [optional] 
 
 ## Methods
 

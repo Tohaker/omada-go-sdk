@@ -19,12 +19,16 @@ var _ MappedNullable = &TimeRangeProfileOpenApiVO{}
 
 // TimeRangeProfileOpenApiVO struct for TimeRangeProfileOpenApiVO
 type TimeRangeProfileOpenApiVO struct {
+	// Time range profile custom day mode, this field is required when parameter [dayMode] is 3.
 	CustomDayMode *CustomDayModeOpenApiVO `json:"customDayMode,omitempty"`
 	// Time range profile day mode; It should be a value as follows: 0: Every Day, 1: Weekday, 2: Weekend, 3: Customized
 	DayMode *int32 `json:"dayMode,omitempty"`
+	// Time range profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Time range profile name should contain 1 to 64 characters.
 	Name *string `json:"name,omitempty"`
-	// Time range profile ID
+	// Time range profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ProfileId *string `json:"profileId,omitempty"`
 	// Time range profile schedule time config
 	TimeList []ScheduleTimeOpenApiVO `json:"timeList,omitempty"`
@@ -111,6 +115,38 @@ func (o *TimeRangeProfileOpenApiVO) SetDayMode(v int32) {
 	o.DayMode = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *TimeRangeProfileOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TimeRangeProfileOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *TimeRangeProfileOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *TimeRangeProfileOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *TimeRangeProfileOpenApiVO) GetName() string {
 	if o == nil || IsNil(o.Name) {
@@ -144,6 +180,7 @@ func (o *TimeRangeProfileOpenApiVO) SetName(v string) {
 }
 
 // GetProfileId returns the ProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *TimeRangeProfileOpenApiVO) GetProfileId() string {
 	if o == nil || IsNil(o.ProfileId) {
 		var ret string
@@ -154,6 +191,7 @@ func (o *TimeRangeProfileOpenApiVO) GetProfileId() string {
 
 // GetProfileIdOk returns a tuple with the ProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *TimeRangeProfileOpenApiVO) GetProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.ProfileId) {
 		return nil, false
@@ -171,6 +209,7 @@ func (o *TimeRangeProfileOpenApiVO) HasProfileId() bool {
 }
 
 // SetProfileId gets a reference to the given string and assigns it to the ProfileId field.
+// Deprecated
 func (o *TimeRangeProfileOpenApiVO) SetProfileId(v string) {
 	o.ProfileId = &v
 }
@@ -222,6 +261,9 @@ func (o TimeRangeProfileOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DayMode) {
 		toSerialize["dayMode"] = o.DayMode
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

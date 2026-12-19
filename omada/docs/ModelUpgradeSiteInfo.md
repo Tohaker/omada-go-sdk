@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllSiteIds** | Pointer to **[]string** | All siteIDs in the query result. | [optional] 
 **CurrentPage** | Pointer to **int32** | Start page number. Start from 1. | [optional] 
-**CurrentPageSize** | Pointer to **int32** | Number of entries per page. It should be within the range of 1–100. | [optional] 
+**CurrentSize** | Pointer to **int32** | Number of entries per page. It should be within the range of 1–100. | [optional] 
 **Data** | Pointer to [**[]SiteBasicInfo**](SiteBasicInfo.md) | Site basic information on one page. | [optional] 
 **TotalRows** | Pointer to **int32** | Total rows. | [optional] 
 
@@ -79,30 +79,30 @@ SetCurrentPage sets CurrentPage field to given value.
 
 HasCurrentPage returns a boolean if a field has been set.
 
-### GetCurrentPageSize
+### GetCurrentSize
 
-`func (o *ModelUpgradeSiteInfo) GetCurrentPageSize() int32`
+`func (o *ModelUpgradeSiteInfo) GetCurrentSize() int32`
 
-GetCurrentPageSize returns the CurrentPageSize field if non-nil, zero value otherwise.
+GetCurrentSize returns the CurrentSize field if non-nil, zero value otherwise.
 
-### GetCurrentPageSizeOk
+### GetCurrentSizeOk
 
-`func (o *ModelUpgradeSiteInfo) GetCurrentPageSizeOk() (*int32, bool)`
+`func (o *ModelUpgradeSiteInfo) GetCurrentSizeOk() (*int32, bool)`
 
-GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field if it's non-nil, zero value otherwise
+GetCurrentSizeOk returns a tuple with the CurrentSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCurrentPageSize
+### SetCurrentSize
 
-`func (o *ModelUpgradeSiteInfo) SetCurrentPageSize(v int32)`
+`func (o *ModelUpgradeSiteInfo) SetCurrentSize(v int32)`
 
-SetCurrentPageSize sets CurrentPageSize field to given value.
+SetCurrentSize sets CurrentSize field to given value.
 
-### HasCurrentPageSize
+### HasCurrentSize
 
-`func (o *ModelUpgradeSiteInfo) HasCurrentPageSize() bool`
+`func (o *ModelUpgradeSiteInfo) HasCurrentSize() bool`
 
-HasCurrentPageSize returns a boolean if a field has been set.
+HasCurrentSize returns a boolean if a field has been set.
 
 ### GetData
 

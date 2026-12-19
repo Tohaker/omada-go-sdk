@@ -17,7 +17,7 @@ import (
 // checks if the HealthDistributionVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HealthDistributionVO{}
 
-// HealthDistributionVO Health distribution
+// HealthDistributionVO struct for HealthDistributionVO
 type HealthDistributionVO struct {
 	// Average count
 	Average *int32 `json:"average,omitempty"`

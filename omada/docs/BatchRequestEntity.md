@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Actions** | Pointer to [**[]RequestActionEntity**](RequestActionEntity.md) | List of OpenAPIs that require batch execution. Up to 20 entries are allowed for the action list | [optional] 
-**Interrupt** | Pointer to **bool** | Indicates whether to interrupt execution when encountering an error while executing openAPI, defaults to true | [optional] 
+**Interrupt** | Pointer to **bool** | Indicates whether to interrupt execution when encountering an error while executing OpenAPI, defaults to true | [optional] 
 
 ## Methods
 

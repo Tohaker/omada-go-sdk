@@ -21,7 +21,7 @@ var _ MappedNullable = &ModelFwReleaseNoteReqInfo{}
 
 // ModelFwReleaseNoteReqInfo struct for ModelFwReleaseNoteReqInfo
 type ModelFwReleaseNoteReqInfo struct {
-	// ID, you can also get this field throw: \"Get the firmware pool list\"
+	// ID, you can also get this field throw: \"Get the firmware pool list\". Required.
 	OemId string `json:"oemId"`
 }
 

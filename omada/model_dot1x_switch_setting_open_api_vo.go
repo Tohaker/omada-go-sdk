@@ -19,18 +19,46 @@ import (
 // checks if the Dot1xSwitchSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dot1xSwitchSettingOpenApiVO{}
 
-// Dot1xSwitchSettingOpenApiVO Enabled switch ports, optional when update switch 802.1x setting
+// Dot1xSwitchSettingOpenApiVO struct for Dot1xSwitchSettingOpenApiVO
 type Dot1xSwitchSettingOpenApiVO struct {
+	// Account VRF
+	AccountVrf *string `json:"accountVrf,omitempty"`
 	// Account VRF ID
 	AccountVrfId *string `json:"accountVrfId,omitempty"`
+	// Accounting source VLAN ID
+	AcctSourceVlanId *int32 `json:"acctSourceVlanId,omitempty"`
+	// Auth source VLAN ID
+	AuthSourceVlanId *int32 `json:"authSourceVlanId,omitempty"`
+	// Auth VRF
+	AuthVrf *string `json:"authVrf,omitempty"`
 	// Auth VRF ID
 	AuthVrfId *string `json:"authVrfId,omitempty"`
-	// Switch 802.1x enabled ports
+	// Switch 802.1x enabled ports, which is valid when type is 'switch'.
 	Dot1xPorts []int32 `json:"dot1xPorts,omitempty"`
-	// Switch MAB enabled ports
+	// Stack 802.1x enabled standard ports, which is valid when type is 'stack'.
+	Dot1xStandardPorts []string `json:"dot1xStandardPorts,omitempty"`
+	// Ports using both 802.1X and MAB authentication (perform 802.1X first, and perform MAB after 802.1X fails), which is valid when type is 'switch'.
+	HybridAuthPorts []int32 `json:"hybridAuthPorts,omitempty"`
+	// Stack ports using both 802.1X and MAB authentication (perform 802.1X first, and perform MAB after 802.1X fails), which is valid when type is 'stack'.
+	HybridAuthStandardPorts []string `json:"hybridAuthStandardPorts,omitempty"`
+	// Deprecated, use 'hybridAuthPorts' instead. Despite the name, this field actually represents both-authentication (802.1X + MAB fallback) ports, valid when type is 'switch'.
+	// Deprecated
 	MabPorts []int32 `json:"mabPorts,omitempty"`
-	// MAC address of the switch
+	// Deprecated, use 'hybridAuthStandardPorts' instead. Despite the name, this field actually represents both-authentication (802.1X + MAB fallback) stack ports, valid when type is 'stack'.
+	// Deprecated
+	MabStandardPorts []string `json:"mabStandardPorts,omitempty"`
+	// MAC address of the switch.
 	Mac string `json:"mac"`
+	// Indicates whether the switch is selected
+	Selected *bool `json:"selected,omitempty"`
+	// Ports for single MAB authentication, which is valid when type is 'switch'.
+	SingleMabAuthPorts []int32 `json:"singleMabAuthPorts,omitempty"`
+	// Stack ports for single MAB authentication, which is valid when type is 'stack'.
+	SingleMabAuthStandardPorts []string `json:"singleMabAuthStandardPorts,omitempty"`
+	// ID of the stack.
+	StackId *string `json:"stackId,omitempty"`
+	// Type of the switch, either 'stack' or 'switch'.
+	Type string `json:"type"`
 }
 
 type _Dot1xSwitchSettingOpenApiVO Dot1xSwitchSettingOpenApiVO
@@ -39,9 +67,10 @@ type _Dot1xSwitchSettingOpenApiVO Dot1xSwitchSettingOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDot1xSwitchSettingOpenApiVO(mac string) *Dot1xSwitchSettingOpenApiVO {
+func NewDot1xSwitchSettingOpenApiVO(mac string, type_ string) *Dot1xSwitchSettingOpenApiVO {
 	this := Dot1xSwitchSettingOpenApiVO{}
 	this.Mac = mac
+	this.Type = type_
 	return &this
 }
 
@@ -51,6 +80,38 @@ func NewDot1xSwitchSettingOpenApiVO(mac string) *Dot1xSwitchSettingOpenApiVO {
 func NewDot1xSwitchSettingOpenApiVOWithDefaults() *Dot1xSwitchSettingOpenApiVO {
 	this := Dot1xSwitchSettingOpenApiVO{}
 	return &this
+}
+
+// GetAccountVrf returns the AccountVrf field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAccountVrf() string {
+	if o == nil || IsNil(o.AccountVrf) {
+		var ret string
+		return ret
+	}
+	return *o.AccountVrf
+}
+
+// GetAccountVrfOk returns a tuple with the AccountVrf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAccountVrfOk() (*string, bool) {
+	if o == nil || IsNil(o.AccountVrf) {
+		return nil, false
+	}
+	return o.AccountVrf, true
+}
+
+// HasAccountVrf returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasAccountVrf() bool {
+	if o != nil && !IsNil(o.AccountVrf) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountVrf gets a reference to the given string and assigns it to the AccountVrf field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetAccountVrf(v string) {
+	o.AccountVrf = &v
 }
 
 // GetAccountVrfId returns the AccountVrfId field value if set, zero value otherwise.
@@ -83,6 +144,102 @@ func (o *Dot1xSwitchSettingOpenApiVO) HasAccountVrfId() bool {
 // SetAccountVrfId gets a reference to the given string and assigns it to the AccountVrfId field.
 func (o *Dot1xSwitchSettingOpenApiVO) SetAccountVrfId(v string) {
 	o.AccountVrfId = &v
+}
+
+// GetAcctSourceVlanId returns the AcctSourceVlanId field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAcctSourceVlanId() int32 {
+	if o == nil || IsNil(o.AcctSourceVlanId) {
+		var ret int32
+		return ret
+	}
+	return *o.AcctSourceVlanId
+}
+
+// GetAcctSourceVlanIdOk returns a tuple with the AcctSourceVlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAcctSourceVlanIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.AcctSourceVlanId) {
+		return nil, false
+	}
+	return o.AcctSourceVlanId, true
+}
+
+// HasAcctSourceVlanId returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasAcctSourceVlanId() bool {
+	if o != nil && !IsNil(o.AcctSourceVlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcctSourceVlanId gets a reference to the given int32 and assigns it to the AcctSourceVlanId field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetAcctSourceVlanId(v int32) {
+	o.AcctSourceVlanId = &v
+}
+
+// GetAuthSourceVlanId returns the AuthSourceVlanId field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAuthSourceVlanId() int32 {
+	if o == nil || IsNil(o.AuthSourceVlanId) {
+		var ret int32
+		return ret
+	}
+	return *o.AuthSourceVlanId
+}
+
+// GetAuthSourceVlanIdOk returns a tuple with the AuthSourceVlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAuthSourceVlanIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.AuthSourceVlanId) {
+		return nil, false
+	}
+	return o.AuthSourceVlanId, true
+}
+
+// HasAuthSourceVlanId returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasAuthSourceVlanId() bool {
+	if o != nil && !IsNil(o.AuthSourceVlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthSourceVlanId gets a reference to the given int32 and assigns it to the AuthSourceVlanId field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetAuthSourceVlanId(v int32) {
+	o.AuthSourceVlanId = &v
+}
+
+// GetAuthVrf returns the AuthVrf field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAuthVrf() string {
+	if o == nil || IsNil(o.AuthVrf) {
+		var ret string
+		return ret
+	}
+	return *o.AuthVrf
+}
+
+// GetAuthVrfOk returns a tuple with the AuthVrf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetAuthVrfOk() (*string, bool) {
+	if o == nil || IsNil(o.AuthVrf) {
+		return nil, false
+	}
+	return o.AuthVrf, true
+}
+
+// HasAuthVrf returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasAuthVrf() bool {
+	if o != nil && !IsNil(o.AuthVrf) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthVrf gets a reference to the given string and assigns it to the AuthVrf field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetAuthVrf(v string) {
+	o.AuthVrf = &v
 }
 
 // GetAuthVrfId returns the AuthVrfId field value if set, zero value otherwise.
@@ -149,7 +306,104 @@ func (o *Dot1xSwitchSettingOpenApiVO) SetDot1xPorts(v []int32) {
 	o.Dot1xPorts = v
 }
 
+// GetDot1xStandardPorts returns the Dot1xStandardPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetDot1xStandardPorts() []string {
+	if o == nil || IsNil(o.Dot1xStandardPorts) {
+		var ret []string
+		return ret
+	}
+	return o.Dot1xStandardPorts
+}
+
+// GetDot1xStandardPortsOk returns a tuple with the Dot1xStandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetDot1xStandardPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Dot1xStandardPorts) {
+		return nil, false
+	}
+	return o.Dot1xStandardPorts, true
+}
+
+// HasDot1xStandardPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasDot1xStandardPorts() bool {
+	if o != nil && !IsNil(o.Dot1xStandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetDot1xStandardPorts gets a reference to the given []string and assigns it to the Dot1xStandardPorts field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetDot1xStandardPorts(v []string) {
+	o.Dot1xStandardPorts = v
+}
+
+// GetHybridAuthPorts returns the HybridAuthPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetHybridAuthPorts() []int32 {
+	if o == nil || IsNil(o.HybridAuthPorts) {
+		var ret []int32
+		return ret
+	}
+	return o.HybridAuthPorts
+}
+
+// GetHybridAuthPortsOk returns a tuple with the HybridAuthPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetHybridAuthPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.HybridAuthPorts) {
+		return nil, false
+	}
+	return o.HybridAuthPorts, true
+}
+
+// HasHybridAuthPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasHybridAuthPorts() bool {
+	if o != nil && !IsNil(o.HybridAuthPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetHybridAuthPorts gets a reference to the given []int32 and assigns it to the HybridAuthPorts field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetHybridAuthPorts(v []int32) {
+	o.HybridAuthPorts = v
+}
+
+// GetHybridAuthStandardPorts returns the HybridAuthStandardPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetHybridAuthStandardPorts() []string {
+	if o == nil || IsNil(o.HybridAuthStandardPorts) {
+		var ret []string
+		return ret
+	}
+	return o.HybridAuthStandardPorts
+}
+
+// GetHybridAuthStandardPortsOk returns a tuple with the HybridAuthStandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetHybridAuthStandardPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.HybridAuthStandardPorts) {
+		return nil, false
+	}
+	return o.HybridAuthStandardPorts, true
+}
+
+// HasHybridAuthStandardPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasHybridAuthStandardPorts() bool {
+	if o != nil && !IsNil(o.HybridAuthStandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetHybridAuthStandardPorts gets a reference to the given []string and assigns it to the HybridAuthStandardPorts field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetHybridAuthStandardPorts(v []string) {
+	o.HybridAuthStandardPorts = v
+}
+
 // GetMabPorts returns the MabPorts field value if set, zero value otherwise.
+// Deprecated
 func (o *Dot1xSwitchSettingOpenApiVO) GetMabPorts() []int32 {
 	if o == nil || IsNil(o.MabPorts) {
 		var ret []int32
@@ -160,6 +414,7 @@ func (o *Dot1xSwitchSettingOpenApiVO) GetMabPorts() []int32 {
 
 // GetMabPortsOk returns a tuple with the MabPorts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *Dot1xSwitchSettingOpenApiVO) GetMabPortsOk() ([]int32, bool) {
 	if o == nil || IsNil(o.MabPorts) {
 		return nil, false
@@ -177,8 +432,44 @@ func (o *Dot1xSwitchSettingOpenApiVO) HasMabPorts() bool {
 }
 
 // SetMabPorts gets a reference to the given []int32 and assigns it to the MabPorts field.
+// Deprecated
 func (o *Dot1xSwitchSettingOpenApiVO) SetMabPorts(v []int32) {
 	o.MabPorts = v
+}
+
+// GetMabStandardPorts returns the MabStandardPorts field value if set, zero value otherwise.
+// Deprecated
+func (o *Dot1xSwitchSettingOpenApiVO) GetMabStandardPorts() []string {
+	if o == nil || IsNil(o.MabStandardPorts) {
+		var ret []string
+		return ret
+	}
+	return o.MabStandardPorts
+}
+
+// GetMabStandardPortsOk returns a tuple with the MabStandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *Dot1xSwitchSettingOpenApiVO) GetMabStandardPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.MabStandardPorts) {
+		return nil, false
+	}
+	return o.MabStandardPorts, true
+}
+
+// HasMabStandardPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasMabStandardPorts() bool {
+	if o != nil && !IsNil(o.MabStandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetMabStandardPorts gets a reference to the given []string and assigns it to the MabStandardPorts field.
+// Deprecated
+func (o *Dot1xSwitchSettingOpenApiVO) SetMabStandardPorts(v []string) {
+	o.MabStandardPorts = v
 }
 
 // GetMac returns the Mac field value
@@ -205,6 +496,158 @@ func (o *Dot1xSwitchSettingOpenApiVO) SetMac(v string) {
 	o.Mac = v
 }
 
+// GetSelected returns the Selected field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSelected() bool {
+	if o == nil || IsNil(o.Selected) {
+		var ret bool
+		return ret
+	}
+	return *o.Selected
+}
+
+// GetSelectedOk returns a tuple with the Selected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSelectedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Selected) {
+		return nil, false
+	}
+	return o.Selected, true
+}
+
+// HasSelected returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasSelected() bool {
+	if o != nil && !IsNil(o.Selected) {
+		return true
+	}
+
+	return false
+}
+
+// SetSelected gets a reference to the given bool and assigns it to the Selected field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetSelected(v bool) {
+	o.Selected = &v
+}
+
+// GetSingleMabAuthPorts returns the SingleMabAuthPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSingleMabAuthPorts() []int32 {
+	if o == nil || IsNil(o.SingleMabAuthPorts) {
+		var ret []int32
+		return ret
+	}
+	return o.SingleMabAuthPorts
+}
+
+// GetSingleMabAuthPortsOk returns a tuple with the SingleMabAuthPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSingleMabAuthPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.SingleMabAuthPorts) {
+		return nil, false
+	}
+	return o.SingleMabAuthPorts, true
+}
+
+// HasSingleMabAuthPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasSingleMabAuthPorts() bool {
+	if o != nil && !IsNil(o.SingleMabAuthPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSingleMabAuthPorts gets a reference to the given []int32 and assigns it to the SingleMabAuthPorts field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetSingleMabAuthPorts(v []int32) {
+	o.SingleMabAuthPorts = v
+}
+
+// GetSingleMabAuthStandardPorts returns the SingleMabAuthStandardPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSingleMabAuthStandardPorts() []string {
+	if o == nil || IsNil(o.SingleMabAuthStandardPorts) {
+		var ret []string
+		return ret
+	}
+	return o.SingleMabAuthStandardPorts
+}
+
+// GetSingleMabAuthStandardPortsOk returns a tuple with the SingleMabAuthStandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetSingleMabAuthStandardPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SingleMabAuthStandardPorts) {
+		return nil, false
+	}
+	return o.SingleMabAuthStandardPorts, true
+}
+
+// HasSingleMabAuthStandardPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasSingleMabAuthStandardPorts() bool {
+	if o != nil && !IsNil(o.SingleMabAuthStandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSingleMabAuthStandardPorts gets a reference to the given []string and assigns it to the SingleMabAuthStandardPorts field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetSingleMabAuthStandardPorts(v []string) {
+	o.SingleMabAuthStandardPorts = v
+}
+
+// GetStackId returns the StackId field value if set, zero value otherwise.
+func (o *Dot1xSwitchSettingOpenApiVO) GetStackId() string {
+	if o == nil || IsNil(o.StackId) {
+		var ret string
+		return ret
+	}
+	return *o.StackId
+}
+
+// GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetStackIdOk() (*string, bool) {
+	if o == nil || IsNil(o.StackId) {
+		return nil, false
+	}
+	return o.StackId, true
+}
+
+// HasStackId returns a boolean if a field has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) HasStackId() bool {
+	if o != nil && !IsNil(o.StackId) {
+		return true
+	}
+
+	return false
+}
+
+// SetStackId gets a reference to the given string and assigns it to the StackId field.
+func (o *Dot1xSwitchSettingOpenApiVO) SetStackId(v string) {
+	o.StackId = &v
+}
+
+// GetType returns the Type field value
+func (o *Dot1xSwitchSettingOpenApiVO) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchSettingOpenApiVO) GetTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *Dot1xSwitchSettingOpenApiVO) SetType(v string) {
+	o.Type = v
+}
+
 func (o Dot1xSwitchSettingOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -215,8 +658,20 @@ func (o Dot1xSwitchSettingOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o Dot1xSwitchSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AccountVrf) {
+		toSerialize["accountVrf"] = o.AccountVrf
+	}
 	if !IsNil(o.AccountVrfId) {
 		toSerialize["accountVrfId"] = o.AccountVrfId
+	}
+	if !IsNil(o.AcctSourceVlanId) {
+		toSerialize["acctSourceVlanId"] = o.AcctSourceVlanId
+	}
+	if !IsNil(o.AuthSourceVlanId) {
+		toSerialize["authSourceVlanId"] = o.AuthSourceVlanId
+	}
+	if !IsNil(o.AuthVrf) {
+		toSerialize["authVrf"] = o.AuthVrf
 	}
 	if !IsNil(o.AuthVrfId) {
 		toSerialize["authVrfId"] = o.AuthVrfId
@@ -224,10 +679,35 @@ func (o Dot1xSwitchSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Dot1xPorts) {
 		toSerialize["dot1xPorts"] = o.Dot1xPorts
 	}
+	if !IsNil(o.Dot1xStandardPorts) {
+		toSerialize["dot1xStandardPorts"] = o.Dot1xStandardPorts
+	}
+	if !IsNil(o.HybridAuthPorts) {
+		toSerialize["hybridAuthPorts"] = o.HybridAuthPorts
+	}
+	if !IsNil(o.HybridAuthStandardPorts) {
+		toSerialize["hybridAuthStandardPorts"] = o.HybridAuthStandardPorts
+	}
 	if !IsNil(o.MabPorts) {
 		toSerialize["mabPorts"] = o.MabPorts
 	}
+	if !IsNil(o.MabStandardPorts) {
+		toSerialize["mabStandardPorts"] = o.MabStandardPorts
+	}
 	toSerialize["mac"] = o.Mac
+	if !IsNil(o.Selected) {
+		toSerialize["selected"] = o.Selected
+	}
+	if !IsNil(o.SingleMabAuthPorts) {
+		toSerialize["singleMabAuthPorts"] = o.SingleMabAuthPorts
+	}
+	if !IsNil(o.SingleMabAuthStandardPorts) {
+		toSerialize["singleMabAuthStandardPorts"] = o.SingleMabAuthStandardPorts
+	}
+	if !IsNil(o.StackId) {
+		toSerialize["stackId"] = o.StackId
+	}
+	toSerialize["type"] = o.Type
 	return toSerialize, nil
 }
 
@@ -237,6 +717,7 @@ func (o *Dot1xSwitchSettingOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"mac",
+		"type",
 	}
 
 	allProperties := make(map[string]interface{})

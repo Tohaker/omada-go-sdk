@@ -23,7 +23,7 @@ var _ MappedNullable = &SetTagOpenApiVO{}
 type SetTagOpenApiVO struct {
 	// Device MAC list, like AA-BB-CC-DD-EE-FF
 	Macs []string `json:"macs,omitempty"`
-	// Tag ID list
+	// Tag ID list. Required.
 	TagIds []string `json:"tagIds"`
 }
 

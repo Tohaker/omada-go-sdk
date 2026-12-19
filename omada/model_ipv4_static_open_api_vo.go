@@ -19,8 +19,9 @@ import (
 // checks if the Ipv4StaticOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4StaticOpenApiVO{}
 
-// Ipv4StaticOpenApiVO It is required when [protoType] is 0.
+// Ipv4StaticOpenApiVO struct for Ipv4StaticOpenApiVO
 type Ipv4StaticOpenApiVO struct {
+	// The default gateway for the WAN port.
 	DefaultGateway string `json:"defaultGateway"`
 	// IP address
 	IpAddress string `json:"ipAddress"`
@@ -30,7 +31,9 @@ type Ipv4StaticOpenApiVO struct {
 	PrimaryDns *string `json:"primaryDns,omitempty"`
 	// Secondary DNS
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
+	// The subnet mask for the WAN port.
 	SubnetMask string `json:"subnetMask"`
+	// The list of multiple WAN IP addresses.
 	WanMultipleIps []WanMultipleIpOpenApiVO `json:"wanMultipleIps,omitempty"`
 }
 

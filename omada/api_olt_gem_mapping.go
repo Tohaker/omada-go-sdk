@@ -25,7 +25,7 @@ type OLTGemMappingAPI interface {
 	/*
 	AddGemMapping Create new gem mapping
 
-	Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Create new gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -33,35 +33,77 @@ type OLTGemMappingAPI interface {
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param lineProfileId Line Profile ID should be a number between 0-512
 	@return OLTGemMappingAPIAddGemMappingRequest
+
+	Deprecated
 	*/
 	AddGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIAddGemMappingRequest
 
 	// AddGemMappingExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	AddGemMappingExecute(r OLTGemMappingAPIAddGemMappingRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	DeleteGemMapping Delete an existing gem mapping
+	BatchDeleteGemMappings Batch delete existing GEM mappings
 
-	Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param lineProfileId Line Profile ID should be a number between 0-512
-	@return OLTGemMappingAPIDeleteGemMappingRequest
+	@return OLTGemMappingAPIBatchDeleteGemMappingsRequest
 	*/
-	DeleteGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIDeleteGemMappingRequest
+	BatchDeleteGemMappings(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIBatchDeleteGemMappingsRequest
+
+	// BatchDeleteGemMappingsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	BatchDeleteGemMappingsExecute(r OLTGemMappingAPIBatchDeleteGemMappingsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	CreateGemMappings Create new GEM mapping
+
+	Create new gem mapping. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param lineProfileId Line Profile ID should be a number between 0-512
+	@return OLTGemMappingAPICreateGemMappingsRequest
+	*/
+	CreateGemMappings(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPICreateGemMappingsRequest
+
+	// CreateGemMappingsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	CreateGemMappingsExecute(r OLTGemMappingAPICreateGemMappingsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	DeleteGemMapping Delete an existing gem mapping
+
+	Delete an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param lineProfileId
+	@param deviceMac deviceMac
+	@return OLTGemMappingAPIDeleteGemMappingRequest
+
+	Deprecated
+	*/
+	DeleteGemMapping(ctx context.Context, omadacId string, siteId string, lineProfileId string, deviceMac string) OLTGemMappingAPIDeleteGemMappingRequest
 
 	// DeleteGemMappingExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	DeleteGemMappingExecute(r OLTGemMappingAPIDeleteGemMappingRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	EditGemMapping Modify an existing gem mapping
+	EditGemMapping Modify an existing GEM mapping
 
-	Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -77,9 +119,9 @@ type OLTGemMappingAPI interface {
 	EditGemMappingExecute(r OLTGemMappingAPIEditGemMappingRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	GetGemMappingList Get gem mapping list
+	GetGemMappingList Get GEM mapping list
 
-	Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get gem mapping list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -95,9 +137,9 @@ type OLTGemMappingAPI interface {
 	GetGemMappingListExecute(r OLTGemMappingAPIGetGemMappingListRequest) (*OperationResponseListGemMappingDTO, *http.Response, error)
 
 	/*
-	GetGemMappingPage Get gem mapping page
+	GetGemMappingPage Get GEM mapping page
 
-	Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get gem mapping page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +180,7 @@ func (r OLTGemMappingAPIAddGemMappingRequest) Execute() (*OperationResponseDevic
 /*
 AddGemMapping Create new gem mapping
 
-Create new gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Create new gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -146,6 +188,8 @@ Create new gem mapping<br/><br/>The interface requires one of the permissions: <
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @param lineProfileId Line Profile ID should be a number between 0-512
  @return OLTGemMappingAPIAddGemMappingRequest
+
+Deprecated
 */
 func (a *OLTGemMappingAPIService) AddGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIAddGemMappingRequest {
 	return OLTGemMappingAPIAddGemMappingRequest{
@@ -160,6 +204,7 @@ func (a *OLTGemMappingAPIService) AddGemMapping(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTGemMappingAPIService) AddGemMappingExecute(r OLTGemMappingAPIAddGemMappingRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -256,13 +301,293 @@ func (a *OLTGemMappingAPIService) AddGemMappingExecute(r OLTGemMappingAPIAddGemM
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTGemMappingAPIDeleteGemMappingRequest struct {
+type OLTGemMappingAPIBatchDeleteGemMappingsRequest struct {
 	ctx context.Context
 	ApiService OLTGemMappingAPI
 	omadacId string
 	siteId string
 	deviceMac string
 	lineProfileId string
+	gemMappingDeleteDTO *GemMappingDeleteDTO
+}
+
+func (r OLTGemMappingAPIBatchDeleteGemMappingsRequest) GemMappingDeleteDTO(gemMappingDeleteDTO GemMappingDeleteDTO) OLTGemMappingAPIBatchDeleteGemMappingsRequest {
+	r.gemMappingDeleteDTO = &gemMappingDeleteDTO
+	return r
+}
+
+func (r OLTGemMappingAPIBatchDeleteGemMappingsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteGemMappingsExecute(r)
+}
+
+/*
+BatchDeleteGemMappings Batch delete existing GEM mappings
+
+Delete an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param lineProfileId Line Profile ID should be a number between 0-512
+ @return OLTGemMappingAPIBatchDeleteGemMappingsRequest
+*/
+func (a *OLTGemMappingAPIService) BatchDeleteGemMappings(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIBatchDeleteGemMappingsRequest {
+	return OLTGemMappingAPIBatchDeleteGemMappingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		lineProfileId: lineProfileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTGemMappingAPIService) BatchDeleteGemMappingsExecute(r OLTGemMappingAPIBatchDeleteGemMappingsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTGemMappingAPIService.BatchDeleteGemMappings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lineProfileId"+"}", url.PathEscape(parameterValueToString(r.lineProfileId, "lineProfileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.gemMappingDeleteDTO == nil {
+		return localVarReturnValue, nil, reportError("gemMappingDeleteDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.gemMappingDeleteDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTGemMappingAPICreateGemMappingsRequest struct {
+	ctx context.Context
+	ApiService OLTGemMappingAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	lineProfileId string
+	gemMappingDTO *GemMappingDTO
+}
+
+func (r OLTGemMappingAPICreateGemMappingsRequest) GemMappingDTO(gemMappingDTO GemMappingDTO) OLTGemMappingAPICreateGemMappingsRequest {
+	r.gemMappingDTO = &gemMappingDTO
+	return r
+}
+
+func (r OLTGemMappingAPICreateGemMappingsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.CreateGemMappingsExecute(r)
+}
+
+/*
+CreateGemMappings Create new GEM mapping
+
+Create new gem mapping. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param lineProfileId Line Profile ID should be a number between 0-512
+ @return OLTGemMappingAPICreateGemMappingsRequest
+*/
+func (a *OLTGemMappingAPIService) CreateGemMappings(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPICreateGemMappingsRequest {
+	return OLTGemMappingAPICreateGemMappingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		lineProfileId: lineProfileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTGemMappingAPIService) CreateGemMappingsExecute(r OLTGemMappingAPICreateGemMappingsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTGemMappingAPIService.CreateGemMappings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lineProfileId"+"}", url.PathEscape(parameterValueToString(r.lineProfileId, "lineProfileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.gemMappingDTO == nil {
+		return localVarReturnValue, nil, reportError("gemMappingDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.gemMappingDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTGemMappingAPIDeleteGemMappingRequest struct {
+	ctx context.Context
+	ApiService OLTGemMappingAPI
+	omadacId string
+	siteId string
+	lineProfileId string
+	deviceMac string
 	gemMappingDeleteDTO *GemMappingDeleteDTO
 }
 
@@ -278,28 +603,31 @@ func (r OLTGemMappingAPIDeleteGemMappingRequest) Execute() (*OperationResponseDe
 /*
 DeleteGemMapping Delete an existing gem mapping
 
-Delete an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Delete an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param lineProfileId Line Profile ID should be a number between 0-512
+ @param omadacId
+ @param siteId
+ @param lineProfileId
+ @param deviceMac deviceMac
  @return OLTGemMappingAPIDeleteGemMappingRequest
+
+Deprecated
 */
-func (a *OLTGemMappingAPIService) DeleteGemMapping(ctx context.Context, omadacId string, siteId string, deviceMac string, lineProfileId string) OLTGemMappingAPIDeleteGemMappingRequest {
+func (a *OLTGemMappingAPIService) DeleteGemMapping(ctx context.Context, omadacId string, siteId string, lineProfileId string, deviceMac string) OLTGemMappingAPIDeleteGemMappingRequest {
 	return OLTGemMappingAPIDeleteGemMappingRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		deviceMac: deviceMac,
 		lineProfileId: lineProfileId,
+		deviceMac: deviceMac,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTGemMappingAPIService) DeleteGemMappingExecute(r OLTGemMappingAPIDeleteGemMappingRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -316,8 +644,8 @@ func (a *OLTGemMappingAPIService) DeleteGemMappingExecute(r OLTGemMappingAPIDele
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/gem-mappings/delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"lineProfileId"+"}", url.PathEscape(parameterValueToString(r.lineProfileId, "lineProfileId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -416,9 +744,9 @@ func (r OLTGemMappingAPIEditGemMappingRequest) Execute() (*OperationResponseDevi
 }
 
 /*
-EditGemMapping Modify an existing gem mapping
+EditGemMapping Modify an existing GEM mapping
 
-Modify an existing gem mapping<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing gem mapping<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -543,12 +871,6 @@ type OLTGemMappingAPIGetGemMappingListRequest struct {
 	siteId string
 	deviceMac string
 	lineProfileId string
-	queryParam *GemMappingListQueryDTO
-}
-
-func (r OLTGemMappingAPIGetGemMappingListRequest) QueryParam(queryParam GemMappingListQueryDTO) OLTGemMappingAPIGetGemMappingListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTGemMappingAPIGetGemMappingListRequest) Execute() (*OperationResponseListGemMappingDTO, *http.Response, error) {
@@ -556,9 +878,9 @@ func (r OLTGemMappingAPIGetGemMappingListRequest) Execute() (*OperationResponseL
 }
 
 /*
-GetGemMappingList Get gem mapping list
+GetGemMappingList Get GEM mapping list
 
-Get gem mapping list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get gem mapping list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -602,11 +924,7 @@ func (a *OLTGemMappingAPIService) GetGemMappingListExecute(r OLTGemMappingAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -682,12 +1000,6 @@ type OLTGemMappingAPIGetGemMappingPageRequest struct {
 	siteId string
 	deviceMac string
 	lineProfileId string
-	queryParam *GemMappingPageQueryDTO
-}
-
-func (r OLTGemMappingAPIGetGemMappingPageRequest) QueryParam(queryParam GemMappingPageQueryDTO) OLTGemMappingAPIGetGemMappingPageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTGemMappingAPIGetGemMappingPageRequest) Execute() (*OperationResponsePageResponseGemMappingDTO, *http.Response, error) {
@@ -695,9 +1007,9 @@ func (r OLTGemMappingAPIGetGemMappingPageRequest) Execute() (*OperationResponseP
 }
 
 /*
-GetGemMappingPage Get gem mapping page
+GetGemMappingPage Get GEM mapping page
 
-Get gem mapping page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get gem mapping page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -741,11 +1053,7 @@ func (a *OLTGemMappingAPIService) GetGemMappingPageExecute(r OLTGemMappingAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

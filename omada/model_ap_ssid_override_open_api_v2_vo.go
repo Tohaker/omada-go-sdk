@@ -21,7 +21,7 @@ var _ MappedNullable = &ApSsidOverrideOpenApiV2VO{}
 
 // ApSsidOverrideOpenApiV2VO struct for ApSsidOverrideOpenApiV2VO
 type ApSsidOverrideOpenApiV2VO struct {
-	// SsidOverride Config List
+	// SSID override config list
 	SsidOverrides []SsidOverrideOpenApiV2VO `json:"ssidOverrides"`
 }
 

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | site Id | [optional] 
-**Clone** | Pointer to **bool** | Whether it is cloned | [optional] 
-**CloneWlanId** | Pointer to **string** | cloneWlanId | [optional] 
+**Clone** | Pointer to **bool** | Whether it is cloned. true: cloned; false: not cloned. | [optional] 
+**ClonedWlanId** | Pointer to **string** | Cloned WLAN Group ID | [optional] 
 **Id** | Pointer to **string** | WLAN group ID | [optional] 
 **Name** | Pointer to **string** | WLAN group name should contain 1 to 128 characters. | [optional] 
-**Primary** | Pointer to **bool** | Whether it is the default WLAN group | [optional] 
-**Resource** | Pointer to **int32** | resource. 0 is new created, 1 is from template, 2 is override template. | [optional] 
+**Primary** | Pointer to **bool** | Whether it is the default WLAN group. true: default WLAN group; false: non-default WLAN group. | [optional] 
+**Resource** | Pointer to **int32** | Resource. 0 is new created, 1 is from template, 2 is override template. | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **WlanId** | Pointer to **string** | WLAN group ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
@@ -31,31 +31,6 @@ will change when the set of required properties is changed
 NewWlanGroupOpenApiVOWithDefaults instantiates a new WlanGroupOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *WlanGroupOpenApiVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *WlanGroupOpenApiVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *WlanGroupOpenApiVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *WlanGroupOpenApiVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetClone
 
@@ -82,30 +57,30 @@ SetClone sets Clone field to given value.
 
 HasClone returns a boolean if a field has been set.
 
-### GetCloneWlanId
+### GetClonedWlanId
 
-`func (o *WlanGroupOpenApiVO) GetCloneWlanId() string`
+`func (o *WlanGroupOpenApiVO) GetClonedWlanId() string`
 
-GetCloneWlanId returns the CloneWlanId field if non-nil, zero value otherwise.
+GetClonedWlanId returns the ClonedWlanId field if non-nil, zero value otherwise.
 
-### GetCloneWlanIdOk
+### GetClonedWlanIdOk
 
-`func (o *WlanGroupOpenApiVO) GetCloneWlanIdOk() (*string, bool)`
+`func (o *WlanGroupOpenApiVO) GetClonedWlanIdOk() (*string, bool)`
 
-GetCloneWlanIdOk returns a tuple with the CloneWlanId field if it's non-nil, zero value otherwise
+GetClonedWlanIdOk returns a tuple with the ClonedWlanId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCloneWlanId
+### SetClonedWlanId
 
-`func (o *WlanGroupOpenApiVO) SetCloneWlanId(v string)`
+`func (o *WlanGroupOpenApiVO) SetClonedWlanId(v string)`
 
-SetCloneWlanId sets CloneWlanId field to given value.
+SetClonedWlanId sets ClonedWlanId field to given value.
 
-### HasCloneWlanId
+### HasClonedWlanId
 
-`func (o *WlanGroupOpenApiVO) HasCloneWlanId() bool`
+`func (o *WlanGroupOpenApiVO) HasClonedWlanId() bool`
 
-HasCloneWlanId returns a boolean if a field has been set.
+HasClonedWlanId returns a boolean if a field has been set.
 
 ### GetId
 
@@ -206,6 +181,31 @@ SetResource sets Resource field to given value.
 `func (o *WlanGroupOpenApiVO) HasResource() bool`
 
 HasResource returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *WlanGroupOpenApiVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *WlanGroupOpenApiVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *WlanGroupOpenApiVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *WlanGroupOpenApiVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetWlanId
 

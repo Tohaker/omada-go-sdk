@@ -6,17 +6,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Active** | Pointer to **bool** | Specifies whether the device is currently in an active state. | [optional] 
 **AddedInAdvanced** | Pointer to **bool** | Specifies whether the device was added offline in advance. A value of true indicates that the device was pre-added offline and has not yet been adopted. | [optional] 
+**ApGroupName** | Pointer to **string** | The AP Group name the device belongs to. | [optional] 
 **CustomLagIds** | Pointer to **[]int32** | The lag ids that has some vlan not included in port vlan. | [optional] 
 **CustomPorts** | Pointer to **[]int32** | The ports that has some vlan not included in port vlan. | [optional] 
-**DeviceMisc** | Pointer to [**OswDeviceMiscVO**](OswDeviceMiscVO.md) |  | [optional] 
+**DeviceMisc** | Pointer to [**OswDeviceMiscVO**](OswDeviceMiscVO.md) | Device Misc | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | DeviceSeriesType should be a value as follows: 0:advanced; 1:pro | [optional] 
 **Es** | Pointer to **bool** | Whether it is Agile Series Switch | [optional] 
+**Firmware** | Pointer to **string** | The firmware version of the device. | [optional] 
 **Ip** | Pointer to **string** | IP Address | [optional] 
 **LagList** | Pointer to **[]int32** | The lag list of the switch device. | [optional] 
 **Lags** | Pointer to [**[]LagInfoVO**](LagInfoVO.md) | Device Lag Infos | [optional] 
 **LanList** | Pointer to **[]string** | Lan list. | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
-**MlagMsg** | Pointer to [**MlagMsgVO**](MlagMsgVO.md) |  | [optional] 
+**MlagMsg** | Pointer to [**MlagMsgVO**](MlagMsgVO.md) | The mlag info if it belongs to a mlag. | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
@@ -26,7 +28,7 @@ Name | Type | Description | Notes
 **Ports** | Pointer to [**[]OswPortVO**](OswPortVO.md) | The infos of ports. | [optional] 
 **SsidIds** | Pointer to **[]string** | The ssid list ap device used. | [optional] 
 **Stack** | Pointer to **bool** | Parameter [stack] indicates whether the device supports stacking. | [optional] 
-**StackMsg** | Pointer to [**StackMsgVO**](StackMsgVO.md) |  | [optional] 
+**StackMsg** | Pointer to [**StackMsgVO**](StackMsgVO.md) | The stack info if it belongs to a stack. | [optional] 
 **StackPorts** | Pointer to [**[]OswStackPortGroupVO**](OswStackPortGroupVO.md) | Stack ports info. | [optional] 
 **Status** | Pointer to **int32** | Device status. The value must be one of the following: 0: Disconnected; 1: Disconnected (Migrating); 10: Provisioning; 11: Configuring; 12: Upgrading; 13: Rebooting; 14: Connected; 15: Connected (Wireless); 16: Connected (Migrating); 17: Connected (Wireless, Migrating); 20: Pending; 21: Pending (Wireless); 22: Adopting; 23: Adopting (Wireless); 24: Adoption Failed; 25: Adoption Failed (Wireless); 26: Managed by Others; 27: Managed by Others (Wireless); 30: Heartbeat Missed; 31: Heartbeat Missed (Wireless); 32: Heartbeat Missed (Migrating); 33: Heartbeat Missed (Wireless, Migrating); 40: Isolated; 41: Isolated (Migrating); 50: Slice Configuring | [optional] 
 **StatusCategory** | Pointer to **int32** | Device Status Category | [optional] 
@@ -103,6 +105,31 @@ SetAddedInAdvanced sets AddedInAdvanced field to given value.
 `func (o *OuiBasedVlanDeviceInfoVO) HasAddedInAdvanced() bool`
 
 HasAddedInAdvanced returns a boolean if a field has been set.
+
+### GetApGroupName
+
+`func (o *OuiBasedVlanDeviceInfoVO) GetApGroupName() string`
+
+GetApGroupName returns the ApGroupName field if non-nil, zero value otherwise.
+
+### GetApGroupNameOk
+
+`func (o *OuiBasedVlanDeviceInfoVO) GetApGroupNameOk() (*string, bool)`
+
+GetApGroupNameOk returns a tuple with the ApGroupName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApGroupName
+
+`func (o *OuiBasedVlanDeviceInfoVO) SetApGroupName(v string)`
+
+SetApGroupName sets ApGroupName field to given value.
+
+### HasApGroupName
+
+`func (o *OuiBasedVlanDeviceInfoVO) HasApGroupName() bool`
+
+HasApGroupName returns a boolean if a field has been set.
 
 ### GetCustomLagIds
 
@@ -228,6 +255,31 @@ SetEs sets Es field to given value.
 `func (o *OuiBasedVlanDeviceInfoVO) HasEs() bool`
 
 HasEs returns a boolean if a field has been set.
+
+### GetFirmware
+
+`func (o *OuiBasedVlanDeviceInfoVO) GetFirmware() string`
+
+GetFirmware returns the Firmware field if non-nil, zero value otherwise.
+
+### GetFirmwareOk
+
+`func (o *OuiBasedVlanDeviceInfoVO) GetFirmwareOk() (*string, bool)`
+
+GetFirmwareOk returns a tuple with the Firmware field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFirmware
+
+`func (o *OuiBasedVlanDeviceInfoVO) SetFirmware(v string)`
+
+SetFirmware sets Firmware field to given value.
+
+### HasFirmware
+
+`func (o *OuiBasedVlanDeviceInfoVO) HasFirmware() bool`
+
+HasFirmware returns a boolean if a field has been set.
 
 ### GetIp
 

@@ -4,19 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AppType** | **string** | App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET. | 
+**AppType** | **string** | App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET. Required. | 
 **AutoLogin** | Pointer to **bool** | If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled. | [optional] 
 **ClientDeviceType** | Pointer to **string** | Client&#39;s type of the remote access tunnel for the client. | [optional] 
-**ClientManager** | Pointer to **bool** | Client&#39;s manager of the remote access tunnel for the client. | [optional] 
+**ClientManager** | Pointer to **bool** | Client&#39;s manager of the remote access tunnel for the client. true: The client is the manager; false: The client is not the manager. | [optional] 
 **ClientModel** | Pointer to **string** | Client&#39;s model of the remote access tunnel for the client. | [optional] 
 **ClientName** | Pointer to **string** | Client&#39;s name of the remote access tunnel for the client. | [optional] 
+**CustomTunnel** | Pointer to **bool** | If the remote access tunnel is a custom tunnel. true: The remote access tunnel is a custom tunnel; false: The remote access tunnel is not a custom tunnel. | [optional] 
 **Duration** | Pointer to **int32** | Valid duration time of the remote access tunnel, 1-24 hours. | [optional] 
 **LocalAddress** | Pointer to **string** | IP address of the local target device. | [optional] 
 **LocalMac** | Pointer to **string** | Mac of the local target device. | [optional] 
 **LocalPort** | Pointer to **int32** | Port of the local target device&#39;s service. | [optional] 
 **Name** | Pointer to **string** | Name of the remote access tunnel. | [optional] 
-**OpenStatus** | Pointer to **bool** | If open the remote access tunnel after create. | [optional] 
+**OpenStatus** | Pointer to **bool** | If open the remote access tunnel after create. true: The remote access tunnel is connected; false: The remote access tunnel is disconnected. | [optional] 
 **TunnelEntryType** | Pointer to **int32** | Entry of the remote access tunnel.1: custom tunnel 2: device tunnel 3:device detail 4:client detail | [optional] 
+**Type** | Pointer to **string** | Type of the device of the remote access tunnel. | [optional] 
 
 ## Methods
 
@@ -181,6 +183,31 @@ SetClientName sets ClientName field to given value.
 `func (o *NatTraversalTunnelModifyOpenApiVO) HasClientName() bool`
 
 HasClientName returns a boolean if a field has been set.
+
+### GetCustomTunnel
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) GetCustomTunnel() bool`
+
+GetCustomTunnel returns the CustomTunnel field if non-nil, zero value otherwise.
+
+### GetCustomTunnelOk
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) GetCustomTunnelOk() (*bool, bool)`
+
+GetCustomTunnelOk returns a tuple with the CustomTunnel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomTunnel
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) SetCustomTunnel(v bool)`
+
+SetCustomTunnel sets CustomTunnel field to given value.
+
+### HasCustomTunnel
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) HasCustomTunnel() bool`
+
+HasCustomTunnel returns a boolean if a field has been set.
 
 ### GetDuration
 
@@ -356,6 +383,31 @@ SetTunnelEntryType sets TunnelEntryType field to given value.
 `func (o *NatTraversalTunnelModifyOpenApiVO) HasTunnelEntryType() bool`
 
 HasTunnelEntryType returns a boolean if a field has been set.
+
+### GetType
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *NatTraversalTunnelModifyOpenApiVO) HasType() bool`
+
+HasType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VpnUserResponse**](VpnUserResponse.md) |  | [optional] 
+**Data** | Pointer to [**[]VpnUserResponse**](VpnUserResponse.md) | Items on the current page. | [optional] 
 **MaxConcurrentUser** | Pointer to **int32** | The maximum number of concurrent users supported by VPN. | [optional] 
 **SslVpnMaxConUserNum** | Pointer to **int32** | The maximum number of concurrent users supported by SSL VPN. | [optional] 
 **SubnetsLimitSize** | Pointer to **int32** | The maximum number of subnets allowed for a VPN user. | [optional] 

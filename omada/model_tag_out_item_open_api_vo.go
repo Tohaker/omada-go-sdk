@@ -19,7 +19,7 @@ import (
 // checks if the TagOutItemOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TagOutItemOpenApiVO{}
 
-// TagOutItemOpenApiVO The Tag Outbound configuration of class type, must contains class 1, class 2, class 3 and others.
+// TagOutItemOpenApiVO struct for TagOutItemOpenApiVO
 type TagOutItemOpenApiVO struct {
 	// Class type should be a value as follows: 1: class 1, 2: class 2, 3: class 3, 0: others.
 	ClassType int32 `json:"classType"`

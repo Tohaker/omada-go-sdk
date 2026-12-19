@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) |  | 
+**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) | Portal auth timeout setting. | 
 **AuthToken** | **string** | Twilio auth token | 
 **CountryCode** | Pointer to **string** | Preset Contry code. String value such as \&quot;+86\&quot;. | [optional] 
 **PhoneNum** | **string** | Twilio phone number. String value, should contain at least 6 digits such as \&quot;+123456\&quot;. | 

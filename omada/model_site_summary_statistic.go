@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteSummaryStatistic{}
 
 // SiteSummaryStatistic Site summary statistic info
 type SiteSummaryStatistic struct {
+	// Site summary statistic map. The map key is the site ID; the map value is the statistic of that site. Sites that cannot be queried are not included in the map.
 	SiteStatisticMap *map[string]SiteStatisticInfo `json:"siteStatisticMap,omitempty"`
 }
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Mac** | Pointer to **string** | MAC | [optional] 
 **Model** | Pointer to **string** | Device Model. | [optional] 
 **ModelVersion** | Pointer to **string** | Device Model Version. | [optional] 
-**PortList** | Pointer to [**[]OswCableTestPortVO**](OswCableTestPortVO.md) | Port list | [optional] 
+**Ports** | Pointer to [**[]OswCableTestPortVO**](OswCableTestPortVO.md) | Port list | [optional] 
 **Unit** | Pointer to **int32** | Unit | [optional] 
 
 ## Methods
@@ -104,30 +104,30 @@ SetModelVersion sets ModelVersion field to given value.
 
 HasModelVersion returns a boolean if a field has been set.
 
-### GetPortList
+### GetPorts
 
-`func (o *OswStackMemberCableTestVO) GetPortList() []OswCableTestPortVO`
+`func (o *OswStackMemberCableTestVO) GetPorts() []OswCableTestPortVO`
 
-GetPortList returns the PortList field if non-nil, zero value otherwise.
+GetPorts returns the Ports field if non-nil, zero value otherwise.
 
-### GetPortListOk
+### GetPortsOk
 
-`func (o *OswStackMemberCableTestVO) GetPortListOk() (*[]OswCableTestPortVO, bool)`
+`func (o *OswStackMemberCableTestVO) GetPortsOk() (*[]OswCableTestPortVO, bool)`
 
-GetPortListOk returns a tuple with the PortList field if it's non-nil, zero value otherwise
+GetPortsOk returns a tuple with the Ports field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetPortList
+### SetPorts
 
-`func (o *OswStackMemberCableTestVO) SetPortList(v []OswCableTestPortVO)`
+`func (o *OswStackMemberCableTestVO) SetPorts(v []OswCableTestPortVO)`
 
-SetPortList sets PortList field to given value.
+SetPorts sets Ports field to given value.
 
-### HasPortList
+### HasPorts
 
-`func (o *OswStackMemberCableTestVO) HasPortList() bool`
+`func (o *OswStackMemberCableTestVO) HasPorts() bool`
 
-HasPortList returns a boolean if a field has been set.
+HasPorts returns a boolean if a field has been set.
 
 ### GetUnit
 

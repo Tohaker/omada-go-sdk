@@ -17,11 +17,14 @@ import (
 // checks if the StackMsgOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StackMsgOpenApiVO{}
 
-// StackMsgOpenApiVO The information of the stack to which it belongs.
+// StackMsgOpenApiVO struct for StackMsgOpenApiVO
 type StackMsgOpenApiVO struct {
+	// Stack ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Stack MasterMac.
 	MasterMac *string `json:"masterMac,omitempty"`
-	// Stack Id.
+	// Stack ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	StackId *string `json:"stackId,omitempty"`
 	// Stack Name.
 	StackName *string `json:"stackName,omitempty"`
@@ -42,6 +45,38 @@ func NewStackMsgOpenApiVO() *StackMsgOpenApiVO {
 func NewStackMsgOpenApiVOWithDefaults() *StackMsgOpenApiVO {
 	this := StackMsgOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *StackMsgOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackMsgOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *StackMsgOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *StackMsgOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetMasterMac returns the MasterMac field value if set, zero value otherwise.
@@ -77,6 +112,7 @@ func (o *StackMsgOpenApiVO) SetMasterMac(v string) {
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
+// Deprecated
 func (o *StackMsgOpenApiVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
 		var ret string
@@ -87,6 +123,7 @@ func (o *StackMsgOpenApiVO) GetStackId() string {
 
 // GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *StackMsgOpenApiVO) GetStackIdOk() (*string, bool) {
 	if o == nil || IsNil(o.StackId) {
 		return nil, false
@@ -104,6 +141,7 @@ func (o *StackMsgOpenApiVO) HasStackId() bool {
 }
 
 // SetStackId gets a reference to the given string and assigns it to the StackId field.
+// Deprecated
 func (o *StackMsgOpenApiVO) SetStackId(v string) {
 	o.StackId = &v
 }
@@ -150,6 +188,9 @@ func (o StackMsgOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o StackMsgOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.MasterMac) {
 		toSerialize["masterMac"] = o.MasterMac
 	}

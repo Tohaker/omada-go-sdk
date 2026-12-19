@@ -21,6 +21,7 @@ var _ MappedNullable = &MldOpenApiVO{}
 
 // MldOpenApiVO struct for MldOpenApiVO
 type MldOpenApiVO struct {
+	// Whether MLD proxy is enabled.
 	Enable bool `json:"enable"`
 	// Gateway Feature Description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`

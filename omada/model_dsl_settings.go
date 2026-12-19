@@ -17,15 +17,15 @@ import (
 // checks if the DslSettings type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DslSettings{}
 
-// DslSettings DSL port configurations.
+// DslSettings struct for DslSettings
 type DslSettings struct {
-	// Enter a value as follows: 0-Annex Auto, 1-Annex A, 2-Annex B, 3-Annex I, 4-Annex J, 5-Annex M, 6-Annex A/L, 7-Annex B/J, 8-Annex A/I/J/L/M
-	AnnexType *int32 `json:"annexType,omitempty"`
-	// Enter a value as follows: 0-off, 1-on.
+	// annex should be a value as follows: 0: Annex Auto; 1: Annex A; 2: Annex B; 3: Annex I; 4: Annex J; 5: Annex M; 6: Annex A/L; 7: Annex B/J; 8: Annex A/I/J/L/M.
+	Annex *int32 `json:"annex,omitempty"`
+	// bitSwap should be a value as follows: 0: Off; 1: On.
 	BitSwap *int32 `json:"bitSwap,omitempty"`
-	// Enter a value as follows: 0-Auto Sync-up, 2-ADSL2, 3-ADSL2+, 4-G.dmt, 5-T1.423, 6-VDSL2, 7-G.Lte.
-	ModulationType *int32 `json:"modulationType,omitempty"`
-	// Enter a value as follows: 0-off, 1-on.
+	// modulation should be a value as follows: 0: Auto Sync-up; 2: ADSL2; 3: ADSL2+; 4: G.dmt; 5: T1.423; 6: VDSL2; 7: G.Lite.
+	Modulation *int32 `json:"modulation,omitempty"`
+	// sra should be a value as follows: 0: Off; 1: On.
 	Sra *int32 `json:"sra,omitempty"`
 }
 
@@ -46,36 +46,36 @@ func NewDslSettingsWithDefaults() *DslSettings {
 	return &this
 }
 
-// GetAnnexType returns the AnnexType field value if set, zero value otherwise.
-func (o *DslSettings) GetAnnexType() int32 {
-	if o == nil || IsNil(o.AnnexType) {
+// GetAnnex returns the Annex field value if set, zero value otherwise.
+func (o *DslSettings) GetAnnex() int32 {
+	if o == nil || IsNil(o.Annex) {
 		var ret int32
 		return ret
 	}
-	return *o.AnnexType
+	return *o.Annex
 }
 
-// GetAnnexTypeOk returns a tuple with the AnnexType field value if set, nil otherwise
+// GetAnnexOk returns a tuple with the Annex field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DslSettings) GetAnnexTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.AnnexType) {
+func (o *DslSettings) GetAnnexOk() (*int32, bool) {
+	if o == nil || IsNil(o.Annex) {
 		return nil, false
 	}
-	return o.AnnexType, true
+	return o.Annex, true
 }
 
-// HasAnnexType returns a boolean if a field has been set.
-func (o *DslSettings) HasAnnexType() bool {
-	if o != nil && !IsNil(o.AnnexType) {
+// HasAnnex returns a boolean if a field has been set.
+func (o *DslSettings) HasAnnex() bool {
+	if o != nil && !IsNil(o.Annex) {
 		return true
 	}
 
 	return false
 }
 
-// SetAnnexType gets a reference to the given int32 and assigns it to the AnnexType field.
-func (o *DslSettings) SetAnnexType(v int32) {
-	o.AnnexType = &v
+// SetAnnex gets a reference to the given int32 and assigns it to the Annex field.
+func (o *DslSettings) SetAnnex(v int32) {
+	o.Annex = &v
 }
 
 // GetBitSwap returns the BitSwap field value if set, zero value otherwise.
@@ -110,36 +110,36 @@ func (o *DslSettings) SetBitSwap(v int32) {
 	o.BitSwap = &v
 }
 
-// GetModulationType returns the ModulationType field value if set, zero value otherwise.
-func (o *DslSettings) GetModulationType() int32 {
-	if o == nil || IsNil(o.ModulationType) {
+// GetModulation returns the Modulation field value if set, zero value otherwise.
+func (o *DslSettings) GetModulation() int32 {
+	if o == nil || IsNil(o.Modulation) {
 		var ret int32
 		return ret
 	}
-	return *o.ModulationType
+	return *o.Modulation
 }
 
-// GetModulationTypeOk returns a tuple with the ModulationType field value if set, nil otherwise
+// GetModulationOk returns a tuple with the Modulation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DslSettings) GetModulationTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.ModulationType) {
+func (o *DslSettings) GetModulationOk() (*int32, bool) {
+	if o == nil || IsNil(o.Modulation) {
 		return nil, false
 	}
-	return o.ModulationType, true
+	return o.Modulation, true
 }
 
-// HasModulationType returns a boolean if a field has been set.
-func (o *DslSettings) HasModulationType() bool {
-	if o != nil && !IsNil(o.ModulationType) {
+// HasModulation returns a boolean if a field has been set.
+func (o *DslSettings) HasModulation() bool {
+	if o != nil && !IsNil(o.Modulation) {
 		return true
 	}
 
 	return false
 }
 
-// SetModulationType gets a reference to the given int32 and assigns it to the ModulationType field.
-func (o *DslSettings) SetModulationType(v int32) {
-	o.ModulationType = &v
+// SetModulation gets a reference to the given int32 and assigns it to the Modulation field.
+func (o *DslSettings) SetModulation(v int32) {
+	o.Modulation = &v
 }
 
 // GetSra returns the Sra field value if set, zero value otherwise.
@@ -184,14 +184,14 @@ func (o DslSettings) MarshalJSON() ([]byte, error) {
 
 func (o DslSettings) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AnnexType) {
-		toSerialize["annexType"] = o.AnnexType
+	if !IsNil(o.Annex) {
+		toSerialize["annex"] = o.Annex
 	}
 	if !IsNil(o.BitSwap) {
 		toSerialize["bitSwap"] = o.BitSwap
 	}
-	if !IsNil(o.ModulationType) {
-		toSerialize["modulationType"] = o.ModulationType
+	if !IsNil(o.Modulation) {
+		toSerialize["modulation"] = o.Modulation
 	}
 	if !IsNil(o.Sra) {
 		toSerialize["sra"] = o.Sra

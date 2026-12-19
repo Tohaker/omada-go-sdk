@@ -23,7 +23,7 @@ type LocateResultVO struct {
 	LocateEnable *bool `json:"locateEnable,omitempty"`
 	// Mac
 	Mac *string `json:"mac,omitempty"`
-	// The remaining time that the device locate switch is valid
+	// The remaining time that the device locate switch is valid. Unit: second.
 	RestTime *int64 `json:"restTime,omitempty"`
 }
 

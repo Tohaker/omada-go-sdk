@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ActiveEapClientNum** | Pointer to **int32** |  | [optional] 
-**ActiveSwitchClientNum** | Pointer to **int32** |  | [optional] 
-**DisconnectEapClientNum** | Pointer to **int32** |  | [optional] 
-**DisconnectSwitchClientNum** | Pointer to **int32** |  | [optional] 
-**NewEapClientNum** | Pointer to **int32** |  | [optional] 
-**NewSwitchClientNum** | Pointer to **int32** |  | [optional] 
-**Time** | Pointer to **int64** |  | [optional] 
+**ActiveEapClientNum** | Pointer to **int32** | Number of EAP clients online at the statistics time. | [optional] 
+**ActiveSwitchClientNum** | Pointer to **int32** | Number of switch clients online at the statistics time. | [optional] 
+**DisconnectEapClientNum** | Pointer to **int32** | Number of EAP clients disconnected during the statistics interval. | [optional] 
+**DisconnectSwitchClientNum** | Pointer to **int32** | Number of switch clients disconnected during the statistics interval. | [optional] 
+**NewEapClientNum** | Pointer to **int32** | Number of newly online EAP clients during the statistics interval. | [optional] 
+**NewSwitchClientNum** | Pointer to **int32** | Number of newly online switch clients during the statistics interval. | [optional] 
+**Time** | Pointer to **int64** | Timestamp of the statistics data, in seconds. | [optional] 
 
 ## Methods
 

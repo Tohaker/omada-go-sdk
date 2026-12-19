@@ -23,6 +23,7 @@ type GetVpnResponseGridVOVpnTunnelRemoteStatusVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VpnTunnelRemoteStatusVO `json:"data,omitempty"`
 	// Whether the current gateway supports reporting the WireGuard tunnel status, and amount number of connected and disconnected tunnels.
 	SupportWireguardStatus *bool `json:"supportWireguardStatus,omitempty"`

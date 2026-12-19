@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site ID | [optional] 
 **HwVersion** | Pointer to **string** | Device hardware version. | [optional] 
 **Mac** | Pointer to **string** | Device mac. | [optional] 
 **Model** | Pointer to **string** | Device model. | [optional] 
 **ModelVersion** | Pointer to **string** | Device model version. | [optional] 
 **Name** | Pointer to **string** | Device name. | [optional] 
-**Ports** | Pointer to [**DevicePorts**](DevicePorts.md) |  | [optional] 
+**Ports** | Pointer to [**DevicePorts**](DevicePorts.md) | Device ports info. | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **Sn** | Pointer to **string** | Device SN code. | [optional] 
 **Status** | Pointer to **int32** | Device status. | [optional] 
 **Type** | Pointer to **string** | Device type. \&quot;gateway\&quot;, \&quot;switch\&quot; | [optional] 
@@ -33,31 +33,6 @@ will change when the set of required properties is changed
 NewPortDeviceDetailWithDefaults instantiates a new PortDeviceDetail object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *PortDeviceDetail) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *PortDeviceDetail) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *PortDeviceDetail) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *PortDeviceDetail) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetHwVersion
 
@@ -208,6 +183,31 @@ SetPorts sets Ports field to given value.
 `func (o *PortDeviceDetail) HasPorts() bool`
 
 HasPorts returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *PortDeviceDetail) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *PortDeviceDetail) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *PortDeviceDetail) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *PortDeviceDetail) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetSn
 

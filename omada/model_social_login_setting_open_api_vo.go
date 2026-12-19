@@ -19,7 +19,7 @@ import (
 // checks if the SocialLoginSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SocialLoginSettingOpenApiVO{}
 
-// SocialLoginSettingOpenApiVO Social login setting, required when Parameter[authType] is 16. Should be a value as follows:<br/>17: Google
+// SocialLoginSettingOpenApiVO struct for SocialLoginSettingOpenApiVO
 type SocialLoginSettingOpenApiVO struct {
 	// Social login enabled types, should be a value as follows: 17: Google.
 	EnabledTypes []int32 `json:"enabledTypes"`

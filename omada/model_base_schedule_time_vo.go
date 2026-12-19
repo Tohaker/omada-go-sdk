@@ -19,7 +19,7 @@ import (
 // checks if the BaseScheduleTimeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BaseScheduleTimeVO{}
 
-// BaseScheduleTimeVO Backup schedule time occurrence
+// BaseScheduleTimeVO struct for BaseScheduleTimeVO
 type BaseScheduleTimeVO struct {
 	// Day of month when schedule execute, only for timingType: Monthly(3), value is between 1 to 31
 	DayOfMonth *int32 `json:"dayOfMonth,omitempty"`

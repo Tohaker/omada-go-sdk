@@ -19,8 +19,11 @@ var _ MappedNullable = &OswLoopbackInterfaceResultOpenApiVO{}
 
 // OswLoopbackInterfaceResultOpenApiVO struct for OswLoopbackInterfaceResultOpenApiVO
 type OswLoopbackInterfaceResultOpenApiVO struct {
-	// Loopback interface ID
+	// Loopback interface ID, unified primary ID.
 	Id *string `json:"id,omitempty"`
+	// Loopback interface ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
+	LoopbackInterfaceId *string `json:"loopbackInterfaceId,omitempty"`
 }
 
 // NewOswLoopbackInterfaceResultOpenApiVO instantiates a new OswLoopbackInterfaceResultOpenApiVO object
@@ -72,6 +75,41 @@ func (o *OswLoopbackInterfaceResultOpenApiVO) SetId(v string) {
 	o.Id = &v
 }
 
+// GetLoopbackInterfaceId returns the LoopbackInterfaceId field value if set, zero value otherwise.
+// Deprecated
+func (o *OswLoopbackInterfaceResultOpenApiVO) GetLoopbackInterfaceId() string {
+	if o == nil || IsNil(o.LoopbackInterfaceId) {
+		var ret string
+		return ret
+	}
+	return *o.LoopbackInterfaceId
+}
+
+// GetLoopbackInterfaceIdOk returns a tuple with the LoopbackInterfaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *OswLoopbackInterfaceResultOpenApiVO) GetLoopbackInterfaceIdOk() (*string, bool) {
+	if o == nil || IsNil(o.LoopbackInterfaceId) {
+		return nil, false
+	}
+	return o.LoopbackInterfaceId, true
+}
+
+// HasLoopbackInterfaceId returns a boolean if a field has been set.
+func (o *OswLoopbackInterfaceResultOpenApiVO) HasLoopbackInterfaceId() bool {
+	if o != nil && !IsNil(o.LoopbackInterfaceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoopbackInterfaceId gets a reference to the given string and assigns it to the LoopbackInterfaceId field.
+// Deprecated
+func (o *OswLoopbackInterfaceResultOpenApiVO) SetLoopbackInterfaceId(v string) {
+	o.LoopbackInterfaceId = &v
+}
+
 func (o OswLoopbackInterfaceResultOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -84,6 +122,9 @@ func (o OswLoopbackInterfaceResultOpenApiVO) ToMap() (map[string]interface{}, er
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.LoopbackInterfaceId) {
+		toSerialize["loopbackInterfaceId"] = o.LoopbackInterfaceId
 	}
 	return toSerialize, nil
 }

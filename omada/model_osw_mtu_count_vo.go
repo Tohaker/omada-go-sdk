@@ -17,7 +17,7 @@ import (
 // checks if the OswMtuCountVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswMtuCountVO{}
 
-// OswMtuCountVO MTU List
+// OswMtuCountVO struct for OswMtuCountVO
 type OswMtuCountVO struct {
 	// The count of MTU value
 	Count *int32 `json:"count,omitempty"`

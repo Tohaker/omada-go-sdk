@@ -19,6 +19,7 @@ var _ MappedNullable = &CheckFailedDeviceInfoForVlanVO{}
 
 // CheckFailedDeviceInfoForVlanVO struct for CheckFailedDeviceInfoForVlanVO
 type CheckFailedDeviceInfoForVlanVO struct {
+	// Error code
 	ErrorCode *ResErrorCodeVO `json:"errorCode,omitempty"`
 	// check failed device mac
 	Mac *string `json:"mac,omitempty"`

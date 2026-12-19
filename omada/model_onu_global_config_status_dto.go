@@ -19,9 +19,9 @@ var _ MappedNullable = &OnuGlobalConfigStatusDTO{}
 
 // OnuGlobalConfigStatusDTO struct for OnuGlobalConfigStatusDTO
 type OnuGlobalConfigStatusDTO struct {
-	// Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE
+	// Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE.
 	OnuIsolation *string `json:"onuIsolation,omitempty"`
-	// Whether the ONU support isolation.SupportOnuIsolation should be a value as follows:ENABLE,DISABLE
+	// Whether the ONU support isolation.SupportOnuIsolation should be a value as follows:ENABLE,DISABLE.
 	SupportOnuIsolation *string `json:"supportOnuIsolation,omitempty"`
 }
 

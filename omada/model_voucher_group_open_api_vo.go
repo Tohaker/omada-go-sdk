@@ -23,9 +23,11 @@ type VoucherGroupOpenApiVO struct {
 	ApplyToAllPortals *bool `json:"applyToAllPortals,omitempty"`
 	// Create timestamp for the voucher group, unit: millisecond
 	CreatedTime *int64 `json:"createdTime,omitempty"`
-	// Role of the creator of the voucher group
+	// Username of the creator of the voucher group
 	CreatorName *string `json:"creatorName,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Role of the creator of the voucher group
+	CreatorRole *string `json:"creatorRole,omitempty"`
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Description of the voucher group
 	Description *string `json:"description,omitempty"`
@@ -55,7 +57,9 @@ type VoucherGroupOpenApiVO struct {
 	PortalNames []string `json:"portalNames,omitempty"`
 	// Print comments of the voucher group
 	PrintComments *string `json:"printComments,omitempty"`
+	// Rate limit configuring.
 	RateLimit *RateLimitOpenApiVO `json:"rateLimit,omitempty"`
+	// Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required
 	Schedule *VoucherScheduleOpenApiVO `json:"schedule,omitempty"`
 	// The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage
 	TimingType *int32 `json:"timingType,omitempty"`
@@ -190,6 +194,38 @@ func (o *VoucherGroupOpenApiVO) HasCreatorName() bool {
 // SetCreatorName gets a reference to the given string and assigns it to the CreatorName field.
 func (o *VoucherGroupOpenApiVO) SetCreatorName(v string) {
 	o.CreatorName = &v
+}
+
+// GetCreatorRole returns the CreatorRole field value if set, zero value otherwise.
+func (o *VoucherGroupOpenApiVO) GetCreatorRole() string {
+	if o == nil || IsNil(o.CreatorRole) {
+		var ret string
+		return ret
+	}
+	return *o.CreatorRole
+}
+
+// GetCreatorRoleOk returns a tuple with the CreatorRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoucherGroupOpenApiVO) GetCreatorRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.CreatorRole) {
+		return nil, false
+	}
+	return o.CreatorRole, true
+}
+
+// HasCreatorRole returns a boolean if a field has been set.
+func (o *VoucherGroupOpenApiVO) HasCreatorRole() bool {
+	if o != nil && !IsNil(o.CreatorRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorRole gets a reference to the given string and assigns it to the CreatorRole field.
+func (o *VoucherGroupOpenApiVO) SetCreatorRole(v string) {
+	o.CreatorRole = &v
 }
 
 // GetCurrency returns the Currency field value if set, zero value otherwise.
@@ -1074,6 +1110,9 @@ func (o VoucherGroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CreatorName) {
 		toSerialize["creatorName"] = o.CreatorName
+	}
+	if !IsNil(o.CreatorRole) {
+		toSerialize["creatorRole"] = o.CreatorRole
 	}
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency

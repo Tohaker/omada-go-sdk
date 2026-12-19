@@ -19,6 +19,7 @@ var _ MappedNullable = &AppCategoryTrafficsVO{}
 
 // AppCategoryTrafficsVO struct for AppCategoryTrafficsVO
 type AppCategoryTrafficsVO struct {
+	// Application category traffic details
 	Categories []CategoryTrafficDetailVO `json:"categories,omitempty"`
 	// total traffic
 	TotalTraffic *int64 `json:"totalTraffic,omitempty"`

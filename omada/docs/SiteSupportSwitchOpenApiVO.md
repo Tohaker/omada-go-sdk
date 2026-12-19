@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches | [optional] 
-**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches | [optional] 
+**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches. true: Agile Series Switches can be adopted; false: they cannot be adopted. | [optional] 
+**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches. true: Non-Agile Series Switches can be adopted; false: they cannot be adopted. | [optional] 
 
 ## Methods
 

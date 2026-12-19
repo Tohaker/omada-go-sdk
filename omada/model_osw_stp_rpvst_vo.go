@@ -17,7 +17,7 @@ import (
 // checks if the OswStpRpvstVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpRpvstVO{}
 
-// OswStpRpvstVO STP RPVST Config, must not be null when stp is 4.
+// OswStpRpvstVO struct for OswStpRpvstVO
 type OswStpRpvstVO struct {
 	// Instances
 	Instances []OswStpRpvstInstanceVO `json:"instances,omitempty"`

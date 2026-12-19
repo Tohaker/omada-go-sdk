@@ -17,10 +17,92 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
 type SystemSettingsAPI interface {
+
+	/*
+	CheckForHwcUpdateV2 Check the Hardware Contoller update
+
+	Check the Hardware Contoller update.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPICheckForHwcUpdateV2Request
+	*/
+	CheckForHwcUpdateV2(ctx context.Context, omadacId string) SystemSettingsAPICheckForHwcUpdateV2Request
+
+	// CheckForHwcUpdateV2Execute executes the request
+	//  @return OperationResponseCheckHardWareUpgradeResponse
+	CheckForHwcUpdateV2Execute(r SystemSettingsAPICheckForHwcUpdateV2Request) (*OperationResponseCheckHardWareUpgradeResponse, *http.Response, error)
+
+	/*
+	CheckForUpdate Check for update
+
+	Check for update.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPICheckForUpdateRequest
+	*/
+	CheckForUpdate(ctx context.Context, omadacId string) SystemSettingsAPICheckForUpdateRequest
+
+	// CheckForUpdateExecute executes the request
+	//  @return OperationResponseChannelUpgradeResponse
+	CheckForUpdateExecute(r SystemSettingsAPICheckForUpdateRequest) (*OperationResponseChannelUpgradeResponse, *http.Response, error)
+
+	/*
+	DeleteCertificate Delete an existing certificate
+
+	Delete an existing certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param cerId Certificate ID
+	@return SystemSettingsAPIDeleteCertificateRequest
+
+	Deprecated
+	*/
+	DeleteCertificate(ctx context.Context, omadacId string, cerId string) SystemSettingsAPIDeleteCertificateRequest
+
+	// DeleteCertificateExecute executes the request
+	//  @return OperationResponse
+	// Deprecated
+	DeleteCertificateExecute(r SystemSettingsAPIDeleteCertificateRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	DeleteCertificateV2 Delete an existing certificate
+
+	Delete an existing certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param cerId Certificate ID
+	@return SystemSettingsAPIDeleteCertificateV2Request
+	*/
+	DeleteCertificateV2(ctx context.Context, omadacId string, cerId string) SystemSettingsAPIDeleteCertificateV2Request
+
+	// DeleteCertificateV2Execute executes the request
+	//  @return OperationResponse
+	DeleteCertificateV2Execute(r SystemSettingsAPIDeleteCertificateV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	DeleteSSLKey Delete an existing SSL key
+
+	Delete an existing SSL key.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param keyId SSL Key ID
+	@return SystemSettingsAPIDeleteSSLKeyRequest
+	*/
+	DeleteSSLKey(ctx context.Context, omadacId string, keyId string) SystemSettingsAPIDeleteSSLKeyRequest
+
+	// DeleteSSLKeyExecute executes the request
+	//  @return OperationResponse
+	DeleteSSLKeyExecute(r SystemSettingsAPIDeleteSSLKeyRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	DisableControllerUpgradeNotification Turn off the software update push switch
@@ -38,6 +120,54 @@ type SystemSettingsAPI interface {
 	DisableControllerUpgradeNotificationExecute(r SystemSettingsAPIDisableControllerUpgradeNotificationRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	GetCertificate Get certificate
+
+	Get certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetCertificateRequest
+
+	Deprecated
+	*/
+	GetCertificate(ctx context.Context, omadacId string) SystemSettingsAPIGetCertificateRequest
+
+	// GetCertificateExecute executes the request
+	//  @return OperationResponseCertificate
+	// Deprecated
+	GetCertificateExecute(r SystemSettingsAPIGetCertificateRequest) (*OperationResponseCertificate, *http.Response, error)
+
+	/*
+	GetCertificateV2 Get certificate
+
+	Get certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetCertificateV2Request
+	*/
+	GetCertificateV2(ctx context.Context, omadacId string) SystemSettingsAPIGetCertificateV2Request
+
+	// GetCertificateV2Execute executes the request
+	//  @return OperationResponseCertificate
+	GetCertificateV2Execute(r SystemSettingsAPIGetCertificateV2Request) (*OperationResponseCertificate, *http.Response, error)
+
+	/*
+	GetControllerPort Get controller port
+
+	Get controller port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetControllerPortRequest
+	*/
+	GetControllerPort(ctx context.Context, omadacId string) SystemSettingsAPIGetControllerPortRequest
+
+	// GetControllerPortExecute executes the request
+	//  @return OperationResponseControllerPort
+	GetControllerPortExecute(r SystemSettingsAPIGetControllerPortRequest) (*OperationResponseControllerPort, *http.Response, error)
+
+	/*
 	GetControllerStatus Get controller status
 
 	Get controller status.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
@@ -51,10 +181,900 @@ type SystemSettingsAPI interface {
 	// GetControllerStatusExecute executes the request
 	//  @return OperationResponseControllerStatus
 	GetControllerStatusExecute(r SystemSettingsAPIGetControllerStatusRequest) (*OperationResponseControllerStatus, *http.Response, error)
+
+	/*
+	GetDeviceAccessManagement Get device access management
+
+	Get device access management.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetDeviceAccessManagementRequest
+	*/
+	GetDeviceAccessManagement(ctx context.Context, omadacId string) SystemSettingsAPIGetDeviceAccessManagementRequest
+
+	// GetDeviceAccessManagementExecute executes the request
+	//  @return OperationResponseDeviceAccessManagementVO
+	GetDeviceAccessManagementExecute(r SystemSettingsAPIGetDeviceAccessManagementRequest) (*OperationResponseDeviceAccessManagementVO, *http.Response, error)
+
+	/*
+	GetHwcUpgradeStatus Obtain the upgrade status of the Hardware Contoller
+
+	Obtain the upgrade status of the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetHwcUpgradeStatusRequest
+
+	Deprecated
+	*/
+	GetHwcUpgradeStatus(ctx context.Context, omadacId string) SystemSettingsAPIGetHwcUpgradeStatusRequest
+
+	// GetHwcUpgradeStatusExecute executes the request
+	//  @return OperationResponseHardWareUpgradeStatusResponse
+	// Deprecated
+	GetHwcUpgradeStatusExecute(r SystemSettingsAPIGetHwcUpgradeStatusRequest) (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error)
+
+	/*
+	GetHwcUpgradeStatusV2 Obtain the upgrade status of the Hardware Contoller
+
+	Obtain the upgrade status of the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetHwcUpgradeStatusV2Request
+	*/
+	GetHwcUpgradeStatusV2(ctx context.Context, omadacId string) SystemSettingsAPIGetHwcUpgradeStatusV2Request
+
+	// GetHwcUpgradeStatusV2Execute executes the request
+	//  @return OperationResponseHardWareUpgradeStatusResponse
+	GetHwcUpgradeStatusV2Execute(r SystemSettingsAPIGetHwcUpgradeStatusV2Request) (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error)
+
+	/*
+	GetLogging Get logging
+
+	Get logging.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetLoggingRequest
+	*/
+	GetLogging(ctx context.Context, omadacId string) SystemSettingsAPIGetLoggingRequest
+
+	// GetLoggingExecute executes the request
+	//  @return OperationResponseLogLevel
+	GetLoggingExecute(r SystemSettingsAPIGetLoggingRequest) (*OperationResponseLogLevel, *http.Response, error)
+
+	/*
+	GetNotification Get device notification setting
+
+	Get device notification setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Site Manual Firmware Upgrade View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetNotificationRequest
+	*/
+	GetNotification(ctx context.Context, omadacId string) SystemSettingsAPIGetNotificationRequest
+
+	// GetNotificationExecute executes the request
+	//  @return OperationResponseNotificationVO
+	GetNotificationExecute(r SystemSettingsAPIGetNotificationRequest) (*OperationResponseNotificationVO, *http.Response, error)
+
+	/*
+	GetPortalPort Get portal port
+
+	Get portal port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetPortalPortRequest
+	*/
+	GetPortalPort(ctx context.Context, omadacId string) SystemSettingsAPIGetPortalPortRequest
+
+	// GetPortalPortExecute executes the request
+	//  @return OperationResponsePortalPort
+	GetPortalPortExecute(r SystemSettingsAPIGetPortalPortRequest) (*OperationResponsePortalPort, *http.Response, error)
+
+	/*
+	GetUpgradePort Get upgrade port
+
+	Get upgrade port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIGetUpgradePortRequest
+	*/
+	GetUpgradePort(ctx context.Context, omadacId string) SystemSettingsAPIGetUpgradePortRequest
+
+	// GetUpgradePortExecute executes the request
+	//  @return OperationResponseUpgradePort
+	GetUpgradePortExecute(r SystemSettingsAPIGetUpgradePortRequest) (*OperationResponseUpgradePort, *http.Response, error)
+
+	/*
+	ModifyControllerPort Modify controller port
+
+	Modify controller port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyControllerPortRequest
+	*/
+	ModifyControllerPort(ctx context.Context, omadacId string) SystemSettingsAPIModifyControllerPortRequest
+
+	// ModifyControllerPortExecute executes the request
+	//  @return OperationResponse
+	ModifyControllerPortExecute(r SystemSettingsAPIModifyControllerPortRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyDeviceAccessManagement Modify device access management
+
+	Modify device access management.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyDeviceAccessManagementRequest
+	*/
+	ModifyDeviceAccessManagement(ctx context.Context, omadacId string) SystemSettingsAPIModifyDeviceAccessManagementRequest
+
+	// ModifyDeviceAccessManagementExecute executes the request
+	//  @return OperationResponse
+	ModifyDeviceAccessManagementExecute(r SystemSettingsAPIModifyDeviceAccessManagementRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyLogging Modify logging
+
+	Modify logging.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyLoggingRequest
+	*/
+	ModifyLogging(ctx context.Context, omadacId string) SystemSettingsAPIModifyLoggingRequest
+
+	// ModifyLoggingExecute executes the request
+	//  @return OperationResponse
+	ModifyLoggingExecute(r SystemSettingsAPIModifyLoggingRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyNotification1 Modify device notification setting
+
+	Modify device notification setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Manual Firmware Upgrade Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyNotification1Request
+	*/
+	ModifyNotification1(ctx context.Context, omadacId string) SystemSettingsAPIModifyNotification1Request
+
+	// ModifyNotification1Execute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyNotification1Execute(r SystemSettingsAPIModifyNotification1Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyPortalPort Modify portal port
+
+	Modify portal port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyPortalPortRequest
+	*/
+	ModifyPortalPort(ctx context.Context, omadacId string) SystemSettingsAPIModifyPortalPortRequest
+
+	// ModifyPortalPortExecute executes the request
+	//  @return OperationResponse
+	ModifyPortalPortExecute(r SystemSettingsAPIModifyPortalPortRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyUpgradePort Modify upgrade port
+
+	Modify upgrade port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIModifyUpgradePortRequest
+	*/
+	ModifyUpgradePort(ctx context.Context, omadacId string) SystemSettingsAPIModifyUpgradePortRequest
+
+	// ModifyUpgradePortExecute executes the request
+	//  @return OperationResponse
+	ModifyUpgradePortExecute(r SystemSettingsAPIModifyUpgradePortRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	UpgradeHwc Upgrade the Hardware Contoller
+
+	Upgrade the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIUpgradeHwcRequest
+
+	Deprecated
+	*/
+	UpgradeHwc(ctx context.Context, omadacId string) SystemSettingsAPIUpgradeHwcRequest
+
+	// UpgradeHwcExecute executes the request
+	//  @return OperationResponse
+	// Deprecated
+	UpgradeHwcExecute(r SystemSettingsAPIUpgradeHwcRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	UpgradeHwcV2 Upgrade the Hardware Contoller
+
+	Upgrade the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIUpgradeHwcV2Request
+	*/
+	UpgradeHwcV2(ctx context.Context, omadacId string) SystemSettingsAPIUpgradeHwcV2Request
+
+	// UpgradeHwcV2Execute executes the request
+	//  @return OperationResponse
+	UpgradeHwcV2Execute(r SystemSettingsAPIUpgradeHwcV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	UploadCertificate Upload certificate
+
+	Upload certificate, can not be used in MSP mode. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIUploadCertificateRequest
+
+	Deprecated
+	*/
+	UploadCertificate(ctx context.Context, omadacId string) SystemSettingsAPIUploadCertificateRequest
+
+	// UploadCertificateExecute executes the request
+	//  @return OperationResponse
+	// Deprecated
+	UploadCertificateExecute(r SystemSettingsAPIUploadCertificateRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	UploadCertificateV2 Upload certificate
+
+	Upload certificate, can not be used in MSP mode. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIUploadCertificateV2Request
+	*/
+	UploadCertificateV2(ctx context.Context, omadacId string) SystemSettingsAPIUploadCertificateV2Request
+
+	// UploadCertificateV2Execute executes the request
+	//  @return OperationResponse
+	UploadCertificateV2Execute(r SystemSettingsAPIUploadCertificateV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	UploadSSLKey Upload SSL key
+
+	Upload SSL key, can not be used in MSP mode. Only support .pem files. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SystemSettingsAPIUploadSSLKeyRequest
+	*/
+	UploadSSLKey(ctx context.Context, omadacId string) SystemSettingsAPIUploadSSLKeyRequest
+
+	// UploadSSLKeyExecute executes the request
+	//  @return OperationResponse
+	UploadSSLKeyExecute(r SystemSettingsAPIUploadSSLKeyRequest) (*OperationResponse, *http.Response, error)
 }
 
 // SystemSettingsAPIService SystemSettingsAPI service
 type SystemSettingsAPIService service
+
+type SystemSettingsAPICheckForHwcUpdateV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPICheckForHwcUpdateV2Request) Execute() (*OperationResponseCheckHardWareUpgradeResponse, *http.Response, error) {
+	return r.ApiService.CheckForHwcUpdateV2Execute(r)
+}
+
+/*
+CheckForHwcUpdateV2 Check the Hardware Contoller update
+
+Check the Hardware Contoller update.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPICheckForHwcUpdateV2Request
+*/
+func (a *SystemSettingsAPIService) CheckForHwcUpdateV2(ctx context.Context, omadacId string) SystemSettingsAPICheckForHwcUpdateV2Request {
+	return SystemSettingsAPICheckForHwcUpdateV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseCheckHardWareUpgradeResponse
+func (a *SystemSettingsAPIService) CheckForHwcUpdateV2Execute(r SystemSettingsAPICheckForHwcUpdateV2Request) (*OperationResponseCheckHardWareUpgradeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseCheckHardWareUpgradeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.CheckForHwcUpdateV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/hardware/check-firmware"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPICheckForUpdateRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	channelUpgrade *ChannelUpgrade
+}
+
+func (r SystemSettingsAPICheckForUpdateRequest) ChannelUpgrade(channelUpgrade ChannelUpgrade) SystemSettingsAPICheckForUpdateRequest {
+	r.channelUpgrade = &channelUpgrade
+	return r
+}
+
+func (r SystemSettingsAPICheckForUpdateRequest) Execute() (*OperationResponseChannelUpgradeResponse, *http.Response, error) {
+	return r.ApiService.CheckForUpdateExecute(r)
+}
+
+/*
+CheckForUpdate Check for update
+
+Check for update.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPICheckForUpdateRequest
+*/
+func (a *SystemSettingsAPIService) CheckForUpdate(ctx context.Context, omadacId string) SystemSettingsAPICheckForUpdateRequest {
+	return SystemSettingsAPICheckForUpdateRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseChannelUpgradeResponse
+func (a *SystemSettingsAPIService) CheckForUpdateExecute(r SystemSettingsAPICheckForUpdateRequest) (*OperationResponseChannelUpgradeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseChannelUpgradeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.CheckForUpdate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/channel-update"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.channelUpgrade == nil {
+		return localVarReturnValue, nil, reportError("channelUpgrade is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.channelUpgrade
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIDeleteCertificateRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	cerId string
+}
+
+func (r SystemSettingsAPIDeleteCertificateRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DeleteCertificateExecute(r)
+}
+
+/*
+DeleteCertificate Delete an existing certificate
+
+Delete an existing certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param cerId Certificate ID
+ @return SystemSettingsAPIDeleteCertificateRequest
+
+Deprecated
+*/
+func (a *SystemSettingsAPIService) DeleteCertificate(ctx context.Context, omadacId string, cerId string) SystemSettingsAPIDeleteCertificateRequest {
+	return SystemSettingsAPIDeleteCertificateRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		cerId: cerId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+// Deprecated
+func (a *SystemSettingsAPIService) DeleteCertificateExecute(r SystemSettingsAPIDeleteCertificateRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.DeleteCertificate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/certificate/{cerId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"cerId"+"}", url.PathEscape(parameterValueToString(r.cerId, "cerId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIDeleteCertificateV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	cerId string
+}
+
+func (r SystemSettingsAPIDeleteCertificateV2Request) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DeleteCertificateV2Execute(r)
+}
+
+/*
+DeleteCertificateV2 Delete an existing certificate
+
+Delete an existing certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param cerId Certificate ID
+ @return SystemSettingsAPIDeleteCertificateV2Request
+*/
+func (a *SystemSettingsAPIService) DeleteCertificateV2(ctx context.Context, omadacId string, cerId string) SystemSettingsAPIDeleteCertificateV2Request {
+	return SystemSettingsAPIDeleteCertificateV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		cerId: cerId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) DeleteCertificateV2Execute(r SystemSettingsAPIDeleteCertificateV2Request) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.DeleteCertificateV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/certificates/{cerId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"cerId"+"}", url.PathEscape(parameterValueToString(r.cerId, "cerId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIDeleteSSLKeyRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	keyId string
+}
+
+func (r SystemSettingsAPIDeleteSSLKeyRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DeleteSSLKeyExecute(r)
+}
+
+/*
+DeleteSSLKey Delete an existing SSL key
+
+Delete an existing SSL key.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param keyId SSL Key ID
+ @return SystemSettingsAPIDeleteSSLKeyRequest
+*/
+func (a *SystemSettingsAPIService) DeleteSSLKey(ctx context.Context, omadacId string, keyId string) SystemSettingsAPIDeleteSSLKeyRequest {
+	return SystemSettingsAPIDeleteSSLKeyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		keyId: keyId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) DeleteSSLKeyExecute(r SystemSettingsAPIDeleteSSLKeyRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.DeleteSSLKey")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/ssl-key/{keyId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"keyId"+"}", url.PathEscape(parameterValueToString(r.keyId, "keyId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type SystemSettingsAPIDisableControllerUpgradeNotificationRequest struct {
 	ctx context.Context
@@ -99,6 +1119,360 @@ func (a *SystemSettingsAPIService) DisableControllerUpgradeNotificationExecute(r
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/notification/disable"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetCertificateRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetCertificateRequest) Execute() (*OperationResponseCertificate, *http.Response, error) {
+	return r.ApiService.GetCertificateExecute(r)
+}
+
+/*
+GetCertificate Get certificate
+
+Get certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetCertificateRequest
+
+Deprecated
+*/
+func (a *SystemSettingsAPIService) GetCertificate(ctx context.Context, omadacId string) SystemSettingsAPIGetCertificateRequest {
+	return SystemSettingsAPIGetCertificateRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseCertificate
+// Deprecated
+func (a *SystemSettingsAPIService) GetCertificateExecute(r SystemSettingsAPIGetCertificateRequest) (*OperationResponseCertificate, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseCertificate
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetCertificate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/certificate"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetCertificateV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetCertificateV2Request) Execute() (*OperationResponseCertificate, *http.Response, error) {
+	return r.ApiService.GetCertificateV2Execute(r)
+}
+
+/*
+GetCertificateV2 Get certificate
+
+Get certificate.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetCertificateV2Request
+*/
+func (a *SystemSettingsAPIService) GetCertificateV2(ctx context.Context, omadacId string) SystemSettingsAPIGetCertificateV2Request {
+	return SystemSettingsAPIGetCertificateV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseCertificate
+func (a *SystemSettingsAPIService) GetCertificateV2Execute(r SystemSettingsAPIGetCertificateV2Request) (*OperationResponseCertificate, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseCertificate
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetCertificateV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/system/setting/certificates"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetControllerPortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetControllerPortRequest) Execute() (*OperationResponseControllerPort, *http.Response, error) {
+	return r.ApiService.GetControllerPortExecute(r)
+}
+
+/*
+GetControllerPort Get controller port
+
+Get controller port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetControllerPortRequest
+*/
+func (a *SystemSettingsAPIService) GetControllerPort(ctx context.Context, omadacId string) SystemSettingsAPIGetControllerPortRequest {
+	return SystemSettingsAPIGetControllerPortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseControllerPort
+func (a *SystemSettingsAPIService) GetControllerPortExecute(r SystemSettingsAPIGetControllerPortRequest) (*OperationResponseControllerPort, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseControllerPort
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetControllerPort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/controller-port"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -238,6 +1612,2294 @@ func (a *SystemSettingsAPIService) GetControllerStatusExecute(r SystemSettingsAP
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetDeviceAccessManagementRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetDeviceAccessManagementRequest) Execute() (*OperationResponseDeviceAccessManagementVO, *http.Response, error) {
+	return r.ApiService.GetDeviceAccessManagementExecute(r)
+}
+
+/*
+GetDeviceAccessManagement Get device access management
+
+Get device access management.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetDeviceAccessManagementRequest
+*/
+func (a *SystemSettingsAPIService) GetDeviceAccessManagement(ctx context.Context, omadacId string) SystemSettingsAPIGetDeviceAccessManagementRequest {
+	return SystemSettingsAPIGetDeviceAccessManagementRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceAccessManagementVO
+func (a *SystemSettingsAPIService) GetDeviceAccessManagementExecute(r SystemSettingsAPIGetDeviceAccessManagementRequest) (*OperationResponseDeviceAccessManagementVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceAccessManagementVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetDeviceAccessManagement")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/controller/setting/services/device-access"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetHwcUpgradeStatusRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetHwcUpgradeStatusRequest) Execute() (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error) {
+	return r.ApiService.GetHwcUpgradeStatusExecute(r)
+}
+
+/*
+GetHwcUpgradeStatus Obtain the upgrade status of the Hardware Contoller
+
+Obtain the upgrade status of the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetHwcUpgradeStatusRequest
+
+Deprecated
+*/
+func (a *SystemSettingsAPIService) GetHwcUpgradeStatus(ctx context.Context, omadacId string) SystemSettingsAPIGetHwcUpgradeStatusRequest {
+	return SystemSettingsAPIGetHwcUpgradeStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseHardWareUpgradeStatusResponse
+// Deprecated
+func (a *SystemSettingsAPIService) GetHwcUpgradeStatusExecute(r SystemSettingsAPIGetHwcUpgradeStatusRequest) (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseHardWareUpgradeStatusResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetHwcUpgradeStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/hardware/upgradeStatus"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetHwcUpgradeStatusV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetHwcUpgradeStatusV2Request) Execute() (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error) {
+	return r.ApiService.GetHwcUpgradeStatusV2Execute(r)
+}
+
+/*
+GetHwcUpgradeStatusV2 Obtain the upgrade status of the Hardware Contoller
+
+Obtain the upgrade status of the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetHwcUpgradeStatusV2Request
+*/
+func (a *SystemSettingsAPIService) GetHwcUpgradeStatusV2(ctx context.Context, omadacId string) SystemSettingsAPIGetHwcUpgradeStatusV2Request {
+	return SystemSettingsAPIGetHwcUpgradeStatusV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseHardWareUpgradeStatusResponse
+func (a *SystemSettingsAPIService) GetHwcUpgradeStatusV2Execute(r SystemSettingsAPIGetHwcUpgradeStatusV2Request) (*OperationResponseHardWareUpgradeStatusResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseHardWareUpgradeStatusResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetHwcUpgradeStatusV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/hardware/upgrade-status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetLoggingRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetLoggingRequest) Execute() (*OperationResponseLogLevel, *http.Response, error) {
+	return r.ApiService.GetLoggingExecute(r)
+}
+
+/*
+GetLogging Get logging
+
+Get logging.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetLoggingRequest
+*/
+func (a *SystemSettingsAPIService) GetLogging(ctx context.Context, omadacId string) SystemSettingsAPIGetLoggingRequest {
+	return SystemSettingsAPIGetLoggingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLogLevel
+func (a *SystemSettingsAPIService) GetLoggingExecute(r SystemSettingsAPIGetLoggingRequest) (*OperationResponseLogLevel, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLogLevel
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetLogging")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/logging"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetNotificationRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetNotificationRequest) Execute() (*OperationResponseNotificationVO, *http.Response, error) {
+	return r.ApiService.GetNotificationExecute(r)
+}
+
+/*
+GetNotification Get device notification setting
+
+Get device notification setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Site Manual Firmware Upgrade View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetNotificationRequest
+*/
+func (a *SystemSettingsAPIService) GetNotification(ctx context.Context, omadacId string) SystemSettingsAPIGetNotificationRequest {
+	return SystemSettingsAPIGetNotificationRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNotificationVO
+func (a *SystemSettingsAPIService) GetNotificationExecute(r SystemSettingsAPIGetNotificationRequest) (*OperationResponseNotificationVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNotificationVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetNotification")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/controller/settings/network/notifications"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetPortalPortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetPortalPortRequest) Execute() (*OperationResponsePortalPort, *http.Response, error) {
+	return r.ApiService.GetPortalPortExecute(r)
+}
+
+/*
+GetPortalPort Get portal port
+
+Get portal port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetPortalPortRequest
+*/
+func (a *SystemSettingsAPIService) GetPortalPort(ctx context.Context, omadacId string) SystemSettingsAPIGetPortalPortRequest {
+	return SystemSettingsAPIGetPortalPortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponsePortalPort
+func (a *SystemSettingsAPIService) GetPortalPortExecute(r SystemSettingsAPIGetPortalPortRequest) (*OperationResponsePortalPort, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponsePortalPort
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetPortalPort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/portal-port"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIGetUpgradePortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIGetUpgradePortRequest) Execute() (*OperationResponseUpgradePort, *http.Response, error) {
+	return r.ApiService.GetUpgradePortExecute(r)
+}
+
+/*
+GetUpgradePort Get upgrade port
+
+Get upgrade port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIGetUpgradePortRequest
+*/
+func (a *SystemSettingsAPIService) GetUpgradePort(ctx context.Context, omadacId string) SystemSettingsAPIGetUpgradePortRequest {
+	return SystemSettingsAPIGetUpgradePortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradePort
+func (a *SystemSettingsAPIService) GetUpgradePortExecute(r SystemSettingsAPIGetUpgradePortRequest) (*OperationResponseUpgradePort, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradePort
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.GetUpgradePort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/upgrade-port"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyControllerPortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	controllerPort *ControllerPort
+}
+
+func (r SystemSettingsAPIModifyControllerPortRequest) ControllerPort(controllerPort ControllerPort) SystemSettingsAPIModifyControllerPortRequest {
+	r.controllerPort = &controllerPort
+	return r
+}
+
+func (r SystemSettingsAPIModifyControllerPortRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyControllerPortExecute(r)
+}
+
+/*
+ModifyControllerPort Modify controller port
+
+Modify controller port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyControllerPortRequest
+*/
+func (a *SystemSettingsAPIService) ModifyControllerPort(ctx context.Context, omadacId string) SystemSettingsAPIModifyControllerPortRequest {
+	return SystemSettingsAPIModifyControllerPortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) ModifyControllerPortExecute(r SystemSettingsAPIModifyControllerPortRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyControllerPort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/controller-port"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.controllerPort == nil {
+		return localVarReturnValue, nil, reportError("controllerPort is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.controllerPort
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyDeviceAccessManagementRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	deviceAccessManagementVO *DeviceAccessManagementVO
+}
+
+func (r SystemSettingsAPIModifyDeviceAccessManagementRequest) DeviceAccessManagementVO(deviceAccessManagementVO DeviceAccessManagementVO) SystemSettingsAPIModifyDeviceAccessManagementRequest {
+	r.deviceAccessManagementVO = &deviceAccessManagementVO
+	return r
+}
+
+func (r SystemSettingsAPIModifyDeviceAccessManagementRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyDeviceAccessManagementExecute(r)
+}
+
+/*
+ModifyDeviceAccessManagement Modify device access management
+
+Modify device access management.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyDeviceAccessManagementRequest
+*/
+func (a *SystemSettingsAPIService) ModifyDeviceAccessManagement(ctx context.Context, omadacId string) SystemSettingsAPIModifyDeviceAccessManagementRequest {
+	return SystemSettingsAPIModifyDeviceAccessManagementRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) ModifyDeviceAccessManagementExecute(r SystemSettingsAPIModifyDeviceAccessManagementRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyDeviceAccessManagement")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/controller/setting/services/device-access"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deviceAccessManagementVO == nil {
+		return localVarReturnValue, nil, reportError("deviceAccessManagementVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deviceAccessManagementVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyLoggingRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	logLevel *LogLevel
+}
+
+func (r SystemSettingsAPIModifyLoggingRequest) LogLevel(logLevel LogLevel) SystemSettingsAPIModifyLoggingRequest {
+	r.logLevel = &logLevel
+	return r
+}
+
+func (r SystemSettingsAPIModifyLoggingRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyLoggingExecute(r)
+}
+
+/*
+ModifyLogging Modify logging
+
+Modify logging.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyLoggingRequest
+*/
+func (a *SystemSettingsAPIService) ModifyLogging(ctx context.Context, omadacId string) SystemSettingsAPIModifyLoggingRequest {
+	return SystemSettingsAPIModifyLoggingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) ModifyLoggingExecute(r SystemSettingsAPIModifyLoggingRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyLogging")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/logging"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.logLevel == nil {
+		return localVarReturnValue, nil, reportError("logLevel is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.logLevel
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyNotification1Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	notificationVO *NotificationVO
+}
+
+func (r SystemSettingsAPIModifyNotification1Request) NotificationVO(notificationVO NotificationVO) SystemSettingsAPIModifyNotification1Request {
+	r.notificationVO = &notificationVO
+	return r
+}
+
+func (r SystemSettingsAPIModifyNotification1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyNotification1Execute(r)
+}
+
+/*
+ModifyNotification1 Modify device notification setting
+
+Modify device notification setting.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Manual Firmware Upgrade Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyNotification1Request
+*/
+func (a *SystemSettingsAPIService) ModifyNotification1(ctx context.Context, omadacId string) SystemSettingsAPIModifyNotification1Request {
+	return SystemSettingsAPIModifyNotification1Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SystemSettingsAPIService) ModifyNotification1Execute(r SystemSettingsAPIModifyNotification1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyNotification1")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/controller/settings/network/notifications"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.notificationVO == nil {
+		return localVarReturnValue, nil, reportError("notificationVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.notificationVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyPortalPortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	portalPort *PortalPort
+}
+
+func (r SystemSettingsAPIModifyPortalPortRequest) PortalPort(portalPort PortalPort) SystemSettingsAPIModifyPortalPortRequest {
+	r.portalPort = &portalPort
+	return r
+}
+
+func (r SystemSettingsAPIModifyPortalPortRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyPortalPortExecute(r)
+}
+
+/*
+ModifyPortalPort Modify portal port
+
+Modify portal port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyPortalPortRequest
+*/
+func (a *SystemSettingsAPIService) ModifyPortalPort(ctx context.Context, omadacId string) SystemSettingsAPIModifyPortalPortRequest {
+	return SystemSettingsAPIModifyPortalPortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) ModifyPortalPortExecute(r SystemSettingsAPIModifyPortalPortRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyPortalPort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/portal-port"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.portalPort == nil {
+		return localVarReturnValue, nil, reportError("portalPort is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.portalPort
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIModifyUpgradePortRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	upgradePort *UpgradePort
+}
+
+func (r SystemSettingsAPIModifyUpgradePortRequest) UpgradePort(upgradePort UpgradePort) SystemSettingsAPIModifyUpgradePortRequest {
+	r.upgradePort = &upgradePort
+	return r
+}
+
+func (r SystemSettingsAPIModifyUpgradePortRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyUpgradePortExecute(r)
+}
+
+/*
+ModifyUpgradePort Modify upgrade port
+
+Modify upgrade port.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIModifyUpgradePortRequest
+*/
+func (a *SystemSettingsAPIService) ModifyUpgradePort(ctx context.Context, omadacId string) SystemSettingsAPIModifyUpgradePortRequest {
+	return SystemSettingsAPIModifyUpgradePortRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) ModifyUpgradePortExecute(r SystemSettingsAPIModifyUpgradePortRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.ModifyUpgradePort")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/upgrade-port"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.upgradePort == nil {
+		return localVarReturnValue, nil, reportError("upgradePort is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.upgradePort
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIUpgradeHwcRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIUpgradeHwcRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.UpgradeHwcExecute(r)
+}
+
+/*
+UpgradeHwc Upgrade the Hardware Contoller
+
+Upgrade the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIUpgradeHwcRequest
+
+Deprecated
+*/
+func (a *SystemSettingsAPIService) UpgradeHwc(ctx context.Context, omadacId string) SystemSettingsAPIUpgradeHwcRequest {
+	return SystemSettingsAPIUpgradeHwcRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+// Deprecated
+func (a *SystemSettingsAPIService) UpgradeHwcExecute(r SystemSettingsAPIUpgradeHwcRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.UpgradeHwc")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/hardware/upgradeFirmware"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIUpgradeHwcV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+}
+
+func (r SystemSettingsAPIUpgradeHwcV2Request) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.UpgradeHwcV2Execute(r)
+}
+
+/*
+UpgradeHwcV2 Upgrade the Hardware Contoller
+
+Upgrade the Hardware Contoller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIUpgradeHwcV2Request
+*/
+func (a *SystemSettingsAPIService) UpgradeHwcV2(ctx context.Context, omadacId string) SystemSettingsAPIUpgradeHwcV2Request {
+	return SystemSettingsAPIUpgradeHwcV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) UpgradeHwcV2Execute(r SystemSettingsAPIUpgradeHwcV2Request) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.UpgradeHwcV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/hardware/upgrade-firmware"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIUploadCertificateRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	cerName *string
+	file *os.File
+}
+
+// Upload certificate file name
+func (r SystemSettingsAPIUploadCertificateRequest) CerName(cerName string) SystemSettingsAPIUploadCertificateRequest {
+	r.cerName = &cerName
+	return r
+}
+
+// Upload certificate file
+func (r SystemSettingsAPIUploadCertificateRequest) File(file *os.File) SystemSettingsAPIUploadCertificateRequest {
+	r.file = file
+	return r
+}
+
+func (r SystemSettingsAPIUploadCertificateRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.UploadCertificateExecute(r)
+}
+
+/*
+UploadCertificate Upload certificate
+
+Upload certificate, can not be used in MSP mode. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIUploadCertificateRequest
+
+Deprecated
+*/
+func (a *SystemSettingsAPIService) UploadCertificate(ctx context.Context, omadacId string) SystemSettingsAPIUploadCertificateRequest {
+	return SystemSettingsAPIUploadCertificateRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+// Deprecated
+func (a *SystemSettingsAPIService) UploadCertificateExecute(r SystemSettingsAPIUploadCertificateRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.UploadCertificate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/certificate"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.cerName == nil {
+		return localVarReturnValue, nil, reportError("cerName is required and must be specified")
+	}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "cerName", r.cerName, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIUploadCertificateV2Request struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	cerName *string
+	file *os.File
+}
+
+// Upload certificate file name
+func (r SystemSettingsAPIUploadCertificateV2Request) CerName(cerName string) SystemSettingsAPIUploadCertificateV2Request {
+	r.cerName = &cerName
+	return r
+}
+
+// Upload certificate file
+func (r SystemSettingsAPIUploadCertificateV2Request) File(file *os.File) SystemSettingsAPIUploadCertificateV2Request {
+	r.file = file
+	return r
+}
+
+func (r SystemSettingsAPIUploadCertificateV2Request) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.UploadCertificateV2Execute(r)
+}
+
+/*
+UploadCertificateV2 Upload certificate
+
+Upload certificate, can not be used in MSP mode. Only support .pem, .pfx, .jks files. Certificate name should be the same as the file name.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIUploadCertificateV2Request
+*/
+func (a *SystemSettingsAPIService) UploadCertificateV2(ctx context.Context, omadacId string) SystemSettingsAPIUploadCertificateV2Request {
+	return SystemSettingsAPIUploadCertificateV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) UploadCertificateV2Execute(r SystemSettingsAPIUploadCertificateV2Request) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.UploadCertificateV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/system/setting/certificates"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.cerName == nil {
+		return localVarReturnValue, nil, reportError("cerName is required and must be specified")
+	}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "cerName", r.cerName, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SystemSettingsAPIUploadSSLKeyRequest struct {
+	ctx context.Context
+	ApiService SystemSettingsAPI
+	omadacId string
+	keyName *string
+	file *os.File
+}
+
+// The name used to identify the uploaded SSL key entry in the controller. Provide a non-empty name.
+func (r SystemSettingsAPIUploadSSLKeyRequest) KeyName(keyName string) SystemSettingsAPIUploadSSLKeyRequest {
+	r.keyName = &keyName
+	return r
+}
+
+func (r SystemSettingsAPIUploadSSLKeyRequest) File(file *os.File) SystemSettingsAPIUploadSSLKeyRequest {
+	r.file = file
+	return r
+}
+
+func (r SystemSettingsAPIUploadSSLKeyRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.UploadSSLKeyExecute(r)
+}
+
+/*
+UploadSSLKey Upload SSL key
+
+Upload SSL key, can not be used in MSP mode. Only support .pem files. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SystemSettingsAPIUploadSSLKeyRequest
+*/
+func (a *SystemSettingsAPIService) UploadSSLKey(ctx context.Context, omadacId string) SystemSettingsAPIUploadSSLKeyRequest {
+	return SystemSettingsAPIUploadSSLKeyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *SystemSettingsAPIService) UploadSSLKeyExecute(r SystemSettingsAPIUploadSSLKeyRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SystemSettingsAPIService.UploadSSLKey")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/system/setting/ssl-key"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.keyName == nil {
+		return localVarReturnValue, nil, reportError("keyName is required and must be specified")
+	}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "keyName", r.keyName, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
 	}
 	if r.ctx != nil {
 		// API Key Authentication

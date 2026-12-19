@@ -17,7 +17,7 @@ import (
 // checks if the ClientCardDataVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientCardDataVO{}
 
-// ClientCardDataVO SNR distribution card data. Only present when 'snr' is requested.
+// ClientCardDataVO struct for ClientCardDataVO
 type ClientCardDataVO struct {
 	// Distribution buckets for this card
 	Buckets []ClientCardBucketVO `json:"buckets,omitempty"`

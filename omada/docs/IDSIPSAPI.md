@@ -1,6 +1,6 @@
 # IDSIPSAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**DeleteBlockList**](IDSIPSAPI.md#deleteblocklist) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/block-list/{entryId} | Delete block list
 [**DeleteSignature**](IDSIPSAPI.md#deletesignature) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature/{signId} | Delete signature
 [**EditAllowList**](IDSIPSAPI.md#editallowlist) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/allow-list | Edit allow list
-[**GetGridAllowList**](IDSIPSAPI.md#getgridallowlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/allow-list | Get grid ips allow list
+[**GetGridAllowList**](IDSIPSAPI.md#getgridallowlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/allow-list | Get grid IPS allow list
 [**GetGridBlockList**](IDSIPSAPI.md#getgridblocklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/grid/block-list | Get grid IPS block list
 [**GetGridSignature**](IDSIPSAPI.md#getgridsignature) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips/signature | Get signature list
 [**GetIpsConfig**](IDSIPSAPI.md#getipsconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/network-security/ips | Get site IDS/IPS config
@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## CreateAllowList
 
-> OperationResponse CreateAllowList(ctx, omadacId, siteId).NewIPSAllowListEntry(newIPSAllowListEntry).Execute()
+> OperationResponseResponseIdVO CreateAllowList(ctx, omadacId, siteId).NewIPSAllowListEntry(newIPSAllowListEntry).Execute()
 
 Create new allow list
 
@@ -41,7 +41,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	newIPSAllowListEntry := *openapiclient.NewNewIPSAllowListEntry() // NewIPSAllowListEntry | 
+	newIPSAllowListEntry := *openapiclient.NewNewIPSAllowListEntry(int32(123), int32(123)) // NewIPSAllowListEntry | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -50,7 +50,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `IDSIPSAPI.CreateAllowList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateAllowList`: OperationResponse
+	// response from `CreateAllowList`: OperationResponseResponseIdVO
 	fmt.Fprintf(os.Stdout, "Response from `IDSIPSAPI.CreateAllowList`: %v\n", resp)
 }
 ```
@@ -77,7 +77,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseResponseIdVO**](OperationResponseResponseIdVO.md)
 
 ### Authorization
 
@@ -116,7 +116,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	entryId := "entryId_example" // string | Allow entry ID
+	entryId := "entryId_example" // string | Entry ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -138,7 +138,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**entryId** | **string** | Allow entry ID | 
+**entryId** | **string** | Entry ID | 
 
 ### Other Parameters
 
@@ -192,7 +192,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	entryId := "entryId_example" // string | Block entry ID
+	entryId := "entryId_example" // string | Entry ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -214,7 +214,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**entryId** | **string** | Block entry ID | 
+**entryId** | **string** | Entry ID | 
 
 ### Other Parameters
 
@@ -398,9 +398,9 @@ Name | Type | Description  | Notes
 
 ## GetGridAllowList
 
-> OperationResponse GetGridAllowList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+> OperationResponseGridVOIpsAllowListEntry GetGridAllowList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
-Get grid ips allow list
+Get grid IPS allow list
 
 
 
@@ -419,8 +419,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field IP / Subnet (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -430,7 +430,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `IDSIPSAPI.GetGridAllowList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridAllowList`: OperationResponse
+	// response from `GetGridAllowList`: OperationResponseGridVOIpsAllowListEntry
 	fmt.Fprintf(os.Stdout, "Response from `IDSIPSAPI.GetGridAllowList`: %v\n", resp)
 }
 ```
@@ -453,13 +453,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field IP / Subnet | 
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseGridVOIpsAllowListEntry**](OperationResponseGridVOIpsAllowListEntry.md)
 
 ### Authorization
 
@@ -498,8 +498,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field Name/Source Ip/Destination (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -532,8 +532,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field Name/Source Ip/Destination | 
 
 ### Return type
@@ -577,8 +577,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -610,8 +610,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 

@@ -17,7 +17,7 @@ import (
 // checks if the FormAuthCardAnswerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FormAuthCardAnswerOpenApiVO{}
 
-// FormAuthCardAnswerOpenApiVO Answers submitted by users.
+// FormAuthCardAnswerOpenApiVO struct for FormAuthCardAnswerOpenApiVO
 type FormAuthCardAnswerOpenApiVO struct {
 	// Drop-down menu or answer list for multiple-choice questions (exists if and only if cardType is 0, 1, 2)
 	ChoiceAnswer []int32 `json:"choiceAnswer,omitempty"`

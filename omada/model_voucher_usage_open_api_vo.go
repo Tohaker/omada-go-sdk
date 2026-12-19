@@ -17,17 +17,17 @@ import (
 // checks if the VoucherUsageOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoucherUsageOpenApiVO{}
 
-// VoucherUsageOpenApiVO Data points of vouchers
+// VoucherUsageOpenApiVO struct for VoucherUsageOpenApiVO
 type VoucherUsageOpenApiVO struct {
 	// Amount of vouchers
 	Amount *string `json:"amount,omitempty"`
 	// Count of vouchers
 	Count *int32 `json:"count,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Timestamp of the data point, unit: MS
 	Time *int64 `json:"time,omitempty"`
-	// Time interval of each data point
+	// Time interval of each data point. unit: millisecond
 	TimeInterval *int32 `json:"timeInterval,omitempty"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the NetworkWithServerVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NetworkWithServerVO{}
 
-// NetworkWithServerVO Networks With Dhcp Servers
+// NetworkWithServerVO struct for NetworkWithServerVO
 type NetworkWithServerVO struct {
 	// LAN Network ID
 	Id *string `json:"id,omitempty"`

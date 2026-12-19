@@ -17,7 +17,7 @@ import (
 // checks if the RssiDistributionVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RssiDistributionVO{}
 
-// RssiDistributionVO Clients RSSI distribution trend
+// RssiDistributionVO struct for RssiDistributionVO
 type RssiDistributionVO struct {
 	// RSSI distribution: [>=−65dBm, [−72,−65), <−72dBm]
 	RssiDistribution []int32 `json:"rssiDistribution,omitempty"`

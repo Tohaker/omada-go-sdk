@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ConfigItemDeleteList** | Pointer to **[]int32** | Config item delete list | [optional] 
 **ConfigItemEditList** | Pointer to [**[]OntPortVlanConfigItemDTO**](OntPortVlanConfigItemDTO.md) | Config item edit list | [optional] 
 **ServiceId** | Pointer to **int32** | The associated Service Profile ID | [optional] 
-**VlanConfigMode** | **string** | Vlan config mode.VlanConfigMode should be a value as follows:TRANSPARENT,OTHERS | 
+**VlanConfigMode** | **string** | VLAN config mode should be a value as follows: TRANSPARENT; OTHERS. | 
 
 ## Methods
 

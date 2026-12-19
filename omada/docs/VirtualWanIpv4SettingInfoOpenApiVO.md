@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ipv4Dhcp** | Pointer to [**VirtualWanIpv4DhcpOpenApiVO**](VirtualWanIpv4DhcpOpenApiVO.md) |  | [optional] 
-**Ipv4Pppoe** | Pointer to [**VirtualWanIpv4PppoeOpenApiVO**](VirtualWanIpv4PppoeOpenApiVO.md) |  | [optional] 
-**Ipv4Static** | Pointer to [**VirtualWanIpv4StaticOpenApiVO**](VirtualWanIpv4StaticOpenApiVO.md) |  | [optional] 
+**Ipv4Dhcp** | Pointer to [**VirtualWanIpv4DhcpOpenApiVO**](VirtualWanIpv4DhcpOpenApiVO.md) | IPv4 DHCP settings. Available when [proto] is DHCP. | [optional] 
+**Ipv4Pppoe** | Pointer to [**VirtualWanIpv4PppoeOpenApiVO**](VirtualWanIpv4PppoeOpenApiVO.md) | IPv4 PPPoE settings. Available when [proto] is PPPoE. | [optional] 
+**Ipv4Static** | Pointer to [**VirtualWanIpv4StaticOpenApiVO**](VirtualWanIpv4StaticOpenApiVO.md) | IPv4 static settings. Available when [proto] is static. | [optional] 
 **Proto** | Pointer to **string** | Virtual WAN IPv4 connection type. | [optional] 
 **ProtoType** | Pointer to **int32** | Virtual WAN IPv4 proto type, 0:static; 1:DHCP; 2:PPPoE. | [optional] 
 **QosTag** | Pointer to **int32** | Qos Tag. | [optional] 

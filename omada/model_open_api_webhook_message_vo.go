@@ -17,7 +17,7 @@ import (
 // checks if the OpenApiWebhookMessageVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OpenApiWebhookMessageVO{}
 
-// OpenApiWebhookMessageVO Webhook Message
+// OpenApiWebhookMessageVO struct for OpenApiWebhookMessageVO
 type OpenApiWebhookMessageVO struct {
 	// Http Message Code of Webhook Push
 	MessageCode *int32 `json:"messageCode,omitempty"`

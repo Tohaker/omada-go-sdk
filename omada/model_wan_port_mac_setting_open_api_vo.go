@@ -19,7 +19,7 @@ import (
 // checks if the WanPortMacSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanPortMacSettingOpenApiVO{}
 
-// WanPortMacSettingOpenApiVO Port MAC setting
+// WanPortMacSettingOpenApiVO struct for WanPortMacSettingOpenApiVO
 type WanPortMacSettingOpenApiVO struct {
 	// It is required when [method] is 1.
 	Mac *string `json:"mac,omitempty"`

@@ -19,18 +19,31 @@ var _ MappedNullable = &KnownClientVO{}
 
 // KnownClientVO struct for KnownClientVO
 type KnownClientVO struct {
+	// Whether the client is blocked.
 	Block *bool `json:"block,omitempty"`
+	// Whether the client does not support the blocking feature.
 	BlockDisable *bool `json:"blockDisable,omitempty"`
+	// Cumulative client download traffic, in bytes.
 	Download *int64 `json:"download,omitempty"`
+	// Client online duration, in seconds.
 	Duration *int64 `json:"duration,omitempty"`
+	// Whether the client is a guest client.
 	Guest *bool `json:"guest,omitempty"`
+	// Timestamp when the client was last online.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
+	// Whether the client has the lock-to-AP configuration enabled.
 	LockToAp *bool `json:"lockToAp,omitempty"`
+	// Known client MAC address, returned in the MAC display format configured for the system.
 	Mac *string `json:"mac,omitempty"`
+	// Whether this is the current management client.
 	Manager *bool `json:"manager,omitempty"`
+	// Known client name.
 	Name *string `json:"name,omitempty"`
+	// Cumulative client upload traffic, in bytes.
 	Upload *int64 `json:"upload,omitempty"`
+	// Client VLAN ID.
 	Vid *int32 `json:"vid,omitempty"`
+	// Whether the client is wireless.
 	Wireless *bool `json:"wireless,omitempty"`
 }
 

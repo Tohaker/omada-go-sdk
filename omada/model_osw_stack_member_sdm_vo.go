@@ -17,7 +17,7 @@ import (
 // checks if the OswStackMemberSdmVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberSdmVO{}
 
-// OswStackMemberSdmVO The sdm resources usage detail of stack members
+// OswStackMemberSdmVO struct for OswStackMemberSdmVO
 type OswStackMemberSdmVO struct {
 	// Mac of device.
 	DeviceMac *string `json:"deviceMac,omitempty"`

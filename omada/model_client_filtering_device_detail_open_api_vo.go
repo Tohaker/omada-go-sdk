@@ -17,7 +17,7 @@ import (
 // checks if the ClientFilteringDeviceDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientFilteringDeviceDetailOpenApiVO{}
 
-// ClientFilteringDeviceDetailOpenApiVO Device detail info list.
+// ClientFilteringDeviceDetailOpenApiVO struct for ClientFilteringDeviceDetailOpenApiVO
 type ClientFilteringDeviceDetailOpenApiVO struct {
 	// Device MAC
 	Mac *string `json:"mac,omitempty"`

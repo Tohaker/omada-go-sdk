@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description of firmware | [optional] 
-**TargetEnable** | Pointer to **bool** | Do the sites set up specified firmware, it should be a value as follows: true, false | [optional] 
+**TargetEnable** | Pointer to **bool** | Do the sites set up specified firmware. true: target sites use the specified firmware; false: no target sites are specified. | [optional] 
 **TargetSites** | Pointer to **[]string** | Target sites ID, it exists when \&quot;targetEnable\&quot; is true | [optional] 
 
 ## Methods

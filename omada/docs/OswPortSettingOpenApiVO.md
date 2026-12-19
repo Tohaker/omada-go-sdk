@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) |  | [optional] 
-**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) | Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit). | [optional] 
+**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false or operation is aggregating (or mirroring, for Storm Control only): 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true. | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) | Dhcp L2 Relay Setting | [optional] 
 **Dot1pPriority** | Pointer to **int32** | Dot1p Priority | [optional] 
 **Dot1x** | Pointer to **int32** | Dot1x should be a value as follows: 0: Force unauthorized; 1: Force authorized; 2: Auto | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **FastLeaveEnable** | Pointer to **bool** | Indicates whether igmpSnooping fastLeave is enabled | [optional] 
 **FlowControlEnable** | Pointer to **bool** | FlowControl enable status | [optional] 
 **IgmpFastLeaveEnable** | Pointer to **bool** | Indicates whether igmp fast leave is enabled | [optional] 
-**LagSetting** | Pointer to [**OswLagBasicVO**](OswLagBasicVO.md) |  | [optional] 
+**LagSetting** | Pointer to [**OswLagBasicVO**](OswLagBasicVO.md) | Basic configuration of the LAG to which the current port belongs. Required (with lagId/id and lagType) when operation is \&quot;aggregating\&quot;. | [optional] 
 **LinkSpeed** | Pointer to **int32** | LinkSpeed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G; 7: 25G; 8: 100G; 9: 40G. | [optional] 
 **LldpMedEnable** | Pointer to **bool** | LLDP-MED enable status | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | LoopbackDetect enable status | [optional] 
@@ -23,16 +23,16 @@ Name | Type | Description | Notes
 **MirroredLags** | Pointer to **[]int32** | Monitored LAG | [optional] 
 **MirroredPorts** | Pointer to **[]int32** | Monitored Port | [optional] 
 **MldFastLeaveEnable** | Pointer to **bool** | Indicates whether mld fast leave is enabled | [optional] 
-**Name** | Pointer to **string** | Port name | [optional] 
-**Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING | [optional] 
+**Name** | Pointer to **string** | Port name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \&quot;, should not start with +, @, &#x3D; or -, and should not contain emoji characters. | [optional] 
+**Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING. When operation is \&quot;aggregating\&quot;, lagSetting, lagSetting.lagId (or id) and lagSetting.lagType are required. | [optional] 
 **Poe** | Pointer to **int32** | PoE switch should be a value as follows: 0: Off; 1: 802.3at/af | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Port-isolation enable status | [optional] 
 **ProfileId** | Pointer to **string** | Lan Profile ID | [optional] 
 **ProfileOverrideEnable** | **bool** | Indicates whether to enable Profile Override | 
 **SpanningTreeEnable** | Pointer to **bool** | SpanningTree enable status | [optional] 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**OswStormCtrlOpenApiVO**](OswStormCtrlOpenApiVO.md) |  | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Setting | [optional] 
+**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) | Port Stack Setting | [optional] 
+**StormCtrl** | Pointer to [**OswStormCtrlOpenApiVO**](OswStormCtrlOpenApiVO.md) | Storm Control. Required when bandWidthCtrlType is 2 (Storming Control). | [optional] 
 **TopoNotifyEnable** | Pointer to **bool** | TopoNotify enable status | [optional] 
 **TrustMode** | Pointer to **int32** | TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP | [optional] 
 

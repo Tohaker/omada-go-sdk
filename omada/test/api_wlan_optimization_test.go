@@ -38,6 +38,52 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WLANOptimizationAPIService ApplyPlanningHistoryToSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var planningHistoryId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.ApplyPlanningHistoryToSite(context.Background(), omadacId, siteId, planningHistoryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService BatchDeleteExcludedAps", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.BatchDeleteExcludedAps(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService BatchDeletePlanningHistories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.BatchDeletePlanningHistories(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WLANOptimizationAPIService BatchDeletePlanningHistory", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -61,6 +107,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.CancelRadioFrequencyPlanning(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService CancelRfPlanning", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.CancelRfPlanning(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -99,6 +160,37 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WLANOptimizationAPIService DeletePlanningHistoryRecord", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var planningHistoryId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.DeletePlanningHistoryRecord(context.Background(), omadacId, siteId, planningHistoryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService ExportPlanningHistory", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.ExportPlanningHistory(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WLANOptimizationAPIService ExportRfPlanningHistory", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -122,6 +214,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetExcludeAps(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetExcludedAps", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetExcludedAps(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -159,6 +266,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WLANOptimizationAPIService GetLast20PlanningHistories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetLast20PlanningHistories(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WLANOptimizationAPIService GetLast20PlanningHistorys", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -167,6 +289,36 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetLast20PlanningHistorys(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetPlanningHistories", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetPlanningHistories(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetPlanningHistoriesByTime", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetPlanningHistoriesByTime(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -183,6 +335,37 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetPlanningHistory(context.Background(), omadacId, siteId, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetPlanningHistoryDetail", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var planningHistoryId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetPlanningHistoryDetail(context.Background(), omadacId, siteId, planningHistoryId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetPlanningHistoryTimeline", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetPlanningHistoryTimeline(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -235,14 +418,14 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WLANOptimizationAPIService GetRadioFrequencyPlanningConfigTemplate", func(t *testing.T) {
+	t.Run("Test WLANOptimizationAPIService GetRadioFrequencyPlanningDeployHistory", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRadioFrequencyPlanningConfigTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRadioFrequencyPlanningDeployHistory(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -258,6 +441,96 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRadioFrequencyPlanningResult(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRfExperienceIndex", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRfExperienceIndex(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRfPlanningConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRfPlanningConfig(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRfPlanningResult", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRfPlanningResult(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRrmAiDashboardHistory", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRrmAiDashboardHistory(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRrmAiDashboardStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRrmAiDashboardStatus(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService GetRrmAiTimeline", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.GetRrmAiTimeline(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -295,6 +568,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WLANOptimizationAPIService ModifyExcludedAps", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.ModifyExcludedAps(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WLANOptimizationAPIService ModifyRFPlanningDeployConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -310,21 +598,6 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WLANOptimizationAPIService ModifyRFPlanningDeployConfigTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.WLANOptimizationAPI.ModifyRFPlanningDeployConfigTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WLANOptimizationAPIService ModifyRFPlanningScheduleConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -333,6 +606,36 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.ModifyRFPlanningScheduleConfig(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService ModifyRfPlanningDeployConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.ModifyRfPlanningDeployConfig(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService ModifyRfPlanningScheduleConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.ModifyRfPlanningScheduleConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -400,6 +703,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WLANOptimizationAPIService StartRfPlanningOptimization", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.StartRfPlanningOptimization(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WLANOptimizationAPIService StartRrmOptimization", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -408,6 +726,21 @@ func Test_omada_WLANOptimizationAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WLANOptimizationAPI.StartRrmOptimization(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WLANOptimizationAPIService StartRrmOptimizationTask", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WLANOptimizationAPI.StartRrmOptimizationTask(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

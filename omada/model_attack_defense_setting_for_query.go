@@ -45,6 +45,7 @@ type AttackDefenseSettingForQuery struct {
 	PingDeathEnable *bool `json:"pingDeathEnable,omitempty"`
 	// Block ping from WAN of the attack defense setting.
 	PingWanEnable *bool `json:"pingWanEnable,omitempty"`
+	// Specified option of the attack defense setting.
 	SpecifiedOption *SpecifiedOptionOpenApiVO `json:"specifiedOption,omitempty"`
 	// Block packets with specified options of the attack defense setting.
 	SpecifiedOptionEnable *bool `json:"specifiedOptionEnable,omitempty"`

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdminStatus** | **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE | 
+**AdminStatus** | **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE. | 
 **Keys** | **[]string** | Entry identifier list | 
 
 ## Methods

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Delete** | **bool** | Whether to delete device(s) from the excluded AP list. | 
 **ExcludeAps** | Pointer to **string** | Parameter [excludeAps] should not be null when parameter [delete] is true. It contains device MAC that should not be excluded. MAC should be concatenated with &#39;,&#39;.  | [optional] 
-**SelectMacs** | Pointer to [**SelectMacsVO**](SelectMacsVO.md) |  | [optional] 
+**SelectMacs** | Pointer to [**SelectMacsVO**](SelectMacsVO.md) | Parameter [selectMacs] should not be null when parameter [delete] is false.  | [optional] 
 
 ## Methods
 

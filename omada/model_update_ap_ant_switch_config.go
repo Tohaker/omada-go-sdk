@@ -21,9 +21,13 @@ var _ MappedNullable = &UpdateApAntSwitchConfig{}
 type UpdateApAntSwitchConfig struct {
 	// Antenna Mode. 0: Auto, 1: built-In, 2: Omni, 3: Custom
 	AntMode *int32 `json:"antMode,omitempty"`
+	// Antenna Setting in 2GHz
 	AntSetting2g *AntSwitchRadioConfig `json:"antSetting2g,omitempty"`
+	// Antenna Setting in 5GHz
 	AntSetting5g *AntSwitchRadioConfig `json:"antSetting5g,omitempty"`
+	// Antenna Setting in 5G2Hz
 	AntSetting5g2 *AntSwitchRadioConfig `json:"antSetting5g2,omitempty"`
+	// Antenna Setting in 6GHz
 	AntSetting6g *AntSwitchRadioConfig `json:"antSetting6g,omitempty"`
 }
 

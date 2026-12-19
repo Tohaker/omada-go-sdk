@@ -17,9 +17,9 @@ import (
 // checks if the PonPortDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PonPortDTO{}
 
-// PonPortDTO Content
+// PonPortDTO struct for PonPortDTO
 type PonPortDTO struct {
-	// Set the interval time for port traffic ONU detection, unit: minutes.AutoDetectInternal should be within the range of 1 to 100.Default value:15
+	// Set the interval time for port traffic ONU detection, unit: minutes. Unit: millisecond.AutoDetectInternal should be within the range of 1 to 100.Default value:15
 	AutoDetectInterval *int32 `json:"autoDetectInterval,omitempty"`
 	// Configure the DBA calculation cycle mode. DbaCalculateMode should be a value as follows: MIN_DELAY:In minimum delay mode, the DBA calculation cycle is related to the number of T-CONTs. The more T-CONTs there are, the longer the calculation cycle. Under the premise that the bandwidth can complete the calculation, it is advisable to use as few calculation cycles as possible. When dealing with TDM services, the minimum delay mode must be selected; MAX_BW:In maximum bandwidth utilization mode, the DBA calculation cycle is allocated over multiple frames, with each frame lasting 125 µs. This method is suitable when the service does not have high delay requirements.
 	DbaCalculateMode *string `json:"dbaCalculateMode,omitempty"`
@@ -29,15 +29,15 @@ type PonPortDTO struct {
 	DownlinkList []DeviceVO `json:"downlinkList,omitempty"`
 	// Whether to start downstream FEC function of the port.DownstreamFEC should be a value as follows:DISABLE,ENABLE.
 	DownstreamFEC *string `json:"downstreamFEC,omitempty"`
-	// Duplex mode.DuplexLink should be a value as follows:FULL
+	// Duplex mode.DuplexLink should be a value as follows:FULL.
 	DuplexLink *string `json:"duplexLink,omitempty"`
 	// Configure the downstream encryption ONT key update time. KeyExchangePeriod should be a value between 0 to 60 minutes, where 0 means key update is disabled.
 	KeyExchangePeriod *int32 `json:"keyExchangePeriod,omitempty"`
-	// Pon port link status.LinkStatus should be a value as follows:INACTIVE,ACTIVE_WORKING,ACTIVE_WORKING_NONE,ACTIVE_STANDBY
+	// Link status should be a value as follows: 0: Inactive; 1: Active working; 2: Active working with no ONU; 3: Active standby.
 	LinkStatus *string `json:"linkStatus,omitempty"`
-	// Whether to enable port rogue ONU automatic detection function.LongLaserOnuAutoDetect should be a value as follows:DISABLE,ENABLE.Default value:DISABLE
+	// Long laser ONU auto detect should be a value as follows: DISABLE; ENABLE. Default value: DISABLE.
 	LongLaserOnuAutoDetect *string `json:"longLaserOnuAutoDetect,omitempty"`
-	// Whether to enable port rogue ONU automatic isolation function.LongLaserOnuAutoIsolate should be a value as follows:DISABLE,ENABLE.Default value:DISABLE
+	// Long laser ONU auto isolate should be a value as follows: DISABLE; ENABLE. Default value: DISABLE.
 	LongLaserOnuAutoIsolate *string `json:"longLaserOnuAutoIsolate,omitempty"`
 	// The maximum logical distance of the ONT.MaxDistance should be within the range of 1 to 60 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km.
 	MaxDistance *int32 `json:"maxDistance,omitempty"`
@@ -47,15 +47,17 @@ type PonPortDTO struct {
 	OnuIsolate *string `json:"onuIsolate,omitempty"`
 	// Online ONU number
 	OnuNum *int32 `json:"onuNum,omitempty"`
+	// PON port working mode for XGSPON OLT NONE: The PON port is not working, GPON: The PON port is working in GPON mode,  XGSPON: The PON port is working in XGSPON mode, COMBO: The PON port is working in both GPON and XGSPON mode.
+	PonMode *string `json:"ponMode,omitempty"`
 	// Port ID
 	PortId *string `json:"portId,omitempty"`
 	// Set port isolation function.(only DS-P7001-04、DS-P7001-08 OLT support this function,other olts should not provide or display this field)When enabled, the port cannot communicate with other ports, and the ONU on this port cannot communicate with ONUs on other ports.PortIsolation should be a value as follows:DISABLE,ENABLE.
 	PortIsolate *string `json:"portIsolate,omitempty"`
-	// Speed configured by customer.Speed should be a value as follows:GPON,XG_PON,XGS_PON,NONE
+	// Speed should be a value as follows: 0: GPON; 1: XG-PON; 2: XGS-PON; 3: None.
 	Speed *string `json:"speed,omitempty"`
 	// Whether to enable the laser for the PON port.Status should be a value as follows:DISABLE,ENABLE.
 	Status *string `json:"status,omitempty"`
-	// Pon port type,type should be a value as follows:COPPER,COMBO,SFP
+	// Pon port type,type should be a value as follows:COPPER,COMBO,SFP,SFP+
 	Type *string `json:"type,omitempty"`
 	// The upstream rate of the PON port, unit: M. The range of values varies by model.
 	UpLinkSpeed *int32 `json:"upLinkSpeed,omitempty"`
@@ -526,6 +528,38 @@ func (o *PonPortDTO) SetOnuNum(v int32) {
 	o.OnuNum = &v
 }
 
+// GetPonMode returns the PonMode field value if set, zero value otherwise.
+func (o *PonPortDTO) GetPonMode() string {
+	if o == nil || IsNil(o.PonMode) {
+		var ret string
+		return ret
+	}
+	return *o.PonMode
+}
+
+// GetPonModeOk returns a tuple with the PonMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PonPortDTO) GetPonModeOk() (*string, bool) {
+	if o == nil || IsNil(o.PonMode) {
+		return nil, false
+	}
+	return o.PonMode, true
+}
+
+// HasPonMode returns a boolean if a field has been set.
+func (o *PonPortDTO) HasPonMode() bool {
+	if o != nil && !IsNil(o.PonMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPonMode gets a reference to the given string and assigns it to the PonMode field.
+func (o *PonPortDTO) SetPonMode(v string) {
+	o.PonMode = &v
+}
+
 // GetPortId returns the PortId field value if set, zero value otherwise.
 func (o *PonPortDTO) GetPortId() string {
 	if o == nil || IsNil(o.PortId) {
@@ -769,6 +803,9 @@ func (o PonPortDTO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OnuNum) {
 		toSerialize["onuNum"] = o.OnuNum
+	}
+	if !IsNil(o.PonMode) {
+		toSerialize["ponMode"] = o.PonMode
 	}
 	if !IsNil(o.PortId) {
 		toSerialize["portId"] = o.PortId

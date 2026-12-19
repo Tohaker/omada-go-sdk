@@ -19,19 +19,33 @@ var _ MappedNullable = &ChannelDetailVO{}
 
 // ChannelDetailVO struct for ChannelDetailVO
 type ChannelDetailVO struct {
+	// Channel display name, for example, 36 / 5180MHz.
 	ChannelName *string `json:"channelName,omitempty"`
+	// Channel number calculated from the channel frequency.
 	ChannelValue *int32 `json:"channelValue,omitempty"`
+	// DFS flag of the channel.
 	Dfs *int32 `json:"dfs,omitempty"`
+	// Channel frequency in MHz.
 	Freq *int32 `json:"freq,omitempty"`
+	// Channel limit flag.
 	Limit *int32 `json:"limit,omitempty"`
+	// Maximum transmit power of the channel.
 	MaxPow *int32 `json:"maxPow,omitempty"`
+	// Maximum transmit power for antenna switching.
 	MaxPowAnt *int32 `json:"maxPowAnt,omitempty"`
+	// Maximum transmit power in Indoor mode.
 	MaxPowId *int32 `json:"maxPowId,omitempty"`
+	// Maximum transmit power in Outdoor mode.
 	MaxPowOd *int32 `json:"maxPowOd,omitempty"`
+	// Minimum transmit power for antenna switching.
 	MinPowAnt *int32 `json:"minPowAnt,omitempty"`
+	// Channel number.
 	Value *int32 `json:"value,omitempty"`
+	// Channel bandwidth flag.
 	WidthFlag *int32 `json:"widthFlag,omitempty"`
+	// Channel bandwidth flag in Indoor mode.
 	WidthFlagId *int32 `json:"widthFlagId,omitempty"`
+	// Channel bandwidth flag in Outdoor mode.
 	WidthFlagOd *int32 `json:"widthFlagOd,omitempty"`
 }
 

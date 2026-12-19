@@ -21,6 +21,7 @@ var _ MappedNullable = &SmsSetting{}
 
 // SmsSetting Sms Portal Setting.
 type SmsSetting struct {
+	// Portal auth timeout setting.
 	AuthTimeout AuthTimeoutSetting `json:"authTimeout"`
 	// Twilio auth token
 	AuthToken string `json:"authToken"`

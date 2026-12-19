@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**HealthStat** | Pointer to [**TopologyOpenApiHealthStatusVO**](TopologyOpenApiHealthStatusVO.md) |  | [optional] 
-**LastUpdateTime** | Pointer to **int64** | Last Update Time | [optional] 
-**Status** | Pointer to [**TopologyOpenApiStatusVO**](TopologyOpenApiStatusVO.md) |  | [optional] 
+**HealthStat** | Pointer to [**TopologyOpenApiHealthStatusVO**](TopologyOpenApiHealthStatusVO.md) | Topology Health Status | [optional] 
+**LastUpdateTime** | Pointer to **int64** | Last Update Time. Unit: second. | [optional] 
+**Status** | Pointer to [**TopologyOpenApiStatusVO**](TopologyOpenApiStatusVO.md) | Topology Related Status | [optional] 
 **TopologyArray** | Pointer to [**[]TopologyV3OpenApiNodeVO**](TopologyV3OpenApiNodeVO.md) | Topology Nodes | [optional] 
 
 ## Methods

@@ -23,6 +23,7 @@ var _ MappedNullable = &AuditLogNotificationSettingEditOpenApiVO{}
 type AuditLogNotificationSettingEditOpenApiVO struct {
 	// Audit Log Notification List
 	AuditLogNotifications []AuditLogNotificationEditOpenApiVO `json:"auditLogNotifications"`
+	// Audit Log Notification Webhook Config
 	WebhookConfig WebhookConfigEditOpenApiVO `json:"webhookConfig"`
 }
 

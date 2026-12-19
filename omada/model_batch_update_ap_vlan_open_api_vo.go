@@ -23,7 +23,9 @@ var _ MappedNullable = &BatchUpdateApVlanOpenApiVO{}
 type BatchUpdateApVlanOpenApiVO struct {
 	// AP mac list
 	ApMacList []string `json:"apMacList"`
+	// Management VLAN setting.
 	MvlanSetting *ApMvlanSettingOpenApiVO `json:"mvlanSetting,omitempty"`
+	// VoIP VLAN setting.
 	VoipVlanSetting *ApVoipVlanSettingOpenApiVO `json:"voipVlanSetting,omitempty"`
 }
 

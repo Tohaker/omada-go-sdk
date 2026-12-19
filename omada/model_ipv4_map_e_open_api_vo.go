@@ -19,7 +19,7 @@ import (
 // checks if the Ipv4MapEOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4MapEOpenApiVO{}
 
-// Ipv4MapEOpenApiVO It is required when [protoType] is 6.
+// Ipv4MapEOpenApiVO struct for Ipv4MapEOpenApiVO
 type Ipv4MapEOpenApiVO struct {
 	// Parameter [mape] should be one of the following values: 0:V6 plus; 1:IPv6 Option; 2:OCN virtual connect.
 	Mape int32 `json:"mape"`

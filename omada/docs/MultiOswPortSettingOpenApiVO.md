@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in the form of Map.It is effected when [selectAll] is &#39;true&#39;, filter key is the filter field and the value is the filter content.Filter fields include: [connectedStatus], [networkMode], [poeDisplayType], [linkSpeed], [duplex],[switchMac], [switchStatusCategory], [switchSupportPoe], [nativeNetworkId], [networkTagsSetting], [profileId], [operation], [tagIds]. | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions used when selectAll is true. The map key is the filter field (for example connectedStatus, networkMode, linkSpeed, or switchMac), and the map value is the filter content. | [optional] 
 **NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
-**NativeNetworkId** | Pointer to **string** | Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. | [optional] 
+**NativeNetworkId** | Pointer to **string** | Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. Use \&quot;none\&quot; for no native network. | [optional] 
 **NetworkTagsSetting** | Pointer to **int32** | Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom | [optional] 
 **ProfileId** | Pointer to **string** | Profile ID | [optional] 
 **ProfileOverrideEnable** | Pointer to **bool** | Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile | [optional] 
@@ -14,14 +14,14 @@ Name | Type | Description | Notes
 **SearchKey** | Pointer to **string** | The keywords of the searchIt is effected when [selectAll] is &#39;true&#39;. | [optional] 
 **SelectAll** | **bool** | Indicates whether select all switch ports.false: include selected switch ports and lags in Parameter [switchList], true: all switch ports and lags but exclude selected switch ports and lags in Parameter [switchList]. | 
 **SwitchList** | [**[]OswPortLagListVO**](OswPortLagListVO.md) | Switch List with port and LAG info | 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagIds** | Pointer to **[]string** | Tag ID List | [optional] 
-**TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
-**UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
+**TagNetworkIds** | Pointer to **[]string** | Tag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty. | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
+**UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty. | [optional] 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
 **VoiceNetworkEnable** | Pointer to **bool** | Indicates whether voice network is enabled | [optional] 
-**VoiceNetworkId** | Pointer to **string** | Voice Network ID | [optional] 
+**VoiceNetworkId** | Pointer to **string** | Voice Network ID. Required when voiceNetworkEnable is true. | [optional] 
 
 ## Methods
 

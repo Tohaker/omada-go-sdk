@@ -21,11 +21,11 @@ var _ MappedNullable = &BatchSiteCopyVO{}
 
 // BatchSiteCopyVO struct for BatchSiteCopyVO
 type BatchSiteCopyVO struct {
-	// Site name prefix, new sites name will use this prefix. Parameter [siteNamePrefix] should be 1 - 128 ASCII characters.
+	// Site name prefix, new sites name will use this prefix. Parameter [siteNamePrefix] should be 1 - 128 ASCII characters. Required.
 	SiteNamePrefix string `json:"siteNamePrefix"`
-	// Source site ID to be copied.
+	// Source site ID to be copied. Required.
 	SourceSiteId string `json:"sourceSiteId"`
-	// Site num to be created should between 1 and 300.
+	// Site num to be created should between 1 and 300. Required.
 	TargetSiteNum int32 `json:"targetSiteNum"`
 }
 

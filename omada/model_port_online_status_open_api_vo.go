@@ -17,7 +17,7 @@ import (
 // checks if the PortOnlineStatusOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortOnlineStatusOpenApiVO{}
 
-// PortOnlineStatusOpenApiVO Port online status.
+// PortOnlineStatusOpenApiVO struct for PortOnlineStatusOpenApiVO
 type PortOnlineStatusOpenApiVO struct {
 	// Virtual WAN online status list
 	VirtualWanOnlineStatus []VirtualWanOnlineStatusOpenApiVO `json:"virtualWanOnlineStatus,omitempty"`

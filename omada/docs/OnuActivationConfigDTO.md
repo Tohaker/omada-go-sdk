@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthenticationMethod** | **string** | Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH | 
+**AuthenticationMethod** | **string** | Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH. | 
 **Description** | Pointer to **string** | Display the configured port description.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed. | [optional] 
-**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON  | [optional] 
+**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON. | [optional] 
 **Keys** | **[]string** | Entry identifier list | 
 **LineProfile** | **string** | Line profile id bound to the ONU | 
 **OnuId** | Pointer to **int32** | Onu ID should be within the range of 0 to 127 | [optional] 

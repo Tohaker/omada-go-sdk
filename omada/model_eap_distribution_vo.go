@@ -19,9 +19,13 @@ var _ MappedNullable = &EapDistributionVO{}
 
 // EapDistributionVO struct for EapDistributionVO
 type EapDistributionVO struct {
+	// EAP client distribution list. Each item contains the client count and percentage for an EAP.
 	Eaps []EapClientVO `json:"eaps,omitempty"`
+	// Summary of EAP clients outside the top three.
 	Others *EapClientVO `json:"others,omitempty"`
+	// Total number of clients on all EAPs.
 	TotalEapClients *int32 `json:"totalEapClients,omitempty"`
+	// Percentage of clients on all EAPs among all EAP clients.
 	TotalEapDistribution *float64 `json:"totalEapDistribution,omitempty"`
 }
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Channel** | Pointer to **int32** | Channel that device supports. | [optional] 
-**DfsFlag** | Pointer to **bool** | Whether the channel is DFS channel. | [optional] 
+**DfsFlag** | Pointer to **bool** | true: The channel is a DFS channel; false: The channel is not a DFS channel; null: The DFS status is unavailable. | [optional] 
 
 ## Methods
 

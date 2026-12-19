@@ -1,12 +1,11 @@
 # ACLAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**BatchDeleteOsgCustomAcls**](ACLAPI.md#batchdeleteosgcustomacls) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete | batch Delete Osg Custom Acls
-[**BatchEditOsgCustomAclStatus**](ACLAPI.md#batcheditosgcustomaclstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit | batch Edit Osg Custom Acls
-[**ClearOsgAclHitCounts**](ACLAPI.md#clearosgaclhitcounts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/hit-counts | Clear gateway ACL hit counts
+[**BatchDeleteOsgCustomAcls**](ACLAPI.md#batchdeleteosgcustomacls) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-delete | Batch delete existing OSG custom ACLs
+[**BatchEditOsgCustomAclStatus**](ACLAPI.md#batcheditosgcustomaclstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/gateway-acls/batch-edit | Batch edit OSG custom ACLs
 [**ClearOsgHitCounts**](ACLAPI.md#clearosghitcounts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/hit-counts | Clear gateway custom ACL hit counts
 [**CreateEapAcl**](ACLAPI.md#createeapacl) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/eap-acls | Create new EAP ACL
 [**CreateOsgAcl**](ACLAPI.md#createosgacl) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls | Create new gateway ACL
@@ -16,15 +15,18 @@ Method | HTTP request | Description
 [**GetAclConfigTypeSetting**](ACLAPI.md#getaclconfigtypesetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode | Get gateway ACL config mode
 [**GetEapAclList**](ACLAPI.md#geteapacllist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/eap-acls | Get EAP ACL list
 [**GetOsgAclList**](ACLAPI.md#getosgacllist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls | Get gateway ACL list
-[**GetOsgCustomAclList**](ACLAPI.md#getosgcustomacllist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls | Get osg custom ACL
+[**GetOsgCustomAclList**](ACLAPI.md#getosgcustomacllist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls | Get OSG custom ACL
 [**GetOswAclList**](ACLAPI.md#getoswacllist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osw-acls | Get switch ACL list
+[**GetOswAclSelectableNetworks**](ACLAPI.md#getoswaclselectablenetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/acls/osw-selectable-networks | Get switch ACL selectable networks
 [**ModifyAclConfigTypeSetting**](ACLAPI.md#modifyaclconfigtypesetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-config-mode | Modify gateway ACL config mode
 [**ModifyAclIndex**](ACLAPI.md#modifyaclindex) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/modifyIndex | Modify ACL Index
 [**ModifyEapAcl**](ACLAPI.md#modifyeapacl) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/acls/eap-acls/{aclId} | Modify an  EAP ACL
+[**ModifyGatewayAclIndex**](ACLAPI.md#modifygatewayaclindex) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/index | Modify ACL index
+[**ModifyGatewayCustomAclIndex**](ACLAPI.md#modifygatewaycustomaclindex) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/index | Modify gateway custom ACL index
 [**ModifyOsgAcl**](ACLAPI.md#modifyosgacl) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-acls/{aclId} | Modify a gateway ACL
 [**ModifyOsgCustomAclIndex**](ACLAPI.md#modifyosgcustomaclindex) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls/modifyIndex | Modify gateway custom ACL index
 [**ModifyOswAcl**](ACLAPI.md#modifyoswacl) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/acls/osw-acls/{aclId} | Modify a switch ACL
-[**UpdateOsgCustomAcls**](ACLAPI.md#updateosgcustomacls) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls | Update osg custom ACLs
+[**UpdateOsgCustomAcls**](ACLAPI.md#updateosgcustomacls) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/acls/osg-custom-acls | Update OSG custom ACLs
 
 
 
@@ -32,7 +34,7 @@ Method | HTTP request | Description
 
 > OperationResponseWithoutResult BatchDeleteOsgCustomAcls(ctx, omadacId, siteId).BatchIds(batchIds).Execute()
 
-batch Delete Osg Custom Acls
+Batch delete existing OSG custom ACLs
 
 
 
@@ -107,7 +109,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BatchEditOsgCustomAclStatus(ctx, omadacId, siteId).BatchEditCustomAclOpenApiVO(batchEditCustomAclOpenApiVO).Execute()
 
-batch Edit Osg Custom Acls
+Batch edit OSG custom ACLs
 
 
 
@@ -171,79 +173,6 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ClearOsgAclHitCounts
-
-> OperationResponseWithoutResult ClearOsgAclHitCounts(ctx, omadacId, siteId).Execute()
-
-Clear gateway ACL hit counts
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ACLAPI.ClearOsgAclHitCounts(context.Background(), omadacId, siteId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ACLAPI.ClearOsgAclHitCounts``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ClearOsgAclHitCounts`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `ACLAPI.ClearOsgAclHitCounts`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiClearOsgAclHitCountsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -792,10 +721,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -825,10 +754,10 @@ Other parameters are passed through a pointer to a apiGetEapAclListRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -869,10 +798,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -902,10 +831,10 @@ Other parameters are passed through a pointer to a apiGetOsgAclListRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -929,7 +858,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOGatewayCustomACLInfoEntity GetOsgCustomAclList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get osg custom ACL
+Get OSG custom ACL
 
 
 
@@ -946,10 +875,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -979,10 +908,10 @@ Other parameters are passed through a pointer to a apiGetOsgCustomAclListRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1023,10 +952,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1056,14 +985,87 @@ Other parameters are passed through a pointer to a apiGetOswAclListRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOSwitchACLInfo**](OperationResponseGridVOSwitchACLInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetOswAclSelectableNetworks
+
+> OperationResponseOswAclSelectableNetworksOpenApiVO GetOswAclSelectableNetworks(ctx, omadacId, siteId).Execute()
+
+Get switch ACL selectable networks
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ACLAPI.GetOswAclSelectableNetworks(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ACLAPI.GetOswAclSelectableNetworks``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOswAclSelectableNetworks`: OperationResponseOswAclSelectableNetworksOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ACLAPI.GetOswAclSelectableNetworks`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOswAclSelectableNetworksRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
 
 
 
 ### Return type
 
-[**OperationResponseGridVOSwitchACLInfo**](OperationResponseGridVOSwitchACLInfo.md)
+[**OperationResponseOswAclSelectableNetworksOpenApiVO**](OperationResponseOswAclSelectableNetworksOpenApiVO.md)
 
 ### Authorization
 
@@ -1288,6 +1290,156 @@ Name | Type | Description  | Notes
 
 
  **eapACLConfig** | [**EapACLConfig**](EapACLConfig.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyGatewayAclIndex
+
+> OperationResponseWithoutResult ModifyGatewayAclIndex(ctx, omadacId, siteId).DragSortIndexOpenapiVO(dragSortIndexOpenapiVO).Execute()
+
+Modify ACL index
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	dragSortIndexOpenapiVO := *openapiclient.NewDragSortIndexOpenapiVO(map[string]int32{"key": int32(123)}, "Type_example") // DragSortIndexOpenapiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ACLAPI.ModifyGatewayAclIndex(context.Background(), omadacId, siteId).DragSortIndexOpenapiVO(dragSortIndexOpenapiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ACLAPI.ModifyGatewayAclIndex``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyGatewayAclIndex`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ACLAPI.ModifyGatewayAclIndex`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyGatewayAclIndexRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **dragSortIndexOpenapiVO** | [**DragSortIndexOpenapiVO**](DragSortIndexOpenapiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyGatewayCustomAclIndex
+
+> OperationResponseWithoutResult ModifyGatewayCustomAclIndex(ctx, omadacId, siteId).GatewayCustomAclIndexOpenApiVO(gatewayCustomAclIndexOpenApiVO).Execute()
+
+Modify gateway custom ACL index
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayCustomAclIndexOpenApiVO := *openapiclient.NewGatewayCustomAclIndexOpenApiVO(map[string]int32{"key": int32(123)}) // GatewayCustomAclIndexOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ACLAPI.ModifyGatewayCustomAclIndex(context.Background(), omadacId, siteId).GatewayCustomAclIndexOpenApiVO(gatewayCustomAclIndexOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ACLAPI.ModifyGatewayCustomAclIndex``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyGatewayCustomAclIndex`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ACLAPI.ModifyGatewayCustomAclIndex`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyGatewayCustomAclIndexRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **gatewayCustomAclIndexOpenApiVO** | [**GatewayCustomAclIndexOpenApiVO**](GatewayCustomAclIndexOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -1542,7 +1694,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateOsgCustomAcls(ctx, omadacId, siteId).GatewayCustomACLUpdateEntity(gatewayCustomACLUpdateEntity).Execute()
 
-Update osg custom ACLs
+Update OSG custom ACLs
 
 
 

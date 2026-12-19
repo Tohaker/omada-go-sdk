@@ -19,19 +19,25 @@ var _ MappedNullable = &OsgVirtualWanStatVO{}
 
 // OsgVirtualWanStatVO struct for OsgVirtualWanStatVO
 type OsgVirtualWanStatVO struct {
+	// DSL annex type.
 	AnnexType *int32 `json:"annexType,omitempty"`
+	// DSL modulation type.
 	DslModulationType *int32 `json:"dslModulationType,omitempty"`
 	// Virtual Wan internet state, 0-disconnected; 1-connected;
 	InternetState *int32 `json:"internetState,omitempty"`
+	// DSL line status, 0: up, 1: down, 2: initializing, 3: establishing.
 	LineStatus *int32 `json:"lineStatus,omitempty"`
+	// Virtual WAN MAC address.
 	Mac *string `json:"mac,omitempty"`
 	// Virtual wan name
 	Name *string `json:"name,omitempty"`
+	// Virtual WAN online detection status, 0: offline, 1: online.
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
 	// Virtual WAN ipv4 proto type.
 	Proto *string `json:"proto,omitempty"`
 	// Virtual Wan status, 0-disconnected; 1-connected;
 	Status *int32 `json:"status,omitempty"`
+	// Associated physical WAN type.
 	Type *int32 `json:"type,omitempty"`
 	// Virtual Wan Id
 	VirtualWanId *string `json:"virtualWanId,omitempty"`

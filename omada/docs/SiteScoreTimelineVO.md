@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientHealthScore** | Pointer to **int32** | Client health score | [optional] 
 **DeviceHealthScore** | Pointer to **int32** | Device health score | [optional] 
-**ScoreDetail** | Pointer to [**SiteSubHealthScoreVO**](SiteSubHealthScoreVO.md) |  | [optional] 
+**ScoreDetail** | Pointer to [**SiteSubHealthScoreVO**](SiteSubHealthScoreVO.md) | Sub dimension health score Detail, such as device health、client health、wan health | [optional] 
 **SiteHealthScore** | Pointer to **int32** | Site health score | [optional] 
 **Time** | Pointer to **int64** | Time(unit:ms) | [optional] 
 **WanHealthScore** | Pointer to **int32** | WAN health score | [optional] 

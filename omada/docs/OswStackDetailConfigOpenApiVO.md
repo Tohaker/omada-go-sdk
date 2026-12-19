@@ -4,26 +4,28 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ForwardDelay** | Pointer to **int32** | STP should be should be within the range of 4-30 | [optional] 
-**HelloTime** | Pointer to **int32** | STP helloTime should be should be within the range of 1-10 | [optional] 
+**BpduGuardTimer** | Pointer to **int32** | STP BPDU Guard Timer. 0:manual recovery,10-50000(seconds): auto recovery | [optional] 
+**ForwardDelay** | Pointer to **int32** | STP should be should be within the range of 4-30. Required when stp is not 0. | [optional] 
+**HelloTime** | Pointer to **int32** | STP helloTime should be should be within the range of 1-10. Unit: second. Required when stp is not 0. | [optional] 
 **Jumbo** | Pointer to **int32** | Jumbo should be should be within the range of 1518-9216 | [optional] 
 **LagHashAlg** | Pointer to **int32** | It should be a value as follows: 0: SRC MAC; 1: DST MAC; 2: SRC MAC + DST MAC; 3: SRC IP; 4: DST IP; 5: SRC IP + DST IP | [optional] 
 **LedSetting** | Pointer to **int32** | LED setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location. Longitude and latitude should be both set or both empty, with at most 13 decimal places. | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | LoopbackDetect enable status | [optional] 
-**MaxAge** | Pointer to **int32** | STP maxAge should be should be within the range of 6-40 | [optional] 
-**MaxHops** | Pointer to **int32** | STP maxHops should be should be within the range of 1-40 | [optional] 
-**Mstp** | Pointer to [**OswStpRpvstVO**](OswStpRpvstVO.md) |  | [optional] 
+**MaxAge** | Pointer to **int32** | STP maxAge should be should be within the range of 6-40. Required when stp is not 0. | [optional] 
+**MaxHops** | Pointer to **int32** | STP maxHops should be should be within the range of 1-40. Required when stp is 3. | [optional] 
+**Mstp** | Pointer to [**OswStpMstpConfig**](OswStpMstpConfig.md) | STP MSTP mode setting. Required when stp is 3. Instance vlan should be VLAN IDs or ranges between 1 and 4094 separated by commas, such as 1-3,5. | [optional] 
 **MvlanBridgeVlan** | Pointer to **int32** | Only valid when mvlanNetworkId is bridge vlan | [optional] 
 **MvlanNetworkId** | Pointer to **string** | Management VLAN network ID | [optional] 
-**Name** | Pointer to **string** | Stack Name | [optional] 
-**Priority** | Pointer to **int32** | STP priority should be an integer from 0 to 61440 and divisible by 4096 | [optional] 
-**QosConfig** | Pointer to [**OswQosConfigVO**](OswQosConfigVO.md) |  | [optional] 
+**Name** | Pointer to **string** | Stack Name, should contain 1 to 128 characters. It cannot start with +, -, @ or &#x3D;, cannot start or end with spaces, cannot contain ? or \&quot;, and cannot contain emoji characters. | [optional] 
+**Priority** | Pointer to **int32** | STP priority should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1, 2 or 3. | [optional] 
+**QosConfig** | Pointer to [**OswQosConfigVO**](OswQosConfigVO.md) | Switch qos config | [optional] 
 **RememberDevice** | Pointer to **int32** | Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site | [optional] 
-**Snmp** | Pointer to [**OswSnmpVO**](OswSnmpVO.md) |  | [optional] 
+**Rpvst** | Pointer to [**OswStpRpvstVO**](OswStpRpvstVO.md) | STP RPVST mode setting | [optional] 
+**Snmp** | Pointer to [**OswSnmpVO**](OswSnmpVO.md) | Snmp setting | [optional] 
 **Stp** | Pointer to **int32** | Spanning Tree Protocol should be a value as follows: 1: STP; 2: RSTP; 3: MSTP; 4: RPVST 0: OFF | [optional] 
 **TagIds** | Pointer to **[]string** | Tag ID List | [optional] 
-**TxHoldCount** | Pointer to **int32** | STP txHoldCount should be should be within the range of 1-20 | [optional] 
+**TxHoldCount** | Pointer to **int32** | STP txHoldCount should be should be within the range of 1-20. Required when stp is not 0. | [optional] 
 
 ## Methods
 
@@ -43,6 +45,31 @@ will change when the set of required properties is changed
 NewOswStackDetailConfigOpenApiVOWithDefaults instantiates a new OswStackDetailConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBpduGuardTimer
+
+`func (o *OswStackDetailConfigOpenApiVO) GetBpduGuardTimer() int32`
+
+GetBpduGuardTimer returns the BpduGuardTimer field if non-nil, zero value otherwise.
+
+### GetBpduGuardTimerOk
+
+`func (o *OswStackDetailConfigOpenApiVO) GetBpduGuardTimerOk() (*int32, bool)`
+
+GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBpduGuardTimer
+
+`func (o *OswStackDetailConfigOpenApiVO) SetBpduGuardTimer(v int32)`
+
+SetBpduGuardTimer sets BpduGuardTimer field to given value.
+
+### HasBpduGuardTimer
+
+`func (o *OswStackDetailConfigOpenApiVO) HasBpduGuardTimer() bool`
+
+HasBpduGuardTimer returns a boolean if a field has been set.
 
 ### GetForwardDelay
 
@@ -271,20 +298,20 @@ HasMaxHops returns a boolean if a field has been set.
 
 ### GetMstp
 
-`func (o *OswStackDetailConfigOpenApiVO) GetMstp() OswStpRpvstVO`
+`func (o *OswStackDetailConfigOpenApiVO) GetMstp() OswStpMstpConfig`
 
 GetMstp returns the Mstp field if non-nil, zero value otherwise.
 
 ### GetMstpOk
 
-`func (o *OswStackDetailConfigOpenApiVO) GetMstpOk() (*OswStpRpvstVO, bool)`
+`func (o *OswStackDetailConfigOpenApiVO) GetMstpOk() (*OswStpMstpConfig, bool)`
 
 GetMstpOk returns a tuple with the Mstp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMstp
 
-`func (o *OswStackDetailConfigOpenApiVO) SetMstp(v OswStpRpvstVO)`
+`func (o *OswStackDetailConfigOpenApiVO) SetMstp(v OswStpMstpConfig)`
 
 SetMstp sets Mstp field to given value.
 
@@ -443,6 +470,31 @@ SetRememberDevice sets RememberDevice field to given value.
 `func (o *OswStackDetailConfigOpenApiVO) HasRememberDevice() bool`
 
 HasRememberDevice returns a boolean if a field has been set.
+
+### GetRpvst
+
+`func (o *OswStackDetailConfigOpenApiVO) GetRpvst() OswStpRpvstVO`
+
+GetRpvst returns the Rpvst field if non-nil, zero value otherwise.
+
+### GetRpvstOk
+
+`func (o *OswStackDetailConfigOpenApiVO) GetRpvstOk() (*OswStpRpvstVO, bool)`
+
+GetRpvstOk returns a tuple with the Rpvst field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRpvst
+
+`func (o *OswStackDetailConfigOpenApiVO) SetRpvst(v OswStpRpvstVO)`
+
+SetRpvst sets Rpvst field to given value.
+
+### HasRpvst
+
+`func (o *OswStackDetailConfigOpenApiVO) HasRpvst() bool`
+
+HasRpvst returns a boolean if a field has been set.
 
 ### GetSnmp
 

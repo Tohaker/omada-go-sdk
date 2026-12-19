@@ -21,21 +21,21 @@ var _ MappedNullable = &ConfigIotBtIbeaconV2OpenApiVO{}
 
 // ConfigIotBtIbeaconV2OpenApiVO struct for ConfigIotBtIbeaconV2OpenApiVO
 type ConfigIotBtIbeaconV2OpenApiVO struct {
-	// Advertising interval in milliseconds.(500 by default)
+	// Advertising interval in milliseconds (500 by default). Unit: millisecond. It should be within the range of 100–10000.
 	AdvInterval *int32 `json:"advInterval,omitempty"`
 	// Whether to enable the Bluetooth Advertising setting.(Disable by default)
 	Enable *bool `json:"enable,omitempty"`
-	// List of device MAC addresses bound to this configuration.
-	MacList []string `json:"macList"`
-	// The major value of adverting ibeacon packet, indicating a larger group.
+	// List of device MAC addresses bound to this configuration. Required for custom profile.
+	MacList []string `json:"macList,omitempty"`
+	// The major value of adverting ibeacon packet, indicating a larger group. It should be 4 hexadecimal digits.
 	Major string `json:"major"`
-	// RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default)
+	// RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default). It should be within the range of -97–0.
 	MeasurePower *int32 `json:"measurePower,omitempty"`
-	// The minor value of adverting ibeacon packet, indicating a smaller group.
+	// The minor value of adverting ibeacon packet, indicating a smaller group. It should be 4 hexadecimal digits.
 	Minor string `json:"minor"`
 	// The Bluetooth Advertising seting name. The name of built-in entry are not allowed to be modified.
 	Name string `json:"name"`
-	// The UUID (Universally Unique Identifier) of the advertising ibeacon packet.
+	// The UUID (Universally Unique Identifier) of the advertising ibeacon packet. It should be 32 hexadecimal digits.
 	Uuid string `json:"uuid"`
 }
 
@@ -45,9 +45,8 @@ type _ConfigIotBtIbeaconV2OpenApiVO ConfigIotBtIbeaconV2OpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewConfigIotBtIbeaconV2OpenApiVO(macList []string, major string, minor string, name string, uuid string) *ConfigIotBtIbeaconV2OpenApiVO {
+func NewConfigIotBtIbeaconV2OpenApiVO(major string, minor string, name string, uuid string) *ConfigIotBtIbeaconV2OpenApiVO {
 	this := ConfigIotBtIbeaconV2OpenApiVO{}
-	this.MacList = macList
 	this.Major = major
 	this.Minor = minor
 	this.Name = name
@@ -127,26 +126,34 @@ func (o *ConfigIotBtIbeaconV2OpenApiVO) SetEnable(v bool) {
 	o.Enable = &v
 }
 
-// GetMacList returns the MacList field value
+// GetMacList returns the MacList field value if set, zero value otherwise.
 func (o *ConfigIotBtIbeaconV2OpenApiVO) GetMacList() []string {
-	if o == nil {
+	if o == nil || IsNil(o.MacList) {
 		var ret []string
 		return ret
 	}
-
 	return o.MacList
 }
 
-// GetMacListOk returns a tuple with the MacList field value
+// GetMacListOk returns a tuple with the MacList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ConfigIotBtIbeaconV2OpenApiVO) GetMacListOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.MacList) {
 		return nil, false
 	}
 	return o.MacList, true
 }
 
-// SetMacList sets field value
+// HasMacList returns a boolean if a field has been set.
+func (o *ConfigIotBtIbeaconV2OpenApiVO) HasMacList() bool {
+	if o != nil && !IsNil(o.MacList) {
+		return true
+	}
+
+	return false
+}
+
+// SetMacList gets a reference to the given []string and assigns it to the MacList field.
 func (o *ConfigIotBtIbeaconV2OpenApiVO) SetMacList(v []string) {
 	o.MacList = v
 }
@@ -295,7 +302,9 @@ func (o ConfigIotBtIbeaconV2OpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Enable) {
 		toSerialize["enable"] = o.Enable
 	}
-	toSerialize["macList"] = o.MacList
+	if !IsNil(o.MacList) {
+		toSerialize["macList"] = o.MacList
+	}
 	toSerialize["major"] = o.Major
 	if !IsNil(o.MeasurePower) {
 		toSerialize["measurePower"] = o.MeasurePower
@@ -311,7 +320,6 @@ func (o *ConfigIotBtIbeaconV2OpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"macList",
 		"major",
 		"minor",
 		"name",

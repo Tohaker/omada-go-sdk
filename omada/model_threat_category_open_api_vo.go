@@ -17,7 +17,7 @@ import (
 // checks if the ThreatCategoryOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ThreatCategoryOpenApiVO{}
 
-// ThreatCategoryOpenApiVO Threat Category List.
+// ThreatCategoryOpenApiVO struct for ThreatCategoryOpenApiVO
 type ThreatCategoryOpenApiVO struct {
 	// Number of threats,List structure : [Low, Minor, Moderate, major, critical].
 	Attempts []int64 `json:"attempts,omitempty"`

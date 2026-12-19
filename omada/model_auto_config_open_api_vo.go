@@ -19,7 +19,7 @@ import (
 // checks if the AutoConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AutoConfigOpenApiVO{}
 
-// AutoConfigOpenApiVO It is required when [configType] is 0.
+// AutoConfigOpenApiVO struct for AutoConfigOpenApiVO
 type AutoConfigOpenApiVO struct {
 	// Location index, which refers to \"Get location and ISP info\".
 	Location int32 `json:"location"`

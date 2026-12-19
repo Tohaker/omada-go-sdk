@@ -21,10 +21,13 @@ var _ MappedNullable = &FilterEntity{}
 type FilterEntity struct {
 	// Description of filter
 	Description *string `json:"description,omitempty"`
-	// Filter ID
+	// Filter ID, This field will be removed in a future release; use id instead.
+	// Deprecated
 	FilterId *int32 `json:"filterId,omitempty"`
 	// Filter name
 	FilterName *string `json:"filterName,omitempty"`
+	// Filter ID, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
 	// Rule list
 	Rules []RuleEntity `json:"rules,omitempty"`
 }
@@ -79,6 +82,7 @@ func (o *FilterEntity) SetDescription(v string) {
 }
 
 // GetFilterId returns the FilterId field value if set, zero value otherwise.
+// Deprecated
 func (o *FilterEntity) GetFilterId() int32 {
 	if o == nil || IsNil(o.FilterId) {
 		var ret int32
@@ -89,6 +93,7 @@ func (o *FilterEntity) GetFilterId() int32 {
 
 // GetFilterIdOk returns a tuple with the FilterId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *FilterEntity) GetFilterIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.FilterId) {
 		return nil, false
@@ -106,6 +111,7 @@ func (o *FilterEntity) HasFilterId() bool {
 }
 
 // SetFilterId gets a reference to the given int32 and assigns it to the FilterId field.
+// Deprecated
 func (o *FilterEntity) SetFilterId(v int32) {
 	o.FilterId = &v
 }
@@ -140,6 +146,38 @@ func (o *FilterEntity) HasFilterName() bool {
 // SetFilterName gets a reference to the given string and assigns it to the FilterName field.
 func (o *FilterEntity) SetFilterName(v string) {
 	o.FilterName = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *FilterEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FilterEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *FilterEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *FilterEntity) SetId(v int32) {
+	o.Id = &v
 }
 
 // GetRules returns the Rules field value if set, zero value otherwise.
@@ -192,6 +230,9 @@ func (o FilterEntity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FilterName) {
 		toSerialize["filterName"] = o.FilterName
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Rules) {
 		toSerialize["rules"] = o.Rules

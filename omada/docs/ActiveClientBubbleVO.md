@@ -4,26 +4,29 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApName** | Pointer to **string** |  | [optional] 
-**BandWidth** | Pointer to **int32** |  | [optional] 
-**Channel** | Pointer to **int32** |  | [optional] 
-**Download** | Pointer to **int64** |  | [optional] 
-**DownloadPercent** | Pointer to **int32** |  | [optional] 
-**HealthScore** | Pointer to **int32** |  | [optional] 
-**Incidents** | Pointer to **int32** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**RadioId** | Pointer to **int32** |  | [optional] 
-**Rssi** | Pointer to **int32** |  | [optional] 
-**SignalLevel** | Pointer to **int32** |  | [optional] 
-**Snr** | Pointer to **int32** |  | [optional] 
-**Traffic** | Pointer to **int64** |  | [optional] 
-**TrafficPercent** | Pointer to **int32** |  | [optional] 
-**TxRate** | Pointer to **int64** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
-**Upload** | Pointer to **int64** |  | [optional] 
-**UploadPercent** | Pointer to **int32** |  | [optional] 
-**WifiProtocol** | Pointer to **string** |  | [optional] 
+**ApName** | Pointer to **string** | Name of the AP to which the client is currently connected. | [optional] 
+**BandWidth** | Pointer to **int32** | Client operating bandwidth: 0 means 20 MHz, 1 means 40 MHz, 2 means 80 MHz, and 3 means 160 MHz. | [optional] 
+**Channel** | Pointer to **int32** | Wireless channel currently used by the client. | [optional] 
+**Download** | Pointer to **int64** | Client download traffic, in bytes. | [optional] 
+**DownloadPercent** | Pointer to **int32** | Percentage of client download traffic among total traffic. | [optional] 
+**HealthScore** | Pointer to **int32** | Client health score. | [optional] 
+**Incidents** | Pointer to **int32** | Number of client incidents. | [optional] 
+**Ip** | Pointer to **string** | Client IPv4 address. | [optional] 
+**Ipv6List** | Pointer to **[]string** | List of client IPv6 addresses. | [optional] 
+**Mac** | Pointer to **string** | Client MAC address, returned in the MAC display format configured for the system. | [optional] 
+**Model** | Pointer to **string** | Client device model. | [optional] 
+**Name** | Pointer to **string** | Client name. | [optional] 
+**RadioId** | Pointer to **int32** | Wireless band or radio identifier to which the client is currently connected. | [optional] 
+**Rssi** | Pointer to **int32** | Client received signal strength RSSI, in dBm. | [optional] 
+**SignalLevel** | Pointer to **int32** | Client wireless signal level. | [optional] 
+**Snr** | Pointer to **int32** | Client signal-to-noise ratio. | [optional] 
+**Traffic** | Pointer to **int64** | Total client upload and download traffic, in bytes. | [optional] 
+**TrafficPercent** | Pointer to **int32** | Percentage of the client&#39;s total traffic among total traffic. | [optional] 
+**TxRate** | Pointer to **int64** | Client&#39;s latest transmit rate, in kbps. | [optional] 
+**Type** | Pointer to **string** | Client device type. | [optional] 
+**Upload** | Pointer to **int64** | Client upload traffic, in bytes. | [optional] 
+**UploadPercent** | Pointer to **int32** | Percentage of client upload traffic among total traffic. | [optional] 
+**WifiProtocol** | Pointer to **string** | Wi-Fi protocol currently used by the client. | [optional] 
 
 ## Methods
 
@@ -219,6 +222,56 @@ SetIncidents sets Incidents field to given value.
 
 HasIncidents returns a boolean if a field has been set.
 
+### GetIp
+
+`func (o *ActiveClientBubbleVO) GetIp() string`
+
+GetIp returns the Ip field if non-nil, zero value otherwise.
+
+### GetIpOk
+
+`func (o *ActiveClientBubbleVO) GetIpOk() (*string, bool)`
+
+GetIpOk returns a tuple with the Ip field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIp
+
+`func (o *ActiveClientBubbleVO) SetIp(v string)`
+
+SetIp sets Ip field to given value.
+
+### HasIp
+
+`func (o *ActiveClientBubbleVO) HasIp() bool`
+
+HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *ActiveClientBubbleVO) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *ActiveClientBubbleVO) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *ActiveClientBubbleVO) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *ActiveClientBubbleVO) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
+
 ### GetMac
 
 `func (o *ActiveClientBubbleVO) GetMac() string`
@@ -243,6 +296,31 @@ SetMac sets Mac field to given value.
 `func (o *ActiveClientBubbleVO) HasMac() bool`
 
 HasMac returns a boolean if a field has been set.
+
+### GetModel
+
+`func (o *ActiveClientBubbleVO) GetModel() string`
+
+GetModel returns the Model field if non-nil, zero value otherwise.
+
+### GetModelOk
+
+`func (o *ActiveClientBubbleVO) GetModelOk() (*string, bool)`
+
+GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModel
+
+`func (o *ActiveClientBubbleVO) SetModel(v string)`
+
+SetModel sets Model field to given value.
+
+### HasModel
+
+`func (o *ActiveClientBubbleVO) HasModel() bool`
+
+HasModel returns a boolean if a field has been set.
 
 ### GetName
 

@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Filter** | Pointer to **string** | Filter name | [optional] 
 **FilterId** | Pointer to **int32** | Filter ID can be obtained from &#39;Get filter list&#39; interface. | [optional] 
-**NetworkName** | Pointer to **string** | Network name. It should be the name of LAN network, can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
-**RestrictionId** | Pointer to **int32** | Restriction ID | [optional] 
+**Id** | Pointer to **int32** | Restriction ID, unified primary ID. | [optional] 
+**NetworkName** | Pointer to **string** | Network name. It should be the name of LAN network, can be obtained from &#39;Get LAN network list V2&#39; interface. | [optional] 
+**RestrictionId** | Pointer to **int32** | Restriction ID, This field will be removed in a future release; use id instead. | [optional] 
 **Subnet** | Pointer to **string** | Subnet | [optional] 
 **SubnetIpv6** | Pointer to **string** | Subnet Ipv6 | [optional] 
 **Vlan** | Pointer to **int32** | Vlan ID | [optional] 
@@ -81,6 +82,31 @@ SetFilterId sets FilterId field to given value.
 `func (o *RestrictionResultEntity) HasFilterId() bool`
 
 HasFilterId returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RestrictionResultEntity) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RestrictionResultEntity) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RestrictionResultEntity) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RestrictionResultEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNetworkName
 

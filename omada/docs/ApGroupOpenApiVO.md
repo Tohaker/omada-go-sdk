@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApNum** | Pointer to **int64** | Number of APs in this group | [optional] 
 **Id** | Pointer to **string** | AP group ID | [optional] 
-**Name** | Pointer to **string** | ap group name should contain 1 to 128 characters. | [optional] 
-**Primary** | Pointer to **bool** | Whether it is the default ap group | [optional] 
-**RemainingBinding** | Pointer to **map[string]int32** | Number of SSID remaining bindings for this group,  0:2g, 1:5g, 2:6g | [optional] 
+**Name** | Pointer to **string** | AP group name should contain 1 to 128 characters. | [optional] 
+**Primary** | Pointer to **bool** | Whether it is the default AP group. true: default AP group; false: non-default AP group. | [optional] 
+**RemainingBinding** | Pointer to **map[string]int32** | Number of remaining SSID bindings for each band in this group. The map key is the band (2.4GHz, 5GHz, 6GHz, or mlo), and the map value is the number of remaining bindings. | [optional] 
 **SsidNameList** | Pointer to **[]string** | SSID name list bound to this group | [optional] 
 
 ## Methods

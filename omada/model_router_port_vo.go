@@ -17,7 +17,7 @@ import (
 // checks if the RouterPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RouterPortVO{}
 
-// RouterPortVO The specific list of router ports info,including network, devices and the ports on them.
+// RouterPortVO struct for RouterPortVO
 type RouterPortVO struct {
 	// The collection of related devices.
 	Devices []DevicePortVO `json:"devices,omitempty"`

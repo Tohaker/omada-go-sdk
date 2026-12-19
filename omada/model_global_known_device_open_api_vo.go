@@ -19,21 +19,21 @@ var _ MappedNullable = &GlobalKnownDeviceOpenApiVO{}
 
 // GlobalKnownDeviceOpenApiVO struct for GlobalKnownDeviceOpenApiVO
 type GlobalKnownDeviceOpenApiVO struct {
-	// Device cpuUtil
+	// Real-time CPU utilization percentage; for example, 1 means 1%.
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
 	// Device series type. 0 means basic, 1 means pro.
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Device IP
 	Ip *string `json:"ip,omitempty"`
 	// Device IPv6 list
-	Ipv6 []string `json:"ipv6,omitempty"`
-	// Device lastSeen
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Last time the device was seen, as a Unix timestamp in milliseconds.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Device license status(Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// Device MAC
 	Mac *string `json:"mac,omitempty"`
-	// Device memUtil
+	// Real-time memory utilization percentage; for example, 50 means 50%.
 	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Device model name
 	Model *string `json:"model,omitempty"`
@@ -53,7 +53,7 @@ type GlobalKnownDeviceOpenApiVO struct {
 	TagName *string `json:"tagName,omitempty"`
 	// Device type
 	Type *string `json:"type,omitempty"`
-	// Device uptime
+	// Device running duration in a human-readable format, for example: 0 days 00:44:09.
 	Uptime *string `json:"uptime,omitempty"`
 }
 
@@ -170,36 +170,36 @@ func (o *GlobalKnownDeviceOpenApiVO) SetIp(v string) {
 	o.Ip = &v
 }
 
-// GetIpv6 returns the Ipv6 field value if set, zero value otherwise.
-func (o *GlobalKnownDeviceOpenApiVO) GetIpv6() []string {
-	if o == nil || IsNil(o.Ipv6) {
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *GlobalKnownDeviceOpenApiVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
 		var ret []string
 		return ret
 	}
-	return o.Ipv6
+	return o.Ipv6List
 }
 
-// GetIpv6Ok returns a tuple with the Ipv6 field value if set, nil otherwise
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GlobalKnownDeviceOpenApiVO) GetIpv6Ok() ([]string, bool) {
-	if o == nil || IsNil(o.Ipv6) {
+func (o *GlobalKnownDeviceOpenApiVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
 		return nil, false
 	}
-	return o.Ipv6, true
+	return o.Ipv6List, true
 }
 
-// HasIpv6 returns a boolean if a field has been set.
-func (o *GlobalKnownDeviceOpenApiVO) HasIpv6() bool {
-	if o != nil && !IsNil(o.Ipv6) {
+// HasIpv6List returns a boolean if a field has been set.
+func (o *GlobalKnownDeviceOpenApiVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
 		return true
 	}
 
 	return false
 }
 
-// SetIpv6 gets a reference to the given []string and assigns it to the Ipv6 field.
-func (o *GlobalKnownDeviceOpenApiVO) SetIpv6(v []string) {
-	o.Ipv6 = v
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *GlobalKnownDeviceOpenApiVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetLastSeen returns the LastSeen field value if set, zero value otherwise.
@@ -669,8 +669,8 @@ func (o GlobalKnownDeviceOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
-	if !IsNil(o.Ipv6) {
-		toSerialize["ipv6"] = o.Ipv6
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.LastSeen) {
 		toSerialize["lastSeen"] = o.LastSeen

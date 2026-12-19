@@ -4,24 +4,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cards** | Pointer to **string** |  | [optional] 
-**EmailList** | Pointer to **[]string** |  | [optional] 
-**Enable** | **bool** |  | 
-**End** | Pointer to **int64** |  | [optional] 
-**Hour** | Pointer to **int32** |  | [optional] 
-**Minute** | Pointer to **int32** |  | [optional] 
-**ReportName** | Pointer to **string** |  | [optional] 
-**ReportType** | Pointer to **int32** |  | [optional] 
-**Start** | Pointer to **int64** |  | [optional] 
-**Tab** | Pointer to **int32** |  | [optional] 
-**TabIdList** | Pointer to **[]string** |  | [optional] 
-**Time** | Pointer to **int64** |  | [optional] 
+**Cards** | Pointer to **string** | Report cards | [optional] 
+**EmailList** | **[]string** | Recipient email list | 
+**Enable** | **bool** | Whether scheduled report generation and delivery is enabled | 
+**End** | Pointer to **int64** | Report data end time as a Unix timestamp in milliseconds. | [optional] 
+**Hour** | **int32** | Hour of day in the controller timezone. Range: 0-23. | 
+**Minute** | **int32** | Minute of hour. Range: 0-59. | 
+**ReportName** | Pointer to **string** | Report name | [optional] 
+**ReportType** | Pointer to **int32** | Report format. 0: PDF, 1: CSV. | [optional] 
+**Start** | Pointer to **int64** | Report data start time as a Unix timestamp in milliseconds. | [optional] 
+**Tab** | Pointer to **int32** | Report tab. 0: Summary, 1: Wireless Summary, 2: Wired Summary, 3: Wireless Devices, 4: Wired Devices, 5: SSID, 6: Client, 7: Application. 100 is a compatibility value with no corresponding tab; use null for multi-tab reports. | [optional] 
+**TabIdList** | Pointer to **[]string** | Report tab ID list | [optional] 
+**Time** | **int64** | Scheduled report time as a Unix timestamp in milliseconds. | 
 
 ## Methods
 
 ### NewNetworkReportScheduleLaterVO
 
-`func NewNetworkReportScheduleLaterVO(enable bool, ) *NetworkReportScheduleLaterVO`
+`func NewNetworkReportScheduleLaterVO(emailList []string, enable bool, hour int32, minute int32, time int64, ) *NetworkReportScheduleLaterVO`
 
 NewNetworkReportScheduleLaterVO instantiates a new NetworkReportScheduleLaterVO object
 This constructor will assign default values to properties that have it defined,
@@ -80,11 +80,6 @@ and a boolean to check if the value has been set.
 
 SetEmailList sets EmailList field to given value.
 
-### HasEmailList
-
-`func (o *NetworkReportScheduleLaterVO) HasEmailList() bool`
-
-HasEmailList returns a boolean if a field has been set.
 
 ### GetEnable
 
@@ -150,11 +145,6 @@ and a boolean to check if the value has been set.
 
 SetHour sets Hour field to given value.
 
-### HasHour
-
-`func (o *NetworkReportScheduleLaterVO) HasHour() bool`
-
-HasHour returns a boolean if a field has been set.
 
 ### GetMinute
 
@@ -175,11 +165,6 @@ and a boolean to check if the value has been set.
 
 SetMinute sets Minute field to given value.
 
-### HasMinute
-
-`func (o *NetworkReportScheduleLaterVO) HasMinute() bool`
-
-HasMinute returns a boolean if a field has been set.
 
 ### GetReportName
 
@@ -325,11 +310,6 @@ and a boolean to check if the value has been set.
 
 SetTime sets Time field to given value.
 
-### HasTime
-
-`func (o *NetworkReportScheduleLaterVO) HasTime() bool`
-
-HasTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **bool** | DST config status; If false, other parameters are not required. | [optional] 
-**End** | Pointer to [**DSTTime**](DSTTime.md) |  | [optional] 
-**EndTime** | Pointer to **int64** | The timeStamp of the DST available end time | [optional] 
+**Enable** | Pointer to **bool** | DST config status; If false, other parameters are not required. true: DST is enabled; false: DST is disabled. | [optional] 
+**End** | Pointer to [**DstTime**](DstTime.md) | DST end time config | [optional] 
+**EndTime** | Pointer to **int64** | The timestamp of the DST available end time, in milliseconds. Unit: millisecond. | [optional] 
 **LastEnd** | Pointer to **int64** | The timeStamp of the DST end time of the last year(Unit: ms) | [optional] 
 **LastStart** | Pointer to **int64** | The timeStamp of the DST start time of the last year(Unit: ms) | [optional] 
 **Mode** | Pointer to **int32** | DST mode should be a value as follows: 0: disable; 1: auto; 2: manual. | [optional] 
 **NextEnd** | Pointer to **int64** | The timeStamp of the DST end time of the next year(Unit: ms) | [optional] 
 **NextStart** | Pointer to **int64** | The timeStamp of the DST start time of the next year(Unit: ms) | [optional] 
 **Offset** | Pointer to **int64** | DST offset config(Unit: ms); It should be a value as follows: [1800000, 3600000, 5400000, 7200000]. | [optional] 
-**Start** | Pointer to [**DSTTime**](DSTTime.md) |  | [optional] 
-**StartTime** | Pointer to **int64** | The timeStamp of the DST available start time | [optional] 
-**Status** | Pointer to **bool** | DST available status | [optional] 
+**Start** | Pointer to [**DstTime**](DstTime.md) | DST start time config | [optional] 
+**StartTime** | Pointer to **int64** | The timestamp of the DST available start time, in milliseconds. Unit: millisecond. | [optional] 
+**Status** | Pointer to **bool** | DST available status. true: DST is currently available; false: DST is not currently available. | [optional] 
 **TimeZone** | Pointer to **string** | Timezone of the site | [optional] 
 
 ## Methods
@@ -64,20 +64,20 @@ HasEnable returns a boolean if a field has been set.
 
 ### GetEnd
 
-`func (o *DstOpenApiVO) GetEnd() DSTTime`
+`func (o *DstOpenApiVO) GetEnd() DstTime`
 
 GetEnd returns the End field if non-nil, zero value otherwise.
 
 ### GetEndOk
 
-`func (o *DstOpenApiVO) GetEndOk() (*DSTTime, bool)`
+`func (o *DstOpenApiVO) GetEndOk() (*DstTime, bool)`
 
 GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEnd
 
-`func (o *DstOpenApiVO) SetEnd(v DSTTime)`
+`func (o *DstOpenApiVO) SetEnd(v DstTime)`
 
 SetEnd sets End field to given value.
 
@@ -264,20 +264,20 @@ HasOffset returns a boolean if a field has been set.
 
 ### GetStart
 
-`func (o *DstOpenApiVO) GetStart() DSTTime`
+`func (o *DstOpenApiVO) GetStart() DstTime`
 
 GetStart returns the Start field if non-nil, zero value otherwise.
 
 ### GetStartOk
 
-`func (o *DstOpenApiVO) GetStartOk() (*DSTTime, bool)`
+`func (o *DstOpenApiVO) GetStartOk() (*DstTime, bool)`
 
 GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStart
 
-`func (o *DstOpenApiVO) SetStart(v DSTTime)`
+`func (o *DstOpenApiVO) SetStart(v DstTime)`
 
 SetStart sets Start field to given value.
 

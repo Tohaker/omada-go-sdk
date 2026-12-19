@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TypeList** | Pointer to [**[]ClientCorrectionOptionVO**](ClientCorrectionOptionVO.md) |  | [optional] 
-**VendorList** | Pointer to [**[]ClientCorrectionOptionVO**](ClientCorrectionOptionVO.md) |  | [optional] 
+**TypeList** | Pointer to [**[]ClientCorrectionOptionVO**](ClientCorrectionOptionVO.md) | List of correction options by client type. | [optional] 
+**VendorList** | Pointer to [**[]ClientCorrectionOptionVO**](ClientCorrectionOptionVO.md) | List of correction options by client vendor. | [optional] 
 
 ## Methods
 

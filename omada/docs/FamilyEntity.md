@@ -5,8 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description of family | [optional] 
-**FamilyId** | Pointer to **int32** | Family ID | [optional] 
-**FamilyName** | Pointer to **string** | Family name | [optional] 
+**Family** | Pointer to **string** | Family name | [optional] 
+**FamilyId** | Pointer to **int32** | The id of the family. This field will be removed in a future release; use id instead. | [optional] 
+**Id** | Pointer to **int32** | Family ID, unified primary ID. | [optional] 
 
 ## Methods
 
@@ -52,6 +53,31 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetFamily
+
+`func (o *FamilyEntity) GetFamily() string`
+
+GetFamily returns the Family field if non-nil, zero value otherwise.
+
+### GetFamilyOk
+
+`func (o *FamilyEntity) GetFamilyOk() (*string, bool)`
+
+GetFamilyOk returns a tuple with the Family field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFamily
+
+`func (o *FamilyEntity) SetFamily(v string)`
+
+SetFamily sets Family field to given value.
+
+### HasFamily
+
+`func (o *FamilyEntity) HasFamily() bool`
+
+HasFamily returns a boolean if a field has been set.
+
 ### GetFamilyId
 
 `func (o *FamilyEntity) GetFamilyId() int32`
@@ -77,30 +103,30 @@ SetFamilyId sets FamilyId field to given value.
 
 HasFamilyId returns a boolean if a field has been set.
 
-### GetFamilyName
+### GetId
 
-`func (o *FamilyEntity) GetFamilyName() string`
+`func (o *FamilyEntity) GetId() int32`
 
-GetFamilyName returns the FamilyName field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetFamilyNameOk
+### GetIdOk
 
-`func (o *FamilyEntity) GetFamilyNameOk() (*string, bool)`
+`func (o *FamilyEntity) GetIdOk() (*int32, bool)`
 
-GetFamilyNameOk returns a tuple with the FamilyName field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetFamilyName
+### SetId
 
-`func (o *FamilyEntity) SetFamilyName(v string)`
+`func (o *FamilyEntity) SetId(v int32)`
 
-SetFamilyName sets FamilyName field to given value.
+SetId sets Id field to given value.
 
-### HasFamilyName
+### HasId
 
-`func (o *FamilyEntity) HasFamilyName() bool`
+`func (o *FamilyEntity) HasId() bool`
 
-HasFamilyName returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

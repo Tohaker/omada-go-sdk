@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Encrypt** | **string** | Whether to enable data encryption feature. Encrypt should be a value as follows: ENABLE;DISABLE. Default value: DISABLE. | 
-**GemMappingId** | Pointer to **[]int32** | Gem Mapping Id using the gem port should be null | [optional] 
+**GemMappingIds** | Pointer to **[]int32** | Gem Mapping Id using the gem port should be null | [optional] 
 **GemPortId** | **int32** | Gem port ID should be within the range of 1 to 1023 | 
 **IsInUse** | Pointer to **bool** | Whether the Gem Port is in use: if it is in use, deletion is not allowed. true indicates it is in use, while false indicates it is not in use. This field should not be provided. | [optional] 
 **LineProfileId** | Pointer to **int32** | The ID of the associated Line Profile,lineProfile should be within the range of 1 to 512. | [optional] 
@@ -50,30 +50,30 @@ and a boolean to check if the value has been set.
 SetEncrypt sets Encrypt field to given value.
 
 
-### GetGemMappingId
+### GetGemMappingIds
 
-`func (o *GemPortDTO) GetGemMappingId() []int32`
+`func (o *GemPortDTO) GetGemMappingIds() []int32`
 
-GetGemMappingId returns the GemMappingId field if non-nil, zero value otherwise.
+GetGemMappingIds returns the GemMappingIds field if non-nil, zero value otherwise.
 
-### GetGemMappingIdOk
+### GetGemMappingIdsOk
 
-`func (o *GemPortDTO) GetGemMappingIdOk() (*[]int32, bool)`
+`func (o *GemPortDTO) GetGemMappingIdsOk() (*[]int32, bool)`
 
-GetGemMappingIdOk returns a tuple with the GemMappingId field if it's non-nil, zero value otherwise
+GetGemMappingIdsOk returns a tuple with the GemMappingIds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetGemMappingId
+### SetGemMappingIds
 
-`func (o *GemPortDTO) SetGemMappingId(v []int32)`
+`func (o *GemPortDTO) SetGemMappingIds(v []int32)`
 
-SetGemMappingId sets GemMappingId field to given value.
+SetGemMappingIds sets GemMappingIds field to given value.
 
-### HasGemMappingId
+### HasGemMappingIds
 
-`func (o *GemPortDTO) HasGemMappingId() bool`
+`func (o *GemPortDTO) HasGemMappingIds() bool`
 
-HasGemMappingId returns a boolean if a field has been set.
+HasGemMappingIds returns a boolean if a field has been set.
 
 ### GetGemPortId
 

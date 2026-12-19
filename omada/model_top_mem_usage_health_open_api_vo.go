@@ -17,7 +17,7 @@ import (
 // checks if the TopMemUsageHealthOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopMemUsageHealthOpenApiVO{}
 
-// TopMemUsageHealthOpenApiVO Memory information list
+// TopMemUsageHealthOpenApiVO struct for TopMemUsageHealthOpenApiVO
 type TopMemUsageHealthOpenApiVO struct {
 	// Device series type should be a value as follows: 0:advanced, 1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`

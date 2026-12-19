@@ -19,7 +19,9 @@ var _ MappedNullable = &BatchModifyCountVO{}
 
 // BatchModifyCountVO struct for BatchModifyCountVO
 type BatchModifyCountVO struct {
+	// Number of items processed unsuccessfully
 	Failures *int32 `json:"failures,omitempty"`
+	// Number of items processed successfully
 	Successes *int32 `json:"successes,omitempty"`
 }
 

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 **Mac** | Pointer to **string** | Switch Mac | [optional] 
 **Name** | Pointer to **string** | Switch name | [optional] 
 **NextHopIp** | Pointer to **string** | NextHopIp | [optional] 
-**NextHopVrfId** | Pointer to **string** |  | [optional] 
+**NextHopVrfId** | Pointer to **string** | VRF ID of the next hop. | [optional] 
 **OmadacId** | Pointer to **string** | Omada ID | [optional] 
 **Resource** | Pointer to **int32** | Resource is a value as follows: 0: new created; 1: from template; 2: override | [optional] 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 **Status** | **bool** | StaticRouting status | 
-**VrfId** | Pointer to **string** |  | [optional] 
+**VrfId** | Pointer to **string** | VRF ID of the static route. | [optional] 
 
 ## Methods
 

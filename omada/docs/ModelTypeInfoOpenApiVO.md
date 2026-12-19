@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CompoundModel** | **string** | Model complex used on the backend, you can also get this field throw: \&quot;Get the model of the specified site\&quot; | 
-**ShowModel** | **string** | Model complex displayed on the front end, you can also get this field throw: \&quot;Get the model of the specified site\&quot; | 
+**CompoundModel** | **string** | Model complex used on the backend, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. Required. | 
+**ShowModel** | **string** | Model complex displayed on the front end, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. Required. | 
 
 ## Methods
 

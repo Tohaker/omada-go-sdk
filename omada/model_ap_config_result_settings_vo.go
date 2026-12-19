@@ -17,60 +17,111 @@ import (
 // checks if the ApConfigResultSettingsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApConfigResultSettingsVO{}
 
-// ApConfigResultSettingsVO ap config result detail setting.
+// ApConfigResultSettingsVO struct for ApConfigResultSettingsVO
 type ApConfigResultSettingsVO struct {
+	// afc setting config result
 	AfcSetting *ApConfigResultBaseSettingVO `json:"afcSetting,omitempty"`
+	// ant setting config result
 	AntSetting *ApConfigResultBaseSettingVO `json:"antSetting,omitempty"`
+	// ant 2g setting config result
 	AntSetting2g *ApConfigResultBaseSettingVO `json:"antSetting2g,omitempty"`
+	// ant 5g setting config result
 	AntSetting5g *ApConfigResultBaseSettingVO `json:"antSetting5g,omitempty"`
+	// ant 5g2 setting config result
 	AntSetting5g2 *ApConfigResultBaseSettingVO `json:"antSetting5g2,omitempty"`
+	// ant 6g setting config result
 	AntSetting6g *ApConfigResultBaseSettingVO `json:"antSetting6g,omitempty"`
+	// antenna gain setting config result
 	AntennaGainSetting *ApConfigResultBaseSettingVO `json:"antennaGainSetting,omitempty"`
+	// channel limit setting config result
 	ChannelLimitSetting *ApConfigResultBaseSettingVO `json:"channelLimitSetting,omitempty"`
+	// disable hardware reset setting config result
 	DisableHwResetSetting *ApConfigResultBaseSettingVO `json:"disableHwResetSetting,omitempty"`
+	// enable slide switch setting config result
 	EnableSlideSwitchSetting *ApConfigResultBaseSettingVO `json:"enableSlideSwitchSetting,omitempty"`
+	// gps setting config result
 	GpsSetting *ApConfigResultBaseSettingVO `json:"gpsSetting,omitempty"`
+	// l3 access setting config result
 	L3AccessSetting *ApConfigResultBaseSettingVO `json:"l3AccessSetting,omitempty"`
+	// load banlance 2g setting config result
 	LbSetting2g *ApConfigResultBaseSettingVO `json:"lbSetting2g,omitempty"`
+	// load banlance 5g setting config result
 	LbSetting5g *ApConfigResultBaseSettingVO `json:"lbSetting5g,omitempty"`
+	// load banlance 5g1 setting config result
 	LbSetting5g1 *ApConfigResultBaseSettingVO `json:"lbSetting5g1,omitempty"`
+	// load banlance 5g2 setting config result
 	LbSetting5g2 *ApConfigResultBaseSettingVO `json:"lbSetting5g2,omitempty"`
+	// load banlance 6g setting config result
 	LbSetting6g *ApConfigResultBaseSettingVO `json:"lbSetting6g,omitempty"`
+	// led setting config result
 	LedSetting *ApConfigResultBaseSettingVO `json:"ledSetting,omitempty"`
+	// lldp setting config result
 	LldpSetting *ApConfigResultBaseSettingVO `json:"lldpSetting,omitempty"`
+	// loopback detect setting config result
 	LoopbackDetectSetting *ApConfigResultBaseSettingVO `json:"loopbackDetectSetting,omitempty"`
+	// management vlan setting config result
 	MvlanSetting *ApConfigResultBaseSettingVO `json:"mvlanSetting,omitempty"`
+	// non psc setting config result. only for 6g band
 	NonPscSetting *ApConfigResultBaseSettingVO `json:"nonPscSetting,omitempty"`
+	// ofdma enable 2g setting config result
 	OfdmaEnable2g *ApConfigResultBaseSettingVO `json:"ofdmaEnable2g,omitempty"`
+	// ofdma enable 5g setting config result
 	OfdmaEnable5g *ApConfigResultBaseSettingVO `json:"ofdmaEnable5g,omitempty"`
+	// ofdma enable 5g1 setting config result
 	OfdmaEnable5g1 *ApConfigResultBaseSettingVO `json:"ofdmaEnable5g1,omitempty"`
+	// ofdma enable 5g2 setting config result
 	OfdmaEnable5g2 *ApConfigResultBaseSettingVO `json:"ofdmaEnable5g2,omitempty"`
+	// ofdma enable 6g setting config result
 	OfdmaEnable6g *ApConfigResultBaseSettingVO `json:"ofdmaEnable6g,omitempty"`
 	// port setting config result list
 	PortSettingList []ApConfigResultPortSettingVO `json:"portSettingList,omitempty"`
+	// power saving setting config result
 	PowerSavingSetting *ApConfigResultBaseSettingVO `json:"powerSavingSetting,omitempty"`
+	// qos 2g setting config result
 	QosSetting2g *ApConfigResultBaseSettingVO `json:"qosSetting2g,omitempty"`
+	// qos 5g setting config result
 	QosSetting5g *ApConfigResultBaseSettingVO `json:"qosSetting5g,omitempty"`
+	// qos 5g1 setting config result
 	QosSetting5g1 *ApConfigResultBaseSettingVO `json:"qosSetting5g1,omitempty"`
+	// qos 5g2 setting config result
 	QosSetting5g2 *ApConfigResultBaseSettingVO `json:"qosSetting5g2,omitempty"`
+	// qos 6g setting config result
 	QosSetting6g *ApConfigResultBaseSettingVO `json:"qosSetting6g,omitempty"`
+	// radio 2g setting config result
 	RadioSetting2g *ApConfigResultRadioSettingVO `json:"radioSetting2g,omitempty"`
+	// radio 5g setting config result
 	RadioSetting5g *ApConfigResultRadioSettingVO `json:"radioSetting5g,omitempty"`
+	// radio 5g1 setting config result
 	RadioSetting5g1 *ApConfigResultRadioSettingVO `json:"radioSetting5g1,omitempty"`
+	// radio 5g2 setting config result
 	RadioSetting5g2 *ApConfigResultRadioSettingVO `json:"radioSetting5g2,omitempty"`
+	// radio 6g setting config result
 	RadioSetting6g *ApConfigResultRadioSettingVO `json:"radioSetting6g,omitempty"`
+	// remote reset setting config result
 	RemoteResetSetting *ApConfigResultBaseSettingVO `json:"remoteResetSetting,omitempty"`
+	// rssi led setting config result
 	RssiLedSetting *ApConfigResultBaseSettingVO `json:"rssiLedSetting,omitempty"`
+	// rssi 2g setting config result
 	RssiSetting2g *ApConfigResultBaseSettingVO `json:"rssiSetting2g,omitempty"`
+	// rssi 5g setting config result
 	RssiSetting5g *ApConfigResultBaseSettingVO `json:"rssiSetting5g,omitempty"`
+	// rssi 5g1 setting config result
 	RssiSetting5g1 *ApConfigResultBaseSettingVO `json:"rssiSetting5g1,omitempty"`
+	// rssi 5g2 setting config result
 	RssiSetting5g2 *ApConfigResultBaseSettingVO `json:"rssiSetting5g2,omitempty"`
+	// rssi 6g setting config result
 	RssiSetting6g *ApConfigResultBaseSettingVO `json:"rssiSetting6g,omitempty"`
+	// smart antenna setting config result
 	SmartAntennaSetting *ApConfigResultBaseSettingVO `json:"smartAntennaSetting,omitempty"`
+	// snmp setting config result
 	SnmpSetting *ApConfigResultBaseSettingVO `json:"snmpSetting,omitempty"`
+	// trunk setting config result
 	TrunkSetting *ApConfigResultBaseSettingVO `json:"trunkSetting,omitempty"`
+	// void vlan setting config result
 	VoipVlanSetting *ApConfigResultBaseSettingVO `json:"voipVlanSetting,omitempty"`
+	// wifi control setting config result
 	WifiControlSetting *ApConfigResultBaseSettingVO `json:"wifiControlSetting,omitempty"`
+	// wlan group setting config result
 	WlanGroupSetting *ApConfigResultBaseSettingVO `json:"wlanGroupSetting,omitempty"`
 }
 

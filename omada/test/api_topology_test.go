@@ -37,6 +37,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService GetAvailableNetworksByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetAvailableNetworksByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService GetAvailableVlans", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -45,6 +60,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetAvailableVlans(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetAvailableVlansByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetAvailableVlansByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -68,6 +98,22 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService GetDeviceLinkTopologyByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetDeviceLinkTopologyByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService GetDevicesOfSsid", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -77,6 +123,22 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var ssidId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetDevicesOfSsid(context.Background(), omadacId, siteId, ssidId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetDevicesOfSsidByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var ssidId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetDevicesOfSsidByVersionHeader(context.Background(), omadacId, siteId, ssidId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -94,6 +156,23 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var vlan string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetDevicesOfVlan(context.Background(), omadacId, siteId, networkId, vlan).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetDevicesOfVlanByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var networkId string
+		var vlan string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetDevicesOfVlanByVersionHeader(context.Background(), omadacId, siteId, networkId, vlan).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -149,6 +228,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService GetGridAvailableSsidsByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetGridAvailableSsidsByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService GetGridDeviceClient", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -157,6 +251,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetGridDeviceClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetGridDeviceClientByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetGridDeviceClientByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -179,16 +288,42 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test TopologyAPIService GetMspDeviceLinkTopology", func(t *testing.T) {
+	t.Run("Test TopologyAPIService GetIsolatedAndPreConfigDevicesByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
-		var customerId string
+		var omadacId string
 		var siteId string
-		var deviceMac string
 
-		resp, httpRes, err := apiClient.TopologyAPI.GetMspDeviceLinkTopology(context.Background(), mspId, customerId, siteId, deviceMac).Execute()
+		resp, httpRes, err := apiClient.TopologyAPI.GetIsolatedAndPreConfigDevicesByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetMultiSiteTopology", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetMultiSiteTopology(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetMultiSiteTopologyByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetMultiSiteTopologyByVersionHeader(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -204,6 +339,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetTopology(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetTopologyByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -243,6 +393,22 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService GetTopologyClientsByDeviceByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var mac string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyClientsByDeviceByVersionHeader(context.Background(), omadacId, siteId, mac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService GetTopologyClientsByDevices", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -251,6 +417,37 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyClientsByDevices(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetTopologyClientsByDevicesByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyClientsByDevicesByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetTopologyClientsByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var mac string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyClientsByVersionHeader(context.Background(), omadacId, siteId, mac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -273,6 +470,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService GetTopologyDiscoveryStatusByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyDiscoveryStatusByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService GetTopologyNodes", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -281,6 +493,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyNodes(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService GetTopologyNodesByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.GetTopologyNodesByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -318,6 +545,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TopologyAPIService RefreshTopologyByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.RefreshTopologyByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TopologyAPIService SetTopologyNode", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -326,6 +568,21 @@ func Test_omada_TopologyAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.TopologyAPI.SetTopologyNode(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TopologyAPIService SetTopologyNodeByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.TopologyAPI.SetTopologyNodeByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

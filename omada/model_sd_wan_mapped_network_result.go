@@ -24,7 +24,7 @@ type SdWanMappedNetworkResult struct {
 	// A list of the default mapping network
 	DefaultMapNetworkList []string `json:"defaultMapNetworkList,omitempty"`
 	// A list of the mapped network
-	MappedNetworks []SdWanNetworkMap `json:"mappedNetworks,omitempty"`
+	NatItemList []SdWanNetworkMap `json:"natItemList,omitempty"`
 }
 
 // NewSdWanMappedNetworkResult instantiates a new SdWanMappedNetworkResult object
@@ -108,36 +108,36 @@ func (o *SdWanMappedNetworkResult) SetDefaultMapNetworkList(v []string) {
 	o.DefaultMapNetworkList = v
 }
 
-// GetMappedNetworks returns the MappedNetworks field value if set, zero value otherwise.
-func (o *SdWanMappedNetworkResult) GetMappedNetworks() []SdWanNetworkMap {
-	if o == nil || IsNil(o.MappedNetworks) {
+// GetNatItemList returns the NatItemList field value if set, zero value otherwise.
+func (o *SdWanMappedNetworkResult) GetNatItemList() []SdWanNetworkMap {
+	if o == nil || IsNil(o.NatItemList) {
 		var ret []SdWanNetworkMap
 		return ret
 	}
-	return o.MappedNetworks
+	return o.NatItemList
 }
 
-// GetMappedNetworksOk returns a tuple with the MappedNetworks field value if set, nil otherwise
+// GetNatItemListOk returns a tuple with the NatItemList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SdWanMappedNetworkResult) GetMappedNetworksOk() ([]SdWanNetworkMap, bool) {
-	if o == nil || IsNil(o.MappedNetworks) {
+func (o *SdWanMappedNetworkResult) GetNatItemListOk() ([]SdWanNetworkMap, bool) {
+	if o == nil || IsNil(o.NatItemList) {
 		return nil, false
 	}
-	return o.MappedNetworks, true
+	return o.NatItemList, true
 }
 
-// HasMappedNetworks returns a boolean if a field has been set.
-func (o *SdWanMappedNetworkResult) HasMappedNetworks() bool {
-	if o != nil && !IsNil(o.MappedNetworks) {
+// HasNatItemList returns a boolean if a field has been set.
+func (o *SdWanMappedNetworkResult) HasNatItemList() bool {
+	if o != nil && !IsNil(o.NatItemList) {
 		return true
 	}
 
 	return false
 }
 
-// SetMappedNetworks gets a reference to the given []SdWanNetworkMap and assigns it to the MappedNetworks field.
-func (o *SdWanMappedNetworkResult) SetMappedNetworks(v []SdWanNetworkMap) {
-	o.MappedNetworks = v
+// SetNatItemList gets a reference to the given []SdWanNetworkMap and assigns it to the NatItemList field.
+func (o *SdWanMappedNetworkResult) SetNatItemList(v []SdWanNetworkMap) {
+	o.NatItemList = v
 }
 
 func (o SdWanMappedNetworkResult) MarshalJSON() ([]byte, error) {
@@ -156,8 +156,8 @@ func (o SdWanMappedNetworkResult) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DefaultMapNetworkList) {
 		toSerialize["defaultMapNetworkList"] = o.DefaultMapNetworkList
 	}
-	if !IsNil(o.MappedNetworks) {
-		toSerialize["mappedNetworks"] = o.MappedNetworks
+	if !IsNil(o.NatItemList) {
+		toSerialize["natItemList"] = o.NatItemList
 	}
 	return toSerialize, nil
 }

@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) |  | [optional] 
+**Id** | Pointer to **string** | Stack ID | [optional] 
+**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) | Basic configuration of the LAG | [optional] 
 **MirroredPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | Mirrored Standard Ports | [optional] 
-**StackId** | Pointer to **string** | Stack ID | [optional] 
+**StackId** | Pointer to **string** | Stack ID. The field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewOswPortStackSettingVOWithDefaults instantiates a new OswPortStackSettingVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *OswPortStackSettingVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswPortStackSettingVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswPortStackSettingVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswPortStackSettingVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLagSetting
 

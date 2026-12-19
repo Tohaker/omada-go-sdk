@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Dpd** | Pointer to **bool** | DPD of the VPN advanced setting. | [optional] 
-**DpdInterval** | Pointer to **int32** | DPD interval of the VPN advanced setting should be within the range of 1-300 seconds. | [optional] 
+**DpdInterval** | Pointer to **int32** | DPD interval of the VPN advanced setting should be within the range of 1-300 seconds. Unit: second. | [optional] 
 **EncapsulationMode** | Pointer to **int32** | Encapsulation mode should be a value as follows: 0: Tunnel Mode; 1: Transport Mode. | [optional] 
 **ExchangeMode** | Pointer to **int32** | Exchange mode should be a value as follows: 0: Main Mode; 1: Aggressive Mode. | [optional] 
 **KeyExchangeVersion** | Pointer to **int32** | Key exchange version should be a value as follows: 0: IKEv1; 1: IKEv2. | [optional] 

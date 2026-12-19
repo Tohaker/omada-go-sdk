@@ -37,14 +37,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService AddAssignRestrictionTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService AddAssignRestrictionV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.AddAssignRestrictionTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.AddAssignRestrictionV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,14 +67,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService AddFilterTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService AddFilterV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.AddFilterTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.AddFilterV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -97,14 +97,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService AddRuleTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService AddRuleV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.AddRuleTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.AddRuleV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -120,6 +120,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ApplicationControlAPI.ClearDpiData(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService ClearDpiDataByPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.ClearDpiDataByPost(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -143,15 +158,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService DeleteAssignRestrictionsTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService DeleteAssignRestrictionsV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var restrictionId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId, restrictionId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteAssignRestrictionsV2(context.Background(), omadacId, siteId, restrictionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -175,15 +190,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService DeleteFiltersTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService DeleteFiltersV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var filterId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteFiltersTemplate(context.Background(), omadacId, siteTemplateId, filterId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteFiltersV2(context.Background(), omadacId, siteId, filterId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -207,15 +222,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService DeleteRulesTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService DeleteRulesV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var ruleId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteRulesTemplate(context.Background(), omadacId, siteTemplateId, ruleId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.DeleteRulesV2(context.Background(), omadacId, siteId, ruleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -238,14 +253,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService EditApplicationControlStatusTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService EditApplicationControlStatusV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.EditApplicationControlStatusTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.EditApplicationControlStatusV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -269,15 +284,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService EditAssignRestrictionsTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService EditAssignRestrictionsV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var restrictionId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.EditAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId, restrictionId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.EditAssignRestrictionsV2(context.Background(), omadacId, siteId, restrictionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -301,15 +316,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService EditFiltersTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService EditFiltersV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var filterId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.EditFiltersTemplate(context.Background(), omadacId, siteTemplateId, filterId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.EditFiltersV2(context.Background(), omadacId, siteId, filterId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -333,15 +348,15 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService EditRulesTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService EditRulesV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 		var ruleId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.EditRulesTemplate(context.Background(), omadacId, siteTemplateId, ruleId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.EditRulesV2(context.Background(), omadacId, siteId, ruleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -364,6 +379,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetAllowAppV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetAllowAppV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetApplicationControlStatus", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -379,14 +409,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetApplicationControlStatusTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetApplicationControlStatusV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationControlStatusTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationControlStatusV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -409,6 +439,51 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetApplicationControlTrafficsV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationControlTrafficsV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetApplicationTraffic", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationTraffic(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetApplicationTrafficV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationTrafficV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetApplications", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -424,14 +499,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetApplicationsTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetApplicationsV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationsTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetApplicationsV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -454,14 +529,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetAssignRestrictionsTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetAssignRestrictionsV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetAssignRestrictionsV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -477,6 +552,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ApplicationControlAPI.GetBlockApp(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetBlockAppV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetBlockAppV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -500,6 +590,22 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetCategoryAppInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var familyId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetCategoryAppInfoV2(context.Background(), omadacId, siteId, familyId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetCategoryInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -508,6 +614,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ApplicationControlAPI.GetCategoryInfo(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetCategoryInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetCategoryInfoV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -531,6 +652,22 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetCategoryUserInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var familyId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetCategoryUserInfoV2(context.Background(), omadacId, siteId, familyId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetClientTraffic", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -546,6 +683,36 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetClientTrafficByGetV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetClientTrafficByGetV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetClientTrafficByPostV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetClientTrafficByPostV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetClientTrafficList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -554,6 +721,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ApplicationControlAPI.GetClientTrafficList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetClientTrafficListV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetClientTrafficListV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -591,14 +773,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetFamiliesTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetFamiliesV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetFamiliesTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetFamiliesV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -621,14 +803,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetFiltersTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetFiltersV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetFiltersTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetFiltersV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -651,6 +833,21 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetMostActiveApplicationsV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetMostActiveApplicationsV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetRules", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -666,14 +863,14 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApplicationControlAPIService GetRulesTemplate", func(t *testing.T) {
+	t.Run("Test ApplicationControlAPIService GetRulesV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteTemplateId string
+		var siteId string
 
-		resp, httpRes, err := apiClient.ApplicationControlAPI.GetRulesTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetRulesV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -697,6 +894,22 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ApplicationControlAPIService GetSpecificAppInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var applicationId string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetSpecificAppInfoV2(context.Background(), omadacId, siteId, applicationId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ApplicationControlAPIService GetSpecificClientInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -706,6 +919,22 @@ func Test_omada_ApplicationControlAPIService(t *testing.T) {
 		var clientMac string
 
 		resp, httpRes, err := apiClient.ApplicationControlAPI.GetSpecificClientInfo(context.Background(), omadacId, siteId, clientMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ApplicationControlAPIService GetSpecificClientInfoV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var clientMac string
+
+		resp, httpRes, err := apiClient.ApplicationControlAPI.GetSpecificClientInfoV2(context.Background(), omadacId, siteId, clientMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

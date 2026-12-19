@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Lldp** | Pointer to [**SiteApLldpSettingVO**](SiteApLldpSettingVO.md) |  | [optional] 
+**Lldp** | Pointer to [**SiteApLldpSettingVO**](SiteApLldpSettingVO.md) | Site LLDP. | [optional] 
 
 ## Methods
 

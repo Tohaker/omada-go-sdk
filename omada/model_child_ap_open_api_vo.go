@@ -17,12 +17,16 @@ import (
 // checks if the ChildApOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChildApOpenApiVO{}
 
-// ChildApOpenApiVO List of child aps
+// ChildApOpenApiVO struct for ChildApOpenApiVO
 type ChildApOpenApiVO struct {
 	// 0-advanced; 1-pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
+	// Uplink AP downBytes; Unit: Byte
+	DownBytes *int64 `json:"downBytes,omitempty"`
 	// ip
 	Ip *string `json:"ip,omitempty"`
+	// Ipv6 address List
+	Ipv6List []string `json:"ipv6List,omitempty"`
 	// parent ap mac
 	Mac *string `json:"mac,omitempty"`
 	// model
@@ -37,6 +41,8 @@ type ChildApOpenApiVO struct {
 	SupportSpeedTest *bool `json:"supportSpeedTest,omitempty"`
 	// device type
 	Type *string `json:"type,omitempty"`
+	// Uplink AP upBytes; Unit: Byte
+	UpBytes *int64 `json:"upBytes,omitempty"`
 }
 
 // NewChildApOpenApiVO instantiates a new ChildApOpenApiVO object
@@ -88,6 +94,38 @@ func (o *ChildApOpenApiVO) SetDeviceSeriesType(v int32) {
 	o.DeviceSeriesType = &v
 }
 
+// GetDownBytes returns the DownBytes field value if set, zero value otherwise.
+func (o *ChildApOpenApiVO) GetDownBytes() int64 {
+	if o == nil || IsNil(o.DownBytes) {
+		var ret int64
+		return ret
+	}
+	return *o.DownBytes
+}
+
+// GetDownBytesOk returns a tuple with the DownBytes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ChildApOpenApiVO) GetDownBytesOk() (*int64, bool) {
+	if o == nil || IsNil(o.DownBytes) {
+		return nil, false
+	}
+	return o.DownBytes, true
+}
+
+// HasDownBytes returns a boolean if a field has been set.
+func (o *ChildApOpenApiVO) HasDownBytes() bool {
+	if o != nil && !IsNil(o.DownBytes) {
+		return true
+	}
+
+	return false
+}
+
+// SetDownBytes gets a reference to the given int64 and assigns it to the DownBytes field.
+func (o *ChildApOpenApiVO) SetDownBytes(v int64) {
+	o.DownBytes = &v
+}
+
 // GetIp returns the Ip field value if set, zero value otherwise.
 func (o *ChildApOpenApiVO) GetIp() string {
 	if o == nil || IsNil(o.Ip) {
@@ -118,6 +156,38 @@ func (o *ChildApOpenApiVO) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *ChildApOpenApiVO) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *ChildApOpenApiVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ChildApOpenApiVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *ChildApOpenApiVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *ChildApOpenApiVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -344,6 +414,38 @@ func (o *ChildApOpenApiVO) SetType(v string) {
 	o.Type = &v
 }
 
+// GetUpBytes returns the UpBytes field value if set, zero value otherwise.
+func (o *ChildApOpenApiVO) GetUpBytes() int64 {
+	if o == nil || IsNil(o.UpBytes) {
+		var ret int64
+		return ret
+	}
+	return *o.UpBytes
+}
+
+// GetUpBytesOk returns a tuple with the UpBytes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ChildApOpenApiVO) GetUpBytesOk() (*int64, bool) {
+	if o == nil || IsNil(o.UpBytes) {
+		return nil, false
+	}
+	return o.UpBytes, true
+}
+
+// HasUpBytes returns a boolean if a field has been set.
+func (o *ChildApOpenApiVO) HasUpBytes() bool {
+	if o != nil && !IsNil(o.UpBytes) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpBytes gets a reference to the given int64 and assigns it to the UpBytes field.
+func (o *ChildApOpenApiVO) SetUpBytes(v int64) {
+	o.UpBytes = &v
+}
+
 func (o ChildApOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -357,8 +459,14 @@ func (o ChildApOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DeviceSeriesType) {
 		toSerialize["deviceSeriesType"] = o.DeviceSeriesType
 	}
+	if !IsNil(o.DownBytes) {
+		toSerialize["downBytes"] = o.DownBytes
+	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
@@ -380,6 +488,9 @@ func (o ChildApOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.UpBytes) {
+		toSerialize["upBytes"] = o.UpBytes
 	}
 	return toSerialize, nil
 }

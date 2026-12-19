@@ -25,7 +25,7 @@ type UpdateSsidDhcpOptionOpenApiVO struct {
 	CircuitId []int32 `json:"circuitId,omitempty"`
 	// SSID DHCP Option 82 delimiter config (A single arbitrary ASCII character is acceptable).
 	Delimiter *string `json:"delimiter,omitempty"`
-	// SSID DHCP Option 82 global config status. True: enable, false: disable.
+	// SSID DHCP Option 82 global config status. true: enabled; false: disabled. Required.
 	DhcpEnable bool `json:"dhcpEnable"`
 	// SSID DHCP Option 82 format config; It should be a value as follows: 0: ASCII; 1: Binary.
 	Format *int32 `json:"format,omitempty"`

@@ -19,15 +19,17 @@ import (
 // checks if the Ipv6PppoeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv6PppoeOpenApiVO{}
 
-// Ipv6PppoeOpenApiVO It is required when protoType is PPPoE
+// Ipv6PppoeOpenApiVO struct for Ipv6PppoeOpenApiVO
 type Ipv6PppoeOpenApiVO struct {
 	// DNS Address Type should be a value as follows: 0: dynamic, 1: static.
 	DnsType int32 `json:"dnsType"`
 	// It should be a value as follows: 0: SLAAC, 1: DHCPv6, 2: specified, 3: auto, 4:non_address, which ranges from 48 ~ 64.
 	GetIpv6Type int32 `json:"getIpv6Type"`
+	// Password for PPPoE authentication
 	Password string `json:"password"`
 	// Share the same PPPoE session with IPv4
 	PppShare bool `json:"pppShare"`
+	// Whether prefix delegation is enabled
 	PrefixEnable bool `json:"prefixEnable"`
 	// It is required when [prefixEnable] is true.
 	PrefixSize *int32 `json:"prefixSize,omitempty"`
@@ -37,6 +39,7 @@ type Ipv6PppoeOpenApiVO struct {
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 	// It is required when [getIpv6Type] is 2.
 	SpecificIp *string `json:"specificIp,omitempty"`
+	// Username for PPPoE authentication
 	UserName string `json:"userName"`
 }
 

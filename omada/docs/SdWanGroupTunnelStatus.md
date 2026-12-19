@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FirstCheck** | Pointer to **bool** | Whether the first check has been completed. | [optional] 
-**LinkedSpokes** | Pointer to [**[]SdWanLinksToHub**](SdWanLinksToHub.md) | A list of hub-spokes of the sdWan group | [optional] 
+**LinkedSpokes** | Pointer to [**[]SdWanLinkedSpoke**](SdWanLinkedSpoke.md) | A list of linked-spokes of the sdWan group | [optional] 
+**LinksToHub** | Pointer to [**[]SdWanLinksToHub**](SdWanLinksToHub.md) | A list of hub-spokes of the sdWan group | [optional] 
 
 ## Methods
 
@@ -53,20 +54,20 @@ HasFirstCheck returns a boolean if a field has been set.
 
 ### GetLinkedSpokes
 
-`func (o *SdWanGroupTunnelStatus) GetLinkedSpokes() []SdWanLinksToHub`
+`func (o *SdWanGroupTunnelStatus) GetLinkedSpokes() []SdWanLinkedSpoke`
 
 GetLinkedSpokes returns the LinkedSpokes field if non-nil, zero value otherwise.
 
 ### GetLinkedSpokesOk
 
-`func (o *SdWanGroupTunnelStatus) GetLinkedSpokesOk() (*[]SdWanLinksToHub, bool)`
+`func (o *SdWanGroupTunnelStatus) GetLinkedSpokesOk() (*[]SdWanLinkedSpoke, bool)`
 
 GetLinkedSpokesOk returns a tuple with the LinkedSpokes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLinkedSpokes
 
-`func (o *SdWanGroupTunnelStatus) SetLinkedSpokes(v []SdWanLinksToHub)`
+`func (o *SdWanGroupTunnelStatus) SetLinkedSpokes(v []SdWanLinkedSpoke)`
 
 SetLinkedSpokes sets LinkedSpokes field to given value.
 
@@ -75,6 +76,31 @@ SetLinkedSpokes sets LinkedSpokes field to given value.
 `func (o *SdWanGroupTunnelStatus) HasLinkedSpokes() bool`
 
 HasLinkedSpokes returns a boolean if a field has been set.
+
+### GetLinksToHub
+
+`func (o *SdWanGroupTunnelStatus) GetLinksToHub() []SdWanLinksToHub`
+
+GetLinksToHub returns the LinksToHub field if non-nil, zero value otherwise.
+
+### GetLinksToHubOk
+
+`func (o *SdWanGroupTunnelStatus) GetLinksToHubOk() (*[]SdWanLinksToHub, bool)`
+
+GetLinksToHubOk returns a tuple with the LinksToHub field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinksToHub
+
+`func (o *SdWanGroupTunnelStatus) SetLinksToHub(v []SdWanLinksToHub)`
+
+SetLinksToHub sets LinksToHub field to given value.
+
+### HasLinksToHub
+
+`func (o *SdWanGroupTunnelStatus) HasLinksToHub() bool`
+
+HasLinksToHub returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

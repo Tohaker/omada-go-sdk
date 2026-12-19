@@ -19,8 +19,11 @@ var _ MappedNullable = &CreateAutoCheckResInfo{}
 
 // CreateAutoCheckResInfo struct for CreateAutoCheckResInfo
 type CreateAutoCheckResInfo struct {
-	// AutoCheck ID
+	// AutoCheck ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	AutoCheckId *string `json:"autoCheckId,omitempty"`
+	// The unique identifier of the created auto-check upgrade.
+	Id *string `json:"id,omitempty"`
 }
 
 // NewCreateAutoCheckResInfo instantiates a new CreateAutoCheckResInfo object
@@ -41,6 +44,7 @@ func NewCreateAutoCheckResInfoWithDefaults() *CreateAutoCheckResInfo {
 }
 
 // GetAutoCheckId returns the AutoCheckId field value if set, zero value otherwise.
+// Deprecated
 func (o *CreateAutoCheckResInfo) GetAutoCheckId() string {
 	if o == nil || IsNil(o.AutoCheckId) {
 		var ret string
@@ -51,6 +55,7 @@ func (o *CreateAutoCheckResInfo) GetAutoCheckId() string {
 
 // GetAutoCheckIdOk returns a tuple with the AutoCheckId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CreateAutoCheckResInfo) GetAutoCheckIdOk() (*string, bool) {
 	if o == nil || IsNil(o.AutoCheckId) {
 		return nil, false
@@ -68,8 +73,41 @@ func (o *CreateAutoCheckResInfo) HasAutoCheckId() bool {
 }
 
 // SetAutoCheckId gets a reference to the given string and assigns it to the AutoCheckId field.
+// Deprecated
 func (o *CreateAutoCheckResInfo) SetAutoCheckId(v string) {
 	o.AutoCheckId = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CreateAutoCheckResInfo) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutoCheckResInfo) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CreateAutoCheckResInfo) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CreateAutoCheckResInfo) SetId(v string) {
+	o.Id = &v
 }
 
 func (o CreateAutoCheckResInfo) MarshalJSON() ([]byte, error) {
@@ -84,6 +122,9 @@ func (o CreateAutoCheckResInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AutoCheckId) {
 		toSerialize["autoCheckId"] = o.AutoCheckId
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

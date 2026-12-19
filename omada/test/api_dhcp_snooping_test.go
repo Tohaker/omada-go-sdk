@@ -37,6 +37,21 @@ func Test_omada_DhcpSnoopingAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DhcpSnoopingAPIService CreateDhcpSnoopsDhcpSnoop", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.CreateDhcpSnoopsDhcpSnoop(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DhcpSnoopingAPIService DeleteDhcpSnoop", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -46,6 +61,22 @@ func Test_omada_DhcpSnoopingAPIService(t *testing.T) {
 		var dhcpSnoopId string
 
 		resp, httpRes, err := apiClient.DhcpSnoopingAPI.DeleteDhcpSnoop(context.Background(), omadacId, siteId, dhcpSnoopId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DhcpSnoopingAPIService DeleteDhcpSnoops", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var dhcpSnoopId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.DeleteDhcpSnoops(context.Background(), omadacId, siteId, dhcpSnoopId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -76,6 +107,36 @@ func Test_omada_DhcpSnoopingAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DhcpSnoopingAPI.GetDhcpSnoopStatus(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DhcpSnoopingAPIService GetDhcpSnoopStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.GetDhcpSnoopStatusNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DhcpSnoopingAPIService GetDhcpSnoops", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.GetDhcpSnoops(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -122,6 +183,37 @@ func Test_omada_DhcpSnoopingAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DhcpSnoopingAPI.ModifyDhcpSnoopStatus(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DhcpSnoopingAPIService ModifyDhcpSnoopStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.ModifyDhcpSnoopStatusNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DhcpSnoopingAPIService ModifyDhcpSnoops", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var dhcpSnoopId string
+
+		resp, httpRes, err := apiClient.DhcpSnoopingAPI.ModifyDhcpSnoops(context.Background(), omadacId, siteId, dhcpSnoopId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

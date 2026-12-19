@@ -17,7 +17,7 @@ import (
 // checks if the DeviceCapacity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceCapacity{}
 
-// DeviceCapacity Device capacity
+// DeviceCapacity struct for DeviceCapacity
 type DeviceCapacity struct {
 	// Adopted AP num of controller
 	AdoptedApNum *int32 `json:"adoptedApNum,omitempty"`

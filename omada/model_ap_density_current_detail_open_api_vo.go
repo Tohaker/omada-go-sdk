@@ -17,7 +17,7 @@ import (
 // checks if the ApDensityCurrentDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApDensityCurrentDetailOpenApiVO{}
 
-// ApDensityCurrentDetailOpenApiVO The current detail of ap density displayed on the WIFI Dashboard page.
+// ApDensityCurrentDetailOpenApiVO struct for ApDensityCurrentDetailOpenApiVO
 type ApDensityCurrentDetailOpenApiVO struct {
 	// The current detail of high ap density metrics displayed on the WIFI Dashboard page.
 	CurrentApDensityHighInfo []ApDensityInfoOpenApiVO `json:"currentApDensityHighInfo,omitempty"`

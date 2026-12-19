@@ -17,14 +17,14 @@ import (
 // checks if the BriefServerDeviceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BriefServerDeviceVO{}
 
-// BriefServerDeviceVO List of devices acting as DHCP servers in this network
+// BriefServerDeviceVO struct for BriefServerDeviceVO
 type BriefServerDeviceVO struct {
 	// Dhcp Server Config Ranges
 	ConfigRanges []DhcpRangeOpenApiVO `json:"configRanges,omitempty"`
 	// Whether DHCP Server is enabled
 	DhcpServerEnable *bool `json:"dhcpServerEnable,omitempty"`
 	// Whether DHCP Setting is auto
-	DhcpSettingsAuto *bool `json:"dhcpSettingsAuto,omitempty"`
+	DhcpSettingAuto *bool `json:"dhcpSettingAuto,omitempty"`
 	// Dhcp Server Mac
 	Mac *string `json:"mac,omitempty"`
 	// Device Model
@@ -124,36 +124,36 @@ func (o *BriefServerDeviceVO) SetDhcpServerEnable(v bool) {
 	o.DhcpServerEnable = &v
 }
 
-// GetDhcpSettingsAuto returns the DhcpSettingsAuto field value if set, zero value otherwise.
-func (o *BriefServerDeviceVO) GetDhcpSettingsAuto() bool {
-	if o == nil || IsNil(o.DhcpSettingsAuto) {
+// GetDhcpSettingAuto returns the DhcpSettingAuto field value if set, zero value otherwise.
+func (o *BriefServerDeviceVO) GetDhcpSettingAuto() bool {
+	if o == nil || IsNil(o.DhcpSettingAuto) {
 		var ret bool
 		return ret
 	}
-	return *o.DhcpSettingsAuto
+	return *o.DhcpSettingAuto
 }
 
-// GetDhcpSettingsAutoOk returns a tuple with the DhcpSettingsAuto field value if set, nil otherwise
+// GetDhcpSettingAutoOk returns a tuple with the DhcpSettingAuto field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BriefServerDeviceVO) GetDhcpSettingsAutoOk() (*bool, bool) {
-	if o == nil || IsNil(o.DhcpSettingsAuto) {
+func (o *BriefServerDeviceVO) GetDhcpSettingAutoOk() (*bool, bool) {
+	if o == nil || IsNil(o.DhcpSettingAuto) {
 		return nil, false
 	}
-	return o.DhcpSettingsAuto, true
+	return o.DhcpSettingAuto, true
 }
 
-// HasDhcpSettingsAuto returns a boolean if a field has been set.
-func (o *BriefServerDeviceVO) HasDhcpSettingsAuto() bool {
-	if o != nil && !IsNil(o.DhcpSettingsAuto) {
+// HasDhcpSettingAuto returns a boolean if a field has been set.
+func (o *BriefServerDeviceVO) HasDhcpSettingAuto() bool {
+	if o != nil && !IsNil(o.DhcpSettingAuto) {
 		return true
 	}
 
 	return false
 }
 
-// SetDhcpSettingsAuto gets a reference to the given bool and assigns it to the DhcpSettingsAuto field.
-func (o *BriefServerDeviceVO) SetDhcpSettingsAuto(v bool) {
-	o.DhcpSettingsAuto = &v
+// SetDhcpSettingAuto gets a reference to the given bool and assigns it to the DhcpSettingAuto field.
+func (o *BriefServerDeviceVO) SetDhcpSettingAuto(v bool) {
+	o.DhcpSettingAuto = &v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -428,8 +428,8 @@ func (o BriefServerDeviceVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DhcpServerEnable) {
 		toSerialize["dhcpServerEnable"] = o.DhcpServerEnable
 	}
-	if !IsNil(o.DhcpSettingsAuto) {
-		toSerialize["dhcpSettingsAuto"] = o.DhcpSettingsAuto
+	if !IsNil(o.DhcpSettingAuto) {
+		toSerialize["dhcpSettingAuto"] = o.DhcpSettingAuto
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac

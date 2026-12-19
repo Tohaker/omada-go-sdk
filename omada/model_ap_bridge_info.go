@@ -27,6 +27,7 @@ type ApBridgeInfo struct {
 	HwSwitch *int32 `json:"hwSwitch,omitempty"`
 	// Bridge paring code.
 	ParingCode *int32 `json:"paringCode,omitempty"`
+	// Bridge TDMA config.
 	TdmaConfig *ApBridgeTdmaSettingOpenApiVO `json:"tdmaConfig,omitempty"`
 }
 

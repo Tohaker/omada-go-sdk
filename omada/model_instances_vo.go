@@ -17,19 +17,19 @@ import (
 // checks if the InstancesVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InstancesVO{}
 
-// InstancesVO Instances
+// InstancesVO struct for InstancesVO
 type InstancesVO struct {
-	// cost
+	// cost should be between 0 and 2000000. When costMode is 1 (custom), cost is required and should be between 1 and 2000000.
 	Cost *int32 `json:"cost,omitempty"`
 	// costMode, 0: auto / 1: custom
 	CostMode *int32 `json:"costMode,omitempty"`
-	// mstp instanceId
+	// mstp instanceId should be greater than or equal to 1. Required when stp is 0 (MSTP).
 	Id *int32 `json:"id,omitempty"`
-	// priority
+	// priority should be an integer from 0 to 240 and divisible by 16.
 	Priority *int32 `json:"priority,omitempty"`
 	// stp, 0: MSTP / 1: RPVST
 	Stp *int32 `json:"stp,omitempty"`
-	// rpvst vlanId
+	// rpvst vlanId. Required when stp is 1 (RPVST).
 	Vlan *string `json:"vlan,omitempty"`
 }
 

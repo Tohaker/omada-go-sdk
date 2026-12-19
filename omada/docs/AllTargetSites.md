@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TargetSites** | Pointer to [**[]SiteBasicInfo**](SiteBasicInfo.md) |  | [optional] 
+**TargetSites** | Pointer to [**[]SiteBasicInfo**](SiteBasicInfo.md) | List of target sites. | [optional] 
 
 ## Methods
 

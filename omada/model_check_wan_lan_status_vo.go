@@ -17,19 +17,31 @@ import (
 // checks if the CheckWanLanStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CheckWanLanStatusVO{}
 
-// CheckWanLanStatusVO Internet Detail.
+// CheckWanLanStatusVO struct for CheckWanLanStatusVO
 type CheckWanLanStatusVO struct {
+	// The list of WAN statuses for each port.
 	WanList []OsgWanStatusVO `json:"WanList,omitempty"`
+	// Indicates whether the gateway has been adopted.
 	AdoptedGateway *bool `json:"adoptedGateway,omitempty"`
+	// Indicates whether the site has configured or adopted a gateway.
 	HasGateway *bool `json:"hasGateway,omitempty"`
+	// The list of port IDs that are IPTV ports.
 	IptvPorts []string `json:"iptvPorts,omitempty"`
+	// The model name of the device.
 	Model *string `json:"model,omitempty"`
+	// The model version of the device.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// Indicates whether the network component is present.
 	NetworkComptent *int32 `json:"networkComptent,omitempty"`
+	// Indicates whether gateway is added in advance.
 	OsgAddInAdvance *bool `json:"osgAddInAdvance,omitempty"`
+	// Port name map. The map key is the port ID; the map value is the display name of that port.
 	PortName *map[string]string `json:"portName,omitempty"`
+	// The pre-Config gateway model information.
 	PreOsgModel *int32 `json:"preOsgModel,omitempty"`
+	// Indicates whether IPv6 is supported.
 	SupportIpv6 *int32 `json:"supportIpv6,omitempty"`
+	// Indicates whether the device is a wireless router.
 	WirelessRouter *bool `json:"wirelessRouter,omitempty"`
 }
 

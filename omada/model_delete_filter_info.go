@@ -21,12 +21,12 @@ var _ MappedNullable = &DeleteFilterInfo{}
 
 // DeleteFilterInfo struct for DeleteFilterInfo
 type DeleteFilterInfo struct {
-	// End timestamp, in seconds, such as 1682000000.
-	End int64 `json:"end"`
 	// Searching key for clients to delete, Searching by: client mac, client name, ssid name, network name.
 	SearchKey *string `json:"searchKey,omitempty"`
+	// End timestamp, in seconds, such as 1682000000.
+	TimeEnd int64 `json:"timeEnd"`
 	// Start timestamp, in seconds, such as 1682000000.
-	Start int64 `json:"start"`
+	TimeStart int64 `json:"timeStart"`
 }
 
 type _DeleteFilterInfo DeleteFilterInfo
@@ -35,10 +35,10 @@ type _DeleteFilterInfo DeleteFilterInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeleteFilterInfo(end int64, start int64) *DeleteFilterInfo {
+func NewDeleteFilterInfo(timeEnd int64, timeStart int64) *DeleteFilterInfo {
 	this := DeleteFilterInfo{}
-	this.End = end
-	this.Start = start
+	this.TimeEnd = timeEnd
+	this.TimeStart = timeStart
 	return &this
 }
 
@@ -48,30 +48,6 @@ func NewDeleteFilterInfo(end int64, start int64) *DeleteFilterInfo {
 func NewDeleteFilterInfoWithDefaults() *DeleteFilterInfo {
 	this := DeleteFilterInfo{}
 	return &this
-}
-
-// GetEnd returns the End field value
-func (o *DeleteFilterInfo) GetEnd() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.End
-}
-
-// GetEndOk returns a tuple with the End field value
-// and a boolean to check if the value has been set.
-func (o *DeleteFilterInfo) GetEndOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.End, true
-}
-
-// SetEnd sets field value
-func (o *DeleteFilterInfo) SetEnd(v int64) {
-	o.End = v
 }
 
 // GetSearchKey returns the SearchKey field value if set, zero value otherwise.
@@ -106,28 +82,52 @@ func (o *DeleteFilterInfo) SetSearchKey(v string) {
 	o.SearchKey = &v
 }
 
-// GetStart returns the Start field value
-func (o *DeleteFilterInfo) GetStart() int64 {
+// GetTimeEnd returns the TimeEnd field value
+func (o *DeleteFilterInfo) GetTimeEnd() int64 {
 	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return o.Start
+	return o.TimeEnd
 }
 
-// GetStartOk returns a tuple with the Start field value
+// GetTimeEndOk returns a tuple with the TimeEnd field value
 // and a boolean to check if the value has been set.
-func (o *DeleteFilterInfo) GetStartOk() (*int64, bool) {
+func (o *DeleteFilterInfo) GetTimeEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Start, true
+	return &o.TimeEnd, true
 }
 
-// SetStart sets field value
-func (o *DeleteFilterInfo) SetStart(v int64) {
-	o.Start = v
+// SetTimeEnd sets field value
+func (o *DeleteFilterInfo) SetTimeEnd(v int64) {
+	o.TimeEnd = v
+}
+
+// GetTimeStart returns the TimeStart field value
+func (o *DeleteFilterInfo) GetTimeStart() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.TimeStart
+}
+
+// GetTimeStartOk returns a tuple with the TimeStart field value
+// and a boolean to check if the value has been set.
+func (o *DeleteFilterInfo) GetTimeStartOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TimeStart, true
+}
+
+// SetTimeStart sets field value
+func (o *DeleteFilterInfo) SetTimeStart(v int64) {
+	o.TimeStart = v
 }
 
 func (o DeleteFilterInfo) MarshalJSON() ([]byte, error) {
@@ -140,11 +140,11 @@ func (o DeleteFilterInfo) MarshalJSON() ([]byte, error) {
 
 func (o DeleteFilterInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["end"] = o.End
 	if !IsNil(o.SearchKey) {
 		toSerialize["searchKey"] = o.SearchKey
 	}
-	toSerialize["start"] = o.Start
+	toSerialize["timeEnd"] = o.TimeEnd
+	toSerialize["timeStart"] = o.TimeStart
 	return toSerialize, nil
 }
 
@@ -153,8 +153,8 @@ func (o *DeleteFilterInfo) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"end",
-		"start",
+		"timeEnd",
+		"timeStart",
 	}
 
 	allProperties := make(map[string]interface{})

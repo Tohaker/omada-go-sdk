@@ -21,12 +21,14 @@ var _ MappedNullable = &OswQosRuleVO{}
 
 // OswQosRuleVO struct for OswQosRuleVO
 type OswQosRuleVO struct {
-	// Switch port bind type(0: all switch port, 1: custom switch port).
+	// Switch port bind type, should be 0 or 1 (0: all switch port, 1: custom switch port).
 	BindType *int32 `json:"bindType,omitempty"`
-	// The destination port(0-65535). When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
+	// The destination port, should be between 0 and 65535. When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
 	DPort *int32 `json:"dPort,omitempty"`
 	// List of switch devices to which QoS rule are bound, only for bindType 1
 	DeviceList []OswQosRuleDeviceVO `json:"deviceList,omitempty"`
+	// The destination port, should be between 0 and 65535. When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
+	Dport *int32 `json:"dport,omitempty"`
 	// The dscp value(0-63). When the type is \"Custom\", it can be issued.
 	Dscp *int32 `json:"dscp,omitempty"`
 	// The remarked dscp value(0-63). If it is set to \"Auto\", the actual issued value is 64.
@@ -37,18 +39,20 @@ type OswQosRuleVO struct {
 	Id *string `json:"id,omitempty"`
 	// The index of Qos rule. This parameter is not required when creating or modifying Qos rule.
 	Index *int32 `json:"index,omitempty"`
-	// The selected ipVersion list of Qos rule, IPv4:[0], IPv6:[1], IPv4&IPv6:[0,1]
+	// The selected ipVersion list of Qos rule, IPv4:[0], IPv6:[1], IPv4&IPv6:[0,1]. Each element should be 0 or 1.
 	IpVersion []int32 `json:"ipVersion"`
-	// It can be issued when the type is either \"Network\" or \"Custom\". For the \"Network\" type, multiple options are available; for the \"Custom\" type, a single option is required.
+	// It can be issued when the type is either \"Network\" or \"Custom\". For the \"Network\" type, multiple options are available (at most 4); for the \"Custom\" type, a single option is required.
 	LanNetworkEntries []LanNetworkEntryVO `json:"lanNetworkEntries,omitempty"`
 	// The name of Qos rule.
 	Name string `json:"name"`
-	// Network Protocol(Reference to chapter 5.5.1 ACL Protocol Template at Home page). When the type is \"Custom\", it can be issued.
+	// Network Protocol(refer to section 7.5.1 of the OpenAPI Access Guide). When the type is \"Custom\", it can be issued.
 	Protocol *int32 `json:"protocol,omitempty"`
-	// The queue of Qos rule(0-7).
+	// The queue of Qos rule, should be between 0 and 7.
 	Queue int32 `json:"queue"`
-	// The source port(0-65535). When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
+	// The source port, should be between 0 and 65535. When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
 	SPort *int32 `json:"sPort,omitempty"`
+	// The source port, should be between 0 and 65535. When the type is \"Custom\" and the protocol is TCP or UDP, it can be issued.
+	Sport *int32 `json:"sport,omitempty"`
 	// The status of Qos rule, true: enable, false:disable
 	Status bool `json:"status"`
 	// The type of Qos rule, 0:Network, 1:Port, 2:Custom
@@ -173,6 +177,38 @@ func (o *OswQosRuleVO) HasDeviceList() bool {
 // SetDeviceList gets a reference to the given []OswQosRuleDeviceVO and assigns it to the DeviceList field.
 func (o *OswQosRuleVO) SetDeviceList(v []OswQosRuleDeviceVO) {
 	o.DeviceList = v
+}
+
+// GetDport returns the Dport field value if set, zero value otherwise.
+func (o *OswQosRuleVO) GetDport() int32 {
+	if o == nil || IsNil(o.Dport) {
+		var ret int32
+		return ret
+	}
+	return *o.Dport
+}
+
+// GetDportOk returns a tuple with the Dport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswQosRuleVO) GetDportOk() (*int32, bool) {
+	if o == nil || IsNil(o.Dport) {
+		return nil, false
+	}
+	return o.Dport, true
+}
+
+// HasDport returns a boolean if a field has been set.
+func (o *OswQosRuleVO) HasDport() bool {
+	if o != nil && !IsNil(o.Dport) {
+		return true
+	}
+
+	return false
+}
+
+// SetDport gets a reference to the given int32 and assigns it to the Dport field.
+func (o *OswQosRuleVO) SetDport(v int32) {
+	o.Dport = &v
 }
 
 // GetDscp returns the Dscp field value if set, zero value otherwise.
@@ -503,6 +539,38 @@ func (o *OswQosRuleVO) SetSPort(v int32) {
 	o.SPort = &v
 }
 
+// GetSport returns the Sport field value if set, zero value otherwise.
+func (o *OswQosRuleVO) GetSport() int32 {
+	if o == nil || IsNil(o.Sport) {
+		var ret int32
+		return ret
+	}
+	return *o.Sport
+}
+
+// GetSportOk returns a tuple with the Sport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswQosRuleVO) GetSportOk() (*int32, bool) {
+	if o == nil || IsNil(o.Sport) {
+		return nil, false
+	}
+	return o.Sport, true
+}
+
+// HasSport returns a boolean if a field has been set.
+func (o *OswQosRuleVO) HasSport() bool {
+	if o != nil && !IsNil(o.Sport) {
+		return true
+	}
+
+	return false
+}
+
+// SetSport gets a reference to the given int32 and assigns it to the Sport field.
+func (o *OswQosRuleVO) SetSport(v int32) {
+	o.Sport = &v
+}
+
 // GetStatus returns the Status field value
 func (o *OswQosRuleVO) GetStatus() bool {
 	if o == nil {
@@ -570,6 +638,9 @@ func (o OswQosRuleVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DeviceList) {
 		toSerialize["deviceList"] = o.DeviceList
 	}
+	if !IsNil(o.Dport) {
+		toSerialize["dport"] = o.Dport
+	}
 	if !IsNil(o.Dscp) {
 		toSerialize["dscp"] = o.Dscp
 	}
@@ -596,6 +667,9 @@ func (o OswQosRuleVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["queue"] = o.Queue
 	if !IsNil(o.SPort) {
 		toSerialize["sPort"] = o.SPort
+	}
+	if !IsNil(o.Sport) {
+		toSerialize["sport"] = o.Sport
 	}
 	toSerialize["status"] = o.Status
 	toSerialize["type"] = o.Type

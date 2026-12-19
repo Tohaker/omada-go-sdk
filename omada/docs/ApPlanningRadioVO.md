@@ -4,11 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**BandErrCode** | Pointer to **int32** | Error code for the band optimization item. | [optional] 
+**ChanErrCode** | Pointer to **int32** | Error code for the channel optimization item. | [optional] 
+**ChanWidthErrCode** | Pointer to **int32** | Error code for the channel width optimization item. | [optional] 
 **ErrCode** | Pointer to **int32** | Error code returned by the algorithm. 0: OK. -34820: The configured bandwidth has no optional channel. -34821: The lowest power supported by this device is out of the configured Power Range. -34822: The highest power supported by this device is out of the configured Power Range. -34815: Failed to optimize device because of no scan result. -34816: Failed to apply deploy config because of this device is not connected. -34823: Cannot optimize the channels because you have excluded them. | [optional] 
 **OrigBand** | Pointer to **int32** | The original switch status of band. 0: off, 1: on. | [optional] 
 **OrigChan** | Pointer to **string** | The original channel. | [optional] 
 **OrigChanWidth** | Pointer to **string** | The original channel width. | [optional] 
 **OrigPower** | Pointer to **int32** | The original power value. | [optional] 
+**PowerErrCode** | Pointer to **int32** | Error code for the power optimization item. | [optional] 
 **RcmdBand** | Pointer to **int32** | Band switch status recommended by the algorithm. 0: off, 1: on. | [optional] 
 **RcmdChan** | Pointer to **string** | Channel recommended by the algorithm. | [optional] 
 **RcmdChanWidth** | Pointer to **string** | Channel width recommended by the algorithm. | [optional] 
@@ -32,6 +36,81 @@ will change when the set of required properties is changed
 NewApPlanningRadioVOWithDefaults instantiates a new ApPlanningRadioVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBandErrCode
+
+`func (o *ApPlanningRadioVO) GetBandErrCode() int32`
+
+GetBandErrCode returns the BandErrCode field if non-nil, zero value otherwise.
+
+### GetBandErrCodeOk
+
+`func (o *ApPlanningRadioVO) GetBandErrCodeOk() (*int32, bool)`
+
+GetBandErrCodeOk returns a tuple with the BandErrCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBandErrCode
+
+`func (o *ApPlanningRadioVO) SetBandErrCode(v int32)`
+
+SetBandErrCode sets BandErrCode field to given value.
+
+### HasBandErrCode
+
+`func (o *ApPlanningRadioVO) HasBandErrCode() bool`
+
+HasBandErrCode returns a boolean if a field has been set.
+
+### GetChanErrCode
+
+`func (o *ApPlanningRadioVO) GetChanErrCode() int32`
+
+GetChanErrCode returns the ChanErrCode field if non-nil, zero value otherwise.
+
+### GetChanErrCodeOk
+
+`func (o *ApPlanningRadioVO) GetChanErrCodeOk() (*int32, bool)`
+
+GetChanErrCodeOk returns a tuple with the ChanErrCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChanErrCode
+
+`func (o *ApPlanningRadioVO) SetChanErrCode(v int32)`
+
+SetChanErrCode sets ChanErrCode field to given value.
+
+### HasChanErrCode
+
+`func (o *ApPlanningRadioVO) HasChanErrCode() bool`
+
+HasChanErrCode returns a boolean if a field has been set.
+
+### GetChanWidthErrCode
+
+`func (o *ApPlanningRadioVO) GetChanWidthErrCode() int32`
+
+GetChanWidthErrCode returns the ChanWidthErrCode field if non-nil, zero value otherwise.
+
+### GetChanWidthErrCodeOk
+
+`func (o *ApPlanningRadioVO) GetChanWidthErrCodeOk() (*int32, bool)`
+
+GetChanWidthErrCodeOk returns a tuple with the ChanWidthErrCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChanWidthErrCode
+
+`func (o *ApPlanningRadioVO) SetChanWidthErrCode(v int32)`
+
+SetChanWidthErrCode sets ChanWidthErrCode field to given value.
+
+### HasChanWidthErrCode
+
+`func (o *ApPlanningRadioVO) HasChanWidthErrCode() bool`
+
+HasChanWidthErrCode returns a boolean if a field has been set.
 
 ### GetErrCode
 
@@ -157,6 +236,31 @@ SetOrigPower sets OrigPower field to given value.
 `func (o *ApPlanningRadioVO) HasOrigPower() bool`
 
 HasOrigPower returns a boolean if a field has been set.
+
+### GetPowerErrCode
+
+`func (o *ApPlanningRadioVO) GetPowerErrCode() int32`
+
+GetPowerErrCode returns the PowerErrCode field if non-nil, zero value otherwise.
+
+### GetPowerErrCodeOk
+
+`func (o *ApPlanningRadioVO) GetPowerErrCodeOk() (*int32, bool)`
+
+GetPowerErrCodeOk returns a tuple with the PowerErrCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPowerErrCode
+
+`func (o *ApPlanningRadioVO) SetPowerErrCode(v int32)`
+
+SetPowerErrCode sets PowerErrCode field to given value.
+
+### HasPowerErrCode
+
+`func (o *ApPlanningRadioVO) HasPowerErrCode() bool`
+
+HasPowerErrCode returns a boolean if a field has been set.
 
 ### GetRcmdBand
 

@@ -17,31 +17,43 @@ import (
 // checks if the OsgDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgDetailVO{}
 
-// OsgDetailVO Gateway detail.
+// OsgDetailVO struct for OsgDetailVO
 type OsgDetailVO struct {
-	// Site of the device
-	Site *string `json:"Site,omitempty"`
 	// whether to active the device(cloud base exclusive)
 	Active *bool `json:"active,omitempty"`
+	// Whether the offline device was added with a device template.
 	AddByTemplate *bool `json:"addByTemplate,omitempty"`
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error
+	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
+	// Advanced configuration source.
 	AdvancedResource *int32 `json:"advancedResource,omitempty"`
+	// Blocked port information.
+	Block *string `json:"block,omitempty"`
+	// Whether to enable Bluetooth
+	BluetoothEnable *bool `json:"bluetoothEnable,omitempty"`
 	// Whether the device is bound to device template
 	BoundDeviceTemplate *bool `json:"boundDeviceTemplate,omitempty"`
 	// Whether the site where the device is located is bound to a site template
 	BoundSiteTemplate *bool `json:"boundSiteTemplate,omitempty"`
 	// Category of license
 	Category *string `json:"category,omitempty"`
+	// Channel limit type, 0: default, 1: indoor, 2: outdoor.
 	ChannelLimitType *int32 `json:"channelLimitType,omitempty"`
+	// Whether the gateway is a combined gateway.
 	CombinedGateway *bool `json:"combinedGateway,omitempty"`
+	// Gateway advanced configuration source.
 	CommonAdvancedResource *int32 `json:"commonAdvancedResource,omitempty"`
 	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
 	// Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0
 	CompoundModel *string `json:"compoundModel,omitempty"`
+	// Whether 5G network type is included.
 	ContainNetType5G *bool `json:"containNetType5G,omitempty"`
+	// Controller identifier.
 	ControllerId *string `json:"controllerId,omitempty"`
+	// CPU utilization.
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
 	// Customer ID
 	CustomId *string `json:"customId,omitempty"`
@@ -49,7 +61,9 @@ type OsgDetailVO struct {
 	CustomName *string `json:"customName,omitempty"`
 	// Description of the device
 	Description *string `json:"description,omitempty"`
+	// Gateway device capabilities.
 	DevCap *OsgCapVO `json:"devCap,omitempty"`
+	// Wireless router miscellaneous information.
 	DeviceMisc *WirelessRouterMiscVO `json:"deviceMisc,omitempty"`
 	// Device series type.DeviceSeriesType should be a value as follows: 0:advanced;1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
@@ -57,12 +71,15 @@ type OsgDetailVO struct {
 	DeviceTemplateAvailable *bool `json:"deviceTemplateAvailable,omitempty"`
 	// Whether to disable hardware reset
 	DisableHwReset *bool `json:"disableHwReset,omitempty"`
+	// Downlink device information.
 	DownlinkList []OsgDownLinkVO `json:"downlinkList,omitempty"`
+	// Total real-time downstream traffic in bytes.
 	Download *int64 `json:"download,omitempty"`
 	// Expire timestamp of license(cloud base exclusive)
 	DueTime *int64 `json:"dueTime,omitempty"`
 	// Milliseconds from the current moment to the expiration time(cloud base exclusive)
 	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`
+	// Echo server IP address.
 	EchoServer *string `json:"echoServer,omitempty"`
 	// Ecsp first version
 	EcspFirstVersion *int32 `json:"ecspFirstVersion,omitempty"`
@@ -72,12 +89,17 @@ type OsgDetailVO struct {
 	Eost *int64 `json:"eost,omitempty"`
 	// Whether the device is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// Whether the device is factory
+	Factory *bool `json:"factory,omitempty"`
+	// Fan statuses.
 	Fan []OsgFanStatusVO `json:"fan,omitempty"`
 	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	// Forget ID of device
 	ForgetId *string `json:"forgetId,omitempty"`
+	// Number of guest users.
 	GuestNum *int32 `json:"guestNum,omitempty"`
+	// Hardware offload enabled status.
 	HwOffloadEnable *bool `json:"hwOffloadEnable,omitempty"`
 	// Version of hardware,for example 1.0
 	HwVersion *string `json:"hwVersion,omitempty"`
@@ -85,21 +107,35 @@ type OsgDetailVO struct {
 	InWhitelist *bool `json:"inWhitelist,omitempty"`
 	// Initial unbind count for license(cloud base exclusive)
 	InitialUnbindingLimit *int32 `json:"initialUnbindingLimit,omitempty"`
+	// Device IP address.
 	Ip *string `json:"ip,omitempty"`
+	// Whether 5G ODU IP passthrough mode is enabled.
 	Ippt *bool `json:"ippt,omitempty"`
+	// Whether 5G ODU IP passthrough mode is preconfigured.
 	IpptPreconfig *bool `json:"ipptPreconfig,omitempty"`
+	// Deprecated device-level IPTV setting.
 	IptvSetting *OsgIptvVO `json:"iptvSetting,omitempty"`
+	// Device IPv6 addresses.
 	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Supported jumbo frame sizes.
 	JumboOptions []int32 `json:"jumboOptions,omitempty"`
+	// Jumbo frame size.
 	JumboSize *int32 `json:"jumboSize,omitempty"`
+	// LAN client statistics.
 	LanClientStats []OsgLanStatVO `json:"lanClientStats,omitempty"`
+	// Last seen time.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Latest firmware version
 	LatestVersion *string `json:"latestVersion,omitempty"`
+	// 2.4 GHz load balancing settings.
 	LbSetting2g *ApLoadBalanceVO `json:"lbSetting2g,omitempty"`
+	// 5 GHz load balancing settings.
 	LbSetting5g *ApLoadBalanceVO `json:"lbSetting5g,omitempty"`
+	// Second 5 GHz load balancing settings.
 	LbSetting5g2 *ApLoadBalanceVO `json:"lbSetting5g2,omitempty"`
+	// 6 GHz load balancing settings.
 	LbSetting6g *ApLoadBalanceVO `json:"lbSetting6g,omitempty"`
+	// LED setting, 0: off, 1: on, 2: follow site configuration.
 	LedSetting *int32 `json:"ledSetting,omitempty"`
 	// License key on detail page of device(cloud base exclusive)
 	LicenseId *string `json:"licenseId,omitempty"`
@@ -107,11 +143,21 @@ type OsgDetailVO struct {
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
 	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
+	// LLDP enabled status.
 	LldpEnable *bool `json:"lldpEnable,omitempty"`
+	// LLDP setting, 0: off, 1: on, 2: follow site configuration.
 	LldpSetting *int32 `json:"lldpSetting,omitempty"`
+	// Whether locate function is enabled
+	LocateEnable *bool `json:"locateEnable,omitempty"`
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
+	// Loop information.
+	Loop *string `json:"loop,omitempty"`
+	// Number of loops.
+	LoopbackNum *int32 `json:"loopbackNum,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
+	// Memory utilization.
 	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -119,61 +165,107 @@ type OsgDetailVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Record that the device is in a moveSite operation; if it is null, then it is not in the moveSite operation.
 	MoveSiteId *string `json:"moveSiteId,omitempty"`
+	// Whether the gateway has multiple switch chips.
 	MultiChipGateway *bool `json:"multiChipGateway,omitempty"`
+	// Port groups by switch chip.
 	MultiChipInfos [][]int32 `json:"multiChipInfos,omitempty"`
 	// Device name,default value is the mac address of device
 	Name *string `json:"name,omitempty"`
+	// Whether the device needs an upgrade.
 	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
+	// Gateway LAN network component version.
 	NetworkComptent *int32 `json:"networkComptent,omitempty"`
+	// Non-PSC channel enabled status.
 	NonPscEnable *bool `json:"nonPscEnable,omitempty"`
+	// 2.4 GHz OFDMA enabled status.
 	OfdmaEnable2g *bool `json:"ofdmaEnable2g,omitempty"`
+	// 5 GHz OFDMA enabled status.
 	OfdmaEnable5g *bool `json:"ofdmaEnable5g,omitempty"`
+	// Second 5 GHz OFDMA enabled status.
 	OfdmaEnable5g2 *bool `json:"ofdmaEnable5g2,omitempty"`
+	// 6 GHz OFDMA enabled status.
 	OfdmaEnable6g *bool `json:"ofdmaEnable6g,omitempty"`
 	// OmadacId of the device
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Device site-setting capabilities.
 	OsgCap *SiteSettingCapVO `json:"osgCap,omitempty"`
+	// Device site-setting visibility information.
 	OsgExist *ExistSiteSettingVO `json:"osgExist,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
+	// LTE PIN setting.
 	PinSetting *OsgLtePinSettingVO `json:"pinSetting,omitempty"`
+	// PoE power limit in W.
 	PoeLimit *float64 `json:"poeLimit,omitempty"`
+	// Remaining PoE power in W.
 	PoeRemain *float64 `json:"poeRemain,omitempty"`
+	// Remaining PoE power percentage.
 	PoeRemainPercent *float64 `json:"poeRemainPercent,omitempty"`
+	// Port PoE settings.
 	PoeSettings []OsgPortPoeVO `json:"poeSettings,omitempty"`
+	// Port-specific configurations.
 	PortConfigs []OsgPortConfigVO `json:"portConfigs,omitempty"`
+	// General port configurations.
 	PortGeneralConfigs []OsgPortGeneralConfigVO `json:"portGeneralConfigs,omitempty"`
+	// Number of device ports.
 	PortNum *int32 `json:"portNum,omitempty"`
+	// Port statistics.
 	PortStats []OsgPortStatVO `json:"portStats,omitempty"`
+	// Device public IP address.
 	PublicIp *string `json:"publicIp,omitempty"`
+	// 2.4 GHz QoS settings.
 	QosSetting2g *ApQosVO `json:"qosSetting2g,omitempty"`
+	// 5 GHz QoS settings.
 	QosSetting5g *ApQosVO `json:"qosSetting5g,omitempty"`
+	// Second 5 GHz QoS settings.
 	QosSetting5g2 *ApQosVO `json:"qosSetting5g2,omitempty"`
+	// 6 GHz QoS settings.
 	QosSetting6g *ApQosVO `json:"qosSetting6g,omitempty"`
+	// 2.4 GHz radio settings.
 	RadioSetting2g *ApRadioSetting `json:"radioSetting2g,omitempty"`
+	// 5 GHz radio settings.
 	RadioSetting5g *ApRadioSetting `json:"radioSetting5g,omitempty"`
+	// Second 5 GHz radio settings.
 	RadioSetting5g2 *ApRadioSetting `json:"radioSetting5g2,omitempty"`
+	// 6 GHz radio settings.
 	RadioSetting6g *ApRadioSetting `json:"radioSetting6g,omitempty"`
+	// 2.4 GHz radio traffic.
 	RadioTraffic2g *APRadioTrafficEntity `json:"radioTraffic2g,omitempty"`
+	// 5 GHz radio traffic.
 	RadioTraffic5g *APRadioTrafficEntity `json:"radioTraffic5g,omitempty"`
+	// Second 5 GHz radio traffic.
 	RadioTraffic5g2 *APRadioTrafficEntity `json:"radioTraffic5g2,omitempty"`
+	// 6 GHz radio traffic.
 	RadioTraffic6g *APRadioTrafficEntity `json:"radioTraffic6g,omitempty"`
+	// Radio configuration source.
 	RadiosResource *int32 `json:"radiosResource,omitempty"`
 	// Whether to remember the device(deprecated)
 	// Deprecated
 	Remember *bool `json:"remember,omitempty"`
 	// Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// Details of Replace Device.
 	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
 	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
+	// Redundant power supply statuses.
 	Rps []OsgRpsStatusVO `json:"rps,omitempty"`
+	// 2.4 GHz RSSI threshold settings.
 	RssiSetting2g *ApRssiThresholdVO `json:"rssiSetting2g,omitempty"`
+	// 5 GHz RSSI threshold settings.
 	RssiSetting5g *ApRssiThresholdVO `json:"rssiSetting5g,omitempty"`
+	// Second 5 GHz RSSI threshold settings.
 	RssiSetting5g2 *ApRssiThresholdVO `json:"rssiSetting5g2,omitempty"`
+	// 6 GHz RSSI threshold settings.
 	RssiSetting6g *ApRssiThresholdVO `json:"rssiSetting6g,omitempty"`
+	// Real-time downstream rate in bps.
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Services configuration source.
 	ServicesResource *int32 `json:"servicesResource,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// Site of the device
+	Site *string `json:"site,omitempty"`
 	// Site name of the device
 	SiteName *string `json:"siteName,omitempty"`
 	// Template ID bound to the site
@@ -182,77 +274,141 @@ type OsgDetailVO struct {
 	SiteTemplateName *string `json:"siteTemplateName,omitempty"`
 	// SN code of device
 	Sn *string `json:"sn,omitempty"`
+	// SNMP setting.
 	SnmpSeting *OsgSnmpVO `json:"snmpSeting,omitempty"`
 	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
+	// Supported port speeds.
 	Speeds []int32 `json:"speeds,omitempty"`
+	// SSH setting.
 	SshSetting *SshSettingVO `json:"sshSetting,omitempty"`
+	// SSID override settings.
 	SsidOverrides []SsidOverrideVO `json:"ssidOverrides,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
 	// Whether the device firmware support intelligent anomaly detection
 	SupportAnomaly *bool `json:"supportAnomaly,omitempty"`
+	// Whether band scan is supported.
 	SupportBandScan *bool `json:"supportBandScan,omitempty"`
+	// Whether bandwidth control is supported.
 	SupportBandWidthCtrl *bool `json:"supportBandWidthCtrl,omitempty"`
+	// Whether batch editing is supported.
 	SupportBatchEdit *bool `json:"supportBatchEdit,omitempty"`
+	// Whether channel utilization status is supported.
 	SupportChannelUtilizationStatus *bool `json:"supportChannelUtilizationStatus,omitempty"`
+	// Whether dropped packet status is supported.
 	SupportDroppedPacketsStatus *bool `json:"supportDroppedPacketsStatus,omitempty"`
+	// Whether DSL is supported.
 	SupportDsl *bool `json:"supportDsl,omitempty"`
+	// Dual-SIM support indicator, 0: not supported, 1: dual-SIM single-standby supported.
 	SupportDualSim *int32 `json:"supportDualSim,omitempty"`
+	// Whether flow control is supported.
 	SupportFlowControl *bool `json:"supportFlowControl,omitempty"`
+	// Whether hardware offload configuration is supported.
 	SupportHwOffload *bool `json:"supportHwOffload,omitempty"`
+	// Whether legacy IP-MAC binding is supported.
 	SupportIpMacBinding *bool `json:"supportIpMacBinding,omitempty"`
+	// Whether IP passthrough mode is supported.
 	SupportIppt *bool `json:"supportIppt,omitempty"`
+	// Whether jumbo frame configuration is supported.
 	SupportJumbo *bool `json:"supportJumbo,omitempty"`
+	// Whether LAN client statistics are supported.
 	SupportLanClientStats *bool `json:"supportLanClientStats,omitempty"`
 	// Whether the device supports locating port
 	SupportLocatePort *bool `json:"supportLocatePort,omitempty"`
+	// Whether loopback control is supported.
 	SupportLoopbackControl *bool `json:"supportLoopbackControl,omitempty"`
+	// Whether LTE is supported.
 	SupportLte *bool `json:"supportLte,omitempty"`
+	// Whether port mirroring is supported.
 	SupportMirror *bool `json:"supportMirror,omitempty"`
+	// Whether the device name can be modified.
+	SupportModifyName *bool `json:"supportModifyName,omitempty"`
+	// Whether network search is supported.
 	SupportNetworkSearch *bool `json:"supportNetworkSearch,omitempty"`
+	// Whether new IP-MAC binding is supported.
 	SupportNewIpMacBinding *bool `json:"supportNewIpMacBinding,omitempty"`
+	// Whether port PoE configuration is supported.
 	SupportPoe *bool `json:"supportPoe,omitempty"`
+	// Whether port control is supported.
 	SupportPortControl *bool `json:"supportPortControl,omitempty"`
+	// Whether port forwarding status is supported.
 	SupportPortForwardingStatus *bool `json:"supportPortForwardingStatus,omitempty"`
+	// Whether port isolation is supported.
 	SupportPortIsolation *bool `json:"supportPortIsolation,omitempty"`
+	// Whether port re-enable is supported.
+	SupportPortReEnable *bool `json:"supportPortReEnable,omitempty"`
+	// Whether PVID configuration is supported.
 	SupportPvid *bool `json:"supportPvid,omitempty"`
+	// Whether RF scan is supported.
 	SupportRFScan *bool `json:"supportRFScan,omitempty"`
+	// Whether rate limiting is supported.
+	SupportRateLimit *bool `json:"supportRateLimit,omitempty"`
+	// Whether retried packet status is supported.
 	SupportRetriedPacketsStatus *bool `json:"supportRetriedPacketsStatus,omitempty"`
+	// Whether session limit status is supported.
 	SupportSessionLimitStatus *bool `json:"supportSessionLimitStatus,omitempty"`
+	// Whether SNMP is supported.
 	SupportSnmp *bool `json:"supportSnmp,omitempty"`
+	// Whether port speed and duplex configuration is supported.
 	SupportSpeedDuplex *bool `json:"supportSpeedDuplex,omitempty"`
+	// Whether storm control is supported.
+	SupportStormCtrl *bool `json:"supportStormCtrl,omitempty"`
+	// Whether storm control action configuration is supported.
 	SupportStormCtrlAction *bool `json:"supportStormCtrlAction,omitempty"`
+	// Whether virtual WAN is supported.
 	SupportVirtualWan *bool `json:"supportVirtualWan,omitempty"`
+	// Whether WAN port PVID configuration is supported.
 	SupportWanSetPvid *bool `json:"supportWanSetPvid,omitempty"`
+	// Whether Wi-Fi interference detection is supported.
+	SupportWifiInterference *bool `json:"supportWifiInterference,omitempty"`
+	// Bound tag identifiers.
 	TagIds []string `json:"tagIds,omitempty"`
+	// Device temperature.
 	Temp *int32 `json:"temp,omitempty"`
 	// ID of the template bound to the device
 	TemplateId *string `json:"templateId,omitempty"`
 	// Name of the template bound to the device
 	TemplateName *string `json:"templateName,omitempty"`
+	// Configuration items selected by the device template.
 	TemplateSettings []int32 `json:"templateSettings,omitempty"`
+	// Real-time upstream rate in bps.
 	TxRate *int64 `json:"txRate,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
+	// Unsupported port numbers.
 	UnsupportedPorts []int32 `json:"unsupportedPorts,omitempty"`
+	// Total real-time upstream traffic in bytes.
 	Upload *int64 `json:"upload,omitempty"`
+	// Device uptime.
 	Uptime *string `json:"uptime,omitempty"`
+	// Device uptime.
 	UptimeLong *int64 `json:"uptimeLong,omitempty"`
+	// Number of users.
 	UserNum *int32 `json:"userNum,omitempty"`
 	// Simplified version of firmware,for example:2.5.0
 	Version *string `json:"version,omitempty"`
+	// Virtual WAN statistics.
 	VirtualWanStats []OsgVirtualWanStatVO `json:"virtualWanStats,omitempty"`
+	// Wireless router advanced configuration source.
 	WirelessAdvancedResource *int32 `json:"wirelessAdvancedResource,omitempty"`
+	// Whether wireless health information is supported.
 	WirelessHealth *bool `json:"wirelessHealth,omitempty"`
+	// Whether the device is a wireless router.
 	WirelessRouter *bool `json:"wirelessRouter,omitempty"`
+	// WLAN identifier.
 	WlanId *string `json:"wlanId,omitempty"`
+	// WLAN configuration source
 	WlansResource *int32 `json:"wlansResource,omitempty"`
+	// Wireless parameters for 2.4 GHz.
 	Wp2g *ApRadioChannel `json:"wp2g,omitempty"`
+	// Wireless parameters for 5 GHz.
 	Wp5g *ApRadioChannel `json:"wp5g,omitempty"`
+	// Wireless parameters for secondary 5 GHz.
 	Wp5g2 *ApRadioChannel `json:"wp5g2,omitempty"`
+	// Wireless parameters for 6 GHz.
 	Wp6g *ApRadioChannel `json:"wp6g,omitempty"`
 }
 
@@ -271,38 +427,6 @@ func NewOsgDetailVO() *OsgDetailVO {
 func NewOsgDetailVOWithDefaults() *OsgDetailVO {
 	this := OsgDetailVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OsgDetailVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OsgDetailVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OsgDetailVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OsgDetailVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -401,6 +525,38 @@ func (o *OsgDetailVO) SetAddedInAdvanced(v bool) {
 	o.AddedInAdvanced = &v
 }
 
+// GetAdoptFailType returns the AdoptFailType field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetAdoptFailType() int32 {
+	if o == nil || IsNil(o.AdoptFailType) {
+		var ret int32
+		return ret
+	}
+	return *o.AdoptFailType
+}
+
+// GetAdoptFailTypeOk returns a tuple with the AdoptFailType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetAdoptFailTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.AdoptFailType) {
+		return nil, false
+	}
+	return o.AdoptFailType, true
+}
+
+// HasAdoptFailType returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasAdoptFailType() bool {
+	if o != nil && !IsNil(o.AdoptFailType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptFailType gets a reference to the given int32 and assigns it to the AdoptFailType field.
+func (o *OsgDetailVO) SetAdoptFailType(v int32) {
+	o.AdoptFailType = &v
+}
+
 // GetAdvancedResource returns the AdvancedResource field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetAdvancedResource() int32 {
 	if o == nil || IsNil(o.AdvancedResource) {
@@ -431,6 +587,70 @@ func (o *OsgDetailVO) HasAdvancedResource() bool {
 // SetAdvancedResource gets a reference to the given int32 and assigns it to the AdvancedResource field.
 func (o *OsgDetailVO) SetAdvancedResource(v int32) {
 	o.AdvancedResource = &v
+}
+
+// GetBlock returns the Block field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetBlock() string {
+	if o == nil || IsNil(o.Block) {
+		var ret string
+		return ret
+	}
+	return *o.Block
+}
+
+// GetBlockOk returns a tuple with the Block field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetBlockOk() (*string, bool) {
+	if o == nil || IsNil(o.Block) {
+		return nil, false
+	}
+	return o.Block, true
+}
+
+// HasBlock returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasBlock() bool {
+	if o != nil && !IsNil(o.Block) {
+		return true
+	}
+
+	return false
+}
+
+// SetBlock gets a reference to the given string and assigns it to the Block field.
+func (o *OsgDetailVO) SetBlock(v string) {
+	o.Block = &v
+}
+
+// GetBluetoothEnable returns the BluetoothEnable field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetBluetoothEnable() bool {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.BluetoothEnable
+}
+
+// GetBluetoothEnableOk returns a tuple with the BluetoothEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetBluetoothEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		return nil, false
+	}
+	return o.BluetoothEnable, true
+}
+
+// HasBluetoothEnable returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasBluetoothEnable() bool {
+	if o != nil && !IsNil(o.BluetoothEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBluetoothEnable gets a reference to the given bool and assigns it to the BluetoothEnable field.
+func (o *OsgDetailVO) SetBluetoothEnable(v bool) {
+	o.BluetoothEnable = &v
 }
 
 // GetBoundDeviceTemplate returns the BoundDeviceTemplate field value if set, zero value otherwise.
@@ -1329,6 +1549,38 @@ func (o *OsgDetailVO) SetEs(v bool) {
 	o.Es = &v
 }
 
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *OsgDetailVO) SetFactory(v bool) {
+	o.Factory = &v
+}
+
 // GetFan returns the Fan field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetFan() []OsgFanStatusVO {
 	if o == nil || IsNil(o.Fan) {
@@ -2225,6 +2477,38 @@ func (o *OsgDetailVO) SetLldpSetting(v int32) {
 	o.LldpSetting = &v
 }
 
+// GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetLocateEnable() bool {
+	if o == nil || IsNil(o.LocateEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.LocateEnable
+}
+
+// GetLocateEnableOk returns a tuple with the LocateEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetLocateEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.LocateEnable) {
+		return nil, false
+	}
+	return o.LocateEnable, true
+}
+
+// HasLocateEnable returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasLocateEnable() bool {
+	if o != nil && !IsNil(o.LocateEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
+func (o *OsgDetailVO) SetLocateEnable(v bool) {
+	o.LocateEnable = &v
+}
+
 // GetLocation returns the Location field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetLocation() DeviceLocationDetailVO {
 	if o == nil || IsNil(o.Location) {
@@ -2255,6 +2539,70 @@ func (o *OsgDetailVO) HasLocation() bool {
 // SetLocation gets a reference to the given DeviceLocationDetailVO and assigns it to the Location field.
 func (o *OsgDetailVO) SetLocation(v DeviceLocationDetailVO) {
 	o.Location = &v
+}
+
+// GetLoop returns the Loop field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetLoop() string {
+	if o == nil || IsNil(o.Loop) {
+		var ret string
+		return ret
+	}
+	return *o.Loop
+}
+
+// GetLoopOk returns a tuple with the Loop field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetLoopOk() (*string, bool) {
+	if o == nil || IsNil(o.Loop) {
+		return nil, false
+	}
+	return o.Loop, true
+}
+
+// HasLoop returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasLoop() bool {
+	if o != nil && !IsNil(o.Loop) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoop gets a reference to the given string and assigns it to the Loop field.
+func (o *OsgDetailVO) SetLoop(v string) {
+	o.Loop = &v
+}
+
+// GetLoopbackNum returns the LoopbackNum field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetLoopbackNum() int32 {
+	if o == nil || IsNil(o.LoopbackNum) {
+		var ret int32
+		return ret
+	}
+	return *o.LoopbackNum
+}
+
+// GetLoopbackNumOk returns a tuple with the LoopbackNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetLoopbackNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.LoopbackNum) {
+		return nil, false
+	}
+	return o.LoopbackNum, true
+}
+
+// HasLoopbackNum returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasLoopbackNum() bool {
+	if o != nil && !IsNil(o.LoopbackNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoopbackNum gets a reference to the given int32 and assigns it to the LoopbackNum field.
+func (o *OsgDetailVO) SetLoopbackNum(v int32) {
+	o.LoopbackNum = &v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -2831,6 +3179,38 @@ func (o *OsgDetailVO) HasOsgExist() bool {
 // SetOsgExist gets a reference to the given ExistSiteSettingVO and assigns it to the OsgExist field.
 func (o *OsgDetailVO) SetOsgExist(v ExistSiteSettingVO) {
 	o.OsgExist = &v
+}
+
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *OsgDetailVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
 }
 
 // GetPinSetting returns the PinSetting field value if set, zero value otherwise.
@@ -3956,6 +4336,38 @@ func (o *OsgDetailVO) SetShowModel(v string) {
 	o.ShowModel = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OsgDetailVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetSiteName returns the SiteName field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetSiteName() string {
 	if o == nil || IsNil(o.SiteName) {
@@ -4884,6 +5296,38 @@ func (o *OsgDetailVO) SetSupportMirror(v bool) {
 	o.SupportMirror = &v
 }
 
+// GetSupportModifyName returns the SupportModifyName field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSupportModifyName() bool {
+	if o == nil || IsNil(o.SupportModifyName) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportModifyName
+}
+
+// GetSupportModifyNameOk returns a tuple with the SupportModifyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSupportModifyNameOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportModifyName) {
+		return nil, false
+	}
+	return o.SupportModifyName, true
+}
+
+// HasSupportModifyName returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSupportModifyName() bool {
+	if o != nil && !IsNil(o.SupportModifyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportModifyName gets a reference to the given bool and assigns it to the SupportModifyName field.
+func (o *OsgDetailVO) SetSupportModifyName(v bool) {
+	o.SupportModifyName = &v
+}
+
 // GetSupportNetworkSearch returns the SupportNetworkSearch field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetSupportNetworkSearch() bool {
 	if o == nil || IsNil(o.SupportNetworkSearch) {
@@ -5076,6 +5520,38 @@ func (o *OsgDetailVO) SetSupportPortIsolation(v bool) {
 	o.SupportPortIsolation = &v
 }
 
+// GetSupportPortReEnable returns the SupportPortReEnable field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSupportPortReEnable() bool {
+	if o == nil || IsNil(o.SupportPortReEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportPortReEnable
+}
+
+// GetSupportPortReEnableOk returns a tuple with the SupportPortReEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSupportPortReEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportPortReEnable) {
+		return nil, false
+	}
+	return o.SupportPortReEnable, true
+}
+
+// HasSupportPortReEnable returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSupportPortReEnable() bool {
+	if o != nil && !IsNil(o.SupportPortReEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportPortReEnable gets a reference to the given bool and assigns it to the SupportPortReEnable field.
+func (o *OsgDetailVO) SetSupportPortReEnable(v bool) {
+	o.SupportPortReEnable = &v
+}
+
 // GetSupportPvid returns the SupportPvid field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetSupportPvid() bool {
 	if o == nil || IsNil(o.SupportPvid) {
@@ -5138,6 +5614,38 @@ func (o *OsgDetailVO) HasSupportRFScan() bool {
 // SetSupportRFScan gets a reference to the given bool and assigns it to the SupportRFScan field.
 func (o *OsgDetailVO) SetSupportRFScan(v bool) {
 	o.SupportRFScan = &v
+}
+
+// GetSupportRateLimit returns the SupportRateLimit field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSupportRateLimit() bool {
+	if o == nil || IsNil(o.SupportRateLimit) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportRateLimit
+}
+
+// GetSupportRateLimitOk returns a tuple with the SupportRateLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSupportRateLimitOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportRateLimit) {
+		return nil, false
+	}
+	return o.SupportRateLimit, true
+}
+
+// HasSupportRateLimit returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSupportRateLimit() bool {
+	if o != nil && !IsNil(o.SupportRateLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportRateLimit gets a reference to the given bool and assigns it to the SupportRateLimit field.
+func (o *OsgDetailVO) SetSupportRateLimit(v bool) {
+	o.SupportRateLimit = &v
 }
 
 // GetSupportRetriedPacketsStatus returns the SupportRetriedPacketsStatus field value if set, zero value otherwise.
@@ -5268,6 +5776,38 @@ func (o *OsgDetailVO) SetSupportSpeedDuplex(v bool) {
 	o.SupportSpeedDuplex = &v
 }
 
+// GetSupportStormCtrl returns the SupportStormCtrl field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSupportStormCtrl() bool {
+	if o == nil || IsNil(o.SupportStormCtrl) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportStormCtrl
+}
+
+// GetSupportStormCtrlOk returns a tuple with the SupportStormCtrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSupportStormCtrlOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportStormCtrl) {
+		return nil, false
+	}
+	return o.SupportStormCtrl, true
+}
+
+// HasSupportStormCtrl returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSupportStormCtrl() bool {
+	if o != nil && !IsNil(o.SupportStormCtrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportStormCtrl gets a reference to the given bool and assigns it to the SupportStormCtrl field.
+func (o *OsgDetailVO) SetSupportStormCtrl(v bool) {
+	o.SupportStormCtrl = &v
+}
+
 // GetSupportStormCtrlAction returns the SupportStormCtrlAction field value if set, zero value otherwise.
 func (o *OsgDetailVO) GetSupportStormCtrlAction() bool {
 	if o == nil || IsNil(o.SupportStormCtrlAction) {
@@ -5362,6 +5902,38 @@ func (o *OsgDetailVO) HasSupportWanSetPvid() bool {
 // SetSupportWanSetPvid gets a reference to the given bool and assigns it to the SupportWanSetPvid field.
 func (o *OsgDetailVO) SetSupportWanSetPvid(v bool) {
 	o.SupportWanSetPvid = &v
+}
+
+// GetSupportWifiInterference returns the SupportWifiInterference field value if set, zero value otherwise.
+func (o *OsgDetailVO) GetSupportWifiInterference() bool {
+	if o == nil || IsNil(o.SupportWifiInterference) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportWifiInterference
+}
+
+// GetSupportWifiInterferenceOk returns a tuple with the SupportWifiInterference field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgDetailVO) GetSupportWifiInterferenceOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportWifiInterference) {
+		return nil, false
+	}
+	return o.SupportWifiInterference, true
+}
+
+// HasSupportWifiInterference returns a boolean if a field has been set.
+func (o *OsgDetailVO) HasSupportWifiInterference() bool {
+	if o != nil && !IsNil(o.SupportWifiInterference) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportWifiInterference gets a reference to the given bool and assigns it to the SupportWifiInterference field.
+func (o *OsgDetailVO) SetSupportWifiInterference(v bool) {
+	o.SupportWifiInterference = &v
 }
 
 // GetTagIds returns the TagIds field value if set, zero value otherwise.
@@ -6110,9 +6682,6 @@ func (o OsgDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
@@ -6122,8 +6691,17 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AddedInAdvanced) {
 		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
 	}
+	if !IsNil(o.AdoptFailType) {
+		toSerialize["adoptFailType"] = o.AdoptFailType
+	}
 	if !IsNil(o.AdvancedResource) {
 		toSerialize["advancedResource"] = o.AdvancedResource
+	}
+	if !IsNil(o.Block) {
+		toSerialize["block"] = o.Block
+	}
+	if !IsNil(o.BluetoothEnable) {
+		toSerialize["bluetoothEnable"] = o.BluetoothEnable
 	}
 	if !IsNil(o.BoundDeviceTemplate) {
 		toSerialize["boundDeviceTemplate"] = o.BoundDeviceTemplate
@@ -6209,6 +6787,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
 	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
 	if !IsNil(o.Fan) {
 		toSerialize["fan"] = o.Fan
 	}
@@ -6293,8 +6874,17 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LldpSetting) {
 		toSerialize["lldpSetting"] = o.LldpSetting
 	}
+	if !IsNil(o.LocateEnable) {
+		toSerialize["locateEnable"] = o.LocateEnable
+	}
 	if !IsNil(o.Location) {
 		toSerialize["location"] = o.Location
+	}
+	if !IsNil(o.Loop) {
+		toSerialize["loop"] = o.Loop
+	}
+	if !IsNil(o.LoopbackNum) {
+		toSerialize["loopbackNum"] = o.LoopbackNum
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
@@ -6349,6 +6939,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OsgExist) {
 		toSerialize["osgExist"] = o.OsgExist
+	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
 	}
 	if !IsNil(o.PinSetting) {
 		toSerialize["pinSetting"] = o.PinSetting
@@ -6455,6 +7048,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
 	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
+	}
 	if !IsNil(o.SiteName) {
 		toSerialize["siteName"] = o.SiteName
 	}
@@ -6542,6 +7138,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportMirror) {
 		toSerialize["supportMirror"] = o.SupportMirror
 	}
+	if !IsNil(o.SupportModifyName) {
+		toSerialize["supportModifyName"] = o.SupportModifyName
+	}
 	if !IsNil(o.SupportNetworkSearch) {
 		toSerialize["supportNetworkSearch"] = o.SupportNetworkSearch
 	}
@@ -6560,11 +7159,17 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportPortIsolation) {
 		toSerialize["supportPortIsolation"] = o.SupportPortIsolation
 	}
+	if !IsNil(o.SupportPortReEnable) {
+		toSerialize["supportPortReEnable"] = o.SupportPortReEnable
+	}
 	if !IsNil(o.SupportPvid) {
 		toSerialize["supportPvid"] = o.SupportPvid
 	}
 	if !IsNil(o.SupportRFScan) {
 		toSerialize["supportRFScan"] = o.SupportRFScan
+	}
+	if !IsNil(o.SupportRateLimit) {
+		toSerialize["supportRateLimit"] = o.SupportRateLimit
 	}
 	if !IsNil(o.SupportRetriedPacketsStatus) {
 		toSerialize["supportRetriedPacketsStatus"] = o.SupportRetriedPacketsStatus
@@ -6578,6 +7183,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportSpeedDuplex) {
 		toSerialize["supportSpeedDuplex"] = o.SupportSpeedDuplex
 	}
+	if !IsNil(o.SupportStormCtrl) {
+		toSerialize["supportStormCtrl"] = o.SupportStormCtrl
+	}
 	if !IsNil(o.SupportStormCtrlAction) {
 		toSerialize["supportStormCtrlAction"] = o.SupportStormCtrlAction
 	}
@@ -6586,6 +7194,9 @@ func (o OsgDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SupportWanSetPvid) {
 		toSerialize["supportWanSetPvid"] = o.SupportWanSetPvid
+	}
+	if !IsNil(o.SupportWifiInterference) {
+		toSerialize["supportWifiInterference"] = o.SupportWifiInterference
 	}
 	if !IsNil(o.TagIds) {
 		toSerialize["tagIds"] = o.TagIds

@@ -17,13 +17,19 @@ import (
 // checks if the SwitchRebootTimesVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchRebootTimesVO{}
 
-// SwitchRebootTimesVO Switch reboot times
+// SwitchRebootTimesVO struct for SwitchRebootTimesVO
 type SwitchRebootTimesVO struct {
+	// Fifth switch reboot information
 	FifthSwitch *NameRebootVO `json:"fifthSwitch,omitempty"`
+	// First switch reboot information
 	FirstSwitch *NameRebootVO `json:"firstSwitch,omitempty"`
+	// Fourth switch reboot information
 	FourthSwitch *NameRebootVO `json:"fourthSwitch,omitempty"`
+	// Other switch reboot information
 	OtherSwitch *NameRebootVO `json:"otherSwitch,omitempty"`
+	// Second switch reboot information
 	SecondSwitch *NameRebootVO `json:"secondSwitch,omitempty"`
+	// Third switch reboot information
 	ThirdSwitch *NameRebootVO `json:"thirdSwitch,omitempty"`
 	// Switch total reboot times
 	TotalSwitchTimes *int32 `json:"totalSwitchTimes,omitempty"`

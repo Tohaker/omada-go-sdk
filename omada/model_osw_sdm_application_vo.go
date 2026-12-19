@@ -17,7 +17,7 @@ import (
 // checks if the OswSdmApplicationVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswSdmApplicationVO{}
 
-// OswSdmApplicationVO Application 
+// OswSdmApplicationVO struct for OswSdmApplicationVO
 type OswSdmApplicationVO struct {
 	// It should be a value as follows: 0: ACL&Qos(IPv4); 1:ACL&Qos(IPv6); 3:IP Source Guard; 4:IPv6 Source Guard.
 	Category *int32 `json:"category,omitempty"`

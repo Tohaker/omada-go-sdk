@@ -19,17 +19,17 @@ import (
 // checks if the OswIpv6SettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswIpv6SettingOpenApiVO{}
 
-// OswIpv6SettingOpenApiVO Network IPV6 setting.
+// OswIpv6SettingOpenApiVO struct for OswIpv6SettingOpenApiVO
 type OswIpv6SettingOpenApiVO struct {
-	// DNS mode for dynamic mode, 0: Get Dynamic DNS, 1: Use the Following DNS Addresses.
+	// DNS mode for dynamic mode, 0: Get Dynamic DNS, 1: Use the Following DNS Addresses. Required when mode is dynamic and the network is the management VLAN (mvlan is true).
 	DnsMode *int32 `json:"dnsMode,omitempty"`
-	// IPv6 Address for static mode, like 2001:4860:4860::8888
+	// IPv6 Address for static mode, like 2001:4860:4860::8888. Required when mode is static.
 	Ipv6Addr *string `json:"ipv6Addr,omitempty"`
 	// Ipv6Setting parameter [mode] should be \"dynamic\" or \"static\"
 	Mode string `json:"mode"`
-	// Prefix Length for static mode, which should be within the range of 1–128
+	// Prefix Length for static mode, which should be within the range of 1–128. Required when mode is static.
 	PrefixLen *int32 `json:"prefixLen,omitempty"`
-	// Primary DNS, like 2001:4860:4860::8888
+	// Primary DNS, like 2001:4860:4860::8888. Required when mode is dynamic, dnsMode is 1 and mvlan is true. When mvlan is true, it should be different from sndDns.
 	PriDns *string `json:"priDns,omitempty"`
 	// Second DNS, like 2001:4860:4860::8844
 	SndDns *string `json:"sndDns,omitempty"`

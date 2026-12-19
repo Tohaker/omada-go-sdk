@@ -19,6 +19,7 @@ var _ MappedNullable = &StatisticsOswVO{}
 
 // StatisticsOswVO struct for StatisticsOswVO
 type StatisticsOswVO struct {
+	// MLAG message of the device. Only present when the device is an MLAG member.
 	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 	// Device name,default value is the mac address of device
 	Name *string `json:"name,omitempty"`
@@ -38,6 +39,7 @@ type StatisticsOswVO struct {
 	SupportSTP *bool `json:"supportSTP,omitempty"`
 	// Whether device supports stack function
 	SupportStack *bool `json:"supportStack,omitempty"`
+	// Uplink device information
 	Uplink *OswStatUplinkVO `json:"uplink,omitempty"`
 }
 

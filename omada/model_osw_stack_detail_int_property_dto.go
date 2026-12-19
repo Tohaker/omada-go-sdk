@@ -17,7 +17,7 @@ import (
 // checks if the OswStackDetailIntPropertyDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackDetailIntPropertyDTO{}
 
-// OswStackDetailIntPropertyDTO Memory Utilization information
+// OswStackDetailIntPropertyDTO struct for OswStackDetailIntPropertyDTO
 type OswStackDetailIntPropertyDTO struct {
 	// Unit ID
 	Unit *int32 `json:"unit,omitempty"`

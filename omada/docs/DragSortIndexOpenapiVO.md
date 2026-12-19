@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Indexes** | **map[string]int32** | The order in which items take effect, this object is a Map, the key is item ID and the value is the index you want to set. | 
+**Indexes** | **map[string]int32** | The order in which items take effect. The map key is the item ID, and the map value is the index to set. | 
 **Type** | **string** | \&quot;gateway\&quot; or \&quot;switch\&quot; or \&quot;eap\&quot; | 
 
 ## Methods

@@ -21,9 +21,9 @@ var _ MappedNullable = &PackageCaptureConfig{}
 type PackageCaptureConfig struct {
 	// Channel.
 	ArChannel *int32 `json:"arChannel,omitempty"`
-	// Capture mode. 0: Local packet capture; 1: Flow-mode packet capture.
+	// captureMode should be a value as follows: 0: Local packet capture; 1: Flow-mode packet capture.
 	CaptureMode *int32 `json:"captureMode,omitempty"`
-	// (Wireless)  0: 2.4GHz  1: 5GHz-1  2:5GHz-2 3: 6GHz
+	// channel should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz.
 	Channel *int32 `json:"channel,omitempty"`
 	// Destination IP address of the packet.
 	DestIp *string `json:"destIp,omitempty"`
@@ -39,19 +39,21 @@ type PackageCaptureConfig struct {
 	InterfaceId *string `json:"interfaceId,omitempty"`
 	// Interface name.
 	InterfaceName *string `json:"interfaceName,omitempty"`
-	// Interface type. 0: Wired; 1: Wireless; 2: LAN Network.
+	// interfaceType should be a value as follows: 0: Wired; 1: Wireless; 2: LAN Network.
 	InterfaceType *int32 `json:"interfaceType,omitempty"`
 	// Filter rules of air interface packet capture.
 	OtaFilterRules *string `json:"otaFilterRules,omitempty"`
-	// Packet type/protocol. It's required when a Switch captures packets.
+	// protocol should be a value as follows: 0: ALL; 1: TCP; 2: UDP; 3: ICMP; 4: ICMPv6. Required when parameter [deviceType] is switch.
 	Protocol *int32 `json:"protocol,omitempty"`
 	// Single package size, in bytes.
 	SinglePackageSize *int64 `json:"singlePackageSize,omitempty"`
 	// IP address of the message sender.
 	SrcIp *string `json:"srcIp,omitempty"`
+	// Source MAC address of the packet.
+	SrcMac *string `json:"srcMac,omitempty"`
 	// Source L4 port of the packet.
-	SrcMac *int32 `json:"srcMac,omitempty"`
-	// Whether the device supports stacking.
+	SrcPort *int32 `json:"srcPort,omitempty"`
+	// true: The device supports stacking; false: The device does not support stacking; null: The device does not support stacking.
 	Stack *bool `json:"stack,omitempty"`
 	// Equipment unit ID.
 	Unit *int32 `json:"unit,omitempty"`
@@ -555,9 +557,9 @@ func (o *PackageCaptureConfig) SetSrcIp(v string) {
 }
 
 // GetSrcMac returns the SrcMac field value if set, zero value otherwise.
-func (o *PackageCaptureConfig) GetSrcMac() int32 {
+func (o *PackageCaptureConfig) GetSrcMac() string {
 	if o == nil || IsNil(o.SrcMac) {
-		var ret int32
+		var ret string
 		return ret
 	}
 	return *o.SrcMac
@@ -565,7 +567,7 @@ func (o *PackageCaptureConfig) GetSrcMac() int32 {
 
 // GetSrcMacOk returns a tuple with the SrcMac field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PackageCaptureConfig) GetSrcMacOk() (*int32, bool) {
+func (o *PackageCaptureConfig) GetSrcMacOk() (*string, bool) {
 	if o == nil || IsNil(o.SrcMac) {
 		return nil, false
 	}
@@ -581,9 +583,41 @@ func (o *PackageCaptureConfig) HasSrcMac() bool {
 	return false
 }
 
-// SetSrcMac gets a reference to the given int32 and assigns it to the SrcMac field.
-func (o *PackageCaptureConfig) SetSrcMac(v int32) {
+// SetSrcMac gets a reference to the given string and assigns it to the SrcMac field.
+func (o *PackageCaptureConfig) SetSrcMac(v string) {
 	o.SrcMac = &v
+}
+
+// GetSrcPort returns the SrcPort field value if set, zero value otherwise.
+func (o *PackageCaptureConfig) GetSrcPort() int32 {
+	if o == nil || IsNil(o.SrcPort) {
+		var ret int32
+		return ret
+	}
+	return *o.SrcPort
+}
+
+// GetSrcPortOk returns a tuple with the SrcPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PackageCaptureConfig) GetSrcPortOk() (*int32, bool) {
+	if o == nil || IsNil(o.SrcPort) {
+		return nil, false
+	}
+	return o.SrcPort, true
+}
+
+// HasSrcPort returns a boolean if a field has been set.
+func (o *PackageCaptureConfig) HasSrcPort() bool {
+	if o != nil && !IsNil(o.SrcPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetSrcPort gets a reference to the given int32 and assigns it to the SrcPort field.
+func (o *PackageCaptureConfig) SetSrcPort(v int32) {
+	o.SrcPort = &v
 }
 
 // GetStack returns the Stack field value if set, zero value otherwise.
@@ -707,6 +741,9 @@ func (o PackageCaptureConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SrcMac) {
 		toSerialize["srcMac"] = o.SrcMac
+	}
+	if !IsNil(o.SrcPort) {
+		toSerialize["srcPort"] = o.SrcPort
 	}
 	if !IsNil(o.Stack) {
 		toSerialize["stack"] = o.Stack

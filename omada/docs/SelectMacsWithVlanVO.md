@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Macs** | **[]string** | Device mac list for Site Setting or device template ID list for Site Template Setting | 
 **Vlan** | Pointer to **int32** | vlan, only valid when vlanType is 0 (single vlan) | [optional] 
 **VlanType** | **int32** | Network type, It should be a value as follows : 0:single vlan 1:multi vlan | 
+**VlanVersion** | Pointer to **int32** | gatewayVlanVersion | [optional] 
 **Vlans** | Pointer to **string** | vlans, only valid when vlanType is 1 (multi vlan). VLAN format: 200, 1-100. | [optional] 
 
 ## Methods
@@ -92,6 +93,31 @@ and a boolean to check if the value has been set.
 
 SetVlanType sets VlanType field to given value.
 
+
+### GetVlanVersion
+
+`func (o *SelectMacsWithVlanVO) GetVlanVersion() int32`
+
+GetVlanVersion returns the VlanVersion field if non-nil, zero value otherwise.
+
+### GetVlanVersionOk
+
+`func (o *SelectMacsWithVlanVO) GetVlanVersionOk() (*int32, bool)`
+
+GetVlanVersionOk returns a tuple with the VlanVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVlanVersion
+
+`func (o *SelectMacsWithVlanVO) SetVlanVersion(v int32)`
+
+SetVlanVersion sets VlanVersion field to given value.
+
+### HasVlanVersion
+
+`func (o *SelectMacsWithVlanVO) HasVlanVersion() bool`
+
+HasVlanVersion returns a boolean if a field has been set.
 
 ### GetVlans
 

@@ -17,7 +17,7 @@ import (
 // checks if the StatisticsCountOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StatisticsCountOpenApiVO{}
 
-// StatisticsCountOpenApiVO Represents the quantity of statistics for the voucher group, unaffected by search
+// StatisticsCountOpenApiVO struct for StatisticsCountOpenApiVO
 type StatisticsCountOpenApiVO struct {
 	// Expired voucher counts of the voucher group, unaffected by search
 	TotalExpiredCount *int32 `json:"totalExpiredCount,omitempty"`

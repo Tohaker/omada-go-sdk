@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**End** | **int64** | End timestamp, in seconds, such as 1682000000 | 
-**Start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+**EndTime** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+**StartTime** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
 
 ## Methods
 
 ### NewClearDpiDataRequest
 
-`func NewClearDpiDataRequest(end int64, start int64, ) *ClearDpiDataRequest`
+`func NewClearDpiDataRequest(endTime int64, startTime int64, ) *ClearDpiDataRequest`
 
 NewClearDpiDataRequest instantiates a new ClearDpiDataRequest object
 This constructor will assign default values to properties that have it defined,
@@ -26,44 +26,44 @@ NewClearDpiDataRequestWithDefaults instantiates a new ClearDpiDataRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetEnd
+### GetEndTime
 
-`func (o *ClearDpiDataRequest) GetEnd() int64`
+`func (o *ClearDpiDataRequest) GetEndTime() int64`
 
-GetEnd returns the End field if non-nil, zero value otherwise.
+GetEndTime returns the EndTime field if non-nil, zero value otherwise.
 
-### GetEndOk
+### GetEndTimeOk
 
-`func (o *ClearDpiDataRequest) GetEndOk() (*int64, bool)`
+`func (o *ClearDpiDataRequest) GetEndTimeOk() (*int64, bool)`
 
-GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
+GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetEnd
+### SetEndTime
 
-`func (o *ClearDpiDataRequest) SetEnd(v int64)`
+`func (o *ClearDpiDataRequest) SetEndTime(v int64)`
 
-SetEnd sets End field to given value.
+SetEndTime sets EndTime field to given value.
 
 
-### GetStart
+### GetStartTime
 
-`func (o *ClearDpiDataRequest) GetStart() int64`
+`func (o *ClearDpiDataRequest) GetStartTime() int64`
 
-GetStart returns the Start field if non-nil, zero value otherwise.
+GetStartTime returns the StartTime field if non-nil, zero value otherwise.
 
-### GetStartOk
+### GetStartTimeOk
 
-`func (o *ClearDpiDataRequest) GetStartOk() (*int64, bool)`
+`func (o *ClearDpiDataRequest) GetStartTimeOk() (*int64, bool)`
 
-GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
+GetStartTimeOk returns a tuple with the StartTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStart
+### SetStartTime
 
-`func (o *ClearDpiDataRequest) SetStart(v int64)`
+`func (o *ClearDpiDataRequest) SetStartTime(v int64)`
 
-SetStart sets Start field to given value.
+SetStartTime sets StartTime field to given value.
 
 
 

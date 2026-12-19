@@ -17,8 +17,12 @@ import (
 // checks if the ApPlanningHistoryDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApPlanningHistoryDetailVO{}
 
-// ApPlanningHistoryDetailVO Optimization history details.
+// ApPlanningHistoryDetailVO struct for ApPlanningHistoryDetailVO
 type ApPlanningHistoryDetailVO struct {
+	// Whole-device optimization message.
+	DeviceMsg *string `json:"deviceMsg,omitempty"`
+	// Whole-device optimization message code.
+	DeviceMsgCode *int32 `json:"deviceMsgCode,omitempty"`
 	// Fail message.
 	FailMsg *string `json:"failMsg,omitempty"`
 	// Fail message type. -1: Success. 0: Failed to optimize device because of no scan result. 1: Failed to apply deploy config because the device is not connected or the configuration is invalid.
@@ -33,9 +37,15 @@ type ApPlanningHistoryDetailVO struct {
 	Name *string `json:"name,omitempty"`
 	// Parameter [optimizeSuccess] indicates whether the optimization has been executed successfully.
 	OptimizeSuccess *bool `json:"optimizeSuccess,omitempty"`
+	// Final device-level optimization result. 0: Succeeded. 1: Failed. 2: No Action.
+	OptimizeType *int32 `json:"optimizeType,omitempty"`
+	// Optimization results in band 2.4 GHz.
 	Radio2g *ApPlanningRadioVO `json:"radio2g,omitempty"`
+	// Optimization results in band 5 GHz.
 	Radio5g *ApPlanningRadioVO `json:"radio5g,omitempty"`
+	// Optimization results in band 5 GHz-2.
 	Radio5g2 *ApPlanningRadioVO `json:"radio5g2,omitempty"`
+	// Optimization results in band 6 GHz.
 	Radio6g *ApPlanningRadioVO `json:"radio6g,omitempty"`
 	// Parameter [support5g2] indicates whether the device supports 5 GHz-2.
 	Support5g2 *bool `json:"support5g2,omitempty"`
@@ -60,6 +70,70 @@ func NewApPlanningHistoryDetailVO() *ApPlanningHistoryDetailVO {
 func NewApPlanningHistoryDetailVOWithDefaults() *ApPlanningHistoryDetailVO {
 	this := ApPlanningHistoryDetailVO{}
 	return &this
+}
+
+// GetDeviceMsg returns the DeviceMsg field value if set, zero value otherwise.
+func (o *ApPlanningHistoryDetailVO) GetDeviceMsg() string {
+	if o == nil || IsNil(o.DeviceMsg) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceMsg
+}
+
+// GetDeviceMsgOk returns a tuple with the DeviceMsg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningHistoryDetailVO) GetDeviceMsgOk() (*string, bool) {
+	if o == nil || IsNil(o.DeviceMsg) {
+		return nil, false
+	}
+	return o.DeviceMsg, true
+}
+
+// HasDeviceMsg returns a boolean if a field has been set.
+func (o *ApPlanningHistoryDetailVO) HasDeviceMsg() bool {
+	if o != nil && !IsNil(o.DeviceMsg) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceMsg gets a reference to the given string and assigns it to the DeviceMsg field.
+func (o *ApPlanningHistoryDetailVO) SetDeviceMsg(v string) {
+	o.DeviceMsg = &v
+}
+
+// GetDeviceMsgCode returns the DeviceMsgCode field value if set, zero value otherwise.
+func (o *ApPlanningHistoryDetailVO) GetDeviceMsgCode() int32 {
+	if o == nil || IsNil(o.DeviceMsgCode) {
+		var ret int32
+		return ret
+	}
+	return *o.DeviceMsgCode
+}
+
+// GetDeviceMsgCodeOk returns a tuple with the DeviceMsgCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningHistoryDetailVO) GetDeviceMsgCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceMsgCode) {
+		return nil, false
+	}
+	return o.DeviceMsgCode, true
+}
+
+// HasDeviceMsgCode returns a boolean if a field has been set.
+func (o *ApPlanningHistoryDetailVO) HasDeviceMsgCode() bool {
+	if o != nil && !IsNil(o.DeviceMsgCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceMsgCode gets a reference to the given int32 and assigns it to the DeviceMsgCode field.
+func (o *ApPlanningHistoryDetailVO) SetDeviceMsgCode(v int32) {
+	o.DeviceMsgCode = &v
 }
 
 // GetFailMsg returns the FailMsg field value if set, zero value otherwise.
@@ -284,6 +358,38 @@ func (o *ApPlanningHistoryDetailVO) HasOptimizeSuccess() bool {
 // SetOptimizeSuccess gets a reference to the given bool and assigns it to the OptimizeSuccess field.
 func (o *ApPlanningHistoryDetailVO) SetOptimizeSuccess(v bool) {
 	o.OptimizeSuccess = &v
+}
+
+// GetOptimizeType returns the OptimizeType field value if set, zero value otherwise.
+func (o *ApPlanningHistoryDetailVO) GetOptimizeType() int32 {
+	if o == nil || IsNil(o.OptimizeType) {
+		var ret int32
+		return ret
+	}
+	return *o.OptimizeType
+}
+
+// GetOptimizeTypeOk returns a tuple with the OptimizeType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningHistoryDetailVO) GetOptimizeTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.OptimizeType) {
+		return nil, false
+	}
+	return o.OptimizeType, true
+}
+
+// HasOptimizeType returns a boolean if a field has been set.
+func (o *ApPlanningHistoryDetailVO) HasOptimizeType() bool {
+	if o != nil && !IsNil(o.OptimizeType) {
+		return true
+	}
+
+	return false
+}
+
+// SetOptimizeType gets a reference to the given int32 and assigns it to the OptimizeType field.
+func (o *ApPlanningHistoryDetailVO) SetOptimizeType(v int32) {
+	o.OptimizeType = &v
 }
 
 // GetRadio2g returns the Radio2g field value if set, zero value otherwise.
@@ -520,6 +626,12 @@ func (o ApPlanningHistoryDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o ApPlanningHistoryDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DeviceMsg) {
+		toSerialize["deviceMsg"] = o.DeviceMsg
+	}
+	if !IsNil(o.DeviceMsgCode) {
+		toSerialize["deviceMsgCode"] = o.DeviceMsgCode
+	}
 	if !IsNil(o.FailMsg) {
 		toSerialize["failMsg"] = o.FailMsg
 	}
@@ -540,6 +652,9 @@ func (o ApPlanningHistoryDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OptimizeSuccess) {
 		toSerialize["optimizeSuccess"] = o.OptimizeSuccess
+	}
+	if !IsNil(o.OptimizeType) {
+		toSerialize["optimizeType"] = o.OptimizeType
 	}
 	if !IsNil(o.Radio2g) {
 		toSerialize["radio2g"] = o.Radio2g

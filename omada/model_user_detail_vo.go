@@ -21,11 +21,11 @@ var _ MappedNullable = &UserDetailVO{}
 type UserDetailVO struct {
 	// Whether this user wants to receive alert, event, and incident emails. Make sure your email is not null.
 	Alert *bool `json:"alert,omitempty"`
-	// Whether user has all site permission, including new created site
+	// Whether user has all site permission, including new created site. true: all sites; false: selected sites.
 	AllSite *bool `json:"allSite,omitempty"`
 	// User email
 	Email *string `json:"email,omitempty"`
-	// The end time of the user's validity period. time range: end timestamp (Millisecond).
+	// The end time of the user's validity period. Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// User favorite site list
 	Favorites []string `json:"favorites,omitempty"`
@@ -44,21 +44,21 @@ type UserDetailVO struct {
 	RoleId *string `json:"roleId,omitempty"`
 	// User bind role name
 	RoleName *string `json:"roleName,omitempty"`
-	// Whether this user has Sub-users.
+	// Whether this user has Sub-users. true: has sub-users; false: no sub-users.
 	ShowTree *bool `json:"showTree,omitempty"`
 	// User site privilege list
 	SiteIds []string `json:"siteIds,omitempty"`
-	// The start time of the user's validity period. time range: start timestamp (Millisecond).
+	// The start time of the user's validity period. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
-	// Whether the user wants to enable the temporary worker permission
+	// Whether the user wants to enable the temporary worker permission. true: enabled; false: disabled.
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`
-	// Whether the temporary user is still valid
+	// Whether the temporary user is still valid. 0: valid; 1: expired; 2: not activated.
 	TemporaryValidity *int32 `json:"temporaryValidity,omitempty"`
 	// Type of user, type should be a value as follows: 0:local user; 1: cloud user
 	Type *int32 `json:"type,omitempty"`
 	// User level, user level should be a value as follows: 0:standard user; 1:customer user; 2:msp user
 	UserLevel *int32 `json:"userLevel,omitempty"`
-	// Whether this cloud user has verified
+	// Whether this cloud user has verified. true: verified; false: not verified. Always true for local users.
 	Verified *bool `json:"verified,omitempty"`
 }
 

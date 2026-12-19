@@ -21,11 +21,11 @@ var _ MappedNullable = &SmaPolicySetting{}
 
 // SmaPolicySetting struct for SmaPolicySetting
 type SmaPolicySetting struct {
-	// Policy parameter [inboxPolicy] should be from 0 to 2. 0: If SMS inbox/outbox is full, delete the oldest read SMS; 1: If SMS inbox/outbox is full, send e-mail alert to Administrator;2: If SMS inbox/outbox is full, Forward new SMS with e-mail to Administrator.
+	// Policy parameter [inboxPolicy] should be a value as follows: 0: If SMS inbox/outbox is full, delete the oldest read SMS; 1: If SMS inbox/outbox is full, send e-mail alert to Administrator;2: If SMS inbox/outbox is full, Forward new SMS with e-mail to Administrator.
 	InboxPolicy int32 `json:"inboxPolicy"`
 	// Mail server ID.
 	MailServer *string `json:"mailServer,omitempty"`
-	// SMS policy setting creation resource, such as: 0: new created, 1: from template, 2: override.
+	// SMS policy setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override.
 	Resource *int32 `json:"resource,omitempty"`
 }
 

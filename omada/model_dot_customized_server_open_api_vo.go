@@ -19,7 +19,7 @@ import (
 // checks if the DotCustomizedServerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DotCustomizedServerOpenApiVO{}
 
-// DotCustomizedServerOpenApiVO Custom Service list. Up to 2 DoT default and custom Servers can be selected, setting the parameter [enable] to true indicates the selection of the custom server.
+// DotCustomizedServerOpenApiVO struct for DotCustomizedServerOpenApiVO
 type DotCustomizedServerOpenApiVO struct {
 	// Custom service enable status
 	Enable bool `json:"enable"`

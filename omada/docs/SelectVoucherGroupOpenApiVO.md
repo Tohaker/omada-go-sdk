@@ -6,7 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupIds** | Pointer to **[]string** | ID list of voucher groups. Voucher group can be created using &#39;Create Voucher Group&#39; interface, and Voucher Group ID can be obtained from &#39;Get Voucher Group list&#39; interface | [optional] 
 **SearchKey** | Pointer to **string** | Fuzzy query parameters, support field: voucher group name, voucher code | [optional] 
-**TimeStart** | Pointer to **int64** | End timestamp filter query parameters, unit: MS | [optional] 
+**TimeEnd** | Pointer to **int64** | End timestamp filter query parameters, unit: MS | [optional] 
+**TimeStart** | Pointer to **int64** | Start timestamp filter query parameters, unit: MS | [optional] 
 **Type** | **int32** | Select type. It should be a value as follows: 0: Represents selecting all voucher groups, this selection does not pass parameter [groupIds]. 1: Parameter [groupIds] includes the IDs of the voucher groups to be selected. 2: Parameter [groupIds] includes the IDs of the voucher groups not to be selected | 
 
 ## Methods
@@ -77,6 +78,31 @@ SetSearchKey sets SearchKey field to given value.
 `func (o *SelectVoucherGroupOpenApiVO) HasSearchKey() bool`
 
 HasSearchKey returns a boolean if a field has been set.
+
+### GetTimeEnd
+
+`func (o *SelectVoucherGroupOpenApiVO) GetTimeEnd() int64`
+
+GetTimeEnd returns the TimeEnd field if non-nil, zero value otherwise.
+
+### GetTimeEndOk
+
+`func (o *SelectVoucherGroupOpenApiVO) GetTimeEndOk() (*int64, bool)`
+
+GetTimeEndOk returns a tuple with the TimeEnd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimeEnd
+
+`func (o *SelectVoucherGroupOpenApiVO) SetTimeEnd(v int64)`
+
+SetTimeEnd sets TimeEnd field to given value.
+
+### HasTimeEnd
+
+`func (o *SelectVoucherGroupOpenApiVO) HasTimeEnd() bool`
+
+HasTimeEnd returns a boolean if a field has been set.
 
 ### GetTimeStart
 

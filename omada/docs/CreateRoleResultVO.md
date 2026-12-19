@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RoleId** | Pointer to **string** | Role ID | [optional] 
+**Id** | Pointer to **string** | The unique identifier of the created role. | [optional] 
+**RoleId** | Pointer to **string** | Role ID. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewCreateRoleResultVOWithDefaults instantiates a new CreateRoleResultVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *CreateRoleResultVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *CreateRoleResultVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *CreateRoleResultVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *CreateRoleResultVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetRoleId
 

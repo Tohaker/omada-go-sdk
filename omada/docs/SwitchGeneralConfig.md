@@ -4,15 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**BluetoothEnable** | Pointer to **bool** | Whether to enable Bluetooth. Default is true. | [optional] 
+**DisableHwReset** | Pointer to **bool** | Whether to disable the hardware reset button. Default is false. | [optional] 
 **Jumbo** | Pointer to **int32** | Required only when jumboFollowSite &#x3D; false. Range: 1518–9216. | [optional] 
-**JumboFollowSite** | Pointer to **bool** | Whether jumbo setting follows site setting. | [optional] 
+**JumboFollowSite** | Pointer to **bool** | Whether jumbo setting follows site setting. When false, jumbo is required. | [optional] 
 **LagHashAlg** | Pointer to **int32** | Required only when lagHashAlgFollowSite &#x3D; false. It should be a value as follows: 0: SRC MAC; 1: DST MAC; 2: SRC MAC + DST MAC; 3: SRC IP; 4: DST IP; 5: SRC IP + DST IP | [optional] 
-**LagHashAlgFollowSite** | Pointer to **bool** | Whether lag hash algorithm setting follows site setting. | [optional] 
+**LagHashAlgFollowSite** | Pointer to **bool** | Whether lag hash algorithm setting follows site setting. When false, lagHashAlg is required. | [optional] 
 **LedSetting** | Pointer to **int32** | Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
-**Name** | Pointer to **string** | Device name should contain 1 to 128 characters. | [optional] 
-**Sdm** | Pointer to [**OswSdmTemplateVO**](OswSdmTemplateVO.md) |  | [optional] 
-**Snmp** | Pointer to [**OswSnmpOpenApiVO**](OswSnmpOpenApiVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location. Longitude and latitude should be both set or both empty, with at most 13 decimal places. | [optional] 
+**Name** | Pointer to **string** | Device name should contain 1 to 128 characters. It cannot start with +, -, @ or &#x3D;, cannot start or end with spaces, and cannot contain ? or \&quot;. | [optional] 
+**Sdm** | Pointer to [**OswSdmTemplateVO**](OswSdmTemplateVO.md) | Sdm template | [optional] 
+**Snmp** | Pointer to [**OswSnmpOpenApiVO**](OswSnmpOpenApiVO.md) | SNMP setting | [optional] 
 **TagIds** | Pointer to **[]string** | Tag IDs | [optional] 
 
 ## Methods
@@ -33,6 +35,56 @@ will change when the set of required properties is changed
 NewSwitchGeneralConfigWithDefaults instantiates a new SwitchGeneralConfig object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetBluetoothEnable
+
+`func (o *SwitchGeneralConfig) GetBluetoothEnable() bool`
+
+GetBluetoothEnable returns the BluetoothEnable field if non-nil, zero value otherwise.
+
+### GetBluetoothEnableOk
+
+`func (o *SwitchGeneralConfig) GetBluetoothEnableOk() (*bool, bool)`
+
+GetBluetoothEnableOk returns a tuple with the BluetoothEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBluetoothEnable
+
+`func (o *SwitchGeneralConfig) SetBluetoothEnable(v bool)`
+
+SetBluetoothEnable sets BluetoothEnable field to given value.
+
+### HasBluetoothEnable
+
+`func (o *SwitchGeneralConfig) HasBluetoothEnable() bool`
+
+HasBluetoothEnable returns a boolean if a field has been set.
+
+### GetDisableHwReset
+
+`func (o *SwitchGeneralConfig) GetDisableHwReset() bool`
+
+GetDisableHwReset returns the DisableHwReset field if non-nil, zero value otherwise.
+
+### GetDisableHwResetOk
+
+`func (o *SwitchGeneralConfig) GetDisableHwResetOk() (*bool, bool)`
+
+GetDisableHwResetOk returns a tuple with the DisableHwReset field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisableHwReset
+
+`func (o *SwitchGeneralConfig) SetDisableHwReset(v bool)`
+
+SetDisableHwReset sets DisableHwReset field to given value.
+
+### HasDisableHwReset
+
+`func (o *SwitchGeneralConfig) HasDisableHwReset() bool`
+
+HasDisableHwReset returns a boolean if a field has been set.
 
 ### GetJumbo
 

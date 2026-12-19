@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountPassword** | Pointer to **bool** | Account password of the VPN, only for server OpenVPN. | [optional] 
-**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) |  | [optional] 
+**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) | Advanced setting list of the VPN, only for IPSec type. | [optional] 
 **AuthMode** | Pointer to **int32** | Authentication mode should be a value as follows: 0: Local; 1: LDAP. | [optional] 
 **ClientVpnType** | **int32** | Client Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN. | 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN. | [optional] 
 **Encryption** | Pointer to **int32** | Encryption should be a value as follows: 0: Encrypted; 1: Unencrypted. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
-**IpPool** | [**IPSubnetsVO**](IPSubnetsVO.md) |  | 
+**IpPool** | [**IPSubnetsVO**](IPSubnetsVO.md) | IP pool of the VPN. | 
 **IpPoolEnd** | Pointer to **string** | The end IP of the IP pool. | [optional] 
 **IpPoolStart** | Pointer to **string** | The start IP of the IP pool. | [optional] 
 **IpPoolType** | Pointer to **int32** | IP pool type should be a value as follows: 0: Ip Address/Mask; 1: Ip Address Range. | [optional] 

@@ -27,7 +27,7 @@ type IpsThreatOpenApiVO struct {
 	Category *int32 `json:"category,omitempty"`
 	// Classification.
 	Classification *string `json:"classification,omitempty"`
-	// Creat Time.
+	// Creat Time. Unit: second.
 	CreatTime *int64 `json:"creatTime,omitempty"`
 	// Data Usage.
 	DataUsage *int64 `json:"dataUsage,omitempty"`

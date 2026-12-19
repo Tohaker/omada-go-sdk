@@ -17,13 +17,15 @@ import (
 // checks if the OswUpInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswUpInfo{}
 
-// OswUpInfo Upper Info of Switch
+// OswUpInfo struct for OswUpInfo
 type OswUpInfo struct {
 	// Duplex
 	Duplex *int32 `json:"duplex,omitempty"`
 	// LinkSpeed
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Upper Port of Switch
 	Port *WiredPortDTO `json:"port,omitempty"`
+	// UpLink Device's Port
 	UpLinkPort *WiredPortDTO `json:"upLinkPort,omitempty"`
 }
 

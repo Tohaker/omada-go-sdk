@@ -19,9 +19,13 @@ var _ MappedNullable = &DnsProxySettingQueryOpenApiVO{}
 
 // DnsProxySettingQueryOpenApiVO struct for DnsProxySettingQueryOpenApiVO
 type DnsProxySettingQueryOpenApiVO struct {
+	// DNS Override setting. Returned when [type] is 3.
 	DnsOverrideSetting *DnsOverrideSettingOpenApiVO `json:"dnsOverrideSetting,omitempty"`
+	// DNS proxy DNSSEC setting. Returned when [type] is 0.
 	DnsSecSetting *DnsSecSettingOpenApiVO `json:"dnsSecSetting,omitempty"`
+	// DNS proxy DoH setting. Returned when [type] is 1.
 	DohSetting *DohSettingOpenApiVO `json:"dohSetting,omitempty"`
+	// DNS proxy DoT setting. Returned when [type] is 2.
 	DotSetting *DotSettingOpenApiVO `json:"dotSetting,omitempty"`
 	// DNS proxy setting enable status.
 	Enable *bool `json:"enable,omitempty"`
@@ -29,7 +33,7 @@ type DnsProxySettingQueryOpenApiVO struct {
 	ExistDnsOverride *bool `json:"existDnsOverride,omitempty"`
 	// Whether DNS Override setting is supported in DNS Proxy.
 	SupportDnsOverride *bool `json:"supportDnsOverride,omitempty"`
-	// DNS proxy setting type. Type should be a value as follows: 0: DNSSEC, 1: DoH, 2: DoT, 3: DNS Override
+	// DNS proxy setting type. type should be a value as follows: 0: DNSSEC; 1: DoH; 2: DoT; 3: DNS Override.
 	Type *int32 `json:"type,omitempty"`
 }
 

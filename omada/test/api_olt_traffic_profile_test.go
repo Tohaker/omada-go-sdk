@@ -38,6 +38,38 @@ func Test_omada_OLTTrafficProfileAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTTrafficProfileAPIService BatchDeleteTrafficProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTTrafficProfileAPI.BatchDeleteTrafficProfiles(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTTrafficProfileAPIService CreateTrafficProfile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTTrafficProfileAPI.CreateTrafficProfile(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTTrafficProfileAPIService DeleteTrafficProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -95,6 +127,22 @@ func Test_omada_OLTTrafficProfileAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTTrafficProfileAPI.GetTrafficProfilePage(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTTrafficProfileAPIService GetTrafficProfileRange", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTTrafficProfileAPI.GetTrafficProfileRange(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

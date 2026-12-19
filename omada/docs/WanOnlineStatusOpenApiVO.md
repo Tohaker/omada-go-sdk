@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **OnlineDetection** | Pointer to **int32** | Port Online Detection | [optional] 
+**PortName** | Pointer to **string** | Port name | [optional] 
 **PortUuid** | Pointer to **string** | The port UUID of WAN | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetOnlineDetection sets OnlineDetection field to given value.
 `func (o *WanOnlineStatusOpenApiVO) HasOnlineDetection() bool`
 
 HasOnlineDetection returns a boolean if a field has been set.
+
+### GetPortName
+
+`func (o *WanOnlineStatusOpenApiVO) GetPortName() string`
+
+GetPortName returns the PortName field if non-nil, zero value otherwise.
+
+### GetPortNameOk
+
+`func (o *WanOnlineStatusOpenApiVO) GetPortNameOk() (*string, bool)`
+
+GetPortNameOk returns a tuple with the PortName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortName
+
+`func (o *WanOnlineStatusOpenApiVO) SetPortName(v string)`
+
+SetPortName sets PortName field to given value.
+
+### HasPortName
+
+`func (o *WanOnlineStatusOpenApiVO) HasPortName() bool`
+
+HasPortName returns a boolean if a field has been set.
 
 ### GetPortUuid
 

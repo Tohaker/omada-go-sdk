@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IgmpEnable** | Pointer to **bool** |  | [optional] 
-**IgmpVersion** | Pointer to **string** |  | [optional] 
+**IgmpEnable** | Pointer to **bool** | IGMP enabled status. | [optional] 
+**IgmpVersion** | Pointer to **string** | IGMP version, allowed values: 2, 3. | [optional] 
 
 ## Methods
 

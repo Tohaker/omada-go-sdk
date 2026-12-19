@@ -19,11 +19,13 @@ var _ MappedNullable = &AlertLogGridVOAlertLogOpenApiVO{}
 
 // AlertLogGridVOAlertLogOpenApiVO struct for AlertLogGridVOAlertLogOpenApiVO
 type AlertLogGridVOAlertLogOpenApiVO struct {
+	// Alert log statistic.
 	AlertLogStat *AlertLogStatOpenApiVO `json:"alertLogStat,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []AlertLogOpenApiVO `json:"data,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

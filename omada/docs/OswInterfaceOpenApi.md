@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **InterfaceId** | Pointer to **int32** | Interface ID. | [optional] 
 **InterfaceType** | **int32** | Interface type. 0: Loopback; 1: VLAN. | 
-**LoopbackInterface** | Pointer to [**OswLoopbackInterfaceVO**](OswLoopbackInterfaceVO.md) |  | [optional] 
+**LoopbackInterface** | Pointer to [**OswLoopbackInterfaceVO**](OswLoopbackInterfaceVO.md) | Loopback Interface. | [optional] 
 **Name** | Pointer to **string** | Interface name. | [optional] 
 **Status** | Pointer to **int32** | Interface status. 0: disable, 1: enable. | [optional] 
-**VlanInterface** | Pointer to [**OswNetworkVO**](OswNetworkVO.md) |  | [optional] 
+**VlanInterface** | Pointer to [**OswNetworkVO**](OswNetworkVO.md) | VLAN Interface. | [optional] 
 
 ## Methods
 

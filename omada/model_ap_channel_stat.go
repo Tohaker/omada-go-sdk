@@ -17,7 +17,7 @@ import (
 // checks if the ApChannelStat type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApChannelStat{}
 
-// ApChannelStat 6g channel stat
+// ApChannelStat struct for ApChannelStat
 type ApChannelStat struct {
 	// AP number of the channel
 	ApNum *int32 `json:"apNum,omitempty"`

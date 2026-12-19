@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **LoidPassword** | Pointer to **string** | Loid password set by automatic discovery of the ONT,loidPassword should contain ASCII characters from \\x21 to \\x7e | [optional] 
 **MacAddress** | Pointer to **string** | Mac address of ONU | [optional] 
 **Password** | Pointer to **string** | Authentication password set by automatic discovery of the ONT, password should contain ASCII characters from \\x21 to \\x7e and 1 to 20 hexadecimal digits | [optional] 
-**PasswordType** | Pointer to **string** | Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX | [optional] 
+**PasswordType** | Pointer to **string** | Password type should be a value as follows: ASCII; HEX. | [optional] 
 **PortId** | Pointer to **string** | Automatic discovery of the PON port ID corresponding to the ONT | [optional] 
 **SerialNumber** | Pointer to **string** | SerialNumber of ONU, serialNumber should contain 12, 13, or 16 characters, in the format XXXXXXXXXXXX,XXXX-XXXXXXXX,XXXXXXXXXXXXXXXX | [optional] 
 **SoftwareVersion** | Pointer to **string** | Software version of the automatically discovered ONT | [optional] 

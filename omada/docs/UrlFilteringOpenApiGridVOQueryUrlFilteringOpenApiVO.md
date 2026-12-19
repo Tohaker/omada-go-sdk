@@ -6,11 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]QueryUrlFilteringOpenApiVO**](QueryUrlFilteringOpenApiVO.md) |  | [optional] 
-**SupportCategory** | Pointer to **bool** | Whether category is supported of the URL filtering. | [optional] 
-**SupportKeyword** | Pointer to **bool** | Whether keyword is supported of the URL filtering. | [optional] 
-**SupportTimeSchedule** | Pointer to **bool** | Whether time schedule is supported of the URL filtering. | [optional] 
+**Data** | Pointer to [**[]QueryUrlFilteringOpenApiVO**](QueryUrlFilteringOpenApiVO.md) | Items on the current page. | [optional] 
+**SupportCategory** | Pointer to **bool** | Whether category is supported of the Content filtering. | [optional] 
+**SupportKeyword** | Pointer to **bool** | Whether keyword is supported of the Content filtering. | [optional] 
+**SupportMultiMethods** | Pointer to **bool** | Whether multi methods(categories/whiteList/blackList) is supported of the Content filtering. | [optional] 
+**SupportMultiSources** | Pointer to **bool** | Whether multi sources is supported of the Content filtering. | [optional] 
+**SupportTimeSchedule** | Pointer to **bool** | Whether time schedule is supported of the Content filtering. | [optional] 
+**SupportWireless** | Pointer to **bool** | Whether SSID is supported of the Content filtering. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
+**UpdateTime** | Pointer to **int64** | The updateTime of current device.(updateTime in seconds) | [optional] 
 
 ## Methods
 
@@ -156,6 +160,56 @@ SetSupportKeyword sets SupportKeyword field to given value.
 
 HasSupportKeyword returns a boolean if a field has been set.
 
+### GetSupportMultiMethods
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiMethods() bool`
+
+GetSupportMultiMethods returns the SupportMultiMethods field if non-nil, zero value otherwise.
+
+### GetSupportMultiMethodsOk
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiMethodsOk() (*bool, bool)`
+
+GetSupportMultiMethodsOk returns a tuple with the SupportMultiMethods field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportMultiMethods
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportMultiMethods(v bool)`
+
+SetSupportMultiMethods sets SupportMultiMethods field to given value.
+
+### HasSupportMultiMethods
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportMultiMethods() bool`
+
+HasSupportMultiMethods returns a boolean if a field has been set.
+
+### GetSupportMultiSources
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiSources() bool`
+
+GetSupportMultiSources returns the SupportMultiSources field if non-nil, zero value otherwise.
+
+### GetSupportMultiSourcesOk
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiSourcesOk() (*bool, bool)`
+
+GetSupportMultiSourcesOk returns a tuple with the SupportMultiSources field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportMultiSources
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportMultiSources(v bool)`
+
+SetSupportMultiSources sets SupportMultiSources field to given value.
+
+### HasSupportMultiSources
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportMultiSources() bool`
+
+HasSupportMultiSources returns a boolean if a field has been set.
+
 ### GetSupportTimeSchedule
 
 `func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportTimeSchedule() bool`
@@ -181,6 +235,31 @@ SetSupportTimeSchedule sets SupportTimeSchedule field to given value.
 
 HasSupportTimeSchedule returns a boolean if a field has been set.
 
+### GetSupportWireless
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportWireless() bool`
+
+GetSupportWireless returns the SupportWireless field if non-nil, zero value otherwise.
+
+### GetSupportWirelessOk
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportWirelessOk() (*bool, bool)`
+
+GetSupportWirelessOk returns a tuple with the SupportWireless field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportWireless
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportWireless(v bool)`
+
+SetSupportWireless sets SupportWireless field to given value.
+
+### HasSupportWireless
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportWireless() bool`
+
+HasSupportWireless returns a boolean if a field has been set.
+
 ### GetTotalRows
 
 `func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetTotalRows() int64`
@@ -205,6 +284,31 @@ SetTotalRows sets TotalRows field to given value.
 `func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasTotalRows() bool`
 
 HasTotalRows returns a boolean if a field has been set.
+
+### GetUpdateTime
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetUpdateTime() int64`
+
+GetUpdateTime returns the UpdateTime field if non-nil, zero value otherwise.
+
+### GetUpdateTimeOk
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetUpdateTimeOk() (*int64, bool)`
+
+GetUpdateTimeOk returns a tuple with the UpdateTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpdateTime
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetUpdateTime(v int64)`
+
+SetUpdateTime sets UpdateTime field to given value.
+
+### HasUpdateTime
+
+`func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasUpdateTime() bool`
+
+HasUpdateTime returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

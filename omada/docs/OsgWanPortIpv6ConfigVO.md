@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Addr** | Pointer to **string** |  | [optional] 
+**Addr** | Pointer to **string** | The IPv6 address of the WAN port. | [optional] 
 **Enable** | Pointer to **int32** | IPv6 enable should be a value as follows: 0: disconnected; 1: connected | [optional] 
-**Gateway** | Pointer to **string** |  | [optional] 
+**Gateway** | Pointer to **string** | The IPv6 gateway of the WAN port. | [optional] 
 **InternetState** | Pointer to **int32** | It should be a value as follows: 0: disconnected; 1: connected | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**PriDns** | Pointer to **string** |  | [optional] 
-**Proto** | Pointer to **string** |  | [optional] 
-**SndDns** | Pointer to **string** |  | [optional] 
+**Mac** | Pointer to **string** | The MAC address of the WAN port. | [optional] 
+**PriDns** | Pointer to **string** | The primary DNS server of the WAN port. Only valid when the DNS mode is static. | [optional] 
+**Proto** | Pointer to **string** | The IPv6 connection type of the WAN port. It should be a value as follows: static; dynamic; pppoe; 6to4Tunnel; bridge | [optional] 
+**SndDns** | Pointer to **string** | The secondary DNS server of the WAN port. Only valid when the DNS mode is static. | [optional] 
 
 ## Methods
 

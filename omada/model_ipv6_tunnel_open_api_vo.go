@@ -19,12 +19,14 @@ import (
 // checks if the Ipv6TunnelOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv6TunnelOpenApiVO{}
 
-// Ipv6TunnelOpenApiVO It is required when protoType is 6to4Tunnel
+// Ipv6TunnelOpenApiVO struct for Ipv6TunnelOpenApiVO
 type Ipv6TunnelOpenApiVO struct {
 	// DNS Address Type should be a value as follows: 0: Get from ISP Dynamically; 1: Static.
 	DnsType int32 `json:"dnsType"`
-	// It takes effect when [dnsType] is 1.
+	// It is required when [dnsType] is 1.
 	PrimaryDns *string `json:"primaryDns,omitempty"`
+	// It takes effect when [dnsType] is 1.
+	SecondaryDns *string `json:"secondaryDns,omitempty"`
 }
 
 type _Ipv6TunnelOpenApiVO Ipv6TunnelOpenApiVO
@@ -103,6 +105,38 @@ func (o *Ipv6TunnelOpenApiVO) SetPrimaryDns(v string) {
 	o.PrimaryDns = &v
 }
 
+// GetSecondaryDns returns the SecondaryDns field value if set, zero value otherwise.
+func (o *Ipv6TunnelOpenApiVO) GetSecondaryDns() string {
+	if o == nil || IsNil(o.SecondaryDns) {
+		var ret string
+		return ret
+	}
+	return *o.SecondaryDns
+}
+
+// GetSecondaryDnsOk returns a tuple with the SecondaryDns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Ipv6TunnelOpenApiVO) GetSecondaryDnsOk() (*string, bool) {
+	if o == nil || IsNil(o.SecondaryDns) {
+		return nil, false
+	}
+	return o.SecondaryDns, true
+}
+
+// HasSecondaryDns returns a boolean if a field has been set.
+func (o *Ipv6TunnelOpenApiVO) HasSecondaryDns() bool {
+	if o != nil && !IsNil(o.SecondaryDns) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecondaryDns gets a reference to the given string and assigns it to the SecondaryDns field.
+func (o *Ipv6TunnelOpenApiVO) SetSecondaryDns(v string) {
+	o.SecondaryDns = &v
+}
+
 func (o Ipv6TunnelOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -116,6 +150,9 @@ func (o Ipv6TunnelOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["dnsType"] = o.DnsType
 	if !IsNil(o.PrimaryDns) {
 		toSerialize["primaryDns"] = o.PrimaryDns
+	}
+	if !IsNil(o.SecondaryDns) {
+		toSerialize["secondaryDns"] = o.SecondaryDns
 	}
 	return toSerialize, nil
 }

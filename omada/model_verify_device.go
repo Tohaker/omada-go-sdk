@@ -19,6 +19,7 @@ var _ MappedNullable = &VerifyDevice{}
 
 // VerifyDevice struct for VerifyDevice
 type VerifyDevice struct {
+	// The device to be verified whether it can be monitored
 	MonitorDevice *MonitorDevice `json:"monitorDevice,omitempty"`
 }
 

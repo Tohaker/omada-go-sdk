@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Exceeded** | Pointer to **bool** | whether the number of WLAN groups exceeds the limit | [optional] 
-**WlanGroupNum** | Pointer to **int64** | the number of wlan groups | [optional] 
+**Exceeded** | Pointer to **bool** | Whether the number of WLAN groups exceeds the limit. true: exceeded; false: not exceeded. | [optional] 
+**WlanGroupNum** | Pointer to **int64** | The number of WLAN groups | [optional] 
 
 ## Methods
 

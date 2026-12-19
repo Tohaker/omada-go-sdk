@@ -19,8 +19,10 @@ var _ MappedNullable = &WanScoreVO{}
 
 // WanScoreVO struct for WanScoreVO
 type WanScoreVO struct {
-	// WAN health score
+	// WAN health score (0-10)
 	Score *int32 `json:"score,omitempty"`
+	// WAN health score (0-100)
+	Score100 *int32 `json:"score100,omitempty"`
 	// timestamp
 	Time *int64 `json:"time,omitempty"`
 }
@@ -74,6 +76,38 @@ func (o *WanScoreVO) SetScore(v int32) {
 	o.Score = &v
 }
 
+// GetScore100 returns the Score100 field value if set, zero value otherwise.
+func (o *WanScoreVO) GetScore100() int32 {
+	if o == nil || IsNil(o.Score100) {
+		var ret int32
+		return ret
+	}
+	return *o.Score100
+}
+
+// GetScore100Ok returns a tuple with the Score100 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WanScoreVO) GetScore100Ok() (*int32, bool) {
+	if o == nil || IsNil(o.Score100) {
+		return nil, false
+	}
+	return o.Score100, true
+}
+
+// HasScore100 returns a boolean if a field has been set.
+func (o *WanScoreVO) HasScore100() bool {
+	if o != nil && !IsNil(o.Score100) {
+		return true
+	}
+
+	return false
+}
+
+// SetScore100 gets a reference to the given int32 and assigns it to the Score100 field.
+func (o *WanScoreVO) SetScore100(v int32) {
+	o.Score100 = &v
+}
+
 // GetTime returns the Time field value if set, zero value otherwise.
 func (o *WanScoreVO) GetTime() int64 {
 	if o == nil || IsNil(o.Time) {
@@ -118,6 +152,9 @@ func (o WanScoreVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Score) {
 		toSerialize["score"] = o.Score
+	}
+	if !IsNil(o.Score100) {
+		toSerialize["score100"] = o.Score100
 	}
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time

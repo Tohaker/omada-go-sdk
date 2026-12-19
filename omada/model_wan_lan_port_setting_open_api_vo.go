@@ -23,7 +23,7 @@ type WanLanPortSettingOpenApiVO struct {
 	Closable *bool `json:"closable,omitempty"`
 	// names of lan networks
 	LanNetworkNames []string `json:"lanNetworkNames,omitempty"`
-	// 0: WAN, 1: LAN
+	// Mode should be a value as follows: 0: WAN; 1: LAN.
 	Mode *int32 `json:"mode,omitempty"`
 	// port name
 	PortName *string `json:"portName,omitempty"`
@@ -39,7 +39,7 @@ type WanLanPortSettingOpenApiVO struct {
 	SupportQosTagEnable *bool `json:"supportQosTagEnable,omitempty"`
 	// support vpn or not, true: support
 	SupportVpn *bool `json:"supportVpn,omitempty"`
-	// 0: WAN, 1: WAN/LAN, 2: LAN
+	// Type should be a value as follows: 0: WAN; 1: WAN/LAN; 2: LAN.
 	Type *int32 `json:"type,omitempty"`
 	// component version of gateway wan ipv6
 	WanIpv6Component *int32 `json:"wanIpv6Component,omitempty"`

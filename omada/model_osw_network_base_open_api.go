@@ -19,7 +19,7 @@ import (
 // checks if the OswNetworkBaseOpenApi type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswNetworkBaseOpenApi{}
 
-// OswNetworkBaseOpenApi Batch config networks status.
+// OswNetworkBaseOpenApi struct for OswNetworkBaseOpenApi
 type OswNetworkBaseOpenApi struct {
 	// Network ID
 	Id string `json:"id"`

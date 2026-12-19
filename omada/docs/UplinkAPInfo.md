@@ -6,17 +6,21 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Channel** | Pointer to **int32** | Connected actual channel. | [optional] 
 **LagId** | Pointer to **int32** | Lag Id | [optional] 
-**MultiLink** | Pointer to [**[]APMultiLinkInfo**](APMultiLinkInfo.md) | Multi link info (MLO) | [optional] 
+**MultiLinkInfos** | Pointer to [**[]APMultiLinkInfo**](APMultiLinkInfo.md) | Multi link info (MLO) | [optional] 
 **Name** | Pointer to **string** | Client connected port name. | [optional] 
 **Port** | Pointer to **int32** | Client connected port. | [optional] 
 **Radio** | Pointer to **int32** | Radio ID, 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz. | [optional] 
 **Rssi** | Pointer to **int32** | Signal strength, unit: dBm. | [optional] 
+**RxPacket** | Pointer to **int64** | Total number of upstream packets. | [optional] 
 **RxRate** | Pointer to **int64** | Uplink negotiation rate (Kbit/s) | [optional] 
 **Ssid** | Pointer to **string** | Connected SSID name. | [optional] 
 **Support5g2** | Pointer to **bool** | Whether the AP support 5G2 radio. | [optional] 
 **TrafficDown** | Pointer to **int64** | Downstream traffic (Byte). | [optional] 
 **TrafficUp** | Pointer to **int64** | Upstream traffic (Byte). | [optional] 
+**TxFailPkts** | Pointer to **int64** | Number of downstream failed (dropped) packets. | [optional] 
+**TxPacket** | Pointer to **int64** | Total number of downstream packets (successfully sent). | [optional] 
 **TxRate** | Pointer to **int64** | Downlink negotiation rate (Kbit/s) | [optional] 
+**TxRetryPkts** | Pointer to **int64** | Number of downstream retry packets. | [optional] 
 
 ## Methods
 
@@ -87,30 +91,30 @@ SetLagId sets LagId field to given value.
 
 HasLagId returns a boolean if a field has been set.
 
-### GetMultiLink
+### GetMultiLinkInfos
 
-`func (o *UplinkAPInfo) GetMultiLink() []APMultiLinkInfo`
+`func (o *UplinkAPInfo) GetMultiLinkInfos() []APMultiLinkInfo`
 
-GetMultiLink returns the MultiLink field if non-nil, zero value otherwise.
+GetMultiLinkInfos returns the MultiLinkInfos field if non-nil, zero value otherwise.
 
-### GetMultiLinkOk
+### GetMultiLinkInfosOk
 
-`func (o *UplinkAPInfo) GetMultiLinkOk() (*[]APMultiLinkInfo, bool)`
+`func (o *UplinkAPInfo) GetMultiLinkInfosOk() (*[]APMultiLinkInfo, bool)`
 
-GetMultiLinkOk returns a tuple with the MultiLink field if it's non-nil, zero value otherwise
+GetMultiLinkInfosOk returns a tuple with the MultiLinkInfos field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMultiLink
+### SetMultiLinkInfos
 
-`func (o *UplinkAPInfo) SetMultiLink(v []APMultiLinkInfo)`
+`func (o *UplinkAPInfo) SetMultiLinkInfos(v []APMultiLinkInfo)`
 
-SetMultiLink sets MultiLink field to given value.
+SetMultiLinkInfos sets MultiLinkInfos field to given value.
 
-### HasMultiLink
+### HasMultiLinkInfos
 
-`func (o *UplinkAPInfo) HasMultiLink() bool`
+`func (o *UplinkAPInfo) HasMultiLinkInfos() bool`
 
-HasMultiLink returns a boolean if a field has been set.
+HasMultiLinkInfos returns a boolean if a field has been set.
 
 ### GetName
 
@@ -211,6 +215,31 @@ SetRssi sets Rssi field to given value.
 `func (o *UplinkAPInfo) HasRssi() bool`
 
 HasRssi returns a boolean if a field has been set.
+
+### GetRxPacket
+
+`func (o *UplinkAPInfo) GetRxPacket() int64`
+
+GetRxPacket returns the RxPacket field if non-nil, zero value otherwise.
+
+### GetRxPacketOk
+
+`func (o *UplinkAPInfo) GetRxPacketOk() (*int64, bool)`
+
+GetRxPacketOk returns a tuple with the RxPacket field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRxPacket
+
+`func (o *UplinkAPInfo) SetRxPacket(v int64)`
+
+SetRxPacket sets RxPacket field to given value.
+
+### HasRxPacket
+
+`func (o *UplinkAPInfo) HasRxPacket() bool`
+
+HasRxPacket returns a boolean if a field has been set.
 
 ### GetRxRate
 
@@ -337,6 +366,56 @@ SetTrafficUp sets TrafficUp field to given value.
 
 HasTrafficUp returns a boolean if a field has been set.
 
+### GetTxFailPkts
+
+`func (o *UplinkAPInfo) GetTxFailPkts() int64`
+
+GetTxFailPkts returns the TxFailPkts field if non-nil, zero value otherwise.
+
+### GetTxFailPktsOk
+
+`func (o *UplinkAPInfo) GetTxFailPktsOk() (*int64, bool)`
+
+GetTxFailPktsOk returns a tuple with the TxFailPkts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxFailPkts
+
+`func (o *UplinkAPInfo) SetTxFailPkts(v int64)`
+
+SetTxFailPkts sets TxFailPkts field to given value.
+
+### HasTxFailPkts
+
+`func (o *UplinkAPInfo) HasTxFailPkts() bool`
+
+HasTxFailPkts returns a boolean if a field has been set.
+
+### GetTxPacket
+
+`func (o *UplinkAPInfo) GetTxPacket() int64`
+
+GetTxPacket returns the TxPacket field if non-nil, zero value otherwise.
+
+### GetTxPacketOk
+
+`func (o *UplinkAPInfo) GetTxPacketOk() (*int64, bool)`
+
+GetTxPacketOk returns a tuple with the TxPacket field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxPacket
+
+`func (o *UplinkAPInfo) SetTxPacket(v int64)`
+
+SetTxPacket sets TxPacket field to given value.
+
+### HasTxPacket
+
+`func (o *UplinkAPInfo) HasTxPacket() bool`
+
+HasTxPacket returns a boolean if a field has been set.
+
 ### GetTxRate
 
 `func (o *UplinkAPInfo) GetTxRate() int64`
@@ -361,6 +440,31 @@ SetTxRate sets TxRate field to given value.
 `func (o *UplinkAPInfo) HasTxRate() bool`
 
 HasTxRate returns a boolean if a field has been set.
+
+### GetTxRetryPkts
+
+`func (o *UplinkAPInfo) GetTxRetryPkts() int64`
+
+GetTxRetryPkts returns the TxRetryPkts field if non-nil, zero value otherwise.
+
+### GetTxRetryPktsOk
+
+`func (o *UplinkAPInfo) GetTxRetryPktsOk() (*int64, bool)`
+
+GetTxRetryPktsOk returns a tuple with the TxRetryPkts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxRetryPkts
+
+`func (o *UplinkAPInfo) SetTxRetryPkts(v int64)`
+
+SetTxRetryPkts sets TxRetryPkts field to given value.
+
+### HasTxRetryPkts
+
+`func (o *UplinkAPInfo) HasTxRetryPkts() bool`
+
+HasTxRetryPkts returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

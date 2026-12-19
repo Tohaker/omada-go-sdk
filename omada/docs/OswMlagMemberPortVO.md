@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LagId** | Pointer to **int32** |  | [optional] 
-**MacLagNames** | Pointer to **map[string]string** |  | [optional] 
-**MacPorts** | Pointer to **map[string][]int32** |  | [optional] 
-**MlagEnable** | Pointer to **bool** |  | [optional] 
+**Id** | Pointer to **int32** | LAG ID of the member port | [optional] 
+**LagId** | Pointer to **int32** | LAG ID of the member port. This field will be removed in a future release; use id instead. | [optional] 
+**MacLagNames** | Pointer to **map[string]string** | LAG name per device. The map key is the device MAC address; the map value is the LAG name. | [optional] 
+**MacPorts** | Pointer to **map[string][]int32** | Member ports per device. The map key is the device MAC address; the map value is the list of member port numbers. | [optional] 
+**MlagEnable** | Pointer to **bool** | Whether M-LAG is enabled on the LAG. | [optional] 
 
 ## Methods
 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewOswMlagMemberPortVOWithDefaults instantiates a new OswMlagMemberPortVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *OswMlagMemberPortVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswMlagMemberPortVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswMlagMemberPortVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswMlagMemberPortVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLagId
 

@@ -7,12 +7,13 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description of radius user, should contain 1 to 256 characters | [optional] 
 **DownLimit** | Pointer to **int64** | Build-in RADIUS profile user downlink traffic limit, unit: MB | [optional] 
 **DownRateLimit** | Pointer to **int64** | Build-in RADIUS profile user downlink rate limit, unit: Kbps | [optional] 
+**Id** | Pointer to **string** | Build-in RADIUS profile user ID, unified primary ID | [optional] 
 **Password** | Pointer to **string** | Build-in RADIUS profile user password, when parameter [type] is 1, [password] is the MAC address | [optional] 
 **Timeout** | Pointer to **int32** | Session timeout | [optional] 
 **Type** | Pointer to **int32** | Type of Build-in RADIUS profile user, 0: user auth; 1: MAC auth | [optional] 
 **UpLimit** | Pointer to **int64** | Build-in RADIUS profile user uplink traffic limit, unit: MB | [optional] 
 **UpRateLimit** | Pointer to **int64** | Build-in RADIUS profile user uplink rate limit, unit: Kbps | [optional] 
-**UserId** | Pointer to **string** | Build-in RADIUS profile user ID | [optional] 
+**UserId** | Pointer to **string** | Build-in RADIUS profile user ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **Username** | Pointer to **string** | Build-in RADIUS profile user name, when parameter [type] is 1, [username] is the MAC address | [optional] 
 **VlanId** | Pointer to **int32** | VLAN ID, from 1 to 4096 | [optional] 
 
@@ -109,6 +110,31 @@ SetDownRateLimit sets DownRateLimit field to given value.
 `func (o *RadiusUserOpenApiVO) HasDownRateLimit() bool`
 
 HasDownRateLimit returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RadiusUserOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RadiusUserOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RadiusUserOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RadiusUserOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetPassword
 

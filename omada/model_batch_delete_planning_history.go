@@ -22,7 +22,7 @@ type BatchDeletePlanningHistory struct {
 	// End time of the history to be deleted(millisecond timestamp)
 	End *int64 `json:"end,omitempty"`
 	// filtermode should be a value as follows: 1: rfPlanningHistory mode is manual; 2:rfPlanningHistory mode is adaptive
-	FilterMode *int32 `json:"filter_mode,omitempty"`
+	FilterMode *int32 `json:"filterMode,omitempty"`
 	// HistoryId list
 	Ids []string `json:"ids,omitempty"`
 	// Start time of the history to be deleted(millisecond timestamp)
@@ -222,7 +222,7 @@ func (o BatchDeletePlanningHistory) ToMap() (map[string]interface{}, error) {
 		toSerialize["end"] = o.End
 	}
 	if !IsNil(o.FilterMode) {
-		toSerialize["filter_mode"] = o.FilterMode
+		toSerialize["filterMode"] = o.FilterMode
 	}
 	if !IsNil(o.Ids) {
 		toSerialize["ids"] = o.Ids

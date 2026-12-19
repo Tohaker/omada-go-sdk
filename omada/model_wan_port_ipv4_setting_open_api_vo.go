@@ -19,16 +19,25 @@ import (
 // checks if the WanPortIpv4SettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanPortIpv4SettingOpenApiVO{}
 
-// WanPortIpv4SettingOpenApiVO Port IPv4 setting
+// WanPortIpv4SettingOpenApiVO struct for WanPortIpv4SettingOpenApiVO
 type WanPortIpv4SettingOpenApiVO struct {
+	// It is required when [protoType] is 1.
 	Ipv4Dhcp *Ipv4DhcpOpenApiVO `json:"ipv4Dhcp,omitempty"`
+	// It is required when [protoType] is 5.
 	Ipv4Dslite *Ipv4DsLiteOpenApiVO `json:"ipv4Dslite,omitempty"`
+	// It is required when [protoType] is 8.
 	Ipv4Ipoa *Ipv4IpoaOpenApiVO `json:"ipv4Ipoa,omitempty"`
+	// It is required when [protoType] is 3.
 	Ipv4L2tp *Ipv4L2tpOpenApiVO `json:"ipv4L2tp,omitempty"`
+	// It is required when [protoType] is 6.
 	Ipv4Mape *Ipv4MapEOpenApiVO `json:"ipv4Mape,omitempty"`
+	// It is required when [protoType] is 7.
 	Ipv4Pppoa *Ipv4PppoaOpenApiVO `json:"ipv4Pppoa,omitempty"`
+	// It is required when [protoType] is 2.
 	Ipv4Pppoe *Ipv4PppoeOpenApiVO `json:"ipv4Pppoe,omitempty"`
+	// It is required when [protoType] is 4.
 	Ipv4Pptp *Ipv4PptpOpenApiVO `json:"ipv4Pptp,omitempty"`
+	// It is required when [protoType] is 0.
 	Ipv4Static *Ipv4StaticOpenApiVO `json:"ipv4Static,omitempty"`
 	// IPv4 connection type should be one of the following values: 0:static; 1:DHCP; 2:PPPoE; 3:L2TP; 4:PPTP; 5:DS-Lite; 6:MAP-E.
 	ProtoType int32 `json:"protoType"`

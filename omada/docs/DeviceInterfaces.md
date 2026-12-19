@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Interfaces** | Pointer to [**[]InterfaceInfo**](InterfaceInfo.md) |  | [optional] 
-**SupportLayout** | Pointer to **bool** | Whether the device supports reporting port layout information. | [optional] 
+**Interfaces** | Pointer to [**[]InterfaceInfo**](InterfaceInfo.md) | Interface list of the device. | [optional] 
+**SupportLayout** | Pointer to **bool** | true: The device supports reporting port layout information; false: The device does not support reporting port layout information; null: Not applicable (the device is not a switch). | [optional] 
 
 ## Methods
 

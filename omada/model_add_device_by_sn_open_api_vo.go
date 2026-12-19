@@ -17,7 +17,7 @@ import (
 // checks if the AddDeviceBySnOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AddDeviceBySnOpenApiVO{}
 
-// AddDeviceBySnOpenApiVO Add devices list
+// AddDeviceBySnOpenApiVO struct for AddDeviceBySnOpenApiVO
 type AddDeviceBySnOpenApiVO struct {
 	// Device name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`

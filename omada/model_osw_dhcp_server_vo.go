@@ -19,7 +19,7 @@ import (
 // checks if the OswDhcpServerVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDhcpServerVO{}
 
-// OswDhcpServerVO Network DHCP server settings.
+// OswDhcpServerVO struct for OswDhcpServerVO
 type OswDhcpServerVO struct {
 	// Value of dhcp pool mask is from 1 to 31.
 	DhcpPoolMask *int32 `json:"dhcpPoolMask,omitempty"`
@@ -34,7 +34,7 @@ type OswDhcpServerVO struct {
 	// option138 ip, like 192.168.0.1
 	Option138 *string `json:"option138,omitempty"`
 	// Custom DHCP options.
-	Options []CustomDHCPOptions `json:"options,omitempty"`
+	Options []DhcpOptionVO `json:"options,omitempty"`
 	// Primary DNS, like 192.0.0.1
 	PriDns string `json:"priDns"`
 	// The list of DHCP Range
@@ -251,9 +251,9 @@ func (o *OswDhcpServerVO) SetOption138(v string) {
 }
 
 // GetOptions returns the Options field value if set, zero value otherwise.
-func (o *OswDhcpServerVO) GetOptions() []CustomDHCPOptions {
+func (o *OswDhcpServerVO) GetOptions() []DhcpOptionVO {
 	if o == nil || IsNil(o.Options) {
-		var ret []CustomDHCPOptions
+		var ret []DhcpOptionVO
 		return ret
 	}
 	return o.Options
@@ -261,7 +261,7 @@ func (o *OswDhcpServerVO) GetOptions() []CustomDHCPOptions {
 
 // GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswDhcpServerVO) GetOptionsOk() ([]CustomDHCPOptions, bool) {
+func (o *OswDhcpServerVO) GetOptionsOk() ([]DhcpOptionVO, bool) {
 	if o == nil || IsNil(o.Options) {
 		return nil, false
 	}
@@ -277,8 +277,8 @@ func (o *OswDhcpServerVO) HasOptions() bool {
 	return false
 }
 
-// SetOptions gets a reference to the given []CustomDHCPOptions and assigns it to the Options field.
-func (o *OswDhcpServerVO) SetOptions(v []CustomDHCPOptions) {
+// SetOptions gets a reference to the given []DhcpOptionVO and assigns it to the Options field.
+func (o *OswDhcpServerVO) SetOptions(v []DhcpOptionVO) {
 	o.Options = v
 }
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &PonPortModifyDTO{}
 
 // PonPortModifyDTO struct for PonPortModifyDTO
 type PonPortModifyDTO struct {
-	// Set the interval time for port traffic ONU detection, unit: minutes.AutoDetectInternal should be within the range of 1 to 100.Default value:15
+	// Set the interval time for port traffic ONU detection, unit: minutes. Unit: millisecond.AutoDetectInternal should be within the range of 1 to 100.Default value:15
 	AutoDetectInterval int32 `json:"autoDetectInterval"`
 	// Configure the DBA calculation cycle mode. DbaCalculateMode should be a value as follows: MIN_DELAY:In minimum delay mode, the DBA calculation cycle is related to the number of T-CONTs. The more T-CONTs there are, the longer the calculation cycle. Under the premise that the bandwidth can complete the calculation, it is advisable to use as few calculation cycles as possible. When dealing with TDM services, the minimum delay mode must be selected; MAX_BW:In maximum bandwidth utilization mode, the DBA calculation cycle is allocated over multiple frames, with each frame lasting 125 µs. This method is suitable when the service does not have high delay requirements.
 	DbaCalculateMode *string `json:"dbaCalculateMode,omitempty"`
@@ -29,9 +29,9 @@ type PonPortModifyDTO struct {
 	DownstreamFEC *string `json:"downstreamFEC,omitempty"`
 	// Configure the downstream encryption ONT key update time. KeyExchangePeriod should be within the range of 0 to 60 minutes, where 0 means key update is disabled.
 	KeyExchangePeriod int32 `json:"keyExchangePeriod"`
-	// Whether to enable port rogue ONU automatic detection function.LongLaserOnuAutoDetect should be a value as follows:DISABLE,ENABLE.Default value:DISABLE
+	// Long laser ONU auto detect should be a value as follows: DISABLE; ENABLE. Default value: DISABLE.
 	LongLaserOnuAutoDetect *string `json:"longLaserOnuAutoDetect,omitempty"`
-	// Whether to enable port rogue ONU automatic isolation function.LongLaserOnuAutoIsolate should be a value as follows:DISABLE,ENABLE.Default value:DISABLE
+	// Long laser ONU auto isolate should be a value as follows: DISABLE; ENABLE. Default value: DISABLE.
 	LongLaserOnuAutoIsolate *string `json:"longLaserOnuAutoIsolate,omitempty"`
 	// The maximum logical distance of the ONT.MaxDistance should be within the range of 1 to 60 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km.
 	MaxDistance int32 `json:"maxDistance"`

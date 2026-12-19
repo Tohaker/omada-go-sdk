@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the DhcpSnoopImbpVO type satisfies the MappedNullable interface at compile time
@@ -19,20 +21,23 @@ var _ MappedNullable = &DhcpSnoopImbpVO{}
 
 // DhcpSnoopImbpVO struct for DhcpSnoopImbpVO
 type DhcpSnoopImbpVO struct {
-	// The mac of the general device.
+	// The mac of the general device. This parameter is required when the device is a standalone unit.
 	Mac *string `json:"mac,omitempty"`
 	// The ports selected.
-	Ports []PortVO `json:"ports,omitempty"`
-	// The stack of the stack device.
+	Ports []PortVO `json:"ports"`
+	// The stack of the stack device. This parameter is required when the device is in a stack group.
 	StackId *string `json:"stackId,omitempty"`
 }
+
+type _DhcpSnoopImbpVO DhcpSnoopImbpVO
 
 // NewDhcpSnoopImbpVO instantiates a new DhcpSnoopImbpVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDhcpSnoopImbpVO() *DhcpSnoopImbpVO {
+func NewDhcpSnoopImbpVO(ports []PortVO) *DhcpSnoopImbpVO {
 	this := DhcpSnoopImbpVO{}
+	this.Ports = ports
 	return &this
 }
 
@@ -76,34 +81,26 @@ func (o *DhcpSnoopImbpVO) SetMac(v string) {
 	o.Mac = &v
 }
 
-// GetPorts returns the Ports field value if set, zero value otherwise.
+// GetPorts returns the Ports field value
 func (o *DhcpSnoopImbpVO) GetPorts() []PortVO {
-	if o == nil || IsNil(o.Ports) {
+	if o == nil {
 		var ret []PortVO
 		return ret
 	}
+
 	return o.Ports
 }
 
-// GetPortsOk returns a tuple with the Ports field value if set, nil otherwise
+// GetPortsOk returns a tuple with the Ports field value
 // and a boolean to check if the value has been set.
 func (o *DhcpSnoopImbpVO) GetPortsOk() ([]PortVO, bool) {
-	if o == nil || IsNil(o.Ports) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Ports, true
 }
 
-// HasPorts returns a boolean if a field has been set.
-func (o *DhcpSnoopImbpVO) HasPorts() bool {
-	if o != nil && !IsNil(o.Ports) {
-		return true
-	}
-
-	return false
-}
-
-// SetPorts gets a reference to the given []PortVO and assigns it to the Ports field.
+// SetPorts sets field value
 func (o *DhcpSnoopImbpVO) SetPorts(v []PortVO) {
 	o.Ports = v
 }
@@ -153,13 +150,48 @@ func (o DhcpSnoopImbpVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}
-	if !IsNil(o.Ports) {
-		toSerialize["ports"] = o.Ports
-	}
+	toSerialize["ports"] = o.Ports
 	if !IsNil(o.StackId) {
 		toSerialize["stackId"] = o.StackId
 	}
 	return toSerialize, nil
+}
+
+func (o *DhcpSnoopImbpVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"ports",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varDhcpSnoopImbpVO := _DhcpSnoopImbpVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varDhcpSnoopImbpVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DhcpSnoopImbpVO(varDhcpSnoopImbpVO)
+
+	return err
 }
 
 type NullableDhcpSnoopImbpVO struct {

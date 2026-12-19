@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConcurrentNumber** | **int32** | Concurrent number of the SSL VPN user. It should be within the range of 1–100. | 
+**ConcurrentNumber** | **int32** | Concurrent number of the SSL VPN user. It should be within the range of 1–100. Required. | 
 **GroupId** | Pointer to **string** | Group ID of the SSL VPN user. User group can be created using &#39;Create SSL VPN user group&#39; interface, and User Group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | [optional] 
-**Password** | **string** | Password of the SSL VPN user should contain 1 to 64 characters. | 
-**Status** | **bool** | Status of the SSL VPN user | 
-**Validity** | **string** | Validity of the SSL VPN user. The format is Month/Day/Year, for example 08/20/2022 | 
+**Password** | **string** | Password of the SSL VPN user should contain 1 to 64 characters. Required. | 
+**Status** | **bool** | Status of the SSL VPN user. true: enabled; false: disabled. Required. | 
+**Validity** | **string** | Validity of the SSL VPN user. The format is Month/Day/Year, for example 08/20/2022. Required. | 
 
 ## Methods
 

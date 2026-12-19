@@ -17,7 +17,7 @@ import (
 // checks if the OsgPortInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgPortInfoOpenApiVO{}
 
-// OsgPortInfoOpenApiVO Gateway port info.
+// OsgPortInfoOpenApiVO struct for OsgPortInfoOpenApiVO
 type OsgPortInfoOpenApiVO struct {
 	// preconfigured gateway model
 	PreOsgModel *int32 `json:"preOsgModel,omitempty"`
@@ -27,6 +27,7 @@ type OsgPortInfoOpenApiVO struct {
 	RealOsgModel *string `json:"realOsgModel,omitempty"`
 	// target gateway models when gateway change
 	TargetModels []int32 `json:"targetModels,omitempty"`
+	// The WAN/LAN port settings of the gateway.
 	WanLanPortSettings []WanLanPortSettingOpenApiVO `json:"wanLanPortSettings,omitempty"`
 	// custom wan port num
 	WanPortNum *int32 `json:"wanPortNum,omitempty"`

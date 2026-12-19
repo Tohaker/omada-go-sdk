@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Indexes** | **map[string]int32** | DragSort indexes. The key corresponds to the rule id and the value corresponds to the new index value. | 
-**OmadacId** | Pointer to **string** |  | [optional] 
-**SiteId** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
+**Indexes** | **map[string]int32** | The order in which items take effect. The map key is the item ID, and the map value is the index to set. | 
+**OmadacId** | Pointer to **string** | Omada controller ID. | [optional] 
+**SiteId** | Pointer to **string** | Site ID. | [optional] 
+**Type** | Pointer to **string** | Type of the items to sort. | [optional] 
 
 ## Methods
 

@@ -19,7 +19,9 @@ var _ MappedNullable = &SwitchUtilizationVO{}
 
 // SwitchUtilizationVO struct for SwitchUtilizationVO
 type SwitchUtilizationVO struct {
+	// Top switches by CPU utilization
 	TopSwitchCpu []TopModelBaseVO `json:"topSwitchCpu,omitempty"`
+	// Top switches by memory utilization
 	TopSwitchMemory []TopModelBaseVO `json:"topSwitchMemory,omitempty"`
 }
 

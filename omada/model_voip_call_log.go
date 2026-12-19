@@ -33,6 +33,7 @@ type VoipCallLog struct {
 	Port *int32 `json:"port,omitempty"`
 	// The status of callLog.
 	Status *int32 `json:"status,omitempty"`
+	// The telephonyDevice description of callLog.
 	TelephonyDevice *CallLogDeviceOpenApiVO `json:"telephonyDevice,omitempty"`
 }
 

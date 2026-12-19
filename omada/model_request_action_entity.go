@@ -19,10 +19,10 @@ import (
 // checks if the RequestActionEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RequestActionEntity{}
 
-// RequestActionEntity List of OpenAPIs that require batch execution. Up to 20 entries are allowed for the action list
+// RequestActionEntity struct for RequestActionEntity
 type RequestActionEntity struct {
 	// OpenAPI request body, same as regular OpenAPI. Should be a JSON object but not a string.
-	Body *string `json:"body,omitempty"`
+	Body map[string]interface{} `json:"body,omitempty"`
 	// OpenAPI request method. Same as regular OpenAPI, it should be a value as follows: POST, PATCH, PUT, DELETE.
 	Method string `json:"method"`
 	// OpenAPI request path. Same as regular OpenAPI, file upload and download are not supported.
@@ -53,19 +53,19 @@ func NewRequestActionEntityWithDefaults() *RequestActionEntity {
 }
 
 // GetBody returns the Body field value if set, zero value otherwise.
-func (o *RequestActionEntity) GetBody() string {
+func (o *RequestActionEntity) GetBody() map[string]interface{} {
 	if o == nil || IsNil(o.Body) {
-		var ret string
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Body
+	return o.Body
 }
 
 // GetBodyOk returns a tuple with the Body field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestActionEntity) GetBodyOk() (*string, bool) {
+func (o *RequestActionEntity) GetBodyOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Body) {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
 	return o.Body, true
 }
@@ -79,9 +79,9 @@ func (o *RequestActionEntity) HasBody() bool {
 	return false
 }
 
-// SetBody gets a reference to the given string and assigns it to the Body field.
-func (o *RequestActionEntity) SetBody(v string) {
-	o.Body = &v
+// SetBody gets a reference to the given map[string]interface{} and assigns it to the Body field.
+func (o *RequestActionEntity) SetBody(v map[string]interface{}) {
+	o.Body = v
 }
 
 // GetMethod returns the Method field value

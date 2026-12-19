@@ -17,11 +17,15 @@ import (
 // checks if the AnomalyStateVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AnomalyStateVO{}
 
-// AnomalyStateVO Incident counts of different severity levels
+// AnomalyStateVO struct for AnomalyStateVO
 type AnomalyStateVO struct {
+	// Number of critical anomalies
 	Critical *int32 `json:"critical,omitempty"`
+	// Number of error anomalies
 	Error *int32 `json:"error,omitempty"`
+	// Number of informational anomalies
 	Info *int32 `json:"info,omitempty"`
+	// Number of warning anomalies
 	Warning *int32 `json:"warning,omitempty"`
 }
 

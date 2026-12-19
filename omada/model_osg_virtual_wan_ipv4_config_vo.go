@@ -19,13 +19,21 @@ var _ MappedNullable = &OsgVirtualWanIpv4ConfigVO{}
 
 // OsgVirtualWanIpv4ConfigVO struct for OsgVirtualWanIpv4ConfigVO
 type OsgVirtualWanIpv4ConfigVO struct {
+	// Primary connection gateway address.
 	Gateway *string `json:"gateway,omitempty"`
+	// Second connection gateway address.
 	Gateway2 *string `json:"gateway2,omitempty"`
+	// Primary connection IP address.
 	Ip *string `json:"ip,omitempty"`
+	// Second connection IP address.
 	Ip2 *string `json:"ip2,omitempty"`
+	// Primary connection primary DNS server.
 	PriDns *string `json:"priDns,omitempty"`
+	// Second connection primary DNS server.
 	PriDns2 *string `json:"priDns2,omitempty"`
+	// Primary connection secondary DNS server.
 	SndDns *string `json:"sndDns,omitempty"`
+	// Second connection secondary DNS server.
 	SndDns2 *string `json:"sndDns2,omitempty"`
 }
 

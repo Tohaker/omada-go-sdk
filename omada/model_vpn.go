@@ -28,7 +28,7 @@ type VPN struct {
 	// Client password of the VPN.
 	ClientPassword *string `json:"clientPassword,omitempty"`
 	// Client username of the VPN.
-	ClientUserName *string `json:"clientUserName,omitempty"`
+	ClientUsername *string `json:"clientUsername,omitempty"`
 	// Client to Site VPN : 0:VPN Server 1:VPN Client.
 	ClientVpnType1 int32 `json:"clientVpnType1"`
 	// Client Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN.
@@ -65,6 +65,7 @@ type VPN struct {
 	ExistTunnelMode *bool `json:"existTunnelMode,omitempty"`
 	// ID of the VPN.
 	Id *string `json:"id,omitempty"`
+	// IP pool of the VPN.
 	IpPool IPSubnetsVO `json:"ipPool"`
 	// The end IP of the IP pool.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
@@ -76,6 +77,8 @@ type VPN struct {
 	LdapProfile *string `json:"ldapProfile,omitempty"`
 	// Name should contain 1 to 63 characters.
 	Name string `json:"name"`
+	// Negotiation mode should be a value as follows: 0: Initiator; 1: Aggressive Mode.
+	NegotiationMode *int32 `json:"negotiationMode,omitempty"`
 	// Network list of the VPN, only for Manual IPSec type. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface.
 	NetworkList []string `json:"networkList,omitempty"`
 	// Network type should be a value as follows: 0: network list; 1: custom networks.
@@ -106,6 +109,7 @@ type VPN struct {
 	SiteVpnType *int32 `json:"siteVpnType,omitempty"`
 	// Status of the VPN.
 	Status *bool `json:"status,omitempty"`
+	// VPN configuration of the VPN.
 	VpnConfiguration *VpnCertificateOpenApiVO `json:"vpnConfiguration,omitempty"`
 	// WAN list of the VPN. WAN port ID can be obtained from 'Get internet basic info' interface.
 	Wans []string `json:"wans,omitempty"`
@@ -233,36 +237,36 @@ func (o *VPN) SetClientPassword(v string) {
 	o.ClientPassword = &v
 }
 
-// GetClientUserName returns the ClientUserName field value if set, zero value otherwise.
-func (o *VPN) GetClientUserName() string {
-	if o == nil || IsNil(o.ClientUserName) {
+// GetClientUsername returns the ClientUsername field value if set, zero value otherwise.
+func (o *VPN) GetClientUsername() string {
+	if o == nil || IsNil(o.ClientUsername) {
 		var ret string
 		return ret
 	}
-	return *o.ClientUserName
+	return *o.ClientUsername
 }
 
-// GetClientUserNameOk returns a tuple with the ClientUserName field value if set, nil otherwise
+// GetClientUsernameOk returns a tuple with the ClientUsername field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VPN) GetClientUserNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientUserName) {
+func (o *VPN) GetClientUsernameOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientUsername) {
 		return nil, false
 	}
-	return o.ClientUserName, true
+	return o.ClientUsername, true
 }
 
-// HasClientUserName returns a boolean if a field has been set.
-func (o *VPN) HasClientUserName() bool {
-	if o != nil && !IsNil(o.ClientUserName) {
+// HasClientUsername returns a boolean if a field has been set.
+func (o *VPN) HasClientUsername() bool {
+	if o != nil && !IsNil(o.ClientUsername) {
 		return true
 	}
 
 	return false
 }
 
-// SetClientUserName gets a reference to the given string and assigns it to the ClientUserName field.
-func (o *VPN) SetClientUserName(v string) {
-	o.ClientUserName = &v
+// SetClientUsername gets a reference to the given string and assigns it to the ClientUsername field.
+func (o *VPN) SetClientUsername(v string) {
+	o.ClientUsername = &v
 }
 
 // GetClientVpnType1 returns the ClientVpnType1 field value
@@ -1001,6 +1005,38 @@ func (o *VPN) SetName(v string) {
 	o.Name = v
 }
 
+// GetNegotiationMode returns the NegotiationMode field value if set, zero value otherwise.
+func (o *VPN) GetNegotiationMode() int32 {
+	if o == nil || IsNil(o.NegotiationMode) {
+		var ret int32
+		return ret
+	}
+	return *o.NegotiationMode
+}
+
+// GetNegotiationModeOk returns a tuple with the NegotiationMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VPN) GetNegotiationModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.NegotiationMode) {
+		return nil, false
+	}
+	return o.NegotiationMode, true
+}
+
+// HasNegotiationMode returns a boolean if a field has been set.
+func (o *VPN) HasNegotiationMode() bool {
+	if o != nil && !IsNil(o.NegotiationMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetNegotiationMode gets a reference to the given int32 and assigns it to the NegotiationMode field.
+func (o *VPN) SetNegotiationMode(v int32) {
+	o.NegotiationMode = &v
+}
+
 // GetNetworkList returns the NetworkList field value if set, zero value otherwise.
 func (o *VPN) GetNetworkList() []string {
 	if o == nil || IsNil(o.NetworkList) {
@@ -1588,8 +1624,8 @@ func (o VPN) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ClientPassword) {
 		toSerialize["clientPassword"] = o.ClientPassword
 	}
-	if !IsNil(o.ClientUserName) {
-		toSerialize["clientUserName"] = o.ClientUserName
+	if !IsNil(o.ClientUsername) {
+		toSerialize["clientUsername"] = o.ClientUsername
 	}
 	toSerialize["clientVpnType1"] = o.ClientVpnType1
 	toSerialize["clientVpnType2"] = o.ClientVpnType2
@@ -1655,6 +1691,9 @@ func (o VPN) ToMap() (map[string]interface{}, error) {
 		toSerialize["ldapProfile"] = o.LdapProfile
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.NegotiationMode) {
+		toSerialize["negotiationMode"] = o.NegotiationMode
+	}
 	if !IsNil(o.NetworkList) {
 		toSerialize["networkList"] = o.NetworkList
 	}

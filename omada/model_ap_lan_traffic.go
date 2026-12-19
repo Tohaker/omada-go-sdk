@@ -19,6 +19,7 @@ var _ MappedNullable = &ApLanTraffic{}
 
 // ApLanTraffic struct for ApLanTraffic
 type ApLanTraffic struct {
+	// LAN traffic info
 	LanTraffic *LanTraffic `json:"lanTraffic,omitempty"`
 }
 

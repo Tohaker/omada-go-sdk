@@ -25,7 +25,7 @@ type ServicePortModifyDTO struct {
 	AdminStatus string `json:"adminStatus"`
 	// Description of service port.Description should contain 1 to 32 characters including numbers, Upper and lower letters, -@_:/. .
 	Description *string `json:"description,omitempty"`
-	// EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE
+	// Ether type should be a value as follows: NONE, IPV4OE, IPV6OE, PPPOE.
 	EtherType *string `json:"etherType,omitempty"`
 	// GemPortId should be within the range of 1 to 1023
 	GemPortId *int32 `json:"gemPortId,omitempty"`
@@ -49,7 +49,7 @@ type ServicePortModifyDTO struct {
 	StatisticPerformance string `json:"statisticPerformance"`
 	// SVlan should be within the range of 1 to 4095
 	Svlan *int32 `json:"svlan,omitempty"`
-	// TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE
+	// Tag action should be a value as follows: DEFAULT, TRANSPARENT, TRANSLATE, TRANSLATE_AND_ADD, ADD_DOUBLE.
 	TagAction *string `json:"tagAction,omitempty"`
 	// UserVlan should be within the range of 0 to 4095
 	UserVlan *int32 `json:"userVlan,omitempty"`

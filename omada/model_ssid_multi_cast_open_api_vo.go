@@ -17,7 +17,7 @@ import (
 // checks if the SsidMultiCastOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidMultiCastOpenApiVO{}
 
-// SsidMultiCastOpenApiVO SSID Multicast/Broadcast Management config.
+// SsidMultiCastOpenApiVO struct for SsidMultiCastOpenApiVO
 type SsidMultiCastOpenApiVO struct {
 	// Whether to enable ARP cast to unicast, which is enabled by default. True: enable, false: disable.
 	ArpCastEnable *bool `json:"arpCastEnable,omitempty"`
@@ -25,7 +25,7 @@ type SsidMultiCastOpenApiVO struct {
 	ChannelUtil *int32 `json:"channelUtil,omitempty"`
 	// Whether to enable the multicast filter switch, which is disabled by default. True: enable, false: disable.
 	FilterEnable *bool `json:"filterEnable,omitempty"`
-	// This item indicates the status of the filtering protocol. The lowest bit indicates whether IGMP is enabled; the second lowest bit indicates whether MDNS is enabled; and the third lowest bit indicates whether Others is enabled. 1 means enable while 0 means disable. For example, 7(111) means that all are enabled; 1(001) means that only IGMP is enabled. 
+	// This item indicates the status of the filtering protocol. The lowest bit indicates whether IGMP is enabled; the second lowest bit indicates whether MDNS is enabled; the third lowest bit indicates whether Others is enabled; and the fourth low bit indicates whether ND is enabled. 1 means enable while 0 means disable. For example, 15(1111) means that all are enabled, 1(0001) means that only IGMP is enabled. 
 	FilterMode *int32 `json:"filterMode,omitempty"`
 	// Whether to enable IPv6 multicast to unicast, which is enabled by default. True: enable, false: disable.
 	Ipv6CastEnable *bool `json:"ipv6CastEnable,omitempty"`

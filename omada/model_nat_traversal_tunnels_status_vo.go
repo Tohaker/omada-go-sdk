@@ -19,6 +19,7 @@ var _ MappedNullable = &NatTraversalTunnelsStatusVO{}
 
 // NatTraversalTunnelsStatusVO struct for NatTraversalTunnelsStatusVO
 type NatTraversalTunnelsStatusVO struct {
+	// Status of the remote access tunnels. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired.
 	TunnelsStatus []NatTraversalSingleTunnelStatusVO `json:"tunnelsStatus,omitempty"`
 }
 

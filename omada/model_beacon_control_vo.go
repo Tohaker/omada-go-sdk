@@ -19,51 +19,56 @@ import (
 // checks if the BeaconControlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BeaconControlVO{}
 
-// BeaconControlVO Site beacon control.
+// BeaconControlVO struct for BeaconControlVO
 type BeaconControlVO struct {
-	// 2.4GHz beacon interval, parameter beaconInterval2g should be within the range of 40-500)
+	// 2.4 GHz beacon interval. Value range: 40-500.
 	BeaconInterval2g *int32 `json:"beaconInterval2g,omitempty"`
-	// 5GHz beacon interval, parameter beaconInterval5g should be within the range of 40-500)
+	// 5 GHz beacon interval. Value range: 40-500.
 	BeaconInterval5g *int32 `json:"beaconInterval5g,omitempty"`
-	// 6GHz beacon interval, parameter beaconInterval6g should be within the range of 40-500)
+	// 6 GHz beacon interval. Value range: 40-500.
 	BeaconInterval6g *int32 `json:"beaconInterval6g,omitempty"`
+	// 2.4 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom.
 	BeaconIntvMode2g *int32 `json:"beaconIntvMode2g,omitempty"`
+	// 5 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom.
 	BeaconIntvMode5g *int32 `json:"beaconIntvMode5g,omitempty"`
+	// 6 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom.
 	BeaconIntvMode6g *int32 `json:"beaconIntvMode6g,omitempty"`
-	// 2.4GHz DTIM period, parameter dtimPeriod2g should be within the range of 1-255
+	// 2.4 GHz DTIM period. Value range: 1-255. Required.
 	DtimPeriod2g int32 `json:"dtimPeriod2g"`
-	// 5GHz DTIM period, parameter dtimPeriod5g should be within the range of 1-255
+	// 5 GHz DTIM period. Value range: 1-255. Required.
 	DtimPeriod5g int32 `json:"dtimPeriod5g"`
-	// 6GHz DTIM period, parameter dtimPeriod6g should be within the range of 1-255
+	// 6 GHz DTIM period. Value range: 1-255. Required.
 	DtimPeriod6g int32 `json:"dtimPeriod6g"`
-	// 2.4GHz fragmentation threshold, parameter fragmentationThreshold2g should be within the range of 256-2346
+	// Deprecated 2.4 GHz fragmentation threshold. Value range: 256-2346.
 	// Deprecated
 	FragmentationThreshold2g *int32 `json:"fragmentationThreshold2g,omitempty"`
-	// 5GHz fragmentation threshold, parameter fragmentationThreshold5g should be within the range of 256-2346
+	// Deprecated 5 GHz fragmentation threshold. Value range: 256-2346.
 	// Deprecated
 	FragmentationThreshold5g *int32 `json:"fragmentationThreshold5g,omitempty"`
-	// 6GHz fragmentation threshold, parameter fragmentationThreshold6g should be within the range of 256-2346
+	// Deprecated 6 GHz fragmentation threshold. Value range: 256-2346.
 	// Deprecated
 	FragmentationThreshold6g *int32 `json:"fragmentationThreshold6g,omitempty"`
-	// 2.4GHz probe response maximum retransmission number, parameter probeResponseMaxRetransNum2g should be within the range of 0-3
+	// 2.4 GHz probe response maximum retransmission number. Value range: 0-3.
 	ProbeResponseMaxRetransNum2g *int32 `json:"probeResponseMaxRetransNum2g,omitempty"`
-	// 5GHz probe response maximum retransmission number, parameter probeResponseMaxRetransNum2g should be within the range of 0-3
+	// 5 GHz probe response maximum retransmission number. Value range: 0-3.
 	ProbeResponseMaxRetransNum5g *int32 `json:"probeResponseMaxRetransNum5g,omitempty"`
-	// 2.4GHz probe response reply threshold, parameter probeResponseReplyThreshold2g should be within the range of -95-0
+	// 2.4 GHz probe response reply threshold. Value range: -95-0.
 	ProbeResponseReplyThreshold2g *int32 `json:"probeResponseReplyThreshold2g,omitempty"`
-	// 5GHz probe response reply threshold, parameter probeResponseReplyThreshold5g should be within the range of -95-0
+	// 5 GHz probe response reply threshold. Value range: -95-0.
 	ProbeResponseReplyThreshold5g *int32 `json:"probeResponseReplyThreshold5g,omitempty"`
-	// Whether to enable 2G probe response reply threshold
+	// true: The 2.4 GHz probe response reply threshold is enabled; false: The threshold is disabled.
 	ProbeResponseReplyThresholdEnable2g *bool `json:"probeResponseReplyThresholdEnable2g,omitempty"`
-	// Whether to enable 5G probe response reply threshold
+	// true: The 5 GHz probe response reply threshold is enabled; false: The threshold is disabled.
 	ProbeResponseReplyThresholdEnable5g *bool `json:"probeResponseReplyThresholdEnable5g,omitempty"`
+	// 2.4 GHz probe response reply threshold mode. Supported values: 0: Auto; 1: Custom.
 	ProbeResponseReplyThresholdMode2g *int32 `json:"probeResponseReplyThresholdMode2g,omitempty"`
+	// 5 GHz probe response reply threshold mode. Supported values: 0: Auto; 1: Custom.
 	ProbeResponseReplyThresholdMode5g *int32 `json:"probeResponseReplyThresholdMode5g,omitempty"`
-	// 2.4GHz RTS threshold, parameter rtsThreshold2g should be within the range of 1-2347
+	// 2.4 GHz RTS threshold. Value range: 1-2347. Required.
 	RtsThreshold2g int32 `json:"rtsThreshold2g"`
-	// 5GHz RTS threshold, parameter rtsThreshold5g should be within the range of 1-2347
+	// 5 GHz RTS threshold. Value range: 1-2347. Required.
 	RtsThreshold5g int32 `json:"rtsThreshold5g"`
-	// 6GHz RTS threshold, parameter rtsThreshold6g should be within the range of 1-2347
+	// 6 GHz RTS threshold. Value range: 1-2347. Required.
 	RtsThreshold6g int32 `json:"rtsThreshold6g"`
 }
 

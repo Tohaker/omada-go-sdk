@@ -17,7 +17,7 @@ import (
 // checks if the ApInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApInfoOpenApiVO{}
 
-// ApInfoOpenApiVO A list of information for AP devices.
+// ApInfoOpenApiVO struct for ApInfoOpenApiVO
 type ApInfoOpenApiVO struct {
 	// Actual 2.4G channel of the device.
 	ActualChannel2g *string `json:"actualChannel2g,omitempty"`

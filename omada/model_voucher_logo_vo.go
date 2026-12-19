@@ -17,10 +17,13 @@ import (
 // checks if the VoucherLogoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoucherLogoVO{}
 
-// VoucherLogoVO Logo info of the voucher pattern, used when pattern type is 0
+// VoucherLogoVO struct for VoucherLogoVO
 type VoucherLogoVO struct {
+	// Original file name
 	FileName *string `json:"fileName,omitempty"`
+	// Logo ID
 	Id *string `json:"id,omitempty"`
+	// Logo URL
 	Url *string `json:"url,omitempty"`
 }
 

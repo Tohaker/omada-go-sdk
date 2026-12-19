@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **Hour** | Pointer to **int32** | The hour selected by the user, It should be within the range of 0-23 | [optional] 
 **Minute** | Pointer to **int32** | The minute selected by the user, It should be within the range of 0-59 | [optional] 
 **MonthOfYear** | Pointer to **int32** | The month of the year selected by the user, It should be within the range of 1-12 | [optional] 
-**ScheduleType** | **int32** | The type of execution time for the upgrade, where 0 represents now and 1 represents the specified time | 
-**TargetVersion** | **string** | User selected rollback version, It should not be null | 
+**ScheduleType** | **int32** | The type of execution time for the upgrade, where 0 represents now and 1 represents the specified time. Required. | 
+**TargetVersion** | **string** | User selected rollback version, It should not be null. Required. | 
 **Year** | Pointer to **int32** | User selected year | [optional] 
 
 ## Methods

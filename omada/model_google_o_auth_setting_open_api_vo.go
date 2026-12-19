@@ -19,7 +19,7 @@ import (
 // checks if the GoogleOAuthSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GoogleOAuthSettingOpenApiVO{}
 
-// GoogleOAuthSettingOpenApiVO Google OAuth setting, required when [authType] is 16 and social auth [enabledTypes] contains 17.
+// GoogleOAuthSettingOpenApiVO struct for GoogleOAuthSettingOpenApiVO
 type GoogleOAuthSettingOpenApiVO struct {
 	// Google OAuth client ID
 	ClientId string `json:"clientId"`

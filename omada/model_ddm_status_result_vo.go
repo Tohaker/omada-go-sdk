@@ -30,25 +30,25 @@ type DDMStatusResultVO struct {
 	// OLT optical ports, including Ethernet optical ports and PON ports.
 	Port *string `json:"port,omitempty"`
 	// Port optical module received power(dbm).
-	RxPowerDbm *string `json:"rxPower(dbm),omitempty"`
-	// Port optical module received power(mW).
-	RxPowerMW *float64 `json:"rxPower(mW),omitempty"`
+	RxPower *string `json:"rxPower,omitempty"`
 	// Port optical module received power alert information.
 	RxPowerFlag *int32 `json:"rxPowerFlag,omitempty"`
+	// Port optical module received power(mW).
+	RxPowerMw *float64 `json:"rxPowerMw,omitempty"`
 	// Temperature of the port optical module.
 	Temperature *string `json:"temperature,omitempty"`
 	// Temperature(Fahrenheit) of the port optical module.
-	TemperatureFahrenheit *float64 `json:"temperature(Fahrenheit),omitempty"`
+	TemperatureFah *float64 `json:"temperatureFah,omitempty"`
 	// Port optical module temperature alert information.
 	TemperatureFlag *int32 `json:"temperatureFlag,omitempty"`
 	// Weather the signal from the remote optical module is distorted
 	TransmitFault *int32 `json:"transmitFault,omitempty"`
 	// Port optical module transmission power(dbm).
-	TxPowerDbm *string `json:"txPower(dbm),omitempty"`
-	// Port optical module transmission power(mW).
-	TxPowerMW *float64 `json:"txPower(mW),omitempty"`
+	TxPower *string `json:"txPower,omitempty"`
 	// Port optical module transmission power alert information.
 	TxPowerFlag *int32 `json:"txPowerFlag,omitempty"`
+	// Port optical module transmission power(mW).
+	TxPowerMw *float64 `json:"txPowerMw,omitempty"`
 	// Port optical module voltage.
 	Voltage *string `json:"voltage,omitempty"`
 	// Port optical module voltage alert information.
@@ -232,68 +232,36 @@ func (o *DDMStatusResultVO) SetPort(v string) {
 	o.Port = &v
 }
 
-// GetRxPowerDbm returns the RxPowerDbm field value if set, zero value otherwise.
-func (o *DDMStatusResultVO) GetRxPowerDbm() string {
-	if o == nil || IsNil(o.RxPowerDbm) {
+// GetRxPower returns the RxPower field value if set, zero value otherwise.
+func (o *DDMStatusResultVO) GetRxPower() string {
+	if o == nil || IsNil(o.RxPower) {
 		var ret string
 		return ret
 	}
-	return *o.RxPowerDbm
+	return *o.RxPower
 }
 
-// GetRxPowerDbmOk returns a tuple with the RxPowerDbm field value if set, nil otherwise
+// GetRxPowerOk returns a tuple with the RxPower field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DDMStatusResultVO) GetRxPowerDbmOk() (*string, bool) {
-	if o == nil || IsNil(o.RxPowerDbm) {
+func (o *DDMStatusResultVO) GetRxPowerOk() (*string, bool) {
+	if o == nil || IsNil(o.RxPower) {
 		return nil, false
 	}
-	return o.RxPowerDbm, true
+	return o.RxPower, true
 }
 
-// HasRxPowerDbm returns a boolean if a field has been set.
-func (o *DDMStatusResultVO) HasRxPowerDbm() bool {
-	if o != nil && !IsNil(o.RxPowerDbm) {
+// HasRxPower returns a boolean if a field has been set.
+func (o *DDMStatusResultVO) HasRxPower() bool {
+	if o != nil && !IsNil(o.RxPower) {
 		return true
 	}
 
 	return false
 }
 
-// SetRxPowerDbm gets a reference to the given string and assigns it to the RxPowerDbm field.
-func (o *DDMStatusResultVO) SetRxPowerDbm(v string) {
-	o.RxPowerDbm = &v
-}
-
-// GetRxPowerMW returns the RxPowerMW field value if set, zero value otherwise.
-func (o *DDMStatusResultVO) GetRxPowerMW() float64 {
-	if o == nil || IsNil(o.RxPowerMW) {
-		var ret float64
-		return ret
-	}
-	return *o.RxPowerMW
-}
-
-// GetRxPowerMWOk returns a tuple with the RxPowerMW field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DDMStatusResultVO) GetRxPowerMWOk() (*float64, bool) {
-	if o == nil || IsNil(o.RxPowerMW) {
-		return nil, false
-	}
-	return o.RxPowerMW, true
-}
-
-// HasRxPowerMW returns a boolean if a field has been set.
-func (o *DDMStatusResultVO) HasRxPowerMW() bool {
-	if o != nil && !IsNil(o.RxPowerMW) {
-		return true
-	}
-
-	return false
-}
-
-// SetRxPowerMW gets a reference to the given float64 and assigns it to the RxPowerMW field.
-func (o *DDMStatusResultVO) SetRxPowerMW(v float64) {
-	o.RxPowerMW = &v
+// SetRxPower gets a reference to the given string and assigns it to the RxPower field.
+func (o *DDMStatusResultVO) SetRxPower(v string) {
+	o.RxPower = &v
 }
 
 // GetRxPowerFlag returns the RxPowerFlag field value if set, zero value otherwise.
@@ -328,6 +296,38 @@ func (o *DDMStatusResultVO) SetRxPowerFlag(v int32) {
 	o.RxPowerFlag = &v
 }
 
+// GetRxPowerMw returns the RxPowerMw field value if set, zero value otherwise.
+func (o *DDMStatusResultVO) GetRxPowerMw() float64 {
+	if o == nil || IsNil(o.RxPowerMw) {
+		var ret float64
+		return ret
+	}
+	return *o.RxPowerMw
+}
+
+// GetRxPowerMwOk returns a tuple with the RxPowerMw field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DDMStatusResultVO) GetRxPowerMwOk() (*float64, bool) {
+	if o == nil || IsNil(o.RxPowerMw) {
+		return nil, false
+	}
+	return o.RxPowerMw, true
+}
+
+// HasRxPowerMw returns a boolean if a field has been set.
+func (o *DDMStatusResultVO) HasRxPowerMw() bool {
+	if o != nil && !IsNil(o.RxPowerMw) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxPowerMw gets a reference to the given float64 and assigns it to the RxPowerMw field.
+func (o *DDMStatusResultVO) SetRxPowerMw(v float64) {
+	o.RxPowerMw = &v
+}
+
 // GetTemperature returns the Temperature field value if set, zero value otherwise.
 func (o *DDMStatusResultVO) GetTemperature() string {
 	if o == nil || IsNil(o.Temperature) {
@@ -360,36 +360,36 @@ func (o *DDMStatusResultVO) SetTemperature(v string) {
 	o.Temperature = &v
 }
 
-// GetTemperatureFahrenheit returns the TemperatureFahrenheit field value if set, zero value otherwise.
-func (o *DDMStatusResultVO) GetTemperatureFahrenheit() float64 {
-	if o == nil || IsNil(o.TemperatureFahrenheit) {
+// GetTemperatureFah returns the TemperatureFah field value if set, zero value otherwise.
+func (o *DDMStatusResultVO) GetTemperatureFah() float64 {
+	if o == nil || IsNil(o.TemperatureFah) {
 		var ret float64
 		return ret
 	}
-	return *o.TemperatureFahrenheit
+	return *o.TemperatureFah
 }
 
-// GetTemperatureFahrenheitOk returns a tuple with the TemperatureFahrenheit field value if set, nil otherwise
+// GetTemperatureFahOk returns a tuple with the TemperatureFah field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DDMStatusResultVO) GetTemperatureFahrenheitOk() (*float64, bool) {
-	if o == nil || IsNil(o.TemperatureFahrenheit) {
+func (o *DDMStatusResultVO) GetTemperatureFahOk() (*float64, bool) {
+	if o == nil || IsNil(o.TemperatureFah) {
 		return nil, false
 	}
-	return o.TemperatureFahrenheit, true
+	return o.TemperatureFah, true
 }
 
-// HasTemperatureFahrenheit returns a boolean if a field has been set.
-func (o *DDMStatusResultVO) HasTemperatureFahrenheit() bool {
-	if o != nil && !IsNil(o.TemperatureFahrenheit) {
+// HasTemperatureFah returns a boolean if a field has been set.
+func (o *DDMStatusResultVO) HasTemperatureFah() bool {
+	if o != nil && !IsNil(o.TemperatureFah) {
 		return true
 	}
 
 	return false
 }
 
-// SetTemperatureFahrenheit gets a reference to the given float64 and assigns it to the TemperatureFahrenheit field.
-func (o *DDMStatusResultVO) SetTemperatureFahrenheit(v float64) {
-	o.TemperatureFahrenheit = &v
+// SetTemperatureFah gets a reference to the given float64 and assigns it to the TemperatureFah field.
+func (o *DDMStatusResultVO) SetTemperatureFah(v float64) {
+	o.TemperatureFah = &v
 }
 
 // GetTemperatureFlag returns the TemperatureFlag field value if set, zero value otherwise.
@@ -456,68 +456,36 @@ func (o *DDMStatusResultVO) SetTransmitFault(v int32) {
 	o.TransmitFault = &v
 }
 
-// GetTxPowerDbm returns the TxPowerDbm field value if set, zero value otherwise.
-func (o *DDMStatusResultVO) GetTxPowerDbm() string {
-	if o == nil || IsNil(o.TxPowerDbm) {
+// GetTxPower returns the TxPower field value if set, zero value otherwise.
+func (o *DDMStatusResultVO) GetTxPower() string {
+	if o == nil || IsNil(o.TxPower) {
 		var ret string
 		return ret
 	}
-	return *o.TxPowerDbm
+	return *o.TxPower
 }
 
-// GetTxPowerDbmOk returns a tuple with the TxPowerDbm field value if set, nil otherwise
+// GetTxPowerOk returns a tuple with the TxPower field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DDMStatusResultVO) GetTxPowerDbmOk() (*string, bool) {
-	if o == nil || IsNil(o.TxPowerDbm) {
+func (o *DDMStatusResultVO) GetTxPowerOk() (*string, bool) {
+	if o == nil || IsNil(o.TxPower) {
 		return nil, false
 	}
-	return o.TxPowerDbm, true
+	return o.TxPower, true
 }
 
-// HasTxPowerDbm returns a boolean if a field has been set.
-func (o *DDMStatusResultVO) HasTxPowerDbm() bool {
-	if o != nil && !IsNil(o.TxPowerDbm) {
+// HasTxPower returns a boolean if a field has been set.
+func (o *DDMStatusResultVO) HasTxPower() bool {
+	if o != nil && !IsNil(o.TxPower) {
 		return true
 	}
 
 	return false
 }
 
-// SetTxPowerDbm gets a reference to the given string and assigns it to the TxPowerDbm field.
-func (o *DDMStatusResultVO) SetTxPowerDbm(v string) {
-	o.TxPowerDbm = &v
-}
-
-// GetTxPowerMW returns the TxPowerMW field value if set, zero value otherwise.
-func (o *DDMStatusResultVO) GetTxPowerMW() float64 {
-	if o == nil || IsNil(o.TxPowerMW) {
-		var ret float64
-		return ret
-	}
-	return *o.TxPowerMW
-}
-
-// GetTxPowerMWOk returns a tuple with the TxPowerMW field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DDMStatusResultVO) GetTxPowerMWOk() (*float64, bool) {
-	if o == nil || IsNil(o.TxPowerMW) {
-		return nil, false
-	}
-	return o.TxPowerMW, true
-}
-
-// HasTxPowerMW returns a boolean if a field has been set.
-func (o *DDMStatusResultVO) HasTxPowerMW() bool {
-	if o != nil && !IsNil(o.TxPowerMW) {
-		return true
-	}
-
-	return false
-}
-
-// SetTxPowerMW gets a reference to the given float64 and assigns it to the TxPowerMW field.
-func (o *DDMStatusResultVO) SetTxPowerMW(v float64) {
-	o.TxPowerMW = &v
+// SetTxPower gets a reference to the given string and assigns it to the TxPower field.
+func (o *DDMStatusResultVO) SetTxPower(v string) {
+	o.TxPower = &v
 }
 
 // GetTxPowerFlag returns the TxPowerFlag field value if set, zero value otherwise.
@@ -550,6 +518,38 @@ func (o *DDMStatusResultVO) HasTxPowerFlag() bool {
 // SetTxPowerFlag gets a reference to the given int32 and assigns it to the TxPowerFlag field.
 func (o *DDMStatusResultVO) SetTxPowerFlag(v int32) {
 	o.TxPowerFlag = &v
+}
+
+// GetTxPowerMw returns the TxPowerMw field value if set, zero value otherwise.
+func (o *DDMStatusResultVO) GetTxPowerMw() float64 {
+	if o == nil || IsNil(o.TxPowerMw) {
+		var ret float64
+		return ret
+	}
+	return *o.TxPowerMw
+}
+
+// GetTxPowerMwOk returns a tuple with the TxPowerMw field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DDMStatusResultVO) GetTxPowerMwOk() (*float64, bool) {
+	if o == nil || IsNil(o.TxPowerMw) {
+		return nil, false
+	}
+	return o.TxPowerMw, true
+}
+
+// HasTxPowerMw returns a boolean if a field has been set.
+func (o *DDMStatusResultVO) HasTxPowerMw() bool {
+	if o != nil && !IsNil(o.TxPowerMw) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxPowerMw gets a reference to the given float64 and assigns it to the TxPowerMw field.
+func (o *DDMStatusResultVO) SetTxPowerMw(v float64) {
+	o.TxPowerMw = &v
 }
 
 // GetVoltage returns the Voltage field value if set, zero value otherwise.
@@ -641,20 +641,20 @@ func (o DDMStatusResultVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
 	}
-	if !IsNil(o.RxPowerDbm) {
-		toSerialize["rxPower(dbm)"] = o.RxPowerDbm
-	}
-	if !IsNil(o.RxPowerMW) {
-		toSerialize["rxPower(mW)"] = o.RxPowerMW
+	if !IsNil(o.RxPower) {
+		toSerialize["rxPower"] = o.RxPower
 	}
 	if !IsNil(o.RxPowerFlag) {
 		toSerialize["rxPowerFlag"] = o.RxPowerFlag
 	}
+	if !IsNil(o.RxPowerMw) {
+		toSerialize["rxPowerMw"] = o.RxPowerMw
+	}
 	if !IsNil(o.Temperature) {
 		toSerialize["temperature"] = o.Temperature
 	}
-	if !IsNil(o.TemperatureFahrenheit) {
-		toSerialize["temperature(Fahrenheit)"] = o.TemperatureFahrenheit
+	if !IsNil(o.TemperatureFah) {
+		toSerialize["temperatureFah"] = o.TemperatureFah
 	}
 	if !IsNil(o.TemperatureFlag) {
 		toSerialize["temperatureFlag"] = o.TemperatureFlag
@@ -662,14 +662,14 @@ func (o DDMStatusResultVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TransmitFault) {
 		toSerialize["transmitFault"] = o.TransmitFault
 	}
-	if !IsNil(o.TxPowerDbm) {
-		toSerialize["txPower(dbm)"] = o.TxPowerDbm
-	}
-	if !IsNil(o.TxPowerMW) {
-		toSerialize["txPower(mW)"] = o.TxPowerMW
+	if !IsNil(o.TxPower) {
+		toSerialize["txPower"] = o.TxPower
 	}
 	if !IsNil(o.TxPowerFlag) {
 		toSerialize["txPowerFlag"] = o.TxPowerFlag
+	}
+	if !IsNil(o.TxPowerMw) {
+		toSerialize["txPowerMw"] = o.TxPowerMw
 	}
 	if !IsNil(o.Voltage) {
 		toSerialize["voltage"] = o.Voltage

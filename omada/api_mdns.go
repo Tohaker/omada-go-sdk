@@ -25,7 +25,7 @@ type MDNSAPI interface {
 	/*
 	CreateMdns Create a new mDNS rule
 
-	Create a new mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34526  -  To prevent network problems, cannot create an mDNS rule of by network type when an mDNS rule of by VLAN ID type already exists.<br/>-34527  -  To prevent network problems, cannot create an mDNS rule of by VLAN ID type when an mDNS rule of by network type already exists.
+	Create a new mDNS rule with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34526  -  To prevent network problems, cannot create an mDNS rule of gateway type when an mDNS rule of AP type already exists.<br/>-34527  -  To prevent network problems, cannot create an mDNS rule of AP type when an mDNS rule of gateway type already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type MDNSAPI interface {
 	CreateMdnsExecute(r MDNSAPICreateMdnsRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	DeleteMdns Delete an exist mDNS rule
+	DeleteMdns Delete an existing mDNS rule
 
-	Delete an exist mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Delete an existing mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -52,13 +52,13 @@ type MDNSAPI interface {
 	DeleteMdns(ctx context.Context, omadacId string, siteId string, mdnsId string) MDNSAPIDeleteMdnsRequest
 
 	// DeleteMdnsExecute executes the request
-	//  @return OperationResponseString
-	DeleteMdnsExecute(r MDNSAPIDeleteMdnsRequest) (*OperationResponseString, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	DeleteMdnsExecute(r MDNSAPIDeleteMdnsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetMdnsGrid Get mDNS rule list
 
-	Get mDNS rule list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get mDNS rule list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,9 +72,9 @@ type MDNSAPI interface {
 	GetMdnsGridExecute(r MDNSAPIGetMdnsGridRequest) (*OperationResponseGridVOMdnsRuleOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyMdns Modify an exist mDNS rule
+	ModifyMdns Modify an existing mDNS rule
 
-	Modify an exist mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34525  -  This mDNS rule does not exist.
+	Modify an existing mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34525  -  This mDNS rule does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -112,7 +112,7 @@ func (r MDNSAPICreateMdnsRequest) Execute() (*OperationResponseResIdOpenApiVO, *
 /*
 CreateMdns Create a new mDNS rule
 
-Create a new mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34526  -  To prevent network problems, cannot create an mDNS rule of by network type when an mDNS rule of by VLAN ID type already exists.<br/>-34527  -  To prevent network problems, cannot create an mDNS rule of by VLAN ID type when an mDNS rule of by network type already exists.
+Create a new mDNS rule with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34526  -  To prevent network problems, cannot create an mDNS rule of gateway type when an mDNS rule of AP type already exists.<br/>-34527  -  To prevent network problems, cannot create an mDNS rule of AP type when an mDNS rule of gateway type already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -232,14 +232,14 @@ type MDNSAPIDeleteMdnsRequest struct {
 	mdnsId string
 }
 
-func (r MDNSAPIDeleteMdnsRequest) Execute() (*OperationResponseString, *http.Response, error) {
+func (r MDNSAPIDeleteMdnsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.DeleteMdnsExecute(r)
 }
 
 /*
-DeleteMdns Delete an exist mDNS rule
+DeleteMdns Delete an existing mDNS rule
 
-Delete an exist mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Delete an existing mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -258,13 +258,13 @@ func (a *MDNSAPIService) DeleteMdns(ctx context.Context, omadacId string, siteId
 }
 
 // Execute executes the request
-//  @return OperationResponseString
-func (a *MDNSAPIService) DeleteMdnsExecute(r MDNSAPIDeleteMdnsRequest) (*OperationResponseString, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *MDNSAPIService) DeleteMdnsExecute(r MDNSAPIDeleteMdnsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseString
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MDNSAPIService.DeleteMdns")
@@ -358,13 +358,13 @@ type MDNSAPIGetMdnsGridRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r MDNSAPIGetMdnsGridRequest) Page(page int32) MDNSAPIGetMdnsGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r MDNSAPIGetMdnsGridRequest) PageSize(pageSize int32) MDNSAPIGetMdnsGridRequest {
 	r.pageSize = &pageSize
 	return r
@@ -377,7 +377,7 @@ func (r MDNSAPIGetMdnsGridRequest) Execute() (*OperationResponseGridVOMdnsRuleOp
 /*
 GetMdnsGrid Get mDNS rule list
 
-Get mDNS rule list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get mDNS rule list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -415,15 +415,21 @@ func (a *MDNSAPIService) GetMdnsGridExecute(r MDNSAPIGetMdnsGridRequest) (*Opera
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -511,9 +517,9 @@ func (r MDNSAPIModifyMdnsRequest) Execute() (*OperationResponseWithoutResult, *h
 }
 
 /*
-ModifyMdns Modify an exist mDNS rule
+ModifyMdns Modify an existing mDNS rule
 
-Modify an exist mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34525  -  This mDNS rule does not exist.
+Modify an existing mDNS rule with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34521  -  The gateway does not support mDNS.<br/>-34523  -  This mDNS rule name already exists.<br/>-34524  -  The number of mDNS rules has reached the limit.<br/>-34525  -  This mDNS rule does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

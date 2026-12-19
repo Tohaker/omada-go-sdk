@@ -17,7 +17,7 @@ import (
 // checks if the LanNetworkProtoPassThroughMode type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanNetworkProtoPassThroughMode{}
 
-// LanNetworkProtoPassThroughMode Lan network proto: Pass-Through mode
+// LanNetworkProtoPassThroughMode struct for LanNetworkProtoPassThroughMode
 type LanNetworkProtoPassThroughMode struct {
 	// The port ID of WAN port
 	PortId *string `json:"portId,omitempty"`

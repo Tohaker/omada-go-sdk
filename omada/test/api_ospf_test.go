@@ -116,6 +116,40 @@ func Test_omada_OSPFAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OSPFAPIService DeleteStackOspfInterface", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var ospfInterfaceId string
+
+		resp, httpRes, err := apiClient.OSPFAPI.DeleteStackOspfInterface(context.Background(), omadacId, siteId, stackId, ospfInterfaceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OSPFAPIService DeleteStackOspfProcess", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var ospfProcessId string
+
+		resp, httpRes, err := apiClient.OSPFAPI.DeleteStackOspfProcess(context.Background(), omadacId, siteId, stackId, ospfProcessId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OSPFAPIService GetGridOspfInterface", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -154,6 +188,21 @@ func Test_omada_OSPFAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.OSPFAPI.GetOspfDevice(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OSPFAPIService GetOspfDeviceV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.OSPFAPI.GetOspfDeviceV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

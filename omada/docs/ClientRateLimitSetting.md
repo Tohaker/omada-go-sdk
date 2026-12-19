@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomRateLimit** | Pointer to [**CustomRateLimitEntity**](CustomRateLimitEntity.md) |  | [optional] 
-**Mode** | **int32** | Rate limit mode should be a value as follows: &lt;br/&gt;0: Custom mode. Apply the given rate limit value to the client; &lt;br/&gt;1: Rate limit profile mode. Find the corresponding rate limit file with rate limit ID and apply it to the client. | 
+**CustomRateLimit** | Pointer to [**CustomRateLimitEntity**](CustomRateLimitEntity.md) | Custom configuration rate limit. | [optional] 
+**Enable** | Pointer to **bool** | Whether rate limiting is enabled. A false value disables rate limiting and takes precedence over mode, rateLimitProfileId, and customRateLimit. | [optional] 
+**Mode** | Pointer to **int32** | Rate limit mode should be a value as follows: &lt;br/&gt;0: Custom mode. Apply the given rate limit value to the client; &lt;br/&gt;1: Rate limit profile mode. Find the corresponding rate limit file with rate limit ID and apply it to the client. Required unless enable is false. | [optional] 
 **RateLimitProfileId** | Pointer to **string** | Rate limit profile ID. Required when ratelimit mode is 1 | [optional] 
 
 ## Methods
 
 ### NewClientRateLimitSetting
 
-`func NewClientRateLimitSetting(mode int32, ) *ClientRateLimitSetting`
+`func NewClientRateLimitSetting() *ClientRateLimitSetting`
 
 NewClientRateLimitSetting instantiates a new ClientRateLimitSetting object
 This constructor will assign default values to properties that have it defined,
@@ -52,6 +53,31 @@ SetCustomRateLimit sets CustomRateLimit field to given value.
 
 HasCustomRateLimit returns a boolean if a field has been set.
 
+### GetEnable
+
+`func (o *ClientRateLimitSetting) GetEnable() bool`
+
+GetEnable returns the Enable field if non-nil, zero value otherwise.
+
+### GetEnableOk
+
+`func (o *ClientRateLimitSetting) GetEnableOk() (*bool, bool)`
+
+GetEnableOk returns a tuple with the Enable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnable
+
+`func (o *ClientRateLimitSetting) SetEnable(v bool)`
+
+SetEnable sets Enable field to given value.
+
+### HasEnable
+
+`func (o *ClientRateLimitSetting) HasEnable() bool`
+
+HasEnable returns a boolean if a field has been set.
+
 ### GetMode
 
 `func (o *ClientRateLimitSetting) GetMode() int32`
@@ -71,6 +97,11 @@ and a boolean to check if the value has been set.
 
 SetMode sets Mode field to given value.
 
+### HasMode
+
+`func (o *ClientRateLimitSetting) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
 
 ### GetRateLimitProfileId
 

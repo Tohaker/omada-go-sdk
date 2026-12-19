@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AddApMacs** | Pointer to **[]string** | List of AP device MAC addresses to be added to this AP group. Can be empty. | [optional] 
-**Name** | **string** | AP group name should contain 1 to 128 characters. | 
+**Name** | **string** | AP group name should contain 1 to 128 characters. Required. | 
 **RemoveApMacs** | Pointer to **[]string** | List of AP device MAC addresses to be removed from this AP group. Can be empty. | [optional] 
 
 ## Methods

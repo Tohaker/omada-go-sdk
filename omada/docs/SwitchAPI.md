@@ -1,85 +1,94 @@
 # SwitchAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddPortTag**](SwitchAPI.md#addporttag) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag | Create new switch port label
-[**BatchApplySwitchNetwork**](SwitchAPI.md#batchapplyswitchnetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks | Batch modify switch vlan interfaces.
-[**BatchModifyESLoopbackControl**](SwitchAPI.md#batchmodifyesloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/cmd/switches/es/config/loopback | Batch modify switch loopback control (Agile Series)
+[**BatchApplySwitchNetwork**](SwitchAPI.md#batchapplyswitchnetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks | Batch modify switch VLAN interfaces
+[**BatchModifyESLoopbackControl**](SwitchAPI.md#batchmodifyesloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/cmd/switches/es/config/loopback | Batch modify switch loopback control (Agile series)
 [**BatchModifyLoopbackControl**](SwitchAPI.md#batchmodifyloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/cmd/switches/config/loopback | Batch modify switch loopback control
 [**BatchModifySwitchPort**](SwitchAPI.md#batchmodifyswitchport) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/config | Batch modify switch port
 [**BatchModifySwitchesPortLag**](SwitchAPI.md#batchmodifyswitchesportlag) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/multi-ports/config | Batch modify switches ports and lags
-[**BatchPortPoERecovery**](SwitchAPI.md#batchportpoerecovery) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery | Switch port poe recovery.
+[**BatchPortPoERecovery**](SwitchAPI.md#batchportpoerecovery) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-recovery | Switch port PoE recovery
 [**BatchSetNameForGivenPorts1**](SwitchAPI.md#batchsetnameforgivenports1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/name | Batch set name for given ports
-[**BatchSetPoeModeForGivenPorts1**](SwitchAPI.md#batchsetpoemodeforgivenports1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-mode | Batch set poe mode for given ports
+[**BatchSetPoeModeForGivenPorts1**](SwitchAPI.md#batchsetpoemodeforgivenports1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/poe-mode | Batch set PoE mode for given ports
 [**BatchSetPortStatusForGivenPorts1**](SwitchAPI.md#batchsetportstatusforgivenports1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/status | Batch set status for given ports
 [**BatchSetProfileOverrideForGivenPorts1**](SwitchAPI.md#batchsetprofileoverrideforgivenports1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/multi-ports/profile-override | Batch set profile-override for given ports
 [**CancelCableTest**](SwitchAPI.md#cancelcabletest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/cancel | Cancel cable test
 [**ClearOswPortCounters**](SwitchAPI.md#clearoswportcounters) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/multi-ports/clear-counters | Clear the switches ports counters
-[**CreateLoopbackInterface**](SwitchAPI.md#createloopbackinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface | Create Loopback Interface
+[**CreateLoopbackInterface**](SwitchAPI.md#createloopbackinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface | Create loopback interface
 [**CreateOswVrf**](SwitchAPI.md#createoswvrf) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs | Create new vrf
 [**CreateStaticRouting**](SwitchAPI.md#createstaticrouting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings | Create switch staticRouting
-[**DeleteLoopbackInterface**](SwitchAPI.md#deleteloopbackinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} | Delete Loopback Interface
+[**CreateSwitchStaticRouting**](SwitchAPI.md#createswitchstaticrouting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings | Create switch staticRouting
+[**DeleteLoopbackInterface**](SwitchAPI.md#deleteloopbackinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} | Delete loopback interface
 [**DeleteOswVrf**](SwitchAPI.md#deleteoswvrf) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs/{vrfId} | Delete vrf
 [**DeletePortTag**](SwitchAPI.md#deleteporttag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag | Delete an existing switch port label
 [**DeleteStaticRouting**](SwitchAPI.md#deletestaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings/{staticRoutingId} | Delete switch staticRouting
-[**DeleteSwitchLag**](SwitchAPI.md#deleteswitchlag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Delete switch lag
-[**GetBatchRpvstInstances**](SwitchAPI.md#getbatchrpvstinstances) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Get Batch Rpvst Instances
-[**GetBatchSelectOswDetailsView**](SwitchAPI.md#getbatchselectoswdetailsview) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/select | Get the switches and ports detail in batches
-[**GetBatchSwitchExistNetworks**](SwitchAPI.md#getbatchswitchexistnetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/exist-network | Get the networks intersections existing on multiple switches
+[**DeleteSwitchLag**](SwitchAPI.md#deleteswitchlag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Delete switch LAG
+[**DeleteSwitchPortTag**](SwitchAPI.md#deleteswitchporttag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag/{tagId} | Delete an existing switch port label
+[**DeleteSwitchStaticRouting**](SwitchAPI.md#deleteswitchstaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId} | Delete switch staticRouting
+[**GetBatchRpvstInstances**](SwitchAPI.md#getbatchrpvstinstances) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Query batch Rpvst Instances
+[**GetBatchSelectOswDetailsView**](SwitchAPI.md#getbatchselectoswdetailsview) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/select | Query the switches and ports detail in batches
+[**GetBatchSwitchExistNetworks**](SwitchAPI.md#getbatchswitchexistnetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/exist-network | Query the networks intersections existing on multiple switches
 [**GetCableTestFullResults**](SwitchAPI.md#getcabletestfullresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/full-results | Get the cable test full results
 [**GetCableTestIncrementResults**](SwitchAPI.md#getcabletestincrementresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/increment-results | Get the cable test increment results
 [**GetCableTestLogs**](SwitchAPI.md#getcabletestlogs) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/logs | Get the cable test logs
 [**GetCableTestOswPorts**](SwitchAPI.md#getcabletestoswports) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/ports | Get the port list used for cable test
-[**GetESGeneralConfig**](SwitchAPI.md#getesgeneralconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config | Get switch general config (Agile Series )
-[**GetESInfo**](SwitchAPI.md#getesinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac} | Get switch info (Agile Series)
-[**GetESNetworkOverview**](SwitchAPI.md#getesnetworkoverview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/network-overview | Query Agile Series switch valid network
+[**GetESGeneralConfig**](SwitchAPI.md#getesgeneralconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config | Get switch general config (Agile series )
+[**GetESInfo**](SwitchAPI.md#getesinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac} | Get switch info (Agile series)
+[**GetESNetworkOverview**](SwitchAPI.md#getesnetworkoverview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/network-overview | Query Agile series switch valid network
 [**GetGeneralConfig**](SwitchAPI.md#getgeneralconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/general-config | Get switch general config
-[**GetGridDhcpUserList**](SwitchAPI.md#getgriddhcpuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/dhcp/user-list | Get switch dhcp user list
-[**GetGridLldpNeighborTable**](SwitchAPI.md#getgridlldpneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lldp-neighbors | Get switch lldp neighbor table
-[**GetGridOspfNeighborTable**](SwitchAPI.md#getgridospfneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ospf-neighbors | Get switch ospf neighbor table
-[**GetGridPortAndLagNetworks1**](SwitchAPI.md#getgridportandlagnetworks1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks | Get the networks used on switch&#39;s ports and LAGs
-[**GetGridPortAndLagNetworksDetail**](SwitchAPI.md#getgridportandlagnetworksdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks-detail | Get the networks detail (including the vlan related ports and lags info) used on switch&#39;s ports and LAGs
+[**GetGridDhcpUserList**](SwitchAPI.md#getgriddhcpuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/dhcp/user-list | Get switch DHCP user list
+[**GetGridLldpNeighborTable**](SwitchAPI.md#getgridlldpneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lldp-neighbors | Get switch LLDP neighbor table
+[**GetGridOspfNeighborTable**](SwitchAPI.md#getgridospfneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ospf-neighbors | Get switch OSPF neighbor table
+[**GetGridPortAndLagNetworks1**](SwitchAPI.md#getgridportandlagnetworks1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks | Get the networks used on switch&#39;s ports and lags
+[**GetGridPortAndLagNetworksDetail**](SwitchAPI.md#getgridportandlagnetworksdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks-detail | Get the networks detail (including the VLAN related ports and lags info) used on switch&#39;s ports and lags
 [**GetGridStaticRouting**](SwitchAPI.md#getgridstaticrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings | Get grid switch staticRouting
+[**GetGridSwitchStaticRouting**](SwitchAPI.md#getgridswitchstaticrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings | Get grid switch staticRouting
 [**GetGridSwitchesPortsCounters**](SwitchAPI.md#getgridswitchesportscounters) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/counters | Get the switches ports counters information
 [**GetGridSwitchesPortsOverview**](SwitchAPI.md#getgridswitchesportsoverview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/overview | Get the switches ports overview
-[**GetGridSwitchesPortsPoe**](SwitchAPI.md#getgridswitchesportspoe) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/poe-info | Get the switches ports poe information
+[**GetGridSwitchesPortsPoe**](SwitchAPI.md#getgridswitchesportspoe) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/poe-info | Get the switches ports PoE information
 [**GetGridVrf**](SwitchAPI.md#getgridvrf) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs | Get the vrfs on the switch
 [**GetL3SwitchUsedSdmNum**](SwitchAPI.md#getl3switchusedsdmnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/l3-sdm-used | Get the used sdm template num on the campus series switches
-[**GetOswDDMInfo**](SwitchAPI.md#getoswddminfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info | Get osw ddm info.
+[**GetOswDDMInfo**](SwitchAPI.md#getoswddminfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ddm/info | Get OSW DDM info
 [**GetOswDetailInfoListForPortsView**](SwitchAPI.md#getoswdetailinfolistforportsview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/switch-detail | Get the switches detail for ports view
-[**GetOswForGivenLanNetworkIdAndVlan**](SwitchAPI.md#getoswforgivenlannetworkidandvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches | Get the paging query for the osws with given network id and vlan
-[**GetOswsDetails**](SwitchAPI.md#getoswsdetails) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/details | Get the details of osws with given omadacid, siteid and macs and stackIds.
+[**GetOswForGivenLanNetworkIdAndVlan**](SwitchAPI.md#getoswforgivenlannetworkidandvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlans/{vlan}/switches | Get the paging query for the osws with given network ID and VLAN
+[**GetOswsDetails**](SwitchAPI.md#getoswsdetails) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/details | Query the details of osws with given omadacid, siteid and MACs and stackIds
 [**GetOswsSupportArpDetect**](SwitchAPI.md#getoswssupportarpdetect) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/supportArpDetect | Get the paging query for the osws that support arp detect.
 [**GetOswsSupportDhcpSnoop**](SwitchAPI.md#getoswssupportdhcpsnoop) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/supportDhcpSnoop | Get the paging query for the osws that support dhcp snoop.
-[**GetPortAndLagNetwork1**](SwitchAPI.md#getportandlagnetwork1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks/{networkId}/vlan/{vlan} | Get the switch&#39;s ports and LAGs that the network affects
+[**GetPortAndLagNetwork1**](SwitchAPI.md#getportandlagnetwork1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/port-lag-networks/{networkId}/vlan/{vlan} | Get the switch&#39;s ports and lags that the network affects
 [**GetPortTags**](SwitchAPI.md#getporttags) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag | Get switch port label list
 [**GetRpvstInstances**](SwitchAPI.md#getrpvstinstances) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/rpvst-instances | Get Rpvst Instances
-[**GetStpInstancesDetail**](SwitchAPI.md#getstpinstancesdetail) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/stp/instance-detail | Get StpInstanceDetail
+[**GetStpInstancesDetail**](SwitchAPI.md#getstpinstancesdetail) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/stp/instance-detail | Query StpInstanceDetail
+[**GetSupportArpDetect**](SwitchAPI.md#getsupportarpdetect) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/support-arp-detect | Get the paging query for the osws that support ARP detect
+[**GetSupportDhcpSnoop**](SwitchAPI.md#getsupportdhcpsnoop) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/support-dhcp-snoop | Get the paging query for the osws that support DHCP snoop
 [**GetSwitchExistNetworks**](SwitchAPI.md#getswitchexistnetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/exist-network | Get the networks existing on the switch
 [**GetSwitchInfo**](SwitchAPI.md#getswitchinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac} | Get switch info
+[**GetSwitchLagUsedFunctions**](SwitchAPI.md#getswitchlagusedfunctions) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId}/used-functions | List functions using the specified LAG
 [**GetSwitchUsedSdmNum**](SwitchAPI.md#getswitchusedsdmnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/sdm-used | Get the used sdm template num on the switch
-[**ListSwitchBriefInterfaces**](SwitchAPI.md#listswitchbriefinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/brief | List Switch Brief Interfaces
-[**ListSwitchInterfaces**](SwitchAPI.md#listswitchinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces | List Switch Interfaces
-[**ListSwitchNetworks**](SwitchAPI.md#listswitchnetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks | Query switch vlan interface infos.
-[**ModfiyLoopbackInterface**](SwitchAPI.md#modfiyloopbackinterface) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} | Modify Loopback Interface
-[**ModifyESGeneralConfig**](SwitchAPI.md#modifyesgeneralconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config | Modify switch general config (Agile Series)
-[**ModifyESLoopbackControl**](SwitchAPI.md#modifyesloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/config/loopback | Modify switch loopback control (Agile Series)
+[**ListSwitchBriefInterfaces**](SwitchAPI.md#listswitchbriefinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/brief | List switch brief interfaces
+[**ListSwitchInterfaceRuntime**](SwitchAPI.md#listswitchinterfaceruntime) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/runtime | List switch interface runtime information
+[**ListSwitchInterfaces**](SwitchAPI.md#listswitchinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces | List switch interfaces
+[**ListSwitchNetworks**](SwitchAPI.md#listswitchnetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks | Query switch VLAN interface infos
+[**ModfiyLoopbackInterface**](SwitchAPI.md#modfiyloopbackinterface) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/loopback-interface/{loopbackInterfaceId} | Modify loopback interface
+[**ModifyESGeneralConfig**](SwitchAPI.md#modifyesgeneralconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/general-config | Modify switch general config (Agile series)
+[**ModifyESLoopbackControl**](SwitchAPI.md#modifyesloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/es/{switchMac}/config/loopback | Modify switch loopback control (Agile series)
 [**ModifyGeneralConfig**](SwitchAPI.md#modifygeneralconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/general-config | Modify switch general config
 [**ModifyLoopbackControl**](SwitchAPI.md#modifyloopbackcontrol) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/config/loopback | Modify switch loopback control
 [**ModifyOswVrf**](SwitchAPI.md#modifyoswvrf) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/vrfs/{vrfId} | Modify vrf
-[**ModifyPmtudStatus1**](SwitchAPI.md#modifypmtudstatus1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/pmtud | Modify Path MTU Discovery
+[**ModifyPmtudStatus1**](SwitchAPI.md#modifypmtudstatus1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/pmtud | Modify Path MTU discovery
 [**ModifyPortTag**](SwitchAPI.md#modifyporttag) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag | Modify an existing switch port label
 [**ModifyStaticRouting**](SwitchAPI.md#modifystaticrouting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/staticRoutings/{staticRoutingId} | Modify switch staticRouting
-[**ModifySwitchLag**](SwitchAPI.md#modifyswitchlag) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Modify switch lag
-[**ModifySwitchNetwork**](SwitchAPI.md#modifyswitchnetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} | Modify switch network config.
+[**ModifySwitchLag**](SwitchAPI.md#modifyswitchlag) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Modify switch LAG
+[**ModifySwitchNetwork**](SwitchAPI.md#modifyswitchnetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/networks/{networkId} | Modify switch network config
 [**ModifySwitchPort**](SwitchAPI.md#modifyswitchport) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port} | Modify switch port
-[**MspMoveToCustomer**](SwitchAPI.md#mspmovetocustomer) | **Post** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move | Move site to target customer
+[**ModifySwitchStaticRouting**](SwitchAPI.md#modifyswitchstaticrouting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId} | Modify switch staticRouting
 [**SetNameForGivenPort1**](SwitchAPI.md#setnameforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/name | Set name for given port
-[**SetPoeModeForGivenPort1**](SwitchAPI.md#setpoemodeforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/poe-mode | Set poe mode for given port
+[**SetPoeModeForGivenPort1**](SwitchAPI.md#setpoemodeforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/poe-mode | Set PoE mode for given port
 [**SetPortModeForGivenPort1**](SwitchAPI.md#setportmodeforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/status | Set port status for given port
 [**SetProfileForGivenPort1**](SwitchAPI.md#setprofileforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/profile | Set profile for given port
+[**SetProfileForGivenPortV2**](SwitchAPI.md#setprofileforgivenportv2) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/profiles | Set profile for given port
 [**SetProfileOverrideForGivenPort1**](SwitchAPI.md#setprofileoverrideforgivenport1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/profile-override | Set profile-override for given port
 [**StartCableTest**](SwitchAPI.md#startcabletest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/start | Start cable test
 
@@ -87,7 +96,7 @@ Method | HTTP request | Description
 
 ## AddPortTag
 
-> PortTagOpenApiVO AddPortTag(ctx, omadacId, siteId).CreatePortTagOpenApiVO(createPortTagOpenApiVO).Execute()
+> OperationResponseCreatePortTagResVO AddPortTag(ctx, omadacId, siteId).CreatePortTagOpenApiVO(createPortTagOpenApiVO).Execute()
 
 Create new switch port label
 
@@ -117,7 +126,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.AddPortTag``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddPortTag`: PortTagOpenApiVO
+	// response from `AddPortTag`: OperationResponseCreatePortTagResVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.AddPortTag`: %v\n", resp)
 }
 ```
@@ -144,7 +153,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PortTagOpenApiVO**](PortTagOpenApiVO.md)
+[**OperationResponseCreatePortTagResVO**](OperationResponseCreatePortTagResVO.md)
 
 ### Authorization
 
@@ -164,7 +173,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BatchApplySwitchNetwork(ctx, omadacId, siteId, switchMac).BatchApplyOswNetworkOpenApi(batchApplyOswNetworkOpenApi).Execute()
 
-Batch modify switch vlan interfaces.
+Batch modify switch VLAN interfaces
 
 
 
@@ -242,7 +251,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BatchModifyESLoopbackControl(ctx, omadacId, siteId).EasyManagedSwitchBatchLoopbackControl(easyManagedSwitchBatchLoopbackControl).Execute()
 
-Batch modify switch loopback control (Agile Series)
+Batch modify switch loopback control (Agile series)
 
 
 
@@ -545,7 +554,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswPoeResultOpenApiVO BatchPortPoERecovery(ctx, omadacId, siteId, switchMac).OswPoeRecoverOpenApiVO(oswPoeRecoverOpenApiVO).Execute()
 
-Switch port poe recovery.
+Switch port PoE recovery
 
 
 
@@ -701,7 +710,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BatchSetPoeModeForGivenPorts1(ctx, omadacId, siteId, switchMac).SwitchPortsPoe(switchPortsPoe).Execute()
 
-Batch set poe mode for given ports
+Batch set PoE mode for given ports
 
 
 
@@ -1086,7 +1095,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswLoopbackInterfaceResultOpenApiVO CreateLoopbackInterface(ctx, omadacId, siteId, switchMac).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 
-Create Loopback Interface
+Create loopback interface
 
 
 
@@ -1316,11 +1325,89 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateSwitchStaticRouting
+
+> OperationResponseWithoutResult CreateSwitchStaticRouting(ctx, omadacId, siteId, switchMac).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+
+Create switch staticRouting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	oswStaticRoutingConfigOpenApiVO := *openapiclient.NewOswStaticRoutingConfigOpenApiVO([]string{"Destinations_example"}, int32(123), int32(123), "NextHopIp_example", false) // OswStaticRoutingConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.CreateSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.CreateSwitchStaticRouting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateSwitchStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.CreateSwitchStaticRouting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSwitchStaticRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **oswStaticRoutingConfigOpenApiVO** | [**OswStaticRoutingConfigOpenApiVO**](OswStaticRoutingConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteLoopbackInterface
 
 > OperationResponse DeleteLoopbackInterface(ctx, omadacId, siteId, switchMac, loopbackInterfaceId).Execute()
 
-Delete Loopback Interface
+Delete loopback interface
 
 
 
@@ -1632,7 +1719,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseString DeleteSwitchLag(ctx, omadacId, siteId, switchMac, lagId).Execute()
 
-Delete switch lag
+Delete switch LAG
 
 
 
@@ -1652,7 +1739,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	lagId := "lagId_example" // string | Lag ID
+	lagId := "lagId_example" // string | LAG ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1675,7 +1762,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**lagId** | **string** | Lag ID | 
+**lagId** | **string** | LAG ID | 
 
 ### Other Parameters
 
@@ -1707,11 +1794,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetBatchRpvstInstances
+## DeleteSwitchPortTag
 
-> OperationResponse GetBatchRpvstInstances(ctx, omadacId, siteId).RequestBody(requestBody).Execute()
+> OperationResponseWithoutResult DeleteSwitchPortTag(ctx, omadacId, siteId, tagId).Execute()
 
-Get Batch Rpvst Instances
+Delete an existing switch port label
 
 
 
@@ -1730,16 +1817,171 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	requestBody := []string{"Property_example"} // []string | 
+	tagId := "tagId_example" // string | Tag ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SwitchAPI.GetBatchRpvstInstances(context.Background(), omadacId, siteId).RequestBody(requestBody).Execute()
+	resp, r, err := apiClient.SwitchAPI.DeleteSwitchPortTag(context.Background(), omadacId, siteId, tagId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.DeleteSwitchPortTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSwitchPortTag`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.DeleteSwitchPortTag`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**tagId** | **string** | Tag ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSwitchPortTagRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteSwitchStaticRouting
+
+> OperationResponseWithoutResult DeleteSwitchStaticRouting(ctx, omadacId, siteId, switchMac, staticRoutingId).Execute()
+
+Delete switch staticRouting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	staticRoutingId := "staticRoutingId_example" // string | Static routing ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.DeleteSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac, staticRoutingId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.DeleteSwitchStaticRouting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSwitchStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.DeleteSwitchStaticRouting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+**staticRoutingId** | **string** | Static routing ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSwitchStaticRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBatchRpvstInstances
+
+> OperationResponseListOswRpvstInstanceVO GetBatchRpvstInstances(ctx, omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
+
+Query batch Rpvst Instances
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	oswMacListVO := *openapiclient.NewOswMacListVO([]string{"SwitchMacList_example"}) // OswMacListVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.GetBatchRpvstInstances(context.Background(), omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetBatchRpvstInstances``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBatchRpvstInstances`: OperationResponse
+	// response from `GetBatchRpvstInstances`: OperationResponseListOswRpvstInstanceVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetBatchRpvstInstances`: %v\n", resp)
 }
 ```
@@ -1762,11 +2004,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **requestBody** | **[]string** |  | 
+ **oswMacListVO** | [**OswMacListVO**](OswMacListVO.md) |  | 
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseListOswRpvstInstanceVO**](OperationResponseListOswRpvstInstanceVO.md)
 
 ### Authorization
 
@@ -1786,7 +2028,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswDetailBatchSelectedVO GetBatchSelectOswDetailsView(ctx, omadacId, siteId).MultiOswPortSelectVO(multiOswPortSelectVO).Execute()
 
-Get the switches and ports detail in batches
+Query the switches and ports detail in batches
 
 
 
@@ -1859,9 +2101,9 @@ Name | Type | Description  | Notes
 
 ## GetBatchSwitchExistNetworks
 
-> OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO GetBatchSwitchExistNetworks(ctx, omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
+> OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO GetBatchSwitchExistNetworks(ctx, omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
 
-Get the networks intersections existing on multiple switches
+Query the networks intersections existing on multiple switches
 
 
 
@@ -1889,7 +2131,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetBatchSwitchExistNetworks``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBatchSwitchExistNetworks`: OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
+	// response from `GetBatchSwitchExistNetworks`: OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetBatchSwitchExistNetworks`: %v\n", resp)
 }
 ```
@@ -1916,7 +2158,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO**](OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO.md)
+[**OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO**](OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO.md)
 
 ### Authorization
 
@@ -2240,7 +2482,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseEasyManagedSwitchGeneralConfigDetail GetESGeneralConfig(ctx, omadacId, siteId, switchMac).Execute()
 
-Get switch general config (Agile Series )
+Get switch general config (Agile series )
 
 
 
@@ -2316,7 +2558,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseEasyManageOverviewInfo GetESInfo(ctx, omadacId, siteId, switchMac).Execute()
 
-Get switch info (Agile Series)
+Get switch info (Agile series)
 
 
 
@@ -2392,7 +2634,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListNetworkPortsAssociationVO GetESNetworkOverview(ctx, omadacId, siteId, switchMac).Execute()
 
-Query Agile Series switch valid network
+Query Agile series switch valid network
 
 
 
@@ -2544,7 +2786,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDhcpUserGridVODhcpUserVO GetGridDhcpUserList(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
 
-Get switch dhcp user list
+Get switch DHCP user list
 
 
 
@@ -2564,8 +2806,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2599,8 +2841,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2624,7 +2866,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOswLldpNeighborVO GetGridLldpNeighborTable(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).SortsPortId(sortsPortId).SearchKey(searchKey).Execute()
 
-Get switch lldp neighbor table
+Get switch LLDP neighbor table
 
 
 
@@ -2644,8 +2886,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsPortId := "sortsPortId_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName (optional)
 
@@ -2681,8 +2923,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsPortId** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName | 
 
@@ -2708,7 +2950,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO GetGridOspfNeighborTable(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).SortsNeighborInterface(sortsNeighborInterface).FiltersNeighborInterface(filtersNeighborInterface).FiltersProcessId(filtersProcessId).SearchKey(searchKey).Execute()
 
-Get switch ospf neighbor table
+Get switch OSPF neighbor table
 
 
 
@@ -2728,8 +2970,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsNeighborInterface := "sortsNeighborInterface_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersNeighborInterface := []string{"Inner_example"} // []string | Filter query parameters, support field neighborInterface (optional)
 	filtersProcessId := "filtersProcessId_example" // string | Filter query parameters, support field processId (optional)
@@ -2767,8 +3009,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsNeighborInterface** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersNeighborInterface** | **[]string** | Filter query parameters, support field neighborInterface | 
  **filtersProcessId** | **string** | Filter query parameters, support field processId | 
@@ -2794,9 +3036,9 @@ Name | Type | Description  | Notes
 
 ## GetGridPortAndLagNetworks1
 
-> GridVOOswNetworkBriefInfoOpenApiVO GetGridPortAndLagNetworks1(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswNetworkBriefInfoOpenApiVO GetGridPortAndLagNetworks1(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
 
-Get the networks used on switch's ports and LAGs
+Get the networks used on switch's ports and lags
 
 
 
@@ -2816,8 +3058,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2826,7 +3068,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetGridPortAndLagNetworks1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridPortAndLagNetworks1`: GridVOOswNetworkBriefInfoOpenApiVO
+	// response from `GetGridPortAndLagNetworks1`: OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetGridPortAndLagNetworks1`: %v\n", resp)
 }
 ```
@@ -2851,12 +3093,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswNetworkBriefInfoOpenApiVO**](GridVOOswNetworkBriefInfoOpenApiVO.md)
+[**OperationResponseGridVOOswNetworkBriefInfoOpenApiVO**](OperationResponseGridVOOswNetworkBriefInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -2874,9 +3116,9 @@ Name | Type | Description  | Notes
 
 ## GetGridPortAndLagNetworksDetail
 
-> GridVOOswNetworkDetailInfoOpenApiVO GetGridPortAndLagNetworksDetail(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswNetworkDetailInfoOpenApiVO GetGridPortAndLagNetworksDetail(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
 
-Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
+Get the networks detail (including the VLAN related ports and lags info) used on switch's ports and lags
 
 
 
@@ -2896,8 +3138,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2906,7 +3148,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetGridPortAndLagNetworksDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridPortAndLagNetworksDetail`: GridVOOswNetworkDetailInfoOpenApiVO
+	// response from `GetGridPortAndLagNetworksDetail`: OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetGridPortAndLagNetworksDetail`: %v\n", resp)
 }
 ```
@@ -2931,12 +3173,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswNetworkDetailInfoOpenApiVO**](GridVOOswNetworkDetailInfoOpenApiVO.md)
+[**OperationResponseGridVOOswNetworkDetailInfoOpenApiVO**](OperationResponseGridVOOswNetworkDetailInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -2976,8 +3218,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3011,8 +3253,88 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO**](OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridSwitchStaticRouting
+
+> OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO GetGridSwitchStaticRouting(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+
+Get grid switch staticRouting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.GetGridSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetGridSwitchStaticRouting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridSwitchStaticRouting`: OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetGridSwitchStaticRouting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridSwitchStaticRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3055,8 +3377,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3088,8 +3410,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3132,8 +3454,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3165,8 +3487,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3190,7 +3512,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOswPortsSettingPoeVO GetGridSwitchesPortsPoe(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get the switches ports poe information
+Get the switches ports PoE information
 
 
 
@@ -3209,8 +3531,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3242,8 +3564,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3287,8 +3609,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3322,8 +3644,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3423,7 +3745,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswDDMInfoOpenApiVO GetOswDDMInfo(ctx, omadacId, siteId, switchMac).Execute()
 
-Get osw ddm info.
+Get OSW DDM info
 
 
 
@@ -3570,9 +3892,9 @@ Name | Type | Description  | Notes
 
 ## GetOswForGivenLanNetworkIdAndVlan
 
-> OperationResponse GetOswForGivenLanNetworkIdAndVlan(ctx, omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswDataVO GetOswForGivenLanNetworkIdAndVlan(ctx, omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).Execute()
 
-Get the paging query for the osws with given network id and vlan
+Get the paging query for the osws with given network ID and VLAN
 
 
 
@@ -3589,12 +3911,12 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	networkId := "networkId_example" // string | networkId
-	vlan := "vlan_example" // string | vlan
+	networkId := "networkId_example" // string | Network ID
+	vlan := "vlan_example" // string | VLAN ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3603,7 +3925,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetOswForGivenLanNetworkIdAndVlan``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOswForGivenLanNetworkIdAndVlan`: OperationResponse
+	// response from `GetOswForGivenLanNetworkIdAndVlan`: OperationResponseGridVOOswDataVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetOswForGivenLanNetworkIdAndVlan`: %v\n", resp)
 }
 ```
@@ -3616,8 +3938,8 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**networkId** | **string** | networkId | 
-**vlan** | **string** | vlan | 
+**networkId** | **string** | Network ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -3626,16 +3948,16 @@ Other parameters are passed through a pointer to a apiGetOswForGivenLanNetworkId
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseGridVOOswDataVO**](OperationResponseGridVOOswDataVO.md)
 
 ### Authorization
 
@@ -3653,9 +3975,9 @@ Name | Type | Description  | Notes
 
 ## GetOswsDetails
 
-> OperationResponse GetOswsDetails(ctx, omadacId, siteId).OswDetailOpenApiVO(oswDetailOpenApiVO).Execute()
+> OperationResponseListOswDataVO GetOswsDetails(ctx, omadacId, siteId).OswDetailOpenApiVO(oswDetailOpenApiVO).Execute()
 
-Get the details of osws with given omadacid, siteid and macs and stackIds.
+Query the details of osws with given omadacid, siteid and MACs and stackIds
 
 
 
@@ -3683,7 +4005,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetOswsDetails``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOswsDetails`: OperationResponse
+	// response from `GetOswsDetails`: OperationResponseListOswDataVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetOswsDetails`: %v\n", resp)
 }
 ```
@@ -3710,7 +4032,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseListOswDataVO**](OperationResponseListOswDataVO.md)
 
 ### Authorization
 
@@ -3747,10 +4069,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3780,10 +4102,10 @@ Other parameters are passed through a pointer to a apiGetOswsSupportArpDetectReq
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3824,10 +4146,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3857,10 +4179,10 @@ Other parameters are passed through a pointer to a apiGetOswsSupportDhcpSnoopReq
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3882,9 +4204,9 @@ Name | Type | Description  | Notes
 
 ## GetPortAndLagNetwork1
 
-> OswPortAndLagNetworkVO GetPortAndLagNetwork1(ctx, omadacId, siteId, switchMac, networkId, vlan).Execute()
+> OperationResponseOswPortAndLagNetworkVO GetPortAndLagNetwork1(ctx, omadacId, siteId, switchMac, networkId, vlan).Execute()
 
-Get the switch's ports and LAGs that the network affects
+Get the switch's ports and lags that the network affects
 
 
 
@@ -3904,8 +4226,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	networkId := "networkId_example" // string | Switch network ID.
-	vlan := "vlan_example" // string | VLAN.
+	networkId := "networkId_example" // string | Network ID
+	vlan := "vlan_example" // string | VLAN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3914,7 +4236,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetPortAndLagNetwork1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPortAndLagNetwork1`: OswPortAndLagNetworkVO
+	// response from `GetPortAndLagNetwork1`: OperationResponseOswPortAndLagNetworkVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetPortAndLagNetwork1`: %v\n", resp)
 }
 ```
@@ -3928,8 +4250,8 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**networkId** | **string** | Switch network ID. | 
-**vlan** | **string** | VLAN. | 
+**networkId** | **string** | Network ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -3946,7 +4268,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md)
+[**OperationResponseOswPortAndLagNetworkVO**](OperationResponseOswPortAndLagNetworkVO.md)
 
 ### Authorization
 
@@ -3964,7 +4286,7 @@ Name | Type | Description  | Notes
 
 ## GetPortTags
 
-> []PortTagOpenApiVO GetPortTags(ctx, omadacId, siteId).Execute()
+> OperationResponseListPortTagOpenApiVO GetPortTags(ctx, omadacId, siteId).Execute()
 
 Get switch port label list
 
@@ -3993,7 +4315,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetPortTags``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPortTags`: []PortTagOpenApiVO
+	// response from `GetPortTags`: OperationResponseListPortTagOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetPortTags`: %v\n", resp)
 }
 ```
@@ -4019,7 +4341,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]PortTagOpenApiVO**](PortTagOpenApiVO.md)
+[**OperationResponseListPortTagOpenApiVO**](OperationResponseListPortTagOpenApiVO.md)
 
 ### Authorization
 
@@ -4037,7 +4359,7 @@ Name | Type | Description  | Notes
 
 ## GetRpvstInstances
 
-> OperationResponse GetRpvstInstances(ctx, omadacId, siteId, switchMac).Execute()
+> OperationResponseListOswRpvstInstanceVO GetRpvstInstances(ctx, omadacId, siteId, switchMac).Execute()
 
 Get Rpvst Instances
 
@@ -4067,7 +4389,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetRpvstInstances``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRpvstInstances`: OperationResponse
+	// response from `GetRpvstInstances`: OperationResponseListOswRpvstInstanceVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetRpvstInstances`: %v\n", resp)
 }
 ```
@@ -4095,7 +4417,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseListOswRpvstInstanceVO**](OperationResponseListOswRpvstInstanceVO.md)
 
 ### Authorization
 
@@ -4113,9 +4435,9 @@ Name | Type | Description  | Notes
 
 ## GetStpInstancesDetail
 
-> OperationResponse GetStpInstancesDetail(ctx, omadacId, siteId, switchMac).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
+> OperationResponseStpInstanceDetailResponseVO GetStpInstancesDetail(ctx, omadacId, siteId, switchMac).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
 
-Get StpInstanceDetail
+Query StpInstanceDetail
 
 
 
@@ -4144,7 +4466,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetStpInstancesDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetStpInstancesDetail`: OperationResponse
+	// response from `GetStpInstancesDetail`: OperationResponseStpInstanceDetailResponseVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetStpInstancesDetail`: %v\n", resp)
 }
 ```
@@ -4173,7 +4495,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseStpInstanceDetailResponseVO**](OperationResponseStpInstanceDetailResponseVO.md)
 
 ### Authorization
 
@@ -4189,9 +4511,163 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetSupportArpDetect
+
+> OperationResponseGridVOOswDataVO GetSupportArpDetect(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get the paging query for the osws that support ARP detect
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.GetSupportArpDetect(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetSupportArpDetect``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSupportArpDetect`: OperationResponseGridVOOswDataVO
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetSupportArpDetect`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSupportArpDetectRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOOswDataVO**](OperationResponseGridVOOswDataVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSupportDhcpSnoop
+
+> OperationResponseGridVOOswDataVO GetSupportDhcpSnoop(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get the paging query for the osws that support DHCP snoop
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.GetSupportDhcpSnoop(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetSupportDhcpSnoop``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSupportDhcpSnoop`: OperationResponseGridVOOswDataVO
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetSupportDhcpSnoop`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSupportDhcpSnoopRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOOswDataVO**](OperationResponseGridVOOswDataVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetSwitchExistNetworks
 
-> OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO GetSwitchExistNetworks(ctx, omadacId, siteId, switchMac).Execute()
+> OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO GetSwitchExistNetworks(ctx, omadacId, siteId, switchMac).Execute()
 
 Get the networks existing on the switch
 
@@ -4221,7 +4697,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetSwitchExistNetworks``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSwitchExistNetworks`: OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
+	// response from `GetSwitchExistNetworks`: OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetSwitchExistNetworks`: %v\n", resp)
 }
 ```
@@ -4249,7 +4725,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO**](OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO.md)
+[**OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO**](OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO.md)
 
 ### Authorization
 
@@ -4326,6 +4802,85 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseSwitchOverviewInfo**](OperationResponseSwitchOverviewInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSwitchLagUsedFunctions
+
+> OperationResponseListString GetSwitchLagUsedFunctions(ctx, omadacId, siteId, switchMac, lagId).Execute()
+
+List functions using the specified LAG
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	lagId := "lagId_example" // string | LAG ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.GetSwitchLagUsedFunctions(context.Background(), omadacId, siteId, switchMac, lagId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetSwitchLagUsedFunctions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSwitchLagUsedFunctions`: OperationResponseListString
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetSwitchLagUsedFunctions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+**lagId** | **string** | LAG ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSwitchLagUsedFunctionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseListString**](OperationResponseListString.md)
 
 ### Authorization
 
@@ -4421,7 +4976,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswInterfaceBriefVO ListSwitchBriefInterfaces(ctx, omadacId, siteId, switchMac).Execute()
 
-List Switch Brief Interfaces
+List switch brief interfaces
 
 
 
@@ -4493,11 +5048,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListSwitchInterfaces
+## ListSwitchInterfaceRuntime
 
-> OperationResponseOswInterfaceGridOswInterfaceOpenApi ListSwitchInterfaces(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+> OperationResponseListOswInterfaceOpenApi ListSwitchInterfaceRuntime(ctx, omadacId, siteId, switchMac).InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO).Execute()
 
-List Switch Interfaces
+List switch interface runtime information
 
 
 
@@ -4517,8 +5072,86 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	interfaceRelatedIdsRequestVO := *openapiclient.NewInterfaceRelatedIdsRequestVO([]openapiclient.InterfaceRelatedIdsVO{*openapiclient.NewInterfaceRelatedIdsVO(int32(123))}) // InterfaceRelatedIdsRequestVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.ListSwitchInterfaceRuntime(context.Background(), omadacId, siteId, switchMac).InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.ListSwitchInterfaceRuntime``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListSwitchInterfaceRuntime`: OperationResponseListOswInterfaceOpenApi
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.ListSwitchInterfaceRuntime`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListSwitchInterfaceRuntimeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **interfaceRelatedIdsRequestVO** | [**InterfaceRelatedIdsRequestVO**](InterfaceRelatedIdsRequestVO.md) |  | 
+
+### Return type
+
+[**OperationResponseListOswInterfaceOpenApi**](OperationResponseListOswInterfaceOpenApi.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListSwitchInterfaces
+
+> OperationResponseOswInterfaceGridOswInterfaceOpenApi ListSwitchInterfaces(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
+
+List switch interfaces
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4552,8 +5185,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -4577,7 +5210,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswNetworkGridOswNetworkOpenApi ListSwitchNetworks(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).Execute()
 
-Query switch vlan interface infos.
+Query switch VLAN interface infos
 
 
 
@@ -4597,8 +5230,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4632,8 +5265,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -4657,7 +5290,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse ModfiyLoopbackInterface(ctx, omadacId, siteId, switchMac, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 
-Modify Loopback Interface
+Modify loopback interface
 
 
 
@@ -4738,7 +5371,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseESDetailVO ModifyESGeneralConfig(ctx, omadacId, siteId, switchMac).EasyManagedSwitchGeneralConfig(easyManagedSwitchGeneralConfig).Execute()
 
-Modify switch general config (Agile Series)
+Modify switch general config (Agile series)
 
 
 
@@ -4816,7 +5449,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyESLoopbackControl(ctx, omadacId, siteId, switchMac).EasyManagedSwitchLoopbackControl(easyManagedSwitchLoopbackControl).Execute()
 
-Modify switch loopback control (Agile Series)
+Modify switch loopback control (Agile series)
 
 
 
@@ -5131,7 +5764,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse ModifyPmtudStatus1(ctx, omadacId, siteId, switchMac).OswPmtudVO(oswPmtudVO).Execute()
 
-Modify Path MTU Discovery
+Modify Path MTU discovery
 
 
 
@@ -5151,7 +5784,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	oswPmtudVO := *openapiclient.NewOswPmtudVO() // OswPmtudVO | 
+	oswPmtudVO := *openapiclient.NewOswPmtudVO(false) // OswPmtudVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5365,7 +5998,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseString ModifySwitchLag(ctx, omadacId, siteId, switchMac, lagId).OswLagSettingVO(oswLagSettingVO).Execute()
 
-Modify switch lag
+Modify switch LAG
 
 
 
@@ -5385,7 +6018,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	lagId := "lagId_example" // string | Lag ID
+	lagId := "lagId_example" // string | LAG ID
 	oswLagSettingVO := *openapiclient.NewOswLagSettingVO() // OswLagSettingVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -5409,7 +6042,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**lagId** | **string** | Lag ID | 
+**lagId** | **string** | LAG ID | 
 
 ### Other Parameters
 
@@ -5446,7 +6079,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseIdVO ModifySwitchNetwork(ctx, omadacId, siteId, switchMac, networkId).OswNetworkOpenApi(oswNetworkOpenApi).Execute()
 
-Modify switch network config.
+Modify switch network config
 
 
 
@@ -5466,7 +6099,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	networkId := "networkId_example" // string | Switch network ID.
+	networkId := "networkId_example" // string | Network ID
 	oswNetworkOpenApi := *openapiclient.NewOswNetworkOpenApi("Id_example", int32(123), false, int32(123)) // OswNetworkOpenApi | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -5490,7 +6123,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**networkId** | **string** | Switch network ID. | 
+**networkId** | **string** | Network ID | 
 
 ### Other Parameters
 
@@ -5604,11 +6237,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## MspMoveToCustomer
+## ModifySwitchStaticRouting
 
-> OperationResponseWithoutResult MspMoveToCustomer(ctx, mspId, customerId, siteId).MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifySwitchStaticRouting(ctx, omadacId, siteId, switchMac, staticRoutingId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
 
-Move site to target customer
+Modify switch staticRouting
 
 
 
@@ -5625,20 +6258,21 @@ import (
 )
 
 func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
+	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	moveToCustomerOpenApiVO := *openapiclient.NewMoveToCustomerOpenApiVO("Customer_example") // MoveToCustomerOpenApiVO | 
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	staticRoutingId := "staticRoutingId_example" // string | Static routing ID
+	oswStaticRoutingConfigOpenApiVO := *openapiclient.NewOswStaticRoutingConfigOpenApiVO([]string{"Destinations_example"}, int32(123), int32(123), "NextHopIp_example", false) // OswStaticRoutingConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SwitchAPI.MspMoveToCustomer(context.Background(), mspId, customerId, siteId).MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO).Execute()
+	resp, r, err := apiClient.SwitchAPI.ModifySwitchStaticRouting(context.Background(), omadacId, siteId, switchMac, staticRoutingId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.MspMoveToCustomer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.ModifySwitchStaticRouting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `MspMoveToCustomer`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.MspMoveToCustomer`: %v\n", resp)
+	// response from `ModifySwitchStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.ModifySwitchStaticRouting`: %v\n", resp)
 }
 ```
 
@@ -5648,13 +6282,14 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
+**omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+**staticRoutingId** | **string** | Static routing ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiMspMoveToCustomerRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifySwitchStaticRoutingRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -5662,7 +6297,8 @@ Name | Type | Description  | Notes
 
 
 
- **moveToCustomerOpenApiVO** | [**MoveToCustomerOpenApiVO**](MoveToCustomerOpenApiVO.md) |  | 
+
+ **oswStaticRoutingConfigOpenApiVO** | [**OswStaticRoutingConfigOpenApiVO**](OswStaticRoutingConfigOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -5767,7 +6403,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult SetPoeModeForGivenPort1(ctx, omadacId, siteId, switchMac, port).SwitchPortPoe(switchPortPoe).Execute()
 
-Set poe mode for given port
+Set PoE mode for given port
 
 
 
@@ -5787,7 +6423,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	port := "port_example" // string | Port
+	port := "port_example" // string | Port ID
 	switchPortPoe := *openapiclient.NewSwitchPortPoe(int32(123)) // SwitchPortPoe | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -5811,7 +6447,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**port** | **string** | Port | 
+**port** | **string** | Port ID | 
 
 ### Other Parameters
 
@@ -5868,7 +6504,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	port := "port_example" // string | Port
+	port := "port_example" // string | Port ID
 	switchPortStatus := *openapiclient.NewSwitchPortStatus(int32(123)) // SwitchPortStatus | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -5892,7 +6528,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**port** | **string** | Port | 
+**port** | **string** | Port ID | 
 
 ### Other Parameters
 
@@ -5978,6 +6614,87 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiSetProfileForGivenPort1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **switchProfileID** | [**SwitchProfileID**](SwitchProfileID.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetProfileForGivenPortV2
+
+> OperationResponseWithoutResult SetProfileForGivenPortV2(ctx, omadacId, siteId, switchMac, port).SwitchProfileID(switchProfileID).Execute()
+
+Set profile for given port
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	port := "port_example" // string | Port ID
+	switchProfileID := *openapiclient.NewSwitchProfileID("ProfileId_example") // SwitchProfileID | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SwitchAPI.SetProfileForGivenPortV2(context.Background(), omadacId, siteId, switchMac, port).SwitchProfileID(switchProfileID).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.SetProfileForGivenPortV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetProfileForGivenPortV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.SetProfileForGivenPortV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+**port** | **string** | Port ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSetProfileForGivenPortV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes

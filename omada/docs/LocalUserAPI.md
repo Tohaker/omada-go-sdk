@@ -1,26 +1,27 @@
 # LocalUserAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**ClearLocalUserDynamicMac**](LocalUserAPI.md#clearlocaluserdynamicmac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id}/clear-dynamic-mac | Clear dynamic mac
+[**BatchDeleteLocalUsers**](LocalUserAPI.md#batchdeletelocalusers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/batch-delete | Batch delete local users
+[**ClearLocalUserDynamicMac**](LocalUserAPI.md#clearlocaluserdynamicmac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId}/clear-dynamic-mac | Clear dynamic MAC
 [**CreateLocalUser**](LocalUserAPI.md#createlocaluser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers | Create a new local user
-[**DeleteLocalUser**](LocalUserAPI.md#deletelocaluser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id} | Delete an existing localuser
+[**DeleteLocalUser**](LocalUserAPI.md#deletelocaluser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId} | Delete an existing localuser
 [**DeleteSelectedLocalUsers**](LocalUserAPI.md#deleteselectedlocalusers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/batch/delete | Batch delete local users
-[**DownloadLocalUsers**](LocalUserAPI.md#downloadlocalusers) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/local-users | Download local user file (excel or csv) by localhost
-[**GetLocalUser**](LocalUserAPI.md#getlocaluser) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id} | Get a local user for given localuserId
+[**DownloadLocalUsers**](LocalUserAPI.md#downloadlocalusers) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/local-users | Download local user file (excel or CSV) by localhost
+[**GetLocalUser**](LocalUserAPI.md#getlocaluser) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId} | Get a local user for given localuserId
 [**GetLocalUsers**](LocalUserAPI.md#getlocalusers) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers | Get local user list
-[**ModifyLocalUser**](LocalUserAPI.md#modifylocaluser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{id} | Modify an existing localuser
-[**UploadLocalUsers**](LocalUserAPI.md#uploadlocalusers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/local-users | Upload local user file (excel or csv) by localhost
+[**ModifyLocalUser**](LocalUserAPI.md#modifylocaluser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/localusers/{localUserId} | Modify an existing localuser
+[**UploadLocalUsers**](LocalUserAPI.md#uploadlocalusers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/files/hotspot/local-users | Upload local user file (excel or CSV) by localhost
 
 
 
-## ClearLocalUserDynamicMac
+## BatchDeleteLocalUsers
 
-> OperationResponseWithoutResult ClearLocalUserDynamicMac(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult BatchDeleteLocalUsers(ctx, omadacId, siteId).SelectLocalUsersOpenApiVO(selectLocalUsersOpenApiVO).Execute()
 
-Clear dynamic mac
+Batch delete local users
 
 
 
@@ -39,11 +40,86 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Local user ID
+	selectLocalUsersOpenApiVO := *openapiclient.NewSelectLocalUsersOpenApiVO(int32(123)) // SelectLocalUsersOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LocalUserAPI.ClearLocalUserDynamicMac(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.LocalUserAPI.BatchDeleteLocalUsers(context.Background(), omadacId, siteId).SelectLocalUsersOpenApiVO(selectLocalUsersOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.BatchDeleteLocalUsers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteLocalUsers`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `LocalUserAPI.BatchDeleteLocalUsers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteLocalUsersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **selectLocalUsersOpenApiVO** | [**SelectLocalUsersOpenApiVO**](SelectLocalUsersOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ClearLocalUserDynamicMac
+
+> OperationResponseWithoutResult ClearLocalUserDynamicMac(ctx, omadacId, siteId, localUserId).Execute()
+
+Clear dynamic MAC
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	localUserId := "localUserId_example" // string | Local user ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LocalUserAPI.ClearLocalUserDynamicMac(context.Background(), omadacId, siteId, localUserId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.ClearLocalUserDynamicMac``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,7 +137,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Local user ID | 
+**localUserId** | **string** | Local user ID | 
 
 ### Other Parameters
 
@@ -115,7 +191,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	createLocalUserOpenApiVO := *openapiclient.NewCreateLocalUserOpenApiVO(int32(123), false, int64(123), "Password_example", []string{"Portals_example"}, *openapiclient.NewRateLimitOpenApiVO(int32(123)), false, "UserName_example") // CreateLocalUserOpenApiVO | 
+	createLocalUserOpenApiVO := *openapiclient.NewCreateLocalUserOpenApiVO(int32(123), false, int64(123), "Password_example", *openapiclient.NewRateLimitOpenApiVO(int32(123)), false, "UserName_example") // CreateLocalUserOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -169,7 +245,7 @@ Name | Type | Description  | Notes
 
 ## DeleteLocalUser
 
-> OperationResponseWithoutResult DeleteLocalUser(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteLocalUser(ctx, omadacId, siteId, localUserId).Execute()
 
 Delete an existing localuser
 
@@ -190,11 +266,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Local user ID
+	localUserId := "localUserId_example" // string | Local user ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LocalUserAPI.DeleteLocalUser(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.LocalUserAPI.DeleteLocalUser(context.Background(), omadacId, siteId, localUserId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.DeleteLocalUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -212,7 +288,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Local user ID | 
+**localUserId** | **string** | Local user ID | 
 
 ### Other Parameters
 
@@ -322,7 +398,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse DownloadLocalUsers(ctx, omadacId, siteId).Portals(portals).FileType(fileType).SearchKey(searchKey).Execute()
 
-Download local user file (excel or csv) by localhost
+Download local user file (excel or CSV) by localhost
 
 
 
@@ -399,7 +475,7 @@ Name | Type | Description  | Notes
 
 ## GetLocalUser
 
-> OperationResponseLocalUserOpenApiVO GetLocalUser(ctx, omadacId, siteId, id).Execute()
+> OperationResponseLocalUserOpenApiVO GetLocalUser(ctx, omadacId, siteId, localUserId).Execute()
 
 Get a local user for given localuserId
 
@@ -420,11 +496,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | local user ID
+	localUserId := "localUserId_example" // string | Local user ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LocalUserAPI.GetLocalUser(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.LocalUserAPI.GetLocalUser(context.Background(), omadacId, siteId, localUserId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.GetLocalUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -442,7 +518,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | local user ID | 
+**localUserId** | **string** | Local user ID | 
 
 ### Other Parameters
 
@@ -496,8 +572,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field user_name (optional)
 
@@ -531,8 +607,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field user_name | 
 
@@ -556,7 +632,7 @@ Name | Type | Description  | Notes
 
 ## ModifyLocalUser
 
-> OperationResponseWithoutResult ModifyLocalUser(ctx, omadacId, siteId, id).ModifyLocalUserOpenApiVO(modifyLocalUserOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyLocalUser(ctx, omadacId, siteId, localUserId).ModifyLocalUserOpenApiVO(modifyLocalUserOpenApiVO).Execute()
 
 Modify an existing localuser
 
@@ -577,12 +653,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Local user ID
-	modifyLocalUserOpenApiVO := *openapiclient.NewModifyLocalUserOpenApiVO(int32(123), false, int64(123), "Password_example", []string{"Portals_example"}, *openapiclient.NewRateLimitOpenApiVO(int32(123)), false) // ModifyLocalUserOpenApiVO | 
+	localUserId := "localUserId_example" // string | Local user ID
+	modifyLocalUserOpenApiVO := *openapiclient.NewModifyLocalUserOpenApiVO(int32(123), false, int64(123), "Password_example", *openapiclient.NewRateLimitOpenApiVO(int32(123)), false) // ModifyLocalUserOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LocalUserAPI.ModifyLocalUser(context.Background(), omadacId, siteId, id).ModifyLocalUserOpenApiVO(modifyLocalUserOpenApiVO).Execute()
+	resp, r, err := apiClient.LocalUserAPI.ModifyLocalUser(context.Background(), omadacId, siteId, localUserId).ModifyLocalUserOpenApiVO(modifyLocalUserOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.ModifyLocalUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -600,7 +676,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Local user ID | 
+**localUserId** | **string** | Local user ID | 
 
 ### Other Parameters
 
@@ -634,9 +710,9 @@ Name | Type | Description  | Notes
 
 ## UploadLocalUsers
 
-> OperationResponse UploadLocalUsers(ctx, omadacId, siteId).UploadLocalUsersRequest(uploadLocalUsersRequest).Execute()
+> OperationResponse UploadLocalUsers(ctx, omadacId, siteId).Config(config).File(file).Execute()
 
-Upload local user file (excel or csv) by localhost
+Upload local user file (excel or CSV) by localhost
 
 
 
@@ -655,11 +731,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	uploadLocalUsersRequest := *openapiclient.NewUploadLocalUsersRequest(*openapiclient.NewHotspotPortalsOpenApiVO([]string{"Portals_example"}), "TODO") // UploadLocalUsersRequest |  (optional)
+	config := *openapiclient.NewHotspotPortalsOpenApiVO([]string{"Portals_example"}) // HotspotPortalsOpenApiVO | 
+	file := os.NewFile(1234, "some_file") // *os.File | The uploaded file must comply with the format and size limits defined by this interface.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LocalUserAPI.UploadLocalUsers(context.Background(), omadacId, siteId).UploadLocalUsersRequest(uploadLocalUsersRequest).Execute()
+	resp, r, err := apiClient.LocalUserAPI.UploadLocalUsers(context.Background(), omadacId, siteId).Config(config).File(file).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LocalUserAPI.UploadLocalUsers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -687,7 +764,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **uploadLocalUsersRequest** | [**UploadLocalUsersRequest**](UploadLocalUsersRequest.md) |  | 
+ **config** | [**HotspotPortalsOpenApiVO**](HotspotPortalsOpenApiVO.md) |  | 
+ **file** | ***os.File** | The uploaded file must comply with the format and size limits defined by this interface. | 
 
 ### Return type
 
@@ -699,7 +777,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: multipart/form-data
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

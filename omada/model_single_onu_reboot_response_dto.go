@@ -17,7 +17,7 @@ import (
 // checks if the SingleOnuRebootResponseDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SingleOnuRebootResponseDTO{}
 
-// SingleOnuRebootResponseDTO Device configuration information.If the type of data is 'Object',ignore this field
+// SingleOnuRebootResponseDTO struct for SingleOnuRebootResponseDTO
 type SingleOnuRebootResponseDTO struct {
 	// Mac address of ONU
 	Mac *string `json:"mac,omitempty"`

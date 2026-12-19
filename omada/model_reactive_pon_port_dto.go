@@ -17,7 +17,7 @@ import (
 // checks if the ReactivePonPortDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ReactivePonPortDTO{}
 
-// ReactivePonPortDTO Device configuration information.If the type of data is 'Object',ignore this field
+// ReactivePonPortDTO struct for ReactivePonPortDTO
 type ReactivePonPortDTO struct {
 	// Port list to be activated
 	PonPorts []string `json:"ponPorts,omitempty"`

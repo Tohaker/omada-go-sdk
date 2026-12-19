@@ -19,7 +19,9 @@ var _ MappedNullable = &ApplicationStatVO{}
 
 // ApplicationStatVO struct for ApplicationStatVO
 type ApplicationStatVO struct {
+	// Number of allowed applications.
 	AllowApps *int32 `json:"allowApps,omitempty"`
+	// Number of blocked applications.
 	BlockApps *int32 `json:"blockApps,omitempty"`
 }
 

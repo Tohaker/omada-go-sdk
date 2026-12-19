@@ -1,12 +1,13 @@
 # ControllerSettingsAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CancelFavoriteSite**](ControllerSettingsAPI.md#cancelfavoritesite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/favorites/cancels | Cancel favorite site
 [**EvaluateFeedback**](ControllerSettingsAPI.md#evaluatefeedback) | **Post** /openapi/v1/{omadacId}/users/feedback/evaluates | Evaluate a customer feedback
 [**FavoriteSite**](ControllerSettingsAPI.md#favoritesite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/favorites | Favorite site
+[**GetAutoDstGlobal**](ControllerSettingsAPI.md#getautodstglobal) | **Get** /openapi/v1/{omadacId}/dst-rule | Automatically obtain daylight saving time
 [**GetClientActiveTimeout**](ControllerSettingsAPI.md#getclientactivetimeout) | **Get** /openapi/v1/{omadacId}/controller/setting/active-timeout | Get client active timeout
 [**GetClientDetailInformationSetting**](ControllerSettingsAPI.md#getclientdetailinformationsetting) | **Get** /openapi/v1/{omadacId}/client-detail-information | Get client detail information settings
 [**GetClientRecognitionEnable**](ControllerSettingsAPI.md#getclientrecognitionenable) | **Get** /openapi/v1/{omadacId}/controller/setting/client-recognition | Get whether client recognition is enabled
@@ -15,14 +16,19 @@ Method | HTTP request | Description
 [**GetMailServerStatus**](ControllerSettingsAPI.md#getmailserverstatus) | **Get** /openapi/v1/{omadacId}/mail/status | Get mailServer status
 [**GetOmadacDstInfo1**](ControllerSettingsAPI.md#getomadacdstinfo1) | **Get** /openapi/v1/{omadacId}/dst-info | Get controller DST
 [**GetPrivacyPolicy**](ControllerSettingsAPI.md#getprivacypolicy) | **Get** /openapi/v1/{omadacId}/privacy-policy | Get privacy policy
+[**GetRadiusProxy**](ControllerSettingsAPI.md#getradiusproxy) | **Get** /openapi/v1/{omadacId}/global/controller/setting/network/radius-proxy | Get RADIUS proxy server setting
+[**GetRadiusServer**](ControllerSettingsAPI.md#getradiusserver) | **Get** /openapi/v1/{omadacId}/global/controller/setting/network/radius-server | Get Built-In RADIUS server setting
 [**GetRemoteLogging**](ControllerSettingsAPI.md#getremotelogging) | **Get** /openapi/v1/{omadacId}/global/controller/setting/syslog | Get remote logging
 [**GetRetention**](ControllerSettingsAPI.md#getretention) | **Get** /openapi/v1/{omadacId}/controller/setting/retention | Get retention
 [**GetUiInterface**](ControllerSettingsAPI.md#getuiinterface) | **Get** /openapi/v1/{omadacId}/controller/setting/ui-interface | Get UI interface
 [**ModfiyClientRecognitionEnable**](ControllerSettingsAPI.md#modfiyclientrecognitionenable) | **Patch** /openapi/v1/{omadacId}/controller/setting/client-recognition | Modify client recognition enable
 [**ModifyClientActiveTimeout**](ControllerSettingsAPI.md#modifyclientactivetimeout) | **Patch** /openapi/v1/{omadacId}/controller/setting/active-timeout | Modify an existing client active timeout
 [**ModifyClientDetailInformationSetting**](ControllerSettingsAPI.md#modifyclientdetailinformationsetting) | **Patch** /openapi/v1/{omadacId}/client-detail-information | Modify client detail information settings
+[**ModifyExceedSpecSetting**](ControllerSettingsAPI.md#modifyexceedspecsetting) | **Post** /openapi/v1/{omadacId}/controller/exceed-spec/settings | Disable exceed specification features
 [**ModifyExpImprove**](ControllerSettingsAPI.md#modifyexpimprove) | **Patch** /openapi/v1/{omadacId}/global/controller/setting/exp-improve | Modify an existing experience improvement
 [**ModifyGeneralSettings**](ControllerSettingsAPI.md#modifygeneralsettings) | **Patch** /openapi/v1/{omadacId}/global/controller/setting/general | Modify an existing general settings
+[**ModifyRadiusProxy**](ControllerSettingsAPI.md#modifyradiusproxy) | **Patch** /openapi/v1/{omadacId}/global/controller/setting/network/radius-proxy | Modify RADIUS proxy server setting
+[**ModifyRadiusServer**](ControllerSettingsAPI.md#modifyradiusserver) | **Patch** /openapi/v1/{omadacId}/global/controller/setting/network/radius-server | Modify Built-In RADIUS server setting
 [**ModifyRemoteLogging**](ControllerSettingsAPI.md#modifyremotelogging) | **Patch** /openapi/v1/{omadacId}/global/controller/setting/syslog | Modify an existing remote logging
 [**ModifyRetention1**](ControllerSettingsAPI.md#modifyretention1) | **Patch** /openapi/v1/{omadacId}/controller/setting/retention | Modify an existing retention
 [**ModifyUiInterface**](ControllerSettingsAPI.md#modifyuiinterface) | **Patch** /openapi/v1/{omadacId}/controller/setting/ui-interface | Modify an existing UI interface
@@ -233,6 +239,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAutoDstGlobal
+
+> OperationResponseDstOpenApiVO GetAutoDstGlobal(ctx, omadacId).ZoneId(zoneId).Execute()
+
+Automatically obtain daylight saving time
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	zoneId := "zoneId_example" // string | Time Zone
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.GetAutoDstGlobal(context.Background(), omadacId).ZoneId(zoneId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.GetAutoDstGlobal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAutoDstGlobal`: OperationResponseDstOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.GetAutoDstGlobal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAutoDstGlobalRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **zoneId** | **string** | Time Zone | 
+
+### Return type
+
+[**OperationResponseDstOpenApiVO**](OperationResponseDstOpenApiVO.md)
 
 ### Authorization
 
@@ -600,7 +678,7 @@ Name | Type | Description  | Notes
 
 ## GetMailServerStatus
 
-> OperationResponse GetMailServerStatus(ctx, omadacId).Execute()
+> OperationResponseMailServerStatusVO GetMailServerStatus(ctx, omadacId).Execute()
 
 Get mailServer status
 
@@ -628,7 +706,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.GetMailServerStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMailServerStatus`: OperationResponse
+	// response from `GetMailServerStatus`: OperationResponseMailServerStatusVO
 	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.GetMailServerStatus`: %v\n", resp)
 }
 ```
@@ -652,7 +730,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseMailServerStatusVO**](OperationResponseMailServerStatusVO.md)
 
 ### Authorization
 
@@ -793,6 +871,146 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponsePrivacyPolicy**](OperationResponsePrivacyPolicy.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetRadiusProxy
+
+> OperationResponseRadiusProxyServerSettingResult GetRadiusProxy(ctx, omadacId).Execute()
+
+Get RADIUS proxy server setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.GetRadiusProxy(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.GetRadiusProxy``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetRadiusProxy`: OperationResponseRadiusProxyServerSettingResult
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.GetRadiusProxy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRadiusProxyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseRadiusProxyServerSettingResult**](OperationResponseRadiusProxyServerSettingResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetRadiusServer
+
+> OperationResponseBuiltInRADIUSServerSettingResult GetRadiusServer(ctx, omadacId).Execute()
+
+Get Built-In RADIUS server setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.GetRadiusServer(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.GetRadiusServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetRadiusServer`: OperationResponseBuiltInRADIUSServerSettingResult
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.GetRadiusServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRadiusServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseBuiltInRADIUSServerSettingResult**](OperationResponseBuiltInRADIUSServerSettingResult.md)
 
 ### Authorization
 
@@ -1234,6 +1452,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyExceedSpecSetting
+
+> OperationResponse ModifyExceedSpecSetting(ctx, omadacId).ExceedSpecSetting(exceedSpecSetting).Execute()
+
+Disable exceed specification features
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	exceedSpecSetting := *openapiclient.NewExceedSpecSetting(false) // ExceedSpecSetting | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.ModifyExceedSpecSetting(context.Background(), omadacId).ExceedSpecSetting(exceedSpecSetting).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.ModifyExceedSpecSetting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyExceedSpecSetting`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.ModifyExceedSpecSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyExceedSpecSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **exceedSpecSetting** | [**ExceedSpecSetting**](ExceedSpecSetting.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyExpImprove
 
 > OperationResponse ModifyExpImprove(ctx, omadacId).ExperienceImprovementProgram(experienceImprovementProgram).Execute()
@@ -1378,6 +1668,150 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyRadiusProxy
+
+> OperationResponseWithoutResult ModifyRadiusProxy(ctx, omadacId).RadiusProxyServerSettingRequestBody(radiusProxyServerSettingRequestBody).Execute()
+
+Modify RADIUS proxy server setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	radiusProxyServerSettingRequestBody := *openapiclient.NewRadiusProxyServerSettingRequestBody(false, int32(123)) // RadiusProxyServerSettingRequestBody | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.ModifyRadiusProxy(context.Background(), omadacId).RadiusProxyServerSettingRequestBody(radiusProxyServerSettingRequestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.ModifyRadiusProxy``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyRadiusProxy`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.ModifyRadiusProxy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyRadiusProxyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **radiusProxyServerSettingRequestBody** | [**RadiusProxyServerSettingRequestBody**](RadiusProxyServerSettingRequestBody.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyRadiusServer
+
+> OperationResponseWithoutResult ModifyRadiusServer(ctx, omadacId).BuiltInRADIUSServerConfigRequestBody(builtInRADIUSServerConfigRequestBody).Execute()
+
+Modify Built-In RADIUS server setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	builtInRADIUSServerConfigRequestBody := *openapiclient.NewBuiltInRADIUSServerConfigRequestBody(int32(123), false, "Secret_example", int32(123), false) // BuiltInRADIUSServerConfigRequestBody | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ControllerSettingsAPI.ModifyRadiusServer(context.Background(), omadacId).BuiltInRADIUSServerConfigRequestBody(builtInRADIUSServerConfigRequestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ControllerSettingsAPI.ModifyRadiusServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyRadiusServer`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ControllerSettingsAPI.ModifyRadiusServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyRadiusServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **builtInRADIUSServerConfigRequestBody** | [**BuiltInRADIUSServerConfigRequestBody**](BuiltInRADIUSServerConfigRequestBody.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyRemoteLogging
 
 > OperationResponse ModifyRemoteLogging(ctx, omadacId).RemoteLog(remoteLog).Execute()
@@ -1472,7 +1906,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	historyRetention := *openapiclient.NewHistoryRetention(false) // HistoryRetention | 
+	historyRetention := *openapiclient.NewHistoryRetention() // HistoryRetention | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

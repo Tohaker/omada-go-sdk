@@ -23,7 +23,7 @@ type VoucherOpenApiVO struct {
 	Code *string `json:"code,omitempty"`
 	// Create timestamp for the voucher, unit: millisecond
 	CreatedTime *int64 `json:"createdTime,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Description of the voucher
 	Description *string `json:"description,omitempty"`
@@ -33,7 +33,7 @@ type VoucherOpenApiVO struct {
 	DurationType *int32 `json:"durationType,omitempty"`
 	// The timestamp when the voucher takes effect, unit: millisecond
 	EffectiveTime *int64 `json:"effectiveTime,omitempty"`
-	// The expiration date of the voucher
+	// The expiration date of the voucher. unit: millisecond
 	EndTime *int64 `json:"endTime,omitempty"`
 	// The timestamp of the expiration of the voucher, unit: millisecond
 	ExpirationTime *int64 `json:"expirationTime,omitempty"`
@@ -48,6 +48,8 @@ type VoucherOpenApiVO struct {
 	// Whether the voucher support portal logout functionality
 	Logout *bool `json:"logout,omitempty"`
 	// Networks for voucher
+	NetworkList []string `json:"networkList,omitempty"`
+	// Network name for voucher
 	NetworkNameList []string `json:"networkNameList,omitempty"`
 	// Voucher logo picture ID
 	PicId *string `json:"picId,omitempty"`
@@ -57,10 +59,13 @@ type VoucherOpenApiVO struct {
 	Position *int32 `json:"position,omitempty"`
 	// Customized print information for voters
 	PrintComments *string `json:"printComments,omitempty"`
+	// Rate limit configuring.
 	RateLimit *RateLimitOpenApiVO `json:"rateLimit,omitempty"`
 	// SSIDs for voucher
+	SsidList []string `json:"ssidList,omitempty"`
+	// Ssid name for voucher
 	SsidNameList []string `json:"ssidNameList,omitempty"`
-	// The time when the voucher was first used, 0 represents it hasn't started using yet
+	// The time when the voucher was first used, 0 represents it hasn't started using yet. unit: millisecond
 	StartTime *int64 `json:"startTime,omitempty"`
 	// The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage
 	TimingType *int32 `json:"timingType,omitempty"`
@@ -553,6 +558,38 @@ func (o *VoucherOpenApiVO) SetLogout(v bool) {
 	o.Logout = &v
 }
 
+// GetNetworkList returns the NetworkList field value if set, zero value otherwise.
+func (o *VoucherOpenApiVO) GetNetworkList() []string {
+	if o == nil || IsNil(o.NetworkList) {
+		var ret []string
+		return ret
+	}
+	return o.NetworkList
+}
+
+// GetNetworkListOk returns a tuple with the NetworkList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoucherOpenApiVO) GetNetworkListOk() ([]string, bool) {
+	if o == nil || IsNil(o.NetworkList) {
+		return nil, false
+	}
+	return o.NetworkList, true
+}
+
+// HasNetworkList returns a boolean if a field has been set.
+func (o *VoucherOpenApiVO) HasNetworkList() bool {
+	if o != nil && !IsNil(o.NetworkList) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkList gets a reference to the given []string and assigns it to the NetworkList field.
+func (o *VoucherOpenApiVO) SetNetworkList(v []string) {
+	o.NetworkList = v
+}
+
 // GetNetworkNameList returns the NetworkNameList field value if set, zero value otherwise.
 func (o *VoucherOpenApiVO) GetNetworkNameList() []string {
 	if o == nil || IsNil(o.NetworkNameList) {
@@ -743,6 +780,38 @@ func (o *VoucherOpenApiVO) HasRateLimit() bool {
 // SetRateLimit gets a reference to the given RateLimitOpenApiVO and assigns it to the RateLimit field.
 func (o *VoucherOpenApiVO) SetRateLimit(v RateLimitOpenApiVO) {
 	o.RateLimit = &v
+}
+
+// GetSsidList returns the SsidList field value if set, zero value otherwise.
+func (o *VoucherOpenApiVO) GetSsidList() []string {
+	if o == nil || IsNil(o.SsidList) {
+		var ret []string
+		return ret
+	}
+	return o.SsidList
+}
+
+// GetSsidListOk returns a tuple with the SsidList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoucherOpenApiVO) GetSsidListOk() ([]string, bool) {
+	if o == nil || IsNil(o.SsidList) {
+		return nil, false
+	}
+	return o.SsidList, true
+}
+
+// HasSsidList returns a boolean if a field has been set.
+func (o *VoucherOpenApiVO) HasSsidList() bool {
+	if o != nil && !IsNil(o.SsidList) {
+		return true
+	}
+
+	return false
+}
+
+// SetSsidList gets a reference to the given []string and assigns it to the SsidList field.
+func (o *VoucherOpenApiVO) SetSsidList(v []string) {
+	o.SsidList = v
 }
 
 // GetSsidNameList returns the SsidNameList field value if set, zero value otherwise.
@@ -1245,6 +1314,9 @@ func (o VoucherOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Logout) {
 		toSerialize["logout"] = o.Logout
 	}
+	if !IsNil(o.NetworkList) {
+		toSerialize["networkList"] = o.NetworkList
+	}
 	if !IsNil(o.NetworkNameList) {
 		toSerialize["networkNameList"] = o.NetworkNameList
 	}
@@ -1262,6 +1334,9 @@ func (o VoucherOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RateLimit) {
 		toSerialize["rateLimit"] = o.RateLimit
+	}
+	if !IsNil(o.SsidList) {
+		toSerialize["ssidList"] = o.SsidList
 	}
 	if !IsNil(o.SsidNameList) {
 		toSerialize["ssidNameList"] = o.SsidNameList

@@ -1,48 +1,439 @@
 # ClientAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchAuthorizeClient**](ClientAPI.md#batchauthorizeclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/auth | Batch authorize clients
+[**BatchBlockClient**](ClientAPI.md#batchblockclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/block | Batch block clients
+[**BatchDeleteClients**](ClientAPI.md#batchdeleteclients) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch-delete | Batch delete clients
+[**BatchForgetClient**](ClientAPI.md#batchforgetclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/forget | Batch forget clients
+[**BatchGetClients**](ClientAPI.md#batchgetclients) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch-get | Batch get clients
 [**BatchModifyClientSetting**](ClientAPI.md#batchmodifyclientsetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/config | Batch config clients
+[**BatchModifyClientSettingAsync**](ClientAPI.md#batchmodifyclientsettingasync) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/config/async | Batch config clients asynchronously
+[**BatchReconnectClient**](ClientAPI.md#batchreconnectclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/reconnect | Batch reconnect clients
+[**BatchUnauthorizeClient**](ClientAPI.md#batchunauthorizeclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/unauth | Batch unauthorize clients
+[**BatchUnblockClient**](ClientAPI.md#batchunblockclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/unblock | Batch unblock clients
 [**BlockClient**](ClientAPI.md#blockclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/block | Block the client
+[**CheckBatchClientCapability**](ClientAPI.md#checkbatchclientcapability) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch/capability | Check batch client operation capability
 [**DeleteClient**](ClientAPI.md#deleteclient) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} | Delete client
 [**DeleteClients**](ClientAPI.md#deleteclients) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/delete | Batch delete clients
 [**DisconnectClient**](ClientAPI.md#disconnectclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/disconnect | Disconnect the client
 [**ExportClient**](ClientAPI.md#exportclient) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/clients/export | Export client list
-[**ExportClientListGlobalByCloudAccess**](ClientAPI.md#exportclientlistglobalbycloudaccess) | **Post** /openapi/v1/{omadacId}/files/client-list | Export global client list.
+[**ExportClientListGlobalByCloudAccess**](ClientAPI.md#exportclientlistglobalbycloudaccess) | **Post** /openapi/v1/{omadacId}/files/client-list | Export global client list
 [**GetClientCorrectionList**](ClientAPI.md#getclientcorrectionlist) | **Get** /openapi/v1/{omadacId}/correction-list | Get client correction options list
 [**GetClientDetail**](ClientAPI.md#getclientdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac} | Get client info
-[**GetClientDetailStat5Min**](ClientAPI.md#getclientdetailstat5min) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min | Get client statistical data details at a 5-minute interval.
-[**GetClientDetailStatDaily**](ClientAPI.md#getclientdetailstatdaily) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily | Get client statistical data details at a daily interval.
-[**GetClientDetailStatHourly**](ClientAPI.md#getclientdetailstathourly) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly | Get client statistical data details at a hourly interval.
+[**GetClientDetailStat5Min**](ClientAPI.md#getclientdetailstat5min) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/5Min | Query client statistical data details at a 5-minute interval
+[**GetClientDetailStatDaily**](ClientAPI.md#getclientdetailstatdaily) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/daily | Query client statistical data details at a daily interval
+[**GetClientDetailStatHourly**](ClientAPI.md#getclientdetailstathourly) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/client-stat-detail/{clientMac}/hourly | Query client statistical data details at a hourly interval
+[**GetClientEventLogsV2**](ClientAPI.md#getclienteventlogsv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/clients | Get client event logs
 [**GetClientFilteringOptions**](ClientAPI.md#getclientfilteringoptions) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/search-fields-options | Get client list filtering options
-[**GetClientHistoryDataEnable**](ClientAPI.md#getclienthistorydataenable) | **Get** /openapi/v1/{omadacId}/controller/client/history-enable | Get History data retention config.
-[**GetClientIncidentCounts**](ClientAPI.md#getclientincidentcounts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/incidents | Get site client incident counts
+[**GetClientHistoryDataEnable**](ClientAPI.md#getclienthistorydataenable) | **Get** /openapi/v1/{omadacId}/controller/client/history-enable | Get history data retention config
+[**GetClientIncidentCounts**](ClientAPI.md#getclientincidentcounts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/incidents | Query site client incident counts
 [**GetClientJourney**](ClientAPI.md#getclientjourney) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-connection | Get client connection histories
+[**GetClientPortSummary**](ClientAPI.md#getclientportsummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/port-summary | Get client port summary
 [**GetClientTimeline**](ClientAPI.md#getclienttimeline) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-timeline | Get client timeline events
-[**GetClientTopology**](ClientAPI.md#getclienttopology) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-link-topology | Get client link topology
+[**GetClientTopology**](ClientAPI.md#getclienttopology) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-link-topology | Query client link topology
+[**GetEventClientCountForSite**](ClientAPI.md#geteventclientcountforsite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/logs/events/client/count | Get client event logs count
 [**GetGridActiveClients**](ClientAPI.md#getgridactiveclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients | Get client list
 [**GetGridAllClients**](ClientAPI.md#getgridallclients) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/clients | Get all client list
-[**GetGridClientHistory**](ClientAPI.md#getgridclienthistory) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-history |  Get Client history.
+[**GetGridAllClientsByVersionHeader**](ClientAPI.md#getgridallclientsbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients | Query all client list V2
+[**GetGridClientHistory**](ClientAPI.md#getgridclienthistory) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/client-history |  Get client history
 [**GetGridSsidClients**](ClientAPI.md#getgridssidclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clientList/{ssidId} | Get clients list of ssid.
-[**GetVigiDetailStat5Min**](ClientAPI.md#getvigidetailstat5min) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min | Get VIGI device statistical data details at a 5-minute interval.
-[**GetVigiDetailStatDaily**](ClientAPI.md#getvigidetailstatdaily) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily | Get VIGI device statistical data details at a daily interval.
-[**GetVigiDetailStatHourly**](ClientAPI.md#getvigidetailstathourly) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly | Get VIGI device statistical data details at a hourly interval.
+[**GetVigiDetailStat5Min**](ClientAPI.md#getvigidetailstat5min) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/5Min | Query VIGI device statistical data details at a 5-minute interval
+[**GetVigiDetailStatDaily**](ClientAPI.md#getvigidetailstatdaily) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/daily | Query VIGI device statistical data details at a daily interval
+[**GetVigiDetailStatHourly**](ClientAPI.md#getvigidetailstathourly) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigi-stat-detail/{vigiMac}/hourly | Query VIGI device statistical data details at a hourly interval
 [**GetVigiJourney**](ClientAPI.md#getvigijourney) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-connection | Get VIGI device connection histories
 [**GetVigiTimeline**](ClientAPI.md#getvigitimeline) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-timeline | Get VIGI device timeline events
-[**GetVigiTopology**](ClientAPI.md#getvigitopology) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-link-topology | Get VIGI device link topology
-[**GlobalClientStatByDevice**](ClientAPI.md#globalclientstatbydevice) | **Post** /openapi/v1/{omadacId}/clients/stat/devices | Get global client statistics by device.
-[**GlobalExportAllClientList**](ClientAPI.md#globalexportallclientlist) | **Post** /openapi/v1/{omadacId}/files/all-client-list | Export all client list in GLOBAL view
+[**GetVigiTopology**](ClientAPI.md#getvigitopology) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vigis/{vigiMac}/vigi-link-topology | Query VIGI device link topology
+[**GlobalClientStatByDevice**](ClientAPI.md#globalclientstatbydevice) | **Post** /openapi/v1/{omadacId}/clients/stat/devices | Query global client statistics by device
+[**GlobalExportAllClientList**](ClientAPI.md#globalexportallclientlist) | **Post** /openapi/v1/{omadacId}/files/all-client-list | Export all client list in global view
+[**ListBatchOperations**](ClientAPI.md#listbatchoperations) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/batch-operations | Get batch client operation results
+[**ListSsidClients**](ClientAPI.md#listssidclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/client-list/{ssidId} | Get the client list of an SSID
 [**ModifyClientIpSetting**](ClientAPI.md#modifyclientipsetting) | **Patch** /openapi/v1/{omadacId}/network/sites/{siteId}/cmd/clients/{clientMac}/update-ipSetting | Set ip setting for given client
-[**MspClientStatByDevice**](ClientAPI.md#mspclientstatbydevice) | **Post** /openapi/v1/msp/{mspId}/clients/stat/devices | Get msp client statistics by device.
 [**RebootClient**](ClientAPI.md#rebootclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/reboot | Reboot the client
 [**ReconnectClient**](ClientAPI.md#reconnectclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/reconnect | Reconnect the client
+[**SetClientIpSetting**](ClientAPI.md#setclientipsetting) | **Patch** /openapi/v1/{omadacId}/network/sites/{siteId}/cmd/clients/{clientMac}/set-ip-setting | Set IP setting for given client
 [**UnblockClient**](ClientAPI.md#unblockclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/unblock | Unblock the client
-[**UpdateClientLockToApSetting**](ClientAPI.md#updateclientlocktoapsetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/lock-to-ap | Lock the given client to aps
+[**UpdateClientLockToApSetting**](ClientAPI.md#updateclientlocktoapsetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/lock-to-ap | Lock the given client to APs
 [**UpdateClientName**](ClientAPI.md#updateclientname) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/name | Set name for given client
 [**UpdateClientRateLimitSetting**](ClientAPI.md#updateclientratelimitsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/ratelimit | Set ratelimit setting for given client
 
+
+
+## BatchAuthorizeClient
+
+> OperationResponse BatchAuthorizeClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch authorize clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchAuthorizeClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchAuthorizeClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchAuthorizeClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchAuthorizeClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchAuthorizeClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchBlockClient
+
+> OperationResponse BatchBlockClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch block clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchBlockClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchBlockClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchBlockClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchBlockClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchBlockClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteClients
+
+> OperationResponseClientDetail BatchDeleteClients(ctx, omadacId, siteId).ClientDeleteFilter(clientDeleteFilter).Execute()
+
+Batch delete clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientDeleteFilter := *openapiclient.NewClientDeleteFilter() // ClientDeleteFilter | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchDeleteClients(context.Background(), omadacId, siteId).ClientDeleteFilter(clientDeleteFilter).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchDeleteClients``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteClients`: OperationResponseClientDetail
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchDeleteClients`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteClientsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientDeleteFilter** | [**ClientDeleteFilter**](ClientDeleteFilter.md) |  | 
+
+### Return type
+
+[**OperationResponseClientDetail**](OperationResponseClientDetail.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchForgetClient
+
+> OperationResponse BatchForgetClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch forget clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchForgetClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchForgetClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchForgetClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchForgetClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchForgetClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchGetClients
+
+> OperationResponseListClientBatchGetResult BatchGetClients(ctx, omadacId, siteId).ClientBatchGet(clientBatchGet).Execute()
+
+Batch get clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchGet := *openapiclient.NewClientBatchGet() // ClientBatchGet | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchGetClients(context.Background(), omadacId, siteId).ClientBatchGet(clientBatchGet).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchGetClients``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchGetClients`: OperationResponseListClientBatchGetResult
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchGetClients`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchGetClientsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchGet** | [**ClientBatchGet**](ClientBatchGet.md) |  | 
+
+### Return type
+
+[**OperationResponseListClientBatchGetResult**](OperationResponseListClientBatchGetResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## BatchModifyClientSetting
@@ -120,6 +511,306 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchModifyClientSettingAsync
+
+> OperationResponseVoid BatchModifyClientSettingAsync(ctx, omadacId, siteId).ClientBatchSetting(clientBatchSetting).Execute()
+
+Batch config clients asynchronously
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchSetting := *openapiclient.NewClientBatchSetting() // ClientBatchSetting | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchModifyClientSettingAsync(context.Background(), omadacId, siteId).ClientBatchSetting(clientBatchSetting).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchModifyClientSettingAsync``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchModifyClientSettingAsync`: OperationResponseVoid
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchModifyClientSettingAsync`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchModifyClientSettingAsyncRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchSetting** | [**ClientBatchSetting**](ClientBatchSetting.md) |  | 
+
+### Return type
+
+[**OperationResponseVoid**](OperationResponseVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchReconnectClient
+
+> OperationResponse BatchReconnectClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch reconnect clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchReconnectClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchReconnectClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchReconnectClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchReconnectClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchReconnectClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchUnauthorizeClient
+
+> OperationResponse BatchUnauthorizeClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch unauthorize clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchUnauthorizeClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchUnauthorizeClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchUnauthorizeClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchUnauthorizeClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchUnauthorizeClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchUnblockClient
+
+> OperationResponse BatchUnblockClient(ctx, omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+
+Batch unblock clients
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchOperation := *openapiclient.NewClientBatchOperation() // ClientBatchOperation | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.BatchUnblockClient(context.Background(), omadacId, siteId).ClientBatchOperation(clientBatchOperation).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.BatchUnblockClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchUnblockClient`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.BatchUnblockClient`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchUnblockClientRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchOperation** | [**ClientBatchOperation**](ClientBatchOperation.md) |  | 
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## BlockClient
 
 > OperationResponseWithoutResult BlockClient(ctx, omadacId, siteId, clientMac).Execute()
@@ -143,7 +834,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -165,7 +856,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -196,6 +887,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CheckBatchClientCapability
+
+> OperationResponseClientBatchCapabilityResult CheckBatchClientCapability(ctx, omadacId, siteId).ClientBatchCapability(clientBatchCapability).Execute()
+
+Check batch client operation capability
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientBatchCapability := *openapiclient.NewClientBatchCapability("Operation_example") // ClientBatchCapability | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.CheckBatchClientCapability(context.Background(), omadacId, siteId).ClientBatchCapability(clientBatchCapability).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.CheckBatchClientCapability``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckBatchClientCapability`: OperationResponseClientBatchCapabilityResult
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.CheckBatchClientCapability`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckBatchClientCapabilityRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientBatchCapability** | [**ClientBatchCapability**](ClientBatchCapability.md) |  | 
+
+### Return type
+
+[**OperationResponseClientBatchCapabilityResult**](OperationResponseClientBatchCapabilityResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteClient
 
 > OperationResponseWithoutResult DeleteClient(ctx, omadacId, siteId, clientMac).Execute()
@@ -219,7 +985,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -241,7 +1007,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -370,7 +1136,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -392,7 +1158,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -502,7 +1268,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse ExportClientListGlobalByCloudAccess(ctx, omadacId).ExportClientListOpenApiVO(exportClientListOpenApiVO).Execute()
 
-Export global client list.
+Export global client list
 
 
 
@@ -663,7 +1429,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -685,7 +1451,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -720,7 +1486,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetClientDetailStat5Min(ctx, omadacId, siteId, clientMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get client statistical data details at a 5-minute interval.
+Query client statistical data details at a 5-minute interval
 
 
 
@@ -739,7 +1505,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientStatQuery := *openapiclient.NewClientStatQuery(int64(123), int64(123)) // ClientStatQuery | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -762,7 +1528,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -798,7 +1564,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetClientDetailStatDaily(ctx, omadacId, siteId, clientMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get client statistical data details at a daily interval.
+Query client statistical data details at a daily interval
 
 
 
@@ -817,7 +1583,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientStatQuery := *openapiclient.NewClientStatQuery(int64(123), int64(123)) // ClientStatQuery | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -840,7 +1606,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -876,7 +1642,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetClientDetailStatHourly(ctx, omadacId, siteId, clientMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get client statistical data details at a hourly interval.
+Query client statistical data details at a hourly interval
 
 
 
@@ -895,7 +1661,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientStatQuery := *openapiclient.NewClientStatQuery(int64(123), int64(123)) // ClientStatQuery | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -918,7 +1684,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -943,6 +1709,83 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetClientEventLogsV2
+
+> OperationResponseClientEventLogGridVO GetClientEventLogsV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get client event logs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetClientEventLogsV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetClientEventLogsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientEventLogsV2`: OperationResponseClientEventLogGridVO
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetClientEventLogsV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetClientEventLogsV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseClientEventLogGridVO**](OperationResponseClientEventLogGridVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1027,7 +1870,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOmadacClientSettingOpenApiVO GetClientHistoryDataEnable(ctx, omadacId).Execute()
 
-Get History data retention config.
+Get history data retention config
 
 
 
@@ -1097,7 +1940,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientIncidentCountResultOpenApiVO GetClientIncidentCounts(ctx, omadacId, siteId).ClientIncidentCountRequestOpenApiVO(clientIncidentCountRequestOpenApiVO).Execute()
 
-Get site client incident counts
+Query site client incident counts
 
 
 
@@ -1191,9 +2034,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
-	start := int64(789) // int64 | Start timestamp, unit: ms
-	end := int64(789) // int64 | End timestamp, unit: ms
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
+	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1215,7 +2058,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1227,8 +2070,8 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, unit: ms | 
- **end** | **int64** | End timestamp, unit: ms | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
+ **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
 
@@ -1248,9 +2091,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetClientPortSummary
+
+> OperationResponseOpenApiDevicePortClients GetClientPortSummary(ctx, omadacId, siteId).DeviceMac(deviceMac).StackId(stackId).Execute()
+
+Get client port summary
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Switch or gateway MAC. Mutually exclusive with stackId; a stack member is queried alone. (optional)
+	stackId := "stackId_example" // string | Stack ID (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetClientPortSummary(context.Background(), omadacId, siteId).DeviceMac(deviceMac).StackId(stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetClientPortSummary``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientPortSummary`: OperationResponseOpenApiDevicePortClients
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetClientPortSummary`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetClientPortSummaryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deviceMac** | **string** | Switch or gateway MAC. Mutually exclusive with stackId; a stack member is queried alone. | 
+ **stackId** | **string** | Stack ID | 
+
+### Return type
+
+[**OperationResponseOpenApiDevicePortClients**](OperationResponseOpenApiDevicePortClients.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetClientTimeline
 
-> OperationResponseListActivityRecordsOfAClientSSingleConnections GetClientTimeline(ctx, omadacId, siteId, clientMac).Start(start).End(end).Type_(type_).Execute()
+> OperationResponseListActivityRecordsOfAClientSingleConnections GetClientTimeline(ctx, omadacId, siteId, clientMac).Start(start).End(end).Type_(type_).Execute()
 
 Get client timeline events
 
@@ -1271,9 +2191,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
-	start := int64(789) // int64 | Start timestamp, unit: ms
-	end := int64(789) // int64 | End timestamp, unit: ms
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
+	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 	type_ := int32(56) // int32 | Query type, 0: Connection Timeline; 1: Association; 2: Roaming; 3: Disconnection.
 
 	configuration := openapiclient.NewConfiguration()
@@ -1283,7 +2203,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetClientTimeline``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetClientTimeline`: OperationResponseListActivityRecordsOfAClientSSingleConnections
+	// response from `GetClientTimeline`: OperationResponseListActivityRecordsOfAClientSingleConnections
 	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetClientTimeline`: %v\n", resp)
 }
 ```
@@ -1296,7 +2216,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1308,13 +2228,13 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, unit: ms | 
- **end** | **int64** | End timestamp, unit: ms | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
+ **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
  **type_** | **int32** | Query type, 0: Connection Timeline; 1: Association; 2: Roaming; 3: Disconnection. | 
 
 ### Return type
 
-[**OperationResponseListActivityRecordsOfAClientSSingleConnections**](OperationResponseListActivityRecordsOfAClientSSingleConnections.md)
+[**OperationResponseListActivityRecordsOfAClientSingleConnections**](OperationResponseListActivityRecordsOfAClientSingleConnections.md)
 
 ### Authorization
 
@@ -1334,7 +2254,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListClientTopologyNodesInfo GetClientTopology(ctx, omadacId, siteId, clientMac).Execute()
 
-Get client link topology
+Query client link topology
 
 
 
@@ -1353,7 +2273,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1375,7 +2295,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1391,6 +2311,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseListClientTopologyNodesInfo**](OperationResponseListClientTopologyNodesInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetEventClientCountForSite
+
+> OperationResponseLong GetEventClientCountForSite(ctx, omadacId, siteId).Execute()
+
+Get client event logs count
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetEventClientCountForSite(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetEventClientCountForSite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEventClientCountForSite`: OperationResponseLong
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetEventClientCountForSite`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetEventClientCountForSiteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseLong**](OperationResponseLong.md)
 
 ### Authorization
 
@@ -1429,8 +2422,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsMac := "sortsMac_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsIp := "sortsIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -1471,8 +2464,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsMac** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
@@ -1524,7 +2517,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientQueryDataOpenApiVO := *openapiclient.NewClientQueryDataOpenApiVO(int32(123), int32(123)) // ClientQueryDataOpenApiVO | 
+	clientQueryDataOpenApiVO := *openapiclient.NewClientQueryDataOpenApiVO() // ClientQueryDataOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1576,11 +2569,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridClientHistory
+## GetGridAllClientsByVersionHeader
 
-> OperationResponseGridVOClientHistoryVO GetGridClientHistory(ctx, omadacId, siteId, clientMac).Page(page).PageSize(pageSize).SortsName(sortsName).SortsMac(sortsMac).SortsIp(sortsIp).SortsAuthType(sortsAuthType).SortsSsidOrNetwork(sortsSsidOrNetwork).SortsDownload(sortsDownload).SortsUpload(sortsUpload).SortsStatus(sortsStatus).SortsStart(sortsStart).SortsEnd(sortsEnd).SortsDuration(sortsDuration).SearchKey(searchKey).Execute()
+> OperationResponseClientGridVOOpenApiClientInfo GetGridAllClientsByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).ClientQueryDataOpenApiVO(clientQueryDataOpenApiVO).Execute()
 
- Get Client history.
+Query all client list V2
 
 
 
@@ -1599,9 +2592,86 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	clientQueryDataOpenApiVO := *openapiclient.NewClientQueryDataOpenApiVO() // ClientQueryDataOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.GetGridAllClientsByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).ClientQueryDataOpenApiVO(clientQueryDataOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetGridAllClientsByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridAllClientsByVersionHeader`: OperationResponseClientGridVOOpenApiClientInfo
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetGridAllClientsByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridAllClientsByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **clientQueryDataOpenApiVO** | [**ClientQueryDataOpenApiVO**](ClientQueryDataOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseClientGridVOOpenApiClientInfo**](OperationResponseClientGridVOOpenApiClientInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridClientHistory
+
+> OperationResponseGridVOClientHistoryVO GetGridClientHistory(ctx, omadacId, siteId, clientMac).Page(page).PageSize(pageSize).SortsName(sortsName).SortsMac(sortsMac).SortsIp(sortsIp).SortsAuthType(sortsAuthType).SortsSsidOrNetwork(sortsSsidOrNetwork).SortsDownload(sortsDownload).SortsUpload(sortsUpload).SortsStatus(sortsStatus).SortsStart(sortsStart).SortsEnd(sortsEnd).SortsDuration(sortsDuration).SearchKey(searchKey).Execute()
+
+ Get client history
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsMac := "sortsMac_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsIp := "sortsIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -1635,7 +2705,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1647,8 +2717,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsMac** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
@@ -1682,7 +2752,7 @@ Name | Type | Description  | Notes
 
 ## GetGridSsidClients
 
-> OperationResponseClientGridVOSsidClientVO GetGridSsidClients(ctx, omadacId, siteId, ssidId).QueryDataVO(queryDataVO).Execute()
+> OperationResponseClientGridVOSsidClientVO GetGridSsidClients(ctx, omadacId, siteId, ssidId).Execute()
 
 Get clients list of ssid.
 
@@ -1704,11 +2774,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	ssidId := "ssidId_example" // string | 
-	queryDataVO := *openapiclient.NewOpenApiQueryDataV2VO(int32(123), int32(123)) // OpenApiQueryDataV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClientAPI.GetGridSsidClients(context.Background(), omadacId, siteId, ssidId).QueryDataVO(queryDataVO).Execute()
+	resp, r, err := apiClient.ClientAPI.GetGridSsidClients(context.Background(), omadacId, siteId, ssidId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetGridSsidClients``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1738,7 +2807,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryDataVO** | [**OpenApiQueryDataV2VO**](OpenApiQueryDataV2VO.md) |  | 
 
 ### Return type
 
@@ -1762,7 +2830,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetVigiDetailStat5Min(ctx, omadacId, siteId, vigiMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get VIGI device statistical data details at a 5-minute interval.
+Query VIGI device statistical data details at a 5-minute interval
 
 
 
@@ -1840,7 +2908,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetVigiDetailStatDaily(ctx, omadacId, siteId, vigiMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get VIGI device statistical data details at a daily interval.
+Query VIGI device statistical data details at a daily interval
 
 
 
@@ -1918,7 +2986,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseClientStatisticalDataDetailResult GetVigiDetailStatHourly(ctx, omadacId, siteId, vigiMac).ClientStatQuery(clientStatQuery).Execute()
 
-Get VIGI device statistical data details at a hourly interval.
+Query VIGI device statistical data details at a hourly interval
 
 
 
@@ -2016,8 +3084,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vigiMac := "vigiMac_example" // string | VIGI device MAC
-	start := int64(789) // int64 | Start timestamp, unit: ms
-	end := int64(789) // int64 | End timestamp, unit: ms
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
+	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2051,8 +3119,8 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, unit: ms | 
- **end** | **int64** | End timestamp, unit: ms | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
+ **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
 
@@ -2074,7 +3142,7 @@ Name | Type | Description  | Notes
 
 ## GetVigiTimeline
 
-> OperationResponseListActivityRecordsOfAClientSSingleConnections GetVigiTimeline(ctx, omadacId, siteId, vigiMac).Start(start).End(end).Type_(type_).Execute()
+> OperationResponseListActivityRecordsOfAClientSingleConnections GetVigiTimeline(ctx, omadacId, siteId, vigiMac).Start(start).End(end).Type_(type_).Execute()
 
 Get VIGI device timeline events
 
@@ -2096,8 +3164,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vigiMac := "vigiMac_example" // string | VIGI device MAC
-	start := int64(789) // int64 | Start timestamp, unit: ms
-	end := int64(789) // int64 | End timestamp, unit: ms
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
+	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 	type_ := int32(56) // int32 | Query type, 0: Connection Timeline; 1: Association; 2: Roaming; 3: Disconnection.
 
 	configuration := openapiclient.NewConfiguration()
@@ -2107,7 +3175,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.GetVigiTimeline``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetVigiTimeline`: OperationResponseListActivityRecordsOfAClientSSingleConnections
+	// response from `GetVigiTimeline`: OperationResponseListActivityRecordsOfAClientSingleConnections
 	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.GetVigiTimeline`: %v\n", resp)
 }
 ```
@@ -2132,13 +3200,13 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, unit: ms | 
- **end** | **int64** | End timestamp, unit: ms | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
+ **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
  **type_** | **int32** | Query type, 0: Connection Timeline; 1: Association; 2: Roaming; 3: Disconnection. | 
 
 ### Return type
 
-[**OperationResponseListActivityRecordsOfAClientSSingleConnections**](OperationResponseListActivityRecordsOfAClientSSingleConnections.md)
+[**OperationResponseListActivityRecordsOfAClientSingleConnections**](OperationResponseListActivityRecordsOfAClientSingleConnections.md)
 
 ### Authorization
 
@@ -2158,7 +3226,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListClientTopologyNodesInfo GetVigiTopology(ctx, omadacId, siteId, vigiMac).Execute()
 
-Get VIGI device link topology
+Query VIGI device link topology
 
 
 
@@ -2234,7 +3302,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListDeviceClientNumOpenApiVO GlobalClientStatByDevice(ctx, omadacId).GlobalDevicesQueryOpenApiVO(globalDevicesQueryOpenApiVO).Execute()
 
-Get global client statistics by device.
+Query global client statistics by device
 
 
 
@@ -2306,7 +3374,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse GlobalExportAllClientList(ctx, omadacId).MultiSiteClientExportOpenApiVO(multiSiteClientExportOpenApiVO).Execute()
 
-Export all client list in GLOBAL view
+Export all client list in global view
 
 
 
@@ -2374,6 +3442,159 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListBatchOperations
+
+> OperationResponseClientBatchOperations ListBatchOperations(ctx, omadacId, siteId).Execute()
+
+Get batch client operation results
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ListBatchOperations(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ListBatchOperations``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListBatchOperations`: OperationResponseClientBatchOperations
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ListBatchOperations`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBatchOperationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseClientBatchOperations**](OperationResponseClientBatchOperations.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListSsidClients
+
+> OperationResponseClientGridVOSsidClientVO ListSsidClients(ctx, omadacId, siteId, ssidId).Page(page).PageSize(pageSize).Execute()
+
+Get the client list of an SSID
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	ssidId := "ssidId_example" // string | SSID ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.ListSsidClients(context.Background(), omadacId, siteId, ssidId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.ListSsidClients``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListSsidClients`: OperationResponseClientGridVOSsidClientVO
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.ListSsidClients`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**ssidId** | **string** | SSID ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListSsidClientsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseClientGridVOSsidClientVO**](OperationResponseClientGridVOSsidClientVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyClientIpSetting
 
 > OperationResponseWithoutResult ModifyClientIpSetting(ctx, omadacId, siteId, clientMac).OpenApiClientIpSetting(openApiClientIpSetting).Execute()
@@ -2397,7 +3618,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	openApiClientIpSetting := *openapiclient.NewOpenApiClientIpSetting(false) // OpenApiClientIpSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2420,7 +3641,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2437,78 +3658,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## MspClientStatByDevice
-
-> OperationResponseListMspDeviceClientNumOpenApiVO MspClientStatByDevice(ctx, mspId).MspDevicesQueryOpenApiVO(mspDevicesQueryOpenApiVO).Execute()
-
-Get msp client statistics by device.
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	mspDevicesQueryOpenApiVO := *openapiclient.NewMspDevicesQueryOpenApiVO([]openapiclient.MspDeviceItem{*openapiclient.NewMspDeviceItem("CustomerId_example", "Mac_example", "SiteId_example")}) // MspDevicesQueryOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClientAPI.MspClientStatByDevice(context.Background(), mspId).MspDevicesQueryOpenApiVO(mspDevicesQueryOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.MspClientStatByDevice``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `MspClientStatByDevice`: OperationResponseListMspDeviceClientNumOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.MspClientStatByDevice`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiMspClientStatByDeviceRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **mspDevicesQueryOpenApiVO** | [**MspDevicesQueryOpenApiVO**](MspDevicesQueryOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseListMspDeviceClientNumOpenApiVO**](OperationResponseListMspDeviceClientNumOpenApiVO.md)
 
 ### Authorization
 
@@ -2547,7 +3696,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientReboot := *openapiclient.NewClientReboot() // ClientReboot | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2570,7 +3719,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2625,7 +3774,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2647,7 +3796,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2678,6 +3827,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SetClientIpSetting
+
+> OperationResponseWithoutResult SetClientIpSetting(ctx, omadacId, siteId, clientMac).OpenApiClientIpSetting(openApiClientIpSetting).Execute()
+
+Set IP setting for given client
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	openApiClientIpSetting := *openapiclient.NewOpenApiClientIpSetting(false) // OpenApiClientIpSetting | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientAPI.SetClientIpSetting(context.Background(), omadacId, siteId, clientMac).OpenApiClientIpSetting(openApiClientIpSetting).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientAPI.SetClientIpSetting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetClientIpSetting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ClientAPI.SetClientIpSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSetClientIpSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **openApiClientIpSetting** | [**OpenApiClientIpSetting**](OpenApiClientIpSetting.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## UnblockClient
 
 > OperationResponseWithoutResult UnblockClient(ctx, omadacId, siteId, clientMac).Execute()
@@ -2701,7 +3928,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2723,7 +3950,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2758,7 +3985,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateClientLockToApSetting(ctx, omadacId, siteId, clientMac).ClientLockToApMacListSetting(clientLockToApMacListSetting).Execute()
 
-Lock the given client to aps
+Lock the given client to APs
 
 
 
@@ -2777,7 +4004,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientLockToApMacListSetting := *openapiclient.NewClientLockToApMacListSetting(false) // ClientLockToApMacListSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2800,7 +4027,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2855,7 +4082,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 	clientNameSetting := *openapiclient.NewClientNameSetting("Name_example") // ClientNameSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2878,7 +4105,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2933,8 +4160,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
-	clientRateLimitSetting := *openapiclient.NewClientRateLimitSetting(int32(123)) // ClientRateLimitSetting | 
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	clientRateLimitSetting := *openapiclient.NewClientRateLimitSetting() // ClientRateLimitSetting | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2956,7 +4183,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 

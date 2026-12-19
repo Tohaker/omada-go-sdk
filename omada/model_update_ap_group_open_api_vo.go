@@ -23,7 +23,7 @@ var _ MappedNullable = &UpdateApGroupOpenApiVO{}
 type UpdateApGroupOpenApiVO struct {
 	// List of AP device MAC addresses to be added to this AP group. Can be empty.
 	AddApMacs []string `json:"addApMacs,omitempty"`
-	// AP group name should contain 1 to 128 characters.
+	// AP group name should contain 1 to 128 characters. Required.
 	Name string `json:"name"`
 	// List of AP device MAC addresses to be removed from this AP group. Can be empty.
 	RemoveApMacs []string `json:"removeApMacs,omitempty"`

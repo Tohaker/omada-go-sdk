@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**InboxPolicy** | **int32** | Policy parameter [inboxPolicy] should be from 0 to 2. 0: If SMS inbox/outbox is full, delete the oldest read SMS; 1: If SMS inbox/outbox is full, send e-mail alert to Administrator;2: If SMS inbox/outbox is full, Forward new SMS with e-mail to Administrator. | 
+**InboxPolicy** | **int32** | Policy parameter [inboxPolicy] should be a value as follows: 0: If SMS inbox/outbox is full, delete the oldest read SMS; 1: If SMS inbox/outbox is full, send e-mail alert to Administrator;2: If SMS inbox/outbox is full, Forward new SMS with e-mail to Administrator. | 
 **MailServer** | Pointer to **string** | Mail server ID. | [optional] 
-**Resource** | Pointer to **int32** | SMS policy setting creation resource, such as: 0: new created, 1: from template, 2: override. | [optional] 
+**Resource** | Pointer to **int32** | SMS policy setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override. | [optional] 
 
 ## Methods
 

@@ -37,6 +37,21 @@ func Test_omada_AttackDefenseAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AttackDefenseAPIService GetAttackDefensesSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.AttackDefenseAPI.GetAttackDefensesSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AttackDefenseAPIService GetDefaultAttackDefense", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -45,6 +60,21 @@ func Test_omada_AttackDefenseAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.AttackDefenseAPI.GetDefaultAttackDefense(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AttackDefenseAPIService GetDefaultAttackDefenses", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.AttackDefenseAPI.GetDefaultAttackDefenses(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,6 +97,21 @@ func Test_omada_AttackDefenseAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AttackDefenseAPIService ModifyAttackDefensesSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.AttackDefenseAPI.ModifyAttackDefensesSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AttackDefenseAPIService ResetAttackDefenseSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -75,6 +120,21 @@ func Test_omada_AttackDefenseAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.AttackDefenseAPI.ResetAttackDefenseSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AttackDefenseAPIService ResetAttackDefensesSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.AttackDefenseAPI.ResetAttackDefensesSetting(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

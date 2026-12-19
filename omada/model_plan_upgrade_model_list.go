@@ -21,6 +21,7 @@ var _ MappedNullable = &PlanUpgradeModelList{}
 type PlanUpgradeModelList struct {
 	// Model version list, software version, such as \"2.5.0 Build 20190118 Rel. 64821\"
 	CurrentVersion []string `json:"currentVersion,omitempty"`
+	// Model type information
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
 	// Model critical status should be a value as follows: 0: good; 1: critical
 	Status *int32 `json:"status,omitempty"`

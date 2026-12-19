@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CustomMapNetworkList** | Pointer to **[]string** | A list of the customized mapping network | [optional] 
 **DefaultMapNetworkList** | Pointer to **[]string** | A list of the default mapping network | [optional] 
-**MappedNetworks** | Pointer to [**[]SdWanNetworkMap**](SdWanNetworkMap.md) | A list of the mapped network | [optional] 
+**NatItemList** | Pointer to [**[]SdWanNetworkMap**](SdWanNetworkMap.md) | A list of the mapped network | [optional] 
 
 ## Methods
 
@@ -77,30 +77,30 @@ SetDefaultMapNetworkList sets DefaultMapNetworkList field to given value.
 
 HasDefaultMapNetworkList returns a boolean if a field has been set.
 
-### GetMappedNetworks
+### GetNatItemList
 
-`func (o *SdWanMappedNetworkResult) GetMappedNetworks() []SdWanNetworkMap`
+`func (o *SdWanMappedNetworkResult) GetNatItemList() []SdWanNetworkMap`
 
-GetMappedNetworks returns the MappedNetworks field if non-nil, zero value otherwise.
+GetNatItemList returns the NatItemList field if non-nil, zero value otherwise.
 
-### GetMappedNetworksOk
+### GetNatItemListOk
 
-`func (o *SdWanMappedNetworkResult) GetMappedNetworksOk() (*[]SdWanNetworkMap, bool)`
+`func (o *SdWanMappedNetworkResult) GetNatItemListOk() (*[]SdWanNetworkMap, bool)`
 
-GetMappedNetworksOk returns a tuple with the MappedNetworks field if it's non-nil, zero value otherwise
+GetNatItemListOk returns a tuple with the NatItemList field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMappedNetworks
+### SetNatItemList
 
-`func (o *SdWanMappedNetworkResult) SetMappedNetworks(v []SdWanNetworkMap)`
+`func (o *SdWanMappedNetworkResult) SetNatItemList(v []SdWanNetworkMap)`
 
-SetMappedNetworks sets MappedNetworks field to given value.
+SetNatItemList sets NatItemList field to given value.
 
-### HasMappedNetworks
+### HasNatItemList
 
-`func (o *SdWanMappedNetworkResult) HasMappedNetworks() bool`
+`func (o *SdWanMappedNetworkResult) HasNatItemList() bool`
 
-HasMappedNetworks returns a boolean if a field has been set.
+HasNatItemList returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

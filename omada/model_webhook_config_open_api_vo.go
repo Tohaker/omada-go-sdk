@@ -17,11 +17,14 @@ import (
 // checks if the WebhookConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WebhookConfigOpenApiVO{}
 
-// WebhookConfigOpenApiVO Log Notification Webhook Config (This config applies to the Omada Pro Controller only)
+// WebhookConfigOpenApiVO struct for WebhookConfigOpenApiVO
 type WebhookConfigOpenApiVO struct {
+	// Webhook ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Audit or Omada Log Notification Enable for Disable Webhook
 	WebhookEnable *bool `json:"webhookEnable,omitempty"`
-	// Webhook ID
+	// Webhook ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	WebhookId *string `json:"webhookId,omitempty"`
 }
 
@@ -40,6 +43,38 @@ func NewWebhookConfigOpenApiVO() *WebhookConfigOpenApiVO {
 func NewWebhookConfigOpenApiVOWithDefaults() *WebhookConfigOpenApiVO {
 	this := WebhookConfigOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *WebhookConfigOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookConfigOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *WebhookConfigOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *WebhookConfigOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetWebhookEnable returns the WebhookEnable field value if set, zero value otherwise.
@@ -75,6 +110,7 @@ func (o *WebhookConfigOpenApiVO) SetWebhookEnable(v bool) {
 }
 
 // GetWebhookId returns the WebhookId field value if set, zero value otherwise.
+// Deprecated
 func (o *WebhookConfigOpenApiVO) GetWebhookId() string {
 	if o == nil || IsNil(o.WebhookId) {
 		var ret string
@@ -85,6 +121,7 @@ func (o *WebhookConfigOpenApiVO) GetWebhookId() string {
 
 // GetWebhookIdOk returns a tuple with the WebhookId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *WebhookConfigOpenApiVO) GetWebhookIdOk() (*string, bool) {
 	if o == nil || IsNil(o.WebhookId) {
 		return nil, false
@@ -102,6 +139,7 @@ func (o *WebhookConfigOpenApiVO) HasWebhookId() bool {
 }
 
 // SetWebhookId gets a reference to the given string and assigns it to the WebhookId field.
+// Deprecated
 func (o *WebhookConfigOpenApiVO) SetWebhookId(v string) {
 	o.WebhookId = &v
 }
@@ -116,6 +154,9 @@ func (o WebhookConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o WebhookConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.WebhookEnable) {
 		toSerialize["webhookEnable"] = o.WebhookEnable
 	}

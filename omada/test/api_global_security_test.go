@@ -36,6 +36,34 @@ func Test_omada_GlobalSecurityAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test GlobalSecurityAPIService BatchDeleteGlobalThreatList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.GlobalSecurityAPI.BatchDeleteGlobalThreatList(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GlobalSecurityAPIService CreateBatchAdd", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.GlobalSecurityAPI.CreateBatchAdd(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test GlobalSecurityAPIService DelBlockedCountry", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -43,6 +71,20 @@ func Test_omada_GlobalSecurityAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.GlobalSecurityAPI.DelBlockedCountry(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test GlobalSecurityAPIService DeleteBlockedCountries", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.GlobalSecurityAPI.DeleteBlockedCountries(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

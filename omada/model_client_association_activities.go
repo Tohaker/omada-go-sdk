@@ -17,7 +17,7 @@ import (
 // checks if the ClientAssociationActivities type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientAssociationActivities{}
 
-// ClientAssociationActivities Clients association activities with time.
+// ClientAssociationActivities struct for ClientAssociationActivities
 type ClientAssociationActivities struct {
 	// Number of clients with association time less than 3 seconds and greater than or equal to 1 second.
 	From1To3sNum *int32 `json:"from1To3sNum,omitempty"`

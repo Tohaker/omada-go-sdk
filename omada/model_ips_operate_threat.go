@@ -23,6 +23,7 @@ var _ MappedNullable = &IpsOperateThreat{}
 type IpsOperateThreat struct {
 	// IPS block name should not be empty when type is 0 or 1.
 	BlockName *string `json:"blockName,omitempty"`
+	// IPS Operate signature Suppression.
 	SignatureSuppression *SignatureSuppression `json:"signatureSuppression,omitempty"`
 	// IPS signature type should be a value as follows: 0: all traffic; 1: packet tracking respectively.
 	ThreatId []IpsOperateThreatIdAndTime `json:"threatId,omitempty"`

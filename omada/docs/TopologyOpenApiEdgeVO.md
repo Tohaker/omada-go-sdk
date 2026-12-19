@@ -8,11 +8,11 @@ Name | Type | Description | Notes
 **BlockedType** | Pointer to **int32** | Blocked Type | [optional] 
 **BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
 **DownLinkMac** | Pointer to **string** | DownLink Mac | [optional] 
-**Port** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**Port** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Downlink Port | [optional] 
 **RemainBlockNum** | Pointer to **int32** | Remain Block Num | [optional] 
 **RemainBlockedPortList** | Pointer to [**[]TopologyOpenApiEdgeVO**](TopologyOpenApiEdgeVO.md) | Remain Blocked PortList | [optional] 
 **UpLinkMac** | Pointer to **string** | UpLink Mac | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Uplink Port | [optional] 
 
 ## Methods
 

@@ -21,13 +21,13 @@ var _ MappedNullable = &AddRuleEntity{}
 
 // AddRuleEntity struct for AddRuleEntity
 type AddRuleEntity struct {
-	// Application ID list can be obtained from 'Get application list' interface.
-	Applications []int32 `json:"applications"`
+	// Application ID list can be obtained from 'Get application list' interface. Required when selectType is 'include'; it can be empty when selectType is 'all' or 'exclude'.
+	Applications []int32 `json:"applications,omitempty"`
 	// Enable qos. true:enable / false:disable
 	Qos bool `json:"qos"`
 	// The Class value selected in the Qos Class configuration, required when qos is enable. Valid values is 0: Others, 1: Class 1, 2: Class 2, 3: Class 3.
 	QosClass *int32 `json:"qosClass,omitempty"`
-	// Rule name. It should be 1 - 128 characters
+	// Rule name. It should be 1 - 512 characters
 	RuleName string `json:"ruleName"`
 	// Schedule profile ID, which can be queried by request： Get time range profile list.
 	Schedule string `json:"schedule"`
@@ -41,9 +41,8 @@ type _AddRuleEntity AddRuleEntity
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAddRuleEntity(applications []int32, qos bool, ruleName string, schedule string, selectType string) *AddRuleEntity {
+func NewAddRuleEntity(qos bool, ruleName string, schedule string, selectType string) *AddRuleEntity {
 	this := AddRuleEntity{}
-	this.Applications = applications
 	this.Qos = qos
 	this.RuleName = ruleName
 	this.Schedule = schedule
@@ -59,26 +58,34 @@ func NewAddRuleEntityWithDefaults() *AddRuleEntity {
 	return &this
 }
 
-// GetApplications returns the Applications field value
+// GetApplications returns the Applications field value if set, zero value otherwise.
 func (o *AddRuleEntity) GetApplications() []int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Applications) {
 		var ret []int32
 		return ret
 	}
-
 	return o.Applications
 }
 
-// GetApplicationsOk returns a tuple with the Applications field value
+// GetApplicationsOk returns a tuple with the Applications field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AddRuleEntity) GetApplicationsOk() ([]int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Applications) {
 		return nil, false
 	}
 	return o.Applications, true
 }
 
-// SetApplications sets field value
+// HasApplications returns a boolean if a field has been set.
+func (o *AddRuleEntity) HasApplications() bool {
+	if o != nil && !IsNil(o.Applications) {
+		return true
+	}
+
+	return false
+}
+
+// SetApplications gets a reference to the given []int32 and assigns it to the Applications field.
 func (o *AddRuleEntity) SetApplications(v []int32) {
 	o.Applications = v
 }
@@ -221,7 +228,9 @@ func (o AddRuleEntity) MarshalJSON() ([]byte, error) {
 
 func (o AddRuleEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["applications"] = o.Applications
+	if !IsNil(o.Applications) {
+		toSerialize["applications"] = o.Applications
+	}
 	toSerialize["qos"] = o.Qos
 	if !IsNil(o.QosClass) {
 		toSerialize["qosClass"] = o.QosClass
@@ -237,7 +246,6 @@ func (o *AddRuleEntity) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"applications",
 		"qos",
 		"ruleName",
 		"schedule",

@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Action** | **int32** | Action should be a value as follows: 0: drop(default), 1: shutdown | 
-**Broadcast** | Pointer to **int32** | Broadcast | [optional] 
+**Broadcast** | Pointer to **int32** | Broadcast. Required when broadcastEnable is true. | [optional] 
 **BroadcastEnable** | **bool** | Broadcast enable status | 
-**Multicast** | Pointer to **int32** | Multicast | [optional] 
+**Multicast** | Pointer to **int32** | Multicast. Required when multicastEnable is true. | [optional] 
 **MulticastEnable** | **bool** | Multicast enable status | 
-**RecoverTime** | Pointer to **int32** | Recover Time should be within the range of 1-3600, default 3600 | [optional] 
-**UnknownUnicast** | Pointer to **int32** | Unknown-Unicast | [optional] 
+**RecoverTime** | Pointer to **int32** | Recover Time should be within the range of 0-3600, default 3600. Required when action is 1 (shutdown). | [optional] 
+**UnknownUnicast** | Pointer to **int32** | Unknown-Unicast. Required when unknownUnicastEnable is true. | [optional] 
 **UnknownUnicastEnable** | **bool** | Unknown-Unicast enable status | 
 
 ## Methods

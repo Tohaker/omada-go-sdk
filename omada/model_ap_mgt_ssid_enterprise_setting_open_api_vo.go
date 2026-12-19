@@ -19,7 +19,7 @@ import (
 // checks if the ApMgtSsidEnterpriseSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApMgtSsidEnterpriseSettingOpenApiVO{}
 
-// ApMgtSsidEnterpriseSettingOpenApiVO WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
+// ApMgtSsidEnterpriseSettingOpenApiVO struct for ApMgtSsidEnterpriseSettingOpenApiVO
 type ApMgtSsidEnterpriseSettingOpenApiVO struct {
 	// WPA-Enterprise encryption. This is necessary when the value of security is 2(WPA-Enterprise); It should be a value as follows: 1: Auto; 3: AES.
 	EncryptionEnt int32 `json:"encryptionEnt"`

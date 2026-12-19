@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 **EdgePort** | **bool** | Indicates whether edge port is enabled | 
 **ExtPathCost** | **int32** | ExtPathCost should be within the range of 0–2000000 | 
 **InstanceEnable** | Pointer to **bool** | Indicates whether instance is enabled | [optional] 
-**Instances** | Pointer to [**[]InstancesVO**](InstancesVO.md) | Instances | [optional] 
+**Instances** | Pointer to [**[]InstancesVO**](InstancesVO.md) | Instances. Should not be empty when instanceEnable is true; should not contain duplicate MSTP id / RPVST vlan, and should not mix MSTP (stp&#x3D;0) and RPVST (stp&#x3D;1) instances. | [optional] 
 **IntPathCost** | **int32** | IntPathCost should be within the range of 0–2000000 | 
 **LoopProtect** | Pointer to **bool** | Indicates whether loop protect is enabled | [optional] 
 **Mcheck** | Pointer to **bool** | Indicates whether mcheck is enabled | [optional] 
 **P2pLink** | **int32** | P2pLink should be within the range of 0-2 | 
-**Priority** | **int32** | Priority should be within the range of 0–240 | 
+**Priority** | **int32** | Priority should be within the range of 0–240 and divisible by 16 | 
 **RootProtect** | Pointer to **bool** | Indicates whether root protect is enabled | [optional] 
 **TcGuard** | Pointer to **bool** | Indicates whether tcGuard is enabled | [optional] 
 

@@ -17,7 +17,7 @@ import (
 // checks if the OutgoingCallsBlockingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OutgoingCallsBlockingVO{}
 
-// OutgoingCallsBlockingVO Outgoing calls blocking rules. Rules are valid if and only if parameter [outgoingCallsBlockingEnable] equals true.
+// OutgoingCallsBlockingVO struct for OutgoingCallsBlockingVO
 type OutgoingCallsBlockingVO struct {
 	// Field [prefixList] is required when the value of field [types] contains 4.
 	PrefixList []string `json:"prefixList,omitempty"`

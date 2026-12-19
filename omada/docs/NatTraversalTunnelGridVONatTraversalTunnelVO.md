@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]NatTraversalTunnelVO**](NatTraversalTunnelVO.md) |  | [optional] 
-**SupportSshTelnetTunnel** | Pointer to **bool** | Whether to support SSH/Telnet tunnel | [optional] 
+**Data** | Pointer to [**[]NatTraversalTunnelVO**](NatTraversalTunnelVO.md) | Items on the current page. | [optional] 
+**SupportSshTelnetTunnel** | Pointer to **bool** | Whether to support SSH/Telnet tunnel. true: Supports SSH/Telnet tunnel; false: Does not support SSH/Telnet tunnel. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

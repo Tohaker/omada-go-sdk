@@ -23,9 +23,9 @@ import (
 type LanMulticastAPI interface {
 
 	/*
-	CreateLanMulticast Create new lan multicast
+	CreateLanMulticast Create new LAN multicast
 
-	Create new lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Create new LAN multicast. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type LanMulticastAPI interface {
 	CreateLanMulticastExecute(r LanMulticastAPICreateLanMulticastRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
-	DeleteLanMulticast Delete an existing lan multicast
+	DeleteLanMulticast Delete an existing LAN multicast
 
-	Delete an existing lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
+	Delete an existing LAN multicast<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -56,9 +56,9 @@ type LanMulticastAPI interface {
 	DeleteLanMulticastExecute(r LanMulticastAPIDeleteLanMulticastRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGridLanMulticasts Get lan multicast list
+	GetGridLanMulticasts Get LAN multicast list
 
-	Get lan multicast list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN multicast list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,9 +72,9 @@ type LanMulticastAPI interface {
 	GetGridLanMulticastsExecute(r LanMulticastAPIGetGridLanMulticastsRequest) (*OperationResponseGridVOLanMulticastVO, *http.Response, error)
 
 	/*
-	ModifyLanMulticast Modify a lan multicast
+	ModifyLanMulticast Modify a LAN multicast
 
-	Modify a lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
+	Modify a LAN multicast<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -110,9 +110,9 @@ func (r LanMulticastAPICreateLanMulticastRequest) Execute() (*OperationResponseR
 }
 
 /*
-CreateLanMulticast Create new lan multicast
+CreateLanMulticast Create new LAN multicast
 
-Create new lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Create new LAN multicast. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -237,9 +237,9 @@ func (r LanMulticastAPIDeleteLanMulticastRequest) Execute() (*OperationResponseW
 }
 
 /*
-DeleteLanMulticast Delete an existing lan multicast
+DeleteLanMulticast Delete an existing LAN multicast
 
-Delete an existing lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
+Delete an existing LAN multicast<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -352,19 +352,19 @@ func (a *LanMulticastAPIService) DeleteLanMulticastExecute(r LanMulticastAPIDele
 type LanMulticastAPIGetGridLanMulticastsRequest struct {
 	ctx context.Context
 	ApiService LanMulticastAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r LanMulticastAPIGetGridLanMulticastsRequest) Page(page int32) LanMulticastAPIGetGridLanMulticastsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r LanMulticastAPIGetGridLanMulticastsRequest) PageSize(pageSize int32) LanMulticastAPIGetGridLanMulticastsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -375,9 +375,9 @@ func (r LanMulticastAPIGetGridLanMulticastsRequest) Execute() (*OperationRespons
 }
 
 /*
-GetGridLanMulticasts Get lan multicast list
+GetGridLanMulticasts Get LAN multicast list
 
-Get lan multicast list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN multicast list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -415,15 +415,21 @@ func (a *LanMulticastAPIService) GetGridLanMulticastsExecute(r LanMulticastAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -511,9 +517,9 @@ func (r LanMulticastAPIModifyLanMulticastRequest) Execute() (*OperationResponseW
 }
 
 /*
-ModifyLanMulticast Modify a lan multicast
+ModifyLanMulticast Modify a LAN multicast
 
-Modify a lan multicast<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
+Modify a LAN multicast<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39900  -  This multicast snooping entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

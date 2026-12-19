@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **OmadacId** | Pointer to **string** | Omadac ID | [optional] 
 **ProfileId** | Pointer to **string** | Provider profile ID | [optional] 
 **ProfileName** | Pointer to **string** | Provider profile name | [optional] 
-**ProviderSettings** | Pointer to [**ProviderSettingVO**](ProviderSettingVO.md) |  | [optional] 
+**ProviderSettings** | Pointer to [**ProviderSettingVO**](ProviderSettingVO.md) | Telephony provider settings | [optional] 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 
 ## Methods

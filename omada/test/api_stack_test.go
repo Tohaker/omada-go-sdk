@@ -70,6 +70,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService BatchModifySwitchStackPortSettingByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.BatchModifySwitchStackPortSettingByVersionHeader(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService CancelStackCableTest", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -86,7 +102,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService CreateLoopbackInterface1", func(t *testing.T) {
+	t.Run("Test StackAPIService CreateForceProvision", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -94,7 +110,55 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var siteId string
 		var stackId string
 
-		resp, httpRes, err := apiClient.StackAPI.CreateLoopbackInterface1(context.Background(), omadacId, siteId, stackId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.CreateForceProvision(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService CreateForget", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.CreateForget(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService CreateInstanceDetail", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.CreateInstanceDetail(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService CreateLoopbackInterfaceDeprecated", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.CreateLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -110,6 +174,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.StackAPI.CreateOswStack(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService CreateStackLoopbackInterface", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.CreateStackLoopbackInterface(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -133,6 +213,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService CreateStackStaticRoutingNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.CreateStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService CreateStackVrf", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -149,7 +245,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService DeleteLoopbackInterface1", func(t *testing.T) {
+	t.Run("Test StackAPIService DeleteLoopbackInterfaceDeprecated", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -158,7 +254,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var stackId string
 		var loopbackInterfaceId string
 
-		resp, httpRes, err := apiClient.StackAPI.DeleteLoopbackInterface1(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.DeleteLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -182,16 +278,16 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService DeleteOswStackLag", func(t *testing.T) {
+	t.Run("Test StackAPIService DeleteStackLoopbackInterface", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 		var stackId string
-		var lagId string
+		var loopbackInterfaceId string
 
-		resp, httpRes, err := apiClient.StackAPI.DeleteOswStackLag(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.DeleteStackLoopbackInterface(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -209,6 +305,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var staticRoutingId string
 
 		resp, httpRes, err := apiClient.StackAPI.DeleteStackStaticRouting(context.Background(), omadacId, siteId, stackId, staticRoutingId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService DeleteStackStaticRoutingNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var staticRoutingId string
+
+		resp, httpRes, err := apiClient.StackAPI.DeleteStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId, staticRoutingId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -243,6 +356,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var lagId string
 
 		resp, httpRes, err := apiClient.StackAPI.DeleteSwitchStackLagSetting(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService DeleteSwitchStackLagSettingByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var lagId string
+
+		resp, httpRes, err := apiClient.StackAPI.DeleteSwitchStackLagSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, lagId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -322,6 +452,38 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var stackId string
 
 		resp, httpRes, err := apiClient.StackAPI.ForgetStack(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetBrief", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetBrief(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetDownloadDeviceInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetDownloadDeviceInfo(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -455,16 +617,15 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService GetMspOswStackDetail", func(t *testing.T) {
+	t.Run("Test StackAPIService GetGridStackStaticRoutingNew", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
-		var customerId string
+		var omadacId string
 		var siteId string
 		var stackId string
 
-		resp, httpRes, err := apiClient.StackAPI.GetMspOswStackDetail(context.Background(), mspId, customerId, siteId, stackId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.GetGridStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -472,13 +633,63 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService GetMspOswStackList", func(t *testing.T) {
+	t.Run("Test StackAPIService GetInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
+		var omadacId string
+		var siteId string
+		var stackId string
 
-		resp, httpRes, err := apiClient.StackAPI.GetMspOswStackList(context.Background(), mspId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.GetInfo(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetInterfaces", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetInterfaces(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetLldpNeighbors", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetLldpNeighbors(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetOspfNeighbors", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetOspfNeighbors(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -583,6 +794,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService GetSdmUsed", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetSdmUsed(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService GetStackCableTestFullResults", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -663,6 +890,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService GetStackLagUsedFunctions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var lagId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetStackLagUsedFunctions(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService GetStackNetworkList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -729,6 +973,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService GetStackTopology", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetStackTopology(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService GetStackUsedSdmNum", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -760,6 +1020,38 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService GetStacksRpvstInstances", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetStacksRpvstInstances(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService GetUserList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.GetUserList(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService ListStackBriefInterfaces", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -769,6 +1061,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var stackId string
 
 		resp, httpRes, err := apiClient.StackAPI.ListStackBriefInterfaces(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService ListStackInterfaceRuntime", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.ListStackInterfaceRuntime(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -808,7 +1116,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService ModfiyLoopbackInterface1", func(t *testing.T) {
+	t.Run("Test StackAPIService ModifyLoopbackInterface", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -817,7 +1125,24 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var stackId string
 		var loopbackInterfaceId string
 
-		resp, httpRes, err := apiClient.StackAPI.ModfiyLoopbackInterface1(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.ModifyLoopbackInterface(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService ModifyLoopbackInterfaceDeprecated", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var loopbackInterfaceId string
+
+		resp, httpRes, err := apiClient.StackAPI.ModifyLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -857,41 +1182,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test StackAPIService ModifyOswStackLag", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var stackId string
-		var lagId string
-
-		resp, httpRes, err := apiClient.StackAPI.ModifyOswStackLag(context.Background(), omadacId, siteId, stackId, lagId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test StackAPIService ModifyOswStackPort", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var stackId string
-		var port string
-
-		resp, httpRes, err := apiClient.StackAPI.ModifyOswStackPort(context.Background(), omadacId, siteId, stackId, port).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test StackAPIService ModifyPmtudStatus2", func(t *testing.T) {
+	t.Run("Test StackAPIService ModifyPmtudStatusDeprecated", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -899,7 +1190,7 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var siteId string
 		var stackId string
 
-		resp, httpRes, err := apiClient.StackAPI.ModifyPmtudStatus2(context.Background(), omadacId, siteId, stackId).Execute()
+		resp, httpRes, err := apiClient.StackAPI.ModifyPmtudStatusDeprecated(context.Background(), omadacId, siteId, stackId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -940,6 +1231,22 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService ModifyStackPmtudStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.StackAPI.ModifyStackPmtudStatus(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService ModifyStackRememberMe", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -966,6 +1273,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var staticRoutingId string
 
 		resp, httpRes, err := apiClient.StackAPI.ModifyStackStaticRouting(context.Background(), omadacId, siteId, stackId, staticRoutingId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService ModifyStackStaticRoutingNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var staticRoutingId string
+
+		resp, httpRes, err := apiClient.StackAPI.ModifyStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId, staticRoutingId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1007,6 +1331,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StackAPIService ModifySwitchStackLagSettingByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var lagId string
+
+		resp, httpRes, err := apiClient.StackAPI.ModifySwitchStackLagSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StackAPIService ModifySwitchStackPortSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1017,6 +1358,23 @@ func Test_omada_StackAPIService(t *testing.T) {
 		var port string
 
 		resp, httpRes, err := apiClient.StackAPI.ModifySwitchStackPortSetting(context.Background(), omadacId, siteId, stackId, port).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StackAPIService ModifySwitchStackPortSettingByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+		var port string
+
+		resp, httpRes, err := apiClient.StackAPI.ModifySwitchStackPortSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, port).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

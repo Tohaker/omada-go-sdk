@@ -19,7 +19,9 @@ var _ MappedNullable = &OsgFanStatusVO{}
 
 // OsgFanStatusVO struct for OsgFanStatusVO
 type OsgFanStatusVO struct {
+	// Fan identifier.
 	Id *int32 `json:"id,omitempty"`
+	// Fan status, 0: error, 1: stopped, 2: low, 3: high.
 	Status *int32 `json:"status,omitempty"`
 }
 

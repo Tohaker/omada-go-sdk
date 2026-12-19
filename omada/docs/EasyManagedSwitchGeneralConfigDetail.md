@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **JumboEnable** | Pointer to **bool** | Parameter [jumboEnable] should be true or false. | [optional] 
 **LedSetting** | Pointer to **int32** | LED setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
 **Name** | Pointer to **string** | Device name should contain 1 to 32 characters. | [optional] 
 **PowerAlertEnable** | Pointer to **bool** | Power alert status. | [optional] 
 **Remember** | Pointer to **bool** | Parameter [remember] should be true or false. | [optional] 

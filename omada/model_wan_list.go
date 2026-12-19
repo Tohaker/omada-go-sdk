@@ -17,7 +17,7 @@ import (
 // checks if the WanList type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanList{}
 
-// WanList The WAN list of gateway
+// WanList struct for WanList
 type WanList struct {
 	// IPv6 enable. 0:\"Disable\", 1:\"Enable\"
 	Enable *int32 `json:"enable,omitempty"`

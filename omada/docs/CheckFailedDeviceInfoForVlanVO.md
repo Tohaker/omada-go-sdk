@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ErrorCode** | Pointer to [**ResErrorCodeVO**](ResErrorCodeVO.md) |  | [optional] 
+**ErrorCode** | Pointer to [**ResErrorCodeVO**](ResErrorCodeVO.md) | Error code | [optional] 
 **Mac** | Pointer to **string** | check failed device mac | [optional] 
 **StackId** | Pointer to **string** | check failed stack id | [optional] 
 

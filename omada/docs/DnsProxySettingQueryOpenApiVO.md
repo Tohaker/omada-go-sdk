@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DnsOverrideSetting** | Pointer to [**DnsOverrideSettingOpenApiVO**](DnsOverrideSettingOpenApiVO.md) |  | [optional] 
-**DnsSecSetting** | Pointer to [**DnsSecSettingOpenApiVO**](DnsSecSettingOpenApiVO.md) |  | [optional] 
-**DohSetting** | Pointer to [**DohSettingOpenApiVO**](DohSettingOpenApiVO.md) |  | [optional] 
-**DotSetting** | Pointer to [**DotSettingOpenApiVO**](DotSettingOpenApiVO.md) |  | [optional] 
+**DnsOverrideSetting** | Pointer to [**DnsOverrideSettingOpenApiVO**](DnsOverrideSettingOpenApiVO.md) | DNS Override setting. Returned when [type] is 3. | [optional] 
+**DnsSecSetting** | Pointer to [**DnsSecSettingOpenApiVO**](DnsSecSettingOpenApiVO.md) | DNS proxy DNSSEC setting. Returned when [type] is 0. | [optional] 
+**DohSetting** | Pointer to [**DohSettingOpenApiVO**](DohSettingOpenApiVO.md) | DNS proxy DoH setting. Returned when [type] is 1. | [optional] 
+**DotSetting** | Pointer to [**DotSettingOpenApiVO**](DotSettingOpenApiVO.md) | DNS proxy DoT setting. Returned when [type] is 2. | [optional] 
 **Enable** | Pointer to **bool** | DNS proxy setting enable status. | [optional] 
 **ExistDnsOverride** | Pointer to **bool** | Whether DNS Override has been configured in DNS Proxy. | [optional] 
 **SupportDnsOverride** | Pointer to **bool** | Whether DNS Override setting is supported in DNS Proxy. | [optional] 
-**Type** | Pointer to **int32** | DNS proxy setting type. Type should be a value as follows: 0: DNSSEC, 1: DoH, 2: DoT, 3: DNS Override | [optional] 
+**Type** | Pointer to **int32** | DNS proxy setting type. type should be a value as follows: 0: DNSSEC; 1: DoH; 2: DoT; 3: DNS Override. | [optional] 
 
 ## Methods
 

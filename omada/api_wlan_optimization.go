@@ -25,84 +25,197 @@ type WLANOptimizationAPI interface {
 	/*
 	ApplyPlanningHistory apply Planning History
 
-	apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param id planning history ID
 	@return WLANOptimizationAPIApplyPlanningHistoryRequest
+
+	Deprecated
 	*/
 	ApplyPlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIApplyPlanningHistoryRequest
 
 	// ApplyPlanningHistoryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ApplyPlanningHistoryExecute(r WLANOptimizationAPIApplyPlanningHistoryRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ApplyPlanningHistoryToSite Apply planning history
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param planningHistoryId planning history ID
+	@return WLANOptimizationAPIApplyPlanningHistoryToSiteRequest
+	*/
+	ApplyPlanningHistoryToSite(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIApplyPlanningHistoryToSiteRequest
+
+	// ApplyPlanningHistoryToSiteExecute executes the request
+	//  @return OperationResponse
+	ApplyPlanningHistoryToSiteExecute(r WLANOptimizationAPIApplyPlanningHistoryToSiteRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchDeleteExcludedAps Batch delete existing excluded APs
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIBatchDeleteExcludedApsRequest
+	*/
+	BatchDeleteExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeleteExcludedApsRequest
+
+	// BatchDeleteExcludedApsExecute executes the request
+	//  @return OperationResponse
+	BatchDeleteExcludedApsExecute(r WLANOptimizationAPIBatchDeleteExcludedApsRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchDeletePlanningHistories Batch delete existing planning histories
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIBatchDeletePlanningHistoriesRequest
+	*/
+	BatchDeletePlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeletePlanningHistoriesRequest
+
+	// BatchDeletePlanningHistoriesExecute executes the request
+	//  @return OperationResponse
+	BatchDeletePlanningHistoriesExecute(r WLANOptimizationAPIBatchDeletePlanningHistoriesRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	BatchDeletePlanningHistory Batch Delete PlanningHistory
 
-	Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIBatchDeletePlanningHistoryRequest
+
+	Deprecated
 	*/
 	BatchDeletePlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeletePlanningHistoryRequest
 
 	// BatchDeletePlanningHistoryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	BatchDeletePlanningHistoryExecute(r WLANOptimizationAPIBatchDeletePlanningHistoryRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	CancelRadioFrequencyPlanning cancel Radio Frequency Planning
 
-	cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPICancelRadioFrequencyPlanningRequest
+
+	Deprecated
 	*/
 	CancelRadioFrequencyPlanning(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPICancelRadioFrequencyPlanningRequest
 
 	// CancelRadioFrequencyPlanningExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	CancelRadioFrequencyPlanningExecute(r WLANOptimizationAPICancelRadioFrequencyPlanningRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	CancelRfPlanning Cancel radio Frequency planning
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPICancelRfPlanningRequest
+	*/
+	CancelRfPlanning(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPICancelRfPlanningRequest
+
+	// CancelRfPlanningExecute executes the request
+	//  @return OperationResponse
+	CancelRfPlanningExecute(r WLANOptimizationAPICancelRfPlanningRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	DeleteExcludeAps Delete ExcludeAps
 
-	Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIDeleteExcludeApsRequest
+
+	Deprecated
 	*/
 	DeleteExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIDeleteExcludeApsRequest
 
 	// DeleteExcludeApsExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteExcludeApsExecute(r WLANOptimizationAPIDeleteExcludeApsRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	DeletePlanningHistory delete Planning History
 
-	delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param id planning history ID
 	@return WLANOptimizationAPIDeletePlanningHistoryRequest
+
+	Deprecated
 	*/
 	DeletePlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIDeletePlanningHistoryRequest
 
 	// DeletePlanningHistoryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeletePlanningHistoryExecute(r WLANOptimizationAPIDeletePlanningHistoryRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	DeletePlanningHistoryRecord Delete planning history
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param planningHistoryId planning history ID
+	@return WLANOptimizationAPIDeletePlanningHistoryRecordRequest
+	*/
+	DeletePlanningHistoryRecord(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIDeletePlanningHistoryRecordRequest
+
+	// DeletePlanningHistoryRecordExecute executes the request
+	//  @return OperationResponse
+	DeletePlanningHistoryRecordExecute(r WLANOptimizationAPIDeletePlanningHistoryRecordRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportPlanningHistory Export RF planning history
+
+	Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIExportPlanningHistoryRequest
+	*/
+	ExportPlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIExportPlanningHistoryRequest
+
+	// ExportPlanningHistoryExecute executes the request
+	//  @return OperationResponse
+	ExportPlanningHistoryExecute(r WLANOptimizationAPIExportPlanningHistoryRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportRfPlanningHistory Export PlanningHistory
@@ -113,333 +226,647 @@ type WLANOptimizationAPI interface {
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIExportRfPlanningHistoryRequest
+
+	Deprecated
 	*/
 	ExportRfPlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIExportRfPlanningHistoryRequest
 
 	// ExportRfPlanningHistoryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportRfPlanningHistoryExecute(r WLANOptimizationAPIExportRfPlanningHistoryRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	GetExcludeAps get ExcludeAps
 
-	get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetExcludeApsRequest
+
+	Deprecated
 	*/
 	GetExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExcludeApsRequest
 
 	// GetExcludeApsExecute executes the request
 	//  @return OperationResponseListExcludeApVO
+	// Deprecated
 	GetExcludeApsExecute(r WLANOptimizationAPIGetExcludeApsRequest) (*OperationResponseListExcludeApVO, *http.Response, error)
+
+	/*
+	GetExcludedAps Get exclude APs
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetExcludedApsRequest
+	*/
+	GetExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExcludedApsRequest
+
+	// GetExcludedApsExecute executes the request
+	//  @return OperationResponseListExcludeApVO
+	GetExcludedApsExecute(r WLANOptimizationAPIGetExcludedApsRequest) (*OperationResponseListExcludeApVO, *http.Response, error)
 
 	/*
 	GetExperienceIndex get Experience Index
 
-	get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetExperienceIndexRequest
+
+	Deprecated
 	*/
 	GetExperienceIndex(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExperienceIndexRequest
 
 	// GetExperienceIndexExecute executes the request
 	//  @return ExperienceIndex
+	// Deprecated
 	GetExperienceIndexExecute(r WLANOptimizationAPIGetExperienceIndexRequest) (*ExperienceIndex, *http.Response, error)
 
 	/*
 	GetGirdPlanningHistorys get Gird Planning Historys
 
-	get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetGirdPlanningHistorysRequest
+
+	Deprecated
 	*/
 	GetGirdPlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetGirdPlanningHistorysRequest
 
 	// GetGirdPlanningHistorysExecute executes the request
 	//  @return GridVORFPlanningHistory
+	// Deprecated
 	GetGirdPlanningHistorysExecute(r WLANOptimizationAPIGetGirdPlanningHistorysRequest) (*GridVORFPlanningHistory, *http.Response, error)
+
+	/*
+	GetLast20PlanningHistories Get last 20 planning histories
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetLast20PlanningHistoriesRequest
+	*/
+	GetLast20PlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetLast20PlanningHistoriesRequest
+
+	// GetLast20PlanningHistoriesExecute executes the request
+	//  @return OperationResponseListRFPlanningHistory
+	GetLast20PlanningHistoriesExecute(r WLANOptimizationAPIGetLast20PlanningHistoriesRequest) (*OperationResponseListRFPlanningHistory, *http.Response, error)
 
 	/*
 	GetLast20PlanningHistorys get Last 20 PlanningHistorys
 
-	get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetLast20PlanningHistorysRequest
+
+	Deprecated
 	*/
 	GetLast20PlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetLast20PlanningHistorysRequest
 
 	// GetLast20PlanningHistorysExecute executes the request
-	//  @return OperationResponse
-	GetLast20PlanningHistorysExecute(r WLANOptimizationAPIGetLast20PlanningHistorysRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseListRFPlanningHistory
+	// Deprecated
+	GetLast20PlanningHistorysExecute(r WLANOptimizationAPIGetLast20PlanningHistorysRequest) (*OperationResponseListRFPlanningHistory, *http.Response, error)
+
+	/*
+	GetPlanningHistories Get planning histories
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetPlanningHistoriesRequest
+	*/
+	GetPlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoriesRequest
+
+	// GetPlanningHistoriesExecute executes the request
+	//  @return OperationResponseGridVORFPlanningHistory
+	GetPlanningHistoriesExecute(r WLANOptimizationAPIGetPlanningHistoriesRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error)
+
+	/*
+	GetPlanningHistoriesByTime Get planning histories by time
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetPlanningHistoriesByTimeRequest
+	*/
+	GetPlanningHistoriesByTime(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest
+
+	// GetPlanningHistoriesByTimeExecute executes the request
+	//  @return OperationResponseGridVORFPlanningHistory
+	GetPlanningHistoriesByTimeExecute(r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error)
 
 	/*
 	GetPlanningHistory Get Planning History
 
-	Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param id planning history ID
 	@return WLANOptimizationAPIGetPlanningHistoryRequest
+
+	Deprecated
 	*/
 	GetPlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIGetPlanningHistoryRequest
 
 	// GetPlanningHistoryExecute executes the request
 	//  @return OperationResponsePlanningHistoryDetail
+	// Deprecated
 	GetPlanningHistoryExecute(r WLANOptimizationAPIGetPlanningHistoryRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error)
+
+	/*
+	GetPlanningHistoryDetail Get planning history
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param planningHistoryId planning history ID
+	@return WLANOptimizationAPIGetPlanningHistoryDetailRequest
+	*/
+	GetPlanningHistoryDetail(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIGetPlanningHistoryDetailRequest
+
+	// GetPlanningHistoryDetailExecute executes the request
+	//  @return OperationResponsePlanningHistoryDetail
+	GetPlanningHistoryDetailExecute(r WLANOptimizationAPIGetPlanningHistoryDetailRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error)
+
+	/*
+	GetPlanningHistoryTimeline Get planning history time line
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetPlanningHistoryTimelineRequest
+	*/
+	GetPlanningHistoryTimeline(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoryTimelineRequest
+
+	// GetPlanningHistoryTimelineExecute executes the request
+	//  @return OperationResponsePlanningHistoryListVO
+	GetPlanningHistoryTimelineExecute(r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) (*OperationResponsePlanningHistoryListVO, *http.Response, error)
 
 	/*
 	GetPlanningHistorysByTime Get the planningHistory
 
-	Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetPlanningHistorysByTimeRequest
+
+	Deprecated
 	*/
 	GetPlanningHistorysByTime(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistorysByTimeRequest
 
 	// GetPlanningHistorysByTimeExecute executes the request
 	//  @return OperationResponseGridVORFPlanningHistory
+	// Deprecated
 	GetPlanningHistorysByTimeExecute(r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error)
 
 	/*
 	GetRFPlanningDeployHistory get RF Planning Deploy History
 
-	check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetRFPlanningDeployHistoryRequest
+
+	Deprecated
 	*/
 	GetRFPlanningDeployHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRFPlanningDeployHistoryRequest
 
 	// GetRFPlanningDeployHistoryExecute executes the request
 	//  @return RFPlanningDeployResult
+	// Deprecated
 	GetRFPlanningDeployHistoryExecute(r WLANOptimizationAPIGetRFPlanningDeployHistoryRequest) (*RFPlanningDeployResult, *http.Response, error)
 
 	/*
 	GetRadioFrequencyPlanningConfig get Radio Frequency Planning Config
 
-	get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest
+
+	Deprecated
 	*/
 	GetRadioFrequencyPlanningConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest
 
 	// GetRadioFrequencyPlanningConfigExecute executes the request
 	//  @return OperationResponseRFPlanningConfig
+	// Deprecated
 	GetRadioFrequencyPlanningConfigExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest) (*OperationResponseRFPlanningConfig, *http.Response, error)
 
 	/*
-	GetRadioFrequencyPlanningConfigTemplate get Radio Frequency Planning Config Template
+	GetRadioFrequencyPlanningDeployHistory Get radio Frequency planning Deploy history
 
-	get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest
 	*/
-	GetRadioFrequencyPlanningConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string) WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest
+	GetRadioFrequencyPlanningDeployHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest
 
-	// GetRadioFrequencyPlanningConfigTemplateExecute executes the request
-	//  @return OperationResponsePlanningHistoryDetail
-	GetRadioFrequencyPlanningConfigTemplateExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error)
+	// GetRadioFrequencyPlanningDeployHistoryExecute executes the request
+	//  @return OperationResponseRFPlanningDeployResult
+	GetRadioFrequencyPlanningDeployHistoryExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest) (*OperationResponseRFPlanningDeployResult, *http.Response, error)
 
 	/*
 	GetRadioFrequencyPlanningResult get Radio Frequency Planning Result
 
-	get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest
+
+	Deprecated
 	*/
 	GetRadioFrequencyPlanningResult(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest
 
 	// GetRadioFrequencyPlanningResultExecute executes the request
 	//  @return OperationResponseRFPlanningResult
+	// Deprecated
 	GetRadioFrequencyPlanningResultExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest) (*OperationResponseRFPlanningResult, *http.Response, error)
+
+	/*
+	GetRfExperienceIndex Get experience index
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRfExperienceIndexRequest
+	*/
+	GetRfExperienceIndex(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfExperienceIndexRequest
+
+	// GetRfExperienceIndexExecute executes the request
+	//  @return OperationResponseExperienceIndex
+	GetRfExperienceIndexExecute(r WLANOptimizationAPIGetRfExperienceIndexRequest) (*OperationResponseExperienceIndex, *http.Response, error)
+
+	/*
+	GetRfPlanningConfig Get radio Frequency planning config
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRfPlanningConfigRequest
+	*/
+	GetRfPlanningConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfPlanningConfigRequest
+
+	// GetRfPlanningConfigExecute executes the request
+	//  @return OperationResponseRFPlanningConfig
+	GetRfPlanningConfigExecute(r WLANOptimizationAPIGetRfPlanningConfigRequest) (*OperationResponseRFPlanningConfig, *http.Response, error)
+
+	/*
+	GetRfPlanningResult Get radio Frequency planning result
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRfPlanningResultRequest
+	*/
+	GetRfPlanningResult(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfPlanningResultRequest
+
+	// GetRfPlanningResultExecute executes the request
+	//  @return OperationResponseRFPlanningResult
+	GetRfPlanningResultExecute(r WLANOptimizationAPIGetRfPlanningResultRequest) (*OperationResponseRFPlanningResult, *http.Response, error)
+
+	/*
+	GetRrmAiDashboardHistory Get RRM AI dashboard history time line
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRrmAiDashboardHistoryRequest
+	*/
+	GetRrmAiDashboardHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiDashboardHistoryRequest
+
+	// GetRrmAiDashboardHistoryExecute executes the request
+	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	GetRrmAiDashboardHistoryExecute(r WLANOptimizationAPIGetRrmAiDashboardHistoryRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
+
+	/*
+	GetRrmAiDashboardStatus Get RRM AI dashboard status
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRrmAiDashboardStatusRequest
+	*/
+	GetRrmAiDashboardStatus(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiDashboardStatusRequest
+
+	// GetRrmAiDashboardStatusExecute executes the request
+	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	GetRrmAiDashboardStatusExecute(r WLANOptimizationAPIGetRrmAiDashboardStatusRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
+
+	/*
+	GetRrmAiTimeline Get RRM AI time line
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIGetRrmAiTimelineRequest
+	*/
+	GetRrmAiTimeline(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiTimelineRequest
+
+	// GetRrmAiTimelineExecute executes the request
+	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	GetRrmAiTimelineExecute(r WLANOptimizationAPIGetRrmAiTimelineRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
 
 	/*
 	GetTimeLinePlanningHistorys Get the planningHistory Time Line
 
-	Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIGetTimeLinePlanningHistorysRequest
+
+	Deprecated
 	*/
 	GetTimeLinePlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetTimeLinePlanningHistorysRequest
 
 	// GetTimeLinePlanningHistorysExecute executes the request
 	//  @return OperationResponsePlanningHistoryListVO
+	// Deprecated
 	GetTimeLinePlanningHistorysExecute(r WLANOptimizationAPIGetTimeLinePlanningHistorysRequest) (*OperationResponsePlanningHistoryListVO, *http.Response, error)
 
 	/*
 	ModifyExcludeAps modify Exclude Aps
 
-	modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIModifyExcludeApsRequest
+
+	Deprecated
 	*/
 	ModifyExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyExcludeApsRequest
 
 	// ModifyExcludeApsExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ModifyExcludeApsExecute(r WLANOptimizationAPIModifyExcludeApsRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyExcludedAps Modify exclude APs
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIModifyExcludedApsRequest
+	*/
+	ModifyExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyExcludedApsRequest
+
+	// ModifyExcludedApsExecute executes the request
+	//  @return OperationResponse
+	ModifyExcludedApsExecute(r WLANOptimizationAPIModifyExcludedApsRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ModifyRFPlanningDeployConfig modify RF Planning Deploy Config
 
-	modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIModifyRFPlanningDeployConfigRequest
+
+	Deprecated
 	*/
 	ModifyRFPlanningDeployConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRFPlanningDeployConfigRequest
 
 	// ModifyRFPlanningDeployConfigExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ModifyRFPlanningDeployConfigExecute(r WLANOptimizationAPIModifyRFPlanningDeployConfigRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	ModifyRFPlanningDeployConfigTemplate modify RF Planning Deploy Config Template
-
-	modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest
-	*/
-	ModifyRFPlanningDeployConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string) WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest
-
-	// ModifyRFPlanningDeployConfigTemplateExecute executes the request
-	//  @return OperationResponse
-	ModifyRFPlanningDeployConfigTemplateExecute(r WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ModifyRFPlanningScheduleConfig modify RF Planning Schedule Config
 
-	modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest
+
+	Deprecated
 	*/
 	ModifyRFPlanningScheduleConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest
 
 	// ModifyRFPlanningScheduleConfigExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ModifyRFPlanningScheduleConfigExecute(r WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyRfPlanningDeployConfig Modify RF planning Deploy config
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIModifyRfPlanningDeployConfigRequest
+	*/
+	ModifyRfPlanningDeployConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRfPlanningDeployConfigRequest
+
+	// ModifyRfPlanningDeployConfigExecute executes the request
+	//  @return OperationResponse
+	ModifyRfPlanningDeployConfigExecute(r WLANOptimizationAPIModifyRfPlanningDeployConfigRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyRfPlanningScheduleConfig Modify RF planning schedule config
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest
+	*/
+	ModifyRfPlanningScheduleConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest
+
+	// ModifyRfPlanningScheduleConfigExecute executes the request
+	//  @return OperationResponse
+	ModifyRfPlanningScheduleConfigExecute(r WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	QueryRFPlanningBoard Get RRM AI time line
 
-	Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIQueryRFPlanningBoardRequest
+
+	Deprecated
 	*/
 	QueryRFPlanningBoard(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningBoardRequest
 
 	// QueryRFPlanningBoardExecute executes the request
 	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	// Deprecated
 	QueryRFPlanningBoardExecute(r WLANOptimizationAPIQueryRFPlanningBoardRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
 
 	/*
 	QueryRFPlanningBoardStatus Get RRM AI dashboard status
 
-	Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIQueryRFPlanningBoardStatusRequest
+
+	Deprecated
 	*/
 	QueryRFPlanningBoardStatus(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningBoardStatusRequest
 
 	// QueryRFPlanningBoardStatusExecute executes the request
 	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	// Deprecated
 	QueryRFPlanningBoardStatusExecute(r WLANOptimizationAPIQueryRFPlanningBoardStatusRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
 
 	/*
 	QueryRFPlanningDashboardHistory Get RRM AI dashboard history time line
 
-	Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest
+
+	Deprecated
 	*/
 	QueryRFPlanningDashboardHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest
 
 	// QueryRFPlanningDashboardHistoryExecute executes the request
 	//  @return OperationResponseWlanOptDashBoardOpenApiVO
+	// Deprecated
 	QueryRFPlanningDashboardHistoryExecute(r WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error)
 
 	/*
 	StartOptimization start Optimization
 
-	start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIStartOptimizationRequest
+
+	Deprecated
 	*/
 	StartOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartOptimizationRequest
 
 	// StartOptimizationExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	StartOptimizationExecute(r WLANOptimizationAPIStartOptimizationRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	StartRfPlanningOptimization Start Optimization
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIStartRfPlanningOptimizationRequest
+	*/
+	StartRfPlanningOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRfPlanningOptimizationRequest
+
+	// StartRfPlanningOptimizationExecute executes the request
+	//  @return OperationResponse
+	StartRfPlanningOptimizationExecute(r WLANOptimizationAPIStartRfPlanningOptimizationRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	StartRrmOptimization start Rrm Optimization
 
-	start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WLANOptimizationAPIStartRrmOptimizationRequest
+
+	Deprecated
 	*/
 	StartRrmOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRrmOptimizationRequest
 
 	// StartRrmOptimizationExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	StartRrmOptimizationExecute(r WLANOptimizationAPIStartRrmOptimizationRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	StartRrmOptimizationTask Start RRM Optimization
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WLANOptimizationAPIStartRrmOptimizationTaskRequest
+	*/
+	StartRrmOptimizationTask(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRrmOptimizationTaskRequest
+
+	// StartRrmOptimizationTaskExecute executes the request
+	//  @return OperationResponse
+	StartRrmOptimizationTaskExecute(r WLANOptimizationAPIStartRrmOptimizationTaskRequest) (*OperationResponse, *http.Response, error)
 }
 
 // WLANOptimizationAPIService WLANOptimizationAPI service
@@ -466,13 +893,15 @@ func (r WLANOptimizationAPIApplyPlanningHistoryRequest) Execute() (*OperationRes
 /*
 ApplyPlanningHistory apply Planning History
 
-apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+apply Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param id planning history ID
  @return WLANOptimizationAPIApplyPlanningHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) ApplyPlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIApplyPlanningHistoryRequest {
 	return WLANOptimizationAPIApplyPlanningHistoryRequest{
@@ -486,6 +915,7 @@ func (a *WLANOptimizationAPIService) ApplyPlanningHistory(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) ApplyPlanningHistoryExecute(r WLANOptimizationAPIApplyPlanningHistoryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -581,6 +1011,406 @@ func (a *WLANOptimizationAPIService) ApplyPlanningHistoryExecute(r WLANOptimizat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIApplyPlanningHistoryToSiteRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	planningHistoryId string
+	appliedConfig *AppliedConfig
+}
+
+func (r WLANOptimizationAPIApplyPlanningHistoryToSiteRequest) AppliedConfig(appliedConfig AppliedConfig) WLANOptimizationAPIApplyPlanningHistoryToSiteRequest {
+	r.appliedConfig = &appliedConfig
+	return r
+}
+
+func (r WLANOptimizationAPIApplyPlanningHistoryToSiteRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ApplyPlanningHistoryToSiteExecute(r)
+}
+
+/*
+ApplyPlanningHistoryToSite Apply planning history
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param planningHistoryId planning history ID
+ @return WLANOptimizationAPIApplyPlanningHistoryToSiteRequest
+*/
+func (a *WLANOptimizationAPIService) ApplyPlanningHistoryToSite(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIApplyPlanningHistoryToSiteRequest {
+	return WLANOptimizationAPIApplyPlanningHistoryToSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		planningHistoryId: planningHistoryId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) ApplyPlanningHistoryToSiteExecute(r WLANOptimizationAPIApplyPlanningHistoryToSiteRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ApplyPlanningHistoryToSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history/{planningHistoryId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"planningHistoryId"+"}", url.PathEscape(parameterValueToString(r.planningHistoryId, "planningHistoryId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.appliedConfig == nil {
+		return localVarReturnValue, nil, reportError("appliedConfig is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.appliedConfig
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIBatchDeleteExcludedApsRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	excludeApDeleteOpenApiVO *ExcludeApDeleteOpenApiVO
+}
+
+func (r WLANOptimizationAPIBatchDeleteExcludedApsRequest) ExcludeApDeleteOpenApiVO(excludeApDeleteOpenApiVO ExcludeApDeleteOpenApiVO) WLANOptimizationAPIBatchDeleteExcludedApsRequest {
+	r.excludeApDeleteOpenApiVO = &excludeApDeleteOpenApiVO
+	return r
+}
+
+func (r WLANOptimizationAPIBatchDeleteExcludedApsRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchDeleteExcludedApsExecute(r)
+}
+
+/*
+BatchDeleteExcludedAps Batch delete existing excluded APs
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIBatchDeleteExcludedApsRequest
+*/
+func (a *WLANOptimizationAPIService) BatchDeleteExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeleteExcludedApsRequest {
+	return WLANOptimizationAPIBatchDeleteExcludedApsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) BatchDeleteExcludedApsExecute(r WLANOptimizationAPIBatchDeleteExcludedApsRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.BatchDeleteExcludedAps")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/exclude-aps/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.excludeApDeleteOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("excludeApDeleteOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.excludeApDeleteOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIBatchDeletePlanningHistoriesRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	batchDeletePlanningHistory *BatchDeletePlanningHistory
+}
+
+func (r WLANOptimizationAPIBatchDeletePlanningHistoriesRequest) BatchDeletePlanningHistory(batchDeletePlanningHistory BatchDeletePlanningHistory) WLANOptimizationAPIBatchDeletePlanningHistoriesRequest {
+	r.batchDeletePlanningHistory = &batchDeletePlanningHistory
+	return r
+}
+
+func (r WLANOptimizationAPIBatchDeletePlanningHistoriesRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchDeletePlanningHistoriesExecute(r)
+}
+
+/*
+BatchDeletePlanningHistories Batch delete existing planning histories
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIBatchDeletePlanningHistoriesRequest
+*/
+func (a *WLANOptimizationAPIService) BatchDeletePlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeletePlanningHistoriesRequest {
+	return WLANOptimizationAPIBatchDeletePlanningHistoriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) BatchDeletePlanningHistoriesExecute(r WLANOptimizationAPIBatchDeletePlanningHistoriesRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.BatchDeletePlanningHistories")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchDeletePlanningHistory == nil {
+		return localVarReturnValue, nil, reportError("batchDeletePlanningHistory is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchDeletePlanningHistory
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIBatchDeletePlanningHistoryRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
@@ -601,12 +1431,14 @@ func (r WLANOptimizationAPIBatchDeletePlanningHistoryRequest) Execute() (*Operat
 /*
 BatchDeletePlanningHistory Batch Delete PlanningHistory
 
-Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Batch Delete PlanningHistory<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIBatchDeletePlanningHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) BatchDeletePlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIBatchDeletePlanningHistoryRequest {
 	return WLANOptimizationAPIBatchDeletePlanningHistoryRequest{
@@ -619,6 +1451,7 @@ func (a *WLANOptimizationAPIService) BatchDeletePlanningHistory(ctx context.Cont
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) BatchDeletePlanningHistoryExecute(r WLANOptimizationAPIBatchDeletePlanningHistoryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -727,12 +1560,14 @@ func (r WLANOptimizationAPICancelRadioFrequencyPlanningRequest) Execute() (*Oper
 /*
 CancelRadioFrequencyPlanning cancel Radio Frequency Planning
 
-cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+cancel Radio Frequency Planning<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPICancelRadioFrequencyPlanningRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) CancelRadioFrequencyPlanning(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPICancelRadioFrequencyPlanningRequest {
 	return WLANOptimizationAPICancelRadioFrequencyPlanningRequest{
@@ -745,6 +1580,7 @@ func (a *WLANOptimizationAPIService) CancelRadioFrequencyPlanning(ctx context.Co
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) CancelRadioFrequencyPlanningExecute(r WLANOptimizationAPICancelRadioFrequencyPlanningRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -759,6 +1595,127 @@ func (a *WLANOptimizationAPIService) CancelRadioFrequencyPlanningExecute(r WLANO
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/cancel"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPICancelRfPlanningRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPICancelRfPlanningRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.CancelRfPlanningExecute(r)
+}
+
+/*
+CancelRfPlanning Cancel radio Frequency planning
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPICancelRfPlanningRequest
+*/
+func (a *WLANOptimizationAPIService) CancelRfPlanning(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPICancelRfPlanningRequest {
+	return WLANOptimizationAPICancelRfPlanningRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) CancelRfPlanningExecute(r WLANOptimizationAPICancelRfPlanningRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.CancelRfPlanning")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rf-planning/cancel"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -854,12 +1811,14 @@ func (r WLANOptimizationAPIDeleteExcludeApsRequest) Execute() (*OperationRespons
 /*
 DeleteExcludeAps Delete ExcludeAps
 
-Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Delete ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIDeleteExcludeApsRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) DeleteExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIDeleteExcludeApsRequest {
 	return WLANOptimizationAPIDeleteExcludeApsRequest{
@@ -872,6 +1831,7 @@ func (a *WLANOptimizationAPIService) DeleteExcludeAps(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) DeleteExcludeApsExecute(r WLANOptimizationAPIDeleteExcludeApsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -981,13 +1941,15 @@ func (r WLANOptimizationAPIDeletePlanningHistoryRequest) Execute() (*OperationRe
 /*
 DeletePlanningHistory delete Planning History
 
-delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+delete Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param id planning history ID
  @return WLANOptimizationAPIDeletePlanningHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) DeletePlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIDeletePlanningHistoryRequest {
 	return WLANOptimizationAPIDeletePlanningHistoryRequest{
@@ -1001,6 +1963,7 @@ func (a *WLANOptimizationAPIService) DeletePlanningHistory(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) DeletePlanningHistoryExecute(r WLANOptimizationAPIDeletePlanningHistoryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1091,6 +2054,263 @@ func (a *WLANOptimizationAPIService) DeletePlanningHistoryExecute(r WLANOptimiza
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIDeletePlanningHistoryRecordRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	planningHistoryId string
+}
+
+func (r WLANOptimizationAPIDeletePlanningHistoryRecordRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DeletePlanningHistoryRecordExecute(r)
+}
+
+/*
+DeletePlanningHistoryRecord Delete planning history
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param planningHistoryId planning history ID
+ @return WLANOptimizationAPIDeletePlanningHistoryRecordRequest
+*/
+func (a *WLANOptimizationAPIService) DeletePlanningHistoryRecord(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIDeletePlanningHistoryRecordRequest {
+	return WLANOptimizationAPIDeletePlanningHistoryRecordRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		planningHistoryId: planningHistoryId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) DeletePlanningHistoryRecordExecute(r WLANOptimizationAPIDeletePlanningHistoryRecordRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.DeletePlanningHistoryRecord")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history/{planningHistoryId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"planningHistoryId"+"}", url.PathEscape(parameterValueToString(r.planningHistoryId, "planningHistoryId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIExportPlanningHistoryRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	exportRFPlanningHistoryOpenapiVO *ExportRFPlanningHistoryOpenapiVO
+}
+
+func (r WLANOptimizationAPIExportPlanningHistoryRequest) ExportRFPlanningHistoryOpenapiVO(exportRFPlanningHistoryOpenapiVO ExportRFPlanningHistoryOpenapiVO) WLANOptimizationAPIExportPlanningHistoryRequest {
+	r.exportRFPlanningHistoryOpenapiVO = &exportRFPlanningHistoryOpenapiVO
+	return r
+}
+
+func (r WLANOptimizationAPIExportPlanningHistoryRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportPlanningHistoryExecute(r)
+}
+
+/*
+ExportPlanningHistory Export RF planning history
+
+Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIExportPlanningHistoryRequest
+*/
+func (a *WLANOptimizationAPIService) ExportPlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIExportPlanningHistoryRequest {
+	return WLANOptimizationAPIExportPlanningHistoryRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) ExportPlanningHistoryExecute(r WLANOptimizationAPIExportPlanningHistoryRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ExportPlanningHistory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/rf-planning/history/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.exportRFPlanningHistoryOpenapiVO == nil {
+		return localVarReturnValue, nil, reportError("exportRFPlanningHistoryOpenapiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.exportRFPlanningHistoryOpenapiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIExportRfPlanningHistoryRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
@@ -1117,6 +2337,8 @@ Export PlanningHistory<br/><br/>The interface requires one of the permissions: <
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIExportRfPlanningHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) ExportRfPlanningHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIExportRfPlanningHistoryRequest {
 	return WLANOptimizationAPIExportRfPlanningHistoryRequest{
@@ -1129,6 +2351,7 @@ func (a *WLANOptimizationAPIService) ExportRfPlanningHistory(ctx context.Context
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) ExportRfPlanningHistoryExecute(r WLANOptimizationAPIExportRfPlanningHistoryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1232,13 +2455,13 @@ type WLANOptimizationAPIGetExcludeApsRequest struct {
 	siteId string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WLANOptimizationAPIGetExcludeApsRequest) CurrentPage(currentPage int32) WLANOptimizationAPIGetExcludeApsRequest {
 	r.currentPage = &currentPage
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WLANOptimizationAPIGetExcludeApsRequest) CurrentPageSize(currentPageSize int32) WLANOptimizationAPIGetExcludeApsRequest {
 	r.currentPageSize = &currentPageSize
 	return r
@@ -1251,12 +2474,14 @@ func (r WLANOptimizationAPIGetExcludeApsRequest) Execute() (*OperationResponseLi
 /*
 GetExcludeAps get ExcludeAps
 
-get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get ExcludeAps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetExcludeApsRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExcludeApsRequest {
 	return WLANOptimizationAPIGetExcludeApsRequest{
@@ -1269,6 +2494,7 @@ func (a *WLANOptimizationAPIService) GetExcludeAps(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseListExcludeApVO
+// Deprecated
 func (a *WLANOptimizationAPIService) GetExcludeApsExecute(r WLANOptimizationAPIGetExcludeApsRequest) (*OperationResponseListExcludeApVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1366,6 +2592,127 @@ func (a *WLANOptimizationAPIService) GetExcludeApsExecute(r WLANOptimizationAPIG
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIGetExcludedApsRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetExcludedApsRequest) Execute() (*OperationResponseListExcludeApVO, *http.Response, error) {
+	return r.ApiService.GetExcludedApsExecute(r)
+}
+
+/*
+GetExcludedAps Get exclude APs
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetExcludedApsRequest
+*/
+func (a *WLANOptimizationAPIService) GetExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExcludedApsRequest {
+	return WLANOptimizationAPIGetExcludedApsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListExcludeApVO
+func (a *WLANOptimizationAPIService) GetExcludedApsExecute(r WLANOptimizationAPIGetExcludedApsRequest) (*OperationResponseListExcludeApVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListExcludeApVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetExcludedAps")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/exclude-aps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIGetExperienceIndexRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
@@ -1380,12 +2727,14 @@ func (r WLANOptimizationAPIGetExperienceIndexRequest) Execute() (*ExperienceInde
 /*
 GetExperienceIndex get Experience Index
 
-get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get Experience Index<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetExperienceIndexRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetExperienceIndex(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetExperienceIndexRequest {
 	return WLANOptimizationAPIGetExperienceIndexRequest{
@@ -1398,6 +2747,7 @@ func (a *WLANOptimizationAPIService) GetExperienceIndex(ctx context.Context, oma
 
 // Execute executes the request
 //  @return ExperienceIndex
+// Deprecated
 func (a *WLANOptimizationAPIService) GetExperienceIndexExecute(r WLANOptimizationAPIGetExperienceIndexRequest) (*ExperienceIndex, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1490,19 +2840,19 @@ func (a *WLANOptimizationAPIService) GetExperienceIndexExecute(r WLANOptimizatio
 type WLANOptimizationAPIGetGirdPlanningHistorysRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WLANOptimizationAPIGetGirdPlanningHistorysRequest) Page(page int32) WLANOptimizationAPIGetGirdPlanningHistorysRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WLANOptimizationAPIGetGirdPlanningHistorysRequest) PageSize(pageSize int32) WLANOptimizationAPIGetGirdPlanningHistorysRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1515,12 +2865,14 @@ func (r WLANOptimizationAPIGetGirdPlanningHistorysRequest) Execute() (*GridVORFP
 /*
 GetGirdPlanningHistorys get Gird Planning Historys
 
-get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get Gird Planning Historys<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetGirdPlanningHistorysRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetGirdPlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetGirdPlanningHistorysRequest {
 	return WLANOptimizationAPIGetGirdPlanningHistorysRequest{
@@ -1533,6 +2885,7 @@ func (a *WLANOptimizationAPIService) GetGirdPlanningHistorys(ctx context.Context
 
 // Execute executes the request
 //  @return GridVORFPlanningHistory
+// Deprecated
 func (a *WLANOptimizationAPIService) GetGirdPlanningHistorysExecute(r WLANOptimizationAPIGetGirdPlanningHistorysRequest) (*GridVORFPlanningHistory, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1553,15 +2906,142 @@ func (a *WLANOptimizationAPIService) GetGirdPlanningHistorysExecute(r WLANOptimi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetLast20PlanningHistoriesRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetLast20PlanningHistoriesRequest) Execute() (*OperationResponseListRFPlanningHistory, *http.Response, error) {
+	return r.ApiService.GetLast20PlanningHistoriesExecute(r)
+}
+
+/*
+GetLast20PlanningHistories Get last 20 planning histories
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetLast20PlanningHistoriesRequest
+*/
+func (a *WLANOptimizationAPIService) GetLast20PlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetLast20PlanningHistoriesRequest {
+	return WLANOptimizationAPIGetLast20PlanningHistoriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListRFPlanningHistory
+func (a *WLANOptimizationAPIService) GetLast20PlanningHistoriesExecute(r WLANOptimizationAPIGetLast20PlanningHistoriesRequest) (*OperationResponseListRFPlanningHistory, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListRFPlanningHistory
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetLast20PlanningHistories")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/history/last-20-times"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1637,19 +3117,21 @@ type WLANOptimizationAPIGetLast20PlanningHistorysRequest struct {
 	siteId string
 }
 
-func (r WLANOptimizationAPIGetLast20PlanningHistorysRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r WLANOptimizationAPIGetLast20PlanningHistorysRequest) Execute() (*OperationResponseListRFPlanningHistory, *http.Response, error) {
 	return r.ApiService.GetLast20PlanningHistorysExecute(r)
 }
 
 /*
 GetLast20PlanningHistorys get Last 20 PlanningHistorys
 
-get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get Last 20 PlanningHistorys<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetLast20PlanningHistorysRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetLast20PlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetLast20PlanningHistorysRequest {
 	return WLANOptimizationAPIGetLast20PlanningHistorysRequest{
@@ -1661,13 +3143,14 @@ func (a *WLANOptimizationAPIService) GetLast20PlanningHistorys(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *WLANOptimizationAPIService) GetLast20PlanningHistorysExecute(r WLANOptimizationAPIGetLast20PlanningHistorysRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseListRFPlanningHistory
+// Deprecated
+func (a *WLANOptimizationAPIService) GetLast20PlanningHistorysExecute(r WLANOptimizationAPIGetLast20PlanningHistorysRequest) (*OperationResponseListRFPlanningHistory, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseListRFPlanningHistory
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetLast20PlanningHistorys")
@@ -1751,6 +3234,326 @@ func (a *WLANOptimizationAPIService) GetLast20PlanningHistorysExecute(r WLANOpti
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIGetPlanningHistoriesRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WLANOptimizationAPIGetPlanningHistoriesRequest) Page(page int32) WLANOptimizationAPIGetPlanningHistoriesRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r WLANOptimizationAPIGetPlanningHistoriesRequest) PageSize(pageSize int32) WLANOptimizationAPIGetPlanningHistoriesRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r WLANOptimizationAPIGetPlanningHistoriesRequest) Execute() (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
+	return r.ApiService.GetPlanningHistoriesExecute(r)
+}
+
+/*
+GetPlanningHistories Get planning histories
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetPlanningHistoriesRequest
+*/
+func (a *WLANOptimizationAPIService) GetPlanningHistories(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoriesRequest {
+	return WLANOptimizationAPIGetPlanningHistoriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVORFPlanningHistory
+func (a *WLANOptimizationAPIService) GetPlanningHistoriesExecute(r WLANOptimizationAPIGetPlanningHistoriesRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVORFPlanningHistory
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetPlanningHistories")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetPlanningHistoriesByTimeRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in milliseconds, such as 1749513600000
+func (r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) Start(start int64) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in milliseconds, such as 1749600000000
+func (r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) End(end int64) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) Page(page int32) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) PageSize(pageSize int32) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) Execute() (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
+	return r.ApiService.GetPlanningHistoriesByTimeExecute(r)
+}
+
+/*
+GetPlanningHistoriesByTime Get planning histories by time
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetPlanningHistoriesByTimeRequest
+*/
+func (a *WLANOptimizationAPIService) GetPlanningHistoriesByTime(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoriesByTimeRequest {
+	return WLANOptimizationAPIGetPlanningHistoriesByTimeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVORFPlanningHistory
+func (a *WLANOptimizationAPIService) GetPlanningHistoriesByTimeExecute(r WLANOptimizationAPIGetPlanningHistoriesByTimeRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVORFPlanningHistory
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetPlanningHistoriesByTime")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history-by-time"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIGetPlanningHistoryRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
@@ -1766,13 +3569,15 @@ func (r WLANOptimizationAPIGetPlanningHistoryRequest) Execute() (*OperationRespo
 /*
 GetPlanningHistory Get Planning History
 
-Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get Planning History<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param id planning history ID
  @return WLANOptimizationAPIGetPlanningHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetPlanningHistory(ctx context.Context, omadacId string, siteId string, id string) WLANOptimizationAPIGetPlanningHistoryRequest {
 	return WLANOptimizationAPIGetPlanningHistoryRequest{
@@ -1786,6 +3591,7 @@ func (a *WLANOptimizationAPIService) GetPlanningHistory(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponsePlanningHistoryDetail
+// Deprecated
 func (a *WLANOptimizationAPIService) GetPlanningHistoryExecute(r WLANOptimizationAPIGetPlanningHistoryRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1876,27 +3682,294 @@ func (a *WLANOptimizationAPIService) GetPlanningHistoryExecute(r WLANOptimizatio
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIGetPlanningHistoryDetailRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	planningHistoryId string
+}
+
+func (r WLANOptimizationAPIGetPlanningHistoryDetailRequest) Execute() (*OperationResponsePlanningHistoryDetail, *http.Response, error) {
+	return r.ApiService.GetPlanningHistoryDetailExecute(r)
+}
+
+/*
+GetPlanningHistoryDetail Get planning history
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param planningHistoryId planning history ID
+ @return WLANOptimizationAPIGetPlanningHistoryDetailRequest
+*/
+func (a *WLANOptimizationAPIService) GetPlanningHistoryDetail(ctx context.Context, omadacId string, siteId string, planningHistoryId string) WLANOptimizationAPIGetPlanningHistoryDetailRequest {
+	return WLANOptimizationAPIGetPlanningHistoryDetailRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		planningHistoryId: planningHistoryId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponsePlanningHistoryDetail
+func (a *WLANOptimizationAPIService) GetPlanningHistoryDetailExecute(r WLANOptimizationAPIGetPlanningHistoryDetailRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponsePlanningHistoryDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetPlanningHistoryDetail")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/planning-history/{planningHistoryId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"planningHistoryId"+"}", url.PathEscape(parameterValueToString(r.planningHistoryId, "planningHistoryId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetPlanningHistoryTimelineRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	type_ *int32
+}
+
+// Start timestamp, in milliseconds, such as 1749513600000
+func (r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) Start(start int64) WLANOptimizationAPIGetPlanningHistoryTimelineRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in milliseconds, such as 1749600000000
+func (r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) End(end int64) WLANOptimizationAPIGetPlanningHistoryTimelineRequest {
+	r.end = &end
+	return r
+}
+
+// type：0-day,1-week
+func (r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) Type_(type_ int32) WLANOptimizationAPIGetPlanningHistoryTimelineRequest {
+	r.type_ = &type_
+	return r
+}
+
+func (r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) Execute() (*OperationResponsePlanningHistoryListVO, *http.Response, error) {
+	return r.ApiService.GetPlanningHistoryTimelineExecute(r)
+}
+
+/*
+GetPlanningHistoryTimeline Get planning history time line
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetPlanningHistoryTimelineRequest
+*/
+func (a *WLANOptimizationAPIService) GetPlanningHistoryTimeline(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistoryTimelineRequest {
+	return WLANOptimizationAPIGetPlanningHistoryTimelineRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponsePlanningHistoryListVO
+func (a *WLANOptimizationAPIService) GetPlanningHistoryTimelineExecute(r WLANOptimizationAPIGetPlanningHistoryTimelineRequest) (*OperationResponsePlanningHistoryListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponsePlanningHistoryListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetPlanningHistoryTimeline")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/history/timeline"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+	if r.type_ == nil {
+		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIGetPlanningHistorysByTimeRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
 	omadacId string
 	siteId string
-	currentPage *int32
-	currentPageSize *int32
 	start *int64
 	end *int64
-}
-
-// Start page number. Start from 1.
-func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) CurrentPage(currentPage int32) WLANOptimizationAPIGetPlanningHistorysByTimeRequest {
-	r.currentPage = &currentPage
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) CurrentPageSize(currentPageSize int32) WLANOptimizationAPIGetPlanningHistorysByTimeRequest {
-	r.currentPageSize = &currentPageSize
-	return r
+	currentPage *int32
+	currentPageSize *int32
 }
 
 // start time
@@ -1911,6 +3984,18 @@ func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) End(end int64) WLAN
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) CurrentPage(currentPage int32) WLANOptimizationAPIGetPlanningHistorysByTimeRequest {
+	r.currentPage = &currentPage
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) CurrentPageSize(currentPageSize int32) WLANOptimizationAPIGetPlanningHistorysByTimeRequest {
+	r.currentPageSize = &currentPageSize
+	return r
+}
+
 func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) Execute() (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
 	return r.ApiService.GetPlanningHistorysByTimeExecute(r)
 }
@@ -1918,12 +4003,14 @@ func (r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) Execute() (*Operati
 /*
 GetPlanningHistorysByTime Get the planningHistory
 
-Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get the planningHistory by time<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetPlanningHistorysByTimeRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetPlanningHistorysByTime(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetPlanningHistorysByTimeRequest {
 	return WLANOptimizationAPIGetPlanningHistorysByTimeRequest{
@@ -1936,6 +4023,7 @@ func (a *WLANOptimizationAPIService) GetPlanningHistorysByTime(ctx context.Conte
 
 // Execute executes the request
 //  @return OperationResponseGridVORFPlanningHistory
+// Deprecated
 func (a *WLANOptimizationAPIService) GetPlanningHistorysByTimeExecute(r WLANOptimizationAPIGetPlanningHistorysByTimeRequest) (*OperationResponseGridVORFPlanningHistory, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1956,12 +4044,6 @@ func (a *WLANOptimizationAPIService) GetPlanningHistorysByTimeExecute(r WLANOpti
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.currentPage == nil {
-		return localVarReturnValue, nil, reportError("currentPage is required and must be specified")
-	}
-	if r.currentPageSize == nil {
-		return localVarReturnValue, nil, reportError("currentPageSize is required and must be specified")
-	}
 	if r.start == nil {
 		return localVarReturnValue, nil, reportError("start is required and must be specified")
 	}
@@ -1969,8 +4051,20 @@ func (a *WLANOptimizationAPIService) GetPlanningHistorysByTimeExecute(r WLANOpti
 		return localVarReturnValue, nil, reportError("end is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "currentPage", r.currentPage, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "currentPageSize", r.currentPageSize, "form", "")
+	if r.currentPage != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currentPage", r.currentPage, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currentPage", defaultValue, "form", "")
+		r.currentPage = &defaultValue
+	}
+	if r.currentPageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currentPageSize", r.currentPageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "currentPageSize", defaultValue, "form", "")
+		r.currentPageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
 	// to determine the Content-Type header
@@ -2055,12 +4149,14 @@ func (r WLANOptimizationAPIGetRFPlanningDeployHistoryRequest) Execute() (*RFPlan
 /*
 GetRFPlanningDeployHistory get RF Planning Deploy History
 
-check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+check whether RF Planning has been successfully executed before.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetRFPlanningDeployHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetRFPlanningDeployHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRFPlanningDeployHistoryRequest {
 	return WLANOptimizationAPIGetRFPlanningDeployHistoryRequest{
@@ -2073,6 +4169,7 @@ func (a *WLANOptimizationAPIService) GetRFPlanningDeployHistory(ctx context.Cont
 
 // Execute executes the request
 //  @return RFPlanningDeployResult
+// Deprecated
 func (a *WLANOptimizationAPIService) GetRFPlanningDeployHistoryExecute(r WLANOptimizationAPIGetRFPlanningDeployHistoryRequest) (*RFPlanningDeployResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2176,12 +4273,14 @@ func (r WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest) Execute() (*O
 /*
 GetRadioFrequencyPlanningConfig get Radio Frequency Planning Config
 
-get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get Radio Frequency Planning Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest {
 	return WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest{
@@ -2194,6 +4293,7 @@ func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfig(ctx context
 
 // Execute executes the request
 //  @return OperationResponseRFPlanningConfig
+// Deprecated
 func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfigExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningConfigRequest) (*OperationResponseRFPlanningConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2283,54 +4383,54 @@ func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfigExecute(r WL
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest struct {
+type WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 }
 
-func (r WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest) Execute() (*OperationResponsePlanningHistoryDetail, *http.Response, error) {
-	return r.ApiService.GetRadioFrequencyPlanningConfigTemplateExecute(r)
+func (r WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest) Execute() (*OperationResponseRFPlanningDeployResult, *http.Response, error) {
+	return r.ApiService.GetRadioFrequencyPlanningDeployHistoryExecute(r)
 }
 
 /*
-GetRadioFrequencyPlanningConfigTemplate get Radio Frequency Planning Config Template
+GetRadioFrequencyPlanningDeployHistory Get radio Frequency planning Deploy history
 
-get Radio Frequency Planning Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest
 */
-func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string) WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest {
-	return WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest{
+func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningDeployHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest {
+	return WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponsePlanningHistoryDetail
-func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningConfigTemplateExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningConfigTemplateRequest) (*OperationResponsePlanningHistoryDetail, *http.Response, error) {
+//  @return OperationResponseRFPlanningDeployResult
+func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningDeployHistoryExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningDeployHistoryRequest) (*OperationResponseRFPlanningDeployResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponsePlanningHistoryDetail
+		localVarReturnValue  *OperationResponseRFPlanningDeployResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRadioFrequencyPlanningConfigTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRadioFrequencyPlanningDeployHistory")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/history"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2418,12 +4518,14 @@ func (r WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest) Execute() (*O
 /*
 GetRadioFrequencyPlanningResult get Radio Frequency Planning Result
 
-get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+get Radio Frequency Planning Result<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningResult(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest {
 	return WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest{
@@ -2436,6 +4538,7 @@ func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningResult(ctx context
 
 // Execute executes the request
 //  @return OperationResponseRFPlanningResult
+// Deprecated
 func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningResultExecute(r WLANOptimizationAPIGetRadioFrequencyPlanningResultRequest) (*OperationResponseRFPlanningResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2457,6 +4560,776 @@ func (a *WLANOptimizationAPIService) GetRadioFrequencyPlanningResultExecute(r WL
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRfExperienceIndexRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetRfExperienceIndexRequest) Execute() (*OperationResponseExperienceIndex, *http.Response, error) {
+	return r.ApiService.GetRfExperienceIndexExecute(r)
+}
+
+/*
+GetRfExperienceIndex Get experience index
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRfExperienceIndexRequest
+*/
+func (a *WLANOptimizationAPIService) GetRfExperienceIndex(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfExperienceIndexRequest {
+	return WLANOptimizationAPIGetRfExperienceIndexRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseExperienceIndex
+func (a *WLANOptimizationAPIService) GetRfExperienceIndexExecute(r WLANOptimizationAPIGetRfExperienceIndexRequest) (*OperationResponseExperienceIndex, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseExperienceIndex
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRfExperienceIndex")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/experience-index"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRfPlanningConfigRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetRfPlanningConfigRequest) Execute() (*OperationResponseRFPlanningConfig, *http.Response, error) {
+	return r.ApiService.GetRfPlanningConfigExecute(r)
+}
+
+/*
+GetRfPlanningConfig Get radio Frequency planning config
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRfPlanningConfigRequest
+*/
+func (a *WLANOptimizationAPIService) GetRfPlanningConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfPlanningConfigRequest {
+	return WLANOptimizationAPIGetRfPlanningConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseRFPlanningConfig
+func (a *WLANOptimizationAPIService) GetRfPlanningConfigExecute(r WLANOptimizationAPIGetRfPlanningConfigRequest) (*OperationResponseRFPlanningConfig, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseRFPlanningConfig
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRfPlanningConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRfPlanningResultRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetRfPlanningResultRequest) Execute() (*OperationResponseRFPlanningResult, *http.Response, error) {
+	return r.ApiService.GetRfPlanningResultExecute(r)
+}
+
+/*
+GetRfPlanningResult Get radio Frequency planning result
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRfPlanningResultRequest
+*/
+func (a *WLANOptimizationAPIService) GetRfPlanningResult(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRfPlanningResultRequest {
+	return WLANOptimizationAPIGetRfPlanningResultRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseRFPlanningResult
+func (a *WLANOptimizationAPIService) GetRfPlanningResultExecute(r WLANOptimizationAPIGetRfPlanningResultRequest) (*OperationResponseRFPlanningResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseRFPlanningResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRfPlanningResult")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRrmAiDashboardHistoryRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+}
+
+// Start timestamp, in milliseconds, such as 1749513600000
+func (r WLANOptimizationAPIGetRrmAiDashboardHistoryRequest) Start(start int64) WLANOptimizationAPIGetRrmAiDashboardHistoryRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in milliseconds, such as 1749600000000
+func (r WLANOptimizationAPIGetRrmAiDashboardHistoryRequest) End(end int64) WLANOptimizationAPIGetRrmAiDashboardHistoryRequest {
+	r.end = &end
+	return r
+}
+
+func (r WLANOptimizationAPIGetRrmAiDashboardHistoryRequest) Execute() (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetRrmAiDashboardHistoryExecute(r)
+}
+
+/*
+GetRrmAiDashboardHistory Get RRM AI dashboard history time line
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRrmAiDashboardHistoryRequest
+*/
+func (a *WLANOptimizationAPIService) GetRrmAiDashboardHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiDashboardHistoryRequest {
+	return WLANOptimizationAPIGetRrmAiDashboardHistoryRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanOptDashBoardOpenApiVO
+func (a *WLANOptimizationAPIService) GetRrmAiDashboardHistoryExecute(r WLANOptimizationAPIGetRrmAiDashboardHistoryRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanOptDashBoardOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRrmAiDashboardHistory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/dashboard/history"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRrmAiDashboardStatusRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+}
+
+func (r WLANOptimizationAPIGetRrmAiDashboardStatusRequest) Execute() (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetRrmAiDashboardStatusExecute(r)
+}
+
+/*
+GetRrmAiDashboardStatus Get RRM AI dashboard status
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRrmAiDashboardStatusRequest
+*/
+func (a *WLANOptimizationAPIService) GetRrmAiDashboardStatus(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiDashboardStatusRequest {
+	return WLANOptimizationAPIGetRrmAiDashboardStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanOptDashBoardOpenApiVO
+func (a *WLANOptimizationAPIService) GetRrmAiDashboardStatusExecute(r WLANOptimizationAPIGetRrmAiDashboardStatusRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanOptDashBoardOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRrmAiDashboardStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/dashboard/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIGetRrmAiTimelineRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+}
+
+// Start timestamp, in milliseconds, such as 1749513600000
+func (r WLANOptimizationAPIGetRrmAiTimelineRequest) Start(start int64) WLANOptimizationAPIGetRrmAiTimelineRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in milliseconds, such as 1749600000000
+func (r WLANOptimizationAPIGetRrmAiTimelineRequest) End(end int64) WLANOptimizationAPIGetRrmAiTimelineRequest {
+	r.end = &end
+	return r
+}
+
+func (r WLANOptimizationAPIGetRrmAiTimelineRequest) Execute() (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetRrmAiTimelineExecute(r)
+}
+
+/*
+GetRrmAiTimeline Get RRM AI time line
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIGetRrmAiTimelineRequest
+*/
+func (a *WLANOptimizationAPIService) GetRrmAiTimeline(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetRrmAiTimelineRequest {
+	return WLANOptimizationAPIGetRrmAiTimelineRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanOptDashBoardOpenApiVO
+func (a *WLANOptimizationAPIService) GetRrmAiTimelineExecute(r WLANOptimizationAPIGetRrmAiTimelineRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanOptDashBoardOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.GetRrmAiTimeline")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/dashboard"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2560,12 +5433,14 @@ func (r WLANOptimizationAPIGetTimeLinePlanningHistorysRequest) Execute() (*Opera
 /*
 GetTimeLinePlanningHistorys Get the planningHistory Time Line
 
-Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get the planningHistory drawing of the past period of time<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIGetTimeLinePlanningHistorysRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) GetTimeLinePlanningHistorys(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIGetTimeLinePlanningHistorysRequest {
 	return WLANOptimizationAPIGetTimeLinePlanningHistorysRequest{
@@ -2578,6 +5453,7 @@ func (a *WLANOptimizationAPIService) GetTimeLinePlanningHistorys(ctx context.Con
 
 // Execute executes the request
 //  @return OperationResponsePlanningHistoryListVO
+// Deprecated
 func (a *WLANOptimizationAPIService) GetTimeLinePlanningHistorysExecute(r WLANOptimizationAPIGetTimeLinePlanningHistorysRequest) (*OperationResponsePlanningHistoryListVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2699,12 +5575,14 @@ func (r WLANOptimizationAPIModifyExcludeApsRequest) Execute() (*OperationRespons
 /*
 ModifyExcludeAps modify Exclude Aps
 
-modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+modify Exclude Aps<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIModifyExcludeApsRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) ModifyExcludeAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyExcludeApsRequest {
 	return WLANOptimizationAPIModifyExcludeApsRequest{
@@ -2717,6 +5595,7 @@ func (a *WLANOptimizationAPIService) ModifyExcludeAps(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) ModifyExcludeApsExecute(r WLANOptimizationAPIModifyExcludeApsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2731,6 +5610,138 @@ func (a *WLANOptimizationAPIService) ModifyExcludeApsExecute(r WLANOptimizationA
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/excludeAps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.excludedAPsConfig == nil {
+		return localVarReturnValue, nil, reportError("excludedAPsConfig is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.excludedAPsConfig
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIModifyExcludedApsRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	excludedAPsConfig *ExcludedAPsConfig
+}
+
+func (r WLANOptimizationAPIModifyExcludedApsRequest) ExcludedAPsConfig(excludedAPsConfig ExcludedAPsConfig) WLANOptimizationAPIModifyExcludedApsRequest {
+	r.excludedAPsConfig = &excludedAPsConfig
+	return r
+}
+
+func (r WLANOptimizationAPIModifyExcludedApsRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyExcludedApsExecute(r)
+}
+
+/*
+ModifyExcludedAps Modify exclude APs
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIModifyExcludedApsRequest
+*/
+func (a *WLANOptimizationAPIService) ModifyExcludedAps(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyExcludedApsRequest {
+	return WLANOptimizationAPIModifyExcludedApsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) ModifyExcludedApsExecute(r WLANOptimizationAPIModifyExcludedApsRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ModifyExcludedAps")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/exclude-aps"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -2831,12 +5842,14 @@ func (r WLANOptimizationAPIModifyRFPlanningDeployConfigRequest) Execute() (*Oper
 /*
 ModifyRFPlanningDeployConfig modify RF Planning Deploy Config
 
-modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+modify RF Planning Deploy Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIModifyRFPlanningDeployConfigRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRFPlanningDeployConfigRequest {
 	return WLANOptimizationAPIModifyRFPlanningDeployConfigRequest{
@@ -2849,6 +5862,7 @@ func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfig(ctx context.Co
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfigExecute(r WLANOptimizationAPIModifyRFPlanningDeployConfigRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2865,138 +5879,6 @@ func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfigExecute(r WLANO
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rfPlanning/config"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.rFPlanningDeployConfig == nil {
-		return localVarReturnValue, nil, reportError("rFPlanningDeployConfig is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.rFPlanningDeployConfig
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest struct {
-	ctx context.Context
-	ApiService WLANOptimizationAPI
-	omadacId string
-	siteTemplateId string
-	rFPlanningDeployConfig *RFPlanningDeployConfig
-}
-
-func (r WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest) RFPlanningDeployConfig(rFPlanningDeployConfig RFPlanningDeployConfig) WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest {
-	r.rFPlanningDeployConfig = &rFPlanningDeployConfig
-	return r
-}
-
-func (r WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.ModifyRFPlanningDeployConfigTemplateExecute(r)
-}
-
-/*
-ModifyRFPlanningDeployConfigTemplate modify RF Planning Deploy Config Template
-
-modify RF Planning Deploy Config Template<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest
-*/
-func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfigTemplate(ctx context.Context, omadacId string, siteTemplateId string) WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest {
-	return WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponse
-func (a *WLANOptimizationAPIService) ModifyRFPlanningDeployConfigTemplateExecute(r WLANOptimizationAPIModifyRFPlanningDeployConfigTemplateRequest) (*OperationResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ModifyRFPlanningDeployConfigTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rfPlanning/config"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -3095,12 +5977,14 @@ func (r WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest) Execute() (*Op
 /*
 ModifyRFPlanningScheduleConfig modify RF Planning Schedule Config
 
-modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+modify RF Planning Schedule Config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) ModifyRFPlanningScheduleConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest {
 	return WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest{
@@ -3113,6 +5997,7 @@ func (a *WLANOptimizationAPIService) ModifyRFPlanningScheduleConfig(ctx context.
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) ModifyRFPlanningScheduleConfigExecute(r WLANOptimizationAPIModifyRFPlanningScheduleConfigRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -3207,6 +6092,270 @@ func (a *WLANOptimizationAPIService) ModifyRFPlanningScheduleConfigExecute(r WLA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WLANOptimizationAPIModifyRfPlanningDeployConfigRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	rFPlanningDeployConfig *RFPlanningDeployConfig
+}
+
+func (r WLANOptimizationAPIModifyRfPlanningDeployConfigRequest) RFPlanningDeployConfig(rFPlanningDeployConfig RFPlanningDeployConfig) WLANOptimizationAPIModifyRfPlanningDeployConfigRequest {
+	r.rFPlanningDeployConfig = &rFPlanningDeployConfig
+	return r
+}
+
+func (r WLANOptimizationAPIModifyRfPlanningDeployConfigRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyRfPlanningDeployConfigExecute(r)
+}
+
+/*
+ModifyRfPlanningDeployConfig Modify RF planning Deploy config
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIModifyRfPlanningDeployConfigRequest
+*/
+func (a *WLANOptimizationAPIService) ModifyRfPlanningDeployConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRfPlanningDeployConfigRequest {
+	return WLANOptimizationAPIModifyRfPlanningDeployConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) ModifyRfPlanningDeployConfigExecute(r WLANOptimizationAPIModifyRfPlanningDeployConfigRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ModifyRfPlanningDeployConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.rFPlanningDeployConfig == nil {
+		return localVarReturnValue, nil, reportError("rFPlanningDeployConfig is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.rFPlanningDeployConfig
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	rFPlanningScheduleConfigOpenApiVO *RFPlanningScheduleConfigOpenApiVO
+}
+
+func (r WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest) RFPlanningScheduleConfigOpenApiVO(rFPlanningScheduleConfigOpenApiVO RFPlanningScheduleConfigOpenApiVO) WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest {
+	r.rFPlanningScheduleConfigOpenApiVO = &rFPlanningScheduleConfigOpenApiVO
+	return r
+}
+
+func (r WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyRfPlanningScheduleConfigExecute(r)
+}
+
+/*
+ModifyRfPlanningScheduleConfig Modify RF planning schedule config
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest
+*/
+func (a *WLANOptimizationAPIService) ModifyRfPlanningScheduleConfig(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest {
+	return WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) ModifyRfPlanningScheduleConfigExecute(r WLANOptimizationAPIModifyRfPlanningScheduleConfigRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.ModifyRfPlanningScheduleConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rf-planning/schedule/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.rFPlanningScheduleConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("rFPlanningScheduleConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.rFPlanningScheduleConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WLANOptimizationAPIQueryRFPlanningBoardRequest struct {
 	ctx context.Context
 	ApiService WLANOptimizationAPI
@@ -3216,7 +6365,7 @@ type WLANOptimizationAPIQueryRFPlanningBoardRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r WLANOptimizationAPIQueryRFPlanningBoardRequest) Start(start int64) WLANOptimizationAPIQueryRFPlanningBoardRequest {
 	r.start = &start
 	return r
@@ -3235,12 +6384,14 @@ func (r WLANOptimizationAPIQueryRFPlanningBoardRequest) Execute() (*OperationRes
 /*
 QueryRFPlanningBoard Get RRM AI time line
 
-Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get RRM AI time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIQueryRFPlanningBoardRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) QueryRFPlanningBoard(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningBoardRequest {
 	return WLANOptimizationAPIQueryRFPlanningBoardRequest{
@@ -3253,6 +6404,7 @@ func (a *WLANOptimizationAPIService) QueryRFPlanningBoard(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseWlanOptDashBoardOpenApiVO
+// Deprecated
 func (a *WLANOptimizationAPIService) QueryRFPlanningBoardExecute(r WLANOptimizationAPIQueryRFPlanningBoardRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3364,12 +6516,14 @@ func (r WLANOptimizationAPIQueryRFPlanningBoardStatusRequest) Execute() (*Operat
 /*
 QueryRFPlanningBoardStatus Get RRM AI dashboard status
 
-Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get RRM AI dashboard status<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIQueryRFPlanningBoardStatusRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) QueryRFPlanningBoardStatus(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningBoardStatusRequest {
 	return WLANOptimizationAPIQueryRFPlanningBoardStatusRequest{
@@ -3382,6 +6536,7 @@ func (a *WLANOptimizationAPIService) QueryRFPlanningBoardStatus(ctx context.Cont
 
 // Execute executes the request
 //  @return OperationResponseWlanOptDashBoardOpenApiVO
+// Deprecated
 func (a *WLANOptimizationAPIService) QueryRFPlanningBoardStatusExecute(r WLANOptimizationAPIQueryRFPlanningBoardStatusRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3480,7 +6635,7 @@ type WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest struct {
 	end *int64
 }
 
-// Start timestamp, in milliseconds, such as 174951360000
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest) Start(start int64) WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest {
 	r.start = &start
 	return r
@@ -3499,12 +6654,14 @@ func (r WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest) Execute() (*O
 /*
 QueryRFPlanningDashboardHistory Get RRM AI dashboard history time line
 
-Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get RRM AI dashboard history time line<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) QueryRFPlanningDashboardHistory(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest {
 	return WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest{
@@ -3517,6 +6674,7 @@ func (a *WLANOptimizationAPIService) QueryRFPlanningDashboardHistory(ctx context
 
 // Execute executes the request
 //  @return OperationResponseWlanOptDashBoardOpenApiVO
+// Deprecated
 func (a *WLANOptimizationAPIService) QueryRFPlanningDashboardHistoryExecute(r WLANOptimizationAPIQueryRFPlanningDashboardHistoryRequest) (*OperationResponseWlanOptDashBoardOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3634,12 +6792,14 @@ func (r WLANOptimizationAPIStartOptimizationRequest) Execute() (*OperationRespon
 /*
 StartOptimization start Optimization
 
-start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+start Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIStartOptimizationRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) StartOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartOptimizationRequest {
 	return WLANOptimizationAPIStartOptimizationRequest{
@@ -3652,6 +6812,7 @@ func (a *WLANOptimizationAPIService) StartOptimization(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) StartOptimizationExecute(r WLANOptimizationAPIStartOptimizationRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3666,6 +6827,138 @@ func (a *WLANOptimizationAPIService) StartOptimizationExecute(r WLANOptimization
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/optimization"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.optimizationStrategy == nil {
+		return localVarReturnValue, nil, reportError("optimizationStrategy is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.optimizationStrategy
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIStartRfPlanningOptimizationRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	optimizationStrategy *OptimizationStrategy
+}
+
+func (r WLANOptimizationAPIStartRfPlanningOptimizationRequest) OptimizationStrategy(optimizationStrategy OptimizationStrategy) WLANOptimizationAPIStartRfPlanningOptimizationRequest {
+	r.optimizationStrategy = &optimizationStrategy
+	return r
+}
+
+func (r WLANOptimizationAPIStartRfPlanningOptimizationRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.StartRfPlanningOptimizationExecute(r)
+}
+
+/*
+StartRfPlanningOptimization Start Optimization
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIStartRfPlanningOptimizationRequest
+*/
+func (a *WLANOptimizationAPIService) StartRfPlanningOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRfPlanningOptimizationRequest {
+	return WLANOptimizationAPIStartRfPlanningOptimizationRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) StartRfPlanningOptimizationExecute(r WLANOptimizationAPIStartRfPlanningOptimizationRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.StartRfPlanningOptimization")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rf-planning/optimization"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -3766,12 +7059,14 @@ func (r WLANOptimizationAPIStartRrmOptimizationRequest) Execute() (*OperationRes
 /*
 StartRrmOptimization start Rrm Optimization
 
-start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+start Rrm Optimization<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WLANOptimizationAPIStartRrmOptimizationRequest
+
+Deprecated
 */
 func (a *WLANOptimizationAPIService) StartRrmOptimization(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRrmOptimizationRequest {
 	return WLANOptimizationAPIStartRrmOptimizationRequest{
@@ -3784,6 +7079,7 @@ func (a *WLANOptimizationAPIService) StartRrmOptimization(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *WLANOptimizationAPIService) StartRrmOptimizationExecute(r WLANOptimizationAPIStartRrmOptimizationRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3798,6 +7094,138 @@ func (a *WLANOptimizationAPIService) StartRrmOptimizationExecute(r WLANOptimizat
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rfPlanning/rrmOptimization"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.optimizationStrategy == nil {
+		return localVarReturnValue, nil, reportError("optimizationStrategy is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.optimizationStrategy
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WLANOptimizationAPIStartRrmOptimizationTaskRequest struct {
+	ctx context.Context
+	ApiService WLANOptimizationAPI
+	omadacId string
+	siteId string
+	optimizationStrategy *OptimizationStrategy
+}
+
+func (r WLANOptimizationAPIStartRrmOptimizationTaskRequest) OptimizationStrategy(optimizationStrategy OptimizationStrategy) WLANOptimizationAPIStartRrmOptimizationTaskRequest {
+	r.optimizationStrategy = &optimizationStrategy
+	return r
+}
+
+func (r WLANOptimizationAPIStartRrmOptimizationTaskRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.StartRrmOptimizationTaskExecute(r)
+}
+
+/*
+StartRrmOptimizationTask Start RRM Optimization
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WLANOptimizationAPIStartRrmOptimizationTaskRequest
+*/
+func (a *WLANOptimizationAPIService) StartRrmOptimizationTask(ctx context.Context, omadacId string, siteId string) WLANOptimizationAPIStartRrmOptimizationTaskRequest {
+	return WLANOptimizationAPIStartRrmOptimizationTaskRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *WLANOptimizationAPIService) StartRrmOptimizationTaskExecute(r WLANOptimizationAPIStartRrmOptimizationTaskRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WLANOptimizationAPIService.StartRrmOptimizationTask")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/rf-planning/rrm-optimization"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 

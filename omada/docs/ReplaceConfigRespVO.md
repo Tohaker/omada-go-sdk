@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FeatureList** | Pointer to **[]string** | List of incompatible features. | [optional] 
-**NeedPrompt** | Pointer to **bool** | Whether to show a prompt. | [optional] 
+**NeedPrompt** | Pointer to **bool** | Whether to show a prompt. true: A prompt should be shown; false: No prompt should be shown. | [optional] 
 **NewModel** | Pointer to **string** | New model. | [optional] 
 **OldModel** | Pointer to **string** | Old model. | [optional] 
 

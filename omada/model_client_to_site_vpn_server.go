@@ -23,6 +23,7 @@ var _ MappedNullable = &ClientToSiteVpnServer{}
 type ClientToSiteVpnServer struct {
 	// Account password of the VPN, only for server OpenVPN.
 	AccountPassword *bool `json:"accountPassword,omitempty"`
+	// Advanced setting list of the VPN, only for IPSec type.
 	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Authentication mode should be a value as follows: 0: Local; 1: LDAP.
 	AuthMode *int32 `json:"authMode,omitempty"`
@@ -34,6 +35,7 @@ type ClientToSiteVpnServer struct {
 	Encryption *int32 `json:"encryption,omitempty"`
 	// ID of the VPN.
 	Id *string `json:"id,omitempty"`
+	// IP pool of the VPN.
 	IpPool IPSubnetsVO `json:"ipPool"`
 	// The end IP of the IP pool.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`

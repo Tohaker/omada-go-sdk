@@ -1,39 +1,191 @@
 # VoucherAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchDeleteVoucherGroups**](VoucherAPI.md#batchdeletevouchergroups) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch-delete | Batch delete existing voucher groups
+[**BatchDeleteVouchers**](VoucherAPI.md#batchdeletevouchers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/batch-delete | Batch delete existing vouchers
 [**ClearInvalidVouchersInSelectedGroups**](VoucherAPI.md#clearinvalidvouchersinselectedgroups) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch/clear-invalid | Delete expired vouchers in voucher groups
 [**ClearInvalidVouchersInaGroup**](VoucherAPI.md#clearinvalidvouchersinagroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/clear-invalid | Delete expired vouchers in a voucher group
-[**CreateVoucherGroup**](VoucherAPI.md#createvouchergroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups | Create a new Voucher Group
+[**CreateVoucherGroup**](VoucherAPI.md#createvouchergroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups | Create a new voucher group
 [**DeleteSelectedVoucherGroups**](VoucherAPI.md#deleteselectedvouchergroups) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch/delete | Delete selected Voucher Groups
-[**DeleteVoucher**](VoucherAPI.md#deletevoucher) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} | Delete an existing voucher
-[**DeleteVoucherGroup**](VoucherAPI.md#deletevouchergroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} | Delete an existing Voucher Group
+[**DeleteVoucher**](VoucherAPI.md#deletevoucher) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{voucherId} | Delete an existing voucher
+[**DeleteVoucherGroup**](VoucherAPI.md#deletevouchergroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} | Delete an existing voucher group
 [**DeleteVouchers**](VoucherAPI.md#deletevouchers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/batch/delete | Delete selected vouchers
 [**EditVoucherGroupPattern**](VoucherAPI.md#editvouchergrouppattern) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/pattern | Edit voucher group pattern
 [**ExportVouchersWithSiteByCloudAccess**](VoucherAPI.md#exportvoucherswithsitebycloudaccess) | **Post** /openapi/v1/{omadacId}/files/hotspot/sites/{siteId}/vouchers/export | Export voucher list to file
 [**GetAllTimeVoucherSummary**](VoucherAPI.md#getalltimevouchersummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary | Get voucher summary
 [**GetAllTimeVoucherSummaryForGroup**](VoucherAPI.md#getalltimevouchersummaryforgroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/summary/voucher-groups/{groupId} | Get voucher summary for voucher group
-[**GetGridVoucherGroups**](VoucherAPI.md#getgridvouchergroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups | Get Voucher Group List
+[**GetGridVoucherGroups**](VoucherAPI.md#getgridvouchergroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups | Get voucher group list
 [**GetGroupConfigLimit**](VoucherAPI.md#getgroupconfiglimit) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/config-limit | Get voucher group config limit
-[**GetVoucher**](VoucherAPI.md#getvoucher) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id} | Get a voucher
+[**GetVoucher**](VoucherAPI.md#getvoucher) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{voucherId} | Get a voucher
 [**GetVoucherCurrencyCandidates**](VoucherAPI.md#getvouchercurrencycandidates) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/currency-list | Get voucher currency candidates
 [**GetVoucherDistributionByDuration**](VoucherAPI.md#getvoucherdistributionbyduration) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration | Get voucher distribution by duration
 [**GetVoucherDistributionByDurationForGroup**](VoucherAPI.md#getvoucherdistributionbydurationforgroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/duration/voucher-groups/{groupId} | Get voucher distribution of voucher group by duration
 [**GetVoucherDistributionByPrice**](VoucherAPI.md#getvoucherdistributionbyprice) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price | Get voucher distribution by price
 [**GetVoucherDistributionByPriceForGroup**](VoucherAPI.md#getvoucherdistributionbypriceforgroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/distribution/unit-price/voucher-groups/{groupId} | Get voucher distribution of voucher group by price
-[**GetVoucherGroupDetail**](VoucherAPI.md#getvouchergroupdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} | Get Voucher Group Detail
+[**GetVoucherGroupDetail**](VoucherAPI.md#getvouchergroupdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId} | Get voucher group detail
 [**GetVoucherGroupOptions**](VoucherAPI.md#getvouchergroupoptions) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-group-options | Get voucher group options
 [**GetVoucherHistoryStatistics**](VoucherAPI.md#getvoucherhistorystatistics) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history | Get voucher history statistics
 [**GetVoucherHistoryStatisticsForGroup**](VoucherAPI.md#getvoucherhistorystatisticsforgroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/statistics/history/voucher-groups/{groupId} | Get voucher history statistics of voucher group
 [**GetVoucherLogo**](VoucherAPI.md#getvoucherlogo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos/{picId} | Get voucher logo
 [**ModifyHotspotSetting**](VoucherAPI.md#modifyhotspotsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/setting | Modify voucher currency
-[**PrintSelectedVoucherGroups**](VoucherAPI.md#printselectedvouchergroups) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch/print-unused | Get unused vouchers in selected voucher groups
+[**PrintSelectedVoucherGroups**](VoucherAPI.md#printselectedvouchergroups) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch/print-unused | Query unused vouchers in selected voucher groups
 [**PrintVoucherGroup**](VoucherAPI.md#printvouchergroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/{groupId}/print-unused | Get unused vouchers in voucher group
-[**PrintVouchers**](VoucherAPI.md#printvouchers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/batch/print | Get selected vouchers in a voucher group
+[**PrintVouchers**](VoucherAPI.md#printvouchers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/batch/print | Query selected vouchers in a voucher group
 [**UploadVoucherLogo**](VoucherAPI.md#uploadvoucherlogo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/files/voucher/logos | Upload voucher logo
 
+
+
+## BatchDeleteVoucherGroups
+
+> OperationResponseWithoutResult BatchDeleteVoucherGroups(ctx, omadacId, siteId).SelectVoucherGroupOpenApiVO(selectVoucherGroupOpenApiVO).Execute()
+
+Batch delete existing voucher groups
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	selectVoucherGroupOpenApiVO := *openapiclient.NewSelectVoucherGroupOpenApiVO(int32(123)) // SelectVoucherGroupOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoucherAPI.BatchDeleteVoucherGroups(context.Background(), omadacId, siteId).SelectVoucherGroupOpenApiVO(selectVoucherGroupOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.BatchDeleteVoucherGroups``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteVoucherGroups`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoucherAPI.BatchDeleteVoucherGroups`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteVoucherGroupsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **selectVoucherGroupOpenApiVO** | [**SelectVoucherGroupOpenApiVO**](SelectVoucherGroupOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteVouchers
+
+> OperationResponseWithoutResult BatchDeleteVouchers(ctx, omadacId, siteId).SelectIdsOpenApiVO(selectIdsOpenApiVO).Execute()
+
+Batch delete existing vouchers
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	selectIdsOpenApiVO := *openapiclient.NewSelectIdsOpenApiVO("GroupId_example", int32(123)) // SelectIdsOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoucherAPI.BatchDeleteVouchers(context.Background(), omadacId, siteId).SelectIdsOpenApiVO(selectIdsOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.BatchDeleteVouchers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteVouchers`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoucherAPI.BatchDeleteVouchers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteVouchersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **selectIdsOpenApiVO** | [**SelectIdsOpenApiVO**](SelectIdsOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## ClearInvalidVouchersInSelectedGroups
@@ -134,7 +286,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	groupId := "groupId_example" // string | Voucher Group ID
+	groupId := "groupId_example" // string | Voucher group ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -156,7 +308,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | Voucher Group ID | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -191,7 +343,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseCreatedResIdOpenApiVO CreateVoucherGroup(ctx, omadacId, siteId).CreateVoucherGroupOpenApiVO(createVoucherGroupOpenApiVO).Execute()
 
-Create a new Voucher Group
+Create a new voucher group
 
 
 
@@ -339,7 +491,7 @@ Name | Type | Description  | Notes
 
 ## DeleteVoucher
 
-> OperationResponseWithoutResult DeleteVoucher(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteVoucher(ctx, omadacId, siteId, voucherId).Execute()
 
 Delete an existing voucher
 
@@ -360,11 +512,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Voucher ID
+	voucherId := "voucherId_example" // string | Voucher ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.DeleteVoucher(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.VoucherAPI.DeleteVoucher(context.Background(), omadacId, siteId, voucherId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.DeleteVoucher``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -382,7 +534,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Voucher ID | 
+**voucherId** | **string** | Voucher ID | 
 
 ### Other Parameters
 
@@ -417,7 +569,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteVoucherGroup(ctx, omadacId, siteId, groupId).Execute()
 
-Delete an existing Voucher Group
+Delete an existing voucher group
 
 
 
@@ -436,7 +588,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	groupId := "groupId_example" // string | Voucher Group ID
+	groupId := "groupId_example" // string | Voucher group ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -458,7 +610,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | Voucher Group ID | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -870,7 +1022,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOVoucherGroupOpenApiVO GetGridVoucherGroups(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SortsName(sortsName).SortsCreateTime(sortsCreateTime).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).SearchKey(searchKey).Execute()
 
-Get Voucher Group List
+Get voucher group list
 
 
 
@@ -889,8 +1041,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsCreateTime := "sortsCreateTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms). (optional)
@@ -927,8 +1079,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsCreateTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
@@ -1028,7 +1180,7 @@ Name | Type | Description  | Notes
 
 ## GetVoucher
 
-> OperationResponseVoucherOpenApiVO GetVoucher(ctx, omadacId, siteId, id).Execute()
+> OperationResponseVoucherOpenApiVO GetVoucher(ctx, omadacId, siteId, voucherId).Execute()
 
 Get a voucher
 
@@ -1049,11 +1201,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Voucher ID
+	voucherId := "voucherId_example" // string | Voucher ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.GetVoucher(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.VoucherAPI.GetVoucher(context.Background(), omadacId, siteId, voucherId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.GetVoucher``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1071,7 +1223,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Voucher ID | 
+**voucherId** | **string** | Voucher ID | 
 
 ### Other Parameters
 
@@ -1177,7 +1329,7 @@ Name | Type | Description  | Notes
 
 ## GetVoucherDistributionByDuration
 
-> OperationResponseGridVOVoucherDurationDistributionOpenApiVO GetVoucherDistributionByDuration(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+> OperationResponseGridVOVoucherDurationDistributionOpenApiVO GetVoucherDistributionByDuration(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 
 Get voucher distribution by duration
 
@@ -1200,10 +1352,12 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (second).
 	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (second).
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByDuration(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByDuration(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.GetVoucherDistributionByDuration``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1233,6 +1387,8 @@ Name | Type | Description  | Notes
 
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (second). | 
  **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (second). | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1254,7 +1410,7 @@ Name | Type | Description  | Notes
 
 ## GetVoucherDistributionByDurationForGroup
 
-> OperationResponseGridVOVoucherDurationDistributionOpenApiVO GetVoucherDistributionByDurationForGroup(ctx, omadacId, siteId, groupId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+> OperationResponseGridVOVoucherDurationDistributionOpenApiVO GetVoucherDistributionByDurationForGroup(ctx, omadacId, siteId, groupId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 
 Get voucher distribution of voucher group by duration
 
@@ -1275,15 +1431,15 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	groupId := "groupId_example" // string | Voucher group ID
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (second).
 	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (second).
-	groupId := "groupId_example" // string | groupId
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByDurationForGroup(context.Background(), omadacId, siteId, groupId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByDurationForGroup(context.Background(), omadacId, siteId, groupId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.GetVoucherDistributionByDurationForGroup``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1301,7 +1457,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | groupId | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -1312,11 +1468,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (second). | 
  **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (second). | 
-
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1338,7 +1494,7 @@ Name | Type | Description  | Notes
 
 ## GetVoucherDistributionByPrice
 
-> OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO GetVoucherDistributionByPrice(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+> OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO GetVoucherDistributionByPrice(ctx, omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 
 Get voucher distribution by price
 
@@ -1361,10 +1517,12 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (second).
 	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (second).
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByPrice(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByPrice(context.Background(), omadacId, siteId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.GetVoucherDistributionByPrice``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1394,6 +1552,8 @@ Name | Type | Description  | Notes
 
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (second). | 
  **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (second). | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1415,7 +1575,7 @@ Name | Type | Description  | Notes
 
 ## GetVoucherDistributionByPriceForGroup
 
-> OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO GetVoucherDistributionByPriceForGroup(ctx, omadacId, siteId, groupId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+> OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO GetVoucherDistributionByPriceForGroup(ctx, omadacId, siteId, groupId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 
 Get voucher distribution of voucher group by price
 
@@ -1436,15 +1596,15 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	groupId := "groupId_example" // string | Voucher group ID
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (second).
 	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (second).
-	groupId := "groupId_example" // string | groupId
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByPriceForGroup(context.Background(), omadacId, siteId, groupId).Page(page).PageSize(pageSize).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Execute()
+	resp, r, err := apiClient.VoucherAPI.GetVoucherDistributionByPriceForGroup(context.Background(), omadacId, siteId, groupId).FiltersTimeStart(filtersTimeStart).FiltersTimeEnd(filtersTimeEnd).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoucherAPI.GetVoucherDistributionByPriceForGroup``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1462,7 +1622,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | groupId | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -1473,11 +1633,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (second). | 
  **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (second). | 
-
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1501,7 +1661,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVoucherGroupGridOpenApiVO GetVoucherGroupDetail(ctx, omadacId, siteId, groupId).Page(page).PageSize(pageSize).SortsCode(sortsCode).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
 
-Get Voucher Group Detail
+Get voucher group detail
 
 
 
@@ -1520,9 +1680,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	groupId := "groupId_example" // string | Voucher Group ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	groupId := "groupId_example" // string | Voucher group ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsCode := "sortsCode_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersStatus := int64(789) // int64 | Filter query parameters, support field status for vouchers in the voucher group: 0: unused vouchers, 1: in-use vouchers, 2: expired vouchers (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field code (optional)
@@ -1547,7 +1707,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | Voucher Group ID | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -1559,8 +1719,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsCode** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersStatus** | **int64** | Filter query parameters, support field status for vouchers in the voucher group: 0: unused vouchers, 1: in-use vouchers, 2: expired vouchers | 
  **searchKey** | **string** | Fuzzy query parameters, support field code | 
@@ -1606,8 +1766,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1639,8 +1799,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1760,9 +1920,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	groupId := "groupId_example" // string | Voucher group ID
 	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (second).
 	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (second).
-	groupId := "groupId_example" // string | groupId
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1784,7 +1944,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | groupId | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -1795,9 +1955,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+
  **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (second). | 
  **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (second). | 
-
 
 ### Return type
 
@@ -1972,7 +2132,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListVoucherBriefOpenApiVO PrintSelectedVoucherGroups(ctx, omadacId, siteId).SelectVoucherGroupOpenApiVO(selectVoucherGroupOpenApiVO).Execute()
 
-Get unused vouchers in selected voucher groups
+Query unused vouchers in selected voucher groups
 
 
 
@@ -2066,7 +2226,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	groupId := "groupId_example" // string | Voucher Group ID
+	groupId := "groupId_example" // string | Voucher group ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2088,7 +2248,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**groupId** | **string** | Voucher Group ID | 
+**groupId** | **string** | Voucher group ID | 
 
 ### Other Parameters
 
@@ -2123,7 +2283,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListVoucherBriefOpenApiVO PrintVouchers(ctx, omadacId, siteId).SelectIdsOpenApiVO(selectIdsOpenApiVO).Execute()
 
-Get selected vouchers in a voucher group
+Query selected vouchers in a voucher group
 
 
 

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Activity** | Pointer to **int64** | Real-time downlink rate (Byte/s). | [optional] 
+**BandWidth** | Pointer to **int32** | (Wireless) Bandwidth should be a value as follows: 0: 20M, 1: 40M, 2: 80M, 3: 160M, 4: 240M, 5: 320M. | [optional] 
 **Channel** | Pointer to **int32** | (Wireless)  Actual channel. | [optional] 
 **DownPacket** | Pointer to **int64** | Number of downstream packets. | [optional] 
 **PowerSave** | Pointer to **bool** | (Wireless)  true: Power save mode enabled. | [optional] 
@@ -12,13 +13,14 @@ Name | Type | Description | Notes
 **Rssi** | Pointer to **int32** | (Wireless) Signal strength, unit: dBm. | [optional] 
 **RxRate** | Pointer to **int64** | (Wireless) Uplink negotiation rate (Kbit/s). | [optional] 
 **SignalLevel** | Pointer to **int32** | (Wireless) Signal strength percentage should be within the range of 0-100. | [optional] 
-**SignalLevelAndRank** | Pointer to **int32** |  | [optional] 
 **SignalRank** | Pointer to **int32** | (Wireless) Signal strength level should be within the range of 0-5. | [optional] 
 **Snr** | Pointer to **int32** | (Wireless) Signal Noise Ratio. | [optional] 
 **TrafficDown** | Pointer to **int64** | Downstream traffic (Byte). | [optional] 
 **TrafficUp** | Pointer to **int64** | Upstream traffic (Byte). | [optional] 
 **TxRate** | Pointer to **int64** | (Wireless) Downlink negotiation rate (Kbit/s). | [optional] 
+**TxRetries** | Pointer to **int64** | (Wireless) Downlink retry packets number. | [optional] 
 **UpPacket** | Pointer to **int64** | Number of upstream packets. | [optional] 
+**UploadActivity** | Pointer to **int64** | Real-time uplink rate (Byte/s). | [optional] 
 **WifiMode** | Pointer to **int32** | Wi-Fi mode should be a value as follows: 0: 11a; 1: 11b; 2: 11g; 3: 11na; 4: 11ng; 5: 11ac; 6: 11axa; 7: 11axg. | [optional] 
 
 ## Methods
@@ -64,6 +66,31 @@ SetActivity sets Activity field to given value.
 `func (o *ClientMultifrequencyInfo) HasActivity() bool`
 
 HasActivity returns a boolean if a field has been set.
+
+### GetBandWidth
+
+`func (o *ClientMultifrequencyInfo) GetBandWidth() int32`
+
+GetBandWidth returns the BandWidth field if non-nil, zero value otherwise.
+
+### GetBandWidthOk
+
+`func (o *ClientMultifrequencyInfo) GetBandWidthOk() (*int32, bool)`
+
+GetBandWidthOk returns a tuple with the BandWidth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBandWidth
+
+`func (o *ClientMultifrequencyInfo) SetBandWidth(v int32)`
+
+SetBandWidth sets BandWidth field to given value.
+
+### HasBandWidth
+
+`func (o *ClientMultifrequencyInfo) HasBandWidth() bool`
+
+HasBandWidth returns a boolean if a field has been set.
 
 ### GetChannel
 
@@ -240,31 +267,6 @@ SetSignalLevel sets SignalLevel field to given value.
 
 HasSignalLevel returns a boolean if a field has been set.
 
-### GetSignalLevelAndRank
-
-`func (o *ClientMultifrequencyInfo) GetSignalLevelAndRank() int32`
-
-GetSignalLevelAndRank returns the SignalLevelAndRank field if non-nil, zero value otherwise.
-
-### GetSignalLevelAndRankOk
-
-`func (o *ClientMultifrequencyInfo) GetSignalLevelAndRankOk() (*int32, bool)`
-
-GetSignalLevelAndRankOk returns a tuple with the SignalLevelAndRank field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSignalLevelAndRank
-
-`func (o *ClientMultifrequencyInfo) SetSignalLevelAndRank(v int32)`
-
-SetSignalLevelAndRank sets SignalLevelAndRank field to given value.
-
-### HasSignalLevelAndRank
-
-`func (o *ClientMultifrequencyInfo) HasSignalLevelAndRank() bool`
-
-HasSignalLevelAndRank returns a boolean if a field has been set.
-
 ### GetSignalRank
 
 `func (o *ClientMultifrequencyInfo) GetSignalRank() int32`
@@ -390,6 +392,31 @@ SetTxRate sets TxRate field to given value.
 
 HasTxRate returns a boolean if a field has been set.
 
+### GetTxRetries
+
+`func (o *ClientMultifrequencyInfo) GetTxRetries() int64`
+
+GetTxRetries returns the TxRetries field if non-nil, zero value otherwise.
+
+### GetTxRetriesOk
+
+`func (o *ClientMultifrequencyInfo) GetTxRetriesOk() (*int64, bool)`
+
+GetTxRetriesOk returns a tuple with the TxRetries field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxRetries
+
+`func (o *ClientMultifrequencyInfo) SetTxRetries(v int64)`
+
+SetTxRetries sets TxRetries field to given value.
+
+### HasTxRetries
+
+`func (o *ClientMultifrequencyInfo) HasTxRetries() bool`
+
+HasTxRetries returns a boolean if a field has been set.
+
 ### GetUpPacket
 
 `func (o *ClientMultifrequencyInfo) GetUpPacket() int64`
@@ -414,6 +441,31 @@ SetUpPacket sets UpPacket field to given value.
 `func (o *ClientMultifrequencyInfo) HasUpPacket() bool`
 
 HasUpPacket returns a boolean if a field has been set.
+
+### GetUploadActivity
+
+`func (o *ClientMultifrequencyInfo) GetUploadActivity() int64`
+
+GetUploadActivity returns the UploadActivity field if non-nil, zero value otherwise.
+
+### GetUploadActivityOk
+
+`func (o *ClientMultifrequencyInfo) GetUploadActivityOk() (*int64, bool)`
+
+GetUploadActivityOk returns a tuple with the UploadActivity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUploadActivity
+
+`func (o *ClientMultifrequencyInfo) SetUploadActivity(v int64)`
+
+SetUploadActivity sets UploadActivity field to given value.
+
+### HasUploadActivity
+
+`func (o *ClientMultifrequencyInfo) HasUploadActivity() bool`
+
+HasUploadActivity returns a boolean if a field has been set.
 
 ### GetWifiMode
 

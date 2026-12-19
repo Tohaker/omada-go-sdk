@@ -37,11 +37,11 @@ type SslVpnResourceEntity struct {
 	Ip *string `json:"ip,omitempty"`
 	// Mask of the SSL VPN resource, exists when type is 0.
 	Mask *string `json:"mask,omitempty"`
-	// Name of the SSL VPN resource.
+	// Name of the SSL VPN resource. Required.
 	Name string `json:"name"`
 	// Other protocol of the SSL VPN resource. It should be within the range of 1–255
 	OtherProtocol *int32 `json:"otherProtocol,omitempty"`
-	// Protocol of the SSL VPN resource should be a value as follows: 0:All; 1:TCP; 2:UDP; 3:TCP/UDP; 4:ICMP; 5:Other
+	// Protocol of the SSL VPN resource should be a value as follows: 0: All; 1: TCP; 2: UDP; 3: TCP/UDP; 4: ICMP; 5: Other.
 	Protocol *int32 `json:"protocol,omitempty"`
 	// Resource group list of the SSL VPN resource.
 	ResourceGroupList []SslVpnResourceGroupBriefInfo `json:"resourceGroupList,omitempty"`
@@ -49,7 +49,7 @@ type SslVpnResourceEntity struct {
 	SrcPortEnd *int32 `json:"srcPortEnd,omitempty"`
 	// Start source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535
 	SrcPortStart *int32 `json:"srcPortStart,omitempty"`
-	// Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain.
+	// Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain. Required.
 	Type int32 `json:"type"`
 }
 

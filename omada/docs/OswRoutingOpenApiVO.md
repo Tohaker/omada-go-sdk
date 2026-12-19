@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **DestIpVrf** | Pointer to **string** | Destination Vrf. | [optional] 
 **DestinationIp** | Pointer to **string** | Destination IP. | [optional] 
 **Distance** | Pointer to **int32** | Distance. | [optional] 
+**Id** | Pointer to **int32** | Routing ID. | [optional] 
 **InterfaceName** | Pointer to **[]string** | Interface Name | [optional] 
 **Mac** | Pointer to **string** | Switch Mac. | [optional] 
 **Metric** | Pointer to **int32** | Metric | [optional] 
@@ -16,7 +17,7 @@ Name | Type | Description | Notes
 **NextHops** | Pointer to **[]string** | Next IP list. | [optional] 
 **NextHopsVrf** | Pointer to **[]string** | Next vrfs | [optional] 
 **OswDestinationIps** | Pointer to **[]string** | Destination IP list. | [optional] 
-**StackMsg** | Pointer to [**StackMsgOpenApiVO**](StackMsgOpenApiVO.md) |  | [optional] 
+**StackMsgOpenApiVO** | Pointer to [**StackMsgOpenApiVO**](StackMsgOpenApiVO.md) | The information of the stack to which it belongs. | [optional] 
 **Type** | Pointer to **string** | Type | [optional] 
 
 ## Methods
@@ -112,6 +113,31 @@ SetDistance sets Distance field to given value.
 `func (o *OswRoutingOpenApiVO) HasDistance() bool`
 
 HasDistance returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *OswRoutingOpenApiVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswRoutingOpenApiVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswRoutingOpenApiVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswRoutingOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetInterfaceName
 
@@ -338,30 +364,30 @@ SetOswDestinationIps sets OswDestinationIps field to given value.
 
 HasOswDestinationIps returns a boolean if a field has been set.
 
-### GetStackMsg
+### GetStackMsgOpenApiVO
 
-`func (o *OswRoutingOpenApiVO) GetStackMsg() StackMsgOpenApiVO`
+`func (o *OswRoutingOpenApiVO) GetStackMsgOpenApiVO() StackMsgOpenApiVO`
 
-GetStackMsg returns the StackMsg field if non-nil, zero value otherwise.
+GetStackMsgOpenApiVO returns the StackMsgOpenApiVO field if non-nil, zero value otherwise.
 
-### GetStackMsgOk
+### GetStackMsgOpenApiVOOk
 
-`func (o *OswRoutingOpenApiVO) GetStackMsgOk() (*StackMsgOpenApiVO, bool)`
+`func (o *OswRoutingOpenApiVO) GetStackMsgOpenApiVOOk() (*StackMsgOpenApiVO, bool)`
 
-GetStackMsgOk returns a tuple with the StackMsg field if it's non-nil, zero value otherwise
+GetStackMsgOpenApiVOOk returns a tuple with the StackMsgOpenApiVO field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStackMsg
+### SetStackMsgOpenApiVO
 
-`func (o *OswRoutingOpenApiVO) SetStackMsg(v StackMsgOpenApiVO)`
+`func (o *OswRoutingOpenApiVO) SetStackMsgOpenApiVO(v StackMsgOpenApiVO)`
 
-SetStackMsg sets StackMsg field to given value.
+SetStackMsgOpenApiVO sets StackMsgOpenApiVO field to given value.
 
-### HasStackMsg
+### HasStackMsgOpenApiVO
 
-`func (o *OswRoutingOpenApiVO) HasStackMsg() bool`
+`func (o *OswRoutingOpenApiVO) HasStackMsgOpenApiVO() bool`
 
-HasStackMsg returns a boolean if a field has been set.
+HasStackMsgOpenApiVO returns a boolean if a field has been set.
 
 ### GetType
 

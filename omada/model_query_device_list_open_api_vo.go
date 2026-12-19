@@ -21,7 +21,7 @@ var _ MappedNullable = &QueryDeviceListOpenApiVO{}
 
 // QueryDeviceListOpenApiVO struct for QueryDeviceListOpenApiVO
 type QueryDeviceListOpenApiVO struct {
-	// The device MAC address list.
+	// The device MAC address list. Required.
 	Macs []string `json:"macs"`
 }
 

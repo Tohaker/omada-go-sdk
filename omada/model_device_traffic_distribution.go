@@ -17,7 +17,7 @@ import (
 // checks if the DeviceTrafficDistribution type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceTrafficDistribution{}
 
-// DeviceTrafficDistribution Current Site Switch List
+// DeviceTrafficDistribution struct for DeviceTrafficDistribution
 type DeviceTrafficDistribution struct {
 	// Device MAC
 	Mac *string `json:"mac,omitempty"`

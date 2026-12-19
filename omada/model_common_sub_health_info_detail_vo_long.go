@@ -17,10 +17,12 @@ import (
 // checks if the CommonSubHealthInfoDetailVOLong type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommonSubHealthInfoDetailVOLong{}
 
-// CommonSubHealthInfoDetailVOLong Negotiation rate health info and score
+// CommonSubHealthInfoDetailVOLong struct for CommonSubHealthInfoDetailVOLong
 type CommonSubHealthInfoDetailVOLong struct {
+	// Average value of common dimension, such as rssi
+	AverageNum *int32 `json:"averageNum,omitempty"`
 	// List of common dimension value, such as rssi
-	AverageNum []TimeValueItemVOLong `json:"averageNum,omitempty"`
+	PastNums []TimeValueItemVOLong `json:"pastNums,omitempty"`
 	// Sub dimension health score
 	SummaryScore *int32 `json:"summaryScore,omitempty"`
 }
@@ -43,17 +45,17 @@ func NewCommonSubHealthInfoDetailVOLongWithDefaults() *CommonSubHealthInfoDetail
 }
 
 // GetAverageNum returns the AverageNum field value if set, zero value otherwise.
-func (o *CommonSubHealthInfoDetailVOLong) GetAverageNum() []TimeValueItemVOLong {
+func (o *CommonSubHealthInfoDetailVOLong) GetAverageNum() int32 {
 	if o == nil || IsNil(o.AverageNum) {
-		var ret []TimeValueItemVOLong
+		var ret int32
 		return ret
 	}
-	return o.AverageNum
+	return *o.AverageNum
 }
 
 // GetAverageNumOk returns a tuple with the AverageNum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CommonSubHealthInfoDetailVOLong) GetAverageNumOk() ([]TimeValueItemVOLong, bool) {
+func (o *CommonSubHealthInfoDetailVOLong) GetAverageNumOk() (*int32, bool) {
 	if o == nil || IsNil(o.AverageNum) {
 		return nil, false
 	}
@@ -69,9 +71,41 @@ func (o *CommonSubHealthInfoDetailVOLong) HasAverageNum() bool {
 	return false
 }
 
-// SetAverageNum gets a reference to the given []TimeValueItemVOLong and assigns it to the AverageNum field.
-func (o *CommonSubHealthInfoDetailVOLong) SetAverageNum(v []TimeValueItemVOLong) {
-	o.AverageNum = v
+// SetAverageNum gets a reference to the given int32 and assigns it to the AverageNum field.
+func (o *CommonSubHealthInfoDetailVOLong) SetAverageNum(v int32) {
+	o.AverageNum = &v
+}
+
+// GetPastNums returns the PastNums field value if set, zero value otherwise.
+func (o *CommonSubHealthInfoDetailVOLong) GetPastNums() []TimeValueItemVOLong {
+	if o == nil || IsNil(o.PastNums) {
+		var ret []TimeValueItemVOLong
+		return ret
+	}
+	return o.PastNums
+}
+
+// GetPastNumsOk returns a tuple with the PastNums field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommonSubHealthInfoDetailVOLong) GetPastNumsOk() ([]TimeValueItemVOLong, bool) {
+	if o == nil || IsNil(o.PastNums) {
+		return nil, false
+	}
+	return o.PastNums, true
+}
+
+// HasPastNums returns a boolean if a field has been set.
+func (o *CommonSubHealthInfoDetailVOLong) HasPastNums() bool {
+	if o != nil && !IsNil(o.PastNums) {
+		return true
+	}
+
+	return false
+}
+
+// SetPastNums gets a reference to the given []TimeValueItemVOLong and assigns it to the PastNums field.
+func (o *CommonSubHealthInfoDetailVOLong) SetPastNums(v []TimeValueItemVOLong) {
+	o.PastNums = v
 }
 
 // GetSummaryScore returns the SummaryScore field value if set, zero value otherwise.
@@ -118,6 +152,9 @@ func (o CommonSubHealthInfoDetailVOLong) ToMap() (map[string]interface{}, error)
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AverageNum) {
 		toSerialize["averageNum"] = o.AverageNum
+	}
+	if !IsNil(o.PastNums) {
+		toSerialize["pastNums"] = o.PastNums
 	}
 	if !IsNil(o.SummaryScore) {
 		toSerialize["summaryScore"] = o.SummaryScore

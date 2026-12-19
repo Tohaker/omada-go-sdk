@@ -25,9 +25,11 @@ type VirtualWanIdUsedOpenApiVO struct {
 	AllowDeleteFunctions []string `json:"allowDeleteFunctions,omitempty"`
 	// The functions that have adopted the current Virtual WAN
 	Functions []string `json:"functions,omitempty"`
+	// ID of virtualWanId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// The Virtual WAN related settings that are not allowed to be deleted.
 	NotAllowDeleteFunctions []string `json:"notAllowDeleteFunctions,omitempty"`
-	// The ID of the Virtual WAN.
+	// The ID of the Virtual WAN. This field will be removed in a future release; use id instead.
 	VirtualWanId *string `json:"virtualWanId,omitempty"`
 }
 
@@ -144,6 +146,38 @@ func (o *VirtualWanIdUsedOpenApiVO) SetFunctions(v []string) {
 	o.Functions = v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *VirtualWanIdUsedOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VirtualWanIdUsedOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *VirtualWanIdUsedOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *VirtualWanIdUsedOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetNotAllowDeleteFunctions returns the NotAllowDeleteFunctions field value if set, zero value otherwise.
 func (o *VirtualWanIdUsedOpenApiVO) GetNotAllowDeleteFunctions() []string {
 	if o == nil || IsNil(o.NotAllowDeleteFunctions) {
@@ -226,6 +260,9 @@ func (o VirtualWanIdUsedOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Functions) {
 		toSerialize["functions"] = o.Functions
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.NotAllowDeleteFunctions) {
 		toSerialize["notAllowDeleteFunctions"] = o.NotAllowDeleteFunctions

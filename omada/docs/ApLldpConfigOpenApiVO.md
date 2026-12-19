@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **LldpEnable** | Pointer to **int32** | Parameter [lldpEnable] should be a value as follows: 0:off; 1:on; 2:Use Site Settings. | [optional] 
-**SupportLldp** | Pointer to **bool** | Whether the lldp function is supported. | [optional] 
+**SupportLldp** | Pointer to **bool** | true: The AP supports the LLDP function; false: The AP does not support the LLDP function. | [optional] 
 
 ## Methods
 

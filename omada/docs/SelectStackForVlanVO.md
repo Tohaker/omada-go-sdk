@@ -4,12 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ContainedAffectedVlansForLags** | Pointer to **map[string][]int32** | LAGs affected by VLAN combinations. The map key is the affected VLAN combination on LAGs, and the map value is the LAGs corresponding to that combination. Only valid when the VLAN type is multiple. | [optional] 
+**Id** | Pointer to **string** | Stack ID | [optional] 
 **Lags** | Pointer to [**[]SelectStackLagForVlanVO**](SelectStackLagForVlanVO.md) | Lags | [optional] 
 **ManuallySelect** | Pointer to **bool** | Whether the stack is manually selected. | [optional] 
 **MasterMac** | Pointer to **string** | Master mac | [optional] 
 **Members** | Pointer to [**[]SelectStackMemberForVlanVO**](SelectStackMemberForVlanVO.md) | Stack Members | [optional] 
 **ReplacedDevice** | Pointer to **bool** | It indicates whether the stack is the dhcp server device that is replaced in the first step | [optional] 
-**StackId** | Pointer to **string** | Stack ID | [optional] 
+**StackId** | Pointer to **string** | Stack ID. The field will be removed in a future release; use id instead. | [optional] 
 **StackName** | Pointer to **string** | Stack Name | [optional] 
 **Status** | Pointer to **int32** | Stack Status should be a value as follows: 0: normal; 1: abnormal; 2: stack not ready | [optional] 
 
@@ -31,6 +33,56 @@ will change when the set of required properties is changed
 NewSelectStackForVlanVOWithDefaults instantiates a new SelectStackForVlanVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetContainedAffectedVlansForLags
+
+`func (o *SelectStackForVlanVO) GetContainedAffectedVlansForLags() map[string][]int32`
+
+GetContainedAffectedVlansForLags returns the ContainedAffectedVlansForLags field if non-nil, zero value otherwise.
+
+### GetContainedAffectedVlansForLagsOk
+
+`func (o *SelectStackForVlanVO) GetContainedAffectedVlansForLagsOk() (*map[string][]int32, bool)`
+
+GetContainedAffectedVlansForLagsOk returns a tuple with the ContainedAffectedVlansForLags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainedAffectedVlansForLags
+
+`func (o *SelectStackForVlanVO) SetContainedAffectedVlansForLags(v map[string][]int32)`
+
+SetContainedAffectedVlansForLags sets ContainedAffectedVlansForLags field to given value.
+
+### HasContainedAffectedVlansForLags
+
+`func (o *SelectStackForVlanVO) HasContainedAffectedVlansForLags() bool`
+
+HasContainedAffectedVlansForLags returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *SelectStackForVlanVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *SelectStackForVlanVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *SelectStackForVlanVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *SelectStackForVlanVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLags
 

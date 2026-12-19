@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandInfo** | Pointer to **int32** |  | [optional] 
-**Enable** | **bool** |  | 
-**GlobalSsid** | Pointer to **string** |  | [optional] 
-**HidePwd** | Pointer to **bool** |  | [optional] 
-**Index** | **int32** |  | 
-**Psk** | Pointer to **string** |  | [optional] 
-**Security** | Pointer to **int32** |  | [optional] 
-**Ssid** | Pointer to **string** |  | [optional] 
-**SsidConfigurable** | Pointer to **bool** |  | [optional] 
-**SsidEnable** | Pointer to **bool** |  | [optional] 
-**SupportBands** | Pointer to **[]int32** |  | [optional] 
-**VlanEnable** | Pointer to **bool** |  | [optional] 
-**VlanId** | Pointer to **int32** |  | [optional] 
-**VlanPoolIds** | Pointer to **string** |  | [optional] 
+**BandInfo** | Pointer to **int32** | SSID band. This field is deprecated; use supportBands instead. | [optional] 
+**Enable** | **bool** | Whether SSID override is enabled. | 
+**GlobalSsid** | Pointer to **string** | Source SSID name. | [optional] 
+**HidePwd** | Pointer to **bool** | Whether the Personal SSID password is hidden. | [optional] 
+**Index** | **int32** | Source SSID ID. | 
+**Psk** | Pointer to **string** | WPA-Personal PSK. It is applied only when the original SSID uses WPA-Personal. | [optional] 
+**Security** | Pointer to **int32** | Source SSID security mode. | [optional] 
+**Ssid** | Pointer to **string** | Override SSID name. | [optional] 
+**SsidConfigurable** | Pointer to **bool** | Whether the SSID is configurable. | [optional] 
+**SsidEnable** | Pointer to **bool** | Whether the SSID is enabled. Null indicates enabled by default. | [optional] 
+**SupportBands** | Pointer to **[]int32** | Supported SSID bands. 0: 2.4GHz, 1: 5GHz, 2: 6GHz. | [optional] 
+**VlanEnable** | Pointer to **bool** | Whether VLAN is enabled. | [optional] 
+**VlanId** | Pointer to **int32** | VLAN ID. | [optional] 
+**VlanPoolIds** | Pointer to **string** | VLAN Pool IDs. | [optional] 
 
 ## Methods
 

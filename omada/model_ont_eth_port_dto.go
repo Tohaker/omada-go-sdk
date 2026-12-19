@@ -21,17 +21,19 @@ var _ MappedNullable = &OntEthPortDTO{}
 
 // OntEthPortDTO struct for OntEthPortDTO
 type OntEthPortDTO struct {
+	// IgmpForward
 	IgmpForward *OntEthPortIGMPForwardDTO `json:"igmpForward,omitempty"`
 	// MaxMacCount should be within the range of 0 to 255
 	MaxMacCount *int32 `json:"maxMacCount,omitempty"`
 	// Port ID
 	PortId int32 `json:"portId"`
-	// Priority policy should be a value as follows:UNCONCERN,ASSIGNED,COPY_COS
+	// Priority policy should be a value as follows:UNCONCERN,ASSIGNED,COPY_COS.
 	PriorityPolicy *string `json:"priorityPolicy,omitempty"`
-	// QinQ mode,qinQ should be a value as follows:UNCONCERN;DISABLE;ENABLE
+	// QinQ mode,qinQ should be a value as follows:UNCONCERN;DISABLE;ENABLE.
 	QinQ *string `json:"qinQ,omitempty"`
 	// Tls vlan
 	TlsVlan *string `json:"tlsVlan,omitempty"`
+	// Configure the VLAN TAG processing mode of the ONT port
 	VlanConfig *OntEthPortVlanConfigDTO `json:"vlanConfig,omitempty"`
 }
 

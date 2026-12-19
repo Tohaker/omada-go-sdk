@@ -17,7 +17,7 @@ import (
 // checks if the PonPortInformationDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PonPortInformationDTO{}
 
-// PonPortInformationDTO Content
+// PonPortInformationDTO struct for PonPortInformationDTO
 type PonPortInformationDTO struct {
 	// Actual usable bandwidth of the PON port: 0 to 1310720 kbps.
 	ActualBandwidth *int32 `json:"actualBandwidth,omitempty"`

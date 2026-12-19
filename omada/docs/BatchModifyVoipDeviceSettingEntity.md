@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceMacList** | **[]string** | Device MAC list. | 
 **SkipConfirm** | **bool** | skipConfirm indicates whether to skip the query of \&quot;#&#39;s conflict\&quot; of voip device settings. false: Not to skip the query. true: Skip the query and the device(s) will give priority to the \&quot;end with #\&quot; configuration.  | 
-**TelephoneNumberAdvancedSetting** | Pointer to [**TelephoneNumberAdvancedSettingApOpenApiVO**](TelephoneNumberAdvancedSettingApOpenApiVO.md) |  | [optional] 
-**VoipDeviceConfiguration** | Pointer to [**BatchModifyVoipDeviceConfigurationEntity**](BatchModifyVoipDeviceConfigurationEntity.md) |  | [optional] 
+**TelephoneNumberAdvancedSetting** | Pointer to [**TelephoneNumberAdvancedSettingApOpenApiVO**](TelephoneNumberAdvancedSettingApOpenApiVO.md) | Advanced settings. | [optional] 
+**VoipDeviceConfiguration** | Pointer to [**BatchModifyVoipDeviceConfigurationEntity**](BatchModifyVoipDeviceConfigurationEntity.md) | Telephony settings. | [optional] 
 
 ## Methods
 

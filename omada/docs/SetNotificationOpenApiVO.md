@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AlertEmailSetting** | [**AlertEmailSettingVO**](AlertEmailSettingVO.md) |  | 
-**Email** | [**NotificationConfigurationOpenApiVO**](NotificationConfigurationOpenApiVO.md) |  | 
+**AlertEmailSetting** | [**AlertEmailSettingVO**](AlertEmailSettingVO.md) | Abnormal Alert Email(This config applies to the Abnormal &gt; Notification view). | 
+**Email** | [**NotificationConfigurationOpenApiVO**](NotificationConfigurationOpenApiVO.md) | Email Alerts List(This config applies to the Abnormal &gt; Notification view). | 
 
 ## Methods
 

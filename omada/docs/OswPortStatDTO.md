@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DropPkts** | Pointer to **int64** |  | [optional] 
-**LinkDownCnt** | Pointer to **int32** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Rx** | Pointer to **int64** |  | [optional] 
-**RxBroadPkts** | Pointer to **int64** |  | [optional] 
-**RxErrPkts** | Pointer to **int64** |  | [optional] 
-**RxMultiPkts** | Pointer to **int64** |  | [optional] 
-**RxPkts** | Pointer to **int64** |  | [optional] 
-**RxRate** | Pointer to **int64** |  | [optional] 
-**StandardPort** | Pointer to **string** |  | [optional] 
-**Tx** | Pointer to **int64** |  | [optional] 
-**TxBroadPkts** | Pointer to **int64** |  | [optional] 
-**TxErrPkts** | Pointer to **int64** |  | [optional] 
-**TxMultiPkts** | Pointer to **int64** |  | [optional] 
-**TxPkts** | Pointer to **int64** |  | [optional] 
-**TxRate** | Pointer to **int64** |  | [optional] 
+**DropPkts** | Pointer to **int64** | Number of dropped packets of the port. | [optional] 
+**LinkDownCnt** | Pointer to **int32** | Number of times the port has been linked down. | [optional] 
+**Port** | Pointer to **int32** | Port number. | [optional] 
+**Rx** | Pointer to **int64** | Received traffic of the port, in bytes. | [optional] 
+**RxBroadPkts** | Pointer to **int64** | Number of received broadcast packets of the port. | [optional] 
+**RxErrPkts** | Pointer to **int64** | Number of receive error packets of the port. | [optional] 
+**RxMultiPkts** | Pointer to **int64** | Number of received multicast packets of the port. | [optional] 
+**RxPkts** | Pointer to **int64** | Number of received packets of the port. | [optional] 
+**RxRate** | Pointer to **int64** | Receive rate of the port, in bytes per second. | [optional] 
+**StandardPort** | Pointer to **string** | Standard port in the format of unit/slot/port, used to identify ports of stack members. | [optional] 
+**Tx** | Pointer to **int64** | Transmitted traffic of the port, in bytes. | [optional] 
+**TxBroadPkts** | Pointer to **int64** | Number of transmitted broadcast packets of the port. | [optional] 
+**TxErrPkts** | Pointer to **int64** | Number of transmit error packets of the port. | [optional] 
+**TxMultiPkts** | Pointer to **int64** | Number of transmitted multicast packets of the port. | [optional] 
+**TxPkts** | Pointer to **int64** | Number of transmitted packets of the port. | [optional] 
+**TxRate** | Pointer to **int64** | Transmit rate of the port, in bytes per second. | [optional] 
 
 ## Methods
 

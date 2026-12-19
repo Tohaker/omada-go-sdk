@@ -19,9 +19,9 @@ import (
 // checks if the SiteApLldpSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteApLldpSettingVO{}
 
-// SiteApLldpSettingVO Site LLDP.
+// SiteApLldpSettingVO struct for SiteApLldpSettingVO
 type SiteApLldpSettingVO struct {
-	// Whether to enable LLDP.
+	// Whether to enable LLDP. true: LLDP is enabled; false: LLDP is disabled. Required.
 	Enable bool `json:"enable"`
 }
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**File** | Pointer to ***os.File** | DHCP reservation file. | [optional] 
+**Arg4** | Pointer to ***os.File** | DHCP reservation file. | [optional] 
 
 ## Methods
 
@@ -25,30 +25,30 @@ NewImportDhcpReservationListFromFileRequestWithDefaults instantiates a new Impor
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetFile
+### GetArg4
 
-`func (o *ImportDhcpReservationListFromFileRequest) GetFile() *os.File`
+`func (o *ImportDhcpReservationListFromFileRequest) GetArg4() *os.File`
 
-GetFile returns the File field if non-nil, zero value otherwise.
+GetArg4 returns the Arg4 field if non-nil, zero value otherwise.
 
-### GetFileOk
+### GetArg4Ok
 
-`func (o *ImportDhcpReservationListFromFileRequest) GetFileOk() (**os.File, bool)`
+`func (o *ImportDhcpReservationListFromFileRequest) GetArg4Ok() (**os.File, bool)`
 
-GetFileOk returns a tuple with the File field if it's non-nil, zero value otherwise
+GetArg4Ok returns a tuple with the Arg4 field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetFile
+### SetArg4
 
-`func (o *ImportDhcpReservationListFromFileRequest) SetFile(v *os.File)`
+`func (o *ImportDhcpReservationListFromFileRequest) SetArg4(v *os.File)`
 
-SetFile sets File field to given value.
+SetArg4 sets Arg4 field to given value.
 
-### HasFile
+### HasArg4
 
-`func (o *ImportDhcpReservationListFromFileRequest) HasFile() bool`
+`func (o *ImportDhcpReservationListFromFileRequest) HasArg4() bool`
 
-HasFile returns a boolean if a field has been set.
+HasArg4 returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

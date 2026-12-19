@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceKey** | Pointer to **string** |  | [optional] 
+**DeviceKey** | Pointer to **string** | Device key. It should contains 20 hexadecimal characters with separator &#39;-&#39;. | [optional] 
 **Name** | Pointer to **string** | Device name should contain 1 to 128 characters. | [optional] 
 **Password** | Pointer to **string** | Device password. It should contain 1 to 64 characters. | [optional] 
 **Sn** | Pointer to **string** | Device serial number. It should contains 13 characters. | [optional] 

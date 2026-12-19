@@ -24,56 +24,9 @@ import (
 type DeviceAPI interface {
 
 	/*
-	ActiveDevice Batch active devices
-
-	Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIActiveDeviceRequest
-	*/
-	ActiveDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIActiveDeviceRequest
-
-	// ActiveDeviceExecute executes the request
-	//  @return []ActiveDeviceRespVO
-	ActiveDeviceExecute(r DeviceAPIActiveDeviceRequest) ([]ActiveDeviceRespVO, *http.Response, error)
-
-	/*
-	ActiveDeviceBySn Batch active devices by SN
-
-	Batch active devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIActiveDeviceBySnRequest
-	*/
-	ActiveDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIActiveDeviceBySnRequest
-
-	// ActiveDeviceBySnExecute executes the request
-	//  @return []ActiveDeviceSnRespVO
-	ActiveDeviceBySnExecute(r DeviceAPIActiveDeviceBySnRequest) ([]ActiveDeviceSnRespVO, *http.Response, error)
-
-	/*
-	ActiveDeviceWithMultiSite Batch active devices with multi site
-
-	Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@return DeviceAPIActiveDeviceWithMultiSiteRequest
-	*/
-	ActiveDeviceWithMultiSite(ctx context.Context, omadacId string) DeviceAPIActiveDeviceWithMultiSiteRequest
-
-	// ActiveDeviceWithMultiSiteExecute executes the request
-	//  @return []ActiveDeviceRespVO
-	ActiveDeviceWithMultiSiteExecute(r DeviceAPIActiveDeviceWithMultiSiteRequest) ([]ActiveDeviceRespVO, *http.Response, error)
-
-	/*
 	AddDevices Batch add devices
 
-	Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	Batch add devices.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,23 +45,42 @@ type DeviceAPI interface {
 	/*
 	AddDevicesByDeviceKey Batch add devices by DEVICE KEY.
 
-	Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIAddDevicesByDeviceKeyRequest
+
+	Deprecated
 	*/
 	AddDevicesByDeviceKey(ctx context.Context, omadacId string, siteId string) DeviceAPIAddDevicesByDeviceKeyRequest
 
 	// AddDevicesByDeviceKeyExecute executes the request
 	//  @return OperationResponseDeviceAddRespOpenApiVO
+	// Deprecated
 	AddDevicesByDeviceKeyExecute(r DeviceAPIAddDevicesByDeviceKeyRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error)
+
+	/*
+	AddDevicesByDeviceKeyNew Batch add devices by device key
+
+	Batch add devices by device key.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIAddDevicesByDeviceKeyNewRequest
+	*/
+	AddDevicesByDeviceKeyNew(ctx context.Context, omadacId string, siteId string) DeviceAPIAddDevicesByDeviceKeyNewRequest
+
+	// AddDevicesByDeviceKeyNewExecute executes the request
+	//  @return OperationResponseDeviceAddRespOpenApiVO
+	AddDevicesByDeviceKeyNewExecute(r DeviceAPIAddDevicesByDeviceKeyNewRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error)
 
 	/*
 	AddDevicesBySn Batch add devices by SN
 
-	Batch add devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	Batch add devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -124,7 +96,7 @@ type DeviceAPI interface {
 	/*
 	AddDevicesBySnWithMultiSite Batch add devices by SN with multi site
 
-	Batch add devices by SN with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+	Batch add devices by SN with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,26 +109,9 @@ type DeviceAPI interface {
 	AddDevicesBySnWithMultiSiteExecute(r DeviceAPIAddDevicesBySnWithMultiSiteRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error)
 
 	/*
-	AddDevicesForMsp Batch add devices in MSP view
-
-	Batch add devices in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIAddDevicesForMspRequest
-	*/
-	AddDevicesForMsp(ctx context.Context, mspId string, customerId string, siteId string) DeviceAPIAddDevicesForMspRequest
-
-	// AddDevicesForMspExecute executes the request
-	//  @return OperationResponseDeviceAddRespOpenApiVO
-	AddDevicesForMspExecute(r DeviceAPIAddDevicesForMspRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error)
-
-	/*
 	AddTag Create new tag
 
-	Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Create new tag. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -166,13 +121,13 @@ type DeviceAPI interface {
 	AddTag(ctx context.Context, omadacId string, siteId string) DeviceAPIAddTagRequest
 
 	// AddTagExecute executes the request
-	//  @return TagRespOpenApiVO
-	AddTagExecute(r DeviceAPIAddTagRequest) (*TagRespOpenApiVO, *http.Response, error)
+	//  @return OperationResponseTagRespOpenApiVO
+	AddTagExecute(r DeviceAPIAddTagRequest) (*OperationResponseTagRespOpenApiVO, *http.Response, error)
 
 	/*
 	AdoptDevice Start adopt device
 
-	Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
+	Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -187,9 +142,9 @@ type DeviceAPI interface {
 	AdoptDeviceExecute(r DeviceAPIAdoptDeviceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchAdopt batch adopt device
+	BatchAdopt Batch adopt device
 
-	batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -203,14 +158,78 @@ type DeviceAPI interface {
 	BatchAdoptExecute(r DeviceAPIBatchAdoptRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CancelRollingUpgrade End the rolling upgrade task
+	BatchDownloadDeviceInfo Batch download device information
 
-	Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Batch download device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param taskId Task ID. The ID is the return value of 'Start batch rolling upgrade' interface.
+	@return DeviceAPIBatchDownloadDeviceInfoRequest
+	*/
+	BatchDownloadDeviceInfo(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchDownloadDeviceInfoRequest
+
+	// BatchDownloadDeviceInfoExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDownloadDeviceInfoExecute(r DeviceAPIBatchDownloadDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchForgetDevice Batch forget devices
+
+	Batch forget devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIBatchForgetDeviceRequest
+	*/
+	BatchForgetDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchForgetDeviceRequest
+
+	// BatchForgetDeviceExecute executes the request
+	//  @return OperationResponseForgetResultVO
+	BatchForgetDeviceExecute(r DeviceAPIBatchForgetDeviceRequest) (*OperationResponseForgetResultVO, *http.Response, error)
+
+	/*
+	BatchMoveSite Batch move devices to another site
+
+	Move any type of devices to another site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIBatchMoveSiteRequest
+	*/
+	BatchMoveSite(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchMoveSiteRequest
+
+	// BatchMoveSiteExecute executes the request
+	//  @return OperationResponseMoveSiteIdOpenApiVO
+	BatchMoveSiteExecute(r DeviceAPIBatchMoveSiteRequest) (*OperationResponseMoveSiteIdOpenApiVO, *http.Response, error)
+
+	/*
+	BatchOnlineUpgrade Start batch online upgrade in device list
+
+	Perform batch online upgrades of devices in a specific order within the site. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIBatchOnlineUpgradeRequest
+	*/
+	BatchOnlineUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchOnlineUpgradeRequest
+
+	// BatchOnlineUpgradeExecute executes the request
+	//  @return OperationResponseUpgradeResultOpenApiVO
+	BatchOnlineUpgradeExecute(r DeviceAPIBatchOnlineUpgradeRequest) (*OperationResponseUpgradeResultOpenApiVO, *http.Response, error)
+
+	/*
+	CancelRollingUpgrade End the rolling upgrade task
+
+	Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param taskId Task ID
 	@return DeviceAPICancelRollingUpgradeRequest
 	*/
 	CancelRollingUpgrade(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPICancelRollingUpgradeRequest
@@ -220,9 +239,9 @@ type DeviceAPI interface {
 	CancelRollingUpgradeExecute(r DeviceAPICancelRollingUpgradeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CheckMacType Check the device type by mac.
+	CheckMacType Check the device type by MAC
 
-	Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -239,7 +258,7 @@ type DeviceAPI interface {
 	/*
 	CheckReplaceRecord Check replace record
 
-	Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -256,7 +275,7 @@ type DeviceAPI interface {
 	/*
 	CopyDeviceConfiguration Copy configuration
 
-	Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
+	Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -272,7 +291,7 @@ type DeviceAPI interface {
 	/*
 	CreateReplaceRecord Create replace record
 
-	Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Create replace record. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -287,9 +306,26 @@ type DeviceAPI interface {
 	CreateReplaceRecordExecute(r DeviceAPICreateReplaceRecordRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	CreateRetry Retry add device
+
+	Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return DeviceAPICreateRetryRequest
+	*/
+	CreateRetry(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPICreateRetryRequest
+
+	// CreateRetryExecute executes the request
+	//  @return OperationResponseRetryAddDeviceRespOpenApiVO
+	CreateRetryExecute(r DeviceAPICreateRetryRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error)
+
+	/*
 	DeleteReplaceRecord Delete replace record
 
-	Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -306,23 +342,43 @@ type DeviceAPI interface {
 	/*
 	DeleteTag Delete an existing tag
 
-	Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIDeleteTagRequest
+
+	Deprecated
 	*/
 	DeleteTag(ctx context.Context, omadacId string, siteId string) DeviceAPIDeleteTagRequest
 
 	// DeleteTagExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteTagExecute(r DeviceAPIDeleteTagRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteTagByPathVar Delete an existing tag
+
+	Delete an existing tag by tagId.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tagId Tag ID
+	@return DeviceAPIDeleteTagByPathVarRequest
+	*/
+	DeleteTagByPathVar(ctx context.Context, omadacId string, siteId string, tagId string) DeviceAPIDeleteTagByPathVarRequest
+
+	// DeleteTagByPathVarExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteTagByPathVarExecute(r DeviceAPIDeleteTagByPathVarRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DownloadDeviceInfo Download device information.
 
-	Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -330,17 +386,38 @@ type DeviceAPI interface {
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param type_ Device Type. Supported type: ap, gateway, switch, olt.
 	@return DeviceAPIDownloadDeviceInfoRequest
+
+	Deprecated
 	*/
 	DownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, type_ string) DeviceAPIDownloadDeviceInfoRequest
 
 	// DownloadDeviceInfoExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DownloadDeviceInfoExecute(r DeviceAPIDownloadDeviceInfoRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ExistUnSupportRadSecDevice Check for unsupported RadSec devices.
+	DownloadDeviceInfoNew Download device information
 
-	Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Download device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param type_ Device Type. Supported type: ap, gateway, switch, olt.
+	@return DeviceAPIDownloadDeviceInfoNewRequest
+	*/
+	DownloadDeviceInfoNew(ctx context.Context, omadacId string, siteId string, deviceMac string, type_ string) DeviceAPIDownloadDeviceInfoNewRequest
+
+	// DownloadDeviceInfoNewExecute executes the request
+	//  @return OperationResponse
+	DownloadDeviceInfoNewExecute(r DeviceAPIDownloadDeviceInfoNewRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExistUnSupportRadSecDevice Check for unsupported RadSec devices
+
+	Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -356,23 +433,26 @@ type DeviceAPI interface {
 	/*
 	ExportAddFailDevices Export the device file that failed to add in GLOBAL view.
 
-	Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+	Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param operateId Operation ID
+	@param operateId Add device operation ID
 	@return DeviceAPIExportAddFailDevicesRequest
+
+	Deprecated
 	*/
 	ExportAddFailDevices(ctx context.Context, omadacId string, operateId string) DeviceAPIExportAddFailDevicesRequest
 
 	// ExportAddFailDevicesExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportAddFailDevicesExecute(r DeviceAPIExportAddFailDevicesRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ExportGlobalDeviceList Export device list in GLOBAL view
+	ExportGlobalDeviceList Export device list in global view
 
-	Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	Export device list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -385,23 +465,6 @@ type DeviceAPI interface {
 	ExportGlobalDeviceListExecute(r DeviceAPIExportGlobalDeviceListRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ExportMspAddFailDevices Export the device file that failed to add in MSP view.
-
-	Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param operateId Operation ID
-	@return DeviceAPIExportMspAddFailDevicesRequest
-	*/
-	ExportMspAddFailDevices(ctx context.Context, mspId string, customerId string, operateId string) DeviceAPIExportMspAddFailDevicesRequest
-
-	// ExportMspAddFailDevicesExecute executes the request
-	//  @return OperationResponse
-	ExportMspAddFailDevicesExecute(r DeviceAPIExportMspAddFailDevicesRequest) (*OperationResponse, *http.Response, error)
-
-	/*
 	ExportPreConfigDevices Export preconfigured devices of site.
 
 	Export preconfigured devices of site.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
@@ -410,32 +473,69 @@ type DeviceAPI interface {
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIExportPreConfigDevicesRequest
+
+	Deprecated
 	*/
 	ExportPreConfigDevices(ctx context.Context, omadacId string, siteId string) DeviceAPIExportPreConfigDevicesRequest
 
 	// ExportPreConfigDevicesExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportPreConfigDevicesExecute(r DeviceAPIExportPreConfigDevicesRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportPreConfigDevicesGlobal Export preconfigured devices in GLOBAL view.
 
-	Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+	Export preconfigured devices in GLOBAL view.in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return DeviceAPIExportPreConfigDevicesGlobalRequest
+
+	Deprecated
 	*/
 	ExportPreConfigDevicesGlobal(ctx context.Context, omadacId string) DeviceAPIExportPreConfigDevicesGlobalRequest
 
 	// ExportPreConfigDevicesGlobalExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportPreConfigDevicesGlobalExecute(r DeviceAPIExportPreConfigDevicesGlobalRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportPreConfigDevicesGlobalNew Export preconfigured devices in global view
+
+	Export preconfigured devices in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return DeviceAPIExportPreConfigDevicesGlobalNewRequest
+	*/
+	ExportPreConfigDevicesGlobalNew(ctx context.Context, omadacId string) DeviceAPIExportPreConfigDevicesGlobalNewRequest
+
+	// ExportPreConfigDevicesGlobalNewExecute executes the request
+	//  @return OperationResponse
+	ExportPreConfigDevicesGlobalNewExecute(r DeviceAPIExportPreConfigDevicesGlobalNewRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportPreConfigDevicesNew Export preconfigured devices of site
+
+	Export preconfigured devices of site. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIExportPreConfigDevicesNewRequest
+	*/
+	ExportPreConfigDevicesNew(ctx context.Context, omadacId string, siteId string) DeviceAPIExportPreConfigDevicesNewRequest
+
+	// ExportPreConfigDevicesNewExecute executes the request
+	//  @return OperationResponse
+	ExportPreConfigDevicesNewExecute(r DeviceAPIExportPreConfigDevicesNewRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportSiteDeviceList Export device list of site
 
-	Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
+	Export device list of site. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -451,7 +551,7 @@ type DeviceAPI interface {
 	/*
 	ForceProvisionDevice Force provision device
 
-	Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+	Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -468,7 +568,7 @@ type DeviceAPI interface {
 	/*
 	ForgetDevice Forget device
 
-	Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
+	Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during updating.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -483,60 +583,81 @@ type DeviceAPI interface {
 	ForgetDeviceExecute(r DeviceAPIForgetDeviceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ForgetDeviceForMsp Forget one device in MSP view.
-
-	Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@return DeviceAPIForgetDeviceForMspRequest
-	*/
-	ForgetDeviceForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) DeviceAPIForgetDeviceForMspRequest
-
-	// ForgetDeviceForMspExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ForgetDeviceForMspExecute(r DeviceAPIForgetDeviceForMspRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	GetAddDevicesStatus Batch get added device status
 
-	Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+	Deprecated add-segment path; use the tasks path.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param operateId Add device operation ID
 	@return DeviceAPIGetAddDevicesStatusRequest
+
+	Deprecated
 	*/
 	GetAddDevicesStatus(ctx context.Context, omadacId string, siteId string, operateId string) DeviceAPIGetAddDevicesStatusRequest
 
 	// GetAddDevicesStatusExecute executes the request
 	//  @return OperationResponseDeviceAddProcessRespVO
+	// Deprecated
 	GetAddDevicesStatusExecute(r DeviceAPIGetAddDevicesStatusRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error)
 
 	/*
 	GetAddDevicesStatusMultiSite Batch get added device status with multi site
 
-	Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+	Deprecated add-segment path; use the tasks path.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param operateId Add device operation ID
 	@return DeviceAPIGetAddDevicesStatusMultiSiteRequest
+
+	Deprecated
 	*/
 	GetAddDevicesStatusMultiSite(ctx context.Context, omadacId string, operateId string) DeviceAPIGetAddDevicesStatusMultiSiteRequest
 
 	// GetAddDevicesStatusMultiSiteExecute executes the request
 	//  @return OperationResponseDeviceAddProcessRespVO
+	// Deprecated
 	GetAddDevicesStatusMultiSiteExecute(r DeviceAPIGetAddDevicesStatusMultiSiteRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error)
 
 	/*
-	GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adopted device in global view.
+	GetAddDevicesStatusMultiSiteNew Batch get added device status with multi site
 
-	Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param operateId Add device operation ID
+	@return DeviceAPIGetAddDevicesStatusMultiSiteNewRequest
+	*/
+	GetAddDevicesStatusMultiSiteNew(ctx context.Context, omadacId string, operateId string) DeviceAPIGetAddDevicesStatusMultiSiteNewRequest
+
+	// GetAddDevicesStatusMultiSiteNewExecute executes the request
+	//  @return OperationResponseDeviceAddProcessRespVO
+	GetAddDevicesStatusMultiSiteNewExecute(r DeviceAPIGetAddDevicesStatusMultiSiteNewRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error)
+
+	/*
+	GetAddDevicesStatusNew Batch get added device status
+
+	Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param operateId Add device operation ID
+	@return DeviceAPIGetAddDevicesStatusNewRequest
+	*/
+	GetAddDevicesStatusNew(ctx context.Context, omadacId string, siteId string, operateId string) DeviceAPIGetAddDevicesStatusNewRequest
+
+	// GetAddDevicesStatusNewExecute executes the request
+	//  @return OperationResponseDeviceAddProcessRespVO
+	GetAddDevicesStatusNewExecute(r DeviceAPIGetAddDevicesStatusNewRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error)
+
+	/*
+	GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adoptable devices in global view
+
+	Batch get information about adoptable devices in the global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -545,28 +666,13 @@ type DeviceAPI interface {
 	GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, omadacId string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest
 
 	// GetAdoptAbleDevicesForGlobalBatchAdoptExecute executes the request
-	//  @return OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
-	GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error)
-
-	/*
-	GetAdoptAbleDevicesForMspBatchAdopt Batch get info of adopted device in MSP view.
-
-	Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest
-	*/
-	GetAdoptAbleDevicesForMspBatchAdopt(ctx context.Context, mspId string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest
-
-	// GetAdoptAbleDevicesForMspBatchAdoptExecute executes the request
-	//  @return OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
-	GetAdoptAbleDevicesForMspBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO
+	GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) (*OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error)
 
 	/*
 	GetAdoptTip Get adopt tip
 
-	Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -579,9 +685,24 @@ type DeviceAPI interface {
 	GetAdoptTipExecute(r DeviceAPIGetAdoptTipRequest) (*OperationResponseAdoptTipOpenApiVO, *http.Response, error)
 
 	/*
-	GetAllDeviceBySite Get device list info.
+	GetAdoptedDeviceNumForFilter Query the statistics of the filter list for global devices
 
-	Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+	Query the statistics of the filter list for global devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return DeviceAPIGetAdoptedDeviceNumForFilterRequest
+	*/
+	GetAdoptedDeviceNumForFilter(ctx context.Context, omadacId string) DeviceAPIGetAdoptedDeviceNumForFilterRequest
+
+	// GetAdoptedDeviceNumForFilterExecute executes the request
+	//  @return OperationResponseListDeviceColumnsFilterStatVO
+	GetAdoptedDeviceNumForFilterExecute(r DeviceAPIGetAdoptedDeviceNumForFilterRequest) (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error)
+
+	/*
+	GetAllDeviceBySite Get device list info
+
+	Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -595,9 +716,9 @@ type DeviceAPI interface {
 	GetAllDeviceBySiteExecute(r DeviceAPIGetAllDeviceBySiteRequest) (*OperationResponseListDeviceInfo, *http.Response, error)
 
 	/*
-	GetAutoSelectDevices Get auto select devices in quick-config page.
+	GetAutoSelectDevices Query auto select devices in quick-config page
 
-	Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+	Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -611,14 +732,46 @@ type DeviceAPI interface {
 	GetAutoSelectDevicesExecute(r DeviceAPIGetAutoSelectDevicesRequest) (*OperationResponseQueryDeviceListOpenApiVO, *http.Response, error)
 
 	/*
-	GetCheckFirmwareTaskResult Get the result of the given check latest firmware task
+	GetBatchDeviceAdoptIds Get batch adopt IDs
 
-	Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Get the IDs and start times of batch adopt operations.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param taskId Task ID. The ID is the return value of 'Start check latest firmware for all devices' interface
+	@return DeviceAPIGetBatchDeviceAdoptIdsRequest
+	*/
+	GetBatchDeviceAdoptIds(ctx context.Context, omadacId string, siteId string) DeviceAPIGetBatchDeviceAdoptIdsRequest
+
+	// GetBatchDeviceAdoptIdsExecute executes the request
+	//  @return OperationResponseBatchAdoptIdResult
+	GetBatchDeviceAdoptIdsExecute(r DeviceAPIGetBatchDeviceAdoptIdsRequest) (*OperationResponseBatchAdoptIdResult, *http.Response, error)
+
+	/*
+	GetBatchDeviceAdoptResult Get batch adopt result
+
+	Get the result of batch adopt operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIGetBatchDeviceAdoptResultRequest
+	*/
+	GetBatchDeviceAdoptResult(ctx context.Context, omadacId string, siteId string) DeviceAPIGetBatchDeviceAdoptResultRequest
+
+	// GetBatchDeviceAdoptResultExecute executes the request
+	//  @return OperationResponseBatchAdoptGridVOBatchAdoptResult
+	GetBatchDeviceAdoptResultExecute(r DeviceAPIGetBatchDeviceAdoptResultRequest) (*OperationResponseBatchAdoptGridVOBatchAdoptResult, *http.Response, error)
+
+	/*
+	GetCheckFirmwareTaskResult Get the result of the given check latest firmware task
+
+	Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param taskId Task ID
 	@return DeviceAPIGetCheckFirmwareTaskResultRequest
 	*/
 	GetCheckFirmwareTaskResult(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetCheckFirmwareTaskResultRequest
@@ -630,7 +783,7 @@ type DeviceAPI interface {
 	/*
 	GetDeviceAdoptResult Get device adopt result
 
-	Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
+	Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -645,9 +798,9 @@ type DeviceAPI interface {
 	GetDeviceAdoptResultExecute(r DeviceAPIGetDeviceAdoptResultRequest) (*OperationResponseAdoptResult, *http.Response, error)
 
 	/*
-	GetDeviceIncidentCounts Get site device incident counts
+	GetDeviceIncidentCounts Query site device incident counts
 
-	Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
+	Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -663,7 +816,7 @@ type DeviceAPI interface {
 	/*
 	GetDeviceList Get site device list
 
-	Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -677,9 +830,9 @@ type DeviceAPI interface {
 	GetDeviceListExecute(r DeviceAPIGetDeviceListRequest) (*OperationResponseGridVODeviceInfo, *http.Response, error)
 
 	/*
-	GetDeviceRememberMe Get device remember Config
+	GetDeviceRememberMe Get device remember config
 
-	Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -694,9 +847,9 @@ type DeviceAPI interface {
 	GetDeviceRememberMeExecute(r DeviceAPIGetDeviceRememberMeRequest) (*OperationResponseDeviceRememberConfig, *http.Response, error)
 
 	/*
-	GetDeviceWhiteList Get the whitelist list of devices.
+	GetDeviceWhiteList Get the whitelist list of devices
 
-	Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get the whitelist list of devices<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -710,9 +863,42 @@ type DeviceAPI interface {
 	GetDeviceWhiteListExecute(r DeviceAPIGetDeviceWhiteListRequest) (*OperationResponseListWhiteDeviceInfoOpenApiVO, *http.Response, error)
 
 	/*
+	GetDownloadDeviceInfoStatus Get batch download device information status
+
+	Get batch download device information status.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param downloadId Download ID
+	@return DeviceAPIGetDownloadDeviceInfoStatusRequest
+	*/
+	GetDownloadDeviceInfoStatus(ctx context.Context, omadacId string, siteId string, downloadId string) DeviceAPIGetDownloadDeviceInfoStatusRequest
+
+	// GetDownloadDeviceInfoStatusExecute executes the request
+	//  @return OperationResponseWithoutResult
+	GetDownloadDeviceInfoStatusExecute(r DeviceAPIGetDownloadDeviceInfoStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetExport Export the device file that failed to add in global view
+
+	Export the device file that failed to add in global view. Format should be a number as follows. 0 means CSV , 1 means XLSX. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param operateId Add device operation ID
+	@return DeviceAPIGetExportRequest
+	*/
+	GetExport(ctx context.Context, omadacId string, operateId string) DeviceAPIGetExportRequest
+
+	// GetExportExecute executes the request
+	//  @return OperationResponse
+	GetExportExecute(r DeviceAPIGetExportRequest) (*OperationResponse, *http.Response, error)
+
+	/*
 	GetFirmwareInfo Get the latest firmware info of the device
 
-	Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -729,7 +915,7 @@ type DeviceAPI interface {
 	/*
 	GetForgetProcess Get batch forget process
 
-	Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+	Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -744,9 +930,24 @@ type DeviceAPI interface {
 	GetForgetProcessExecute(r DeviceAPIGetForgetProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGlobalDeviceIncidentCounts Get global device incident counts
+	GetGlobalDeviceAdoptionStat Query global device adoption statistics
 
-	Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
+	Get the pending and adoption-failed device counts in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return DeviceAPIGetGlobalDeviceAdoptionStatRequest
+	*/
+	GetGlobalDeviceAdoptionStat(ctx context.Context, omadacId string) DeviceAPIGetGlobalDeviceAdoptionStatRequest
+
+	// GetGlobalDeviceAdoptionStatExecute executes the request
+	//  @return OperationResponseGlobalDeviceAdoptionStatOpenApiVO
+	GetGlobalDeviceAdoptionStatExecute(r DeviceAPIGetGlobalDeviceAdoptionStatRequest) (*OperationResponseGlobalDeviceAdoptionStatOpenApiVO, *http.Response, error)
+
+	/*
+	GetGlobalDeviceIncidentCounts Query global device incident counts
+
+	Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -761,7 +962,7 @@ type DeviceAPI interface {
 	/*
 	GetGlobalKnownDeviceList Get global known device list
 
-	Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -776,7 +977,7 @@ type DeviceAPI interface {
 	/*
 	GetGlobalUnknownDeviceList Get global unknown device list
 
-	Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -789,9 +990,9 @@ type DeviceAPI interface {
 	GetGlobalUnknownDeviceListExecute(r DeviceAPIGetGlobalUnknownDeviceListRequest) (*OperationResponseGridVOGlobalUnknownDeviceOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridAdoptedBridgeDevicesBySite Get Bridge group grouped devices
+	GetGridAdoptedBridgeDevicesBySite Get bridge group grouped devices
 
-	Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -801,13 +1002,13 @@ type DeviceAPI interface {
 	GetGridAdoptedBridgeDevicesBySite(ctx context.Context, omadacId string, siteId string) DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest
 
 	// GetGridAdoptedBridgeDevicesBySiteExecute executes the request
-	//  @return OperationResponseAdoptedDeviceGridVODeviceInfo
-	GetGridAdoptedBridgeDevicesBySiteExecute(r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) (*OperationResponseAdoptedDeviceGridVODeviceInfo, *http.Response, error)
+	//  @return OperationResponseAdoptedBridgeDeviceGridDeviceInfo
+	GetGridAdoptedBridgeDevicesBySiteExecute(r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) (*OperationResponseAdoptedBridgeDeviceGridDeviceInfo, *http.Response, error)
 
 	/*
-	GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices.
+	GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices
 
-	Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+	Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -820,9 +1021,9 @@ type DeviceAPI interface {
 	GetGridAdoptedDevicesStatByGlobalExecute(r DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest) (*OperationResponseGlobalDeviceStatOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridPendingBridgeDevicesBySite Get Bridge group ungrouped devices
+	GetGridPendingBridgeDevicesBySite Get bridge group ungrouped devices
 
-	Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -838,7 +1039,7 @@ type DeviceAPI interface {
 	/*
 	GetGridPendingDevicesBySite Get adoptable device list of target site
 
-	Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -852,6 +1053,38 @@ type DeviceAPI interface {
 	GetGridPendingDevicesBySiteExecute(r DeviceAPIGetGridPendingDevicesBySiteRequest) (*OperationResponseGridVODeviceInfo, *http.Response, error)
 
 	/*
+	GetGridPendingDevicesBySiteWithVms Get adoptable device list of target site with VMS information
+
+	Get adoptable device list of target site with VMS information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest
+	*/
+	GetGridPendingDevicesBySiteWithVms(ctx context.Context, omadacId string, siteId string) DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest
+
+	// GetGridPendingDevicesBySiteWithVmsExecute executes the request
+	//  @return OperationResponseDeviceOpenApiGridVODeviceInfo
+	GetGridPendingDevicesBySiteWithVmsExecute(r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) (*OperationResponseDeviceOpenApiGridVODeviceInfo, *http.Response, error)
+
+	/*
+	GetGridRebootScheduleDevicesBySite Get adopted devices list for rebootSchedule
+
+	Get adopted devices list for rebootSchedule.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIGetGridRebootScheduleDevicesBySiteRequest
+	*/
+	GetGridRebootScheduleDevicesBySite(ctx context.Context, omadacId string, siteId string) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest
+
+	// GetGridRebootScheduleDevicesBySiteExecute executes the request
+	//  @return OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo
+	GetGridRebootScheduleDevicesBySiteExecute(r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) (*OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo, *http.Response, error)
+
+	/*
 	GetManuallyUpgradeRes Get the result of the given manually upgrade task
 
 	Get the result of the manually upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access
@@ -859,7 +1092,7 @@ type DeviceAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param taskId Task ID. The ID is the return value of 'Start manually upgrade' interface.
+	@param taskId Task ID
 	@return DeviceAPIGetManuallyUpgradeResRequest
 	*/
 	GetManuallyUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetManuallyUpgradeResRequest
@@ -871,7 +1104,7 @@ type DeviceAPI interface {
 	/*
 	GetMoveSiteProcess Get batch move site process
 
-	Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+	Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -886,24 +1119,9 @@ type DeviceAPI interface {
 	GetMoveSiteProcessExecute(r DeviceAPIGetMoveSiteProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetMspAdoptTip MSP get adopt tip
-
-	MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return DeviceAPIGetMspAdoptTipRequest
-	*/
-	GetMspAdoptTip(ctx context.Context, mspId string) DeviceAPIGetMspAdoptTipRequest
-
-	// GetMspAdoptTipExecute executes the request
-	//  @return OperationResponseAdoptTipOpenApiVO
-	GetMspAdoptTipExecute(r DeviceAPIGetMspAdoptTipRequest) (*OperationResponseAdoptTipOpenApiVO, *http.Response, error)
-
-	/*
 	GetOnlineTimeline Get device online timeline
 
-	Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -920,7 +1138,7 @@ type DeviceAPI interface {
 	/*
 	GetOnlineUpgradeRes Get online upgrade result
 
-	Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -935,14 +1153,48 @@ type DeviceAPI interface {
 	GetOnlineUpgradeResExecute(r DeviceAPIGetOnlineUpgradeResRequest) (*OperationResponseOnlineUpgradeRes, *http.Response, error)
 
 	/*
-	GetRollingUpgradeRes Get the result of the given rolling upgrade task
+	GetPendingDeviceForReplace Get adoptable device list for replace
 
-	Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Get adoptable device list for replace<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param taskId Task ID. The ID is the return value of 'Start batch rolling upgrade' interface.
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return DeviceAPIGetPendingDeviceForReplaceRequest
+	*/
+	GetPendingDeviceForReplace(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIGetPendingDeviceForReplaceRequest
+
+	// GetPendingDeviceForReplaceExecute executes the request
+	//  @return OperationResponseGridVODeviceInfo
+	GetPendingDeviceForReplaceExecute(r DeviceAPIGetPendingDeviceForReplaceRequest) (*OperationResponseGridVODeviceInfo, *http.Response, error)
+
+	/*
+	GetReplaceRecord Get replace record
+
+	Get replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return DeviceAPIGetReplaceRecordRequest
+	*/
+	GetReplaceRecord(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIGetReplaceRecordRequest
+
+	// GetReplaceRecordExecute executes the request
+	//  @return OperationResponseDeviceReplaceSettingVO
+	GetReplaceRecordExecute(r DeviceAPIGetReplaceRecordRequest) (*OperationResponseDeviceReplaceSettingVO, *http.Response, error)
+
+	/*
+	GetRollingUpgradeRes Get the result of the given rolling upgrade task
+
+	Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param taskId Task ID
 	@return DeviceAPIGetRollingUpgradeResRequest
 	*/
 	GetRollingUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetRollingUpgradeResRequest
@@ -954,7 +1206,7 @@ type DeviceAPI interface {
 	/*
 	GetSingleForgetProcess Get forget process of device
 
-	Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+	Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -972,7 +1224,7 @@ type DeviceAPI interface {
 	/*
 	GetSingleMoveSiteProcess Get move site process of device
 
-	Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+	Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -988,9 +1240,25 @@ type DeviceAPI interface {
 	GetSingleMoveSiteProcessExecute(r DeviceAPIGetSingleMoveSiteProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	GetSiteDeviceStatForFilter Query the statistics of the filter list for site devices
+
+	Query the statistics of the filter list for site devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIGetSiteDeviceStatForFilterRequest
+	*/
+	GetSiteDeviceStatForFilter(ctx context.Context, omadacId string, siteId string) DeviceAPIGetSiteDeviceStatForFilterRequest
+
+	// GetSiteDeviceStatForFilterExecute executes the request
+	//  @return OperationResponseListDeviceColumnsFilterStatVO
+	GetSiteDeviceStatForFilterExecute(r DeviceAPIGetSiteDeviceStatForFilterRequest) (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error)
+
+	/*
 	GetTags Get tag list
 
-	Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
+	Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Map Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1000,13 +1268,13 @@ type DeviceAPI interface {
 	GetTags(ctx context.Context, omadacId string, siteId string) DeviceAPIGetTagsRequest
 
 	// GetTagsExecute executes the request
-	//  @return []TagRespOpenApiVO
-	GetTagsExecute(r DeviceAPIGetTagsRequest) ([]TagRespOpenApiVO, *http.Response, error)
+	//  @return OperationResponseListTagRespOpenApiVO
+	GetTagsExecute(r DeviceAPIGetTagsRequest) (*OperationResponseListTagRespOpenApiVO, *http.Response, error)
 
 	/*
-	GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site.
+	GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site
 
-	Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+	Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only<br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1022,7 +1290,7 @@ type DeviceAPI interface {
 	/*
 	LocateDevice Locate device
 
-	Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+	Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1039,7 +1307,7 @@ type DeviceAPI interface {
 	/*
 	LocatePorts Locate multiple ports of multiple switches
 
-	Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+	Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1055,23 +1323,42 @@ type DeviceAPI interface {
 	/*
 	ManuallyUpgrade Start manually upgrade
 
-	Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
+	Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIManuallyUpgradeRequest
+
+	Deprecated
 	*/
 	ManuallyUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIManuallyUpgradeRequest
 
 	// ManuallyUpgradeExecute executes the request
 	//  @return OperationResponseUpgradeTask
+	// Deprecated
 	ManuallyUpgradeExecute(r DeviceAPIManuallyUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error)
 
 	/*
-	ModifyDeviceRememberMe Modify device remember Config
+	ManuallyUpgradeNew Start manually upgrade
 
-	Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Manually upgrade the devices of the same model in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIManuallyUpgradeNewRequest
+	*/
+	ManuallyUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIManuallyUpgradeNewRequest
+
+	// ManuallyUpgradeNewExecute executes the request
+	//  @return OperationResponseUpgradeTask
+	ManuallyUpgradeNewExecute(r DeviceAPIManuallyUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error)
+
+	/*
+	ModifyDeviceRememberMe Modify device remember config
+
+	Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1088,7 +1375,7 @@ type DeviceAPI interface {
 	/*
 	ModifyReplaceRecord Modify replace record
 
-	Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1105,7 +1392,7 @@ type DeviceAPI interface {
 	/*
 	ModifyTag Modify an existing tag
 
-	Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1121,7 +1408,7 @@ type DeviceAPI interface {
 	/*
 	MoveSite Move site
 
-	Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Move the device to another site. If you want to move a networked bridge AP, use the \"batch move AP site\" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The devices have been migrated to the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1136,9 +1423,9 @@ type DeviceAPI interface {
 	MoveSiteExecute(r DeviceAPIMoveSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	MoveSiteForAps Move aps to another site
+	MoveSiteForAps Move APs to another site
 
-	Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Move APs to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The devices have been migrated to the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1154,55 +1441,112 @@ type DeviceAPI interface {
 	/*
 	OnlineCheckUpgrade Start check latest firmware for all devices
 
-	Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIOnlineCheckUpgradeRequest
+
+	Deprecated
 	*/
 	OnlineCheckUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineCheckUpgradeRequest
 
 	// OnlineCheckUpgradeExecute executes the request
 	//  @return OperationResponseUpgradeTask
+	// Deprecated
 	OnlineCheckUpgradeExecute(r DeviceAPIOnlineCheckUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error)
+
+	/*
+	OnlineCheckUpgradeNew Start check latest firmware for all devices
+
+	Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIOnlineCheckUpgradeNewRequest
+	*/
+	OnlineCheckUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineCheckUpgradeNewRequest
+
+	// OnlineCheckUpgradeNewExecute executes the request
+	//  @return OperationResponseUpgradeTask
+	OnlineCheckUpgradeNewExecute(r DeviceAPIOnlineCheckUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error)
 
 	/*
 	OnlineRollingUpgrade Start batch rolling upgrade
 
-	Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
+	Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIOnlineRollingUpgradeRequest
+
+	Deprecated
 	*/
 	OnlineRollingUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeRequest
 
 	// OnlineRollingUpgradeExecute executes the request
 	//  @return OperationResponseUpgradeTask
+	// Deprecated
 	OnlineRollingUpgradeExecute(r DeviceAPIOnlineRollingUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error)
 
 	/*
 	OnlineRollingUpgradeByQuery Start batch rolling upgrade By Query
 
-	Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
+	Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIOnlineRollingUpgradeByQueryRequest
+
+	Deprecated
 	*/
 	OnlineRollingUpgradeByQuery(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeByQueryRequest
 
 	// OnlineRollingUpgradeByQueryExecute executes the request
 	//  @return OperationResponseUpgradeTask
+	// Deprecated
 	OnlineRollingUpgradeByQueryExecute(r DeviceAPIOnlineRollingUpgradeByQueryRequest) (*OperationResponseUpgradeTask, *http.Response, error)
+
+	/*
+	OnlineRollingUpgradeByQueryNew Start batch rolling upgrade by query
+
+	Perform batch online upgrades filtered by query.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIOnlineRollingUpgradeByQueryNewRequest
+	*/
+	OnlineRollingUpgradeByQueryNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeByQueryNewRequest
+
+	// OnlineRollingUpgradeByQueryNewExecute executes the request
+	//  @return OperationResponseUpgradeTask
+	OnlineRollingUpgradeByQueryNewExecute(r DeviceAPIOnlineRollingUpgradeByQueryNewRequest) (*OperationResponseUpgradeTask, *http.Response, error)
+
+	/*
+	OnlineRollingUpgradeNew Start batch rolling upgrade
+
+	Batch online upgrade the devices in a certain order in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIOnlineRollingUpgradeNewRequest
+	*/
+	OnlineRollingUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeNewRequest
+
+	// OnlineRollingUpgradeNewExecute executes the request
+	//  @return OperationResponseUpgradeTask
+	OnlineRollingUpgradeNewExecute(r DeviceAPIOnlineRollingUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error)
 
 	/*
 	OnlineUpgrade Start online upgrade
 
-	Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
+	Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39026  -  The update file is the same with the current version.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1219,7 +1563,7 @@ type DeviceAPI interface {
 	/*
 	RebootDevice Reboot device
 
-	Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
+	Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during updating.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1236,42 +1580,27 @@ type DeviceAPI interface {
 	/*
 	RetryAddDevice Retry add device
 
-	Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+	Deprecated add/retry path; use the device retry endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return DeviceAPIRetryAddDeviceRequest
+
+	Deprecated
 	*/
 	RetryAddDevice(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIRetryAddDeviceRequest
 
 	// RetryAddDeviceExecute executes the request
 	//  @return OperationResponseRetryAddDeviceRespOpenApiVO
+	// Deprecated
 	RetryAddDeviceExecute(r DeviceAPIRetryAddDeviceRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error)
 
 	/*
-	RetryAddDeviceByMsp retry add device in msp view
+	SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions
 
-	retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Omada ID
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@return DeviceAPIRetryAddDeviceByMspRequest
-	*/
-	RetryAddDeviceByMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) DeviceAPIRetryAddDeviceByMspRequest
-
-	// RetryAddDeviceByMspExecute executes the request
-	//  @return OperationResponseRetryAddDeviceRespOpenApiVO
-	RetryAddDeviceByMspExecute(r DeviceAPIRetryAddDeviceByMspRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error)
-
-	/*
-	SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions.
-
-	Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1284,480 +1613,78 @@ type DeviceAPI interface {
 	SearchGlobalDeviceExecute(r DeviceAPISearchGlobalDeviceRequest) (*OperationResponseGlobalSearchResultOpenApiVO, *http.Response, error)
 
 	/*
-	UnbindActiveDeviceBySn Change the license from the old device to the new device
-
-	Change the license from the old device to the new device (using the same license).<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIUnbindActiveDeviceBySnRequest
-	*/
-	UnbindActiveDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindActiveDeviceBySnRequest
-
-	// UnbindActiveDeviceBySnExecute executes the request
-	//  @return OperationResponseWithoutResult
-	UnbindActiveDeviceBySnExecute(r DeviceAPIUnbindActiveDeviceBySnRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	UnbindDevice Batch unbind devices
-
-	Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIUnbindDeviceRequest
-	*/
-	UnbindDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindDeviceRequest
-
-	// UnbindDeviceExecute executes the request
-	//  @return []UnbindDeviceRespVO
-	UnbindDeviceExecute(r DeviceAPIUnbindDeviceRequest) ([]UnbindDeviceRespVO, *http.Response, error)
-
-	/*
-	UnbindDeviceBySn Batch unbind devices by SN
-
-	Batch unbind devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DeviceAPIUnbindDeviceBySnRequest
-	*/
-	UnbindDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindDeviceBySnRequest
-
-	// UnbindDeviceBySnExecute executes the request
-	//  @return []UnbindDeviceSnRespVO
-	UnbindDeviceBySnExecute(r DeviceAPIUnbindDeviceBySnRequest) ([]UnbindDeviceSnRespVO, *http.Response, error)
-
-	/*
 	UpdateDeviceTag Set device tag for given devices
 
-	Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIUpdateDeviceTagRequest
+
+	Deprecated
 	*/
 	UpdateDeviceTag(ctx context.Context, omadacId string, siteId string) DeviceAPIUpdateDeviceTagRequest
 
 	// UpdateDeviceTagExecute executes the request
 	//  @return BatchTagRespOpenApiVO
+	// Deprecated
 	UpdateDeviceTagExecute(r DeviceAPIUpdateDeviceTagRequest) (*BatchTagRespOpenApiVO, *http.Response, error)
+
+	/*
+	UpdateDeviceTagNew Set device tag for given devices
+
+	Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIUpdateDeviceTagNewRequest
+	*/
+	UpdateDeviceTagNew(ctx context.Context, omadacId string, siteId string) DeviceAPIUpdateDeviceTagNewRequest
+
+	// UpdateDeviceTagNewExecute executes the request
+	//  @return OperationResponseBatchTagRespOpenApiVO
+	UpdateDeviceTagNewExecute(r DeviceAPIUpdateDeviceTagNewRequest) (*OperationResponseBatchTagRespOpenApiVO, *http.Response, error)
 
 	/*
 	UploadUpgradeFile Upload device firmware
 
-	Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
+	Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for updating.<br/>-39022  -  This file size is too large.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DeviceAPIUploadUpgradeFileRequest
+
+	Deprecated
 	*/
 	UploadUpgradeFile(ctx context.Context, omadacId string, siteId string) DeviceAPIUploadUpgradeFileRequest
 
 	// UploadUpgradeFileExecute executes the request
 	//  @return OperationResponseFile
+	// Deprecated
 	UploadUpgradeFileExecute(r DeviceAPIUploadUpgradeFileRequest) (*OperationResponseFile, *http.Response, error)
+
+	/*
+	UploadUpgradeFileNew Upload device firmware
+
+	Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for updating.<br/>-39022  -  This file size is too large.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DeviceAPIUploadUpgradeFileNewRequest
+	*/
+	UploadUpgradeFileNew(ctx context.Context, omadacId string, siteId string) DeviceAPIUploadUpgradeFileNewRequest
+
+	// UploadUpgradeFileNewExecute executes the request
+	//  @return OperationResponseFile
+	UploadUpgradeFileNewExecute(r DeviceAPIUploadUpgradeFileNewRequest) (*OperationResponseFile, *http.Response, error)
 }
 
 // DeviceAPIService DeviceAPI service
 type DeviceAPIService service
-
-type DeviceAPIActiveDeviceRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	siteId string
-	activeDeviceOpenApiVO *ActiveDeviceOpenApiVO
-}
-
-func (r DeviceAPIActiveDeviceRequest) ActiveDeviceOpenApiVO(activeDeviceOpenApiVO ActiveDeviceOpenApiVO) DeviceAPIActiveDeviceRequest {
-	r.activeDeviceOpenApiVO = &activeDeviceOpenApiVO
-	return r
-}
-
-func (r DeviceAPIActiveDeviceRequest) Execute() ([]ActiveDeviceRespVO, *http.Response, error) {
-	return r.ApiService.ActiveDeviceExecute(r)
-}
-
-/*
-ActiveDevice Batch active devices
-
-Batch active devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DeviceAPIActiveDeviceRequest
-*/
-func (a *DeviceAPIService) ActiveDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIActiveDeviceRequest {
-	return DeviceAPIActiveDeviceRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return []ActiveDeviceRespVO
-func (a *DeviceAPIService) ActiveDeviceExecute(r DeviceAPIActiveDeviceRequest) ([]ActiveDeviceRespVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  []ActiveDeviceRespVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ActiveDevice")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/active"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.activeDeviceOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("activeDeviceOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.activeDeviceOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type DeviceAPIActiveDeviceBySnRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	siteId string
-	activeDeviceSnOpenApiVO *ActiveDeviceSnOpenApiVO
-}
-
-func (r DeviceAPIActiveDeviceBySnRequest) ActiveDeviceSnOpenApiVO(activeDeviceSnOpenApiVO ActiveDeviceSnOpenApiVO) DeviceAPIActiveDeviceBySnRequest {
-	r.activeDeviceSnOpenApiVO = &activeDeviceSnOpenApiVO
-	return r
-}
-
-func (r DeviceAPIActiveDeviceBySnRequest) Execute() ([]ActiveDeviceSnRespVO, *http.Response, error) {
-	return r.ApiService.ActiveDeviceBySnExecute(r)
-}
-
-/*
-ActiveDeviceBySn Batch active devices by SN
-
-Batch active devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DeviceAPIActiveDeviceBySnRequest
-*/
-func (a *DeviceAPIService) ActiveDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIActiveDeviceBySnRequest {
-	return DeviceAPIActiveDeviceBySnRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return []ActiveDeviceSnRespVO
-func (a *DeviceAPIService) ActiveDeviceBySnExecute(r DeviceAPIActiveDeviceBySnRequest) ([]ActiveDeviceSnRespVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  []ActiveDeviceSnRespVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ActiveDeviceBySn")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-active"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.activeDeviceSnOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("activeDeviceSnOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.activeDeviceSnOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type DeviceAPIActiveDeviceWithMultiSiteRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	activeDeviceMultiSiteOpenApiVO *ActiveDeviceMultiSiteOpenApiVO
-}
-
-func (r DeviceAPIActiveDeviceWithMultiSiteRequest) ActiveDeviceMultiSiteOpenApiVO(activeDeviceMultiSiteOpenApiVO ActiveDeviceMultiSiteOpenApiVO) DeviceAPIActiveDeviceWithMultiSiteRequest {
-	r.activeDeviceMultiSiteOpenApiVO = &activeDeviceMultiSiteOpenApiVO
-	return r
-}
-
-func (r DeviceAPIActiveDeviceWithMultiSiteRequest) Execute() ([]ActiveDeviceRespVO, *http.Response, error) {
-	return r.ApiService.ActiveDeviceWithMultiSiteExecute(r)
-}
-
-/*
-ActiveDeviceWithMultiSite Batch active devices with multi site
-
-Batch active devices with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @return DeviceAPIActiveDeviceWithMultiSiteRequest
-*/
-func (a *DeviceAPIService) ActiveDeviceWithMultiSite(ctx context.Context, omadacId string) DeviceAPIActiveDeviceWithMultiSiteRequest {
-	return DeviceAPIActiveDeviceWithMultiSiteRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-	}
-}
-
-// Execute executes the request
-//  @return []ActiveDeviceRespVO
-func (a *DeviceAPIService) ActiveDeviceWithMultiSiteExecute(r DeviceAPIActiveDeviceWithMultiSiteRequest) ([]ActiveDeviceRespVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  []ActiveDeviceRespVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ActiveDeviceWithMultiSite")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/multi-devices/active"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.activeDeviceMultiSiteOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("activeDeviceMultiSiteOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.activeDeviceMultiSiteOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
 
 type DeviceAPIAddDevicesRequest struct {
 	ctx context.Context
@@ -1779,7 +1706,7 @@ func (r DeviceAPIAddDevicesRequest) Execute() (*OperationResponseDeviceAddRespOp
 /*
 AddDevices Batch add devices
 
-Batch add devices.This interface has been deprecated. Please use the following interface instead: Batch add devices by SN<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+Batch add devices.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1914,12 +1841,14 @@ func (r DeviceAPIAddDevicesByDeviceKeyRequest) Execute() (*OperationResponseDevi
 /*
 AddDevicesByDeviceKey Batch add devices by DEVICE KEY.
 
-Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+Batch add devices by DEVICE KEY.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIAddDevicesByDeviceKeyRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) AddDevicesByDeviceKey(ctx context.Context, omadacId string, siteId string) DeviceAPIAddDevicesByDeviceKeyRequest {
 	return DeviceAPIAddDevicesByDeviceKeyRequest{
@@ -1932,6 +1861,7 @@ func (a *DeviceAPIService) AddDevicesByDeviceKey(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseDeviceAddRespOpenApiVO
+// Deprecated
 func (a *DeviceAPIService) AddDevicesByDeviceKeyExecute(r DeviceAPIAddDevicesByDeviceKeyRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1946,6 +1876,138 @@ func (a *DeviceAPIService) AddDevicesByDeviceKeyExecute(r DeviceAPIAddDevicesByD
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/devicekey-add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deviceListAddByDevicekeyOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deviceListAddByDevicekeyOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deviceListAddByDevicekeyOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIAddDevicesByDeviceKeyNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	deviceListAddByDevicekeyOpenApiVO *DeviceListAddByDevicekeyOpenApiVO
+}
+
+func (r DeviceAPIAddDevicesByDeviceKeyNewRequest) DeviceListAddByDevicekeyOpenApiVO(deviceListAddByDevicekeyOpenApiVO DeviceListAddByDevicekeyOpenApiVO) DeviceAPIAddDevicesByDeviceKeyNewRequest {
+	r.deviceListAddByDevicekeyOpenApiVO = &deviceListAddByDevicekeyOpenApiVO
+	return r
+}
+
+func (r DeviceAPIAddDevicesByDeviceKeyNewRequest) Execute() (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error) {
+	return r.ApiService.AddDevicesByDeviceKeyNewExecute(r)
+}
+
+/*
+AddDevicesByDeviceKeyNew Batch add devices by device key
+
+Batch add devices by device key.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIAddDevicesByDeviceKeyNewRequest
+*/
+func (a *DeviceAPIService) AddDevicesByDeviceKeyNew(ctx context.Context, omadacId string, siteId string) DeviceAPIAddDevicesByDeviceKeyNewRequest {
+	return DeviceAPIAddDevicesByDeviceKeyNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceAddRespOpenApiVO
+func (a *DeviceAPIService) AddDevicesByDeviceKeyNewExecute(r DeviceAPIAddDevicesByDeviceKeyNewRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceAddRespOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.AddDevicesByDeviceKeyNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/batch-add-by-device-key"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -2046,7 +2108,7 @@ func (r DeviceAPIAddDevicesBySnRequest) Execute() (*OperationResponseDeviceAddRe
 /*
 AddDevicesBySn Batch add devices by SN
 
-Batch add devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+Batch add devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2177,7 +2239,7 @@ func (r DeviceAPIAddDevicesBySnWithMultiSiteRequest) Execute() (*OperationRespon
 /*
 AddDevicesBySnWithMultiSite Batch add devices by SN with multi site
 
-Batch add devices by SN with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device information in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
+Batch add devices by SN with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39039  -  Too many devices imported at a time.<br/>-39042  -  Invalid device serial number in the imported file.<br/>-39043  -  Importing... Please wait.<br/>-53125  -  The Add Devices function has been locked due to too many invalid attempts.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2286,142 +2348,6 @@ func (a *DeviceAPIService) AddDevicesBySnWithMultiSiteExecute(r DeviceAPIAddDevi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIAddDevicesForMspRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	mspId string
-	customerId string
-	siteId string
-	mspAddDeviceListOpenApiVO *MspAddDeviceListOpenApiVO
-}
-
-func (r DeviceAPIAddDevicesForMspRequest) MspAddDeviceListOpenApiVO(mspAddDeviceListOpenApiVO MspAddDeviceListOpenApiVO) DeviceAPIAddDevicesForMspRequest {
-	r.mspAddDeviceListOpenApiVO = &mspAddDeviceListOpenApiVO
-	return r
-}
-
-func (r DeviceAPIAddDevicesForMspRequest) Execute() (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error) {
-	return r.ApiService.AddDevicesForMspExecute(r)
-}
-
-/*
-AddDevicesForMsp Batch add devices in MSP view
-
-Batch add devices in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Omada ID
- @param siteId Site ID
- @return DeviceAPIAddDevicesForMspRequest
-*/
-func (a *DeviceAPIService) AddDevicesForMsp(ctx context.Context, mspId string, customerId string, siteId string) DeviceAPIAddDevicesForMspRequest {
-	return DeviceAPIAddDevicesForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseDeviceAddRespOpenApiVO
-func (a *DeviceAPIService) AddDevicesForMspExecute(r DeviceAPIAddDevicesForMspRequest) (*OperationResponseDeviceAddRespOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseDeviceAddRespOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.AddDevicesForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/multi-add"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.mspAddDeviceListOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("mspAddDeviceListOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.mspAddDeviceListOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DeviceAPIAddTagRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -2435,14 +2361,14 @@ func (r DeviceAPIAddTagRequest) TagOpenApiVO(tagOpenApiVO TagOpenApiVO) DeviceAP
 	return r
 }
 
-func (r DeviceAPIAddTagRequest) Execute() (*TagRespOpenApiVO, *http.Response, error) {
+func (r DeviceAPIAddTagRequest) Execute() (*OperationResponseTagRespOpenApiVO, *http.Response, error) {
 	return r.ApiService.AddTagExecute(r)
 }
 
 /*
 AddTag Create new tag
 
-Create new tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Create new tag. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2459,13 +2385,13 @@ func (a *DeviceAPIService) AddTag(ctx context.Context, omadacId string, siteId s
 }
 
 // Execute executes the request
-//  @return TagRespOpenApiVO
-func (a *DeviceAPIService) AddTagExecute(r DeviceAPIAddTagRequest) (*TagRespOpenApiVO, *http.Response, error) {
+//  @return OperationResponseTagRespOpenApiVO
+func (a *DeviceAPIService) AddTagExecute(r DeviceAPIAddTagRequest) (*OperationResponseTagRespOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *TagRespOpenApiVO
+		localVarReturnValue  *OperationResponseTagRespOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.AddTag")
@@ -2575,7 +2501,7 @@ func (r DeviceAPIAdoptDeviceRequest) Execute() (*OperationResponseWithoutResult,
 /*
 AdoptDevice Start adopt device
 
-Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
+Start adopt device.This interface does not return the actual adoptive result, you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2708,9 +2634,9 @@ func (r DeviceAPIBatchAdoptRequest) Execute() (*OperationResponseWithoutResult, 
 }
 
 /*
-BatchAdopt batch adopt device
+BatchAdopt Batch adopt device
 
-batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+batch adopt device.This interface does not return the actual adoptive result,you need to use the interface:Get device adopt result to obtain the adoptive result<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2822,6 +2748,534 @@ func (a *DeviceAPIService) BatchAdoptExecute(r DeviceAPIBatchAdoptRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIBatchDownloadDeviceInfoRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	batchDownloadDeviceInfoRequest *BatchDownloadDeviceInfoRequest
+}
+
+func (r DeviceAPIBatchDownloadDeviceInfoRequest) BatchDownloadDeviceInfoRequest(batchDownloadDeviceInfoRequest BatchDownloadDeviceInfoRequest) DeviceAPIBatchDownloadDeviceInfoRequest {
+	r.batchDownloadDeviceInfoRequest = &batchDownloadDeviceInfoRequest
+	return r
+}
+
+func (r DeviceAPIBatchDownloadDeviceInfoRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDownloadDeviceInfoExecute(r)
+}
+
+/*
+BatchDownloadDeviceInfo Batch download device information
+
+Batch download device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIBatchDownloadDeviceInfoRequest
+*/
+func (a *DeviceAPIService) BatchDownloadDeviceInfo(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchDownloadDeviceInfoRequest {
+	return DeviceAPIBatchDownloadDeviceInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DeviceAPIService) BatchDownloadDeviceInfoExecute(r DeviceAPIBatchDownloadDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.BatchDownloadDeviceInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/cmd/devices/batch-downloadDeviceInfo"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchDownloadDeviceInfoRequest == nil {
+		return localVarReturnValue, nil, reportError("batchDownloadDeviceInfoRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchDownloadDeviceInfoRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIBatchForgetDeviceRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	batchForgetDeviceRequest *BatchForgetDeviceRequest
+}
+
+func (r DeviceAPIBatchForgetDeviceRequest) BatchForgetDeviceRequest(batchForgetDeviceRequest BatchForgetDeviceRequest) DeviceAPIBatchForgetDeviceRequest {
+	r.batchForgetDeviceRequest = &batchForgetDeviceRequest
+	return r
+}
+
+func (r DeviceAPIBatchForgetDeviceRequest) Execute() (*OperationResponseForgetResultVO, *http.Response, error) {
+	return r.ApiService.BatchForgetDeviceExecute(r)
+}
+
+/*
+BatchForgetDevice Batch forget devices
+
+Batch forget devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIBatchForgetDeviceRequest
+*/
+func (a *DeviceAPIService) BatchForgetDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchForgetDeviceRequest {
+	return DeviceAPIBatchForgetDeviceRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseForgetResultVO
+func (a *DeviceAPIService) BatchForgetDeviceExecute(r DeviceAPIBatchForgetDeviceRequest) (*OperationResponseForgetResultVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseForgetResultVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.BatchForgetDevice")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-forget"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchForgetDeviceRequest == nil {
+		return localVarReturnValue, nil, reportError("batchForgetDeviceRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchForgetDeviceRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIBatchMoveSiteRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	batchMoveToSiteRequest *BatchMoveToSiteRequest
+}
+
+func (r DeviceAPIBatchMoveSiteRequest) BatchMoveToSiteRequest(batchMoveToSiteRequest BatchMoveToSiteRequest) DeviceAPIBatchMoveSiteRequest {
+	r.batchMoveToSiteRequest = &batchMoveToSiteRequest
+	return r
+}
+
+func (r DeviceAPIBatchMoveSiteRequest) Execute() (*OperationResponseMoveSiteIdOpenApiVO, *http.Response, error) {
+	return r.ApiService.BatchMoveSiteExecute(r)
+}
+
+/*
+BatchMoveSite Batch move devices to another site
+
+Move any type of devices to another site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIBatchMoveSiteRequest
+*/
+func (a *DeviceAPIService) BatchMoveSite(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchMoveSiteRequest {
+	return DeviceAPIBatchMoveSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseMoveSiteIdOpenApiVO
+func (a *DeviceAPIService) BatchMoveSiteExecute(r DeviceAPIBatchMoveSiteRequest) (*OperationResponseMoveSiteIdOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseMoveSiteIdOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.BatchMoveSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-move"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchMoveToSiteRequest == nil {
+		return localVarReturnValue, nil, reportError("batchMoveToSiteRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchMoveToSiteRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIBatchOnlineUpgradeRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	batchUpgradeRequest *BatchUpgradeRequest
+}
+
+func (r DeviceAPIBatchOnlineUpgradeRequest) BatchUpgradeRequest(batchUpgradeRequest BatchUpgradeRequest) DeviceAPIBatchOnlineUpgradeRequest {
+	r.batchUpgradeRequest = &batchUpgradeRequest
+	return r
+}
+
+func (r DeviceAPIBatchOnlineUpgradeRequest) Execute() (*OperationResponseUpgradeResultOpenApiVO, *http.Response, error) {
+	return r.ApiService.BatchOnlineUpgradeExecute(r)
+}
+
+/*
+BatchOnlineUpgrade Start batch online upgrade in device list
+
+Perform batch online upgrades of devices in a specific order within the site. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIBatchOnlineUpgradeRequest
+*/
+func (a *DeviceAPIService) BatchOnlineUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIBatchOnlineUpgradeRequest {
+	return DeviceAPIBatchOnlineUpgradeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradeResultOpenApiVO
+func (a *DeviceAPIService) BatchOnlineUpgradeExecute(r DeviceAPIBatchOnlineUpgradeRequest) (*OperationResponseUpgradeResultOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradeResultOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.BatchOnlineUpgrade")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-online-upgrade"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchUpgradeRequest == nil {
+		return localVarReturnValue, nil, reportError("batchUpgradeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchUpgradeRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPICancelRollingUpgradeRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -2837,12 +3291,12 @@ func (r DeviceAPICancelRollingUpgradeRequest) Execute() (*OperationResponseWitho
 /*
 CancelRollingUpgrade End the rolling upgrade task
 
-Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Cancel the rolling upgrade task in the site. But the devices which have completed the upgrade will not be rolled back to the old version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param taskId Task ID. The ID is the return value of 'Start batch rolling upgrade' interface.
+ @param taskId Task ID
  @return DeviceAPICancelRollingUpgradeRequest
 */
 func (a *DeviceAPIService) CancelRollingUpgrade(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPICancelRollingUpgradeRequest {
@@ -2960,9 +3414,9 @@ func (r DeviceAPICheckMacTypeRequest) Execute() (*OperationResponseCheckMacTypeO
 }
 
 /*
-CheckMacType Check the device type by mac.
+CheckMacType Check the device type by MAC
 
-Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Check the device type by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3093,7 +3547,7 @@ func (r DeviceAPICheckReplaceRecordRequest) Execute() (*OperationResponseReplace
 /*
 CheckReplaceRecord Check replace record
 
-Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Check replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3228,7 +3682,7 @@ func (r DeviceAPICopyDeviceConfigurationRequest) Execute() (*OperationResponseWi
 /*
 CopyDeviceConfiguration Copy configuration
 
-Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
+Copy the configuration of one device to another device of the same model. Only for switch and access point.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39056  -  Failed to copy config because of source device not exist.<br/>-39057  -  Failed to copy config because of the copied device is different from the model of the source device.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3361,7 +3815,7 @@ func (r DeviceAPICreateReplaceRecordRequest) Execute() (*OperationResponseWithou
 /*
 CreateReplaceRecord Create replace record
 
-Create replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Create replace record. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3476,6 +3930,142 @@ func (a *DeviceAPIService) CreateReplaceRecordExecute(r DeviceAPICreateReplaceRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPICreateRetryRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	retryAddDeviceOpenApiVO *RetryAddDeviceOpenApiVO
+}
+
+func (r DeviceAPICreateRetryRequest) RetryAddDeviceOpenApiVO(retryAddDeviceOpenApiVO RetryAddDeviceOpenApiVO) DeviceAPICreateRetryRequest {
+	r.retryAddDeviceOpenApiVO = &retryAddDeviceOpenApiVO
+	return r
+}
+
+func (r DeviceAPICreateRetryRequest) Execute() (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error) {
+	return r.ApiService.CreateRetryExecute(r)
+}
+
+/*
+CreateRetry Retry add device
+
+Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return DeviceAPICreateRetryRequest
+*/
+func (a *DeviceAPIService) CreateRetry(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPICreateRetryRequest {
+	return DeviceAPICreateRetryRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseRetryAddDeviceRespOpenApiVO
+func (a *DeviceAPIService) CreateRetryExecute(r DeviceAPICreateRetryRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseRetryAddDeviceRespOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.CreateRetry")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/retry"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.retryAddDeviceOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("retryAddDeviceOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.retryAddDeviceOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIDeleteReplaceRecordRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -3491,7 +4081,7 @@ func (r DeviceAPIDeleteReplaceRecordRequest) Execute() (*OperationResponseWithou
 /*
 DeleteReplaceRecord Delete replace record
 
-Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3621,12 +4211,14 @@ func (r DeviceAPIDeleteTagRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 DeleteTag Delete an existing tag
 
-Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIDeleteTagRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) DeleteTag(ctx context.Context, omadacId string, siteId string) DeviceAPIDeleteTagRequest {
 	return DeviceAPIDeleteTagRequest{
@@ -3639,6 +4231,7 @@ func (a *DeviceAPIService) DeleteTag(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DeviceAPIService) DeleteTagExecute(r DeviceAPIDeleteTagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -3733,6 +4326,131 @@ func (a *DeviceAPIService) DeleteTagExecute(r DeviceAPIDeleteTagRequest) (*Opera
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIDeleteTagByPathVarRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	tagId string
+}
+
+func (r DeviceAPIDeleteTagByPathVarRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteTagByPathVarExecute(r)
+}
+
+/*
+DeleteTagByPathVar Delete an existing tag
+
+Delete an existing tag by tagId.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tagId Tag ID
+ @return DeviceAPIDeleteTagByPathVarRequest
+*/
+func (a *DeviceAPIService) DeleteTagByPathVar(ctx context.Context, omadacId string, siteId string, tagId string) DeviceAPIDeleteTagByPathVarRequest {
+	return DeviceAPIDeleteTagByPathVarRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tagId: tagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DeviceAPIService) DeleteTagByPathVarExecute(r DeviceAPIDeleteTagByPathVarRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.DeleteTagByPathVar")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/tag/{tagId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tagId"+"}", url.PathEscape(parameterValueToString(r.tagId, "tagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIDownloadDeviceInfoRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -3749,7 +4467,7 @@ func (r DeviceAPIDownloadDeviceInfoRequest) Execute() (*OperationResponse, *http
 /*
 DownloadDeviceInfo Download device information.
 
-Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Download device information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3757,6 +4475,8 @@ Download device information.<br/><br/>The interface requires one of the permissi
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @param type_ Device Type. Supported type: ap, gateway, switch, olt.
  @return DeviceAPIDownloadDeviceInfoRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) DownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, deviceMac string, type_ string) DeviceAPIDownloadDeviceInfoRequest {
 	return DeviceAPIDownloadDeviceInfoRequest{
@@ -3771,6 +4491,7 @@ func (a *DeviceAPIService) DownloadDeviceInfo(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DeviceAPIService) DownloadDeviceInfoExecute(r DeviceAPIDownloadDeviceInfoRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3862,6 +4583,135 @@ func (a *DeviceAPIService) DownloadDeviceInfoExecute(r DeviceAPIDownloadDeviceIn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIDownloadDeviceInfoNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	type_ string
+}
+
+func (r DeviceAPIDownloadDeviceInfoNewRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DownloadDeviceInfoNewExecute(r)
+}
+
+/*
+DownloadDeviceInfoNew Download device information
+
+Download device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param type_ Device Type. Supported type: ap, gateway, switch, olt.
+ @return DeviceAPIDownloadDeviceInfoNewRequest
+*/
+func (a *DeviceAPIService) DownloadDeviceInfoNew(ctx context.Context, omadacId string, siteId string, deviceMac string, type_ string) DeviceAPIDownloadDeviceInfoNewRequest {
+	return DeviceAPIDownloadDeviceInfoNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		type_: type_,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *DeviceAPIService) DownloadDeviceInfoNewExecute(r DeviceAPIDownloadDeviceInfoNewRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.DownloadDeviceInfoNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/{deviceMac}/download-device-info/{type}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"type"+"}", url.PathEscape(parameterValueToString(r.type_, "type_")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIExistUnSupportRadSecDeviceRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -3874,9 +4724,9 @@ func (r DeviceAPIExistUnSupportRadSecDeviceRequest) Execute() (*OperationRespons
 }
 
 /*
-ExistUnSupportRadSecDevice Check for unsupported RadSec devices.
+ExistUnSupportRadSecDevice Check for unsupported RadSec devices
 
-Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get the result of detecting devices that do not support the RadSec feature.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4004,12 +4854,14 @@ func (r DeviceAPIExportAddFailDevicesRequest) Execute() (*OperationResponse, *ht
 /*
 ExportAddFailDevices Export the device file that failed to add in GLOBAL view.
 
-Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+Export the device file that failed to add in GLOBAL view. Format should be a number as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param operateId Operation ID
+ @param operateId Add device operation ID
  @return DeviceAPIExportAddFailDevicesRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) ExportAddFailDevices(ctx context.Context, omadacId string, operateId string) DeviceAPIExportAddFailDevicesRequest {
 	return DeviceAPIExportAddFailDevicesRequest{
@@ -4022,6 +4874,7 @@ func (a *DeviceAPIService) ExportAddFailDevices(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DeviceAPIService) ExportAddFailDevicesExecute(r DeviceAPIExportAddFailDevicesRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4132,9 +4985,9 @@ func (r DeviceAPIExportGlobalDeviceListRequest) Execute() (*OperationResponse, *
 }
 
 /*
-ExportGlobalDeviceList Export device list in GLOBAL view
+ExportGlobalDeviceList Export device list in global view
 
-Export device list in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+Export device list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4243,142 +5096,6 @@ func (a *DeviceAPIService) ExportGlobalDeviceListExecute(r DeviceAPIExportGlobal
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIExportMspAddFailDevicesRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	mspId string
-	customerId string
-	operateId string
-	format *int32
-}
-
-// File format. 0: CSV, 1: XLSX
-func (r DeviceAPIExportMspAddFailDevicesRequest) Format(format int32) DeviceAPIExportMspAddFailDevicesRequest {
-	r.format = &format
-	return r
-}
-
-func (r DeviceAPIExportMspAddFailDevicesRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.ExportMspAddFailDevicesExecute(r)
-}
-
-/*
-ExportMspAddFailDevices Export the device file that failed to add in MSP view.
-
-Export the device file that failed to add in MSP view. Format should be a value as follows. 0 means CSV , 1 means XLSX.<br/><br/>The interface requires one of the permissions: <br/>MSP Add Device Manager Access<br/>MSP Add Device Manager Access
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param operateId Operation ID
- @return DeviceAPIExportMspAddFailDevicesRequest
-*/
-func (a *DeviceAPIService) ExportMspAddFailDevices(ctx context.Context, mspId string, customerId string, operateId string) DeviceAPIExportMspAddFailDevicesRequest {
-	return DeviceAPIExportMspAddFailDevicesRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		operateId: operateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponse
-func (a *DeviceAPIService) ExportMspAddFailDevicesExecute(r DeviceAPIExportMspAddFailDevicesRequest) (*OperationResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ExportMspAddFailDevices")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/devices/add/{operateId}/export"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"operateId"+"}", url.PathEscape(parameterValueToString(r.operateId, "operateId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.format == nil {
-		return localVarReturnValue, nil, reportError("format is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DeviceAPIExportPreConfigDevicesRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -4399,6 +5116,8 @@ Export preconfigured devices of site.<br/><br/>The interface requires one of the
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIExportPreConfigDevicesRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) ExportPreConfigDevices(ctx context.Context, omadacId string, siteId string) DeviceAPIExportPreConfigDevicesRequest {
 	return DeviceAPIExportPreConfigDevicesRequest{
@@ -4411,6 +5130,7 @@ func (a *DeviceAPIService) ExportPreConfigDevices(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DeviceAPIService) ExportPreConfigDevicesExecute(r DeviceAPIExportPreConfigDevicesRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -4513,11 +5233,13 @@ func (r DeviceAPIExportPreConfigDevicesGlobalRequest) Execute() (*OperationRespo
 /*
 ExportPreConfigDevicesGlobal Export preconfigured devices in GLOBAL view.
 
-Export preconfigured devices in GLOBAL view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+Export preconfigured devices in GLOBAL view.in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return DeviceAPIExportPreConfigDevicesGlobalRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) ExportPreConfigDevicesGlobal(ctx context.Context, omadacId string) DeviceAPIExportPreConfigDevicesGlobalRequest {
 	return DeviceAPIExportPreConfigDevicesGlobalRequest{
@@ -4529,6 +5251,7 @@ func (a *DeviceAPIService) ExportPreConfigDevicesGlobal(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DeviceAPIService) ExportPreConfigDevicesGlobalExecute(r DeviceAPIExportPreConfigDevicesGlobalRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -4544,6 +5267,244 @@ func (a *DeviceAPIService) ExportPreConfigDevicesGlobalExecute(r DeviceAPIExport
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/migrate/exportPreDevice"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIExportPreConfigDevicesGlobalNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+}
+
+func (r DeviceAPIExportPreConfigDevicesGlobalNewRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportPreConfigDevicesGlobalNewExecute(r)
+}
+
+/*
+ExportPreConfigDevicesGlobalNew Export preconfigured devices in global view
+
+Export preconfigured devices in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return DeviceAPIExportPreConfigDevicesGlobalNewRequest
+*/
+func (a *DeviceAPIService) ExportPreConfigDevicesGlobalNew(ctx context.Context, omadacId string) DeviceAPIExportPreConfigDevicesGlobalNewRequest {
+	return DeviceAPIExportPreConfigDevicesGlobalNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *DeviceAPIService) ExportPreConfigDevicesGlobalNewExecute(r DeviceAPIExportPreConfigDevicesGlobalNewRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ExportPreConfigDevicesGlobalNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/migrate/export-pre-device"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIExportPreConfigDevicesNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+}
+
+func (r DeviceAPIExportPreConfigDevicesNewRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportPreConfigDevicesNewExecute(r)
+}
+
+/*
+ExportPreConfigDevicesNew Export preconfigured devices of site
+
+Export preconfigured devices of site. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIExportPreConfigDevicesNewRequest
+*/
+func (a *DeviceAPIService) ExportPreConfigDevicesNew(ctx context.Context, omadacId string, siteId string) DeviceAPIExportPreConfigDevicesNewRequest {
+	return DeviceAPIExportPreConfigDevicesNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *DeviceAPIService) ExportPreConfigDevicesNewExecute(r DeviceAPIExportPreConfigDevicesNewRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ExportPreConfigDevicesNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/migrate/export-pre-device"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -4637,7 +5598,7 @@ func (r DeviceAPIExportSiteDeviceListRequest) Execute() (*OperationResponse, *ht
 /*
 ExportSiteDeviceList Export device list of site
 
-Export device list of site.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
+Export device list of site. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4764,7 +5725,7 @@ func (r DeviceAPIForceProvisionDeviceRequest) Execute() (*OperationResponseWitho
 /*
 ForceProvisionDevice Force provision device
 
-Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
+Force provision device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4880,6 +5841,12 @@ type DeviceAPIForgetDeviceRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
+	forgetDeviceOpenApiVO *ForgetDeviceOpenApiVO
+}
+
+func (r DeviceAPIForgetDeviceRequest) ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO ForgetDeviceOpenApiVO) DeviceAPIForgetDeviceRequest {
+	r.forgetDeviceOpenApiVO = &forgetDeviceOpenApiVO
+	return r
 }
 
 func (r DeviceAPIForgetDeviceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -4889,7 +5856,7 @@ func (r DeviceAPIForgetDeviceRequest) Execute() (*OperationResponseWithoutResult
 /*
 ForgetDevice Forget device
 
-Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during upgrading.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
+Forget device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39013  -  Deletion failed. This device does not exist.<br/>-39014  -  To avoid damage, please do not forget the device during updating.<br/>-39054  -  Controller failed to forget device.<br/>-39055  -  Controller has forgotten the device but failed to reset it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4932,7 +5899,7 @@ func (a *DeviceAPIService) ForgetDeviceExecute(r DeviceAPIForgetDeviceRequest) (
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4948,135 +5915,8 @@ func (a *DeviceAPIService) ForgetDeviceExecute(r DeviceAPIForgetDeviceRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type DeviceAPIForgetDeviceForMspRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	mspId string
-	customerId string
-	siteId string
-	deviceMac string
-}
-
-func (r DeviceAPIForgetDeviceForMspRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ForgetDeviceForMspExecute(r)
-}
-
-/*
-ForgetDeviceForMsp Forget one device in MSP view.
-
-Forget one device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @return DeviceAPIForgetDeviceForMspRequest
-*/
-func (a *DeviceAPIService) ForgetDeviceForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) DeviceAPIForgetDeviceForMspRequest {
-	return DeviceAPIForgetDeviceForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		deviceMac: deviceMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *DeviceAPIService) ForgetDeviceForMspExecute(r DeviceAPIForgetDeviceForMspRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ForgetDeviceForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/forget"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
+	// body params
+	localVarPostBody = r.forgetDeviceOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -5143,13 +5983,15 @@ func (r DeviceAPIGetAddDevicesStatusRequest) Execute() (*OperationResponseDevice
 /*
 GetAddDevicesStatus Batch get added device status
 
-Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+Deprecated add-segment path; use the tasks path.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param operateId Add device operation ID
  @return DeviceAPIGetAddDevicesStatusRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) GetAddDevicesStatus(ctx context.Context, omadacId string, siteId string, operateId string) DeviceAPIGetAddDevicesStatusRequest {
 	return DeviceAPIGetAddDevicesStatusRequest{
@@ -5163,6 +6005,7 @@ func (a *DeviceAPIService) GetAddDevicesStatus(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseDeviceAddProcessRespVO
+// Deprecated
 func (a *DeviceAPIService) GetAddDevicesStatusExecute(r DeviceAPIGetAddDevicesStatusRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5267,12 +6110,14 @@ func (r DeviceAPIGetAddDevicesStatusMultiSiteRequest) Execute() (*OperationRespo
 /*
 GetAddDevicesStatusMultiSite Batch get added device status with multi site
 
-Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Manager Access
+Deprecated add-segment path; use the tasks path.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param operateId Add device operation ID
  @return DeviceAPIGetAddDevicesStatusMultiSiteRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) GetAddDevicesStatusMultiSite(ctx context.Context, omadacId string, operateId string) DeviceAPIGetAddDevicesStatusMultiSiteRequest {
 	return DeviceAPIGetAddDevicesStatusMultiSiteRequest{
@@ -5285,6 +6130,7 @@ func (a *DeviceAPIService) GetAddDevicesStatusMultiSite(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseDeviceAddProcessRespVO
+// Deprecated
 func (a *DeviceAPIService) GetAddDevicesStatusMultiSiteExecute(r DeviceAPIGetAddDevicesStatusMultiSiteRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5374,127 +6220,59 @@ func (a *DeviceAPIService) GetAddDevicesStatusMultiSiteExecute(r DeviceAPIGetAdd
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest struct {
+type DeviceAPIGetAddDevicesStatusMultiSiteNewRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
 	omadacId string
-	page *int32
-	pageSize *int32
-	sortsName *string
-	sortsStatus *string
-	sortsIp *string
-	searchKey *string
-	filtersTag *string
+	operateId string
 }
 
-// Start page number. Start from 1.
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) Page(page int32) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) PageSize(pageSize int32) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsName(sortsName string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.sortsName = &sortsName
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsStatus(sortsStatus string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.sortsStatus = &sortsStatus
-	return r
-}
-
-// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsIp(sortsIp string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.sortsIp = &sortsIp
-	return r
-}
-
-// Fuzzy query parameters, support field name,mac,ip
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SearchKey(searchKey string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.searchKey = &searchKey
-	return r
-}
-
-// Filter query parameters, support field tag name
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) FiltersTag(filtersTag string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	r.filtersTag = &filtersTag
-	return r
-}
-
-func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) Execute() (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r)
+func (r DeviceAPIGetAddDevicesStatusMultiSiteNewRequest) Execute() (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
+	return r.ApiService.GetAddDevicesStatusMultiSiteNewExecute(r)
 }
 
 /*
-GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adopted device in global view.
+GetAddDevicesStatusMultiSiteNew Batch get added device status with multi site
 
-Batch get info of adopted device in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+Batch get added device status with multi site.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest
+ @param operateId Add device operation ID
+ @return DeviceAPIGetAddDevicesStatusMultiSiteNewRequest
 */
-func (a *DeviceAPIService) GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, omadacId string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
-	return DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest{
+func (a *DeviceAPIService) GetAddDevicesStatusMultiSiteNew(ctx context.Context, omadacId string, operateId string) DeviceAPIGetAddDevicesStatusMultiSiteNewRequest {
+	return DeviceAPIGetAddDevicesStatusMultiSiteNewRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
+		operateId: operateId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
-func (a *DeviceAPIService) GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
+//  @return OperationResponseDeviceAddProcessRespVO
+func (a *DeviceAPIService) GetAddDevicesStatusMultiSiteNewExecute(r DeviceAPIGetAddDevicesStatusMultiSiteNewRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
+		localVarReturnValue  *OperationResponseDeviceAddProcessRespVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAdoptAbleDevicesForGlobalBatchAdopt")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAddDevicesStatusMultiSiteNew")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/devices/batch/info"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/multi-devices/tasks/{operateId}/status"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operateId"+"}", url.PathEscape(parameterValueToString(r.operateId, "operateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.sortsName != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
-	}
-	if r.sortsStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.status", r.sortsStatus, "form", "")
-	}
-	if r.sortsIp != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.ip", r.sortsIp, "form", "")
-	}
-	if r.searchKey != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
-	}
-	if r.filtersTag != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.tag", r.filtersTag, "form", "")
-	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5563,10 +6341,135 @@ func (a *DeviceAPIService) GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r Devic
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest struct {
+type DeviceAPIGetAddDevicesStatusNewRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
-	mspId string
+	omadacId string
+	siteId string
+	operateId string
+}
+
+func (r DeviceAPIGetAddDevicesStatusNewRequest) Execute() (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
+	return r.ApiService.GetAddDevicesStatusNewExecute(r)
+}
+
+/*
+GetAddDevicesStatusNew Batch get added device status
+
+Batch get added device status.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param operateId Add device operation ID
+ @return DeviceAPIGetAddDevicesStatusNewRequest
+*/
+func (a *DeviceAPIService) GetAddDevicesStatusNew(ctx context.Context, omadacId string, siteId string, operateId string) DeviceAPIGetAddDevicesStatusNewRequest {
+	return DeviceAPIGetAddDevicesStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		operateId: operateId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceAddProcessRespVO
+func (a *DeviceAPIService) GetAddDevicesStatusNewExecute(r DeviceAPIGetAddDevicesStatusNewRequest) (*OperationResponseDeviceAddProcessRespVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceAddProcessRespVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAddDevicesStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/tasks/{operateId}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operateId"+"}", url.PathEscape(parameterValueToString(r.operateId, "operateId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
 	page *int32
 	pageSize *int32
 	sortsName *string
@@ -5576,99 +6479,105 @@ type DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest struct {
 	filtersTag *string
 }
 
-// Start page number. Start from 1.
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) Page(page int32) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) Page(page int32) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) PageSize(pageSize int32) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) PageSize(pageSize int32) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
 // Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) SortsName(sortsName string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsName(sortsName string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.sortsName = &sortsName
 	return r
 }
 
 // Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) SortsStatus(sortsStatus string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsStatus(sortsStatus string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.sortsStatus = &sortsStatus
 	return r
 }
 
 // Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) SortsIp(sortsIp string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SortsIp(sortsIp string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.sortsIp = &sortsIp
 	return r
 }
 
 // Fuzzy query parameters, support field name,mac,ip
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) SearchKey(searchKey string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) SearchKey(searchKey string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.searchKey = &searchKey
 	return r
 }
 
 // Filter query parameters, support field tag name
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) FiltersTag(filtersTag string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) FiltersTag(filtersTag string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
 	r.filtersTag = &filtersTag
 	return r
 }
 
-func (r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) Execute() (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetAdoptAbleDevicesForMspBatchAdoptExecute(r)
+func (r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) Execute() (*OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r)
 }
 
 /*
-GetAdoptAbleDevicesForMspBatchAdopt Batch get info of adopted device in MSP view.
+GetAdoptAbleDevicesForGlobalBatchAdopt Batch get info of adoptable devices in global view
 
-Batch get info of adopted device in MSP view.<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
+Batch get information about adoptable devices in the global view.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest
+ @param omadacId Omada ID
+ @return DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest
 */
-func (a *DeviceAPIService) GetAdoptAbleDevicesForMspBatchAdopt(ctx context.Context, mspId string) DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest {
-	return DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest{
+func (a *DeviceAPIService) GetAdoptAbleDevicesForGlobalBatchAdopt(ctx context.Context, omadacId string) DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest {
+	return DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
+		omadacId: omadacId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
-func (a *DeviceAPIService) GetAdoptAbleDevicesForMspBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForMspBatchAdoptRequest) (*OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO
+func (a *DeviceAPIService) GetAdoptAbleDevicesForGlobalBatchAdoptExecute(r DeviceAPIGetAdoptAbleDevicesForGlobalBatchAdoptRequest) (*OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListBriefDeviceInfoDetailForBatchAdoptOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOBriefDeviceInfoDetailForBatchAdoptOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAdoptAbleDevicesForMspBatchAdopt")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAdoptAbleDevicesForGlobalBatchAdopt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/devices/batch/info"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/devices/batch/info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -5765,7 +6674,7 @@ func (r DeviceAPIGetAdoptTipRequest) Execute() (*OperationResponseAdoptTipOpenAp
 /*
 GetAdoptTip Get adopt tip
 
-Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+Get adopt tip<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5869,6 +6778,123 @@ func (a *DeviceAPIService) GetAdoptTipExecute(r DeviceAPIGetAdoptTipRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetAdoptedDeviceNumForFilterRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+}
+
+func (r DeviceAPIGetAdoptedDeviceNumForFilterRequest) Execute() (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error) {
+	return r.ApiService.GetAdoptedDeviceNumForFilterExecute(r)
+}
+
+/*
+GetAdoptedDeviceNumForFilter Query the statistics of the filter list for global devices
+
+Query the statistics of the filter list for global devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return DeviceAPIGetAdoptedDeviceNumForFilterRequest
+*/
+func (a *DeviceAPIService) GetAdoptedDeviceNumForFilter(ctx context.Context, omadacId string) DeviceAPIGetAdoptedDeviceNumForFilterRequest {
+	return DeviceAPIGetAdoptedDeviceNumForFilterRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListDeviceColumnsFilterStatVO
+func (a *DeviceAPIService) GetAdoptedDeviceNumForFilterExecute(r DeviceAPIGetAdoptedDeviceNumForFilterRequest) (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListDeviceColumnsFilterStatVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetAdoptedDeviceNumForFilter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/devices/filter/stat"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetAllDeviceBySiteRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -5881,9 +6907,9 @@ func (r DeviceAPIGetAllDeviceBySiteRequest) Execute() (*OperationResponseListDev
 }
 
 /*
-GetAllDeviceBySite Get device list info.
+GetAllDeviceBySite Get device list info
 
-Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only
+Get device list info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6008,9 +7034,9 @@ func (r DeviceAPIGetAutoSelectDevicesRequest) Execute() (*OperationResponseQuery
 }
 
 /*
-GetAutoSelectDevices Get auto select devices in quick-config page.
+GetAutoSelectDevices Query auto select devices in quick-config page
 
-Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home View Only<br/>Site Dashboard Manager View Only
+Get auto select devices in quick-config page.<br/><br/>The interface requires one of the permissions: <br/>Site Home Page View Only<br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6122,6 +7148,298 @@ func (a *DeviceAPIService) GetAutoSelectDevicesExecute(r DeviceAPIGetAutoSelectD
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetBatchDeviceAdoptIdsRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+}
+
+func (r DeviceAPIGetBatchDeviceAdoptIdsRequest) Execute() (*OperationResponseBatchAdoptIdResult, *http.Response, error) {
+	return r.ApiService.GetBatchDeviceAdoptIdsExecute(r)
+}
+
+/*
+GetBatchDeviceAdoptIds Get batch adopt IDs
+
+Get the IDs and start times of batch adopt operations.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIGetBatchDeviceAdoptIdsRequest
+*/
+func (a *DeviceAPIService) GetBatchDeviceAdoptIds(ctx context.Context, omadacId string, siteId string) DeviceAPIGetBatchDeviceAdoptIdsRequest {
+	return DeviceAPIGetBatchDeviceAdoptIdsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBatchAdoptIdResult
+func (a *DeviceAPIService) GetBatchDeviceAdoptIdsExecute(r DeviceAPIGetBatchDeviceAdoptIdsRequest) (*OperationResponseBatchAdoptIdResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBatchAdoptIdResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetBatchDeviceAdoptIds")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-adopt-id"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetBatchDeviceAdoptResultRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	batchAdoptId *string
+	adoptStatus *int32
+	page *int32
+	pageSize *int32
+}
+
+// Batch adopt id.
+func (r DeviceAPIGetBatchDeviceAdoptResultRequest) BatchAdoptId(batchAdoptId string) DeviceAPIGetBatchDeviceAdoptResultRequest {
+	r.batchAdoptId = &batchAdoptId
+	return r
+}
+
+// Adopt status. 0: success; 1: adopting; -1: fail; 2:all
+func (r DeviceAPIGetBatchDeviceAdoptResultRequest) AdoptStatus(adoptStatus int32) DeviceAPIGetBatchDeviceAdoptResultRequest {
+	r.adoptStatus = &adoptStatus
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r DeviceAPIGetBatchDeviceAdoptResultRequest) Page(page int32) DeviceAPIGetBatchDeviceAdoptResultRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DeviceAPIGetBatchDeviceAdoptResultRequest) PageSize(pageSize int32) DeviceAPIGetBatchDeviceAdoptResultRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r DeviceAPIGetBatchDeviceAdoptResultRequest) Execute() (*OperationResponseBatchAdoptGridVOBatchAdoptResult, *http.Response, error) {
+	return r.ApiService.GetBatchDeviceAdoptResultExecute(r)
+}
+
+/*
+GetBatchDeviceAdoptResult Get batch adopt result
+
+Get the result of batch adopt operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIGetBatchDeviceAdoptResultRequest
+*/
+func (a *DeviceAPIService) GetBatchDeviceAdoptResult(ctx context.Context, omadacId string, siteId string) DeviceAPIGetBatchDeviceAdoptResultRequest {
+	return DeviceAPIGetBatchDeviceAdoptResultRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBatchAdoptGridVOBatchAdoptResult
+func (a *DeviceAPIService) GetBatchDeviceAdoptResultExecute(r DeviceAPIGetBatchDeviceAdoptResultRequest) (*OperationResponseBatchAdoptGridVOBatchAdoptResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBatchAdoptGridVOBatchAdoptResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetBatchDeviceAdoptResult")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-adopt-result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchAdoptId == nil {
+		return localVarReturnValue, nil, reportError("batchAdoptId is required and must be specified")
+	}
+	if r.adoptStatus == nil {
+		return localVarReturnValue, nil, reportError("adoptStatus is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "batchAdoptId", r.batchAdoptId, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "adoptStatus", r.adoptStatus, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetCheckFirmwareTaskResultRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -6137,12 +7455,12 @@ func (r DeviceAPIGetCheckFirmwareTaskResultRequest) Execute() (*OperationRespons
 /*
 GetCheckFirmwareTaskResult Get the result of the given check latest firmware task
 
-Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Get the result of the firmware update task, containing a list of devices with firmware updates<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param taskId Task ID. The ID is the return value of 'Start check latest firmware for all devices' interface
+ @param taskId Task ID
  @return DeviceAPIGetCheckFirmwareTaskResultRequest
 */
 func (a *DeviceAPIService) GetCheckFirmwareTaskResult(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetCheckFirmwareTaskResultRequest {
@@ -6262,7 +7580,7 @@ func (r DeviceAPIGetDeviceAdoptResultRequest) Execute() (*OperationResponseAdopt
 /*
 GetDeviceAdoptResult Get device adopt result
 
-Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access
+Get device adopt result.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6390,9 +7708,9 @@ func (r DeviceAPIGetDeviceIncidentCountsRequest) Execute() (*OperationResponseDe
 }
 
 /*
-GetDeviceIncidentCounts Get site device incident counts
+GetDeviceIncidentCounts Query site device incident counts
 
-Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
+Get incident counts for the specified devices in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6518,13 +7836,13 @@ type DeviceAPIGetDeviceListRequest struct {
 	filtersTag *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetDeviceListRequest) Page(page int32) DeviceAPIGetDeviceListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetDeviceListRequest) PageSize(pageSize int32) DeviceAPIGetDeviceListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6567,7 +7885,7 @@ func (r DeviceAPIGetDeviceListRequest) Execute() (*OperationResponseGridVODevice
 /*
 GetDeviceList Get site device list
 
-Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+Get site device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6605,15 +7923,21 @@ func (a *DeviceAPIService) GetDeviceListExecute(r DeviceAPIGetDeviceListRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -6710,9 +8034,9 @@ func (r DeviceAPIGetDeviceRememberMeRequest) Execute() (*OperationResponseDevice
 }
 
 /*
-GetDeviceRememberMe Get device remember Config
+GetDeviceRememberMe Get device remember config
 
-Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6834,9 +8158,9 @@ func (r DeviceAPIGetDeviceWhiteListRequest) Execute() (*OperationResponseListWhi
 }
 
 /*
-GetDeviceWhiteList Get the whitelist list of devices.
+GetDeviceWhiteList Get the whitelist list of devices
 
-Get the whitelist list of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get the whitelist list of devices<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6943,6 +8267,263 @@ func (a *DeviceAPIService) GetDeviceWhiteListExecute(r DeviceAPIGetDeviceWhiteLi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetDownloadDeviceInfoStatusRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	downloadId string
+}
+
+func (r DeviceAPIGetDownloadDeviceInfoStatusRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.GetDownloadDeviceInfoStatusExecute(r)
+}
+
+/*
+GetDownloadDeviceInfoStatus Get batch download device information status
+
+Get batch download device information status.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param downloadId Download ID
+ @return DeviceAPIGetDownloadDeviceInfoStatusRequest
+*/
+func (a *DeviceAPIService) GetDownloadDeviceInfoStatus(ctx context.Context, omadacId string, siteId string, downloadId string) DeviceAPIGetDownloadDeviceInfoStatusRequest {
+	return DeviceAPIGetDownloadDeviceInfoStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		downloadId: downloadId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DeviceAPIService) GetDownloadDeviceInfoStatusExecute(r DeviceAPIGetDownloadDeviceInfoStatusRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetDownloadDeviceInfoStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/batch-downloadDeviceInfo/{downloadId}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"downloadId"+"}", url.PathEscape(parameterValueToString(r.downloadId, "downloadId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetExportRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	operateId string
+	format *int32
+}
+
+// File format. 0: CSV, 1: XLSX
+func (r DeviceAPIGetExportRequest) Format(format int32) DeviceAPIGetExportRequest {
+	r.format = &format
+	return r
+}
+
+func (r DeviceAPIGetExportRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.GetExportExecute(r)
+}
+
+/*
+GetExport Export the device file that failed to add in global view
+
+Export the device file that failed to add in global view. Format should be a number as follows. 0 means CSV , 1 means XLSX. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Add Device Page Access
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param operateId Add device operation ID
+ @return DeviceAPIGetExportRequest
+*/
+func (a *DeviceAPIService) GetExport(ctx context.Context, omadacId string, operateId string) DeviceAPIGetExportRequest {
+	return DeviceAPIGetExportRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		operateId: operateId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *DeviceAPIService) GetExportExecute(r DeviceAPIGetExportRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetExport")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/devices/tasks/{operateId}/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operateId"+"}", url.PathEscape(parameterValueToString(r.operateId, "operateId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.format == nil {
+		return localVarReturnValue, nil, reportError("format is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetFirmwareInfoRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -6958,7 +8539,7 @@ func (r DeviceAPIGetFirmwareInfoRequest) Execute() (*OperationResponseDeviceFirm
 /*
 GetFirmwareInfo Get the latest firmware info of the device
 
-Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get latest firmware info of the device, including the latest firmware version and release logs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7083,7 +8664,7 @@ func (r DeviceAPIGetForgetProcessRequest) Execute() (*OperationResponseWithoutRe
 /*
 GetForgetProcess Get batch forget process
 
-Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+Get process of the batch forget operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7193,6 +8774,123 @@ func (a *DeviceAPIService) GetForgetProcessExecute(r DeviceAPIGetForgetProcessRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetGlobalDeviceAdoptionStatRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+}
+
+func (r DeviceAPIGetGlobalDeviceAdoptionStatRequest) Execute() (*OperationResponseGlobalDeviceAdoptionStatOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetGlobalDeviceAdoptionStatExecute(r)
+}
+
+/*
+GetGlobalDeviceAdoptionStat Query global device adoption statistics
+
+Get the pending and adoption-failed device counts in global view.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return DeviceAPIGetGlobalDeviceAdoptionStatRequest
+*/
+func (a *DeviceAPIService) GetGlobalDeviceAdoptionStat(ctx context.Context, omadacId string) DeviceAPIGetGlobalDeviceAdoptionStatRequest {
+	return DeviceAPIGetGlobalDeviceAdoptionStatRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGlobalDeviceAdoptionStatOpenApiVO
+func (a *DeviceAPIService) GetGlobalDeviceAdoptionStatExecute(r DeviceAPIGetGlobalDeviceAdoptionStatRequest) (*OperationResponseGlobalDeviceAdoptionStatOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGlobalDeviceAdoptionStatOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetGlobalDeviceAdoptionStat")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/devices/adoption/stat"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetGlobalDeviceIncidentCountsRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -7210,9 +8908,9 @@ func (r DeviceAPIGetGlobalDeviceIncidentCountsRequest) Execute() (*OperationResp
 }
 
 /*
-GetGlobalDeviceIncidentCounts Get global device incident counts
+GetGlobalDeviceIncidentCounts Query global device incident counts
 
-Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only
+Get incident counts for the specified devices globally.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7336,13 +9034,13 @@ type DeviceAPIGetGlobalKnownDeviceListRequest struct {
 	filtersDeviceSeriesType *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetGlobalKnownDeviceListRequest) Page(page int32) DeviceAPIGetGlobalKnownDeviceListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetGlobalKnownDeviceListRequest) PageSize(pageSize int32) DeviceAPIGetGlobalKnownDeviceListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7397,7 +9095,7 @@ func (r DeviceAPIGetGlobalKnownDeviceListRequest) Execute() (*OperationResponseG
 /*
 GetGlobalKnownDeviceList Get global known device list
 
-Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+Get global known device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7432,15 +9130,21 @@ func (a *DeviceAPIService) GetGlobalKnownDeviceListExecute(r DeviceAPIGetGlobalK
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsMac != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.mac", r.sortsMac, "form", "")
 	}
@@ -7542,13 +9246,13 @@ type DeviceAPIGetGlobalUnknownDeviceListRequest struct {
 	searchModels *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetGlobalUnknownDeviceListRequest) Page(page int32) DeviceAPIGetGlobalUnknownDeviceListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetGlobalUnknownDeviceListRequest) PageSize(pageSize int32) DeviceAPIGetGlobalUnknownDeviceListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7585,7 +9289,7 @@ func (r DeviceAPIGetGlobalUnknownDeviceListRequest) Execute() (*OperationRespons
 /*
 GetGlobalUnknownDeviceList Get global unknown device list
 
-Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+Get global unknown device list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7620,15 +9324,21 @@ func (a *DeviceAPIService) GetGlobalUnknownDeviceListExecute(r DeviceAPIGetGloba
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsMac != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.mac", r.sortsMac, "form", "")
 	}
@@ -7725,13 +9435,13 @@ type DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest struct {
 	filtersDeviceSeriesType *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) Page(page int32) DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) PageSize(pageSize int32) DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7779,14 +9489,14 @@ func (r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) FiltersDeviceSeriesTy
 	return r
 }
 
-func (r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) Execute() (*OperationResponseAdoptedDeviceGridVODeviceInfo, *http.Response, error) {
+func (r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) Execute() (*OperationResponseAdoptedBridgeDeviceGridDeviceInfo, *http.Response, error) {
 	return r.ApiService.GetGridAdoptedBridgeDevicesBySiteExecute(r)
 }
 
 /*
-GetGridAdoptedBridgeDevicesBySite Get Bridge group grouped devices
+GetGridAdoptedBridgeDevicesBySite Get bridge group grouped devices
 
-Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get Bridge group grouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7803,13 +9513,13 @@ func (a *DeviceAPIService) GetGridAdoptedBridgeDevicesBySite(ctx context.Context
 }
 
 // Execute executes the request
-//  @return OperationResponseAdoptedDeviceGridVODeviceInfo
-func (a *DeviceAPIService) GetGridAdoptedBridgeDevicesBySiteExecute(r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) (*OperationResponseAdoptedDeviceGridVODeviceInfo, *http.Response, error) {
+//  @return OperationResponseAdoptedBridgeDeviceGridDeviceInfo
+func (a *DeviceAPIService) GetGridAdoptedBridgeDevicesBySiteExecute(r DeviceAPIGetGridAdoptedBridgeDevicesBySiteRequest) (*OperationResponseAdoptedBridgeDeviceGridDeviceInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseAdoptedDeviceGridVODeviceInfo
+		localVarReturnValue  *OperationResponseAdoptedBridgeDeviceGridDeviceInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetGridAdoptedBridgeDevicesBySite")
@@ -7824,15 +9534,21 @@ func (a *DeviceAPIService) GetGridAdoptedBridgeDevicesBySiteExecute(r DeviceAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsMac != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.mac", r.sortsMac, "form", "")
 	}
@@ -7926,25 +9642,11 @@ type DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
 	omadacId string
-	page *int32
-	pageSize *int32
 	sortsName *string
 	sortsStatus *string
 	sortsIp *string
 	searchKey *string
 	filtersTag *string
-}
-
-// Start page number. Start from 1.
-func (r DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest) Page(page int32) DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest) PageSize(pageSize int32) DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest {
-	r.pageSize = &pageSize
-	return r
 }
 
 // Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
@@ -7982,9 +9684,9 @@ func (r DeviceAPIGetGridAdoptedDevicesStatByGlobalRequest) Execute() (*Operation
 }
 
 /*
-GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices.
+GetGridAdoptedDevicesStatByGlobal Query the statistics for the list of global adopted devices
 
-Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only
+Query the statistics for the list of global adopted devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8019,15 +9721,7 @@ func (a *DeviceAPIService) GetGridAdoptedDevicesStatByGlobalExecute(r DeviceAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -8127,13 +9821,13 @@ type DeviceAPIGetGridPendingBridgeDevicesBySiteRequest struct {
 	filtersDeviceSeriesType *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetGridPendingBridgeDevicesBySiteRequest) Page(page int32) DeviceAPIGetGridPendingBridgeDevicesBySiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetGridPendingBridgeDevicesBySiteRequest) PageSize(pageSize int32) DeviceAPIGetGridPendingBridgeDevicesBySiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -8186,9 +9880,9 @@ func (r DeviceAPIGetGridPendingBridgeDevicesBySiteRequest) Execute() (*Operation
 }
 
 /*
-GetGridPendingBridgeDevicesBySite Get Bridge group ungrouped devices
+GetGridPendingBridgeDevicesBySite Get bridge group ungrouped devices
 
-Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get Bridge group ungrouped devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8226,15 +9920,21 @@ func (a *DeviceAPIService) GetGridPendingBridgeDevicesBySiteExecute(r DeviceAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsMac != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.mac", r.sortsMac, "form", "")
 	}
@@ -8334,19 +10034,19 @@ type DeviceAPIGetGridPendingDevicesBySiteRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DeviceAPIGetGridPendingDevicesBySiteRequest) Page(page int32) DeviceAPIGetGridPendingDevicesBySiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DeviceAPIGetGridPendingDevicesBySiteRequest) PageSize(pageSize int32) DeviceAPIGetGridPendingDevicesBySiteRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// searchKey
+// Fuzzy query parameters, support field name,mac,ip.
 func (r DeviceAPIGetGridPendingDevicesBySiteRequest) SearchKey(searchKey string) DeviceAPIGetGridPendingDevicesBySiteRequest {
 	r.searchKey = &searchKey
 	return r
@@ -8359,7 +10059,7 @@ func (r DeviceAPIGetGridPendingDevicesBySiteRequest) Execute() (*OperationRespon
 /*
 GetGridPendingDevicesBySite Get adoptable device list of target site
 
-Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get adoptable device list of target site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8397,17 +10097,351 @@ func (a *DeviceAPIService) GetGridPendingDevicesBySiteExecute(r DeviceAPIGetGrid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) Page(page int32) DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) PageSize(pageSize int32) DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field name,mac,ip.
+func (r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) SearchKey(searchKey string) DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) Execute() (*OperationResponseDeviceOpenApiGridVODeviceInfo, *http.Response, error) {
+	return r.ApiService.GetGridPendingDevicesBySiteWithVmsExecute(r)
+}
+
+/*
+GetGridPendingDevicesBySiteWithVms Get adoptable device list of target site with VMS information
+
+Get adoptable device list of target site with VMS information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest
+*/
+func (a *DeviceAPIService) GetGridPendingDevicesBySiteWithVms(ctx context.Context, omadacId string, siteId string) DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest {
+	return DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceOpenApiGridVODeviceInfo
+func (a *DeviceAPIService) GetGridPendingDevicesBySiteWithVmsExecute(r DeviceAPIGetGridPendingDevicesBySiteWithVmsRequest) (*OperationResponseDeviceOpenApiGridVODeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceOpenApiGridVODeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetGridPendingDevicesBySiteWithVms")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/grid/devices/pending-with-guard"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetGridRebootScheduleDevicesBySiteRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+	searchKey *string
+	filtersTag *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) Page(page int32) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) PageSize(pageSize int32) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field name,mac,ip.
+func (r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) SearchKey(searchKey string) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter query parameters, support field tag name
+func (r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) FiltersTag(filtersTag string) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest {
+	r.filtersTag = &filtersTag
+	return r
+}
+
+func (r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) Execute() (*OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo, *http.Response, error) {
+	return r.ApiService.GetGridRebootScheduleDevicesBySiteExecute(r)
+}
+
+/*
+GetGridRebootScheduleDevicesBySite Get adopted devices list for rebootSchedule
+
+Get adopted devices list for rebootSchedule.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIGetGridRebootScheduleDevicesBySiteRequest
+*/
+func (a *DeviceAPIService) GetGridRebootScheduleDevicesBySite(ctx context.Context, omadacId string, siteId string) DeviceAPIGetGridRebootScheduleDevicesBySiteRequest {
+	return DeviceAPIGetGridRebootScheduleDevicesBySiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo
+func (a *DeviceAPIService) GetGridRebootScheduleDevicesBySiteExecute(r DeviceAPIGetGridRebootScheduleDevicesBySiteRequest) (*OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAdoptedDeviceGridVORebootScheduleDeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetGridRebootScheduleDevicesBySite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/grid/devices/reboot-schedule-devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersTag != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.tag", r.filtersTag, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -8497,7 +10531,7 @@ Get the result of the manually upgrade task. The results include whether the tas
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param taskId Task ID. The ID is the return value of 'Start manually upgrade' interface.
+ @param taskId Task ID
  @return DeviceAPIGetManuallyUpgradeResRequest
 */
 func (a *DeviceAPIService) GetManuallyUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetManuallyUpgradeResRequest {
@@ -8617,7 +10651,7 @@ func (r DeviceAPIGetMoveSiteProcessRequest) Execute() (*OperationResponseWithout
 /*
 GetMoveSiteProcess Get batch move site process
 
-Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+Get process of the batch move site operation. The expire time of result is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8727,135 +10761,12 @@ func (a *DeviceAPIService) GetMoveSiteProcessExecute(r DeviceAPIGetMoveSiteProce
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIGetMspAdoptTipRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	mspId string
-}
-
-func (r DeviceAPIGetMspAdoptTipRequest) Execute() (*OperationResponseAdoptTipOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetMspAdoptTipExecute(r)
-}
-
-/*
-GetMspAdoptTip MSP get adopt tip
-
-MSP get adopt tip<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return DeviceAPIGetMspAdoptTipRequest
-*/
-func (a *DeviceAPIService) GetMspAdoptTip(ctx context.Context, mspId string) DeviceAPIGetMspAdoptTipRequest {
-	return DeviceAPIGetMspAdoptTipRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseAdoptTipOpenApiVO
-func (a *DeviceAPIService) GetMspAdoptTipExecute(r DeviceAPIGetMspAdoptTipRequest) (*OperationResponseAdoptTipOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseAdoptTipOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetMspAdoptTip")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/adopt-tip"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DeviceAPIGetOnlineTimelineRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *TimeIntervalQueryOpenApiVO
-}
-
-func (r DeviceAPIGetOnlineTimelineRequest) QueryParam(queryParam TimeIntervalQueryOpenApiVO) DeviceAPIGetOnlineTimelineRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r DeviceAPIGetOnlineTimelineRequest) Execute() (*OperationResponseTimelineOpenApiVO, *http.Response, error) {
@@ -8865,7 +10776,7 @@ func (r DeviceAPIGetOnlineTimelineRequest) Execute() (*OperationResponseTimeline
 /*
 GetOnlineTimeline Get device online timeline
 
-Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get device online timeline<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8906,11 +10817,7 @@ func (a *DeviceAPIService) GetOnlineTimelineExecute(r DeviceAPIGetOnlineTimeline
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -8994,7 +10901,7 @@ func (r DeviceAPIGetOnlineUpgradeResRequest) Execute() (*OperationResponseOnline
 /*
 GetOnlineUpgradeRes Get online upgrade result
 
-Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Get the result of the online upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9104,6 +11011,294 @@ func (a *DeviceAPIService) GetOnlineUpgradeResExecute(r DeviceAPIGetOnlineUpgrad
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetPendingDeviceForReplaceRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r DeviceAPIGetPendingDeviceForReplaceRequest) Page(page int32) DeviceAPIGetPendingDeviceForReplaceRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r DeviceAPIGetPendingDeviceForReplaceRequest) PageSize(pageSize int32) DeviceAPIGetPendingDeviceForReplaceRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field name,mac,ip.
+func (r DeviceAPIGetPendingDeviceForReplaceRequest) SearchKey(searchKey string) DeviceAPIGetPendingDeviceForReplaceRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r DeviceAPIGetPendingDeviceForReplaceRequest) Execute() (*OperationResponseGridVODeviceInfo, *http.Response, error) {
+	return r.ApiService.GetPendingDeviceForReplaceExecute(r)
+}
+
+/*
+GetPendingDeviceForReplace Get adoptable device list for replace
+
+Get adoptable device list for replace<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return DeviceAPIGetPendingDeviceForReplaceRequest
+*/
+func (a *DeviceAPIService) GetPendingDeviceForReplace(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIGetPendingDeviceForReplaceRequest {
+	return DeviceAPIGetPendingDeviceForReplaceRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceInfo
+func (a *DeviceAPIService) GetPendingDeviceForReplaceExecute(r DeviceAPIGetPendingDeviceForReplaceRequest) (*OperationResponseGridVODeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetPendingDeviceForReplace")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/replace-device/list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIGetReplaceRecordRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r DeviceAPIGetReplaceRecordRequest) Execute() (*OperationResponseDeviceReplaceSettingVO, *http.Response, error) {
+	return r.ApiService.GetReplaceRecordExecute(r)
+}
+
+/*
+GetReplaceRecord Get replace record
+
+Get replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return DeviceAPIGetReplaceRecordRequest
+*/
+func (a *DeviceAPIService) GetReplaceRecord(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIGetReplaceRecordRequest {
+	return DeviceAPIGetReplaceRecordRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceReplaceSettingVO
+func (a *DeviceAPIService) GetReplaceRecordExecute(r DeviceAPIGetReplaceRecordRequest) (*OperationResponseDeviceReplaceSettingVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceReplaceSettingVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetReplaceRecord")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/replace-device"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetRollingUpgradeResRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -9119,12 +11314,12 @@ func (r DeviceAPIGetRollingUpgradeResRequest) Execute() (*OperationResponseRolli
 /*
 GetRollingUpgradeRes Get the result of the given rolling upgrade task
 
-Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Get the result of the rolling upgrade task. The results include whether the task is finished and how many devices have not completed the upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param taskId Task ID. The ID is the return value of 'Start batch rolling upgrade' interface.
+ @param taskId Task ID
  @return DeviceAPIGetRollingUpgradeResRequest
 */
 func (a *DeviceAPIService) GetRollingUpgradeRes(ctx context.Context, omadacId string, siteId string, taskId string) DeviceAPIGetRollingUpgradeResRequest {
@@ -9245,7 +11440,7 @@ func (r DeviceAPIGetSingleForgetProcessRequest) Execute() (*OperationResponseWit
 /*
 GetSingleForgetProcess Get forget process of device
 
-Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+Get forget process of one device from batch-forget. The expire time of result for each device is 300 seconds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9374,7 +11569,7 @@ func (r DeviceAPIGetSingleMoveSiteProcessRequest) Execute() (*OperationResponseW
 /*
 GetSingleMoveSiteProcess Get move site process of device
 
-Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
+Get move site process of one device from batch-move-site. The expire time of result for each device is 300 seconds<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-1001  -  Invalid request parameters.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-39050  -  This device does not exist.<br/>-39104  -  The current request parameters do not exist or the request result has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9487,6 +11682,127 @@ func (a *DeviceAPIService) GetSingleMoveSiteProcessExecute(r DeviceAPIGetSingleM
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIGetSiteDeviceStatForFilterRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+}
+
+func (r DeviceAPIGetSiteDeviceStatForFilterRequest) Execute() (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error) {
+	return r.ApiService.GetSiteDeviceStatForFilterExecute(r)
+}
+
+/*
+GetSiteDeviceStatForFilter Query the statistics of the filter list for site devices
+
+Query the statistics of the filter list for site devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIGetSiteDeviceStatForFilterRequest
+*/
+func (a *DeviceAPIService) GetSiteDeviceStatForFilter(ctx context.Context, omadacId string, siteId string) DeviceAPIGetSiteDeviceStatForFilterRequest {
+	return DeviceAPIGetSiteDeviceStatForFilterRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListDeviceColumnsFilterStatVO
+func (a *DeviceAPIService) GetSiteDeviceStatForFilterExecute(r DeviceAPIGetSiteDeviceStatForFilterRequest) (*OperationResponseListDeviceColumnsFilterStatVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListDeviceColumnsFilterStatVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetSiteDeviceStatForFilter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/filter/stat"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIGetTagsRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -9494,14 +11810,14 @@ type DeviceAPIGetTagsRequest struct {
 	siteId string
 }
 
-func (r DeviceAPIGetTagsRequest) Execute() ([]TagRespOpenApiVO, *http.Response, error) {
+func (r DeviceAPIGetTagsRequest) Execute() (*OperationResponseListTagRespOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetTagsExecute(r)
 }
 
 /*
 GetTags Get tag list
 
-Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Map Manager View Only
+Get tag list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Map Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9518,13 +11834,13 @@ func (a *DeviceAPIService) GetTags(ctx context.Context, omadacId string, siteId 
 }
 
 // Execute executes the request
-//  @return []TagRespOpenApiVO
-func (a *DeviceAPIService) GetTagsExecute(r DeviceAPIGetTagsRequest) ([]TagRespOpenApiVO, *http.Response, error) {
+//  @return OperationResponseListTagRespOpenApiVO
+func (a *DeviceAPIService) GetTagsExecute(r DeviceAPIGetTagsRequest) (*OperationResponseListTagRespOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []TagRespOpenApiVO
+		localVarReturnValue  *OperationResponseListTagRespOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.GetTags")
@@ -9626,9 +11942,9 @@ func (r DeviceAPIGetUplinkDeviceInfoRequest) Execute() (*OperationResponseListDe
 }
 
 /*
-GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site.
+GetUplinkDeviceInfo Query uplink information for specified device MAC addresses under the site
 
-Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>MSP Device Manager View Only<br/>Incidents Page View Only
+Query uplink information for specified device MAC addresses under the site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>MSP Devices Page View Only<br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9761,7 +12077,7 @@ func (r DeviceAPILocateDeviceRequest) Execute() (*OperationResponseWithoutResult
 /*
 LocateDevice Locate device
 
-Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+Locate device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9896,7 +12212,7 @@ func (r DeviceAPILocatePortsRequest) Execute() (*OperationResponseLocateOswPorts
 /*
 LocatePorts Locate multiple ports of multiple switches
 
-Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
+Locate multiple ports of multiple switches<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39005  -  Failed to adopt this device because the device is not connected.<br/>-39121  -  One or multiple devices do not support port locating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10028,12 +12344,14 @@ func (r DeviceAPIManuallyUpgradeRequest) Execute() (*OperationResponseUpgradeTas
 /*
 ManuallyUpgrade Start manually upgrade
 
-Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
+Manually upgrade the devices of the same model in the site. The firmware needs to be uploaded first. Note: Each site can only execute one multi-device upgrade task at a time, and there is a number limit of the tasks that can be executed simultaneously in the controller.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIManuallyUpgradeRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) ManuallyUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIManuallyUpgradeRequest {
 	return DeviceAPIManuallyUpgradeRequest{
@@ -10046,6 +12364,7 @@ func (a *DeviceAPIService) ManuallyUpgrade(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseUpgradeTask
+// Deprecated
 func (a *DeviceAPIService) ManuallyUpgradeExecute(r DeviceAPIManuallyUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -10060,6 +12379,138 @@ func (a *DeviceAPIService) ManuallyUpgradeExecute(r DeviceAPIManuallyUpgradeRequ
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/start-manually-upgrade"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.upgradeRequest == nil {
+		return localVarReturnValue, nil, reportError("upgradeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.upgradeRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIManuallyUpgradeNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	upgradeRequest *UpgradeRequest
+}
+
+func (r DeviceAPIManuallyUpgradeNewRequest) UpgradeRequest(upgradeRequest UpgradeRequest) DeviceAPIManuallyUpgradeNewRequest {
+	r.upgradeRequest = &upgradeRequest
+	return r
+}
+
+func (r DeviceAPIManuallyUpgradeNewRequest) Execute() (*OperationResponseUpgradeTask, *http.Response, error) {
+	return r.ApiService.ManuallyUpgradeNewExecute(r)
+}
+
+/*
+ManuallyUpgradeNew Start manually upgrade
+
+Manually upgrade the devices of the same model in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39050  -  This device does not exist.<br/>-43704  -  The file has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIManuallyUpgradeNewRequest
+*/
+func (a *DeviceAPIService) ManuallyUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIManuallyUpgradeNewRequest {
+	return DeviceAPIManuallyUpgradeNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradeTask
+func (a *DeviceAPIService) ManuallyUpgradeNewExecute(r DeviceAPIManuallyUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradeTask
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.ManuallyUpgradeNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/batch-manually-upgrade"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -10159,9 +12610,9 @@ func (r DeviceAPIModifyDeviceRememberMeRequest) Execute() (*OperationResponseWit
 }
 
 /*
-ModifyDeviceRememberMe Modify device remember Config
+ModifyDeviceRememberMe Modify device remember config
 
-Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify device remember Config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10297,7 +12748,7 @@ func (r DeviceAPIModifyReplaceRecordRequest) Execute() (*OperationResponseWithou
 /*
 ModifyReplaceRecord Modify replace record
 
-Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify replace record.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10432,7 +12883,7 @@ func (r DeviceAPIModifyTagRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 ModifyTag Modify an existing tag
 
-Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify an existing tag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10565,7 +13016,7 @@ func (r DeviceAPIMoveSiteRequest) Execute() (*OperationResponseWithoutResult, *h
 /*
 MoveSite Move site
 
-Move the device to another site. If you want to move a networked bridge AP, use the "batch move ap site" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Move the device to another site. If you want to move a networked bridge AP, use the \"batch move AP site\" interface to move all APs in the bridge network at the same time.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39050  -  This device does not exist.<br/>-39081  -  The devices have been migrated to the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10698,9 +13149,9 @@ func (r DeviceAPIMoveSiteForApsRequest) Execute() (*OperationResponseMoveSiteIdO
 }
 
 /*
-MoveSiteForAps Move aps to another site
+MoveSiteForAps Move APs to another site
 
-Move aps to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The device is already in the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Move APs to another site. If you want to move networked bridge APs, ensure all APs in the bridge network are in movable state and move them at the same time. This interface will not move non-AP devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39081  -  The devices have been migrated to the target site.<br/>-39094  -  The site type does not match the device series, pro site can only manage Omada Pro device.<br/>-39095  -  The site type does not match the device series, basic site can only manage Omada device.<br/>-39363  -  Cannot move the bridge AP(s). Please ensure all the APs in the bridge network are in movable state and move them at the same time.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10826,12 +13277,14 @@ func (r DeviceAPIOnlineCheckUpgradeRequest) Execute() (*OperationResponseUpgrade
 /*
 OnlineCheckUpgrade Start check latest firmware for all devices
 
-Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIOnlineCheckUpgradeRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) OnlineCheckUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineCheckUpgradeRequest {
 	return DeviceAPIOnlineCheckUpgradeRequest{
@@ -10844,6 +13297,7 @@ func (a *DeviceAPIService) OnlineCheckUpgrade(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseUpgradeTask
+// Deprecated
 func (a *DeviceAPIService) OnlineCheckUpgradeExecute(r DeviceAPIOnlineCheckUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -10858,6 +13312,127 @@ func (a *DeviceAPIService) OnlineCheckUpgradeExecute(r DeviceAPIOnlineCheckUpgra
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/all-devices/start-check-latest-firmware"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIOnlineCheckUpgradeNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+}
+
+func (r DeviceAPIOnlineCheckUpgradeNewRequest) Execute() (*OperationResponseUpgradeTask, *http.Response, error) {
+	return r.ApiService.OnlineCheckUpgradeNewExecute(r)
+}
+
+/*
+OnlineCheckUpgradeNew Start check latest firmware for all devices
+
+Start a task to query the latest firmware of all devices in the cloud.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIOnlineCheckUpgradeNewRequest
+*/
+func (a *DeviceAPIService) OnlineCheckUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineCheckUpgradeNewRequest {
+	return DeviceAPIOnlineCheckUpgradeNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradeTask
+func (a *DeviceAPIService) OnlineCheckUpgradeNewExecute(r DeviceAPIOnlineCheckUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradeTask
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.OnlineCheckUpgradeNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/check-firmware"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -10953,12 +13528,14 @@ func (r DeviceAPIOnlineRollingUpgradeRequest) Execute() (*OperationResponseUpgra
 /*
 OnlineRollingUpgrade Start batch rolling upgrade
 
-Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
+Batch online upgrade the devices in a certain order in the site. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIOnlineRollingUpgradeRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) OnlineRollingUpgrade(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeRequest {
 	return DeviceAPIOnlineRollingUpgradeRequest{
@@ -10971,6 +13548,7 @@ func (a *DeviceAPIService) OnlineRollingUpgrade(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseUpgradeTask
+// Deprecated
 func (a *DeviceAPIService) OnlineRollingUpgradeExecute(r DeviceAPIOnlineRollingUpgradeRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -11092,12 +13670,14 @@ func (r DeviceAPIOnlineRollingUpgradeByQueryRequest) Execute() (*OperationRespon
 /*
 OnlineRollingUpgradeByQuery Start batch rolling upgrade By Query
 
-Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.
+Perform batch online upgrades of devices in a specific order within the site, and filter them using filter conditions. It is recommended to check the firmware update status before the operation, otherwise the firmware may not be the latest version<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIOnlineRollingUpgradeByQueryRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) OnlineRollingUpgradeByQuery(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeByQueryRequest {
 	return DeviceAPIOnlineRollingUpgradeByQueryRequest{
@@ -11110,6 +13690,7 @@ func (a *DeviceAPIService) OnlineRollingUpgradeByQuery(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseUpgradeTask
+// Deprecated
 func (a *DeviceAPIService) OnlineRollingUpgradeByQueryExecute(r DeviceAPIOnlineRollingUpgradeByQueryRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -11207,6 +13788,280 @@ func (a *DeviceAPIService) OnlineRollingUpgradeByQueryExecute(r DeviceAPIOnlineR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DeviceAPIOnlineRollingUpgradeByQueryNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	rollingUpgradeRequest *RollingUpgradeRequest
+	filtersEcspFirstVersion *string
+}
+
+func (r DeviceAPIOnlineRollingUpgradeByQueryNewRequest) RollingUpgradeRequest(rollingUpgradeRequest RollingUpgradeRequest) DeviceAPIOnlineRollingUpgradeByQueryNewRequest {
+	r.rollingUpgradeRequest = &rollingUpgradeRequest
+	return r
+}
+
+// Filter query parameters, support field ecsp first version. 1: ecsp v1; 2: ecsp v2
+func (r DeviceAPIOnlineRollingUpgradeByQueryNewRequest) FiltersEcspFirstVersion(filtersEcspFirstVersion string) DeviceAPIOnlineRollingUpgradeByQueryNewRequest {
+	r.filtersEcspFirstVersion = &filtersEcspFirstVersion
+	return r
+}
+
+func (r DeviceAPIOnlineRollingUpgradeByQueryNewRequest) Execute() (*OperationResponseUpgradeTask, *http.Response, error) {
+	return r.ApiService.OnlineRollingUpgradeByQueryNewExecute(r)
+}
+
+/*
+OnlineRollingUpgradeByQueryNew Start batch rolling upgrade by query
+
+Perform batch online upgrades filtered by query.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIOnlineRollingUpgradeByQueryNewRequest
+*/
+func (a *DeviceAPIService) OnlineRollingUpgradeByQueryNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeByQueryNewRequest {
+	return DeviceAPIOnlineRollingUpgradeByQueryNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradeTask
+func (a *DeviceAPIService) OnlineRollingUpgradeByQueryNewExecute(r DeviceAPIOnlineRollingUpgradeByQueryNewRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradeTask
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.OnlineRollingUpgradeByQueryNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/online-rolling-upgrade"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.rollingUpgradeRequest == nil {
+		return localVarReturnValue, nil, reportError("rollingUpgradeRequest is required and must be specified")
+	}
+
+	if r.filtersEcspFirstVersion != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.ecspFirstVersion", r.filtersEcspFirstVersion, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.rollingUpgradeRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIOnlineRollingUpgradeNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	rollingUpgradeRequest *RollingUpgradeRequest
+}
+
+func (r DeviceAPIOnlineRollingUpgradeNewRequest) RollingUpgradeRequest(rollingUpgradeRequest RollingUpgradeRequest) DeviceAPIOnlineRollingUpgradeNewRequest {
+	r.rollingUpgradeRequest = &rollingUpgradeRequest
+	return r
+}
+
+func (r DeviceAPIOnlineRollingUpgradeNewRequest) Execute() (*OperationResponseUpgradeTask, *http.Response, error) {
+	return r.ApiService.OnlineRollingUpgradeNewExecute(r)
+}
+
+/*
+OnlineRollingUpgradeNew Start batch rolling upgrade
+
+Batch online upgrade the devices in a certain order in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIOnlineRollingUpgradeNewRequest
+*/
+func (a *DeviceAPIService) OnlineRollingUpgradeNew(ctx context.Context, omadacId string, siteId string) DeviceAPIOnlineRollingUpgradeNewRequest {
+	return DeviceAPIOnlineRollingUpgradeNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUpgradeTask
+func (a *DeviceAPIService) OnlineRollingUpgradeNewExecute(r DeviceAPIOnlineRollingUpgradeNewRequest) (*OperationResponseUpgradeTask, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUpgradeTask
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.OnlineRollingUpgradeNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/batch-rolling-upgrade"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.rollingUpgradeRequest == nil {
+		return localVarReturnValue, nil, reportError("rollingUpgradeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.rollingUpgradeRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DeviceAPIOnlineUpgradeRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -11222,7 +14077,7 @@ func (r DeviceAPIOnlineUpgradeRequest) Execute() (*OperationResponseWithoutResul
 /*
 OnlineUpgrade Start online upgrade
 
-Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to upgrade because no device is ready for upgrading.<br/>-39026  -  The upgrade file is the same with the current version.
+Upgrade the device with the latest firmware in the cloud. It is suggested to check firmware update before the operation, or the firmware might not be the latest<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39020  -  Failed to update because no device is ready for updating.<br/>-39026  -  The update file is the same with the current version.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11347,7 +14202,7 @@ func (r DeviceAPIRebootDeviceRequest) Execute() (*OperationResponseWithoutResult
 /*
 RebootDevice Reboot device
 
-Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during upgrading.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
+Reboot device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39006  -  Operation failed. This device does not exist.<br/>-39007  -  Failed to reboot this device because the device is not connected.<br/>-39008  -  To avoid damage, please do not reboot the device during updating.<br/>-39009  -  Rebooting... Please wait.<br/>-39010  -  Failed to reboot. The device is synchronizing configurations.<br/>-39011  -  Failed to reboot. The controller is making provision for the device.<br/>-39012  -  Failed to send the reboot command to the device.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11478,13 +14333,15 @@ func (r DeviceAPIRetryAddDeviceRequest) Execute() (*OperationResponseRetryAddDev
 /*
 RetryAddDevice Retry add device
 
-Retry add device<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Manager Access<br/>Site Add Device Manager Access
+Deprecated add/retry path; use the device retry endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Adopt Device Page Access<br/>Site Add Device Page Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return DeviceAPIRetryAddDeviceRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) RetryAddDevice(ctx context.Context, omadacId string, siteId string, deviceMac string) DeviceAPIRetryAddDeviceRequest {
 	return DeviceAPIRetryAddDeviceRequest{
@@ -11498,6 +14355,7 @@ func (a *DeviceAPIService) RetryAddDevice(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseRetryAddDeviceRespOpenApiVO
+// Deprecated
 func (a *DeviceAPIService) RetryAddDeviceExecute(r DeviceAPIRetryAddDeviceRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -11593,146 +14451,6 @@ func (a *DeviceAPIService) RetryAddDeviceExecute(r DeviceAPIRetryAddDeviceReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIRetryAddDeviceByMspRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	mspId string
-	customerId string
-	siteId string
-	deviceMac string
-	retryAddDeviceOpenApiVO *RetryAddDeviceOpenApiVO
-}
-
-func (r DeviceAPIRetryAddDeviceByMspRequest) RetryAddDeviceOpenApiVO(retryAddDeviceOpenApiVO RetryAddDeviceOpenApiVO) DeviceAPIRetryAddDeviceByMspRequest {
-	r.retryAddDeviceOpenApiVO = &retryAddDeviceOpenApiVO
-	return r
-}
-
-func (r DeviceAPIRetryAddDeviceByMspRequest) Execute() (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error) {
-	return r.ApiService.RetryAddDeviceByMspExecute(r)
-}
-
-/*
-RetryAddDeviceByMsp retry add device in msp view
-
-retry add device in msp view<br/><br/>The interface requires one of the permissions: <br/>MSP Adopt Device Manager Access<br/>MSP Add Device Manager Access
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @return DeviceAPIRetryAddDeviceByMspRequest
-*/
-func (a *DeviceAPIService) RetryAddDeviceByMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) DeviceAPIRetryAddDeviceByMspRequest {
-	return DeviceAPIRetryAddDeviceByMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		deviceMac: deviceMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseRetryAddDeviceRespOpenApiVO
-func (a *DeviceAPIService) RetryAddDeviceByMspExecute(r DeviceAPIRetryAddDeviceByMspRequest) (*OperationResponseRetryAddDeviceRespOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseRetryAddDeviceRespOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.RetryAddDeviceByMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/add/retry"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.retryAddDeviceOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("retryAddDeviceOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.retryAddDeviceOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DeviceAPISearchGlobalDeviceRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -11740,7 +14458,7 @@ type DeviceAPISearchGlobalDeviceRequest struct {
 	searchKey *string
 }
 
-// searchKey
+// Fuzzy query parameters, support field device name, site name.
 func (r DeviceAPISearchGlobalDeviceRequest) SearchKey(searchKey string) DeviceAPISearchGlobalDeviceRequest {
 	r.searchKey = &searchKey
 	return r
@@ -11751,9 +14469,9 @@ func (r DeviceAPISearchGlobalDeviceRequest) Execute() (*OperationResponseGlobalS
 }
 
 /*
-SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions.
+SearchGlobalDevice Global search for devices returns the devices under the sites that have permissions
 
-Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Global search for devices returns the devices under the sites that have permissions.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11861,402 +14579,6 @@ func (a *DeviceAPIService) SearchGlobalDeviceExecute(r DeviceAPISearchGlobalDevi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DeviceAPIUnbindActiveDeviceBySnRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	siteId string
-	unbindActiveDeviceSnOpenApiVO *UnbindActiveDeviceSnOpenApiVO
-}
-
-func (r DeviceAPIUnbindActiveDeviceBySnRequest) UnbindActiveDeviceSnOpenApiVO(unbindActiveDeviceSnOpenApiVO UnbindActiveDeviceSnOpenApiVO) DeviceAPIUnbindActiveDeviceBySnRequest {
-	r.unbindActiveDeviceSnOpenApiVO = &unbindActiveDeviceSnOpenApiVO
-	return r
-}
-
-func (r DeviceAPIUnbindActiveDeviceBySnRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.UnbindActiveDeviceBySnExecute(r)
-}
-
-/*
-UnbindActiveDeviceBySn Change the license from the old device to the new device
-
-Change the license from the old device to the new device (using the same license).<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DeviceAPIUnbindActiveDeviceBySnRequest
-*/
-func (a *DeviceAPIService) UnbindActiveDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindActiveDeviceBySnRequest {
-	return DeviceAPIUnbindActiveDeviceBySnRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *DeviceAPIService) UnbindActiveDeviceBySnExecute(r DeviceAPIUnbindActiveDeviceBySnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.UnbindActiveDeviceBySn")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/sn-unbind-active"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.unbindActiveDeviceSnOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("unbindActiveDeviceSnOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.unbindActiveDeviceSnOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type DeviceAPIUnbindDeviceRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	siteId string
-	unbindDeviceOpenApiVO *UnbindDeviceOpenApiVO
-}
-
-func (r DeviceAPIUnbindDeviceRequest) UnbindDeviceOpenApiVO(unbindDeviceOpenApiVO UnbindDeviceOpenApiVO) DeviceAPIUnbindDeviceRequest {
-	r.unbindDeviceOpenApiVO = &unbindDeviceOpenApiVO
-	return r
-}
-
-func (r DeviceAPIUnbindDeviceRequest) Execute() ([]UnbindDeviceRespVO, *http.Response, error) {
-	return r.ApiService.UnbindDeviceExecute(r)
-}
-
-/*
-UnbindDevice Batch unbind devices
-
-Batch unbind devices.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DeviceAPIUnbindDeviceRequest
-*/
-func (a *DeviceAPIService) UnbindDevice(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindDeviceRequest {
-	return DeviceAPIUnbindDeviceRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return []UnbindDeviceRespVO
-func (a *DeviceAPIService) UnbindDeviceExecute(r DeviceAPIUnbindDeviceRequest) ([]UnbindDeviceRespVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  []UnbindDeviceRespVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.UnbindDevice")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/unbind"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.unbindDeviceOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("unbindDeviceOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.unbindDeviceOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type DeviceAPIUnbindDeviceBySnRequest struct {
-	ctx context.Context
-	ApiService DeviceAPI
-	omadacId string
-	siteId string
-	unbindDeviceSnOpenApiVO *UnbindDeviceSnOpenApiVO
-}
-
-func (r DeviceAPIUnbindDeviceBySnRequest) UnbindDeviceSnOpenApiVO(unbindDeviceSnOpenApiVO UnbindDeviceSnOpenApiVO) DeviceAPIUnbindDeviceBySnRequest {
-	r.unbindDeviceSnOpenApiVO = &unbindDeviceSnOpenApiVO
-	return r
-}
-
-func (r DeviceAPIUnbindDeviceBySnRequest) Execute() ([]UnbindDeviceSnRespVO, *http.Response, error) {
-	return r.ApiService.UnbindDeviceBySnExecute(r)
-}
-
-/*
-UnbindDeviceBySn Batch unbind devices by SN
-
-Batch unbind devices by SN.<br/><br/>The interface requires one of the permissions: <br/>Site Bind/Unbind License Manager Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DeviceAPIUnbindDeviceBySnRequest
-*/
-func (a *DeviceAPIService) UnbindDeviceBySn(ctx context.Context, omadacId string, siteId string) DeviceAPIUnbindDeviceBySnRequest {
-	return DeviceAPIUnbindDeviceBySnRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return []UnbindDeviceSnRespVO
-func (a *DeviceAPIService) UnbindDeviceBySnExecute(r DeviceAPIUnbindDeviceBySnRequest) ([]UnbindDeviceSnRespVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  []UnbindDeviceSnRespVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.UnbindDeviceBySn")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/sn-unbind"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.unbindDeviceSnOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("unbindDeviceSnOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.unbindDeviceSnOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DeviceAPIUpdateDeviceTagRequest struct {
 	ctx context.Context
 	ApiService DeviceAPI
@@ -12277,12 +14599,14 @@ func (r DeviceAPIUpdateDeviceTagRequest) Execute() (*BatchTagRespOpenApiVO, *htt
 /*
 UpdateDeviceTag Set device tag for given devices
 
-Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIUpdateDeviceTagRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) UpdateDeviceTag(ctx context.Context, omadacId string, siteId string) DeviceAPIUpdateDeviceTagRequest {
 	return DeviceAPIUpdateDeviceTagRequest{
@@ -12295,6 +14619,7 @@ func (a *DeviceAPIService) UpdateDeviceTag(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return BatchTagRespOpenApiVO
+// Deprecated
 func (a *DeviceAPIService) UpdateDeviceTagExecute(r DeviceAPIUpdateDeviceTagRequest) (*BatchTagRespOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -12309,6 +14634,138 @@ func (a *DeviceAPIService) UpdateDeviceTagExecute(r DeviceAPIUpdateDeviceTagRequ
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/multi-devices/tag"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.setTagOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("setTagOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.setTagOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIUpdateDeviceTagNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	setTagOpenApiVO *SetTagOpenApiVO
+}
+
+func (r DeviceAPIUpdateDeviceTagNewRequest) SetTagOpenApiVO(setTagOpenApiVO SetTagOpenApiVO) DeviceAPIUpdateDeviceTagNewRequest {
+	r.setTagOpenApiVO = &setTagOpenApiVO
+	return r
+}
+
+func (r DeviceAPIUpdateDeviceTagNewRequest) Execute() (*OperationResponseBatchTagRespOpenApiVO, *http.Response, error) {
+	return r.ApiService.UpdateDeviceTagNewExecute(r)
+}
+
+/*
+UpdateDeviceTagNew Set device tag for given devices
+
+Set device tag for given devices.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIUpdateDeviceTagNewRequest
+*/
+func (a *DeviceAPIService) UpdateDeviceTagNew(ctx context.Context, omadacId string, siteId string) DeviceAPIUpdateDeviceTagNewRequest {
+	return DeviceAPIUpdateDeviceTagNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBatchTagRespOpenApiVO
+func (a *DeviceAPIService) UpdateDeviceTagNewExecute(r DeviceAPIUpdateDeviceTagNewRequest) (*OperationResponseBatchTagRespOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBatchTagRespOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.UpdateDeviceTagNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/batch-set-tag"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -12410,12 +14867,14 @@ func (r DeviceAPIUploadUpgradeFileRequest) Execute() (*OperationResponseFile, *h
 /*
 UploadUpgradeFile Upload device firmware
 
-Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for upgrading.<br/>-39022  -  This file size is too large.
+Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for updating.<br/>-39022  -  This file size is too large.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DeviceAPIUploadUpgradeFileRequest
+
+Deprecated
 */
 func (a *DeviceAPIService) UploadUpgradeFile(ctx context.Context, omadacId string, siteId string) DeviceAPIUploadUpgradeFileRequest {
 	return DeviceAPIUploadUpgradeFileRequest{
@@ -12428,6 +14887,7 @@ func (a *DeviceAPIService) UploadUpgradeFile(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseFile
+// Deprecated
 func (a *DeviceAPIService) UploadUpgradeFileExecute(r DeviceAPIUploadUpgradeFileRequest) (*OperationResponseFile, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -12442,6 +14902,152 @@ func (a *DeviceAPIService) UploadUpgradeFileExecute(r DeviceAPIUploadUpgradeFile
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/upgrade-file"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DeviceAPIUploadUpgradeFileNewRequest struct {
+	ctx context.Context
+	ApiService DeviceAPI
+	omadacId string
+	siteId string
+	file *os.File
+}
+
+// Upload a file in request body.
+func (r DeviceAPIUploadUpgradeFileNewRequest) File(file *os.File) DeviceAPIUploadUpgradeFileNewRequest {
+	r.file = file
+	return r
+}
+
+func (r DeviceAPIUploadUpgradeFileNewRequest) Execute() (*OperationResponseFile, *http.Response, error) {
+	return r.ApiService.UploadUpgradeFileNewExecute(r)
+}
+
+/*
+UploadUpgradeFileNew Upload device firmware
+
+Upload device firmware for manually upgrade.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39021  -  Invalid file for updating.<br/>-39022  -  This file size is too large.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DeviceAPIUploadUpgradeFileNewRequest
+*/
+func (a *DeviceAPIService) UploadUpgradeFileNew(ctx context.Context, omadacId string, siteId string) DeviceAPIUploadUpgradeFileNewRequest {
+	return DeviceAPIUploadUpgradeFileNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseFile
+func (a *DeviceAPIService) UploadUpgradeFileNewExecute(r DeviceAPIUploadUpgradeFileNewRequest) (*OperationResponseFile, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DeviceAPIService.UploadUpgradeFileNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/devices/upgrade-file"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 

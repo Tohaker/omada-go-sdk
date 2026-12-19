@@ -19,12 +19,19 @@ var _ MappedNullable = &OsgLanStatVO{}
 
 // OsgLanStatVO struct for OsgLanStatVO
 type OsgLanStatVO struct {
+	// Number of connected LAN clients.
 	ClientNum *int32 `json:"clientNum,omitempty"`
+	// LAN IP address.
 	Ip *string `json:"ip,omitempty"`
+	// LAN network name.
 	LanName *string `json:"lanName,omitempty"`
+	// LAN port IPv6 configuration.
 	LanPortIpv6Config *OsgLanPortIpv6ConfigVO `json:"lanPortIpv6Config,omitempty"`
+	// Total received traffic.
 	Rx *int64 `json:"rx,omitempty"`
+	// Total transmitted traffic.
 	Tx *int64 `json:"tx,omitempty"`
+	// LAN VLAN identifier.
 	Vlan *int32 `json:"vlan,omitempty"`
 }
 

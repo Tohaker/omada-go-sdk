@@ -22,6 +22,21 @@ func Test_omada_ThreatManagementAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test ThreatManagementAPIService BatchDeleteThreatList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ThreatManagementAPI.BatchDeleteThreatList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ThreatManagementAPIService DeleteThreatList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

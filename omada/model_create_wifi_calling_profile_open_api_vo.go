@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the CreateWifiCallingProfileOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -20,19 +22,23 @@ var _ MappedNullable = &CreateWifiCallingProfileOpenApiVO{}
 // CreateWifiCallingProfileOpenApiVO struct for CreateWifiCallingProfileOpenApiVO
 type CreateWifiCallingProfileOpenApiVO struct {
 	// carrierList
-	CarrierList []CarrierOpenApiVO `json:"carrierList,omitempty"`
+	CarrierList []CarrierOpenApiVO `json:"carrierList"`
 	// Description of the Wi-Fi calling profile. It should contain 1 to 32 UTF-8 characters.
 	Description *string `json:"description,omitempty"`
 	// Wi-Fi Calling Profile Name. It should contain 1 to 32 UTF-8 characters.
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
+
+type _CreateWifiCallingProfileOpenApiVO CreateWifiCallingProfileOpenApiVO
 
 // NewCreateWifiCallingProfileOpenApiVO instantiates a new CreateWifiCallingProfileOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWifiCallingProfileOpenApiVO() *CreateWifiCallingProfileOpenApiVO {
+func NewCreateWifiCallingProfileOpenApiVO(carrierList []CarrierOpenApiVO, name string) *CreateWifiCallingProfileOpenApiVO {
 	this := CreateWifiCallingProfileOpenApiVO{}
+	this.CarrierList = carrierList
+	this.Name = name
 	return &this
 }
 
@@ -44,34 +50,26 @@ func NewCreateWifiCallingProfileOpenApiVOWithDefaults() *CreateWifiCallingProfil
 	return &this
 }
 
-// GetCarrierList returns the CarrierList field value if set, zero value otherwise.
+// GetCarrierList returns the CarrierList field value
 func (o *CreateWifiCallingProfileOpenApiVO) GetCarrierList() []CarrierOpenApiVO {
-	if o == nil || IsNil(o.CarrierList) {
+	if o == nil {
 		var ret []CarrierOpenApiVO
 		return ret
 	}
+
 	return o.CarrierList
 }
 
-// GetCarrierListOk returns a tuple with the CarrierList field value if set, nil otherwise
+// GetCarrierListOk returns a tuple with the CarrierList field value
 // and a boolean to check if the value has been set.
 func (o *CreateWifiCallingProfileOpenApiVO) GetCarrierListOk() ([]CarrierOpenApiVO, bool) {
-	if o == nil || IsNil(o.CarrierList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.CarrierList, true
 }
 
-// HasCarrierList returns a boolean if a field has been set.
-func (o *CreateWifiCallingProfileOpenApiVO) HasCarrierList() bool {
-	if o != nil && !IsNil(o.CarrierList) {
-		return true
-	}
-
-	return false
-}
-
-// SetCarrierList gets a reference to the given []CarrierOpenApiVO and assigns it to the CarrierList field.
+// SetCarrierList sets field value
 func (o *CreateWifiCallingProfileOpenApiVO) SetCarrierList(v []CarrierOpenApiVO) {
 	o.CarrierList = v
 }
@@ -108,36 +106,28 @@ func (o *CreateWifiCallingProfileOpenApiVO) SetDescription(v string) {
 	o.Description = &v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *CreateWifiCallingProfileOpenApiVO) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *CreateWifiCallingProfileOpenApiVO) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *CreateWifiCallingProfileOpenApiVO) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *CreateWifiCallingProfileOpenApiVO) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
 func (o CreateWifiCallingProfileOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -150,16 +140,50 @@ func (o CreateWifiCallingProfileOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o CreateWifiCallingProfileOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CarrierList) {
-		toSerialize["carrierList"] = o.CarrierList
-	}
+	toSerialize["carrierList"] = o.CarrierList
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
+	toSerialize["name"] = o.Name
 	return toSerialize, nil
+}
+
+func (o *CreateWifiCallingProfileOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"carrierList",
+		"name",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCreateWifiCallingProfileOpenApiVO := _CreateWifiCallingProfileOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCreateWifiCallingProfileOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateWifiCallingProfileOpenApiVO(varCreateWifiCallingProfileOpenApiVO)
+
+	return err
 }
 
 type NullableCreateWifiCallingProfileOpenApiVO struct {

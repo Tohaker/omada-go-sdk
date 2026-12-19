@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ClientMode** | Pointer to **int32** | Client mode should be a value as follows: 0: Client-To-Site, 1: Site-To-Site. | [optional] 
 **GroupId** | Pointer to **string** | Group ID of the SSL VPN user. User group can be created using &#39;Create SSL VPN user group&#39; interface, and User Group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | [optional] 
 **LocalIp** | Pointer to **string** | Local IP of the VPN user. | [optional] 
-**MaxConnections** | Pointer to **int32** | Max connections should be within the range of 1–100. | [optional] 
+**MaxConnections** | Pointer to **int32** | Max connections of the VPN user. | [optional] 
 **Password** | Pointer to **string** | Password of the VPN user. | [optional] 
 **Protocol** | Pointer to **int32** | Protocol should be a value as follows: 0: L2TP or PPTP; 1: openVPN; 2: SSL VPN. | [optional] 
 **Servers** | Pointer to **[]string** | Servers of the VPN user. Server can be created using &#39;Create client-to-site VPN server&#39; interface, and server ID can be obtained from &#39;Get client-to-site VPN server list&#39; interface. | [optional] 

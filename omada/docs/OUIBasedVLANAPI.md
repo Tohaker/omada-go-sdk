@@ -1,25 +1,25 @@
 # OUIBasedVLANAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateApOuiBasedVlan**](OUIBasedVLANAPI.md#createapouibasedvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules | Create Ap oui based vlan
-[**CreateSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#createswitchouibasedvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules | Create Switch oui based vlan
-[**DeleteApOuiBasedVlan**](OUIBasedVLANAPI.md#deleteapouibasedvlan) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} | Delete Ap oui based vlan
-[**DeleteSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#deleteswitchouibasedvlan) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} | Delete Switch oui based vlan
-[**EnableAutoAddVlan**](OUIBasedVLANAPI.md#enableautoaddvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan | Enable the site and device auto add vlan.
-[**GetAllSupportAutoAddVlanSwitchList**](OUIBasedVLANAPI.md#getallsupportautoaddvlanswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan | Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
-[**GetGridApOuiBasedVlan**](OUIBasedVLANAPI.md#getgridapouibasedvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules | Get Ap oui based vlan list
-[**GetGridSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#getgridswitchouibasedvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules | Get Switch oui based vlan list
-[**GetOuiBasedVlanSwitchList**](OUIBasedVLANAPI.md#getouibasedvlanswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches | Get all oui based vlan switch list.
-[**GetSwitchList**](OUIBasedVLANAPI.md#getswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/support-device | Get switch list of supporting oui based vlan
-[**GetWhetherAllSwitchSupportAutoAddVlan**](OUIBasedVLANAPI.md#getwhetherallswitchsupportautoaddvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support | Get whether all switches support oui rule auto add vlan.
-[**GetWhetherExistAllowAllPortOrLagsForRuleCreation**](OUIBasedVLANAPI.md#getwhetherexistallowallportorlagsforrulecreation) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check | Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
-[**GetWhetherExistAllowAllPortOrLagsForRuleModification**](OUIBasedVLANAPI.md#getwhetherexistallowallportorlagsforrulemodification) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check | Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
-[**GetWhetherSiteOpenAutoAddVlan**](OUIBasedVLANAPI.md#getwhethersiteopenautoaddvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan | Get whether site open oui rule auto add vlan.
-[**ModifyApOuiBasedVlan**](OUIBasedVLANAPI.md#modifyapouibasedvlan) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} | Modify Ap oui based vlan
-[**ModifySwitchOuiBasedVlan**](OUIBasedVLANAPI.md#modifyswitchouibasedvlan) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} | Modify Switch oui based vlan
+[**CreateApOuiBasedVlan**](OUIBasedVLANAPI.md#createapouibasedvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules | Create AP OUI based VLAN
+[**CreateSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#createswitchouibasedvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules | Create switch OUI based VLAN
+[**DeleteApOuiBasedVlan**](OUIBasedVLANAPI.md#deleteapouibasedvlan) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} | Delete AP OUI based VLAN
+[**DeleteSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#deleteswitchouibasedvlan) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} | Delete switch OUI based VLAN
+[**EnableAutoAddVlan**](OUIBasedVLANAPI.md#enableautoaddvlan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/enable-auto-add-vlan | Enable the site and device auto add VLAN
+[**GetAllSupportAutoAddVlanSwitchList**](OUIBasedVLANAPI.md#getallsupportautoaddvlanswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/support-auto-add-vlan | Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(LAG) VLAN
+[**GetGridApOuiBasedVlan**](OUIBasedVLANAPI.md#getgridapouibasedvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules | Get AP OUI based VLAN list
+[**GetGridSwitchOuiBasedVlan**](OUIBasedVLANAPI.md#getgridswitchouibasedvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules | Get switch OUI based VLAN list
+[**GetOuiBasedVlanSwitchList**](OUIBasedVLANAPI.md#getouibasedvlanswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches | Get all OUI based VLAN switch list
+[**GetSwitchList**](OUIBasedVLANAPI.md#getswitchlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/support-device | Get switch list of supporting OUI based VLAN
+[**GetWhetherAllSwitchSupportAutoAddVlan**](OUIBasedVLANAPI.md#getwhetherallswitchsupportautoaddvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/auto-add-vlan-all-support | Get whether all switches support OUI rule auto add VLAN
+[**GetWhetherExistAllowAllPortOrLagsForRuleCreation**](OUIBasedVLANAPI.md#getwhetherexistallowallportorlagsforrulecreation) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/check | Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation
+[**GetWhetherExistAllowAllPortOrLagsForRuleModification**](OUIBasedVLANAPI.md#getwhetherexistallowallportorlagsforrulemodification) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/switches/{ouiBasedVlanId}/check | Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification
+[**GetWhetherSiteOpenAutoAddVlan**](OUIBasedVLANAPI.md#getwhethersiteopenautoaddvlan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/whether-auto-add-vlan | Get whether site open OUI rule auto add VLAN
+[**ModifyApOuiBasedVlan**](OUIBasedVLANAPI.md#modifyapouibasedvlan) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ap-oui-rules/{ouiBasedVlanId} | Modify AP OUI based VLAN
+[**ModifySwitchOuiBasedVlan**](OUIBasedVLANAPI.md#modifyswitchouibasedvlan) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/{ouiBasedVlanId} | Modify switch OUI based VLAN
 
 
 
@@ -27,7 +27,7 @@ Method | HTTP request | Description
 
 > OperationResponseResIdOpenApiVO CreateApOuiBasedVlan(ctx, omadacId, siteId).OuiBasedVlanApOpenApiVO(ouiBasedVlanApOpenApiVO).Execute()
 
-Create Ap oui based vlan
+Create AP OUI based VLAN
 
 
 
@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResIdOpenApiVO CreateSwitchOuiBasedVlan(ctx, omadacId, siteId).OuiBasedVlanSwitchOpenApiVO(ouiBasedVlanSwitchOpenApiVO).Execute()
 
-Create Switch oui based vlan
+Create switch OUI based VLAN
 
 
 
@@ -177,7 +177,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteApOuiBasedVlan(ctx, omadacId, siteId, ouiBasedVlanId).Execute()
 
-Delete Ap oui based vlan
+Delete AP OUI based VLAN
 
 
 
@@ -253,7 +253,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteSwitchOuiBasedVlan(ctx, omadacId, siteId, ouiBasedVlanId).Execute()
 
-Delete Switch oui based vlan
+Delete switch OUI based VLAN
 
 
 
@@ -329,7 +329,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse EnableAutoAddVlan(ctx, omadacId, siteId).Execute()
 
-Enable the site and device auto add vlan.
+Enable the site and device auto add VLAN
 
 
 
@@ -402,7 +402,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOuiBasedVlanDeviceInfoVO GetAllSupportAutoAddVlanSwitchList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Name(name).Execute()
 
-Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
+Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(LAG) VLAN
 
 
 
@@ -419,10 +419,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	name := "name_example" // string | Switch name. Support fuzzy search (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -453,10 +453,10 @@ Other parameters are passed through a pointer to a apiGetAllSupportAutoAddVlanSw
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **name** | **string** | Switch name. Support fuzzy search | 
 
 ### Return type
@@ -481,7 +481,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOuiBasedVlanApQueryOpenApiVO GetGridApOuiBasedVlan(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Ap oui based vlan list
+Get AP OUI based VLAN list
 
 
 
@@ -500,8 +500,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -533,8 +533,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -558,7 +558,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOuiBasedVlanSwitchQueryOpenApiVO GetGridSwitchOuiBasedVlan(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Switch oui based vlan list
+Get switch OUI based VLAN list
 
 
 
@@ -577,8 +577,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -610,8 +610,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -635,7 +635,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOuiBasedVlanGridVOSwitchDataVO GetOuiBasedVlanSwitchList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get all oui based vlan switch list.
+Get all OUI based VLAN switch list
 
 
 
@@ -652,10 +652,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -685,10 +685,10 @@ Other parameters are passed through a pointer to a apiGetOuiBasedVlanSwitchListR
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -712,7 +712,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOuiBasedVlanDeviceInfoVO GetSwitchList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Name(name).Execute()
 
-Get switch list of supporting oui based vlan
+Get switch list of supporting OUI based VLAN
 
 
 
@@ -729,10 +729,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	name := "name_example" // string | Switch name. Support fuzzy search (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -763,10 +763,10 @@ Other parameters are passed through a pointer to a apiGetSwitchListRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **name** | **string** | Switch name. Support fuzzy search | 
 
 ### Return type
@@ -791,7 +791,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOuiBasedVlanDeviceAutoAddVlanVO GetWhetherAllSwitchSupportAutoAddVlan(ctx, omadacId, siteId).Execute()
 
-Get whether all switches support oui rule auto add vlan.
+Get whether all switches support OUI rule auto add VLAN
 
 
 
@@ -864,7 +864,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO GetWhetherExistAllowAllPortOrLagsForRuleCreation(ctx, omadacId, siteId).OuiBasedVlanRuleVO(ouiBasedVlanRuleVO).Execute()
 
-Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
+Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation
 
 
 
@@ -939,7 +939,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO GetWhetherExistAllowAllPortOrLagsForRuleModification(ctx, omadacId, siteId, ouiBasedVlanId).OuiBasedVlanRuleVO(ouiBasedVlanRuleVO).Execute()
 
-Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
+Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification
 
 
 
@@ -1017,7 +1017,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOuiBasedVlanSiteAutoAddVlanVO GetWhetherSiteOpenAutoAddVlan(ctx, omadacId, siteId).Execute()
 
-Get whether site open oui rule auto add vlan.
+Get whether site open OUI rule auto add VLAN
 
 
 
@@ -1090,7 +1090,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyApOuiBasedVlan(ctx, omadacId, siteId, ouiBasedVlanId).OuiBasedVlanApOpenApiVO(ouiBasedVlanApOpenApiVO).Execute()
 
-Modify Ap oui based vlan
+Modify AP OUI based VLAN
 
 
 
@@ -1168,7 +1168,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySwitchOuiBasedVlan(ctx, omadacId, siteId, ouiBasedVlanId).OuiBasedVlanSwitchOpenApiVO(ouiBasedVlanSwitchOpenApiVO).Execute()
 
-Modify Switch oui based vlan
+Modify switch OUI based VLAN
 
 
 

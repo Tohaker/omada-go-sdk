@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GatewayAlert** | Pointer to [**AlertVO**](AlertVO.md) |  | [optional] 
+**GatewayAlert** | Pointer to [**AlertVO**](AlertVO.md) | Gateway alert | [optional] 
 **GatewayUltilization** | Pointer to [**[]GatewayCpuMemUtilListVO**](GatewayCpuMemUtilListVO.md) | Gateway CPU and memory utilization | [optional] 
 
 ## Methods

@@ -37,6 +37,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WiredNetworkAPIService BatchIsolateLanNetwork1ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.BatchIsolateLanNetwork1ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WiredNetworkAPIService CheckNetworkParamWhenCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -130,6 +145,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WiredNetworkAPIService CheckVirtualWanDeletion", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.CheckVirtualWanDeletion(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WiredNetworkAPIService CheckVirtualWanUsed1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -206,21 +236,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService CreateLanNetwork", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.CreateLanNetwork(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WiredNetworkAPIService CreateLanNetworkV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -236,14 +251,14 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService CreateLanProfile", func(t *testing.T) {
+	t.Run("Test WiredNetworkAPIService CreateLanNetworkV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.WiredNetworkAPI.CreateLanProfile(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.WiredNetworkAPI.CreateLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -259,6 +274,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.CreateOswLanProfile(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService CreateOswLanProfileByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.CreateOswLanProfileByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -328,22 +358,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService DeleteLanProfile", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var profileId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.DeleteLanProfile(context.Background(), omadacId, siteId, profileId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WiredNetworkAPIService DeleteOswLanProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -353,6 +367,22 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var profileId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.DeleteOswLanProfile(context.Background(), omadacId, siteId, profileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService DeleteOswLanProfileByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var profileId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.DeleteOswLanProfileByVersionHeader(context.Background(), omadacId, siteId, profileId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -384,6 +414,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetAllInterfacesForBatchIsolate1(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService GetAllInterfacesForBatchIsolate1ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetAllInterfacesForBatchIsolate1ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -476,6 +521,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetAvailableVirtualWan(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService GetAvailableVirtualWanVlanId", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetAvailableVirtualWanVlanId(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -608,6 +668,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WiredNetworkAPIService GetGridClientsByNetwork", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetGridClientsByNetwork(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WiredNetworkAPIService GetGridLanDns", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -685,21 +760,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService GetInterfaceLanNetwork", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.GetInterfaceLanNetwork(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WiredNetworkAPIService GetInterfaceLanNetworkV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -708,6 +768,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetInterfaceLanNetworkV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService GetInterfaceLanNetworkV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetInterfaceLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -808,21 +883,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService GetLanNetworkList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.GetLanNetworkList(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WiredNetworkAPIService GetLanNetworkListV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -838,6 +898,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WiredNetworkAPIService GetLanNetworkListV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetLanNetworkListV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WiredNetworkAPIService GetLanNetworkListV3", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -846,21 +921,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetLanNetworkListV3(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test WiredNetworkAPIService GetLanProfileList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.GetLanProfileList(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -951,6 +1011,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetOswLanProfileList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService GetOswLanProfileListByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetOswLanProfileListByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1069,6 +1144,21 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WiredNetworkAPIService GetSpeedTestSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetSpeedTestSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test WiredNetworkAPIService GetSpeedTestV2Setting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1138,6 +1228,22 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.GetUseNativeNetworkOswV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService GetVlanInterfaceInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var networkId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.GetVlanInterfaceInfo(context.Background(), omadacId, siteId, networkId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1319,22 +1425,6 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService ModifyLanNetwork", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var networkId string
-
-		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifyLanNetwork(context.Background(), omadacId, siteId, networkId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test WiredNetworkAPIService ModifyLanNetworkV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1351,15 +1441,15 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test WiredNetworkAPIService ModifyLanProfile", func(t *testing.T) {
+	t.Run("Test WiredNetworkAPIService ModifyLanNetworkV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var profileId string
+		var networkId string
 
-		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifyLanProfile(context.Background(), omadacId, siteId, profileId).Execute()
+		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifyLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId, networkId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1391,6 +1481,37 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var profileId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifyOswLanProfile(context.Background(), omadacId, siteId, profileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService ModifyOswLanProfileByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var profileId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifyOswLanProfileByVersionHeader(context.Background(), omadacId, siteId, profileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService ModifySpeedTestSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.ModifySpeedTestSetting(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1513,6 +1634,36 @@ func Test_omada_WiredNetworkAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.WiredNetworkAPI.ObtainWanUnsupportedFunction(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService ObtainWanUnsupportedFunctionV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.ObtainWanUnsupportedFunctionV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test WiredNetworkAPIService QuickCreateVlanNetwork", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.WiredNetworkAPI.QuickCreateVlanNetwork(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

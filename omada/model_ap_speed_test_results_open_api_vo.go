@@ -23,7 +23,7 @@ type ApSpeedTestResultsOpenApiVO struct {
 	MainTesting *bool `json:"mainTesting,omitempty"`
 	// The MAC address of the AP that initiates the speed measurement when the current device is measuring.
 	SourceAP *string `json:"sourceAP,omitempty"`
-	// Speed measurement results of uplink and downlink devices.
+	// Speed measurement results of the uplink and downlink devices. The map key is the device MAC address, and the map value is the speed test result of that device.
 	SpeedTestResult *map[string]ApSpeedTestResultOpenApiVO `json:"speedTestResult,omitempty"`
 	// The MAC address of the AP whose speed is being measured when the current device is measuring.
 	TargetAP *string `json:"targetAP,omitempty"`

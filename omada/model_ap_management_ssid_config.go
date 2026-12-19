@@ -23,15 +23,18 @@ var _ MappedNullable = &ApManagementSsidConfig{}
 type ApManagementSsidConfig struct {
 	// SSID broadcast config status. True: enable, false: disable.
 	Broadcast bool `json:"broadcast"`
-	EntSetting *ApMgtSsidEnterpriseSettingOpenApiVO `json:"entSetting,omitempty"`
 	// SSID name. It should contain 1 to 32 UTF-8 characters.
 	Name string `json:"name"`
+	// WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal).
 	PskSetting *ApMgtSsidPskSettingOpenApiVO `json:"pskSetting,omitempty"`
 	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal. 
 	Security int32 `json:"security"`
 	// SSID config status. True: enable, false: disable.
 	Status bool `json:"status"`
+	// SSID VLAN configuration.
 	VlanSetting *ApMgtSsidVlanSettingOpenApiVO `json:"vlanSetting,omitempty"`
+	// WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
+	WpaSetting *ApMgtSsidEnterpriseSettingOpenApiVO `json:"wpaSetting,omitempty"`
 }
 
 type _ApManagementSsidConfig ApManagementSsidConfig
@@ -79,38 +82,6 @@ func (o *ApManagementSsidConfig) GetBroadcastOk() (*bool, bool) {
 // SetBroadcast sets field value
 func (o *ApManagementSsidConfig) SetBroadcast(v bool) {
 	o.Broadcast = v
-}
-
-// GetEntSetting returns the EntSetting field value if set, zero value otherwise.
-func (o *ApManagementSsidConfig) GetEntSetting() ApMgtSsidEnterpriseSettingOpenApiVO {
-	if o == nil || IsNil(o.EntSetting) {
-		var ret ApMgtSsidEnterpriseSettingOpenApiVO
-		return ret
-	}
-	return *o.EntSetting
-}
-
-// GetEntSettingOk returns a tuple with the EntSetting field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApManagementSsidConfig) GetEntSettingOk() (*ApMgtSsidEnterpriseSettingOpenApiVO, bool) {
-	if o == nil || IsNil(o.EntSetting) {
-		return nil, false
-	}
-	return o.EntSetting, true
-}
-
-// HasEntSetting returns a boolean if a field has been set.
-func (o *ApManagementSsidConfig) HasEntSetting() bool {
-	if o != nil && !IsNil(o.EntSetting) {
-		return true
-	}
-
-	return false
-}
-
-// SetEntSetting gets a reference to the given ApMgtSsidEnterpriseSettingOpenApiVO and assigns it to the EntSetting field.
-func (o *ApManagementSsidConfig) SetEntSetting(v ApMgtSsidEnterpriseSettingOpenApiVO) {
-	o.EntSetting = &v
 }
 
 // GetName returns the Name field value
@@ -249,6 +220,38 @@ func (o *ApManagementSsidConfig) SetVlanSetting(v ApMgtSsidVlanSettingOpenApiVO)
 	o.VlanSetting = &v
 }
 
+// GetWpaSetting returns the WpaSetting field value if set, zero value otherwise.
+func (o *ApManagementSsidConfig) GetWpaSetting() ApMgtSsidEnterpriseSettingOpenApiVO {
+	if o == nil || IsNil(o.WpaSetting) {
+		var ret ApMgtSsidEnterpriseSettingOpenApiVO
+		return ret
+	}
+	return *o.WpaSetting
+}
+
+// GetWpaSettingOk returns a tuple with the WpaSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApManagementSsidConfig) GetWpaSettingOk() (*ApMgtSsidEnterpriseSettingOpenApiVO, bool) {
+	if o == nil || IsNil(o.WpaSetting) {
+		return nil, false
+	}
+	return o.WpaSetting, true
+}
+
+// HasWpaSetting returns a boolean if a field has been set.
+func (o *ApManagementSsidConfig) HasWpaSetting() bool {
+	if o != nil && !IsNil(o.WpaSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetWpaSetting gets a reference to the given ApMgtSsidEnterpriseSettingOpenApiVO and assigns it to the WpaSetting field.
+func (o *ApManagementSsidConfig) SetWpaSetting(v ApMgtSsidEnterpriseSettingOpenApiVO) {
+	o.WpaSetting = &v
+}
+
 func (o ApManagementSsidConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -260,9 +263,6 @@ func (o ApManagementSsidConfig) MarshalJSON() ([]byte, error) {
 func (o ApManagementSsidConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["broadcast"] = o.Broadcast
-	if !IsNil(o.EntSetting) {
-		toSerialize["entSetting"] = o.EntSetting
-	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.PskSetting) {
 		toSerialize["pskSetting"] = o.PskSetting
@@ -271,6 +271,9 @@ func (o ApManagementSsidConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize["status"] = o.Status
 	if !IsNil(o.VlanSetting) {
 		toSerialize["vlanSetting"] = o.VlanSetting
+	}
+	if !IsNil(o.WpaSetting) {
+		toSerialize["wpaSetting"] = o.WpaSetting
 	}
 	return toSerialize, nil
 }

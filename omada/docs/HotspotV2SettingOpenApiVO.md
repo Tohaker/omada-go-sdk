@@ -6,17 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AvailabilityIpv4** | Pointer to **int32** | Available type information of IPv4 addresses.&lt;br /&gt;Parameter availabilityIpv4 should be a value as follows: [0: Address type not available; 1: Public IPv4 address available; 2: Port-restricted IPv4 address available; 3: Single NATed private IPv4 address available; 4: Double NATed private IPv4 address available; 5: Port-restricted IPv4 address and single NATed IPv4 address available; 6: Port-restricted IPv4 address and double NATed IPv4 address available; 7: Availability of the address type is not known]. | [optional] 
 **AvailabilityIpv6** | Pointer to **int32** | Available type information of IPv6 addresses.&lt;br /&gt; Parameter availabilityIpv6 should be a value as follows: [0: Address type not available; 1: Address type available; 2: Availability of the address type not known]. | [optional] 
-**DgafDisable** | Pointer to **bool** | Whether to enable DGAF(downstream group-addressed forwarding) disable mode.&lt;br /&gt;In DGAF disable mode, the AP will not forward downstream multicast and broadcast packets. | [optional] 
+**DgafDisable** | Pointer to **bool** | Whether to enable DGAF(downstream group-addressed forwarding) disable mode. true: enabled; false: disabled. In DGAF disable mode, the AP will not forward downstream multicast and broadcast packets. | [optional] 
 **HeSsid** | Pointer to **string** | Homogenous Extended Service Set Identifier, it is used to identify the same type of ESS network set.&lt;br /&gt;Note: HESSID should be consistent with one of the BSSIDs of the APs in the zone. | [optional] 
-**HotspotV2Enable** | **bool** | Whether Hotspot2.0 is enabled.&lt;br /&gt;If hotspot2.0 is disabled, other parameters in Hotspot2.0 will be invalid. | 
-**Internet** | Pointer to **bool** | Internet access support status (network reachability), which indicates that the network is allowed to access the Internet. | [optional] 
+**HotspotV2Enable** | **bool** | Whether Hotspot2.0 is enabled. true: enabled; false: disabled. If hotspot2.0 is disabled, other parameters in Hotspot2.0 will be invalid. | 
+**Internet** | Pointer to **bool** | Internet access support status (network reachability). true: the network is allowed to access the Internet; false: the network is not allowed to access the Internet. | [optional] 
 **NetworkType** | Pointer to **int32** | Specify the 802.11u network type.&lt;br /&gt; Parameter networkType should be a value as follows: [0: Private network; 1: Private network with guest access; 2: Chargeable public network; 3: Free public network; 4: Personal device network; 5: Emergency services only network; 14: Test or experimental; 15: Wildcard]. | [optional] 
 **OperatorDomain** | Pointer to **string** | Enter the domain name of the hotspot operator.&lt;br /&gt;For example, www.omadanetworks.com. | [optional] 
 **OperatorFriendly** | Pointer to **string** | Hotspot network operator friendly name.&lt;br /&gt;Note:Parameter operatorFriendly should contain between 1 and 64 visible ASCII characters, with no Spaces at the beginning and end, and Spaces in between. | [optional] 
 **PlmnId** | Pointer to [**[]PlmnIdOpenApiVO**](PlmnIdOpenApiVO.md) | PLMN ID list, enter PLMN ID of 802.11u 3GPP cellular network.&lt;br /&gt;Note: Up to 6 entries are allowed for the PLMN ID list. | [optional] 
 **RealmList** | Pointer to [**[]RealmOpenApiVO**](RealmOpenApiVO.md) | Add a profile to identify and describe a NAI (Network Access Identifier) realm accessible using the AP, and the method that this NAI realm uses for authentication.&lt;br /&gt;Note: Up to 10 entries are allowed for the NAI Realm list. | [optional] 
 **RoamingConsortiumOi** | Pointer to [**[]RoamingConsortiumOiOpenApiVO**](RoamingConsortiumOiOpenApiVO.md) | Roaming Consortium Oi list, enter the 802.11u roaming organization identifiers.&lt;br /&gt;Note: Up to 3 entries are allowed for the Roaming Consortium Oi list. | [optional] 
-**VenueInfo** | Pointer to [**VenueInfoOpenApiVO**](VenueInfoOpenApiVO.md) |  | [optional] 
+**VenueInfo** | Pointer to [**VenueInfoOpenApiVO**](VenueInfoOpenApiVO.md) | Indicates the venue information using the combination of the network&#39;s venue group and venue type (using the international building code). | [optional] 
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CallingCode** | Pointer to **string** | Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 5.4.1 of the Open API Access Guide. | [optional] 
-**CountryCode** | Pointer to **string** | Country code should contain 2 characters. Country code must be entered when entering the calling code. For the values of Country code, refer to section 5.4.1 of the Open API Access Guide. | [optional] 
+**CallingCode** | Pointer to **string** | Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
+**CountryCode** | Pointer to **string** | Country code should contain 2 characters. Country code must be entered when entering the calling code. For the values of Country code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **Phone** | **string** | Allowed phone numbers. | 
 
 ## Methods

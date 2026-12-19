@@ -22,9 +22,9 @@ var _ MappedNullable = &ClearDpiDataRequest{}
 // ClearDpiDataRequest struct for ClearDpiDataRequest
 type ClearDpiDataRequest struct {
 	// End timestamp, in seconds, such as 1682000000
-	End int64 `json:"end"`
+	EndTime int64 `json:"endTime"`
 	// Start timestamp, in seconds, such as 1682000000
-	Start int64 `json:"start"`
+	StartTime int64 `json:"startTime"`
 }
 
 type _ClearDpiDataRequest ClearDpiDataRequest
@@ -33,10 +33,10 @@ type _ClearDpiDataRequest ClearDpiDataRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClearDpiDataRequest(end int64, start int64) *ClearDpiDataRequest {
+func NewClearDpiDataRequest(endTime int64, startTime int64) *ClearDpiDataRequest {
 	this := ClearDpiDataRequest{}
-	this.End = end
-	this.Start = start
+	this.EndTime = endTime
+	this.StartTime = startTime
 	return &this
 }
 
@@ -48,52 +48,52 @@ func NewClearDpiDataRequestWithDefaults() *ClearDpiDataRequest {
 	return &this
 }
 
-// GetEnd returns the End field value
-func (o *ClearDpiDataRequest) GetEnd() int64 {
+// GetEndTime returns the EndTime field value
+func (o *ClearDpiDataRequest) GetEndTime() int64 {
 	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return o.End
+	return o.EndTime
 }
 
-// GetEndOk returns a tuple with the End field value
+// GetEndTimeOk returns a tuple with the EndTime field value
 // and a boolean to check if the value has been set.
-func (o *ClearDpiDataRequest) GetEndOk() (*int64, bool) {
+func (o *ClearDpiDataRequest) GetEndTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.End, true
+	return &o.EndTime, true
 }
 
-// SetEnd sets field value
-func (o *ClearDpiDataRequest) SetEnd(v int64) {
-	o.End = v
+// SetEndTime sets field value
+func (o *ClearDpiDataRequest) SetEndTime(v int64) {
+	o.EndTime = v
 }
 
-// GetStart returns the Start field value
-func (o *ClearDpiDataRequest) GetStart() int64 {
+// GetStartTime returns the StartTime field value
+func (o *ClearDpiDataRequest) GetStartTime() int64 {
 	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return o.Start
+	return o.StartTime
 }
 
-// GetStartOk returns a tuple with the Start field value
+// GetStartTimeOk returns a tuple with the StartTime field value
 // and a boolean to check if the value has been set.
-func (o *ClearDpiDataRequest) GetStartOk() (*int64, bool) {
+func (o *ClearDpiDataRequest) GetStartTimeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Start, true
+	return &o.StartTime, true
 }
 
-// SetStart sets field value
-func (o *ClearDpiDataRequest) SetStart(v int64) {
-	o.Start = v
+// SetStartTime sets field value
+func (o *ClearDpiDataRequest) SetStartTime(v int64) {
+	o.StartTime = v
 }
 
 func (o ClearDpiDataRequest) MarshalJSON() ([]byte, error) {
@@ -106,8 +106,8 @@ func (o ClearDpiDataRequest) MarshalJSON() ([]byte, error) {
 
 func (o ClearDpiDataRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["end"] = o.End
-	toSerialize["start"] = o.Start
+	toSerialize["endTime"] = o.EndTime
+	toSerialize["startTime"] = o.StartTime
 	return toSerialize, nil
 }
 
@@ -116,8 +116,8 @@ func (o *ClearDpiDataRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"end",
-		"start",
+		"endTime",
+		"startTime",
 	}
 
 	allProperties := make(map[string]interface{})

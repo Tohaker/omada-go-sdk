@@ -17,7 +17,7 @@ import (
 // checks if the GatewayCpuMemUtilListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewayCpuMemUtilListVO{}
 
-// GatewayCpuMemUtilListVO Gateway CPU and memory utilization
+// GatewayCpuMemUtilListVO struct for GatewayCpuMemUtilListVO
 type GatewayCpuMemUtilListVO struct {
 	// Device CPU utilization rate
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`

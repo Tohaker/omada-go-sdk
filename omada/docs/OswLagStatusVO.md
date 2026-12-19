@@ -6,13 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BlockedType** | Pointer to **int32** | Blocked Type | [optional] 
 **BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
+**DownCauseModules** | Pointer to **[]int32** | List of modules that caused the port down. Values: 0: Link Down, 1: Admin Down, 2: LBD, 3: Storm Control (Broadcast), 4: Storm Control (Multicast), 5: DDM, 6: DLDP, 7: MFD, 8: MAD, 9: MLAG, 10: NETSEC (ARP Protection). | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
-**LagId** | Pointer to **int32** | Lag ID | [optional] 
+**GlobalBlockedIds** | Pointer to **[]string** | Global blocked ID list. Reported only when the block module is LBD, MSTP, or ERPS. For LBD, the list contains VLAN IDs; for MSTP, Instance IDs; for ERPS, Ring IDs. | [optional] 
+**Id** | Pointer to **int32** | Lag ID | [optional] 
+**LagId** | Pointer to **int32** | Lag ID. The field will be removed in a future release; use id instead. | [optional] 
 **LagType** | Pointer to **int32** | LagType should be a value as follows: 1: static; 2: LACP | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G | [optional] 
 **LinkStatus** | Pointer to **int32** | Link Status should be a value as follows: 1: link up; 0: link down | [optional] 
 **Name** | Pointer to **string** | Lag name | [optional] 
 **Ports** | Pointer to **[]int32** | Ports member | [optional] 
+**Rj45ModuleStatus** | Pointer to **int32** | RJ45 Module Status | [optional] 
 **Rx** | Pointer to **int64** | Rx | [optional] 
 **RxRate** | Pointer to **int64** | Rx Rate | [optional] 
 **StandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | Standard Ports | [optional] 
@@ -90,6 +94,31 @@ SetBlockedVlans sets BlockedVlans field to given value.
 
 HasBlockedVlans returns a boolean if a field has been set.
 
+### GetDownCauseModules
+
+`func (o *OswLagStatusVO) GetDownCauseModules() []int32`
+
+GetDownCauseModules returns the DownCauseModules field if non-nil, zero value otherwise.
+
+### GetDownCauseModulesOk
+
+`func (o *OswLagStatusVO) GetDownCauseModulesOk() (*[]int32, bool)`
+
+GetDownCauseModulesOk returns a tuple with the DownCauseModules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDownCauseModules
+
+`func (o *OswLagStatusVO) SetDownCauseModules(v []int32)`
+
+SetDownCauseModules sets DownCauseModules field to given value.
+
+### HasDownCauseModules
+
+`func (o *OswLagStatusVO) HasDownCauseModules() bool`
+
+HasDownCauseModules returns a boolean if a field has been set.
+
 ### GetDuplex
 
 `func (o *OswLagStatusVO) GetDuplex() int32`
@@ -114,6 +143,56 @@ SetDuplex sets Duplex field to given value.
 `func (o *OswLagStatusVO) HasDuplex() bool`
 
 HasDuplex returns a boolean if a field has been set.
+
+### GetGlobalBlockedIds
+
+`func (o *OswLagStatusVO) GetGlobalBlockedIds() []string`
+
+GetGlobalBlockedIds returns the GlobalBlockedIds field if non-nil, zero value otherwise.
+
+### GetGlobalBlockedIdsOk
+
+`func (o *OswLagStatusVO) GetGlobalBlockedIdsOk() (*[]string, bool)`
+
+GetGlobalBlockedIdsOk returns a tuple with the GlobalBlockedIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGlobalBlockedIds
+
+`func (o *OswLagStatusVO) SetGlobalBlockedIds(v []string)`
+
+SetGlobalBlockedIds sets GlobalBlockedIds field to given value.
+
+### HasGlobalBlockedIds
+
+`func (o *OswLagStatusVO) HasGlobalBlockedIds() bool`
+
+HasGlobalBlockedIds returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *OswLagStatusVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswLagStatusVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswLagStatusVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswLagStatusVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLagId
 
@@ -264,6 +343,31 @@ SetPorts sets Ports field to given value.
 `func (o *OswLagStatusVO) HasPorts() bool`
 
 HasPorts returns a boolean if a field has been set.
+
+### GetRj45ModuleStatus
+
+`func (o *OswLagStatusVO) GetRj45ModuleStatus() int32`
+
+GetRj45ModuleStatus returns the Rj45ModuleStatus field if non-nil, zero value otherwise.
+
+### GetRj45ModuleStatusOk
+
+`func (o *OswLagStatusVO) GetRj45ModuleStatusOk() (*int32, bool)`
+
+GetRj45ModuleStatusOk returns a tuple with the Rj45ModuleStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRj45ModuleStatus
+
+`func (o *OswLagStatusVO) SetRj45ModuleStatus(v int32)`
+
+SetRj45ModuleStatus sets Rj45ModuleStatus field to given value.
+
+### HasRj45ModuleStatus
+
+`func (o *OswLagStatusVO) HasRj45ModuleStatus() bool`
+
+HasRj45ModuleStatus returns a boolean if a field has been set.
 
 ### GetRx
 

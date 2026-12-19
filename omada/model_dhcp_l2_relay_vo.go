@@ -17,7 +17,7 @@ import (
 // checks if the DhcpL2RelayVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpL2RelayVO{}
 
-// DhcpL2RelayVO DHCPL2RelaySettings
+// DhcpL2RelayVO struct for DhcpL2RelayVO
 type DhcpL2RelayVO struct {
 	// Enable
 	Enable *bool `json:"enable,omitempty"`

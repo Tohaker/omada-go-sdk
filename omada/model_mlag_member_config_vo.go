@@ -19,11 +19,11 @@ import (
 // checks if the MlagMemberConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MlagMemberConfigVO{}
 
-// MlagMemberConfigVO M-LAG group members configuration
+// MlagMemberConfigVO struct for MlagMemberConfigVO
 type MlagMemberConfigVO struct {
 	// Whether the DAD enable.
 	DadEnable bool `json:"dadEnable"`
-	// DAD Link Ports(This parameter is required when DAD is enabled.)
+	// DAD Link Ports(This parameter is required when DAD is enabled. Only 1 port can be selected.)
 	DadLinkPorts []string `json:"dadLinkPorts,omitempty"`
 	// DAD Local IP
 	DadLocalIp *string `json:"dadLocalIp,omitempty"`

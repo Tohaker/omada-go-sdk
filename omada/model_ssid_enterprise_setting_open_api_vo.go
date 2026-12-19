@@ -19,11 +19,11 @@ import (
 // checks if the SsidEnterpriseSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidEnterpriseSettingOpenApiVO{}
 
-// SsidEnterpriseSettingOpenApiVO WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
+// SsidEnterpriseSettingOpenApiVO struct for SsidEnterpriseSettingOpenApiVO
 type SsidEnterpriseSettingOpenApiVO struct {
-	// WPA-Enterprise encryption. This is necessary when the value of security is 2(WPA-Enterprise); It should be a value as follows: 1: Auto; 3: AES; 4: AES-GCM 256; 5:AES-CNSA; 6:CCMP_128; When versionEnt is WPA3-Enterprise, Parameter [encryptionEnt] must be AES/AES-GCM 256/AES-CNSA/CCMP-128, and if ssid only enable 6G or contains 6G and enable mlo, Parameter [encryptionEnt] can not be AES.
+	// WPA-Enterprise encryption. This is necessary when the value of security is 2(WPA-Enterprise); It should be a value as follows: 1: Auto; 3: AES; 4: AES-GCM 256; 5:AES-CNSA; 6:CCMP_128; When versionEnt is WPA3-Enterprise, Parameter [encryptionEnt] must be AES/AES-GCM 256/AES-CNSA/CCMP-128, and if ssid only enable 6G or contains 6G and enable mlo, Parameter [encryptionEnt] can not be AES. Required.
 	EncryptionEnt int32 `json:"encryptionEnt"`
-	// WPA-Enterprise SSID group key update period config status. True: enable, false: disable.
+	// WPA-Enterprise SSID group key update period config status. true: enabled; false: disabled. Required.
 	GikRekeyEntEnable bool `json:"gikRekeyEntEnable"`
 	// WPA-Enterprise SSID group key update period interval unit config. It should be a value as follows: 0: Seconds; 1: Minutes; 2: Hours.
 	IntervalEntType *int32 `json:"intervalEntType,omitempty"`
@@ -33,9 +33,9 @@ type SsidEnterpriseSettingOpenApiVO struct {
 	NasIdMode *int32 `json:"nasIdMode,omitempty"`
 	// This field represents RADIUS Profile ID. RADIUS Profile(RADIUS Profile Template) can be created using Create a new RADIUS profile(Create a new RADIUS profile template) interface, and RADIUS Profile ID(RADIUS Profile Template ID) can be obtained from Get RADIUS profile list(Get RADIUS profile template list) interface.
 	RadiusProfileId string `json:"radiusProfileId"`
-	// WPA-Enterprise SSID group key update period interval config. When the value of Parameter [intervalEntType] is 0(Seconds), it should be within the range of 30-86400; when the value of Parameter [intervalEntType] is 1(Minutes), it should be within the range of 1-1440; when the value of Parameter [intervalEntType] is 2(Hours), it should be within the range of 1-24.
+	// WPA-Enterprise SSID group key update period interval config. Unit: second.When the value of Parameter [intervalEntType] is 0(Seconds), it should be within the range of 30-86400; when the value of Parameter [intervalEntType] is 1(Minutes), it should be within the range of 1-1440; when the value of Parameter [intervalEntType] is 2(Hours), it should be within the range of 1-24. The unit is determined by the value of [intervalEntType].
 	RekeyEntInterval *int32 `json:"rekeyEntInterval,omitempty"`
-	// WPA-Enterprise version. This is necessary when the value of security is 2(WPA-Enterprise); It should be a value as follows: 1: WPA-Enterprise; 2: WPA2-Enterprise; 3: WPA/WPA2-Enterprise; 4.WPA3-Enterprise.
+	// WPA-Enterprise version. This is necessary when the value of security is 2(WPA-Enterprise); It should be a value as follows: 1: WPA-Enterprise; 2: WPA2-Enterprise; 3: WPA/WPA2-Enterprise; 4: WPA3-Enterprise. Required.
 	VersionEnt int32 `json:"versionEnt"`
 }
 

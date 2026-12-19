@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PoePortIds** | Pointer to **[]int32** | List of ports supporting Poe. | [optional] 
+**PoeStandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | List of standard ports (unit/slot/port) of the device, used to identify ports of stack members. | [optional] 
 **PortNum** | Pointer to **int32** | Total port num. | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetPoePortIds sets PoePortIds field to given value.
 `func (o *DevicePoePorts) HasPoePortIds() bool`
 
 HasPoePortIds returns a boolean if a field has been set.
+
+### GetPoeStandardPorts
+
+`func (o *DevicePoePorts) GetPoeStandardPorts() []OswStandPortVO`
+
+GetPoeStandardPorts returns the PoeStandardPorts field if non-nil, zero value otherwise.
+
+### GetPoeStandardPortsOk
+
+`func (o *DevicePoePorts) GetPoeStandardPortsOk() (*[]OswStandPortVO, bool)`
+
+GetPoeStandardPortsOk returns a tuple with the PoeStandardPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoeStandardPorts
+
+`func (o *DevicePoePorts) SetPoeStandardPorts(v []OswStandPortVO)`
+
+SetPoeStandardPorts sets PoeStandardPorts field to given value.
+
+### HasPoeStandardPorts
+
+`func (o *DevicePoePorts) HasPoeStandardPorts() bool`
+
+HasPoeStandardPorts returns a boolean if a field has been set.
 
 ### GetPortNum
 

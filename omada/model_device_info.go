@@ -19,27 +19,31 @@ var _ MappedNullable = &DeviceInfo{}
 
 // DeviceInfo struct for DeviceInfo
 type DeviceInfo struct {
-	// Indicates whether the device is activated.
+	// Indicates whether the device is activated (only for CBC). true: The device is activated; false: The device is not activated.
 	Active *bool `json:"active,omitempty"`
-	// The compatible type of device.
+	// AP-specific information, exists when the device type is AP.
+	ApInfo *ApInfo `json:"apInfo,omitempty"`
+	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
-	// Device cpuUtil
+	// Real-time CPU utilization percentage; for example, 1 means 1%.
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	DetailStatus *int32 `json:"detailStatus,omitempty"`
 	// Device series type. 0 means basic, 1 means pro.
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Device uplink port duplex mode, duplex should be a value as follows: 0: Auto; 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Whether the device is a factory device.
+	Factory *bool `json:"factory,omitempty"`
 	// The device firmware version.
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-	// Whether the device is in white list.
+	// Whether the device is in white list. true: The device is in the whitelist; false: The device is not in the whitelist.
 	InWhiteList *bool `json:"inWhiteList,omitempty"`
 	// Device IP
 	Ip *string `json:"ip,omitempty"`
 	// Device IPv6 list
-	Ipv6 []string `json:"ipv6,omitempty"`
-	// Device lastSeen
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Last time the device was seen, as a Unix timestamp in milliseconds.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Device license status (Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
@@ -47,7 +51,7 @@ type DeviceInfo struct {
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 	// Device MAC
 	Mac *string `json:"mac,omitempty"`
-	// Device memUtil
+	// Real-time memory utilization percentage; for example, 50 means 50%.
 	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Device model name with version
 	Model *string `json:"model,omitempty"`
@@ -57,21 +61,23 @@ type DeviceInfo struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name
 	Name *string `json:"name,omitempty"`
+	// OSW-specific information, exists when the device type is OSW.
+	OswInfo *OswInfoOpenApiVO `json:"oswInfo,omitempty"`
 	// Device public IP
 	PublicIp *string `json:"publicIp,omitempty"`
 	// Device serial number
 	Sn *string `json:"sn,omitempty"`
-	// Device status should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated
+	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	Status *int32 `json:"status,omitempty"`
 	// Switch subtype should be a value as follows: smart: Non-Agile Series Switch; es: Agile Series Switch.
 	Subtype *string `json:"subtype,omitempty"`
-	// Whether the device supports AFC.
+	// Whether the device supports AFC. true: supportAfc is supported; false: supportAfc is not supported.
 	SupportAfc *bool `json:"supportAfc,omitempty"`
-	// Whether the device can be adopted by the site.
+	// Whether the device can be adopted by the site. true: The device can be adopted by the site; false: The device cannot be adopted by the site.
 	SwitchConsistent *bool `json:"switchConsistent,omitempty"`
 	// Device tag name
 	TagName *string `json:"tagName,omitempty"`
-	// Device type
+	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
 	// Uplink device mac
 	UplinkDeviceMac *string `json:"uplinkDeviceMac,omitempty"`
@@ -79,8 +85,10 @@ type DeviceInfo struct {
 	UplinkDeviceName *string `json:"uplinkDeviceName,omitempty"`
 	// Uplink device port
 	UplinkDevicePort *string `json:"uplinkDevicePort,omitempty"`
-	// Device uptime
+	// Device running duration in a human-readable format, for example: 0 days 00:44:09.
 	Uptime *string `json:"uptime,omitempty"`
+	// Software version, such as \"2.5.0,\" extracted from DeviceDO.firmwareVersion - \"2.5.0 Build 20190118 Rel. 64821.\"
+	Version *string `json:"version,omitempty"`
 }
 
 // NewDeviceInfo instantiates a new DeviceInfo object
@@ -130,6 +138,38 @@ func (o *DeviceInfo) HasActive() bool {
 // SetActive gets a reference to the given bool and assigns it to the Active field.
 func (o *DeviceInfo) SetActive(v bool) {
 	o.Active = &v
+}
+
+// GetApInfo returns the ApInfo field value if set, zero value otherwise.
+func (o *DeviceInfo) GetApInfo() ApInfo {
+	if o == nil || IsNil(o.ApInfo) {
+		var ret ApInfo
+		return ret
+	}
+	return *o.ApInfo
+}
+
+// GetApInfoOk returns a tuple with the ApInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetApInfoOk() (*ApInfo, bool) {
+	if o == nil || IsNil(o.ApInfo) {
+		return nil, false
+	}
+	return o.ApInfo, true
+}
+
+// HasApInfo returns a boolean if a field has been set.
+func (o *DeviceInfo) HasApInfo() bool {
+	if o != nil && !IsNil(o.ApInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetApInfo gets a reference to the given ApInfo and assigns it to the ApInfo field.
+func (o *DeviceInfo) SetApInfo(v ApInfo) {
+	o.ApInfo = &v
 }
 
 // GetCompatible returns the Compatible field value if set, zero value otherwise.
@@ -292,6 +332,38 @@ func (o *DeviceInfo) SetDuplex(v int32) {
 	o.Duplex = &v
 }
 
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *DeviceInfo) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *DeviceInfo) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *DeviceInfo) SetFactory(v bool) {
+	o.Factory = &v
+}
+
 // GetFirmwareVersion returns the FirmwareVersion field value if set, zero value otherwise.
 func (o *DeviceInfo) GetFirmwareVersion() string {
 	if o == nil || IsNil(o.FirmwareVersion) {
@@ -388,36 +460,36 @@ func (o *DeviceInfo) SetIp(v string) {
 	o.Ip = &v
 }
 
-// GetIpv6 returns the Ipv6 field value if set, zero value otherwise.
-func (o *DeviceInfo) GetIpv6() []string {
-	if o == nil || IsNil(o.Ipv6) {
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *DeviceInfo) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
 		var ret []string
 		return ret
 	}
-	return o.Ipv6
+	return o.Ipv6List
 }
 
-// GetIpv6Ok returns a tuple with the Ipv6 field value if set, nil otherwise
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceInfo) GetIpv6Ok() ([]string, bool) {
-	if o == nil || IsNil(o.Ipv6) {
+func (o *DeviceInfo) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
 		return nil, false
 	}
-	return o.Ipv6, true
+	return o.Ipv6List, true
 }
 
-// HasIpv6 returns a boolean if a field has been set.
-func (o *DeviceInfo) HasIpv6() bool {
-	if o != nil && !IsNil(o.Ipv6) {
+// HasIpv6List returns a boolean if a field has been set.
+func (o *DeviceInfo) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
 		return true
 	}
 
 	return false
 }
 
-// SetIpv6 gets a reference to the given []string and assigns it to the Ipv6 field.
-func (o *DeviceInfo) SetIpv6(v []string) {
-	o.Ipv6 = v
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *DeviceInfo) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetLastSeen returns the LastSeen field value if set, zero value otherwise.
@@ -706,6 +778,38 @@ func (o *DeviceInfo) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *DeviceInfo) SetName(v string) {
 	o.Name = &v
+}
+
+// GetOswInfo returns the OswInfo field value if set, zero value otherwise.
+func (o *DeviceInfo) GetOswInfo() OswInfoOpenApiVO {
+	if o == nil || IsNil(o.OswInfo) {
+		var ret OswInfoOpenApiVO
+		return ret
+	}
+	return *o.OswInfo
+}
+
+// GetOswInfoOk returns a tuple with the OswInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetOswInfoOk() (*OswInfoOpenApiVO, bool) {
+	if o == nil || IsNil(o.OswInfo) {
+		return nil, false
+	}
+	return o.OswInfo, true
+}
+
+// HasOswInfo returns a boolean if a field has been set.
+func (o *DeviceInfo) HasOswInfo() bool {
+	if o != nil && !IsNil(o.OswInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetOswInfo gets a reference to the given OswInfoOpenApiVO and assigns it to the OswInfo field.
+func (o *DeviceInfo) SetOswInfo(v OswInfoOpenApiVO) {
+	o.OswInfo = &v
 }
 
 // GetPublicIp returns the PublicIp field value if set, zero value otherwise.
@@ -1092,6 +1196,38 @@ func (o *DeviceInfo) SetUptime(v string) {
 	o.Uptime = &v
 }
 
+// GetVersion returns the Version field value if set, zero value otherwise.
+func (o *DeviceInfo) GetVersion() string {
+	if o == nil || IsNil(o.Version) {
+		var ret string
+		return ret
+	}
+	return *o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.Version) {
+		return nil, false
+	}
+	return o.Version, true
+}
+
+// HasVersion returns a boolean if a field has been set.
+func (o *DeviceInfo) HasVersion() bool {
+	if o != nil && !IsNil(o.Version) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersion gets a reference to the given string and assigns it to the Version field.
+func (o *DeviceInfo) SetVersion(v string) {
+	o.Version = &v
+}
+
 func (o DeviceInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1104,6 +1240,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
+	}
+	if !IsNil(o.ApInfo) {
+		toSerialize["apInfo"] = o.ApInfo
 	}
 	if !IsNil(o.Compatible) {
 		toSerialize["compatible"] = o.Compatible
@@ -1120,6 +1259,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
 	if !IsNil(o.FirmwareVersion) {
 		toSerialize["firmwareVersion"] = o.FirmwareVersion
 	}
@@ -1129,8 +1271,8 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
-	if !IsNil(o.Ipv6) {
-		toSerialize["ipv6"] = o.Ipv6
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.LastSeen) {
 		toSerialize["lastSeen"] = o.LastSeen
@@ -1158,6 +1300,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.OswInfo) {
+		toSerialize["oswInfo"] = o.OswInfo
 	}
 	if !IsNil(o.PublicIp) {
 		toSerialize["publicIp"] = o.PublicIp
@@ -1194,6 +1339,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Uptime) {
 		toSerialize["uptime"] = o.Uptime
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
 	}
 	return toSerialize, nil
 }

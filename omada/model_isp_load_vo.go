@@ -17,7 +17,7 @@ import (
 // checks if the IspLoadVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspLoadVO{}
 
-// IspLoadVO ISP Load
+// IspLoadVO struct for IspLoadVO
 type IspLoadVO struct {
 	// WAN port ISP load stat data list
 	Data []IspLoadStatVO `json:"data,omitempty"`
@@ -27,6 +27,12 @@ type IspLoadVO struct {
 	PortId *int32 `json:"portId,omitempty"`
 	// Port Name
 	PortName *string `json:"portName,omitempty"`
+	// Port total rx traffic
+	TotalDownload *int64 `json:"totalDownload,omitempty"`
+	// Port total traffic
+	TotalTraffic *int64 `json:"totalTraffic,omitempty"`
+	// Port total tx traffic
+	TotalUpload *int64 `json:"totalUpload,omitempty"`
 }
 
 // NewIspLoadVO instantiates a new IspLoadVO object
@@ -174,6 +180,102 @@ func (o *IspLoadVO) SetPortName(v string) {
 	o.PortName = &v
 }
 
+// GetTotalDownload returns the TotalDownload field value if set, zero value otherwise.
+func (o *IspLoadVO) GetTotalDownload() int64 {
+	if o == nil || IsNil(o.TotalDownload) {
+		var ret int64
+		return ret
+	}
+	return *o.TotalDownload
+}
+
+// GetTotalDownloadOk returns a tuple with the TotalDownload field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadVO) GetTotalDownloadOk() (*int64, bool) {
+	if o == nil || IsNil(o.TotalDownload) {
+		return nil, false
+	}
+	return o.TotalDownload, true
+}
+
+// HasTotalDownload returns a boolean if a field has been set.
+func (o *IspLoadVO) HasTotalDownload() bool {
+	if o != nil && !IsNil(o.TotalDownload) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalDownload gets a reference to the given int64 and assigns it to the TotalDownload field.
+func (o *IspLoadVO) SetTotalDownload(v int64) {
+	o.TotalDownload = &v
+}
+
+// GetTotalTraffic returns the TotalTraffic field value if set, zero value otherwise.
+func (o *IspLoadVO) GetTotalTraffic() int64 {
+	if o == nil || IsNil(o.TotalTraffic) {
+		var ret int64
+		return ret
+	}
+	return *o.TotalTraffic
+}
+
+// GetTotalTrafficOk returns a tuple with the TotalTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadVO) GetTotalTrafficOk() (*int64, bool) {
+	if o == nil || IsNil(o.TotalTraffic) {
+		return nil, false
+	}
+	return o.TotalTraffic, true
+}
+
+// HasTotalTraffic returns a boolean if a field has been set.
+func (o *IspLoadVO) HasTotalTraffic() bool {
+	if o != nil && !IsNil(o.TotalTraffic) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalTraffic gets a reference to the given int64 and assigns it to the TotalTraffic field.
+func (o *IspLoadVO) SetTotalTraffic(v int64) {
+	o.TotalTraffic = &v
+}
+
+// GetTotalUpload returns the TotalUpload field value if set, zero value otherwise.
+func (o *IspLoadVO) GetTotalUpload() int64 {
+	if o == nil || IsNil(o.TotalUpload) {
+		var ret int64
+		return ret
+	}
+	return *o.TotalUpload
+}
+
+// GetTotalUploadOk returns a tuple with the TotalUpload field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadVO) GetTotalUploadOk() (*int64, bool) {
+	if o == nil || IsNil(o.TotalUpload) {
+		return nil, false
+	}
+	return o.TotalUpload, true
+}
+
+// HasTotalUpload returns a boolean if a field has been set.
+func (o *IspLoadVO) HasTotalUpload() bool {
+	if o != nil && !IsNil(o.TotalUpload) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalUpload gets a reference to the given int64 and assigns it to the TotalUpload field.
+func (o *IspLoadVO) SetTotalUpload(v int64) {
+	o.TotalUpload = &v
+}
+
 func (o IspLoadVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -195,6 +297,15 @@ func (o IspLoadVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PortName) {
 		toSerialize["portName"] = o.PortName
+	}
+	if !IsNil(o.TotalDownload) {
+		toSerialize["totalDownload"] = o.TotalDownload
+	}
+	if !IsNil(o.TotalTraffic) {
+		toSerialize["totalTraffic"] = o.TotalTraffic
+	}
+	if !IsNil(o.TotalUpload) {
+		toSerialize["totalUpload"] = o.TotalUpload
 	}
 	return toSerialize, nil
 }

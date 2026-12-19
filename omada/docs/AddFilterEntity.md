@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | **string** | Description of filter. It should be 1 - 128 characters | 
+**Description** | Pointer to **string** | Description of filter. It should be 0 - 128 characters | [optional] 
 **FilterName** | **string** | Filter name. It should be 1 - 128 characters | 
 **Rules** | **[]int32** | Rule ID list can be obtained from &#39;Get rule list&#39; interface. | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewAddFilterEntity
 
-`func NewAddFilterEntity(description string, filterName string, rules []int32, ) *AddFilterEntity`
+`func NewAddFilterEntity(filterName string, rules []int32, ) *AddFilterEntity`
 
 NewAddFilterEntity instantiates a new AddFilterEntity object
 This constructor will assign default values to properties that have it defined,
@@ -46,6 +46,11 @@ and a boolean to check if the value has been set.
 
 SetDescription sets Description field to given value.
 
+### HasDescription
+
+`func (o *AddFilterEntity) HasDescription() bool`
+
+HasDescription returns a boolean if a field has been set.
 
 ### GetFilterName
 

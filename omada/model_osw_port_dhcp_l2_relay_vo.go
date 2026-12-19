@@ -17,7 +17,7 @@ import (
 // checks if the OswPortDhcpL2RelayVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortDhcpL2RelayVO{}
 
-// OswPortDhcpL2RelayVO Dhcp L2 Relay Setting
+// OswPortDhcpL2RelayVO struct for OswPortDhcpL2RelayVO
 type OswPortDhcpL2RelayVO struct {
 	// Circuit ID
 	CircuitId *string `json:"circuitId,omitempty"`

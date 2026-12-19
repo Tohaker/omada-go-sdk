@@ -21,10 +21,15 @@ var _ MappedNullable = &VirtualWanIpv4SettingConfigOpenApiVO{}
 
 // VirtualWanIpv4SettingConfigOpenApiVO VirtualWanIpv4SettingConfigOpenApiVO
 type VirtualWanIpv4SettingConfigOpenApiVO struct {
+	// When the proto of IPv4 is dhcp, ipv4Dhcp cannot be empty.
 	Ipv4Dhcp *VirtualWanIpv4DhcpOpenApiVO `json:"ipv4Dhcp,omitempty"`
+	// When the proto of IPv4 is ipoa, ipv4Ipoa cannot be empty.
 	Ipv4Ipoa *VirtualWanIpv4IpoaOpenApiVO `json:"ipv4Ipoa,omitempty"`
+	// When the proto of IPv4 is pppoa, ipv4Pppoa cannot be empty.
 	Ipv4Pppoa *VirtualWanIpv4PppoaOpenApiVO `json:"ipv4Pppoa,omitempty"`
+	// When the proto of IPv4 is pppoe, ipv4Pppoe cannot be empty.
 	Ipv4Pppoe *VirtualWanIpv4PppoeOpenApiVO `json:"ipv4Pppoe,omitempty"`
+	// When the proto of IPv4 is static, ipv4Static cannot be empty.
 	Ipv4Static *VirtualWanIpv4StaticOpenApiVO `json:"ipv4Static,omitempty"`
 	// Virtual WAN IPv4 protocol type: static, dhcp, pppoe for all connections; pppoa and ipoa options are only available for ADSL modulation connections. The configuration for the selected protocol type is required and must not be empty (e.g., ipv4Static for static).
 	Proto string `json:"proto"`

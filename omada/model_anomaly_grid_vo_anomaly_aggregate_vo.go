@@ -19,12 +19,13 @@ var _ MappedNullable = &AnomalyGridVOAnomalyAggregateVO{}
 
 // AnomalyGridVOAnomalyAggregateVO struct for AnomalyGridVOAnomalyAggregateVO
 type AnomalyGridVOAnomalyAggregateVO struct {
+	Statistic *InsightAnomalyStatVO `json:"Statistic,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []AnomalyAggregateVO `json:"data,omitempty"`
-	Statistic *InsightAnomalyStatVO `json:"statistic,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
 }
@@ -44,6 +45,38 @@ func NewAnomalyGridVOAnomalyAggregateVO() *AnomalyGridVOAnomalyAggregateVO {
 func NewAnomalyGridVOAnomalyAggregateVOWithDefaults() *AnomalyGridVOAnomalyAggregateVO {
 	this := AnomalyGridVOAnomalyAggregateVO{}
 	return &this
+}
+
+// GetStatistic returns the Statistic field value if set, zero value otherwise.
+func (o *AnomalyGridVOAnomalyAggregateVO) GetStatistic() InsightAnomalyStatVO {
+	if o == nil || IsNil(o.Statistic) {
+		var ret InsightAnomalyStatVO
+		return ret
+	}
+	return *o.Statistic
+}
+
+// GetStatisticOk returns a tuple with the Statistic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyGridVOAnomalyAggregateVO) GetStatisticOk() (*InsightAnomalyStatVO, bool) {
+	if o == nil || IsNil(o.Statistic) {
+		return nil, false
+	}
+	return o.Statistic, true
+}
+
+// HasStatistic returns a boolean if a field has been set.
+func (o *AnomalyGridVOAnomalyAggregateVO) HasStatistic() bool {
+	if o != nil && !IsNil(o.Statistic) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatistic gets a reference to the given InsightAnomalyStatVO and assigns it to the Statistic field.
+func (o *AnomalyGridVOAnomalyAggregateVO) SetStatistic(v InsightAnomalyStatVO) {
+	o.Statistic = &v
 }
 
 // GetCurrentPage returns the CurrentPage field value if set, zero value otherwise.
@@ -142,38 +175,6 @@ func (o *AnomalyGridVOAnomalyAggregateVO) SetData(v []AnomalyAggregateVO) {
 	o.Data = v
 }
 
-// GetStatistic returns the Statistic field value if set, zero value otherwise.
-func (o *AnomalyGridVOAnomalyAggregateVO) GetStatistic() InsightAnomalyStatVO {
-	if o == nil || IsNil(o.Statistic) {
-		var ret InsightAnomalyStatVO
-		return ret
-	}
-	return *o.Statistic
-}
-
-// GetStatisticOk returns a tuple with the Statistic field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AnomalyGridVOAnomalyAggregateVO) GetStatisticOk() (*InsightAnomalyStatVO, bool) {
-	if o == nil || IsNil(o.Statistic) {
-		return nil, false
-	}
-	return o.Statistic, true
-}
-
-// HasStatistic returns a boolean if a field has been set.
-func (o *AnomalyGridVOAnomalyAggregateVO) HasStatistic() bool {
-	if o != nil && !IsNil(o.Statistic) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatistic gets a reference to the given InsightAnomalyStatVO and assigns it to the Statistic field.
-func (o *AnomalyGridVOAnomalyAggregateVO) SetStatistic(v InsightAnomalyStatVO) {
-	o.Statistic = &v
-}
-
 // GetTotalRows returns the TotalRows field value if set, zero value otherwise.
 func (o *AnomalyGridVOAnomalyAggregateVO) GetTotalRows() int64 {
 	if o == nil || IsNil(o.TotalRows) {
@@ -216,6 +217,9 @@ func (o AnomalyGridVOAnomalyAggregateVO) MarshalJSON() ([]byte, error) {
 
 func (o AnomalyGridVOAnomalyAggregateVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Statistic) {
+		toSerialize["Statistic"] = o.Statistic
+	}
 	if !IsNil(o.CurrentPage) {
 		toSerialize["currentPage"] = o.CurrentPage
 	}
@@ -224,9 +228,6 @@ func (o AnomalyGridVOAnomalyAggregateVO) ToMap() (map[string]interface{}, error)
 	}
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
-	}
-	if !IsNil(o.Statistic) {
-		toSerialize["statistic"] = o.Statistic
 	}
 	if !IsNil(o.TotalRows) {
 		toSerialize["totalRows"] = o.TotalRows

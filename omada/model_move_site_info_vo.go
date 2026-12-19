@@ -17,7 +17,7 @@ import (
 // checks if the MoveSiteInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MoveSiteInfoVO{}
 
-// MoveSiteInfoVO MoveSite results for each device.
+// MoveSiteInfoVO struct for MoveSiteInfoVO
 type MoveSiteInfoVO struct {
 	// Error code
 	ErrorCode *int32 `json:"errorCode,omitempty"`

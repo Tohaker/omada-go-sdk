@@ -21,32 +21,39 @@ var _ MappedNullable = &GlobalDeviceStatOpenApiVO{}
 type GlobalDeviceStatOpenApiVO struct {
 	// device activated
 	Activated *int32 `json:"activated,omitempty"`
-	// eap health stat
+	// Number of all managed access points.
 	AllAps *int32 `json:"allAps,omitempty"`
-	// the number of all devices
+	// Number of all managed devices.
 	AllDevices *int32 `json:"allDevices,omitempty"`
-	// eap health stat
+	// Number of all managed OLTs.
 	AllOlts *int32 `json:"allOlts,omitempty"`
-	// the number of switchs and gateway
+	// Number of all managed switches and gateways.
 	AllSwitchsAndGateway *int32 `json:"allSwitchsAndGateway,omitempty"`
-	// device config
+	// device health stat is calculating
+	Calculating *int32 `json:"calculating,omitempty"`
+	// Number of managed access points included in configuration statistics.
 	Config *int32 `json:"config,omitempty"`
+	// device is disconnected
+	Disconnected *int32 `json:"disconnected,omitempty"`
+	// Health score statistics for managed EAPs; null when no managed EAP exists.
 	EapHealth *HealthStatOpenApiVO `json:"eapHealth,omitempty"`
 	// device expired
 	Expired *int32 `json:"expired,omitempty"`
 	// device health stat is fair
 	Fair *int32 `json:"fair,omitempty"`
+	// the health stat of gateway
 	GatewayHealth *HealthStatOpenApiVO `json:"gatewayHealth,omitempty"`
 	// device health stat is good
 	Good *int32 `json:"good,omitempty"`
-	// device mesh
+	// Number of managed access points that support mesh.
 	Mesh *int32 `json:"mesh,omitempty"`
 	// no health stat data
 	NoData *int32 `json:"noData,omitempty"`
-	// device performance
+	// Number of managed access points included in performance statistics.
 	Performance *int32 `json:"performance,omitempty"`
 	// device health stat is poor
 	Poor *int32 `json:"poor,omitempty"`
+	// Health score statistics for managed switches; null when no managed switch exists.
 	SwitchHealth *HealthStatOpenApiVO `json:"switchHealth,omitempty"`
 	// device unActivated
 	UnActivated *int32 `json:"unActivated,omitempty"`
@@ -229,6 +236,38 @@ func (o *GlobalDeviceStatOpenApiVO) SetAllSwitchsAndGateway(v int32) {
 	o.AllSwitchsAndGateway = &v
 }
 
+// GetCalculating returns the Calculating field value if set, zero value otherwise.
+func (o *GlobalDeviceStatOpenApiVO) GetCalculating() int32 {
+	if o == nil || IsNil(o.Calculating) {
+		var ret int32
+		return ret
+	}
+	return *o.Calculating
+}
+
+// GetCalculatingOk returns a tuple with the Calculating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GlobalDeviceStatOpenApiVO) GetCalculatingOk() (*int32, bool) {
+	if o == nil || IsNil(o.Calculating) {
+		return nil, false
+	}
+	return o.Calculating, true
+}
+
+// HasCalculating returns a boolean if a field has been set.
+func (o *GlobalDeviceStatOpenApiVO) HasCalculating() bool {
+	if o != nil && !IsNil(o.Calculating) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculating gets a reference to the given int32 and assigns it to the Calculating field.
+func (o *GlobalDeviceStatOpenApiVO) SetCalculating(v int32) {
+	o.Calculating = &v
+}
+
 // GetConfig returns the Config field value if set, zero value otherwise.
 func (o *GlobalDeviceStatOpenApiVO) GetConfig() int32 {
 	if o == nil || IsNil(o.Config) {
@@ -259,6 +298,38 @@ func (o *GlobalDeviceStatOpenApiVO) HasConfig() bool {
 // SetConfig gets a reference to the given int32 and assigns it to the Config field.
 func (o *GlobalDeviceStatOpenApiVO) SetConfig(v int32) {
 	o.Config = &v
+}
+
+// GetDisconnected returns the Disconnected field value if set, zero value otherwise.
+func (o *GlobalDeviceStatOpenApiVO) GetDisconnected() int32 {
+	if o == nil || IsNil(o.Disconnected) {
+		var ret int32
+		return ret
+	}
+	return *o.Disconnected
+}
+
+// GetDisconnectedOk returns a tuple with the Disconnected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GlobalDeviceStatOpenApiVO) GetDisconnectedOk() (*int32, bool) {
+	if o == nil || IsNil(o.Disconnected) {
+		return nil, false
+	}
+	return o.Disconnected, true
+}
+
+// HasDisconnected returns a boolean if a field has been set.
+func (o *GlobalDeviceStatOpenApiVO) HasDisconnected() bool {
+	if o != nil && !IsNil(o.Disconnected) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisconnected gets a reference to the given int32 and assigns it to the Disconnected field.
+func (o *GlobalDeviceStatOpenApiVO) SetDisconnected(v int32) {
+	o.Disconnected = &v
 }
 
 // GetEapHealth returns the EapHealth field value if set, zero value otherwise.
@@ -638,8 +709,14 @@ func (o GlobalDeviceStatOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AllSwitchsAndGateway) {
 		toSerialize["allSwitchsAndGateway"] = o.AllSwitchsAndGateway
 	}
+	if !IsNil(o.Calculating) {
+		toSerialize["calculating"] = o.Calculating
+	}
 	if !IsNil(o.Config) {
 		toSerialize["config"] = o.Config
+	}
+	if !IsNil(o.Disconnected) {
+		toSerialize["disconnected"] = o.Disconnected
 	}
 	if !IsNil(o.EapHealth) {
 		toSerialize["eapHealth"] = o.EapHealth

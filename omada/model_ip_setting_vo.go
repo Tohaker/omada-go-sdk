@@ -19,7 +19,7 @@ import (
 // checks if the IpSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IpSettingVO{}
 
-// IpSettingVO Ip Setting
+// IpSettingVO struct for IpSettingVO
 type IpSettingVO struct {
 	// Alternate DNS, only for \"static\" mode
 	AlternateDNS *string `json:"alternateDNS,omitempty"`
@@ -45,6 +45,8 @@ type IpSettingVO struct {
 	Mode string `json:"mode"`
 	// Net ID, only for \"dhcp\" mode
 	NetId *string `json:"netId,omitempty"`
+	// DHCP option 12, only for \"dhcp\" mode
+	Option12 *string `json:"option12,omitempty"`
 	// Preferred DNS, only for \"static\" mode
 	PreferredDNS *string `json:"preferredDNS,omitempty"`
 	// DHCP Server Mac, only for \"dhcp\" mode
@@ -54,7 +56,7 @@ type IpSettingVO struct {
 	// DHCP Server Type, only for \"dhcp\" mode
 	ServerType *string `json:"serverType,omitempty"`
 	// Use Fixed Address, only for \"dhcp\" mode
-	UseFoxedAddr *bool `json:"useFoxedAddr,omitempty"`
+	UseFixedAddr *bool `json:"useFixedAddr,omitempty"`
 }
 
 type _IpSettingVO IpSettingVO
@@ -453,6 +455,38 @@ func (o *IpSettingVO) SetNetId(v string) {
 	o.NetId = &v
 }
 
+// GetOption12 returns the Option12 field value if set, zero value otherwise.
+func (o *IpSettingVO) GetOption12() string {
+	if o == nil || IsNil(o.Option12) {
+		var ret string
+		return ret
+	}
+	return *o.Option12
+}
+
+// GetOption12Ok returns a tuple with the Option12 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IpSettingVO) GetOption12Ok() (*string, bool) {
+	if o == nil || IsNil(o.Option12) {
+		return nil, false
+	}
+	return o.Option12, true
+}
+
+// HasOption12 returns a boolean if a field has been set.
+func (o *IpSettingVO) HasOption12() bool {
+	if o != nil && !IsNil(o.Option12) {
+		return true
+	}
+
+	return false
+}
+
+// SetOption12 gets a reference to the given string and assigns it to the Option12 field.
+func (o *IpSettingVO) SetOption12(v string) {
+	o.Option12 = &v
+}
+
 // GetPreferredDNS returns the PreferredDNS field value if set, zero value otherwise.
 func (o *IpSettingVO) GetPreferredDNS() string {
 	if o == nil || IsNil(o.PreferredDNS) {
@@ -581,36 +615,36 @@ func (o *IpSettingVO) SetServerType(v string) {
 	o.ServerType = &v
 }
 
-// GetUseFoxedAddr returns the UseFoxedAddr field value if set, zero value otherwise.
-func (o *IpSettingVO) GetUseFoxedAddr() bool {
-	if o == nil || IsNil(o.UseFoxedAddr) {
+// GetUseFixedAddr returns the UseFixedAddr field value if set, zero value otherwise.
+func (o *IpSettingVO) GetUseFixedAddr() bool {
+	if o == nil || IsNil(o.UseFixedAddr) {
 		var ret bool
 		return ret
 	}
-	return *o.UseFoxedAddr
+	return *o.UseFixedAddr
 }
 
-// GetUseFoxedAddrOk returns a tuple with the UseFoxedAddr field value if set, nil otherwise
+// GetUseFixedAddrOk returns a tuple with the UseFixedAddr field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IpSettingVO) GetUseFoxedAddrOk() (*bool, bool) {
-	if o == nil || IsNil(o.UseFoxedAddr) {
+func (o *IpSettingVO) GetUseFixedAddrOk() (*bool, bool) {
+	if o == nil || IsNil(o.UseFixedAddr) {
 		return nil, false
 	}
-	return o.UseFoxedAddr, true
+	return o.UseFixedAddr, true
 }
 
-// HasUseFoxedAddr returns a boolean if a field has been set.
-func (o *IpSettingVO) HasUseFoxedAddr() bool {
-	if o != nil && !IsNil(o.UseFoxedAddr) {
+// HasUseFixedAddr returns a boolean if a field has been set.
+func (o *IpSettingVO) HasUseFixedAddr() bool {
+	if o != nil && !IsNil(o.UseFixedAddr) {
 		return true
 	}
 
 	return false
 }
 
-// SetUseFoxedAddr gets a reference to the given bool and assigns it to the UseFoxedAddr field.
-func (o *IpSettingVO) SetUseFoxedAddr(v bool) {
-	o.UseFoxedAddr = &v
+// SetUseFixedAddr gets a reference to the given bool and assigns it to the UseFixedAddr field.
+func (o *IpSettingVO) SetUseFixedAddr(v bool) {
+	o.UseFixedAddr = &v
 }
 
 func (o IpSettingVO) MarshalJSON() ([]byte, error) {
@@ -657,6 +691,9 @@ func (o IpSettingVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NetId) {
 		toSerialize["netId"] = o.NetId
 	}
+	if !IsNil(o.Option12) {
+		toSerialize["option12"] = o.Option12
+	}
 	if !IsNil(o.PreferredDNS) {
 		toSerialize["preferredDNS"] = o.PreferredDNS
 	}
@@ -669,8 +706,8 @@ func (o IpSettingVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ServerType) {
 		toSerialize["serverType"] = o.ServerType
 	}
-	if !IsNil(o.UseFoxedAddr) {
-		toSerialize["useFoxedAddr"] = o.UseFoxedAddr
+	if !IsNil(o.UseFixedAddr) {
+		toSerialize["useFixedAddr"] = o.UseFixedAddr
 	}
 	return toSerialize, nil
 }

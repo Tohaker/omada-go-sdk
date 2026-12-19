@@ -17,7 +17,7 @@ import (
 // checks if the BucketBoundaryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BucketBoundaryVO{}
 
-// BucketBoundaryVO Custom bucket boundaries (ascending by value). If not provided, default boundaries for the card type will be used.
+// BucketBoundaryVO struct for BucketBoundaryVO
 type BucketBoundaryVO struct {
 	// Whether the boundary value is included in the upper bucket (>= value). Default: true
 	LowerInclusive *bool `json:"lowerInclusive,omitempty"`

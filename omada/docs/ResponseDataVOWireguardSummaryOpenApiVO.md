@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**[]WireguardSummaryOpenApiVO**](WireguardSummaryOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]WireguardSummaryOpenApiVO**](WireguardSummaryOpenApiVO.md) | List of data objects returned by this operation. | [optional] 
 
 ## Methods
 

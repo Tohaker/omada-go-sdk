@@ -21,7 +21,7 @@ var _ MappedNullable = &OnuInformationRebootStatusConfigDTO{}
 type OnuInformationRebootStatusConfigDTO struct {
 	// Identifier of ONU
 	Key *string `json:"key,omitempty"`
-	// Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING
+	// Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING.
 	OnlineStatus *string `json:"onlineStatus,omitempty"`
 }
 

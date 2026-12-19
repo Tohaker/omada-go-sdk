@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Duplex** | Pointer to **int32** | Duplex | [optional] 
 **LinkSpeed** | Pointer to **int32** | LinkSpeed | [optional] 
-**Port** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) |  | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) |  | [optional] 
+**Port** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) | Upper Port of Switch | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) | UpLink Device&#39;s Port | [optional] 
 
 ## Methods
 

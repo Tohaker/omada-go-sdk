@@ -17,7 +17,7 @@ import (
 // checks if the ClientConnectionInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientConnectionInfo{}
 
-// ClientConnectionInfo Client connection histories
+// ClientConnectionInfo struct for ClientConnectionInfo
 type ClientConnectionInfo struct {
 	// Duration, unit: ms
 	Duration *int64 `json:"duration,omitempty"`

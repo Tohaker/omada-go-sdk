@@ -5,32 +5,35 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AppType** | Pointer to **int32** | App type of the remote access tunnel for the local target device. 21:HTTP, 22:HTTPS, 31:SSH, 32:TELNET. | [optional] 
-**AutoLogin** | Pointer to **bool** | If the remote access tunnel enabled auto login. | [optional] 
+**AutoLogin** | Pointer to **bool** | If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled. | [optional] 
 **ClientDeviceType** | Pointer to **string** | Client&#39;s type of the remote access tunnel for the client. | [optional] 
-**ClientManager** | Pointer to **bool** | Client&#39;s manager of the remote access tunnel for the client. | [optional] 
+**ClientManager** | Pointer to **bool** | Client&#39;s manager of the remote access tunnel for the client. true: The client is the manager of the remote access tunnel; false: The client is not the manager of the remote access tunnel. | [optional] 
 **ClientModel** | Pointer to **string** | Client&#39;s model of the remote access tunnel for the client. | [optional] 
 **ClientName** | Pointer to **string** | Client&#39;s name of the remote access tunnel for the client. | [optional] 
-**ClosureTime** | Pointer to **int64** | Closure time of the remote access tunnel. | [optional] 
-**CustomTunnel** | Pointer to **bool** | If the remote access tunnel is a custom tunnel. | [optional] 
+**ClosureTime** | Pointer to **int64** | Closure time of the remote access tunnel. unit: millisecond | [optional] 
+**CompletedEwebUrl** | Pointer to **string** | Nat traversal tunnel completed eweb URL | [optional] 
+**CustomTunnel** | Pointer to **bool** | If the remote access tunnel is a custom tunnel. true: The remote access tunnel is a custom tunnel; false: The remote access tunnel is not a custom tunnel. | [optional] 
 **Duration** | Pointer to **int32** | Valid duration time of the remote access tunnel, 1-24 hours. | [optional] 
-**EnableHttp** | Pointer to **bool** | If the HTTP Login is enabled in global settings. | [optional] 
-**EnableHttps** | Pointer to **bool** | If the HTTPs Login is enabled in global settings. | [optional] 
-**EnableSsh** | Pointer to **bool** | If the SSH Login is enabled in site settings. | [optional] 
+**EnableHttp** | Pointer to **bool** | If the HTTP Login is enabled in global settings. true: HTTP Login is enabled; false: HTTP Login is disabled. | [optional] 
+**EnableHttps** | Pointer to **bool** | If the HTTPs Login is enabled in global settings. true: HTTPs Login is enabled; false: HTTPs Login is disabled. | [optional] 
+**EnableSsh** | Pointer to **bool** | If the SSH Login is enabled in site settings. true: SSH Login is enabled; false: SSH Login is disabled. | [optional] 
 **EwebHost** | Pointer to **string** | Nat traversal tunnel eweb host | [optional] 
 **Id** | Pointer to **string** | ID of the remote access tunnel. | [optional] 
 **JumpMac** | Pointer to **string** | Mac of the jumper device. | [optional] 
 **LocalAddress** | Pointer to **string** | IP address of the local target device. | [optional] 
 **LocalMac** | Pointer to **string** | Mac of the local target device. | [optional] 
-**LocalPort** | **int32** | Port of the local target device&#39;s service. | 
+**LocalPort** | **int32** | Port of the local target device&#39;s service. Required. | 
 **Name** | Pointer to **string** | Name of the remote access tunnel. | [optional] 
-**OpenStatus** | Pointer to **bool** | Open Status of the remote access tunnel. | [optional] 
-**Status** | Pointer to **int32** | Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Opening, -1: Heartbeat Missed, -2: Expired. | [optional] 
-**SupportHttpHttpsTunnel** | Pointer to **bool** | If the remote access tunnel supports HTTP and HTTPS connections. | [optional] 
-**SupportSshTelnetTunnel** | Pointer to **bool** | If the remote access tunnel supports SSH and telnet connections. | [optional] 
-**SupportWebAutoLogin** | Pointer to **bool** | If the remote access tunnel supports web auto login. | [optional] 
+**OpenStatus** | Pointer to **bool** | Open Status of the remote access tunnel. true: The remote access tunnel is open; false: The remote access tunnel is closed. | [optional] 
+**Status** | Pointer to **int32** | Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired. | [optional] 
+**SupportHttpHttpsTunnel** | Pointer to **bool** | If the remote access tunnel supports HTTP and HTTPS connections. true: Supports HTTP and HTTPS connections; false: Does not support HTTP and HTTPS connections. | [optional] 
+**SupportSshTelnetTunnel** | Pointer to **bool** | If the remote access tunnel supports SSH and telnet connections. true: Supports SSH and telnet connections; false: Does not support SSH and telnet connections. | [optional] 
+**SupportSshTunnel** | Pointer to **bool** | If the remote access tunnel supports SSH connections. true: Supports SSH connections; false: Does not support SSH connections. | [optional] 
+**SupportTelnetTunnel** | Pointer to **bool** | If the remote access tunnel supports Telnet connections. true: Supports Telnet connections; false: Does not support Telnet connections. | [optional] 
+**SupportWebAutoLogin** | Pointer to **bool** | If the remote access tunnel supports web auto login. true: Supports web auto login; false: Does not support web auto login. | [optional] 
 **TunnelEntryType** | Pointer to **int32** | Entry of the remote access tunnel.1: custom tunnel 2: device tunnel 3:device detail 4:client detail | [optional] 
 **TunnelId** | Pointer to **int32** | Tunnel ID of the remote access tunnel. | [optional] 
-**Type** | Pointer to **string** | Type of the remote access tunnel. | [optional] 
+**Type** | Pointer to **string** | Type of the device of the remote access tunnel. | [optional] 
 
 ## Methods
 
@@ -225,6 +228,31 @@ SetClosureTime sets ClosureTime field to given value.
 `func (o *NatTraversalTunnelVO) HasClosureTime() bool`
 
 HasClosureTime returns a boolean if a field has been set.
+
+### GetCompletedEwebUrl
+
+`func (o *NatTraversalTunnelVO) GetCompletedEwebUrl() string`
+
+GetCompletedEwebUrl returns the CompletedEwebUrl field if non-nil, zero value otherwise.
+
+### GetCompletedEwebUrlOk
+
+`func (o *NatTraversalTunnelVO) GetCompletedEwebUrlOk() (*string, bool)`
+
+GetCompletedEwebUrlOk returns a tuple with the CompletedEwebUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompletedEwebUrl
+
+`func (o *NatTraversalTunnelVO) SetCompletedEwebUrl(v string)`
+
+SetCompletedEwebUrl sets CompletedEwebUrl field to given value.
+
+### HasCompletedEwebUrl
+
+`func (o *NatTraversalTunnelVO) HasCompletedEwebUrl() bool`
+
+HasCompletedEwebUrl returns a boolean if a field has been set.
 
 ### GetCustomTunnel
 
@@ -620,6 +648,56 @@ SetSupportSshTelnetTunnel sets SupportSshTelnetTunnel field to given value.
 `func (o *NatTraversalTunnelVO) HasSupportSshTelnetTunnel() bool`
 
 HasSupportSshTelnetTunnel returns a boolean if a field has been set.
+
+### GetSupportSshTunnel
+
+`func (o *NatTraversalTunnelVO) GetSupportSshTunnel() bool`
+
+GetSupportSshTunnel returns the SupportSshTunnel field if non-nil, zero value otherwise.
+
+### GetSupportSshTunnelOk
+
+`func (o *NatTraversalTunnelVO) GetSupportSshTunnelOk() (*bool, bool)`
+
+GetSupportSshTunnelOk returns a tuple with the SupportSshTunnel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportSshTunnel
+
+`func (o *NatTraversalTunnelVO) SetSupportSshTunnel(v bool)`
+
+SetSupportSshTunnel sets SupportSshTunnel field to given value.
+
+### HasSupportSshTunnel
+
+`func (o *NatTraversalTunnelVO) HasSupportSshTunnel() bool`
+
+HasSupportSshTunnel returns a boolean if a field has been set.
+
+### GetSupportTelnetTunnel
+
+`func (o *NatTraversalTunnelVO) GetSupportTelnetTunnel() bool`
+
+GetSupportTelnetTunnel returns the SupportTelnetTunnel field if non-nil, zero value otherwise.
+
+### GetSupportTelnetTunnelOk
+
+`func (o *NatTraversalTunnelVO) GetSupportTelnetTunnelOk() (*bool, bool)`
+
+GetSupportTelnetTunnelOk returns a tuple with the SupportTelnetTunnel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportTelnetTunnel
+
+`func (o *NatTraversalTunnelVO) SetSupportTelnetTunnel(v bool)`
+
+SetSupportTelnetTunnel sets SupportTelnetTunnel field to given value.
+
+### HasSupportTelnetTunnel
+
+`func (o *NatTraversalTunnelVO) HasSupportTelnetTunnel() bool`
+
+HasSupportTelnetTunnel returns a boolean if a field has been set.
 
 ### GetSupportWebAutoLogin
 

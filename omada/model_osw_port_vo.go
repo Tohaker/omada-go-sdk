@@ -17,10 +17,8 @@ import (
 // checks if the OswPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortVO{}
 
-// OswPortVO The infos of ports.
+// OswPortVO struct for OswPortVO
 type OswPortVO struct {
-	// Site to which the port belongs
-	Site *string `json:"Site,omitempty"`
 	// Aggregated ports (including this port), non-null only in aggregating mode
 	AggregatingPorts []int32 `json:"aggregatingPorts,omitempty"`
 	// All ports in the aggregating state on the Switch
@@ -39,6 +37,7 @@ type OswPortVO struct {
 	AllMlagDadPorts []int32 `json:"allMlagDadPorts,omitempty"`
 	// All ports configured with M-LAG PeerLink on the Switch
 	AllMlagPeerLinkPorts []int32 `json:"allMlagPeerLinkPorts,omitempty"`
+	// Speed Limit
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
 	// BandWidth Control should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
@@ -48,6 +47,7 @@ type OswPortVO struct {
 	ConfigMlagPeerLink *bool `json:"configMlagPeerLink,omitempty"`
 	// Indicates whether the current port is configured as a stack port (joined a stack aggregation group)
 	ConfigStack *bool `json:"configStack,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Indicates whether to disable the port
 	Disable *bool `json:"disable,omitempty"`
@@ -85,9 +85,15 @@ type OswPortVO struct {
 	IgmpFastLeaveEnable *bool `json:"igmpFastLeaveEnable,omitempty"`
 	// Indicates whether IGMP Snooping is enabled
 	IgmpSnoopingEnable *bool `json:"igmpSnoopingEnable,omitempty"`
+	// Indicates whether the port is selected by an enabled POE Schedule rule
+	InPoeSchedule *bool `json:"inPoeSchedule,omitempty"`
+	// Indicates whether the port is selected by an enabled Port Enable Schedule rule
+	InPortEnableSchedule *bool `json:"inPortEnableSchedule,omitempty"`
 	// Whether the port is copper when the port is combo.
 	IsCopper *bool `json:"isCopper,omitempty"`
+	// Basic configuration of the LAG to which the current port belongs
 	LagSetting *OswLagVO `json:"lagSetting,omitempty"`
+	// Lag Status
 	LagStatus *OswLagStatusVO `json:"lagStatus,omitempty"`
 	// Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -107,6 +113,7 @@ type OswPortVO struct {
 	MirroredLags []MirroredLag `json:"mirroredLags,omitempty"`
 	// Monitored Port
 	MirroredPorts []MirroredPort `json:"mirroredPorts,omitempty"`
+	// Configuration information of all M-LAG Peer ports, used to determine whether the port can be selected
 	MlagPeerAllPortsConfigInfo *OswMlagPeerAllPortsConfigInfoVO `json:"mlagPeerAllPortsConfigInfo,omitempty"`
 	// Indicates whether MLD fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
@@ -124,6 +131,7 @@ type OswPortVO struct {
 	NetworkTagsSetting *int32 `json:"networkTagsSetting,omitempty"`
 	// Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING
 	Operation *string `json:"operation,omitempty"`
+	// Vlans configured in oui based rules.
 	OuiBasedVlanNetworks *OswPortOuiBasedVlanVO `json:"ouiBasedVlanNetworks,omitempty"`
 	// PoE switch should be a value as follows: 0: Off; 1: 802.3at/af
 	Poe *int32 `json:"poe,omitempty"`
@@ -137,8 +145,13 @@ type OswPortVO struct {
 	PortCap []OswLinkCapVO `json:"portCap,omitempty"`
 	// Indicates whether port isolation is enabled
 	PortIsolationEnable *bool `json:"portIsolationEnable,omitempty"`
+	// Port Security LLDP Setting
+	PortSecurityLldpSetting *PortSecurityLldpVO `json:"portSecurityLldpSetting,omitempty"`
+	// Port Security Mac Learning Setting
+	PortSecurityMacLearningSetting *PortSecurityLearnModeVO `json:"portSecurityMacLearningSetting,omitempty"`
 	// Port Speed Capability
 	PortSpeedCap []OswPortSpeedCapVO `json:"portSpeedCap,omitempty"`
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
 	// Lan Profile ID
 	ProfileId *string `json:"profileId,omitempty"`
@@ -156,15 +169,24 @@ type OswPortVO struct {
 	QueueId *int32 `json:"queueId,omitempty"`
 	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
+	// ERPS Rings that the port belongs to
+	Rings []OswPortRingVO `json:"rings,omitempty"`
+	// Site to which the port belongs
+	Site *string `json:"site,omitempty"`
 	// Indicates whether SpanningTree is enabled
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
 	// Port Speed should be a value as follows: 1: 10Mbps; 2: 100Mbps; 3: 1000Mbps; 4: 10Gbps
 	Speed *int32 `json:"speed,omitempty"`
 	// Number of the stacking port aggregation group to join
 	StackPortsGroupIndex *int32 `json:"stackPortsGroupIndex,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
+	// Storm Control
 	StormCtrl *OswStormCtrlVO `json:"stormCtrl,omitempty"`
+	// Indicates whether ERPS is supported
+	SupportErps *bool `json:"supportErps,omitempty"`
 	// Whether the port support locate.
 	SupportLocate *bool `json:"supportLocate,omitempty"`
 	// Indicates whether PoE is supported
@@ -173,7 +195,7 @@ type OswPortVO struct {
 	SwitchId *string `json:"switchId,omitempty"`
 	// Switch Mac to which the port belongs
 	SwitchMac *string `json:"switchMac,omitempty"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Port label ID List
 	TagIds []string `json:"tagIds,omitempty"`
@@ -187,7 +209,7 @@ type OswPortVO struct {
 	TrustMode *int32 `json:"trustMode,omitempty"`
 	// Type should be a value as follows: 1: Copper; 2: Combo; 3: SFP
 	Type *int32 `json:"type,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
 	// Untag Network IDs
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
@@ -220,38 +242,6 @@ func NewOswPortVO() *OswPortVO {
 func NewOswPortVOWithDefaults() *OswPortVO {
 	this := OswPortVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswPortVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswPortVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswPortVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswPortVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetAggregatingPorts returns the AggregatingPorts field value if set, zero value otherwise.
@@ -1310,6 +1300,70 @@ func (o *OswPortVO) SetIgmpSnoopingEnable(v bool) {
 	o.IgmpSnoopingEnable = &v
 }
 
+// GetInPoeSchedule returns the InPoeSchedule field value if set, zero value otherwise.
+func (o *OswPortVO) GetInPoeSchedule() bool {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPoeSchedule
+}
+
+// GetInPoeScheduleOk returns a tuple with the InPoeSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetInPoeScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		return nil, false
+	}
+	return o.InPoeSchedule, true
+}
+
+// HasInPoeSchedule returns a boolean if a field has been set.
+func (o *OswPortVO) HasInPoeSchedule() bool {
+	if o != nil && !IsNil(o.InPoeSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPoeSchedule gets a reference to the given bool and assigns it to the InPoeSchedule field.
+func (o *OswPortVO) SetInPoeSchedule(v bool) {
+	o.InPoeSchedule = &v
+}
+
+// GetInPortEnableSchedule returns the InPortEnableSchedule field value if set, zero value otherwise.
+func (o *OswPortVO) GetInPortEnableSchedule() bool {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPortEnableSchedule
+}
+
+// GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetInPortEnableScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		return nil, false
+	}
+	return o.InPortEnableSchedule, true
+}
+
+// HasInPortEnableSchedule returns a boolean if a field has been set.
+func (o *OswPortVO) HasInPortEnableSchedule() bool {
+	if o != nil && !IsNil(o.InPortEnableSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPortEnableSchedule gets a reference to the given bool and assigns it to the InPortEnableSchedule field.
+func (o *OswPortVO) SetInPortEnableSchedule(v bool) {
+	o.InPortEnableSchedule = &v
+}
+
 // GetIsCopper returns the IsCopper field value if set, zero value otherwise.
 func (o *OswPortVO) GetIsCopper() bool {
 	if o == nil || IsNil(o.IsCopper) {
@@ -2206,6 +2260,70 @@ func (o *OswPortVO) SetPortIsolationEnable(v bool) {
 	o.PortIsolationEnable = &v
 }
 
+// GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field value if set, zero value otherwise.
+func (o *OswPortVO) GetPortSecurityLldpSetting() PortSecurityLldpVO {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		var ret PortSecurityLldpVO
+		return ret
+	}
+	return *o.PortSecurityLldpSetting
+}
+
+// GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool) {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		return nil, false
+	}
+	return o.PortSecurityLldpSetting, true
+}
+
+// HasPortSecurityLldpSetting returns a boolean if a field has been set.
+func (o *OswPortVO) HasPortSecurityLldpSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityLldpSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityLldpSetting gets a reference to the given PortSecurityLldpVO and assigns it to the PortSecurityLldpSetting field.
+func (o *OswPortVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO) {
+	o.PortSecurityLldpSetting = &v
+}
+
+// GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field value if set, zero value otherwise.
+func (o *OswPortVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		var ret PortSecurityLearnModeVO
+		return ret
+	}
+	return *o.PortSecurityMacLearningSetting
+}
+
+// GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool) {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		return nil, false
+	}
+	return o.PortSecurityMacLearningSetting, true
+}
+
+// HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
+func (o *OswPortVO) HasPortSecurityMacLearningSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityMacLearningSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityMacLearningSetting gets a reference to the given PortSecurityLearnModeVO and assigns it to the PortSecurityMacLearningSetting field.
+func (o *OswPortVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO) {
+	o.PortSecurityMacLearningSetting = &v
+}
+
 // GetPortSpeedCap returns the PortSpeedCap field value if set, zero value otherwise.
 func (o *OswPortVO) GetPortSpeedCap() []OswPortSpeedCapVO {
 	if o == nil || IsNil(o.PortSpeedCap) {
@@ -2526,6 +2644,70 @@ func (o *OswPortVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetRings returns the Rings field value if set, zero value otherwise.
+func (o *OswPortVO) GetRings() []OswPortRingVO {
+	if o == nil || IsNil(o.Rings) {
+		var ret []OswPortRingVO
+		return ret
+	}
+	return o.Rings
+}
+
+// GetRingsOk returns a tuple with the Rings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetRingsOk() ([]OswPortRingVO, bool) {
+	if o == nil || IsNil(o.Rings) {
+		return nil, false
+	}
+	return o.Rings, true
+}
+
+// HasRings returns a boolean if a field has been set.
+func (o *OswPortVO) HasRings() bool {
+	if o != nil && !IsNil(o.Rings) {
+		return true
+	}
+
+	return false
+}
+
+// SetRings gets a reference to the given []OswPortRingVO and assigns it to the Rings field.
+func (o *OswPortVO) SetRings(v []OswPortRingVO) {
+	o.Rings = v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswPortVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswPortVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswPortVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetSpanningTreeEnable returns the SpanningTreeEnable field value if set, zero value otherwise.
 func (o *OswPortVO) GetSpanningTreeEnable() bool {
 	if o == nil || IsNil(o.SpanningTreeEnable) {
@@ -2716,6 +2898,38 @@ func (o *OswPortVO) HasStormCtrl() bool {
 // SetStormCtrl gets a reference to the given OswStormCtrlVO and assigns it to the StormCtrl field.
 func (o *OswPortVO) SetStormCtrl(v OswStormCtrlVO) {
 	o.StormCtrl = &v
+}
+
+// GetSupportErps returns the SupportErps field value if set, zero value otherwise.
+func (o *OswPortVO) GetSupportErps() bool {
+	if o == nil || IsNil(o.SupportErps) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportErps
+}
+
+// GetSupportErpsOk returns a tuple with the SupportErps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortVO) GetSupportErpsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportErps) {
+		return nil, false
+	}
+	return o.SupportErps, true
+}
+
+// HasSupportErps returns a boolean if a field has been set.
+func (o *OswPortVO) HasSupportErps() bool {
+	if o != nil && !IsNil(o.SupportErps) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportErps gets a reference to the given bool and assigns it to the SupportErps field.
+func (o *OswPortVO) SetSupportErps(v bool) {
+	o.SupportErps = &v
 }
 
 // GetSupportLocate returns the SupportLocate field value if set, zero value otherwise.
@@ -3336,9 +3550,6 @@ func (o OswPortVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.AggregatingPorts) {
 		toSerialize["aggregatingPorts"] = o.AggregatingPorts
 	}
@@ -3438,6 +3649,12 @@ func (o OswPortVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IgmpSnoopingEnable) {
 		toSerialize["igmpSnoopingEnable"] = o.IgmpSnoopingEnable
 	}
+	if !IsNil(o.InPoeSchedule) {
+		toSerialize["inPoeSchedule"] = o.InPoeSchedule
+	}
+	if !IsNil(o.InPortEnableSchedule) {
+		toSerialize["inPortEnableSchedule"] = o.InPortEnableSchedule
+	}
 	if !IsNil(o.IsCopper) {
 		toSerialize["isCopper"] = o.IsCopper
 	}
@@ -3522,6 +3739,12 @@ func (o OswPortVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PortIsolationEnable) {
 		toSerialize["portIsolationEnable"] = o.PortIsolationEnable
 	}
+	if !IsNil(o.PortSecurityLldpSetting) {
+		toSerialize["portSecurityLldpSetting"] = o.PortSecurityLldpSetting
+	}
+	if !IsNil(o.PortSecurityMacLearningSetting) {
+		toSerialize["portSecurityMacLearningSetting"] = o.PortSecurityMacLearningSetting
+	}
 	if !IsNil(o.PortSpeedCap) {
 		toSerialize["portSpeedCap"] = o.PortSpeedCap
 	}
@@ -3552,6 +3775,12 @@ func (o OswPortVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
 	}
+	if !IsNil(o.Rings) {
+		toSerialize["rings"] = o.Rings
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
+	}
 	if !IsNil(o.SpanningTreeEnable) {
 		toSerialize["spanningTreeEnable"] = o.SpanningTreeEnable
 	}
@@ -3569,6 +3798,9 @@ func (o OswPortVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.StormCtrl) {
 		toSerialize["stormCtrl"] = o.StormCtrl
+	}
+	if !IsNil(o.SupportErps) {
+		toSerialize["supportErps"] = o.SupportErps
 	}
 	if !IsNil(o.SupportLocate) {
 		toSerialize["supportLocate"] = o.SupportLocate

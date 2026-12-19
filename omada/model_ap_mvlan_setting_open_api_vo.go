@@ -19,11 +19,11 @@ import (
 // checks if the ApMvlanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApMvlanSettingOpenApiVO{}
 
-// ApMvlanSettingOpenApiVO Management VLAN setting.
+// ApMvlanSettingOpenApiVO struct for ApMvlanSettingOpenApiVO
 type ApMvlanSettingOpenApiVO struct {
-	// When mvlanNetworkId is bridge vlan, mvlanBridgeVlan has a value.
+	// Management bridge VLAN. Parameter [bridgeVlan] should be between 1 and 4094 when parameter [lanNetworkId] corresponds to a bridge VLAN network.
 	BridgeVlan *int32 `json:"bridgeVlan,omitempty"`
-	// This field indicates the currently effective lanNetworkId.
+	// LAN network ID. Parameter [lanNetworkId] should not be null when parameter [mode] is 1.
 	LanNetworkId *string `json:"lanNetworkId,omitempty"`
 	// Mode for the AP management VLAN configuration to take effect.[0:Default,1:Custom]
 	Mode int32 `json:"mode"`

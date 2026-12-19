@@ -38,6 +38,22 @@ func Test_omada_StatisticAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StatisticAPIService GetDevice5MinStatisticByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.StatisticAPI.GetDevice5MinStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StatisticAPIService GetDeviceDailyStatistic", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -54,6 +70,22 @@ func Test_omada_StatisticAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test StatisticAPIService GetDeviceDailyStatisticByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.StatisticAPI.GetDeviceDailyStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test StatisticAPIService GetDeviceHourlyStatistic", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -63,6 +95,22 @@ func Test_omada_StatisticAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.StatisticAPI.GetDeviceHourlyStatistic(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StatisticAPIService GetDeviceHourlyStatisticByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.StatisticAPI.GetDeviceHourlyStatisticByVersionHeader(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -94,6 +142,21 @@ func Test_omada_StatisticAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.StatisticAPI.GetOswRankingCards(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test StatisticAPIService GetOswRankingCardsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.StatisticAPI.GetOswRankingCardsList(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

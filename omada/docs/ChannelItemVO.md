@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Afc6gPowerList** | Pointer to [**[]Afc6gPowerDetailVO**](Afc6gPowerDetailVO.md) |  | [optional] 
-**Band** | Pointer to **string** |  | [optional] 
-**ChannelList** | Pointer to [**[]ChannelDetailVO**](ChannelDetailVO.md) |  | [optional] 
-**Disable6gReason** | Pointer to **int32** |  | [optional] 
-**MaxPowAnt** | Pointer to **int32** |  | [optional] 
-**MinPowAnt** | Pointer to **int32** |  | [optional] 
-**RadioId** | Pointer to **int32** |  | [optional] 
+**Afc6gPowerList** | Pointer to [**[]Afc6gPowerDetailVO**](Afc6gPowerDetailVO.md) | AFC power details for the 6GHz band when AFC information is available. | [optional] 
+**Band** | Pointer to **string** | Frequency band of the radio. | [optional] 
+**ChannelList** | Pointer to [**[]ChannelDetailVO**](ChannelDetailVO.md) | Available channel details for the radio. | [optional] 
+**Disable6gReason** | Pointer to **int32** | Reason why the 6GHz band is unavailable: 0: AFC is disabled; 1: AFC location is unavailable; 2: 6GHz is unavailable in Outdoor mode due to regulatory requirements. | [optional] 
+**MaxPowAnt** | Pointer to **int32** | Maximum custom transmit power for antenna switching. | [optional] 
+**MinPowAnt** | Pointer to **int32** | Minimum custom transmit power for antenna switching. | [optional] 
+**RadioId** | Pointer to **int32** | Radio ID: 0: 2.4GHz; 1: 5GHz; 2: 5GHz-2; 3: 6GHz. | [optional] 
 
 ## Methods
 

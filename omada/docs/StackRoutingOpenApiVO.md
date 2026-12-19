@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **DestIpVrfName** | Pointer to **string** | Destination ip vrf name | [optional] 
 **DestinationIp** | Pointer to **string** | Destination IP. | [optional] 
 **Distance** | Pointer to **int32** | Distance. | [optional] 
+**Id** | Pointer to **int32** | Routing ID. | [optional] 
 **InterfaceName** | Pointer to **[]string** | Interface Name | [optional] 
 **Metric** | Pointer to **int32** | Metric | [optional] 
 **Name** | Pointer to **string** | Stack Name. | [optional] 
@@ -110,6 +111,31 @@ SetDistance sets Distance field to given value.
 `func (o *StackRoutingOpenApiVO) HasDistance() bool`
 
 HasDistance returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *StackRoutingOpenApiVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *StackRoutingOpenApiVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *StackRoutingOpenApiVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *StackRoutingOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetInterfaceName
 

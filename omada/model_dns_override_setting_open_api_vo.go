@@ -19,7 +19,7 @@ import (
 // checks if the DnsOverrideSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DnsOverrideSettingOpenApiVO{}
 
-// DnsOverrideSettingOpenApiVO DNS Override setting, valid when parameter [type] is 3
+// DnsOverrideSettingOpenApiVO struct for DnsOverrideSettingOpenApiVO
 type DnsOverrideSettingOpenApiVO struct {
 	// Specify the effective LAN network to apply DNS Override. Available LAN networks can be obtained from 'Get all \"single\"-\"multi\" interface lan network'
 	ApplyNetwork []string `json:"applyNetwork,omitempty"`

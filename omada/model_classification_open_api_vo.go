@@ -17,7 +17,7 @@ import (
 // checks if the ClassificationOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClassificationOpenApiVO{}
 
-// ClassificationOpenApiVO Classification List.
+// ClassificationOpenApiVO struct for ClassificationOpenApiVO
 type ClassificationOpenApiVO struct {
 	// Attempts.
 	Attempts *int64 `json:"attempts,omitempty"`

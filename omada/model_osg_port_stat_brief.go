@@ -19,7 +19,7 @@ import (
 // checks if the OsgPortStatBrief type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgPortStatBrief{}
 
-// OsgPortStatBrief A list of device port status info for SdWan Member.
+// OsgPortStatBrief struct for OsgPortStatBrief
 type OsgPortStatBrief struct {
 	// The status of link connection.
 	LinkStatus *int32 `json:"linkStatus,omitempty"`

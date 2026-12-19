@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteRemoteLoggingSetting{}
 
 // SiteRemoteLoggingSetting Site remote logging setting.
 type SiteRemoteLoggingSetting struct {
+	// Site remote logging.
 	RemoteLog *RemoteLogSettingVO `json:"remoteLog,omitempty"`
 }
 

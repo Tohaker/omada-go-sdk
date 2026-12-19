@@ -4,12 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Download** | Pointer to **int64** | rx traffic of internet | [optional] 
-**Time** | Pointer to **int64** | time | [optional] 
-**TotalData** | Pointer to **int64** | total traffic | [optional] 
-**Upload** | Pointer to **int64** | tx traffic of internet | [optional] 
-**WiredCount** | Pointer to **int64** | number of wireless device | [optional] 
-**WirelessCount** | Pointer to **int64** | number of wireless device | [optional] 
+**Download** | Pointer to **int64** | Rx traffic of internet | [optional] 
+**JitterAvg** | Pointer to **int32** | Average jitter across multiple WAN ports, Unit: ms | [optional] 
+**LatencyAvg** | Pointer to **int32** | Average WAN latency, when mode is WAN and device is connected, Unit: ms | [optional] 
+**PktLossRateAvg** | Pointer to **float64** | Average packet loss rate across multiple WAN ports | [optional] 
+**Time** | Pointer to **int64** | Time | [optional] 
+**TotalData** | Pointer to **int64** | Total traffic | [optional] 
+**Upload** | Pointer to **int64** | Tx traffic of internet | [optional] 
+**WiredCount** | Pointer to **int64** | Number of wireless device | [optional] 
+**WirelessCount** | Pointer to **int64** | Number of wireless device | [optional] 
 
 ## Methods
 
@@ -54,6 +57,81 @@ SetDownload sets Download field to given value.
 `func (o *ActivityBaseVO) HasDownload() bool`
 
 HasDownload returns a boolean if a field has been set.
+
+### GetJitterAvg
+
+`func (o *ActivityBaseVO) GetJitterAvg() int32`
+
+GetJitterAvg returns the JitterAvg field if non-nil, zero value otherwise.
+
+### GetJitterAvgOk
+
+`func (o *ActivityBaseVO) GetJitterAvgOk() (*int32, bool)`
+
+GetJitterAvgOk returns a tuple with the JitterAvg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJitterAvg
+
+`func (o *ActivityBaseVO) SetJitterAvg(v int32)`
+
+SetJitterAvg sets JitterAvg field to given value.
+
+### HasJitterAvg
+
+`func (o *ActivityBaseVO) HasJitterAvg() bool`
+
+HasJitterAvg returns a boolean if a field has been set.
+
+### GetLatencyAvg
+
+`func (o *ActivityBaseVO) GetLatencyAvg() int32`
+
+GetLatencyAvg returns the LatencyAvg field if non-nil, zero value otherwise.
+
+### GetLatencyAvgOk
+
+`func (o *ActivityBaseVO) GetLatencyAvgOk() (*int32, bool)`
+
+GetLatencyAvgOk returns a tuple with the LatencyAvg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatencyAvg
+
+`func (o *ActivityBaseVO) SetLatencyAvg(v int32)`
+
+SetLatencyAvg sets LatencyAvg field to given value.
+
+### HasLatencyAvg
+
+`func (o *ActivityBaseVO) HasLatencyAvg() bool`
+
+HasLatencyAvg returns a boolean if a field has been set.
+
+### GetPktLossRateAvg
+
+`func (o *ActivityBaseVO) GetPktLossRateAvg() float64`
+
+GetPktLossRateAvg returns the PktLossRateAvg field if non-nil, zero value otherwise.
+
+### GetPktLossRateAvgOk
+
+`func (o *ActivityBaseVO) GetPktLossRateAvgOk() (*float64, bool)`
+
+GetPktLossRateAvgOk returns a tuple with the PktLossRateAvg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPktLossRateAvg
+
+`func (o *ActivityBaseVO) SetPktLossRateAvg(v float64)`
+
+SetPktLossRateAvg sets PktLossRateAvg field to given value.
+
+### HasPktLossRateAvg
+
+`func (o *ActivityBaseVO) HasPktLossRateAvg() bool`
+
+HasPktLossRateAvg returns a boolean if a field has been set.
 
 ### GetTime
 

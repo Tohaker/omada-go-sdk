@@ -19,9 +19,9 @@ var _ MappedNullable = &BatchModifyUserOpenApiVO{}
 
 // BatchModifyUserOpenApiVO struct for BatchModifyUserOpenApiVO
 type BatchModifyUserOpenApiVO struct {
-	// The end time of the user's validity period. time range: end timestamp (Millisecond).
+	// The end time of the user's validity period. time range: end timestamp (Millisecond). Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
-	// The start time of the user's validity period. time range: start timestamp (Millisecond).
+	// The start time of the user's validity period. time range: start timestamp (Millisecond). Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 	// Whether the user wants to enable the temporary worker permission
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`

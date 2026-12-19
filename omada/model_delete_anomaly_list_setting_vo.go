@@ -31,7 +31,7 @@ type DeleteAnomalyListSettingVO struct {
 	SelectAll *bool `json:"selectAll,omitempty"`
 	// Start time in seconds. If both start and end are omitted, the server defaults to the last 30 days.
 	Start *int64 `json:"start,omitempty"`
-	// Current event status. 0: Unresolved, 1: Resolved, 2: Ignored. 3：Ongoing
+	// Current event status. 0: Unresolved, 1: Resolved, 2: Ignored, 3：Ongoing, 4：Mac Ignored
 	Status *int32 `json:"status,omitempty"`
 }
 

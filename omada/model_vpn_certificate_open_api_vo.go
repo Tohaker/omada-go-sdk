@@ -17,7 +17,7 @@ import (
 // checks if the VpnCertificateOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VpnCertificateOpenApiVO{}
 
-// VpnCertificateOpenApiVO VPN configuration of the VPN.
+// VpnCertificateOpenApiVO struct for VpnCertificateOpenApiVO
 type VpnCertificateOpenApiVO struct {
 	// File name of the VPN certificate.
 	FileName *string `json:"fileName,omitempty"`

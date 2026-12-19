@@ -17,7 +17,7 @@ import (
 // checks if the SdWanLinkedSpoke type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanLinkedSpoke{}
 
-// SdWanLinkedSpoke A list of linked-spokes of the SD-WAN group
+// SdWanLinkedSpoke struct for SdWanLinkedSpoke
 type SdWanLinkedSpoke struct {
 	// The device MAC of one of the two linked-spokes
 	DeviceMac1 *string `json:"deviceMac1,omitempty"`

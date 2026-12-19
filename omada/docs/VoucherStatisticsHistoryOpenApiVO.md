@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Summary** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
+**Summary** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of vouchers | [optional] 
 **Usage** | Pointer to [**[]VoucherUsageOpenApiVO**](VoucherUsageOpenApiVO.md) | Data points of vouchers | [optional] 
 
 ## Methods

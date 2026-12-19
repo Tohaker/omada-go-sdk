@@ -20,7 +20,9 @@ var _ MappedNullable = &ClientTopologyNodesInfo{}
 // ClientTopologyNodesInfo struct for ClientTopologyNodesInfo
 type ClientTopologyNodesInfo struct {
 	Client *bool `json:"client,omitempty"`
+	// Client node info.
 	ClientNode *ClientNodeInfo `json:"clientNode,omitempty"`
+	// Device Node info.
 	DeviceNode *DeviceNodeInfo `json:"deviceNode,omitempty"`
 	// Node type, 0: device; 1: client.
 	NodeType *int32 `json:"nodeType,omitempty"`

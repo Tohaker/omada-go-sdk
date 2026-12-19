@@ -17,13 +17,13 @@ import (
 // checks if the VoucherSummaryOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoucherSummaryOpenApiVO{}
 
-// VoucherSummaryOpenApiVO Summary of all created vouchers, including deleted vouchers
+// VoucherSummaryOpenApiVO struct for VoucherSummaryOpenApiVO
 type VoucherSummaryOpenApiVO struct {
 	// Amount of single voucher
 	Amount *string `json:"amount,omitempty"`
 	// Count of vouchers
 	Count *int64 `json:"count,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Duration of vouchers, unit: minutes
 	Duration *int64 `json:"duration,omitempty"`

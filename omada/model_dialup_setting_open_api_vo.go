@@ -19,7 +19,7 @@ import (
 // checks if the DialupSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DialupSettingOpenApiVO{}
 
-// DialupSettingOpenApiVO Second SIM card's dial-up setting
+// DialupSettingOpenApiVO struct for DialupSettingOpenApiVO
 type DialupSettingOpenApiVO struct {
 	// APN profile ID, only for apnMode manual
 	Apn *string `json:"apn,omitempty"`

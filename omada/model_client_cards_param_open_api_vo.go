@@ -17,7 +17,7 @@ import (
 // checks if the ClientCardsParamOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientCardsParamOpenApiVO{}
 
-// ClientCardsParamOpenApiVO client cards to query
+// ClientCardsParamOpenApiVO struct for ClientCardsParamOpenApiVO
 type ClientCardsParamOpenApiVO struct {
 	// Custom bucket boundaries (ascending by value). If not provided, default boundaries for the card type will be used.
 	Buckets []BucketBoundaryVO `json:"buckets,omitempty"`

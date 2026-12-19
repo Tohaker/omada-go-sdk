@@ -19,7 +19,7 @@ import (
 // checks if the OswIpv6SettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswIpv6SettingVO{}
 
-// OswIpv6SettingVO Network IPV6 setting.
+// OswIpv6SettingVO struct for OswIpv6SettingVO
 type OswIpv6SettingVO struct {
 	// DNS mode for dynamic mode, 0: Get Dynamic DNS, 1: Use the Following DNS Addresses.
 	DnsMode *int32 `json:"dnsMode,omitempty"`

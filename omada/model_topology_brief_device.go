@@ -31,6 +31,8 @@ type TopologyBriefDevice struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Whether the device support health
+	SupportHealth *bool `json:"supportHealth,omitempty"`
 	// Device type.
 	Type *string `json:"type,omitempty"`
 }
@@ -244,6 +246,38 @@ func (o *TopologyBriefDevice) SetName(v string) {
 	o.Name = &v
 }
 
+// GetSupportHealth returns the SupportHealth field value if set, zero value otherwise.
+func (o *TopologyBriefDevice) GetSupportHealth() bool {
+	if o == nil || IsNil(o.SupportHealth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportHealth
+}
+
+// GetSupportHealthOk returns a tuple with the SupportHealth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyBriefDevice) GetSupportHealthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportHealth) {
+		return nil, false
+	}
+	return o.SupportHealth, true
+}
+
+// HasSupportHealth returns a boolean if a field has been set.
+func (o *TopologyBriefDevice) HasSupportHealth() bool {
+	if o != nil && !IsNil(o.SupportHealth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportHealth gets a reference to the given bool and assigns it to the SupportHealth field.
+func (o *TopologyBriefDevice) SetSupportHealth(v bool) {
+	o.SupportHealth = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *TopologyBriefDevice) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -303,6 +337,9 @@ func (o TopologyBriefDevice) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.SupportHealth) {
+		toSerialize["supportHealth"] = o.SupportHealth
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

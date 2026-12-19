@@ -21,6 +21,8 @@ var _ MappedNullable = &NatTraversalEwebInfoVO{}
 type NatTraversalEwebInfoVO struct {
 	// Nat traversal tunnel auto login token
 	AutoLoginToken *string `json:"autoLoginToken,omitempty"`
+	// Nat traversal tunnel completed eweb URL
+	CompletedEwebUrl *string `json:"completedEwebUrl,omitempty"`
 	// Nat traversal tunnel eweb host
 	EwebHost *string `json:"ewebHost,omitempty"`
 }
@@ -74,6 +76,38 @@ func (o *NatTraversalEwebInfoVO) SetAutoLoginToken(v string) {
 	o.AutoLoginToken = &v
 }
 
+// GetCompletedEwebUrl returns the CompletedEwebUrl field value if set, zero value otherwise.
+func (o *NatTraversalEwebInfoVO) GetCompletedEwebUrl() string {
+	if o == nil || IsNil(o.CompletedEwebUrl) {
+		var ret string
+		return ret
+	}
+	return *o.CompletedEwebUrl
+}
+
+// GetCompletedEwebUrlOk returns a tuple with the CompletedEwebUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalEwebInfoVO) GetCompletedEwebUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.CompletedEwebUrl) {
+		return nil, false
+	}
+	return o.CompletedEwebUrl, true
+}
+
+// HasCompletedEwebUrl returns a boolean if a field has been set.
+func (o *NatTraversalEwebInfoVO) HasCompletedEwebUrl() bool {
+	if o != nil && !IsNil(o.CompletedEwebUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompletedEwebUrl gets a reference to the given string and assigns it to the CompletedEwebUrl field.
+func (o *NatTraversalEwebInfoVO) SetCompletedEwebUrl(v string) {
+	o.CompletedEwebUrl = &v
+}
+
 // GetEwebHost returns the EwebHost field value if set, zero value otherwise.
 func (o *NatTraversalEwebInfoVO) GetEwebHost() string {
 	if o == nil || IsNil(o.EwebHost) {
@@ -118,6 +152,9 @@ func (o NatTraversalEwebInfoVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AutoLoginToken) {
 		toSerialize["autoLoginToken"] = o.AutoLoginToken
+	}
+	if !IsNil(o.CompletedEwebUrl) {
+		toSerialize["completedEwebUrl"] = o.CompletedEwebUrl
 	}
 	if !IsNil(o.EwebHost) {
 		toSerialize["ewebHost"] = o.EwebHost

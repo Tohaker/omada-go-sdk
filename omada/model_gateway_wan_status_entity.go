@@ -19,41 +19,55 @@ var _ MappedNullable = &GatewayWanStatusEntity{}
 
 // GatewayWanStatusEntity struct for GatewayWanStatusEntity
 type GatewayWanStatusEntity struct {
+	// DSL Annex type.
 	AnnexType *int32 `json:"annexType,omitempty"`
+	// Network band.
 	Band *string `json:"band,omitempty"`
+	// SIM card status should be a value as follows: 0: no_sim; 1: unknown; 2: pin_lock; 3: pin_verified; 4: ready; 5: puk_lock; 6: blocked.
 	CardStatus *int32 `json:"cardStatus,omitempty"`
+	// Used Data.
 	DataUsage *float32 `json:"dataUsage,omitempty"`
+	// DSL modulation type.
 	DslModulationType *int32 `json:"dslModulationType,omitempty"`
-	// Port duplex, 1-Half，2-Full
+	// Port duplex should be a value as follows: 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
 	// Wan health level
 	HealthLevel *int32 `json:"healthLevel,omitempty"`
-	// Wan internet state should be a value as follows: 0: disconnected; 1: connected
+	// Wan internet state should be a value as follows: 0: disconnected; 1: connected.
 	InternetState *int32 `json:"internetState,omitempty"`
+	// Internet connection status.
 	InternetStatus *int32 `json:"internetStatus,omitempty"`
 	// Ip
 	Ip *string `json:"ip,omitempty"`
 	// Ip2
 	Ip2 *string `json:"ip2,omitempty"`
+	// Internet service provider.
 	Isp *string `json:"isp,omitempty"`
+	// Internet service provider version information.
 	IspVersion *string `json:"ispVersion,omitempty"`
 	// Wan latency, when mode is wan and device is connected, Unit: ms
 	Latency *int32 `json:"latency,omitempty"`
+	// DSL line status should be a value as follows: 0: up; 1: down; 2: initializing; 3: establishing.
 	LineStatus *int32 `json:"lineStatus,omitempty"`
 	// Wan packet loss rate, Unit : %
 	Loss *float64 `json:"loss,omitempty"`
 	// Port mac
 	Mac *string `json:"mac,omitempty"`
+	// Maximum upstream rate, in Kbps.
 	MaxRxRate *int64 `json:"maxRxRate,omitempty"`
+	// Maximum downstream rate, in Kbps.
 	MaxTxRate *int64 `json:"maxTxRate,omitempty"`
 	// Mirrored ports
 	MirroredPorts []MirroredPort `json:"mirroredPorts,omitempty"`
-	// Port mode, 0:WAN,1:LAN;
+	// Port mode should be a value as follows: 0: WAN; 1: LAN.
 	Mode *int32 `json:"mode,omitempty"`
 	// Port name
 	Name *string `json:"name,omitempty"`
+	// Network type should be a value as follows: 0: none; 1: gsm; 2: wcdma; 3: lte; 7: lte_plus; 8: nr; 9: nr.
 	NetType *int32 `json:"netType,omitempty"`
+	// WAN online status should be a value as follows: 0: offline; 1: online.
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
+	// Port physical type should be a value as follows: 0: Ethernet; 1: SFP; 2: SFP+.
 	PhysicalType *int32 `json:"physicalType,omitempty"`
 	// Port poe power supply, 1 for active, 0 or null for not
 	Poe *bool `json:"poe,omitempty"`
@@ -65,12 +79,17 @@ type GatewayWanStatusEntity struct {
 	PortDesc *string `json:"portDesc,omitempty"`
 	// WAN IPv4 connection type, it supports Static IP, DHCP, PPPoE, L2TP, PPTP, DS-Lite, and MAP-E.
 	Proto *string `json:"proto,omitempty"`
+	// Roaming status.
 	RoamingStatus *int32 `json:"roamingStatus,omitempty"`
+	// Reference signal received power (RSRP).
 	Rsrp *int32 `json:"rsrp,omitempty"`
+	// Reference signal received quality (RSRQ).
 	Rsrq *int32 `json:"rsrq,omitempty"`
 	// Port total rx bytes
 	Rx *int64 `json:"rx,omitempty"`
+	// Upstream error packet count, in packets.
 	RxErrorPkts *int64 `json:"rxErrorPkts,omitempty"`
+	// Upstream line attenuation, in dB.
 	RxLineAttenuation *int64 `json:"rxLineAttenuation,omitempty"`
 	// Port total rx packets
 	RxPkt *int64 `json:"rxPkt,omitempty"`
@@ -78,23 +97,33 @@ type GatewayWanStatusEntity struct {
 	RxPktRate *int64 `json:"rxPktRate,omitempty"`
 	// Port rx rate, Unit: KB/s;
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Upstream signal-to-noise ratio margin, in dB.
 	RxSnrMargin *int64 `json:"rxSnrMargin,omitempty"`
 	// Download current training rate.
 	RxTrainingRate *int64 `json:"rxTrainingRate,omitempty"`
+	// Signal strength.
 	Signal *int32 `json:"signal,omitempty"`
+	// Identifier of the currently used SIM card.
 	SimCardUsed *int32 `json:"simCardUsed,omitempty"`
+	// SMS operator information.
 	SmsOperator *string `json:"smsOperator,omitempty"`
+	// Signal-to-noise ratio (SNR).
 	Snr *int32 `json:"snr,omitempty"`
-	// Port speed, 1-10M，2-100M，3-1000M
+	// Port speed should be a value as follows: 1: 10M; 2: 100M; 3: 1000M.
 	Speed *int32 `json:"speed,omitempty"`
-	// Port status should be a value as follows: 0: disconnected; 1: connected
+	// Port status should be a value as follows: 0: disconnected; 1: connected.
 	Status *int32 `json:"status,omitempty"`
+	// Whether the current SIM card supports SMS.
 	SupportSms *bool `json:"supportSms,omitempty"`
+	// Total Data.
 	TotalData *float32 `json:"totalData,omitempty"`
+	// Data traffic status.
 	TrafficStatus *int32 `json:"trafficStatus,omitempty"`
 	// Port total tx bytes
 	Tx *int64 `json:"tx,omitempty"`
+	// Downstream error packet count, in packets.
 	TxErrorPkts *int64 `json:"txErrorPkts,omitempty"`
+	// Downstream line attenuation, in dB.
 	TxLineAttenuation *int64 `json:"txLineAttenuation,omitempty"`
 	// Port total tx packets
 	TxPkt *int64 `json:"txPkt,omitempty"`
@@ -102,14 +131,17 @@ type GatewayWanStatusEntity struct {
 	TxPktRate *int64 `json:"txPktRate,omitempty"`
 	// Port tx rate, Unit: KB/s;
 	TxRate *int64 `json:"txRate,omitempty"`
+	// Downstream signal-to-noise ratio margin, in dB.
 	TxSnrMargin *int64 `json:"txSnrMargin,omitempty"`
 	// Upload current training rate.
 	TxTrainingRate *int64 `json:"txTrainingRate,omitempty"`
-	// Port type, 0:WAN,1:WAN/LAN,2:LAN;
+	// Port type should be a value as follows: 0: WAN; 1: WAN/LAN; 2: LAN.
 	Type *int32 `json:"type,omitempty"`
 	// Gateway wan ipv6 component version
 	WanIpv6Comptent *int32 `json:"wanIpv6Comptent,omitempty"`
+	// Wan IPv4 config
 	WanPortIpv4Config *OsgWanPortIpv4ConfigVO `json:"wanPortIpv4Config,omitempty"`
+	// Wan IPv6 config
 	WanPortIpv6Config *OsgWanPortIpv6ConfigVO `json:"wanPortIpv6Config,omitempty"`
 }
 

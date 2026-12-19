@@ -45,7 +45,7 @@ type EthUnit1PortAppDTO struct {
 	SpeedMax *int32 `json:"speedMax,omitempty"`
 	// Port switch status.Status should be a value as follows:0:DISABLE;1:ENABLE
 	Status *int32 `json:"status,omitempty"`
-	// Port type.Type should be null.Type is a value as follows:0:COPPER;1:COMBO;2:SFP;3:SFP+;4:RJ45
+	// Port type.Type should be null.Type is a value as follows:0:COPPER;1:COMBO;2:SFP;3:SFP+;4:RJ45;5:QSFP+
 	Type *int32 `json:"type,omitempty"`
 }
 

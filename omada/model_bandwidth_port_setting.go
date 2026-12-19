@@ -19,7 +19,7 @@ import (
 // checks if the BandwidthPortSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BandwidthPortSetting{}
 
-// BandwidthPortSetting Bandwidth port settings of the bandwidth control.
+// BandwidthPortSetting struct for BandwidthPortSetting
 type BandwidthPortSetting struct {
 	// Downstream bandwidth should be within the range of 1–9999999.
 	DownstreamBandwidth *int32 `json:"downstreamBandwidth,omitempty"`

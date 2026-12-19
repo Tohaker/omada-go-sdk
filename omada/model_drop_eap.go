@@ -17,7 +17,7 @@ import (
 // checks if the DropEap type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DropEap{}
 
-// DropEap AP list of packet loss rate tab, in descending order of average value
+// DropEap struct for DropEap
 type DropEap struct {
 	// AP MAC
 	ApMac *string `json:"apMac,omitempty"`

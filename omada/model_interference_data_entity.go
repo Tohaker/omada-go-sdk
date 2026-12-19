@@ -17,7 +17,7 @@ import (
 // checks if the InterferenceDataEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InterferenceDataEntity{}
 
-// InterferenceDataEntity Interference data, the data refer to the interference intensity and the times of interferences, and they are used to create histograms.
+// InterferenceDataEntity struct for InterferenceDataEntity
 type InterferenceDataEntity struct {
 	// interference counts, range [0, 200]
 	Cnt []int32 `json:"cnt,omitempty"`

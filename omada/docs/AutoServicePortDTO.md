@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoMode** | Pointer to **string** | AutoMOde should be a value as follows:Disable,Enable | [optional] 
-**EtherType** | Pointer to **string** | EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE | [optional] 
+**AutoMode** | Pointer to **string** | AutoMOde should be a value as follows:Disable,Enable. | [optional] 
+**EtherType** | Pointer to **string** | Ether type should be a value as follows: NONE, IPV4OE, IPV6OE, PPPOE. | [optional] 
 **GemPortId** | Pointer to **int32** | GemPortId should be within the range of 1 to 1023 | [optional] 
 **InboundTrafficProfileId** | Pointer to **int32** | InboundTrafficProfileId should be within the range of 0 to 512 | [optional] 
 **InnerVlan** | Pointer to **int32** | InnerVlan should be within the range of 0 to 4095 | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **PonPortId** | Pointer to **int32** | PonPortId should be within the range of 1 to 16 | [optional] 
 **PonPortStr** | Pointer to **string** | String form of pon port | [optional] 
 **Svlan** | Pointer to **int32** | SVlan should be within the range of 1 to 4095 | [optional] 
-**TagAction** | Pointer to **string** | TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE | [optional] 
+**TagAction** | Pointer to **string** | Tag action should be a value as follows: DEFAULT, TRANSPARENT, TRANSLATE, TRANSLATE_AND_ADD, ADD_DOUBLE. | [optional] 
 **UserVlan** | Pointer to **int32** | UserVlan should be within the range of 0 to 4095 | [optional] 
 **UserVlanPriority** | Pointer to **int32** | UserVlanPriority should be within the range of -1 to 7 | [optional] 
 

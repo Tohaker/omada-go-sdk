@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Inf** | Pointer to **int32** | Interference should be within the range of -96 ~ -48 | [optional] 
-**InfData** | Pointer to [**InterferenceDataEntity**](InterferenceDataEntity.md) |  | [optional] 
+**InfData** | Pointer to [**InterferenceDataEntity**](InterferenceDataEntity.md) | Interference data, the data refer to the interference intensity and the times of interferences, and they are used to create histograms. | [optional] 
 **InfType** | Pointer to **int32** | Interference Type should be a value as follows: 0: invalid parameter; 1: MWO; 2: CW; 3: WLAN; 4: FHSS. | [optional] 
 
 ## Methods

@@ -36,6 +36,37 @@ func Test_omada_AuditLogAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AuditLogAPIService ExportGlobalAuditLogZipFileByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var format string
+
+		resp, httpRes, err := apiClient.AuditLogAPI.ExportGlobalAuditLogZipFileByVersionHeader(context.Background(), omadacId, format).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AuditLogAPIService ExportSiteAuditLogZipFileByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var format string
+
+		resp, httpRes, err := apiClient.AuditLogAPI.ExportSiteAuditLogZipFileByVersionHeader(context.Background(), omadacId, siteId, format).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AuditLogAPIService GetApSsidOverridesAuditLogs", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

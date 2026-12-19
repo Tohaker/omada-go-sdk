@@ -23,6 +23,7 @@ type OswStaticRoutingGridVOOswStaticRoutingVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OswStaticRoutingVO `json:"data,omitempty"`
 	// supportIpv6StaticRouting
 	SupportIpv6StaticRouting *bool `json:"supportIpv6StaticRouting,omitempty"`

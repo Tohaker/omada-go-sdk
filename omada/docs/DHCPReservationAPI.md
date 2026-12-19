@@ -1,20 +1,20 @@
 # DHCPReservationAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**BatchExportDhcpReservationListToFile**](DHCPReservationAPI.md#batchexportdhcpreservationlisttofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/files/dhcp/batch-export | Batch Export DHCP reservation list to file
+[**BatchExportDhcpReservationListToFile**](DHCPReservationAPI.md#batchexportdhcpreservationlisttofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/files/dhcp/batch-export | Batch export DHCP reservation list to file
 [**CreateDhcpReservation**](DHCPReservationAPI.md#createdhcpreservation) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp | Create a new DHCP reservation
 [**DeleteDhcpReservation**](DHCPReservationAPI.md#deletedhcpreservation) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/{mac} | Delete an exist DHCP reservation
 [**DownloadDhcpImportResult**](DHCPReservationAPI.md#downloaddhcpimportresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/files/dhcp/import-result | Download DHCP import result
-[**ExportDhcpReservation**](DHCPReservationAPI.md#exportdhcpreservation) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/{mac}/export | Export DHCP reservation to IP_MAC Binding
+[**ExportDhcpReservation**](DHCPReservationAPI.md#exportdhcpreservation) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/{mac}/export | Export DHCP reservation to IP-MAC binding
 [**ExportDhcpReservationListToFile**](DHCPReservationAPI.md#exportdhcpreservationlisttofile) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/files/dhcp/export | Export DHCP reservation list to file
 [**GetDhcpReservationGrid**](DHCPReservationAPI.md#getdhcpreservationgrid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp | Get DHCP reservation list
-[**GetGridAllDhcpUserList**](DHCPReservationAPI.md#getgridalldhcpuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/user-list | Get the dhcp user list of all servers
+[**GetGridAllDhcpUserList**](DHCPReservationAPI.md#getgridalldhcpuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/user-list | Get the DHCP user list of all servers
 [**ImportDhcpReservationListFromFile**](DHCPReservationAPI.md#importdhcpreservationlistfromfile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/files/dhcp/import | Import DHCP reservation list from file
 [**ModifyDhcpReservation**](DHCPReservationAPI.md#modifydhcpreservation) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/{mac} | Modify an exist DHCP reservation
-[**ReservationFromDhcpUserList**](DHCPReservationAPI.md#reservationfromdhcpuserlist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/user-list/reservation | Reservation From Dhcp User List
+[**ReservationFromDhcpUserList**](DHCPReservationAPI.md#reservationfromdhcpuserlist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/service/dhcp/user-list/reservation | Reservation from DHCP user list
 
 
 
@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 > OperationResponseWithoutResult BatchExportDhcpReservationListToFile(ctx, omadacId, siteId).DhcpReservationFilterVO(dhcpReservationFilterVO).Execute()
 
-Batch Export DHCP reservation list to file
+Batch export DHCP reservation list to file
 
 
 
@@ -321,7 +321,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ExportDhcpReservation(ctx, omadacId, siteId, mac).ExportDhcpReservationOpenApiVO(exportDhcpReservationOpenApiVO).Execute()
 
-Export DHCP reservation to IP_MAC Binding
+Export DHCP reservation to IP-MAC binding
 
 
 
@@ -491,8 +491,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsMac := "sortsMac_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsIp := "sortsIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsNetName := "sortsNetName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -530,8 +530,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsMac** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsNetName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
@@ -561,7 +561,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDhcpUserGridVODhcpUserVO GetGridAllDhcpUserList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get the dhcp user list of all servers
+Get the DHCP user list of all servers
 
 
 
@@ -580,8 +580,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -613,8 +613,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -791,7 +791,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDhcpReservationErrorVO ReservationFromDhcpUserList(ctx, omadacId, siteId).DhcpUserFilterVO(dhcpUserFilterVO).Execute()
 
-Reservation From Dhcp User List
+Reservation from DHCP user list
 
 
 

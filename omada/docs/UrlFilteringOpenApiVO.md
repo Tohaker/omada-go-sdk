@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Categories** | Pointer to **map[string][]string** | categories of the URL filtering, TreeMap&lt;String, List&lt;String&gt;&gt; categories | [optional] 
-**FilterMode** | **int32** | filterMode should be a value as follows: 0: URL; 1: category. | 
-**Keywords** | Pointer to **[]string** | Keywords of the URL filtering. | [optional] 
+**Categories** | Pointer to **map[string][]string** | Categories of the content filtering, only for gateway rules. The map key is the parent category, and the map value is the list of selected sub-categories. | [optional] 
+**FilterMode** | **int32** | filterMode(Only for gateway) should be a value as follows: 0: URL; 1: category. | 
+**Keywords** | Pointer to **[]string** | Keywords(Only for gateway) of the Content filtering. | [optional] 
 **Mode** | **int32** | Mode should be a value as follows: 0: URL Path; 1: keywords(Only for gateway). | 
 **Name** | **string** | Name should contain 1 to 64 characters. | 
 **Policy** | **int32** | Policy should be a value as follows: 0: drop; 1: allow. | 
-**ScenarioMode** | Pointer to **int32** | scenarioMode should be a value as follows:0: Custom  1: Family 2：Work 3：Education 4：Guest. | [optional] 
-**SourceIds** | **[]string** | Source IDs of the URL filtering. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. IP group can be created using &#39;Create a new group profile&#39; interface, and IP group ID can be obtained from &#39;Get group profile list&#39; interface. SSID can be created using &#39;Create new SSID&#39; interface, and SSID ID can be obtained from &#39;Get SSID list&#39; interface. | 
-**SourceType** | **int32** | Source type should be a value as follows: 0: network; 1: IP group; 2: SSID. | 
-**Status** | **bool** | Status of the URL filtering. | 
-**TimeRange** | Pointer to **string** | timeRange of the URL filtering, TimeSchedule | [optional] 
+**ScenarioMode** | Pointer to **int32** | scenarioMode(Only for gateway) should be a value as follows:0: Custom  1: Family 2：Work 3：Education 4：Guest. | [optional] 
+**SourceIds** | **[]string** | Source IDs of the Content filtering. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. IP group can be created using &#39;Create a new group profile&#39; interface, and IP group ID can be obtained from &#39;Get group profile list&#39; interface. SSID can be created using &#39;Create new SSID&#39; interface, and SSID ID can be obtained from &#39;Get SSID list&#39; interface. | 
+**SourceType** | **int32** | Source type should be a value as follows: 0: network(Only for gateway); 1: IP group(Only for gateway); 2: SSID. | 
+**Status** | **bool** | Status of the Content filtering. | 
+**TimeRangeId** | Pointer to **string** | timeRange(Only for gateway) of the Content filtering, TimeSchedule | [optional] 
 **Type** | **string** | Type should be a value as follows: \&quot;gateway\&quot;; \&quot;ap\&quot;. | 
-**Urls** | Pointer to **[]string** | URLs of the URL filtering, eg: www.google.com. | [optional] 
+**Urls** | Pointer to **[]string** | URLs of the Content filtering, eg: www.google.com. | [optional] 
 
 ## Methods
 
@@ -252,30 +252,30 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
-### GetTimeRange
+### GetTimeRangeId
 
-`func (o *UrlFilteringOpenApiVO) GetTimeRange() string`
+`func (o *UrlFilteringOpenApiVO) GetTimeRangeId() string`
 
-GetTimeRange returns the TimeRange field if non-nil, zero value otherwise.
+GetTimeRangeId returns the TimeRangeId field if non-nil, zero value otherwise.
 
-### GetTimeRangeOk
+### GetTimeRangeIdOk
 
-`func (o *UrlFilteringOpenApiVO) GetTimeRangeOk() (*string, bool)`
+`func (o *UrlFilteringOpenApiVO) GetTimeRangeIdOk() (*string, bool)`
 
-GetTimeRangeOk returns a tuple with the TimeRange field if it's non-nil, zero value otherwise
+GetTimeRangeIdOk returns a tuple with the TimeRangeId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTimeRange
+### SetTimeRangeId
 
-`func (o *UrlFilteringOpenApiVO) SetTimeRange(v string)`
+`func (o *UrlFilteringOpenApiVO) SetTimeRangeId(v string)`
 
-SetTimeRange sets TimeRange field to given value.
+SetTimeRangeId sets TimeRangeId field to given value.
 
-### HasTimeRange
+### HasTimeRangeId
 
-`func (o *UrlFilteringOpenApiVO) HasTimeRange() bool`
+`func (o *UrlFilteringOpenApiVO) HasTimeRangeId() bool`
 
-HasTimeRange returns a boolean if a field has been set.
+HasTimeRangeId returns a boolean if a field has been set.
 
 ### GetType
 

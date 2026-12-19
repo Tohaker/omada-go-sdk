@@ -17,7 +17,7 @@ import (
 // checks if the SingleOnuRebootRequestDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SingleOnuRebootRequestDTO{}
 
-// SingleOnuRebootRequestDTO Reboot request list
+// SingleOnuRebootRequestDTO struct for SingleOnuRebootRequestDTO
 type SingleOnuRebootRequestDTO struct {
 	// ONT device ID should contain 1 to 20 characters in ASCII code from \\x21 to \\x7e.
 	EquipmentId *string `json:"equipmentId,omitempty"`

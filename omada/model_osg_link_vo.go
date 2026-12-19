@@ -19,7 +19,9 @@ var _ MappedNullable = &OsgLinkVO{}
 
 // OsgLinkVO struct for OsgLinkVO
 type OsgLinkVO struct {
+	// Port duplex mode, 0: auto, 1: half, 2: full.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Port link speed, 0: auto, 1: 10M, 2: 100M, 3: 1000M, 4: 2.5G, 5: 10G, 6: 5G.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 }
 

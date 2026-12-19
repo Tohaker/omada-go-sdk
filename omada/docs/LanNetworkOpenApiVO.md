@@ -6,16 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllLan** | Pointer to **bool** | When Internet pre-config is closed or Internet pre-config is Universal, allLAN is \&quot;true\&quot;; after adopting gateway, allLAN is \&quot;false\&quot;. | [optional] 
 **Application** | Pointer to **int32** | Effective device type, 0: Gateway, Switch; 1: Switch | [optional] 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) | Legal DHCP Server | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**DhcpSettingsVO** | Pointer to [**DhcpSettings**](DhcpSettings.md) |  | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**DhcpSettingsVO** | Pointer to [**DhcpSettings**](DhcpSettings.md) | Configure DHCP settings | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) | Legal DHCPv6 Server | [optional] 
 **Domain** | Pointer to **string** | The domain of this network | [optional] 
 **GatewaySubnet** | Pointer to **string** | When purpose is interface, gateway subnet is needed. Format: IP/Mask | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
 **InterfaceIds** | Pointer to **[]string** | Gateway LAN port IDs, which are acquired from \&quot;Check WAN/LAN status\&quot; | [optional] 
 **Isolation** | Pointer to **bool** | Whether isolate this network. | [optional] 
-**LanNeworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) |  | [optional] 
+**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) | LAN network IPv6 config | [optional] 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 
 **Purpose** | **int32** | LAN network purpose, 0: VLAN, 1: interface | 
@@ -312,30 +312,30 @@ SetIsolation sets Isolation field to given value.
 
 HasIsolation returns a boolean if a field has been set.
 
-### GetLanNeworkIpv6Config
+### GetLanNetworkIpv6Config
 
-`func (o *LanNetworkOpenApiVO) GetLanNeworkIpv6Config() LanNetworkIPV6Config`
+`func (o *LanNetworkOpenApiVO) GetLanNetworkIpv6Config() LanNetworkIPV6Config`
 
-GetLanNeworkIpv6Config returns the LanNeworkIpv6Config field if non-nil, zero value otherwise.
+GetLanNetworkIpv6Config returns the LanNetworkIpv6Config field if non-nil, zero value otherwise.
 
-### GetLanNeworkIpv6ConfigOk
+### GetLanNetworkIpv6ConfigOk
 
-`func (o *LanNetworkOpenApiVO) GetLanNeworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool)`
+`func (o *LanNetworkOpenApiVO) GetLanNetworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool)`
 
-GetLanNeworkIpv6ConfigOk returns a tuple with the LanNeworkIpv6Config field if it's non-nil, zero value otherwise
+GetLanNetworkIpv6ConfigOk returns a tuple with the LanNetworkIpv6Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLanNeworkIpv6Config
+### SetLanNetworkIpv6Config
 
-`func (o *LanNetworkOpenApiVO) SetLanNeworkIpv6Config(v LanNetworkIPV6Config)`
+`func (o *LanNetworkOpenApiVO) SetLanNetworkIpv6Config(v LanNetworkIPV6Config)`
 
-SetLanNeworkIpv6Config sets LanNeworkIpv6Config field to given value.
+SetLanNetworkIpv6Config sets LanNetworkIpv6Config field to given value.
 
-### HasLanNeworkIpv6Config
+### HasLanNetworkIpv6Config
 
-`func (o *LanNetworkOpenApiVO) HasLanNeworkIpv6Config() bool`
+`func (o *LanNetworkOpenApiVO) HasLanNetworkIpv6Config() bool`
 
-HasLanNeworkIpv6Config returns a boolean if a field has been set.
+HasLanNetworkIpv6Config returns a boolean if a field has been set.
 
 ### GetMldSnoopEnable
 

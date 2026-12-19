@@ -4,19 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CpuUtil** | Pointer to **int32** | Gateway cpu utilization rate | [optional] 
-**FirmwareVersion** | Pointer to **string** | Gateway software version | [optional] 
-**Ip** | Pointer to **string** | Gateway IPv4 | [optional] 
-**Ipv6List** | Pointer to **[]string** | IPv6 address List | [optional] 
-**LastSeen** | Pointer to **int64** | Last seen time | [optional] 
-**Mac** | Pointer to **string** | Gateway MAC address | [optional] 
-**MemUtil** | Pointer to **int32** | Gateway memory utilization rate | [optional] 
-**MultiChipGateway** | Pointer to **bool** | Whether this gateway is a multi-chip gateway | [optional] 
-**MultiChipInfos** | Pointer to **[][]int32** | Only ports within the same group can be mirrored | [optional] 
-**PortConfigs** | Pointer to [**[]GatewayPortConfig**](GatewayPortConfig.md) | Gateway port configs | [optional] 
-**ShowModel** | Pointer to **string** | Gateway model description | [optional] 
-**Temp** | Pointer to **int32** | Gateway temperature | [optional] 
-**Uptime** | Pointer to **string** | Gateway uptime | [optional] 
+**Duplex** | Pointer to **int32** | Duplex: 1:Half, 2:Full. | [optional] 
+**LinkSpeed** | Pointer to **int32** | LinkSpeed: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps. | [optional] 
+**RxDropPkts** | Pointer to **int64** | Rx Dropped Packets | [optional] 
+**RxErrPkts** | Pointer to **int64** | Rx Error Packets | [optional] 
+**TxDropPkts** | Pointer to **int64** | Tx Dropped Packets | [optional] 
+**TxErrPkts** | Pointer to **int64** | Tx Error Packets | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | The port of this gateway&#39;s upstream device | [optional] 
+**UpPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | This gateway&#39;s port | [optional] 
 
 ## Methods
 
@@ -37,330 +32,205 @@ NewGatewayInfoWithDefaults instantiates a new GatewayInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetCpuUtil
+### GetDuplex
 
-`func (o *GatewayInfo) GetCpuUtil() int32`
+`func (o *GatewayInfo) GetDuplex() int32`
 
-GetCpuUtil returns the CpuUtil field if non-nil, zero value otherwise.
+GetDuplex returns the Duplex field if non-nil, zero value otherwise.
 
-### GetCpuUtilOk
+### GetDuplexOk
 
-`func (o *GatewayInfo) GetCpuUtilOk() (*int32, bool)`
+`func (o *GatewayInfo) GetDuplexOk() (*int32, bool)`
 
-GetCpuUtilOk returns a tuple with the CpuUtil field if it's non-nil, zero value otherwise
+GetDuplexOk returns a tuple with the Duplex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCpuUtil
+### SetDuplex
 
-`func (o *GatewayInfo) SetCpuUtil(v int32)`
+`func (o *GatewayInfo) SetDuplex(v int32)`
 
-SetCpuUtil sets CpuUtil field to given value.
+SetDuplex sets Duplex field to given value.
 
-### HasCpuUtil
+### HasDuplex
 
-`func (o *GatewayInfo) HasCpuUtil() bool`
+`func (o *GatewayInfo) HasDuplex() bool`
 
-HasCpuUtil returns a boolean if a field has been set.
+HasDuplex returns a boolean if a field has been set.
 
-### GetFirmwareVersion
+### GetLinkSpeed
 
-`func (o *GatewayInfo) GetFirmwareVersion() string`
+`func (o *GatewayInfo) GetLinkSpeed() int32`
 
-GetFirmwareVersion returns the FirmwareVersion field if non-nil, zero value otherwise.
+GetLinkSpeed returns the LinkSpeed field if non-nil, zero value otherwise.
 
-### GetFirmwareVersionOk
+### GetLinkSpeedOk
 
-`func (o *GatewayInfo) GetFirmwareVersionOk() (*string, bool)`
+`func (o *GatewayInfo) GetLinkSpeedOk() (*int32, bool)`
 
-GetFirmwareVersionOk returns a tuple with the FirmwareVersion field if it's non-nil, zero value otherwise
+GetLinkSpeedOk returns a tuple with the LinkSpeed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetFirmwareVersion
+### SetLinkSpeed
 
-`func (o *GatewayInfo) SetFirmwareVersion(v string)`
+`func (o *GatewayInfo) SetLinkSpeed(v int32)`
 
-SetFirmwareVersion sets FirmwareVersion field to given value.
+SetLinkSpeed sets LinkSpeed field to given value.
 
-### HasFirmwareVersion
+### HasLinkSpeed
 
-`func (o *GatewayInfo) HasFirmwareVersion() bool`
+`func (o *GatewayInfo) HasLinkSpeed() bool`
 
-HasFirmwareVersion returns a boolean if a field has been set.
+HasLinkSpeed returns a boolean if a field has been set.
 
-### GetIp
+### GetRxDropPkts
 
-`func (o *GatewayInfo) GetIp() string`
+`func (o *GatewayInfo) GetRxDropPkts() int64`
 
-GetIp returns the Ip field if non-nil, zero value otherwise.
+GetRxDropPkts returns the RxDropPkts field if non-nil, zero value otherwise.
 
-### GetIpOk
+### GetRxDropPktsOk
 
-`func (o *GatewayInfo) GetIpOk() (*string, bool)`
+`func (o *GatewayInfo) GetRxDropPktsOk() (*int64, bool)`
 
-GetIpOk returns a tuple with the Ip field if it's non-nil, zero value otherwise
+GetRxDropPktsOk returns a tuple with the RxDropPkts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIp
+### SetRxDropPkts
 
-`func (o *GatewayInfo) SetIp(v string)`
+`func (o *GatewayInfo) SetRxDropPkts(v int64)`
 
-SetIp sets Ip field to given value.
+SetRxDropPkts sets RxDropPkts field to given value.
 
-### HasIp
+### HasRxDropPkts
 
-`func (o *GatewayInfo) HasIp() bool`
+`func (o *GatewayInfo) HasRxDropPkts() bool`
 
-HasIp returns a boolean if a field has been set.
+HasRxDropPkts returns a boolean if a field has been set.
 
-### GetIpv6List
+### GetRxErrPkts
 
-`func (o *GatewayInfo) GetIpv6List() []string`
+`func (o *GatewayInfo) GetRxErrPkts() int64`
 
-GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+GetRxErrPkts returns the RxErrPkts field if non-nil, zero value otherwise.
 
-### GetIpv6ListOk
+### GetRxErrPktsOk
 
-`func (o *GatewayInfo) GetIpv6ListOk() (*[]string, bool)`
+`func (o *GatewayInfo) GetRxErrPktsOk() (*int64, bool)`
 
-GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+GetRxErrPktsOk returns a tuple with the RxErrPkts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIpv6List
+### SetRxErrPkts
 
-`func (o *GatewayInfo) SetIpv6List(v []string)`
+`func (o *GatewayInfo) SetRxErrPkts(v int64)`
 
-SetIpv6List sets Ipv6List field to given value.
+SetRxErrPkts sets RxErrPkts field to given value.
 
-### HasIpv6List
+### HasRxErrPkts
 
-`func (o *GatewayInfo) HasIpv6List() bool`
+`func (o *GatewayInfo) HasRxErrPkts() bool`
 
-HasIpv6List returns a boolean if a field has been set.
+HasRxErrPkts returns a boolean if a field has been set.
 
-### GetLastSeen
+### GetTxDropPkts
 
-`func (o *GatewayInfo) GetLastSeen() int64`
+`func (o *GatewayInfo) GetTxDropPkts() int64`
 
-GetLastSeen returns the LastSeen field if non-nil, zero value otherwise.
+GetTxDropPkts returns the TxDropPkts field if non-nil, zero value otherwise.
 
-### GetLastSeenOk
+### GetTxDropPktsOk
 
-`func (o *GatewayInfo) GetLastSeenOk() (*int64, bool)`
+`func (o *GatewayInfo) GetTxDropPktsOk() (*int64, bool)`
 
-GetLastSeenOk returns a tuple with the LastSeen field if it's non-nil, zero value otherwise
+GetTxDropPktsOk returns a tuple with the TxDropPkts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLastSeen
+### SetTxDropPkts
 
-`func (o *GatewayInfo) SetLastSeen(v int64)`
+`func (o *GatewayInfo) SetTxDropPkts(v int64)`
 
-SetLastSeen sets LastSeen field to given value.
+SetTxDropPkts sets TxDropPkts field to given value.
 
-### HasLastSeen
+### HasTxDropPkts
 
-`func (o *GatewayInfo) HasLastSeen() bool`
+`func (o *GatewayInfo) HasTxDropPkts() bool`
 
-HasLastSeen returns a boolean if a field has been set.
+HasTxDropPkts returns a boolean if a field has been set.
 
-### GetMac
+### GetTxErrPkts
 
-`func (o *GatewayInfo) GetMac() string`
+`func (o *GatewayInfo) GetTxErrPkts() int64`
 
-GetMac returns the Mac field if non-nil, zero value otherwise.
+GetTxErrPkts returns the TxErrPkts field if non-nil, zero value otherwise.
 
-### GetMacOk
+### GetTxErrPktsOk
 
-`func (o *GatewayInfo) GetMacOk() (*string, bool)`
+`func (o *GatewayInfo) GetTxErrPktsOk() (*int64, bool)`
 
-GetMacOk returns a tuple with the Mac field if it's non-nil, zero value otherwise
+GetTxErrPktsOk returns a tuple with the TxErrPkts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMac
+### SetTxErrPkts
 
-`func (o *GatewayInfo) SetMac(v string)`
+`func (o *GatewayInfo) SetTxErrPkts(v int64)`
 
-SetMac sets Mac field to given value.
+SetTxErrPkts sets TxErrPkts field to given value.
 
-### HasMac
+### HasTxErrPkts
 
-`func (o *GatewayInfo) HasMac() bool`
+`func (o *GatewayInfo) HasTxErrPkts() bool`
 
-HasMac returns a boolean if a field has been set.
+HasTxErrPkts returns a boolean if a field has been set.
 
-### GetMemUtil
+### GetUpLinkPort
 
-`func (o *GatewayInfo) GetMemUtil() int32`
+`func (o *GatewayInfo) GetUpLinkPort() WiredPortV3DTO`
 
-GetMemUtil returns the MemUtil field if non-nil, zero value otherwise.
+GetUpLinkPort returns the UpLinkPort field if non-nil, zero value otherwise.
 
-### GetMemUtilOk
+### GetUpLinkPortOk
 
-`func (o *GatewayInfo) GetMemUtilOk() (*int32, bool)`
+`func (o *GatewayInfo) GetUpLinkPortOk() (*WiredPortV3DTO, bool)`
 
-GetMemUtilOk returns a tuple with the MemUtil field if it's non-nil, zero value otherwise
+GetUpLinkPortOk returns a tuple with the UpLinkPort field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemUtil
+### SetUpLinkPort
 
-`func (o *GatewayInfo) SetMemUtil(v int32)`
+`func (o *GatewayInfo) SetUpLinkPort(v WiredPortV3DTO)`
 
-SetMemUtil sets MemUtil field to given value.
+SetUpLinkPort sets UpLinkPort field to given value.
 
-### HasMemUtil
+### HasUpLinkPort
 
-`func (o *GatewayInfo) HasMemUtil() bool`
+`func (o *GatewayInfo) HasUpLinkPort() bool`
 
-HasMemUtil returns a boolean if a field has been set.
+HasUpLinkPort returns a boolean if a field has been set.
 
-### GetMultiChipGateway
+### GetUpPort
 
-`func (o *GatewayInfo) GetMultiChipGateway() bool`
+`func (o *GatewayInfo) GetUpPort() WiredPortV3DTO`
 
-GetMultiChipGateway returns the MultiChipGateway field if non-nil, zero value otherwise.
+GetUpPort returns the UpPort field if non-nil, zero value otherwise.
 
-### GetMultiChipGatewayOk
+### GetUpPortOk
 
-`func (o *GatewayInfo) GetMultiChipGatewayOk() (*bool, bool)`
+`func (o *GatewayInfo) GetUpPortOk() (*WiredPortV3DTO, bool)`
 
-GetMultiChipGatewayOk returns a tuple with the MultiChipGateway field if it's non-nil, zero value otherwise
+GetUpPortOk returns a tuple with the UpPort field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMultiChipGateway
+### SetUpPort
 
-`func (o *GatewayInfo) SetMultiChipGateway(v bool)`
+`func (o *GatewayInfo) SetUpPort(v WiredPortV3DTO)`
 
-SetMultiChipGateway sets MultiChipGateway field to given value.
+SetUpPort sets UpPort field to given value.
 
-### HasMultiChipGateway
+### HasUpPort
 
-`func (o *GatewayInfo) HasMultiChipGateway() bool`
+`func (o *GatewayInfo) HasUpPort() bool`
 
-HasMultiChipGateway returns a boolean if a field has been set.
-
-### GetMultiChipInfos
-
-`func (o *GatewayInfo) GetMultiChipInfos() [][]int32`
-
-GetMultiChipInfos returns the MultiChipInfos field if non-nil, zero value otherwise.
-
-### GetMultiChipInfosOk
-
-`func (o *GatewayInfo) GetMultiChipInfosOk() (*[][]int32, bool)`
-
-GetMultiChipInfosOk returns a tuple with the MultiChipInfos field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMultiChipInfos
-
-`func (o *GatewayInfo) SetMultiChipInfos(v [][]int32)`
-
-SetMultiChipInfos sets MultiChipInfos field to given value.
-
-### HasMultiChipInfos
-
-`func (o *GatewayInfo) HasMultiChipInfos() bool`
-
-HasMultiChipInfos returns a boolean if a field has been set.
-
-### GetPortConfigs
-
-`func (o *GatewayInfo) GetPortConfigs() []GatewayPortConfig`
-
-GetPortConfigs returns the PortConfigs field if non-nil, zero value otherwise.
-
-### GetPortConfigsOk
-
-`func (o *GatewayInfo) GetPortConfigsOk() (*[]GatewayPortConfig, bool)`
-
-GetPortConfigsOk returns a tuple with the PortConfigs field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPortConfigs
-
-`func (o *GatewayInfo) SetPortConfigs(v []GatewayPortConfig)`
-
-SetPortConfigs sets PortConfigs field to given value.
-
-### HasPortConfigs
-
-`func (o *GatewayInfo) HasPortConfigs() bool`
-
-HasPortConfigs returns a boolean if a field has been set.
-
-### GetShowModel
-
-`func (o *GatewayInfo) GetShowModel() string`
-
-GetShowModel returns the ShowModel field if non-nil, zero value otherwise.
-
-### GetShowModelOk
-
-`func (o *GatewayInfo) GetShowModelOk() (*string, bool)`
-
-GetShowModelOk returns a tuple with the ShowModel field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetShowModel
-
-`func (o *GatewayInfo) SetShowModel(v string)`
-
-SetShowModel sets ShowModel field to given value.
-
-### HasShowModel
-
-`func (o *GatewayInfo) HasShowModel() bool`
-
-HasShowModel returns a boolean if a field has been set.
-
-### GetTemp
-
-`func (o *GatewayInfo) GetTemp() int32`
-
-GetTemp returns the Temp field if non-nil, zero value otherwise.
-
-### GetTempOk
-
-`func (o *GatewayInfo) GetTempOk() (*int32, bool)`
-
-GetTempOk returns a tuple with the Temp field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTemp
-
-`func (o *GatewayInfo) SetTemp(v int32)`
-
-SetTemp sets Temp field to given value.
-
-### HasTemp
-
-`func (o *GatewayInfo) HasTemp() bool`
-
-HasTemp returns a boolean if a field has been set.
-
-### GetUptime
-
-`func (o *GatewayInfo) GetUptime() string`
-
-GetUptime returns the Uptime field if non-nil, zero value otherwise.
-
-### GetUptimeOk
-
-`func (o *GatewayInfo) GetUptimeOk() (*string, bool)`
-
-GetUptimeOk returns a tuple with the Uptime field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUptime
-
-`func (o *GatewayInfo) SetUptime(v string)`
-
-SetUptime sets Uptime field to given value.
-
-### HasUptime
-
-`func (o *GatewayInfo) HasUptime() bool`
-
-HasUptime returns a boolean if a field has been set.
+HasUpPort returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

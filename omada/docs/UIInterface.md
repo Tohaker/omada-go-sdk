@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MacFormat** | Pointer to **int32** |  | [optional] 
-**PrivateLabelingEnable** | Pointer to **bool** | Enable customer labeling of controller, this configuration applies to Omada Pro Controller only | [optional] 
-**PrivateLabelingFileId** | Pointer to **string** | The file id of labeling image, this configuration applies to Omada Pro Controller only | [optional] 
-**PrivateLabelingFileName** | Pointer to **string** | The file name of labeling image, this configuration applies to Omada Pro Controller only | [optional] 
-**PrivateLabelingUrl** | Pointer to **string** | The redirection url of labeling image, this configuration applies to Omada Pro Controller only | [optional] 
-**RefreshRate** | **int32** | Refresh rate should be a value as follows: 0: 15 seconds;1: 1 minute; 2: 2 minutes; 3: 5 minutes; 4: never refresh. | 
-**TimeZone** | Pointer to **int32** | Time zone should be a value as follows: 0: Site&#39;s; 1: Browser&#39;s; 2: Controller&#39;s; 3: UTC | [optional] 
+**MacFormat** | Pointer to **int32** | MAC address format. | [optional] 
+**PrivateLabelingEnable** | Pointer to **bool** | true: Private labeling is enabled; false: Private labeling is disabled.  | [optional] 
+**PrivateLabelingFileId** | Pointer to **string** | File ID of the private labeling image.  | [optional] 
+**PrivateLabelingFileName** | Pointer to **string** | File name of the private labeling image.  | [optional] 
+**PrivateLabelingUrl** | Pointer to **string** | URL to redirect to when the private labeling image is clicked.  | [optional] 
+**RefreshRate** | **int32** | Refresh rate should be a value as follows: 0: 15 seconds; 1: 1 minute; 2: 2 minutes; 3: 5 minutes; 4: Never refresh. | 
+**TimeZone** | Pointer to **int32** | Time zone should be a value as follows: 0: Site; 1: Browser; 2: Controller; 3: UTC. | [optional] 
 
 ## Methods
 

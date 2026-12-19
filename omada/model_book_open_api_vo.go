@@ -17,12 +17,12 @@ import (
 // checks if the BookOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BookOpenApiVO{}
 
-// BookOpenApiVO Contacts.
+// BookOpenApiVO struct for BookOpenApiVO
 type BookOpenApiVO struct {
 	// contact id
-	ContactId *string `json:"contact id,omitempty"`
+	Id *string `json:"id,omitempty"`
 	// contact name
-	ContactName *string `json:"contact name,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 // NewBookOpenApiVO instantiates a new BookOpenApiVO object
@@ -42,68 +42,68 @@ func NewBookOpenApiVOWithDefaults() *BookOpenApiVO {
 	return &this
 }
 
-// GetContactId returns the ContactId field value if set, zero value otherwise.
-func (o *BookOpenApiVO) GetContactId() string {
-	if o == nil || IsNil(o.ContactId) {
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *BookOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
 	}
-	return *o.ContactId
+	return *o.Id
 }
 
-// GetContactIdOk returns a tuple with the ContactId field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BookOpenApiVO) GetContactIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ContactId) {
+func (o *BookOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.ContactId, true
+	return o.Id, true
 }
 
-// HasContactId returns a boolean if a field has been set.
-func (o *BookOpenApiVO) HasContactId() bool {
-	if o != nil && !IsNil(o.ContactId) {
+// HasId returns a boolean if a field has been set.
+func (o *BookOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetContactId gets a reference to the given string and assigns it to the ContactId field.
-func (o *BookOpenApiVO) SetContactId(v string) {
-	o.ContactId = &v
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *BookOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
-// GetContactName returns the ContactName field value if set, zero value otherwise.
-func (o *BookOpenApiVO) GetContactName() string {
-	if o == nil || IsNil(o.ContactName) {
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *BookOpenApiVO) GetName() string {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.ContactName
+	return *o.Name
 }
 
-// GetContactNameOk returns a tuple with the ContactName field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BookOpenApiVO) GetContactNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ContactName) {
+func (o *BookOpenApiVO) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.ContactName, true
+	return o.Name, true
 }
 
-// HasContactName returns a boolean if a field has been set.
-func (o *BookOpenApiVO) HasContactName() bool {
-	if o != nil && !IsNil(o.ContactName) {
+// HasName returns a boolean if a field has been set.
+func (o *BookOpenApiVO) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetContactName gets a reference to the given string and assigns it to the ContactName field.
-func (o *BookOpenApiVO) SetContactName(v string) {
-	o.ContactName = &v
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *BookOpenApiVO) SetName(v string) {
+	o.Name = &v
 }
 
 func (o BookOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -116,11 +116,11 @@ func (o BookOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o BookOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ContactId) {
-		toSerialize["contact id"] = o.ContactId
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.ContactName) {
-		toSerialize["contact name"] = o.ContactName
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
 	return toSerialize, nil
 }

@@ -19,11 +19,15 @@ import (
 // checks if the ManuallyConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ManuallyConfigOpenApiVO{}
 
-// ManuallyConfigOpenApiVO It is required when [configType] is 1.
+// ManuallyConfigOpenApiVO struct for ManuallyConfigOpenApiVO
 type ManuallyConfigOpenApiVO struct {
+	// Access Point Name
 	Apn *string `json:"apn,omitempty"`
+	// Dial number for manual configuration
 	DialNumber string `json:"dialNumber"`
+	// Password for authentication
 	Password *string `json:"password,omitempty"`
+	// Username for authentication
 	Username *string `json:"username,omitempty"`
 }
 

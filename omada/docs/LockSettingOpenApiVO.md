@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duration** | Pointer to **int32** | Lock duration should be within the range of 1–1080(min). | [optional] 
-**Status** | **bool** | Status of the SSL VPN server name lock or IP lock. | 
-**Times** | Pointer to **int32** | The number of login failures that trigger the lock. It is required when parameter [status] is true, and it should be within the range of 1–10 | [optional] 
+**Duration** | Pointer to **int32** | Lock duration should be within the range of 1–1080. Unit: minute. | [optional] 
+**Status** | **bool** | Status of the SSL VPN server name lock or IP lock. true: enabled; false: disabled. Required. | 
+**Times** | Pointer to **int32** | The number of login failures that trigger the lock. It is required when parameter [status] is true, and it should be within the range of 1–10. | [optional] 
 
 ## Methods
 

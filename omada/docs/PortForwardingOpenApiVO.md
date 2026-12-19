@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **InterfaceWanPortId** | Pointer to **[]string** | Port Forwarding item id. | [optional] 
 **InternalIp** | Pointer to **string** | Internal IP. | [optional] 
 **InternalPort** | Pointer to **string** | Internal Port. | [optional] 
-**LeaseDuration** | Pointer to **int64** | Displays the duration of the UPnP port forwarding in seconds. | [optional] 
+**LeaseDuration** | Pointer to **int64** | Displays the duration of the UPnP port forwarding in seconds. Unit: second. | [optional] 
 **LimitedAddresses** | Pointer to **[]string** | If the field from is 1,limitedAddresses includes limited addresses. | [optional] 
 **Name** | Pointer to **string** | Port Forwarding rule name. | [optional] 
 **OmadacId** | Pointer to **string** | Omada ID | [optional] 

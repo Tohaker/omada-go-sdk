@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Advices** | Pointer to [**map[string]AnomalyAdviceVO**](AnomalyAdviceVO.md) | Advices for this root cause. Key is advice code, value is advice detail. | [optional] 
+**Advices** | Pointer to [**map[string]AnomalyAdviceVO**](AnomalyAdviceVO.md) | Advices for this root cause. The map key is the advice code, and the map value is the advice detail. | [optional] 
 **CauseCode** | Pointer to **string** | Root cause code. | [optional] 
-**CauseTitleParams** | Pointer to **map[string]string** | Title parameter map for rendering the root cause title template. | [optional] 
+**CauseTitleParams** | Pointer to **map[string]string** | Title parameters for rendering the root cause title template. The map key is the parameter name, and the map value is the parameter value. | [optional] 
 
 ## Methods
 

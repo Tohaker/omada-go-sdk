@@ -17,7 +17,7 @@ import (
 // checks if the IncidentSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncidentSubHealthInfoDetailVO{}
 
-// IncidentSubHealthInfoDetailVO Incident health info and score (wireless clients only)
+// IncidentSubHealthInfoDetailVO struct for IncidentSubHealthInfoDetailVO
 type IncidentSubHealthInfoDetailVO struct {
 	// Number of incident
 	IncidentNum *int32 `json:"incidentNum,omitempty"`

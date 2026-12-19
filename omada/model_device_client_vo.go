@@ -19,8 +19,11 @@ var _ MappedNullable = &DeviceClientVO{}
 
 // DeviceClientVO struct for DeviceClientVO
 type DeviceClientVO struct {
+	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Number of clients on this device.
 	TotalClients *int32 `json:"totalClients,omitempty"`
+	// Percentage of this device's clients among all clients on devices of the same type.
 	TotalDistribution *float64 `json:"totalDistribution,omitempty"`
 }
 

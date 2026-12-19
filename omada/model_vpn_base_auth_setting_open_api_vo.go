@@ -19,7 +19,7 @@ import (
 // checks if the VpnBaseAuthSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VpnBaseAuthSettingOpenApiVO{}
 
-// VpnBaseAuthSettingOpenApiVO It is required for SSL VPN when parameter [authType] is 1.
+// VpnBaseAuthSettingOpenApiVO struct for VpnBaseAuthSettingOpenApiVO
 type VpnBaseAuthSettingOpenApiVO struct {
 	// Only for SSL VPN. Default user group ID for the user on the LDAP/Radius server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface.
 	DefaultGroup string `json:"defaultGroup"`

@@ -19,9 +19,12 @@ import (
 // checks if the OswLagBasicVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswLagBasicVO{}
 
-// OswLagBasicVO Lag Setting
+// OswLagBasicVO struct for OswLagBasicVO
 type OswLagBasicVO struct {
 	// Lag ID
+	Id *int32 `json:"id,omitempty"`
+	// Lag ID, should be greater than or equal to 1. The field will be removed in a future release; use id instead.
+	// Deprecated
 	LagId int32 `json:"lagId"`
 	// LagType should be a value as follows: 1: Static LAG; 2: LACP; 3: LACP-Active; 4: LACP-Passive
 	LagType *int32 `json:"lagType,omitempty"`
@@ -29,6 +32,7 @@ type OswLagBasicVO struct {
 	MlagEnable *bool `json:"mlagEnable,omitempty"`
 	// M-LAG group Name
 	MlagName *string `json:"mlagName,omitempty"`
+	// M-LAG group peer device setting
 	MlagPeerSetting *OswMlagPeerSettingVO `json:"mlagPeerSetting,omitempty"`
 	// Lag ports
 	Ports []int32 `json:"ports,omitempty"`
@@ -54,7 +58,40 @@ func NewOswLagBasicVOWithDefaults() *OswLagBasicVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswLagBasicVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLagBasicVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswLagBasicVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *OswLagBasicVO) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetLagId returns the LagId field value
+// Deprecated
 func (o *OswLagBasicVO) GetLagId() int32 {
 	if o == nil {
 		var ret int32
@@ -66,6 +103,7 @@ func (o *OswLagBasicVO) GetLagId() int32 {
 
 // GetLagIdOk returns a tuple with the LagId field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswLagBasicVO) GetLagIdOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
@@ -74,6 +112,7 @@ func (o *OswLagBasicVO) GetLagIdOk() (*int32, bool) {
 }
 
 // SetLagId sets field value
+// Deprecated
 func (o *OswLagBasicVO) SetLagId(v int32) {
 	o.LagId = v
 }
@@ -248,6 +287,9 @@ func (o OswLagBasicVO) MarshalJSON() ([]byte, error) {
 
 func (o OswLagBasicVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["lagId"] = o.LagId
 	if !IsNil(o.LagType) {
 		toSerialize["lagType"] = o.LagType

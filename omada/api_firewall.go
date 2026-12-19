@@ -25,66 +25,142 @@ type FirewallAPI interface {
 	/*
 	GetDefaultFirewallConfig Get firewall default setting
 
-	Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return FirewallAPIGetDefaultFirewallConfigRequest
+
+	Deprecated
 	*/
 	GetDefaultFirewallConfig(ctx context.Context, omadacId string, siteId string) FirewallAPIGetDefaultFirewallConfigRequest
 
 	// GetDefaultFirewallConfigExecute executes the request
 	//  @return OperationResponseFirewallSetting
+	// Deprecated
 	GetDefaultFirewallConfigExecute(r FirewallAPIGetDefaultFirewallConfigRequest) (*OperationResponseFirewallSetting, *http.Response, error)
+
+	/*
+	GetFirewallDefaultSettings Get firewall default setting
+
+	Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return FirewallAPIGetFirewallDefaultSettingsRequest
+	*/
+	GetFirewallDefaultSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallDefaultSettingsRequest
+
+	// GetFirewallDefaultSettingsExecute executes the request
+	//  @return OperationResponseFirewallSetting
+	GetFirewallDefaultSettingsExecute(r FirewallAPIGetFirewallDefaultSettingsRequest) (*OperationResponseFirewallSetting, *http.Response, error)
 
 	/*
 	GetFirewallSetting Get firewall setting
 
-	Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return FirewallAPIGetFirewallSettingRequest
+
+	Deprecated
 	*/
 	GetFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallSettingRequest
 
 	// GetFirewallSettingExecute executes the request
 	//  @return OperationResponseFirewallSetting
+	// Deprecated
 	GetFirewallSettingExecute(r FirewallAPIGetFirewallSettingRequest) (*OperationResponseFirewallSetting, *http.Response, error)
+
+	/*
+	GetFirewallSettings Get firewall setting
+
+	Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return FirewallAPIGetFirewallSettingsRequest
+	*/
+	GetFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallSettingsRequest
+
+	// GetFirewallSettingsExecute executes the request
+	//  @return OperationResponseFirewallSetting
+	GetFirewallSettingsExecute(r FirewallAPIGetFirewallSettingsRequest) (*OperationResponseFirewallSetting, *http.Response, error)
 
 	/*
 	ModifyFirewallSetting Modify firewall setting
 
-	Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return FirewallAPIModifyFirewallSettingRequest
+
+	Deprecated
 	*/
 	ModifyFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIModifyFirewallSettingRequest
 
 	// ModifyFirewallSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyFirewallSettingExecute(r FirewallAPIModifyFirewallSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyFirewallSettings Modify firewall setting
+
+	Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return FirewallAPIModifyFirewallSettingsRequest
+	*/
+	ModifyFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIModifyFirewallSettingsRequest
+
+	// ModifyFirewallSettingsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyFirewallSettingsExecute(r FirewallAPIModifyFirewallSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ResetFirewallSetting Reset firewall setting
 
-	Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return FirewallAPIResetFirewallSettingRequest
+
+	Deprecated
 	*/
 	ResetFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIResetFirewallSettingRequest
 
 	// ResetFirewallSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ResetFirewallSettingExecute(r FirewallAPIResetFirewallSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ResetFirewallSettings Reset firewall setting
+
+	Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return FirewallAPIResetFirewallSettingsRequest
+	*/
+	ResetFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIResetFirewallSettingsRequest
+
+	// ResetFirewallSettingsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ResetFirewallSettingsExecute(r FirewallAPIResetFirewallSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // FirewallAPIService FirewallAPI service
@@ -104,12 +180,14 @@ func (r FirewallAPIGetDefaultFirewallConfigRequest) Execute() (*OperationRespons
 /*
 GetDefaultFirewallConfig Get firewall default setting
 
-Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return FirewallAPIGetDefaultFirewallConfigRequest
+
+Deprecated
 */
 func (a *FirewallAPIService) GetDefaultFirewallConfig(ctx context.Context, omadacId string, siteId string) FirewallAPIGetDefaultFirewallConfigRequest {
 	return FirewallAPIGetDefaultFirewallConfigRequest{
@@ -122,6 +200,7 @@ func (a *FirewallAPIService) GetDefaultFirewallConfig(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseFirewallSetting
+// Deprecated
 func (a *FirewallAPIService) GetDefaultFirewallConfigExecute(r FirewallAPIGetDefaultFirewallConfigRequest) (*OperationResponseFirewallSetting, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -211,6 +290,127 @@ func (a *FirewallAPIService) GetDefaultFirewallConfigExecute(r FirewallAPIGetDef
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type FirewallAPIGetFirewallDefaultSettingsRequest struct {
+	ctx context.Context
+	ApiService FirewallAPI
+	omadacId string
+	siteId string
+}
+
+func (r FirewallAPIGetFirewallDefaultSettingsRequest) Execute() (*OperationResponseFirewallSetting, *http.Response, error) {
+	return r.ApiService.GetFirewallDefaultSettingsExecute(r)
+}
+
+/*
+GetFirewallDefaultSettings Get firewall default setting
+
+Get firewall default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return FirewallAPIGetFirewallDefaultSettingsRequest
+*/
+func (a *FirewallAPIService) GetFirewallDefaultSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallDefaultSettingsRequest {
+	return FirewallAPIGetFirewallDefaultSettingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseFirewallSetting
+func (a *FirewallAPIService) GetFirewallDefaultSettingsExecute(r FirewallAPIGetFirewallDefaultSettingsRequest) (*OperationResponseFirewallSetting, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseFirewallSetting
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirewallAPIService.GetFirewallDefaultSettings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewalls/timeout/default"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type FirewallAPIGetFirewallSettingRequest struct {
 	ctx context.Context
 	ApiService FirewallAPI
@@ -225,12 +425,14 @@ func (r FirewallAPIGetFirewallSettingRequest) Execute() (*OperationResponseFirew
 /*
 GetFirewallSetting Get firewall setting
 
-Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return FirewallAPIGetFirewallSettingRequest
+
+Deprecated
 */
 func (a *FirewallAPIService) GetFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallSettingRequest {
 	return FirewallAPIGetFirewallSettingRequest{
@@ -243,6 +445,7 @@ func (a *FirewallAPIService) GetFirewallSetting(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseFirewallSetting
+// Deprecated
 func (a *FirewallAPIService) GetFirewallSettingExecute(r FirewallAPIGetFirewallSettingRequest) (*OperationResponseFirewallSetting, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -257,6 +460,127 @@ func (a *FirewallAPIService) GetFirewallSettingExecute(r FirewallAPIGetFirewallS
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewall"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type FirewallAPIGetFirewallSettingsRequest struct {
+	ctx context.Context
+	ApiService FirewallAPI
+	omadacId string
+	siteId string
+}
+
+func (r FirewallAPIGetFirewallSettingsRequest) Execute() (*OperationResponseFirewallSetting, *http.Response, error) {
+	return r.ApiService.GetFirewallSettingsExecute(r)
+}
+
+/*
+GetFirewallSettings Get firewall setting
+
+Get firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return FirewallAPIGetFirewallSettingsRequest
+*/
+func (a *FirewallAPIService) GetFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIGetFirewallSettingsRequest {
+	return FirewallAPIGetFirewallSettingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseFirewallSetting
+func (a *FirewallAPIService) GetFirewallSettingsExecute(r FirewallAPIGetFirewallSettingsRequest) (*OperationResponseFirewallSetting, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseFirewallSetting
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirewallAPIService.GetFirewallSettings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewalls"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -352,12 +676,14 @@ func (r FirewallAPIModifyFirewallSettingRequest) Execute() (*OperationResponseWi
 /*
 ModifyFirewallSetting Modify firewall setting
 
-Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return FirewallAPIModifyFirewallSettingRequest
+
+Deprecated
 */
 func (a *FirewallAPIService) ModifyFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIModifyFirewallSettingRequest {
 	return FirewallAPIModifyFirewallSettingRequest{
@@ -370,6 +696,7 @@ func (a *FirewallAPIService) ModifyFirewallSetting(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirewallAPIService) ModifyFirewallSettingExecute(r FirewallAPIModifyFirewallSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -464,6 +791,138 @@ func (a *FirewallAPIService) ModifyFirewallSettingExecute(r FirewallAPIModifyFir
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type FirewallAPIModifyFirewallSettingsRequest struct {
+	ctx context.Context
+	ApiService FirewallAPI
+	omadacId string
+	siteId string
+	firewallSetting *FirewallSetting
+}
+
+func (r FirewallAPIModifyFirewallSettingsRequest) FirewallSetting(firewallSetting FirewallSetting) FirewallAPIModifyFirewallSettingsRequest {
+	r.firewallSetting = &firewallSetting
+	return r
+}
+
+func (r FirewallAPIModifyFirewallSettingsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyFirewallSettingsExecute(r)
+}
+
+/*
+ModifyFirewallSettings Modify firewall setting
+
+Modify firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return FirewallAPIModifyFirewallSettingsRequest
+*/
+func (a *FirewallAPIService) ModifyFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIModifyFirewallSettingsRequest {
+	return FirewallAPIModifyFirewallSettingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *FirewallAPIService) ModifyFirewallSettingsExecute(r FirewallAPIModifyFirewallSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirewallAPIService.ModifyFirewallSettings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewalls"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.firewallSetting == nil {
+		return localVarReturnValue, nil, reportError("firewallSetting is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.firewallSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type FirewallAPIResetFirewallSettingRequest struct {
 	ctx context.Context
 	ApiService FirewallAPI
@@ -478,12 +937,14 @@ func (r FirewallAPIResetFirewallSettingRequest) Execute() (*OperationResponseWit
 /*
 ResetFirewallSetting Reset firewall setting
 
-Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return FirewallAPIResetFirewallSettingRequest
+
+Deprecated
 */
 func (a *FirewallAPIService) ResetFirewallSetting(ctx context.Context, omadacId string, siteId string) FirewallAPIResetFirewallSettingRequest {
 	return FirewallAPIResetFirewallSettingRequest{
@@ -496,6 +957,7 @@ func (a *FirewallAPIService) ResetFirewallSetting(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirewallAPIService) ResetFirewallSettingExecute(r FirewallAPIResetFirewallSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -510,6 +972,127 @@ func (a *FirewallAPIService) ResetFirewallSettingExecute(r FirewallAPIResetFirew
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewall/reset"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type FirewallAPIResetFirewallSettingsRequest struct {
+	ctx context.Context
+	ApiService FirewallAPI
+	omadacId string
+	siteId string
+}
+
+func (r FirewallAPIResetFirewallSettingsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ResetFirewallSettingsExecute(r)
+}
+
+/*
+ResetFirewallSettings Reset firewall setting
+
+Reset firewall setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return FirewallAPIResetFirewallSettingsRequest
+*/
+func (a *FirewallAPIService) ResetFirewallSettings(ctx context.Context, omadacId string, siteId string) FirewallAPIResetFirewallSettingsRequest {
+	return FirewallAPIResetFirewallSettingsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *FirewallAPIService) ResetFirewallSettingsExecute(r FirewallAPIResetFirewallSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FirewallAPIService.ResetFirewallSettings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/firewalls/reset"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 

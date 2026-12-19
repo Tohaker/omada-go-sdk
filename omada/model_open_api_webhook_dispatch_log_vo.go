@@ -21,7 +21,9 @@ var _ MappedNullable = &OpenApiWebhookDispatchLogVO{}
 type OpenApiWebhookDispatchLogVO struct {
 	// Attempt Message of Dispatch Log Detail
 	AttemptMessages []OpenApiWebhookAttemptMessageVO `json:"attemptMessages,omitempty"`
+	// Dispatch Log Detail
 	DispatchDetail *OpenApiDispatchLogDetailVO `json:"dispatchDetail,omitempty"`
+	// Dispatch Log Message
 	DispatchMessage *OpenApiWebhookLogMessageVO `json:"dispatchMessage,omitempty"`
 }
 

@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DhcpPoolMask** | Pointer to **int32** | DHCP pool mask, value is from 1 to 31. | [optional] 
-**Gateway** | Pointer to **string** | Gateway IP, like 192.168.0.1 | [optional] 
-**Ip** | Pointer to **string** | DHCP Server IP, like 192.168.0.1. | [optional] 
-**IpRangePool** | Pointer to [**[]OswDhcpServerRangeOpenApiVO**](OswDhcpServerRangeOpenApiVO.md) | The list of DHCP Range | [optional] 
+**Gateway** | Pointer to **string** | Gateway IP, like 192.168.0.1. Required when the network mode is 1 (DHCP Server). | [optional] 
+**Ip** | Pointer to **string** | DHCP Server IP, like 192.168.0.1. Required when the network mode is 1 (DHCP Server); the network address calculated by ip and netmask should not be 0.0.0.0. | [optional] 
 **Leasetime** | **int32** | Lease time should be within the range of 2–2880 | 
-**Netmask** | Pointer to **string** | Parameter [netmask] should be within the range of 1-31 | [optional] 
+**Netmask** | Pointer to **string** | Parameter [netmask] should be within the range of 1-31. Required when the network mode is 1 (DHCP Server). | [optional] 
 **Option138** | Pointer to **string** | option138 ip, like 192.168.0.1 | [optional] 
-**Options** | Pointer to [**[]SwitchCustomDHCPOptions**](SwitchCustomDHCPOptions.md) | Custom DHCP options. | [optional] 
-**PriDns** | Pointer to **string** | Primary DNS, like 192.0.0.1 | [optional] 
+**Options** | Pointer to [**[]SwitchCustomDHCPOptions**](SwitchCustomDHCPOptions.md) | Custom DHCP options. Option codes should not be duplicated. | [optional] 
+**PriDns** | Pointer to **string** | Primary DNS, like 192.0.0.1. Required when the network mode is 1 (DHCP Server), and it should be different from sndDns. | [optional] 
+**Range** | Pointer to [**[]OswDhcpServerRangeOpenApiVO**](OswDhcpServerRangeOpenApiVO.md) | The list of DHCP Range. In each range, startIp should not be greater than endIp. | [optional] 
 **SndDns** | Pointer to **string** | Second DNS, like 8.8.8.8 | [optional] 
 **VrfId** | Pointer to **string** | VRF ID | [optional] 
 
@@ -109,31 +109,6 @@ SetIp sets Ip field to given value.
 `func (o *OswDhcpServerOpenApiVO) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
-
-### GetIpRangePool
-
-`func (o *OswDhcpServerOpenApiVO) GetIpRangePool() []OswDhcpServerRangeOpenApiVO`
-
-GetIpRangePool returns the IpRangePool field if non-nil, zero value otherwise.
-
-### GetIpRangePoolOk
-
-`func (o *OswDhcpServerOpenApiVO) GetIpRangePoolOk() (*[]OswDhcpServerRangeOpenApiVO, bool)`
-
-GetIpRangePoolOk returns a tuple with the IpRangePool field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIpRangePool
-
-`func (o *OswDhcpServerOpenApiVO) SetIpRangePool(v []OswDhcpServerRangeOpenApiVO)`
-
-SetIpRangePool sets IpRangePool field to given value.
-
-### HasIpRangePool
-
-`func (o *OswDhcpServerOpenApiVO) HasIpRangePool() bool`
-
-HasIpRangePool returns a boolean if a field has been set.
 
 ### GetLeasetime
 
@@ -254,6 +229,31 @@ SetPriDns sets PriDns field to given value.
 `func (o *OswDhcpServerOpenApiVO) HasPriDns() bool`
 
 HasPriDns returns a boolean if a field has been set.
+
+### GetRange
+
+`func (o *OswDhcpServerOpenApiVO) GetRange() []OswDhcpServerRangeOpenApiVO`
+
+GetRange returns the Range field if non-nil, zero value otherwise.
+
+### GetRangeOk
+
+`func (o *OswDhcpServerOpenApiVO) GetRangeOk() (*[]OswDhcpServerRangeOpenApiVO, bool)`
+
+GetRangeOk returns a tuple with the Range field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRange
+
+`func (o *OswDhcpServerOpenApiVO) SetRange(v []OswDhcpServerRangeOpenApiVO)`
+
+SetRange sets Range field to given value.
+
+### HasRange
+
+`func (o *OswDhcpServerOpenApiVO) HasRange() bool`
+
+HasRange returns a boolean if a field has been set.
 
 ### GetSndDns
 

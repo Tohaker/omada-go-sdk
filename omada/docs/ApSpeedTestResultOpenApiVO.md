@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ErrorMsg** | Pointer to **string** | This field will only be present if status is an error status. | [optional] 
 **Role** | Pointer to **int32** | Uplink or downlink AP for the current AP. The parameter [role] should be a value as follows:[0:Uplink; 1:Downlink]. | [optional] 
 **Status** | Pointer to **int32** | The parameter [status] should be a value as follows:[-2:Device error; -1:System error; 0:No result; 1:Normal results]. | [optional] 
-**Time** | Pointer to **int64** | Time in milliseconds. | [optional] 
+**Time** | Pointer to **int64** | The speed test result timestamp, unit: millisecond. | [optional] 
 **UpRate** | Pointer to **float64** | Uplink rate | [optional] 
 
 ## Methods

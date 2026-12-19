@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **AggregatingPorts** | Pointer to **[]int32** | Aggregated ports (including this port), non-null only in aggregating mode | [optional] 
 **AllAggregatingPorts** | Pointer to **[]int32** | All ports in the aggregating state on the Switch | [optional] 
 **AllAggregatingStPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | All aggregating ports of the current Stack | [optional] 
@@ -14,12 +13,12 @@ Name | Type | Description | Notes
 **AllMirroringStPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | All mirroring ports of the current Stack | [optional] 
 **AllMlagDadPorts** | Pointer to **[]int32** | All ports configured with M-LAG DAD on the Switch | [optional] 
 **AllMlagPeerLinkPorts** | Pointer to **[]int32** | All ports configured with M-LAG PeerLink on the Switch | [optional] 
-**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) | Speed Limit | [optional] 
 **BandWidthCtrlType** | Pointer to **int32** | BandWidth Control should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control | [optional] 
 **ConfigMlagDad** | Pointer to **bool** | Indicates whether the port is configured with M-LAG DAD Link | [optional] 
 **ConfigMlagPeerLink** | Pointer to **bool** | Indicates whether the port is configured with M-LAG Peer Link | [optional] 
 **ConfigStack** | Pointer to **bool** | Indicates whether the current port is configured as a stack port (joined a stack aggregation group) | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) |  | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) | Dhcp L2 Relay Setting | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable the port | [optional] 
 **Dot1pPriority** | Pointer to **int32** | Dot1p Priority | [optional] 
 **Dot1x** | Pointer to **int32** | Dot1x should be a value as follows: 0: Force unauthorized; 1: Force authorized; 2: Auto | [optional] 
@@ -38,9 +37,11 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | ID | [optional] 
 **IgmpFastLeaveEnable** | Pointer to **bool** | Indicates whether IGMP fast leave is enabled | [optional] 
 **IgmpSnoopingEnable** | Pointer to **bool** | Indicates whether IGMP Snooping is enabled | [optional] 
+**InPoeSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled POE Schedule rule | [optional] 
+**InPortEnableSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled Port Enable Schedule rule | [optional] 
 **IsCopper** | Pointer to **bool** | Whether the port is copper when the port is combo. | [optional] 
-**LagSetting** | Pointer to [**OswLagVO**](OswLagVO.md) |  | [optional] 
-**LagStatus** | Pointer to [**OswLagStatusVO**](OswLagStatusVO.md) |  | [optional] 
+**LagSetting** | Pointer to [**OswLagVO**](OswLagVO.md) | Basic configuration of the LAG to which the current port belongs | [optional] 
+**LagStatus** | Pointer to [**OswLagStatusVO**](OswLagStatusVO.md) | Lag Status | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G | [optional] 
 **LldpMedEnable** | Pointer to **bool** | Indicates whether LLDP MED is enabled | [optional] 
 **LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
@@ -50,7 +51,7 @@ Name | Type | Description | Notes
 **MaxSpeed** | Pointer to **int32** | MaxSpeed should be a value as follows: 1: 10Mbps; 2: 100Mbps; 3: 1000Mbps; 4: 2.5Gbps; 5: 10Gbps | [optional] 
 **MirroredLags** | Pointer to [**[]MirroredLag**](MirroredLag.md) | Monitored LAG | [optional] 
 **MirroredPorts** | Pointer to [**[]MirroredPort**](MirroredPort.md) | Monitored Port | [optional] 
-**MlagPeerAllPortsConfigInfo** | Pointer to [**OswMlagPeerAllPortsConfigInfoVO**](OswMlagPeerAllPortsConfigInfoVO.md) |  | [optional] 
+**MlagPeerAllPortsConfigInfo** | Pointer to [**OswMlagPeerAllPortsConfigInfoVO**](OswMlagPeerAllPortsConfigInfoVO.md) | Configuration information of all M-LAG Peer ports, used to determine whether the port can be selected | [optional] 
 **MldFastLeaveEnable** | Pointer to **bool** | Indicates whether MLD fast leave is enabled | [optional] 
 **Name** | Pointer to **string** | Port Name | [optional] 
 **NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
@@ -59,15 +60,17 @@ Name | Type | Description | Notes
 **NetworkMode** | Pointer to **int32** | Network Mode should be a value as follows: 0: Trunk, 1: Access | [optional] 
 **NetworkTagsSetting** | Pointer to **int32** | Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom | [optional] 
 **Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING | [optional] 
-**OuiBasedVlanNetworks** | Pointer to [**OswPortOuiBasedVlanVO**](OswPortOuiBasedVlanVO.md) |  | [optional] 
+**OuiBasedVlanNetworks** | Pointer to [**OswPortOuiBasedVlanVO**](OswPortOuiBasedVlanVO.md) | Vlans configured in oui based rules. | [optional] 
 **Poe** | Pointer to **int32** | PoE switch should be a value as follows: 0: Off; 1: 802.3at/af | [optional] 
 **PoeDisplayType** | Pointer to **int32** | PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W). | [optional] 
 **Port** | Pointer to **int32** | Port | [optional] 
 **PortAlertEnable** | Pointer to **bool** | Indicates whether Port Alert is enabled | [optional] 
 **PortCap** | Pointer to [**[]OswLinkCapVO**](OswLinkCapVO.md) | Port Capability | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Indicates whether port isolation is enabled | [optional] 
+**PortSecurityLldpSetting** | Pointer to [**PortSecurityLldpVO**](PortSecurityLldpVO.md) | Port Security LLDP Setting | [optional] 
+**PortSecurityMacLearningSetting** | Pointer to [**PortSecurityLearnModeVO**](PortSecurityLearnModeVO.md) | Port Security Mac Learning Setting | [optional] 
 **PortSpeedCap** | Pointer to [**[]OswPortSpeedCapVO**](OswPortSpeedCapVO.md) | Port Speed Capability | [optional] 
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
 **ProfileId** | Pointer to **string** | Lan Profile ID | [optional] 
 **ProfileName** | Pointer to **string** | Lan Profile Name | [optional] 
 **ProfileOverrideEnable** | Pointer to **bool** | Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile | [optional] 
@@ -76,27 +79,30 @@ Name | Type | Description | Notes
 **QosSupport** | Pointer to **bool** | Indicates whether the device port supports modifying qos configuration | [optional] 
 **QueueId** | Pointer to **int32** | ES Qos scheduling queue ID | [optional] 
 **Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**Rings** | Pointer to [**[]OswPortRingVO**](OswPortRingVO.md) | ERPS Rings that the port belongs to | [optional] 
+**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **SpanningTreeEnable** | Pointer to **bool** | Indicates whether SpanningTree is enabled | [optional] 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Setting | [optional] 
 **Speed** | Pointer to **int32** | Port Speed should be a value as follows: 1: 10Mbps; 2: 100Mbps; 3: 1000Mbps; 4: 10Gbps | [optional] 
 **StackId** | Pointer to **string** | Stack ID | [optional] 
 **StackPortsGroupIndex** | Pointer to **int32** | Number of the stacking port aggregation group to join | [optional] 
-**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) |  | [optional] 
+**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) | Port Stack Setting | [optional] 
 **StackSupport** | Pointer to **bool** | Stack Support | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
+**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) | Storm Control | [optional] 
+**SupportErps** | Pointer to **bool** | Indicates whether ERPS is supported | [optional] 
 **SupportLocate** | Pointer to **bool** | Whether the port support locate. | [optional] 
 **SupportPoe** | Pointer to **bool** | Indicates whether PoE is supported | [optional] 
 **SwitchId** | Pointer to **string** | Switch ID to which the port belongs | [optional] 
 **SwitchMac** | Pointer to **string** | Switch Mac to which the port belongs | [optional] 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagIds** | Pointer to **[]string** | Port label ID List | [optional] 
 **TagName** | Pointer to **string** | Port label Name | [optional] 
 **TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
 **TopoNotifyEnable** | Pointer to **bool** | Indicates whether to enable topology change notification | [optional] 
 **TrustMode** | Pointer to **int32** | TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP | [optional] 
 **Type** | Pointer to **int32** | Type should be a value as follows: 1: Copper; 2: Combo; 3: SFP | [optional] 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
 **UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
 **UsedFunctions** | Pointer to **[]string** | List of functions that use this port | [optional] 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
@@ -123,31 +129,6 @@ will change when the set of required properties is changed
 NewOswStackMemberPortVOWithDefaults instantiates a new OswStackMemberPortVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswStackMemberPortVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswStackMemberPortVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswStackMemberPortVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswStackMemberPortVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetAggregatingPorts
 
@@ -974,6 +955,56 @@ SetIgmpSnoopingEnable sets IgmpSnoopingEnable field to given value.
 
 HasIgmpSnoopingEnable returns a boolean if a field has been set.
 
+### GetInPoeSchedule
+
+`func (o *OswStackMemberPortVO) GetInPoeSchedule() bool`
+
+GetInPoeSchedule returns the InPoeSchedule field if non-nil, zero value otherwise.
+
+### GetInPoeScheduleOk
+
+`func (o *OswStackMemberPortVO) GetInPoeScheduleOk() (*bool, bool)`
+
+GetInPoeScheduleOk returns a tuple with the InPoeSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPoeSchedule
+
+`func (o *OswStackMemberPortVO) SetInPoeSchedule(v bool)`
+
+SetInPoeSchedule sets InPoeSchedule field to given value.
+
+### HasInPoeSchedule
+
+`func (o *OswStackMemberPortVO) HasInPoeSchedule() bool`
+
+HasInPoeSchedule returns a boolean if a field has been set.
+
+### GetInPortEnableSchedule
+
+`func (o *OswStackMemberPortVO) GetInPortEnableSchedule() bool`
+
+GetInPortEnableSchedule returns the InPortEnableSchedule field if non-nil, zero value otherwise.
+
+### GetInPortEnableScheduleOk
+
+`func (o *OswStackMemberPortVO) GetInPortEnableScheduleOk() (*bool, bool)`
+
+GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPortEnableSchedule
+
+`func (o *OswStackMemberPortVO) SetInPortEnableSchedule(v bool)`
+
+SetInPortEnableSchedule sets InPortEnableSchedule field to given value.
+
+### HasInPortEnableSchedule
+
+`func (o *OswStackMemberPortVO) HasInPortEnableSchedule() bool`
+
+HasInPortEnableSchedule returns a boolean if a field has been set.
+
 ### GetIsCopper
 
 `func (o *OswStackMemberPortVO) GetIsCopper() bool`
@@ -1674,6 +1705,56 @@ SetPortIsolationEnable sets PortIsolationEnable field to given value.
 
 HasPortIsolationEnable returns a boolean if a field has been set.
 
+### GetPortSecurityLldpSetting
+
+`func (o *OswStackMemberPortVO) GetPortSecurityLldpSetting() PortSecurityLldpVO`
+
+GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityLldpSettingOk
+
+`func (o *OswStackMemberPortVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool)`
+
+GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityLldpSetting
+
+`func (o *OswStackMemberPortVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO)`
+
+SetPortSecurityLldpSetting sets PortSecurityLldpSetting field to given value.
+
+### HasPortSecurityLldpSetting
+
+`func (o *OswStackMemberPortVO) HasPortSecurityLldpSetting() bool`
+
+HasPortSecurityLldpSetting returns a boolean if a field has been set.
+
+### GetPortSecurityMacLearningSetting
+
+`func (o *OswStackMemberPortVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO`
+
+GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityMacLearningSettingOk
+
+`func (o *OswStackMemberPortVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool)`
+
+GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityMacLearningSetting
+
+`func (o *OswStackMemberPortVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO)`
+
+SetPortSecurityMacLearningSetting sets PortSecurityMacLearningSetting field to given value.
+
+### HasPortSecurityMacLearningSetting
+
+`func (o *OswStackMemberPortVO) HasPortSecurityMacLearningSetting() bool`
+
+HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
+
 ### GetPortSpeedCap
 
 `func (o *OswStackMemberPortVO) GetPortSpeedCap() []OswPortSpeedCapVO`
@@ -1924,6 +2005,56 @@ SetResource sets Resource field to given value.
 
 HasResource returns a boolean if a field has been set.
 
+### GetRings
+
+`func (o *OswStackMemberPortVO) GetRings() []OswPortRingVO`
+
+GetRings returns the Rings field if non-nil, zero value otherwise.
+
+### GetRingsOk
+
+`func (o *OswStackMemberPortVO) GetRingsOk() (*[]OswPortRingVO, bool)`
+
+GetRingsOk returns a tuple with the Rings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRings
+
+`func (o *OswStackMemberPortVO) SetRings(v []OswPortRingVO)`
+
+SetRings sets Rings field to given value.
+
+### HasRings
+
+`func (o *OswStackMemberPortVO) HasRings() bool`
+
+HasRings returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswStackMemberPortVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswStackMemberPortVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswStackMemberPortVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswStackMemberPortVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
+
 ### GetSpanningTreeEnable
 
 `func (o *OswStackMemberPortVO) GetSpanningTreeEnable() bool`
@@ -2148,6 +2279,31 @@ SetStormCtrl sets StormCtrl field to given value.
 `func (o *OswStackMemberPortVO) HasStormCtrl() bool`
 
 HasStormCtrl returns a boolean if a field has been set.
+
+### GetSupportErps
+
+`func (o *OswStackMemberPortVO) GetSupportErps() bool`
+
+GetSupportErps returns the SupportErps field if non-nil, zero value otherwise.
+
+### GetSupportErpsOk
+
+`func (o *OswStackMemberPortVO) GetSupportErpsOk() (*bool, bool)`
+
+GetSupportErpsOk returns a tuple with the SupportErps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportErps
+
+`func (o *OswStackMemberPortVO) SetSupportErps(v bool)`
+
+SetSupportErps sets SupportErps field to given value.
+
+### HasSupportErps
+
+`func (o *OswStackMemberPortVO) HasSupportErps() bool`
+
+HasSupportErps returns a boolean if a field has been set.
 
 ### GetSupportLocate
 

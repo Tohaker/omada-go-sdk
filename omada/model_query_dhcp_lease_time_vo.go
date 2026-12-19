@@ -21,6 +21,7 @@ var _ MappedNullable = &QueryDhcpLeaseTimeVO{}
 
 // QueryDhcpLeaseTimeVO struct for QueryDhcpLeaseTimeVO
 type QueryDhcpLeaseTimeVO struct {
+	// Client identifier list for querying DHCP lease time; each item contains a MAC address and IP address.
 	QueryDhcpLeaseTimeParamVOS []QueryDhcpLeaseTimeParamVO `json:"queryDhcpLeaseTimeParamVOS"`
 }
 

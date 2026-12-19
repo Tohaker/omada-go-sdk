@@ -23,7 +23,8 @@ var _ MappedNullable = &ModifyControllerRoleVO{}
 type ModifyControllerRoleVO struct {
 	// Role name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	Privilege *ControllerRoleVO `json:"privilege,omitempty"`
+	// Privileges granted to the role. The map key is the permission name, and the map value is the permission value: 0 means not granted, and a value greater than 0 means granted. For details of the map key, see the Standard and Customer-Level Privileges appendix in the Open API Access Guide 7.10.1.
+	Privilege *map[string]int32 `json:"privilege,omitempty"`
 }
 
 type _ModifyControllerRoleVO ModifyControllerRoleVO
@@ -71,9 +72,9 @@ func (o *ModifyControllerRoleVO) SetName(v string) {
 }
 
 // GetPrivilege returns the Privilege field value if set, zero value otherwise.
-func (o *ModifyControllerRoleVO) GetPrivilege() ControllerRoleVO {
+func (o *ModifyControllerRoleVO) GetPrivilege() map[string]int32 {
 	if o == nil || IsNil(o.Privilege) {
-		var ret ControllerRoleVO
+		var ret map[string]int32
 		return ret
 	}
 	return *o.Privilege
@@ -81,7 +82,7 @@ func (o *ModifyControllerRoleVO) GetPrivilege() ControllerRoleVO {
 
 // GetPrivilegeOk returns a tuple with the Privilege field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ModifyControllerRoleVO) GetPrivilegeOk() (*ControllerRoleVO, bool) {
+func (o *ModifyControllerRoleVO) GetPrivilegeOk() (*map[string]int32, bool) {
 	if o == nil || IsNil(o.Privilege) {
 		return nil, false
 	}
@@ -97,8 +98,8 @@ func (o *ModifyControllerRoleVO) HasPrivilege() bool {
 	return false
 }
 
-// SetPrivilege gets a reference to the given ControllerRoleVO and assigns it to the Privilege field.
-func (o *ModifyControllerRoleVO) SetPrivilege(v ControllerRoleVO) {
+// SetPrivilege gets a reference to the given map[string]int32 and assigns it to the Privilege field.
+func (o *ModifyControllerRoleVO) SetPrivilege(v map[string]int32) {
 	o.Privilege = &v
 }
 

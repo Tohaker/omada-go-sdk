@@ -25,6 +25,7 @@ type ProviderProfileEntity struct {
 	ProfileId *string `json:"profileId,omitempty"`
 	// Provider profile name
 	ProfileName *string `json:"profileName,omitempty"`
+	// Telephony provider settings
 	ProviderSettings *ProviderSettingVO `json:"providerSettings,omitempty"`
 	// Site ID
 	SiteId *string `json:"siteId,omitempty"`

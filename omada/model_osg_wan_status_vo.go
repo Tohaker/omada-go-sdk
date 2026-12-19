@@ -19,14 +19,25 @@ var _ MappedNullable = &OsgWanStatusVO{}
 
 // OsgWanStatusVO struct for OsgWanStatusVO
 type OsgWanStatusVO struct {
+	// IPv6 enabled status, 0: disabled, 1: enabled.
 	Enable *int32 `json:"enable,omitempty"`
+	// LAN network identifier using this WAN port.
 	LanId *string `json:"lanId,omitempty"`
+	// Prefix delegation enabled status, 0: disabled, 1: enabled.
 	PdEnable *int32 `json:"pdEnable,omitempty"`
+	// Prefix size.
 	PdSize *int32 `json:"pdSize,omitempty"`
+	// Physical port type, 0: Ethernet, 1: SFP, 2: SFP+.
+	PhysicalType *int32 `json:"physicalType,omitempty"`
+	// WAN port name.
 	PortName *string `json:"portName,omitempty"`
+	// WAN port UUID.
 	PortUuid *string `json:"portUuid,omitempty"`
+	// True prefix of wan port.
 	Prefix *string `json:"prefix,omitempty"`
+	// WAN IPv6 connection protocol.
 	Proto *string `json:"proto,omitempty"`
+	// WAN port type.
 	Type *int32 `json:"type,omitempty"`
 }
 
@@ -173,6 +184,38 @@ func (o *OsgWanStatusVO) HasPdSize() bool {
 // SetPdSize gets a reference to the given int32 and assigns it to the PdSize field.
 func (o *OsgWanStatusVO) SetPdSize(v int32) {
 	o.PdSize = &v
+}
+
+// GetPhysicalType returns the PhysicalType field value if set, zero value otherwise.
+func (o *OsgWanStatusVO) GetPhysicalType() int32 {
+	if o == nil || IsNil(o.PhysicalType) {
+		var ret int32
+		return ret
+	}
+	return *o.PhysicalType
+}
+
+// GetPhysicalTypeOk returns a tuple with the PhysicalType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgWanStatusVO) GetPhysicalTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PhysicalType) {
+		return nil, false
+	}
+	return o.PhysicalType, true
+}
+
+// HasPhysicalType returns a boolean if a field has been set.
+func (o *OsgWanStatusVO) HasPhysicalType() bool {
+	if o != nil && !IsNil(o.PhysicalType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhysicalType gets a reference to the given int32 and assigns it to the PhysicalType field.
+func (o *OsgWanStatusVO) SetPhysicalType(v int32) {
+	o.PhysicalType = &v
 }
 
 // GetPortName returns the PortName field value if set, zero value otherwise.
@@ -356,6 +399,9 @@ func (o OsgWanStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PdSize) {
 		toSerialize["pdSize"] = o.PdSize
+	}
+	if !IsNil(o.PhysicalType) {
+		toSerialize["physicalType"] = o.PhysicalType
 	}
 	if !IsNil(o.PortName) {
 		toSerialize["portName"] = o.PortName

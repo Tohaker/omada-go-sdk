@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Code** | Pointer to **int32** | Custom DHCP option code | [optional] 
+**Code** | Pointer to **int32** | Custom DHCP option code, which should be within the range of 1-254. | [optional] 
 **Custom** | Pointer to **bool** | Whether is custom by user. | [optional] 
-**Name** | Pointer to **string** | Custom DHCP option name. | [optional] 
+**Name** | Pointer to **string** | Custom DHCP option name. Required when custom is true. | [optional] 
 **Type** | Pointer to **int32** | Type should be a value as follows: 0: \&quot;Hex Array\&quot;; 1: \&quot;String\&quot;; 2: \&quot;IP Address\&quot; | [optional] 
-**Value** | Pointer to **string** | Value | [optional] 
+**Value** | Pointer to **string** | Value. Unless custom is false, it is required and its format depends on type: type 0 (Hex Array): pairs of hex characters, optionally separated by &#39;:&#39;, like 0a1b or 0a:1b, at most 128 hex characters; type 1 (String): visible ASCII characters without spaces; type 2 (IP Address): a valid IPv4 address, like 192.168.0.1. | [optional] 
 
 ## Methods
 

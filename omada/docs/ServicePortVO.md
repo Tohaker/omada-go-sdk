@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ActiveStatus** | Pointer to **string** | Whether this service port is active.ActiveStatus should be a value as follows:ACTIVE,INACTIVE | [optional] 
+**ActiveStatus** | Pointer to **string** | Whether this service port is active.ActiveStatus should be a value as follows:ACTIVE,INACTIVE. | [optional] 
 **AdminStatus** | **string** | The enable status of the service flows matched by this Service Port. AdminStatus should be a value as follows: DISABLE,ENABLE. Default value: ENABLE. | 
 **Description** | **string** | Description of service port.Description should contain 1 to 32 characters including numbers, Upper and lower letters, -@_:/. . | 
-**EtherType** | Pointer to **string** | EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE | [optional] 
+**EtherType** | Pointer to **string** | EtherType should be a value as follows:NONE,IPV4OE,IPV6OE,PPPOE. | [optional] 
 **GemPortId** | Pointer to **int32** | GemPortId should be within the range of 1 to 1023 | [optional] 
 **InboundTrafficProfileId** | Pointer to **string** | InboundTrafficProfileId should be within the range of 0 to 512 | [optional] 
 **Index** | **int32** | ID of service port.Index should be within the range of 1 to 8100 | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **PonPortId** | Pointer to **int32** | PonPortId should be within the range of 1 to 16 | [optional] 
 **StatisticPerformance** | **string** | The traffic statistics switch status for the service flows matched by this Service Port. StatisticPerformance should be a value as follows: DISABLE,ENABLE. Default value: DISABLE. | 
 **Svlan** | Pointer to **int32** | SVlan should be within the range of 1 to 4095 | [optional] 
-**TagAction** | Pointer to **string** | TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE | [optional] 
+**TagAction** | Pointer to **string** | TagAction should be a value as follows:DEFAULT,TRANSPARENT,TRANSLATE,TRANSLATE_AND_ADD,ADD_DOUBLE. | [optional] 
 **UserVlan** | Pointer to **int32** | UserVlan should be within the range of 0 to 4095 | [optional] 
 **UserVlanPriority** | Pointer to **string** | UserVlanPriority should be within the range of -1 to 7 | [optional] 
 

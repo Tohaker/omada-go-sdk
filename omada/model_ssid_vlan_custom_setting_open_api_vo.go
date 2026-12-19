@@ -19,7 +19,7 @@ import (
 // checks if the SsidVlanCustomSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidVlanCustomSettingOpenApiVO{}
 
-// SsidVlanCustomSettingOpenApiVO If mode=1, this field must be entered.
+// SsidVlanCustomSettingOpenApiVO struct for SsidVlanCustomSettingOpenApiVO
 type SsidVlanCustomSettingOpenApiVO struct {
 	// bridgeVlan. If support vlan pool, use lanNetworkVlanIds instead.  If customMode=1, this filed must be null.
 	BridgeVlan *int32 `json:"bridgeVlan,omitempty"`
@@ -27,11 +27,11 @@ type SsidVlanCustomSettingOpenApiVO struct {
 	CustomMode int32 `json:"customMode"`
 	// lanNetworkId. If support vlan pool, use lanNetworkVlanIds instead. If customMode=1, this filed must be null. If both lanNetwork and lanNetworkVlanIds parameters exist, the vlanId will actually take effect with the lanNetwork with the smallest vlanId in the lanNetworkVlanIds parameter.
 	LanNetworkId *string `json:"lanNetworkId,omitempty"`
-	// Indicates the mapping between the lanNetworkId and the vlanId, and if the lanNetwork corresponds to a bridgeVlan, multiple vlanIds may correspond.  If customMode=1, this filed must be null. Cbc Pro does not support this filed.
+	// The map key is the LAN network ID, and the map value is the list of VLAN IDs of that network. More than one VLAN ID is returned when the LAN network corresponds to a bridge VLAN. If customMode=1, this field must be null. Cbc Pro does not support this field.
 	LanNetworkVlanIds *map[string][]int32 `json:"lanNetworkVlanIds,omitempty"`
 	// vlanId. If support vlanPool, use vlanPoolIds instead. If customMode=0, this filed must be null. If both the vlanId and vlanPoolIds parameters exist, the vlanId will actually take effect at the minimum value in the vlanPoolIds parameter.
 	VlanId *int32 `json:"vlanId,omitempty"`
-	// When customMode=1 needs to have a value.  If customMode=0, this filed must be null. Cbc Pro does not support this filed.
+	// When customMode=1 needs to have a value.  If customMode=0, this filed must be null. Cbc Pro does not support this field.
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 

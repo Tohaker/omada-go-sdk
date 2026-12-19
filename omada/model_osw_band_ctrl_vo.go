@@ -19,22 +19,22 @@ import (
 // checks if the OswBandCtrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswBandCtrlVO{}
 
-// OswBandCtrlVO Speed Limit
+// OswBandCtrlVO struct for OswBandCtrlVO
 type OswBandCtrlVO struct {
 	// Indicates whether egress is enabled
 	EgressEnable bool `json:"egressEnable"`
-	// Egress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value
+	// Egress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value. Required when egressEnable is true.
 	EgressLimit *int32 `json:"egressLimit,omitempty"`
 	// Egress Unit should be a value as follows: 1: Kbps; 2: Mbps
 	EgressUnit *int32 `json:"egressUnit,omitempty"`
 	// Indicates whether egress is enabled
 	IngressEnable bool `json:"ingressEnable"`
-	// Ingress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value
+	// Ingress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value. Required when ingressEnable is true.
 	IngressLimit *int32 `json:"ingressLimit,omitempty"`
 	// Ingress Unit should be a value as follows: 1: Kbps; 2: Mbps
 	IngressUnit *int32 `json:"ingressUnit,omitempty"`
 	// The limit range of the bandwidth control
-	LimitRange []OswBandCtrlLimitRangeVO `json:"limitRange,omitempty"`
+	LimitRange []BandCtrlLimitRangeVO `json:"limitRange,omitempty"`
 	// The supported units of the bandwidth control, 1: Kbps; 2: Mbps
 	UnitSupport []int32 `json:"unitSupport,omitempty"`
 }
@@ -237,9 +237,9 @@ func (o *OswBandCtrlVO) SetIngressUnit(v int32) {
 }
 
 // GetLimitRange returns the LimitRange field value if set, zero value otherwise.
-func (o *OswBandCtrlVO) GetLimitRange() []OswBandCtrlLimitRangeVO {
+func (o *OswBandCtrlVO) GetLimitRange() []BandCtrlLimitRangeVO {
 	if o == nil || IsNil(o.LimitRange) {
-		var ret []OswBandCtrlLimitRangeVO
+		var ret []BandCtrlLimitRangeVO
 		return ret
 	}
 	return o.LimitRange
@@ -247,7 +247,7 @@ func (o *OswBandCtrlVO) GetLimitRange() []OswBandCtrlLimitRangeVO {
 
 // GetLimitRangeOk returns a tuple with the LimitRange field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswBandCtrlVO) GetLimitRangeOk() ([]OswBandCtrlLimitRangeVO, bool) {
+func (o *OswBandCtrlVO) GetLimitRangeOk() ([]BandCtrlLimitRangeVO, bool) {
 	if o == nil || IsNil(o.LimitRange) {
 		return nil, false
 	}
@@ -263,8 +263,8 @@ func (o *OswBandCtrlVO) HasLimitRange() bool {
 	return false
 }
 
-// SetLimitRange gets a reference to the given []OswBandCtrlLimitRangeVO and assigns it to the LimitRange field.
-func (o *OswBandCtrlVO) SetLimitRange(v []OswBandCtrlLimitRangeVO) {
+// SetLimitRange gets a reference to the given []BandCtrlLimitRangeVO and assigns it to the LimitRange field.
+func (o *OswBandCtrlVO) SetLimitRange(v []BandCtrlLimitRangeVO) {
 	o.LimitRange = v
 }
 

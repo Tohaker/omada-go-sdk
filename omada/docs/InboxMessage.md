@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Content** | Pointer to **string** | Message content. | [optional] 
 **Id** | Pointer to **int32** | Item ID. | [optional] 
 **Sender** | Pointer to **string** | Sender. | [optional] 
-**Time** | Pointer to **int64** | Time. | [optional] 
+**Time** | Pointer to **int64** | Time, unit:second. | [optional] 
 **Unread** | Pointer to **bool** | Unread or not. | [optional] 
 
 ## Methods

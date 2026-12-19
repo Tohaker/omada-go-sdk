@@ -21,13 +21,13 @@ var _ MappedNullable = &RadiusServerBriefInfo{}
 
 // RadiusServerBriefInfo struct for RadiusServerBriefInfo
 type RadiusServerBriefInfo struct {
-	// Is this RADIUS server a built-in server
+	// Whether this RADIUS server is built in. true: built-in; false: external.
 	BuiltInServer *bool `json:"builtInServer,omitempty"`
-	// radius server id.
+	// RADIUS server ID. Required.
 	Id string `json:"id"`
-	// radius server name.
+	// RADIUS server name. Required.
 	Name string `json:"name"`
-	// Is the number of authentication/accounting Servers greater than 2.
+	// Whether the number of authentication/accounting servers is greater than 2. true: greater than 2; false: no greater than 2.
 	OverNumLimit *bool `json:"overNumLimit,omitempty"`
 }
 

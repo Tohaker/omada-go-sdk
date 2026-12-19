@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Port** | Pointer to **int32** | (Wired) Port ID. | [optional] 
 **RadioId** | Pointer to **int32** | (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz. | [optional] 
 **Ssid** | Pointer to **string** | (Wireless)  SSID name. | [optional] 
+**StandardPort** | Pointer to **string** | (Wired stack) Standard port ID in unit/slot/port format. | [optional] 
 
 ## Methods
 
@@ -231,6 +232,31 @@ SetSsid sets Ssid field to given value.
 `func (o *ClientObjectDTO) HasSsid() bool`
 
 HasSsid returns a boolean if a field has been set.
+
+### GetStandardPort
+
+`func (o *ClientObjectDTO) GetStandardPort() string`
+
+GetStandardPort returns the StandardPort field if non-nil, zero value otherwise.
+
+### GetStandardPortOk
+
+`func (o *ClientObjectDTO) GetStandardPortOk() (*string, bool)`
+
+GetStandardPortOk returns a tuple with the StandardPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStandardPort
+
+`func (o *ClientObjectDTO) SetStandardPort(v string)`
+
+SetStandardPort sets StandardPort field to given value.
+
+### HasStandardPort
+
+`func (o *ClientObjectDTO) HasStandardPort() bool`
+
+HasStandardPort returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

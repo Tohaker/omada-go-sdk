@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**FilePath** | Pointer to **string** | File server filePath, if needed when backup or restore. | [optional] 
 **Hostname** | **string** | File server host name or IP. Parameter [filePath] should be 1 - 128 ASCII characters. | 
 **Password** | Pointer to **string** | File server access password, if needed in FTP/SFTP protocol. Parameter [password] should be 1 - 128 ASCII characters. | [optional] 
 **Port** | **int32** | File server port. The value must be between 1 and 65535. | 
@@ -28,6 +29,31 @@ will change when the set of required properties is changed
 NewFileServerOpenApiVOWithDefaults instantiates a new FileServerOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetFilePath
+
+`func (o *FileServerOpenApiVO) GetFilePath() string`
+
+GetFilePath returns the FilePath field if non-nil, zero value otherwise.
+
+### GetFilePathOk
+
+`func (o *FileServerOpenApiVO) GetFilePathOk() (*string, bool)`
+
+GetFilePathOk returns a tuple with the FilePath field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilePath
+
+`func (o *FileServerOpenApiVO) SetFilePath(v string)`
+
+SetFilePath sets FilePath field to given value.
+
+### HasFilePath
+
+`func (o *FileServerOpenApiVO) HasFilePath() bool`
+
+HasFilePath returns a boolean if a field has been set.
 
 ### GetHostname
 

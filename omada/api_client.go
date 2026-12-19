@@ -23,9 +23,89 @@ import (
 type ClientAPI interface {
 
 	/*
+	BatchAuthorizeClient Batch authorize clients
+
+	Batch authorize clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchAuthorizeClientRequest
+	*/
+	BatchAuthorizeClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchAuthorizeClientRequest
+
+	// BatchAuthorizeClientExecute executes the request
+	//  @return OperationResponse
+	BatchAuthorizeClientExecute(r ClientAPIBatchAuthorizeClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchBlockClient Batch block clients
+
+	Batch block clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchBlockClientRequest
+	*/
+	BatchBlockClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchBlockClientRequest
+
+	// BatchBlockClientExecute executes the request
+	//  @return OperationResponse
+	BatchBlockClientExecute(r ClientAPIBatchBlockClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchDeleteClients Batch delete clients
+
+	Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchDeleteClientsRequest
+	*/
+	BatchDeleteClients(ctx context.Context, omadacId string, siteId string) ClientAPIBatchDeleteClientsRequest
+
+	// BatchDeleteClientsExecute executes the request
+	//  @return OperationResponseClientDetail
+	BatchDeleteClientsExecute(r ClientAPIBatchDeleteClientsRequest) (*OperationResponseClientDetail, *http.Response, error)
+
+	/*
+	BatchForgetClient Batch forget clients
+
+	Batch forget clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchForgetClientRequest
+	*/
+	BatchForgetClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchForgetClientRequest
+
+	// BatchForgetClientExecute executes the request
+	//  @return OperationResponse
+	BatchForgetClientExecute(r ClientAPIBatchForgetClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchGetClients Batch get clients
+
+	Bulk client lookup for rendering Batch Config's Fixed IP list across a cross-page or Select All selection. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchGetClientsRequest
+	*/
+	BatchGetClients(ctx context.Context, omadacId string, siteId string) ClientAPIBatchGetClientsRequest
+
+	// BatchGetClientsExecute executes the request
+	//  @return OperationResponseListClientBatchGetResult
+	BatchGetClientsExecute(r ClientAPIBatchGetClientsRequest) (*OperationResponseListClientBatchGetResult, *http.Response, error)
+
+	/*
 	BatchModifyClientSetting Batch config clients
 
-	Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+	Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,14 +119,78 @@ type ClientAPI interface {
 	BatchModifyClientSettingExecute(r ClientAPIBatchModifyClientSettingRequest) (*OperationResponseClientDetail, *http.Response, error)
 
 	/*
-	BlockClient Block the client
+	BatchModifyClientSettingAsync Batch config clients asynchronously
 
-	Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
+	Accepts the batch configuration and returns without waiting for the per-client results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return ClientAPIBatchModifyClientSettingAsyncRequest
+	*/
+	BatchModifyClientSettingAsync(ctx context.Context, omadacId string, siteId string) ClientAPIBatchModifyClientSettingAsyncRequest
+
+	// BatchModifyClientSettingAsyncExecute executes the request
+	//  @return OperationResponseVoid
+	BatchModifyClientSettingAsyncExecute(r ClientAPIBatchModifyClientSettingAsyncRequest) (*OperationResponseVoid, *http.Response, error)
+
+	/*
+	BatchReconnectClient Batch reconnect clients
+
+	Batch reconnect clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchReconnectClientRequest
+	*/
+	BatchReconnectClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchReconnectClientRequest
+
+	// BatchReconnectClientExecute executes the request
+	//  @return OperationResponse
+	BatchReconnectClientExecute(r ClientAPIBatchReconnectClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchUnauthorizeClient Batch unauthorize clients
+
+	Batch unauthorize clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchUnauthorizeClientRequest
+	*/
+	BatchUnauthorizeClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchUnauthorizeClientRequest
+
+	// BatchUnauthorizeClientExecute executes the request
+	//  @return OperationResponse
+	BatchUnauthorizeClientExecute(r ClientAPIBatchUnauthorizeClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchUnblockClient Batch unblock clients
+
+	Batch unblock clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIBatchUnblockClientRequest
+	*/
+	BatchUnblockClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchUnblockClientRequest
+
+	// BatchUnblockClientExecute executes the request
+	//  @return OperationResponse
+	BatchUnblockClientExecute(r ClientAPIBatchUnblockClientRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BlockClient Block the client
+
+	Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Insight Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIBlockClientRequest
 	*/
 	BlockClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIBlockClientRequest
@@ -56,14 +200,30 @@ type ClientAPI interface {
 	BlockClientExecute(r ClientAPIBlockClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteClient Delete client
+	CheckBatchClientCapability Check batch client operation capability
 
-	Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+	Check whether at least one selected client supports the specified batch operation. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return ClientAPICheckBatchClientCapabilityRequest
+	*/
+	CheckBatchClientCapability(ctx context.Context, omadacId string, siteId string) ClientAPICheckBatchClientCapabilityRequest
+
+	// CheckBatchClientCapabilityExecute executes the request
+	//  @return OperationResponseClientBatchCapabilityResult
+	CheckBatchClientCapabilityExecute(r ClientAPICheckBatchClientCapabilityRequest) (*OperationResponseClientBatchCapabilityResult, *http.Response, error)
+
+	/*
+	DeleteClient Delete client
+
+	Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIDeleteClientRequest
 	*/
 	DeleteClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIDeleteClientRequest
@@ -75,28 +235,31 @@ type ClientAPI interface {
 	/*
 	DeleteClients Batch delete clients
 
-	Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ClientAPIDeleteClientsRequest
+
+	Deprecated
 	*/
 	DeleteClients(ctx context.Context, omadacId string, siteId string) ClientAPIDeleteClientsRequest
 
 	// DeleteClientsExecute executes the request
 	//  @return OperationResponseClientDetail
+	// Deprecated
 	DeleteClientsExecute(r ClientAPIDeleteClientsRequest) (*OperationResponseClientDetail, *http.Response, error)
 
 	/*
 	DisconnectClient Disconnect the client
 
-	Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
+	Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIDisconnectClientRequest
 	*/
 	DisconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIDisconnectClientRequest
@@ -108,7 +271,7 @@ type ClientAPI interface {
 	/*
 	ExportClient Export client list
 
-	Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
+	Export client list. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -122,9 +285,9 @@ type ClientAPI interface {
 	ExportClientExecute(r ClientAPIExportClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ExportClientListGlobalByCloudAccess Export global client list.
+	ExportClientListGlobalByCloudAccess Export global client list
 
-	Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	Export global client list. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -139,7 +302,7 @@ type ClientAPI interface {
 	/*
 	GetClientCorrectionList Get client correction options list
 
-	Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -154,12 +317,12 @@ type ClientAPI interface {
 	/*
 	GetClientDetail Get client info
 
-	Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+	Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientDetailRequest
 	*/
 	GetClientDetail(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailRequest
@@ -169,14 +332,14 @@ type ClientAPI interface {
 	GetClientDetailExecute(r ClientAPIGetClientDetailRequest) (*OperationResponseClientDetail, *http.Response, error)
 
 	/*
-	GetClientDetailStat5Min Get client statistical data details at a 5-minute interval.
+	GetClientDetailStat5Min Query client statistical data details at a 5-minute interval
 
-	Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientDetailStat5MinRequest
 	*/
 	GetClientDetailStat5Min(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStat5MinRequest
@@ -186,14 +349,14 @@ type ClientAPI interface {
 	GetClientDetailStat5MinExecute(r ClientAPIGetClientDetailStat5MinRequest) (*OperationResponseClientStatisticalDataDetailResult, *http.Response, error)
 
 	/*
-	GetClientDetailStatDaily Get client statistical data details at a daily interval.
+	GetClientDetailStatDaily Query client statistical data details at a daily interval
 
-	Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientDetailStatDailyRequest
 	*/
 	GetClientDetailStatDaily(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStatDailyRequest
@@ -203,14 +366,14 @@ type ClientAPI interface {
 	GetClientDetailStatDailyExecute(r ClientAPIGetClientDetailStatDailyRequest) (*OperationResponseClientStatisticalDataDetailResult, *http.Response, error)
 
 	/*
-	GetClientDetailStatHourly Get client statistical data details at a hourly interval.
+	GetClientDetailStatHourly Query client statistical data details at a hourly interval
 
-	Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientDetailStatHourlyRequest
 	*/
 	GetClientDetailStatHourly(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStatHourlyRequest
@@ -220,9 +383,25 @@ type ClientAPI interface {
 	GetClientDetailStatHourlyExecute(r ClientAPIGetClientDetailStatHourlyRequest) (*OperationResponseClientStatisticalDataDetailResult, *http.Response, error)
 
 	/*
+	GetClientEventLogsV2 Get client event logs
+
+	Get client log entries for the site events log Client tab.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIGetClientEventLogsV2Request
+	*/
+	GetClientEventLogsV2(ctx context.Context, omadacId string, siteId string) ClientAPIGetClientEventLogsV2Request
+
+	// GetClientEventLogsV2Execute executes the request
+	//  @return OperationResponseClientEventLogGridVO
+	GetClientEventLogsV2Execute(r ClientAPIGetClientEventLogsV2Request) (*OperationResponseClientEventLogGridVO, *http.Response, error)
+
+	/*
 	GetClientFilteringOptions Get client list filtering options
 
-	Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+	Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -236,7 +415,7 @@ type ClientAPI interface {
 	GetClientFilteringOptionsExecute(r ClientAPIGetClientFilteringOptionsRequest) (*OperationResponseClientFilteringOptions, *http.Response, error)
 
 	/*
-	GetClientHistoryDataEnable Get History data retention config.
+	GetClientHistoryDataEnable Get history data retention config
 
 	Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
@@ -251,9 +430,9 @@ type ClientAPI interface {
 	GetClientHistoryDataEnableExecute(r ClientAPIGetClientHistoryDataEnableRequest) (*OperationResponseOmadacClientSettingOpenApiVO, *http.Response, error)
 
 	/*
-	GetClientIncidentCounts Get site client incident counts
+	GetClientIncidentCounts Query site client incident counts
 
-	Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
+	Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -269,12 +448,12 @@ type ClientAPI interface {
 	/*
 	GetClientJourney Get client connection histories
 
-	Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientJourneyRequest
 	*/
 	GetClientJourney(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientJourneyRequest
@@ -284,31 +463,47 @@ type ClientAPI interface {
 	GetClientJourneyExecute(r ClientAPIGetClientJourneyRequest) (*OperationResponseClientConnectionHistories, *http.Response, error)
 
 	/*
-	GetClientTimeline Get client timeline events
+	GetClientPortSummary Get client port summary
 
-	Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get online wired-client counts and up to 15 clients per physical port or LAG. Supports switches, switch stacks and gateways. Specify exactly one of deviceMac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return ClientAPIGetClientPortSummaryRequest
+	*/
+	GetClientPortSummary(ctx context.Context, omadacId string, siteId string) ClientAPIGetClientPortSummaryRequest
+
+	// GetClientPortSummaryExecute executes the request
+	//  @return OperationResponseOpenApiDevicePortClients
+	GetClientPortSummaryExecute(r ClientAPIGetClientPortSummaryRequest) (*OperationResponseOpenApiDevicePortClients, *http.Response, error)
+
+	/*
+	GetClientTimeline Get client timeline events
+
+	Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientTimelineRequest
 	*/
 	GetClientTimeline(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientTimelineRequest
 
 	// GetClientTimelineExecute executes the request
-	//  @return OperationResponseListActivityRecordsOfAClientSSingleConnections
-	GetClientTimelineExecute(r ClientAPIGetClientTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error)
+	//  @return OperationResponseListActivityRecordsOfAClientSingleConnections
+	GetClientTimelineExecute(r ClientAPIGetClientTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error)
 
 	/*
-	GetClientTopology Get client link topology
+	GetClientTopology Query client link topology
 
-	Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetClientTopologyRequest
 	*/
 	GetClientTopology(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientTopologyRequest
@@ -318,9 +513,25 @@ type ClientAPI interface {
 	GetClientTopologyExecute(r ClientAPIGetClientTopologyRequest) (*OperationResponseListClientTopologyNodesInfo, *http.Response, error)
 
 	/*
+	GetEventClientCountForSite Get client event logs count
+
+	Get client log number for the site events log Client tab.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ClientAPIGetEventClientCountForSiteRequest
+	*/
+	GetEventClientCountForSite(ctx context.Context, omadacId string, siteId string) ClientAPIGetEventClientCountForSiteRequest
+
+	// GetEventClientCountForSiteExecute executes the request
+	//  @return OperationResponseLong
+	GetEventClientCountForSiteExecute(r ClientAPIGetEventClientCountForSiteRequest) (*OperationResponseLong, *http.Response, error)
+
+	/*
 	GetGridActiveClients Get client list
 
-	Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+	Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -336,28 +547,47 @@ type ClientAPI interface {
 	/*
 	GetGridAllClients Get all client list
 
-	Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+	Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ClientAPIGetGridAllClientsRequest
+
+	Deprecated
 	*/
 	GetGridAllClients(ctx context.Context, omadacId string, siteId string) ClientAPIGetGridAllClientsRequest
 
 	// GetGridAllClientsExecute executes the request
 	//  @return OperationResponseClientGridVOOpenApiClientInfo
+	// Deprecated
 	GetGridAllClientsExecute(r ClientAPIGetGridAllClientsRequest) (*OperationResponseClientGridVOOpenApiClientInfo, *http.Response, error)
 
 	/*
-	GetGridClientHistory  Get Client history.
+	GetGridAllClientsByVersionHeader Query all client list V2
 
-	Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+	Get all clients, including online offline blocked and all list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return ClientAPIGetGridAllClientsByVersionHeaderRequest
+	*/
+	GetGridAllClientsByVersionHeader(ctx context.Context, omadacId string, siteId string) ClientAPIGetGridAllClientsByVersionHeaderRequest
+
+	// GetGridAllClientsByVersionHeaderExecute executes the request
+	//  @return OperationResponseClientGridVOOpenApiClientInfo
+	GetGridAllClientsByVersionHeaderExecute(r ClientAPIGetGridAllClientsByVersionHeaderRequest) (*OperationResponseClientGridVOOpenApiClientInfo, *http.Response, error)
+
+	/*
+	GetGridClientHistory  Get client history
+
+	Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIGetGridClientHistoryRequest
 	*/
 	GetGridClientHistory(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetGridClientHistoryRequest
@@ -376,17 +606,20 @@ type ClientAPI interface {
 	@param siteId Site ID
 	@param ssidId
 	@return ClientAPIGetGridSsidClientsRequest
+
+	Deprecated
 	*/
 	GetGridSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string) ClientAPIGetGridSsidClientsRequest
 
 	// GetGridSsidClientsExecute executes the request
 	//  @return OperationResponseClientGridVOSsidClientVO
+	// Deprecated
 	GetGridSsidClientsExecute(r ClientAPIGetGridSsidClientsRequest) (*OperationResponseClientGridVOSsidClientVO, *http.Response, error)
 
 	/*
-	GetVigiDetailStat5Min Get VIGI device statistical data details at a 5-minute interval.
+	GetVigiDetailStat5Min Query VIGI device statistical data details at a 5-minute interval
 
-	Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -401,9 +634,9 @@ type ClientAPI interface {
 	GetVigiDetailStat5MinExecute(r ClientAPIGetVigiDetailStat5MinRequest) (*OperationResponseClientStatisticalDataDetailResult, *http.Response, error)
 
 	/*
-	GetVigiDetailStatDaily Get VIGI device statistical data details at a daily interval.
+	GetVigiDetailStatDaily Query VIGI device statistical data details at a daily interval
 
-	Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -418,9 +651,9 @@ type ClientAPI interface {
 	GetVigiDetailStatDailyExecute(r ClientAPIGetVigiDetailStatDailyRequest) (*OperationResponseClientStatisticalDataDetailResult, *http.Response, error)
 
 	/*
-	GetVigiDetailStatHourly Get VIGI device statistical data details at a hourly interval.
+	GetVigiDetailStatHourly Query VIGI device statistical data details at a hourly interval
 
-	Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -437,7 +670,7 @@ type ClientAPI interface {
 	/*
 	GetVigiJourney Get VIGI device connection histories
 
-	Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -454,7 +687,7 @@ type ClientAPI interface {
 	/*
 	GetVigiTimeline Get VIGI device timeline events
 
-	Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -465,13 +698,13 @@ type ClientAPI interface {
 	GetVigiTimeline(ctx context.Context, omadacId string, siteId string, vigiMac string) ClientAPIGetVigiTimelineRequest
 
 	// GetVigiTimelineExecute executes the request
-	//  @return OperationResponseListActivityRecordsOfAClientSSingleConnections
-	GetVigiTimelineExecute(r ClientAPIGetVigiTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error)
+	//  @return OperationResponseListActivityRecordsOfAClientSingleConnections
+	GetVigiTimelineExecute(r ClientAPIGetVigiTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error)
 
 	/*
-	GetVigiTopology Get VIGI device link topology
+	GetVigiTopology Query VIGI device link topology
 
-	Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -486,9 +719,9 @@ type ClientAPI interface {
 	GetVigiTopologyExecute(r ClientAPIGetVigiTopologyRequest) (*OperationResponseListClientTopologyNodesInfo, *http.Response, error)
 
 	/*
-	GlobalClientStatByDevice Get global client statistics by device.
+	GlobalClientStatByDevice Query global client statistics by device
 
-	Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -501,9 +734,9 @@ type ClientAPI interface {
 	GlobalClientStatByDeviceExecute(r ClientAPIGlobalClientStatByDeviceRequest) (*OperationResponseListDeviceClientNumOpenApiVO, *http.Response, error)
 
 	/*
-	GlobalExportAllClientList Export all client list in GLOBAL view
+	GlobalExportAllClientList Export all client list in global view
 
-	Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
+	Export all client list in global view, . Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.<br/>-30341  -  Another export is already in progress. Please wait for it to finish and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -516,46 +749,67 @@ type ClientAPI interface {
 	GlobalExportAllClientListExecute(r ClientAPIGlobalExportAllClientListRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ModifyClientIpSetting Set ip setting for given client
+	ListBatchOperations Get batch client operation results
 
-	Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
+	Get full, non-paginated results for the active task of each operation type, or its latest retained completed task. Completed results are retained for up to 15 minutes subject to cache capacity. Returns an empty operations array when no results are retained.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return ClientAPIListBatchOperationsRequest
+	*/
+	ListBatchOperations(ctx context.Context, omadacId string, siteId string) ClientAPIListBatchOperationsRequest
+
+	// ListBatchOperationsExecute executes the request
+	//  @return OperationResponseClientBatchOperations
+	ListBatchOperationsExecute(r ClientAPIListBatchOperationsRequest) (*OperationResponseClientBatchOperations, *http.Response, error)
+
+	/*
+	ListSsidClients Get the client list of an SSID
+
+	Get the client list of an SSID<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param ssidId SSID ID
+	@return ClientAPIListSsidClientsRequest
+	*/
+	ListSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string) ClientAPIListSsidClientsRequest
+
+	// ListSsidClientsExecute executes the request
+	//  @return OperationResponseClientGridVOSsidClientVO
+	ListSsidClientsExecute(r ClientAPIListSsidClientsRequest) (*OperationResponseClientGridVOSsidClientVO, *http.Response, error)
+
+	/*
+	ModifyClientIpSetting Set ip setting for given client
+
+	Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIModifyClientIpSettingRequest
+
+	Deprecated
 	*/
 	ModifyClientIpSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIModifyClientIpSettingRequest
 
 	// ModifyClientIpSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyClientIpSettingExecute(r ClientAPIModifyClientIpSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	MspClientStatByDevice Get msp client statistics by device.
-
-	Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return ClientAPIMspClientStatByDeviceRequest
-	*/
-	MspClientStatByDevice(ctx context.Context, mspId string) ClientAPIMspClientStatByDeviceRequest
-
-	// MspClientStatByDeviceExecute executes the request
-	//  @return OperationResponseListMspDeviceClientNumOpenApiVO
-	MspClientStatByDeviceExecute(r ClientAPIMspClientStatByDeviceRequest) (*OperationResponseListMspDeviceClientNumOpenApiVO, *http.Response, error)
 
 	/*
 	RebootClient Reboot the client
 
-	Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
+	Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIRebootClientRequest
 	*/
 	RebootClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIRebootClientRequest
@@ -567,12 +821,12 @@ type ClientAPI interface {
 	/*
 	ReconnectClient Reconnect the client
 
-	Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
+	Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIReconnectClientRequest
 	*/
 	ReconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIReconnectClientRequest
@@ -582,14 +836,31 @@ type ClientAPI interface {
 	ReconnectClientExecute(r ClientAPIReconnectClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UnblockClient Unblock the client
+	SetClientIpSetting Set IP setting for given client
 
-	Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
+	Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
+	@return ClientAPISetClientIpSettingRequest
+	*/
+	SetClientIpSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPISetClientIpSettingRequest
+
+	// SetClientIpSettingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	SetClientIpSettingExecute(r ClientAPISetClientIpSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	UnblockClient Unblock the client
+
+	Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Insight Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIUnblockClientRequest
 	*/
 	UnblockClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUnblockClientRequest
@@ -599,14 +870,14 @@ type ClientAPI interface {
 	UnblockClientExecute(r ClientAPIUnblockClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateClientLockToApSetting Lock the given client to aps
+	UpdateClientLockToApSetting Lock the given client to APs
 
-	Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
+	Lock the given client to APs.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIUpdateClientLockToApSettingRequest
 	*/
 	UpdateClientLockToApSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientLockToApSettingRequest
@@ -618,12 +889,12 @@ type ClientAPI interface {
 	/*
 	UpdateClientName Set name for given client
 
-	Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+	Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIUpdateClientNameRequest
 	*/
 	UpdateClientName(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientNameRequest
@@ -635,12 +906,12 @@ type ClientAPI interface {
 	/*
 	UpdateClientRateLimitSetting Set ratelimit setting for given client
 
-	Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
+	Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return ClientAPIUpdateClientRateLimitSettingRequest
 	*/
 	UpdateClientRateLimitSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientRateLimitSettingRequest
@@ -652,6 +923,666 @@ type ClientAPI interface {
 
 // ClientAPIService ClientAPI service
 type ClientAPIService service
+
+type ClientAPIBatchAuthorizeClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchAuthorizeClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchAuthorizeClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchAuthorizeClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchAuthorizeClientExecute(r)
+}
+
+/*
+BatchAuthorizeClient Batch authorize clients
+
+Batch authorize clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchAuthorizeClientRequest
+*/
+func (a *ClientAPIService) BatchAuthorizeClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchAuthorizeClientRequest {
+	return ClientAPIBatchAuthorizeClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchAuthorizeClientExecute(r ClientAPIBatchAuthorizeClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchAuthorizeClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/auth"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchBlockClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchBlockClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchBlockClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchBlockClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchBlockClientExecute(r)
+}
+
+/*
+BatchBlockClient Batch block clients
+
+Batch block clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchBlockClientRequest
+*/
+func (a *ClientAPIService) BatchBlockClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchBlockClientRequest {
+	return ClientAPIBatchBlockClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchBlockClientExecute(r ClientAPIBatchBlockClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchBlockClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/block"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchDeleteClientsRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientDeleteFilter *ClientDeleteFilter
+}
+
+func (r ClientAPIBatchDeleteClientsRequest) ClientDeleteFilter(clientDeleteFilter ClientDeleteFilter) ClientAPIBatchDeleteClientsRequest {
+	r.clientDeleteFilter = &clientDeleteFilter
+	return r
+}
+
+func (r ClientAPIBatchDeleteClientsRequest) Execute() (*OperationResponseClientDetail, *http.Response, error) {
+	return r.ApiService.BatchDeleteClientsExecute(r)
+}
+
+/*
+BatchDeleteClients Batch delete clients
+
+Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchDeleteClientsRequest
+*/
+func (a *ClientAPIService) BatchDeleteClients(ctx context.Context, omadacId string, siteId string) ClientAPIBatchDeleteClientsRequest {
+	return ClientAPIBatchDeleteClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientDetail
+func (a *ClientAPIService) BatchDeleteClientsExecute(r ClientAPIBatchDeleteClientsRequest) (*OperationResponseClientDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchDeleteClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientDeleteFilter == nil {
+		return localVarReturnValue, nil, reportError("clientDeleteFilter is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientDeleteFilter
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchForgetClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchForgetClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchForgetClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchForgetClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchForgetClientExecute(r)
+}
+
+/*
+BatchForgetClient Batch forget clients
+
+Batch forget clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchForgetClientRequest
+*/
+func (a *ClientAPIService) BatchForgetClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchForgetClientRequest {
+	return ClientAPIBatchForgetClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchForgetClientExecute(r ClientAPIBatchForgetClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchForgetClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/forget"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchGetClientsRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchGet *ClientBatchGet
+}
+
+func (r ClientAPIBatchGetClientsRequest) ClientBatchGet(clientBatchGet ClientBatchGet) ClientAPIBatchGetClientsRequest {
+	r.clientBatchGet = &clientBatchGet
+	return r
+}
+
+func (r ClientAPIBatchGetClientsRequest) Execute() (*OperationResponseListClientBatchGetResult, *http.Response, error) {
+	return r.ApiService.BatchGetClientsExecute(r)
+}
+
+/*
+BatchGetClients Batch get clients
+
+Bulk client lookup for rendering Batch Config's Fixed IP list across a cross-page or Select All selection. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchGetClientsRequest
+*/
+func (a *ClientAPIService) BatchGetClients(ctx context.Context, omadacId string, siteId string) ClientAPIBatchGetClientsRequest {
+	return ClientAPIBatchGetClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListClientBatchGetResult
+func (a *ClientAPIService) BatchGetClientsExecute(r ClientAPIBatchGetClientsRequest) (*OperationResponseListClientBatchGetResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListClientBatchGetResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchGetClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch-get"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchGet == nil {
+		return localVarReturnValue, nil, reportError("clientBatchGet is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchGet
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ClientAPIBatchModifyClientSettingRequest struct {
 	ctx context.Context
@@ -673,7 +1604,7 @@ func (r ClientAPIBatchModifyClientSettingRequest) Execute() (*OperationResponseC
 /*
 BatchModifyClientSetting Batch config clients
 
-Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+Batch config clients.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -785,6 +1716,534 @@ func (a *ClientAPIService) BatchModifyClientSettingExecute(r ClientAPIBatchModif
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIBatchModifyClientSettingAsyncRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchSetting *ClientBatchSetting
+}
+
+func (r ClientAPIBatchModifyClientSettingAsyncRequest) ClientBatchSetting(clientBatchSetting ClientBatchSetting) ClientAPIBatchModifyClientSettingAsyncRequest {
+	r.clientBatchSetting = &clientBatchSetting
+	return r
+}
+
+func (r ClientAPIBatchModifyClientSettingAsyncRequest) Execute() (*OperationResponseVoid, *http.Response, error) {
+	return r.ApiService.BatchModifyClientSettingAsyncExecute(r)
+}
+
+/*
+BatchModifyClientSettingAsync Batch config clients asynchronously
+
+Accepts the batch configuration and returns without waiting for the per-client results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchModifyClientSettingAsyncRequest
+*/
+func (a *ClientAPIService) BatchModifyClientSettingAsync(ctx context.Context, omadacId string, siteId string) ClientAPIBatchModifyClientSettingAsyncRequest {
+	return ClientAPIBatchModifyClientSettingAsyncRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVoid
+func (a *ClientAPIService) BatchModifyClientSettingAsyncExecute(r ClientAPIBatchModifyClientSettingAsyncRequest) (*OperationResponseVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchModifyClientSettingAsync")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/config/async"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchSetting == nil {
+		return localVarReturnValue, nil, reportError("clientBatchSetting is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchReconnectClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchReconnectClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchReconnectClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchReconnectClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchReconnectClientExecute(r)
+}
+
+/*
+BatchReconnectClient Batch reconnect clients
+
+Batch reconnect clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchReconnectClientRequest
+*/
+func (a *ClientAPIService) BatchReconnectClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchReconnectClientRequest {
+	return ClientAPIBatchReconnectClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchReconnectClientExecute(r ClientAPIBatchReconnectClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchReconnectClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/reconnect"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchUnauthorizeClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchUnauthorizeClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchUnauthorizeClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchUnauthorizeClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchUnauthorizeClientExecute(r)
+}
+
+/*
+BatchUnauthorizeClient Batch unauthorize clients
+
+Batch unauthorize clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchUnauthorizeClientRequest
+*/
+func (a *ClientAPIService) BatchUnauthorizeClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchUnauthorizeClientRequest {
+	return ClientAPIBatchUnauthorizeClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchUnauthorizeClientExecute(r ClientAPIBatchUnauthorizeClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchUnauthorizeClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/unauth"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIBatchUnblockClientRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchOperation *ClientBatchOperation
+}
+
+func (r ClientAPIBatchUnblockClientRequest) ClientBatchOperation(clientBatchOperation ClientBatchOperation) ClientAPIBatchUnblockClientRequest {
+	r.clientBatchOperation = &clientBatchOperation
+	return r
+}
+
+func (r ClientAPIBatchUnblockClientRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchUnblockClientExecute(r)
+}
+
+/*
+BatchUnblockClient Batch unblock clients
+
+Batch unblock clients. Results are delivered asynchronously via the batchClientOperationResult STOMP toast. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIBatchUnblockClientRequest
+*/
+func (a *ClientAPIService) BatchUnblockClient(ctx context.Context, omadacId string, siteId string) ClientAPIBatchUnblockClientRequest {
+	return ClientAPIBatchUnblockClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ClientAPIService) BatchUnblockClientExecute(r ClientAPIBatchUnblockClientRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.BatchUnblockClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/unblock"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchOperation == nil {
+		return localVarReturnValue, nil, reportError("clientBatchOperation is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchOperation
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIBlockClientRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -800,12 +2259,12 @@ func (r ClientAPIBlockClientRequest) Execute() (*OperationResponseWithoutResult,
 /*
 BlockClient Block the client
 
-Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
+Block the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Insight Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41002  -  This client does not exist.<br/>-41003  -  The number of clients to be blocked has reached the limit.<br/>-41023  -  Clients locked to wireless device cannot be blocked.<br/>-41024  -  This device is installed with the controller and cannot be blocked.<br/>-41026  -  The Agile Series Switch cannot block clients.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIBlockClientRequest
 */
 func (a *ClientAPIService) BlockClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIBlockClientRequest {
@@ -910,6 +2369,138 @@ func (a *ClientAPIService) BlockClientExecute(r ClientAPIBlockClientRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPICheckBatchClientCapabilityRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientBatchCapability *ClientBatchCapability
+}
+
+func (r ClientAPICheckBatchClientCapabilityRequest) ClientBatchCapability(clientBatchCapability ClientBatchCapability) ClientAPICheckBatchClientCapabilityRequest {
+	r.clientBatchCapability = &clientBatchCapability
+	return r
+}
+
+func (r ClientAPICheckBatchClientCapabilityRequest) Execute() (*OperationResponseClientBatchCapabilityResult, *http.Response, error) {
+	return r.ApiService.CheckBatchClientCapabilityExecute(r)
+}
+
+/*
+CheckBatchClientCapability Check batch client operation capability
+
+Check whether at least one selected client supports the specified batch operation. When selectAll=true, the macList is treated as an exclusion list, when selectAll=false it is treated as a selection list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPICheckBatchClientCapabilityRequest
+*/
+func (a *ClientAPIService) CheckBatchClientCapability(ctx context.Context, omadacId string, siteId string) ClientAPICheckBatchClientCapabilityRequest {
+	return ClientAPICheckBatchClientCapabilityRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientBatchCapabilityResult
+func (a *ClientAPIService) CheckBatchClientCapabilityExecute(r ClientAPICheckBatchClientCapabilityRequest) (*OperationResponseClientBatchCapabilityResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientBatchCapabilityResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.CheckBatchClientCapability")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch/capability"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientBatchCapability == nil {
+		return localVarReturnValue, nil, reportError("clientBatchCapability is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientBatchCapability
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIDeleteClientRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -925,12 +2516,12 @@ func (r ClientAPIDeleteClientRequest) Execute() (*OperationResponseWithoutResult
 /*
 DeleteClient Delete client
 
-Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+Delete client.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIDeleteClientRequest
 */
 func (a *ClientAPIService) DeleteClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIDeleteClientRequest {
@@ -1055,12 +2646,14 @@ func (r ClientAPIDeleteClientsRequest) Execute() (*OperationResponseClientDetail
 /*
 DeleteClients Batch delete clients
 
-Batch delete clients.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Clients Manager Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Clients Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ClientAPIDeleteClientsRequest
+
+Deprecated
 */
 func (a *ClientAPIService) DeleteClients(ctx context.Context, omadacId string, siteId string) ClientAPIDeleteClientsRequest {
 	return ClientAPIDeleteClientsRequest{
@@ -1073,6 +2666,7 @@ func (a *ClientAPIService) DeleteClients(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseClientDetail
+// Deprecated
 func (a *ClientAPIService) DeleteClientsExecute(r ClientAPIDeleteClientsRequest) (*OperationResponseClientDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1182,12 +2776,12 @@ func (r ClientAPIDisconnectClientRequest) Execute() (*OperationResponseWithoutRe
 /*
 DisconnectClient Disconnect the client
 
-Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
+Disconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41027  -  Unable to disconnect wired client.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIDisconnectClientRequest
 */
 func (a *ClientAPIService) DisconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIDisconnectClientRequest {
@@ -1312,7 +2906,7 @@ func (r ClientAPIExportClientRequest) Execute() (*OperationResponseWithoutResult
 /*
 ExportClient Export client list
 
-Export client list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
+Export client list. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1441,9 +3035,9 @@ func (r ClientAPIExportClientListGlobalByCloudAccessRequest) Execute() (*Operati
 }
 
 /*
-ExportClientListGlobalByCloudAccess Export global client list.
+ExportClientListGlobalByCloudAccess Export global client list
 
-Export global client list.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+Export global client list. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1565,7 +3159,7 @@ func (r ClientAPIGetClientCorrectionListRequest) Execute() (*OperationResponseCl
 /*
 GetClientCorrectionList Get client correction options list
 
-Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client correction options list<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1684,12 +3278,12 @@ func (r ClientAPIGetClientDetailRequest) Execute() (*OperationResponseClientDeta
 /*
 GetClientDetail Get client info
 
-Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+Get client info.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientDetailRequest
 */
 func (a *ClientAPIService) GetClientDetail(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailRequest {
@@ -1813,14 +3407,14 @@ func (r ClientAPIGetClientDetailStat5MinRequest) Execute() (*OperationResponseCl
 }
 
 /*
-GetClientDetailStat5Min Get client statistical data details at a 5-minute interval.
+GetClientDetailStat5Min Query client statistical data details at a 5-minute interval
 
-Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientDetailStat5MinRequest
 */
 func (a *ClientAPIService) GetClientDetailStat5Min(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStat5MinRequest {
@@ -1949,14 +3543,14 @@ func (r ClientAPIGetClientDetailStatDailyRequest) Execute() (*OperationResponseC
 }
 
 /*
-GetClientDetailStatDaily Get client statistical data details at a daily interval.
+GetClientDetailStatDaily Query client statistical data details at a daily interval
 
-Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientDetailStatDailyRequest
 */
 func (a *ClientAPIService) GetClientDetailStatDaily(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStatDailyRequest {
@@ -2085,14 +3679,14 @@ func (r ClientAPIGetClientDetailStatHourlyRequest) Execute() (*OperationResponse
 }
 
 /*
-GetClientDetailStatHourly Get client statistical data details at a hourly interval.
+GetClientDetailStatHourly Query client statistical data details at a hourly interval
 
-Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientDetailStatHourlyRequest
 */
 func (a *ClientAPIService) GetClientDetailStatHourly(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientDetailStatHourlyRequest {
@@ -2202,6 +3796,155 @@ func (a *ClientAPIService) GetClientDetailStatHourlyExecute(r ClientAPIGetClient
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIGetClientEventLogsV2Request struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ClientAPIGetClientEventLogsV2Request) Page(page int32) ClientAPIGetClientEventLogsV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ClientAPIGetClientEventLogsV2Request) PageSize(pageSize int32) ClientAPIGetClientEventLogsV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ClientAPIGetClientEventLogsV2Request) Execute() (*OperationResponseClientEventLogGridVO, *http.Response, error) {
+	return r.ApiService.GetClientEventLogsV2Execute(r)
+}
+
+/*
+GetClientEventLogsV2 Get client event logs
+
+Get client log entries for the site events log Client tab.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIGetClientEventLogsV2Request
+*/
+func (a *ClientAPIService) GetClientEventLogsV2(ctx context.Context, omadacId string, siteId string) ClientAPIGetClientEventLogsV2Request {
+	return ClientAPIGetClientEventLogsV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientEventLogGridVO
+func (a *ClientAPIService) GetClientEventLogsV2Execute(r ClientAPIGetClientEventLogsV2Request) (*OperationResponseClientEventLogGridVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientEventLogGridVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetClientEventLogsV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIGetClientFilteringOptionsRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -2216,7 +3959,7 @@ func (r ClientAPIGetClientFilteringOptionsRequest) Execute() (*OperationResponse
 /*
 GetClientFilteringOptions Get client list filtering options
 
-Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+Get client list filtering options.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2334,7 +4077,7 @@ func (r ClientAPIGetClientHistoryDataEnableRequest) Execute() (*OperationRespons
 }
 
 /*
-GetClientHistoryDataEnable Get History data retention config.
+GetClientHistoryDataEnable Get history data retention config
 
 Get history data retention config.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
@@ -2458,9 +4201,9 @@ func (r ClientAPIGetClientIncidentCountsRequest) Execute() (*OperationResponseCl
 }
 
 /*
-GetClientIncidentCounts Get site client incident counts
+GetClientIncidentCounts Query site client incident counts
 
-Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Incidents Page View Only
+Get incident counts for the specified clients in a site.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2582,13 +4325,13 @@ type ClientAPIGetClientJourneyRequest struct {
 	end *int64
 }
 
-// Start timestamp, unit: ms
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r ClientAPIGetClientJourneyRequest) Start(start int64) ClientAPIGetClientJourneyRequest {
 	r.start = &start
 	return r
 }
 
-// End timestamp, unit: ms
+// End timestamp, in milliseconds, such as 1749600000000
 func (r ClientAPIGetClientJourneyRequest) End(end int64) ClientAPIGetClientJourneyRequest {
 	r.end = &end
 	return r
@@ -2601,12 +4344,12 @@ func (r ClientAPIGetClientJourneyRequest) Execute() (*OperationResponseClientCon
 /*
 GetClientJourney Get client connection histories
 
-Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientJourneyRequest
 */
 func (a *ClientAPIService) GetClientJourney(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientJourneyRequest {
@@ -2719,6 +4462,147 @@ func (a *ClientAPIService) GetClientJourneyExecute(r ClientAPIGetClientJourneyRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIGetClientPortSummaryRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	deviceMac *string
+	stackId *string
+}
+
+// Switch or gateway MAC. Mutually exclusive with stackId; a stack member is queried alone.
+func (r ClientAPIGetClientPortSummaryRequest) DeviceMac(deviceMac string) ClientAPIGetClientPortSummaryRequest {
+	r.deviceMac = &deviceMac
+	return r
+}
+
+// Stack ID
+func (r ClientAPIGetClientPortSummaryRequest) StackId(stackId string) ClientAPIGetClientPortSummaryRequest {
+	r.stackId = &stackId
+	return r
+}
+
+func (r ClientAPIGetClientPortSummaryRequest) Execute() (*OperationResponseOpenApiDevicePortClients, *http.Response, error) {
+	return r.ApiService.GetClientPortSummaryExecute(r)
+}
+
+/*
+GetClientPortSummary Get client port summary
+
+Get online wired-client counts and up to 15 clients per physical port or LAG. Supports switches, switch stacks and gateways. Specify exactly one of deviceMac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIGetClientPortSummaryRequest
+*/
+func (a *ClientAPIService) GetClientPortSummary(ctx context.Context, omadacId string, siteId string) ClientAPIGetClientPortSummaryRequest {
+	return ClientAPIGetClientPortSummaryRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOpenApiDevicePortClients
+func (a *ClientAPIService) GetClientPortSummaryExecute(r ClientAPIGetClientPortSummaryRequest) (*OperationResponseOpenApiDevicePortClients, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOpenApiDevicePortClients
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetClientPortSummary")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/port-summary"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.deviceMac != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "deviceMac", r.deviceMac, "form", "")
+	}
+	if r.stackId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "stackId", r.stackId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIGetClientTimelineRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -2730,13 +4614,13 @@ type ClientAPIGetClientTimelineRequest struct {
 	type_ *int32
 }
 
-// Start timestamp, unit: ms
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r ClientAPIGetClientTimelineRequest) Start(start int64) ClientAPIGetClientTimelineRequest {
 	r.start = &start
 	return r
 }
 
-// End timestamp, unit: ms
+// End timestamp, in milliseconds, such as 1749600000000
 func (r ClientAPIGetClientTimelineRequest) End(end int64) ClientAPIGetClientTimelineRequest {
 	r.end = &end
 	return r
@@ -2748,19 +4632,19 @@ func (r ClientAPIGetClientTimelineRequest) Type_(type_ int32) ClientAPIGetClient
 	return r
 }
 
-func (r ClientAPIGetClientTimelineRequest) Execute() (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error) {
+func (r ClientAPIGetClientTimelineRequest) Execute() (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error) {
 	return r.ApiService.GetClientTimelineExecute(r)
 }
 
 /*
 GetClientTimeline Get client timeline events
 
-Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientTimelineRequest
 */
 func (a *ClientAPIService) GetClientTimeline(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientTimelineRequest {
@@ -2774,13 +4658,13 @@ func (a *ClientAPIService) GetClientTimeline(ctx context.Context, omadacId strin
 }
 
 // Execute executes the request
-//  @return OperationResponseListActivityRecordsOfAClientSSingleConnections
-func (a *ClientAPIService) GetClientTimelineExecute(r ClientAPIGetClientTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error) {
+//  @return OperationResponseListActivityRecordsOfAClientSingleConnections
+func (a *ClientAPIService) GetClientTimelineExecute(r ClientAPIGetClientTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListActivityRecordsOfAClientSSingleConnections
+		localVarReturnValue  *OperationResponseListActivityRecordsOfAClientSingleConnections
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetClientTimeline")
@@ -2890,14 +4774,14 @@ func (r ClientAPIGetClientTopologyRequest) Execute() (*OperationResponseListClie
 }
 
 /*
-GetClientTopology Get client link topology
+GetClientTopology Query client link topology
 
-Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get client link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetClientTopologyRequest
 */
 func (a *ClientAPIService) GetClientTopology(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetClientTopologyRequest {
@@ -3002,6 +4886,127 @@ func (a *ClientAPIService) GetClientTopologyExecute(r ClientAPIGetClientTopology
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIGetEventClientCountForSiteRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+}
+
+func (r ClientAPIGetEventClientCountForSiteRequest) Execute() (*OperationResponseLong, *http.Response, error) {
+	return r.ApiService.GetEventClientCountForSiteExecute(r)
+}
+
+/*
+GetEventClientCountForSite Get client event logs count
+
+Get client log number for the site events log Client tab.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIGetEventClientCountForSiteRequest
+*/
+func (a *ClientAPIService) GetEventClientCountForSite(ctx context.Context, omadacId string, siteId string) ClientAPIGetEventClientCountForSiteRequest {
+	return ClientAPIGetEventClientCountForSiteRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLong
+func (a *ClientAPIService) GetEventClientCountForSiteExecute(r ClientAPIGetEventClientCountForSiteRequest) (*OperationResponseLong, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLong
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetEventClientCountForSite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/logs/events/client/count"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIGetGridActiveClientsRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -3020,13 +5025,13 @@ type ClientAPIGetGridActiveClientsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ClientAPIGetGridActiveClientsRequest) Page(page int32) ClientAPIGetGridActiveClientsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ClientAPIGetGridActiveClientsRequest) PageSize(pageSize int32) ClientAPIGetGridActiveClientsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3093,7 +5098,7 @@ func (r ClientAPIGetGridActiveClientsRequest) Execute() (*OperationResponseClien
 /*
 GetGridActiveClients Get client list
 
-Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3131,15 +5136,21 @@ func (a *ClientAPIService) GetGridActiveClientsExecute(r ClientAPIGetGridActiveC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -3255,12 +5266,14 @@ func (r ClientAPIGetGridAllClientsRequest) Execute() (*OperationResponseClientGr
 /*
 GetGridAllClients Get all client list
 
-Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only<br/>Site Device Manager View Only
+Get all clients, including online offline blocked and all list.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ClientAPIGetGridAllClientsRequest
+
+Deprecated
 */
 func (a *ClientAPIService) GetGridAllClients(ctx context.Context, omadacId string, siteId string) ClientAPIGetGridAllClientsRequest {
 	return ClientAPIGetGridAllClientsRequest{
@@ -3273,6 +5286,7 @@ func (a *ClientAPIService) GetGridAllClients(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseClientGridVOOpenApiClientInfo
+// Deprecated
 func (a *ClientAPIService) GetGridAllClientsExecute(r ClientAPIGetGridAllClientsRequest) (*OperationResponseClientGridVOOpenApiClientInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3367,6 +5381,149 @@ func (a *ClientAPIService) GetGridAllClientsExecute(r ClientAPIGetGridAllClients
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIGetGridAllClientsByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	clientQueryDataOpenApiVO *ClientQueryDataOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ClientAPIGetGridAllClientsByVersionHeaderRequest) ApiVersion(apiVersion string) ClientAPIGetGridAllClientsByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ClientAPIGetGridAllClientsByVersionHeaderRequest) ClientQueryDataOpenApiVO(clientQueryDataOpenApiVO ClientQueryDataOpenApiVO) ClientAPIGetGridAllClientsByVersionHeaderRequest {
+	r.clientQueryDataOpenApiVO = &clientQueryDataOpenApiVO
+	return r
+}
+
+func (r ClientAPIGetGridAllClientsByVersionHeaderRequest) Execute() (*OperationResponseClientGridVOOpenApiClientInfo, *http.Response, error) {
+	return r.ApiService.GetGridAllClientsByVersionHeaderExecute(r)
+}
+
+/*
+GetGridAllClientsByVersionHeader Query all client list V2
+
+Get all clients, including online offline blocked and all list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only<br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIGetGridAllClientsByVersionHeaderRequest
+*/
+func (a *ClientAPIService) GetGridAllClientsByVersionHeader(ctx context.Context, omadacId string, siteId string) ClientAPIGetGridAllClientsByVersionHeaderRequest {
+	return ClientAPIGetGridAllClientsByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientGridVOOpenApiClientInfo
+func (a *ClientAPIService) GetGridAllClientsByVersionHeaderExecute(r ClientAPIGetGridAllClientsByVersionHeaderRequest) (*OperationResponseClientGridVOOpenApiClientInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientGridVOOpenApiClientInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetGridAllClientsByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.clientQueryDataOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("clientQueryDataOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.clientQueryDataOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIGetGridClientHistoryRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -3389,13 +5546,13 @@ type ClientAPIGetGridClientHistoryRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ClientAPIGetGridClientHistoryRequest) Page(page int32) ClientAPIGetGridClientHistoryRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ClientAPIGetGridClientHistoryRequest) PageSize(pageSize int32) ClientAPIGetGridClientHistoryRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3478,14 +5635,14 @@ func (r ClientAPIGetGridClientHistoryRequest) Execute() (*OperationResponseGridV
 }
 
 /*
-GetGridClientHistory  Get Client history.
+GetGridClientHistory  Get client history
 
-Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager View Only
+Get Client history.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIGetGridClientHistoryRequest
 */
 func (a *ClientAPIService) GetGridClientHistory(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIGetGridClientHistoryRequest {
@@ -3521,15 +5678,21 @@ func (a *ClientAPIService) GetGridClientHistoryExecute(r ClientAPIGetGridClientH
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -3640,12 +5803,6 @@ type ClientAPIGetGridSsidClientsRequest struct {
 	omadacId string
 	siteId string
 	ssidId string
-	queryDataVO *OpenApiQueryDataV2VO
-}
-
-func (r ClientAPIGetGridSsidClientsRequest) QueryDataVO(queryDataVO OpenApiQueryDataV2VO) ClientAPIGetGridSsidClientsRequest {
-	r.queryDataVO = &queryDataVO
-	return r
 }
 
 func (r ClientAPIGetGridSsidClientsRequest) Execute() (*OperationResponseClientGridVOSsidClientVO, *http.Response, error) {
@@ -3662,6 +5819,8 @@ Get clients list of ssid.<br/><br/>The interface requires one of the permissions
  @param siteId Site ID
  @param ssidId
  @return ClientAPIGetGridSsidClientsRequest
+
+Deprecated
 */
 func (a *ClientAPIService) GetGridSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string) ClientAPIGetGridSsidClientsRequest {
 	return ClientAPIGetGridSsidClientsRequest{
@@ -3675,6 +5834,7 @@ func (a *ClientAPIService) GetGridSsidClients(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseClientGridVOSsidClientVO
+// Deprecated
 func (a *ClientAPIService) GetGridSsidClientsExecute(r ClientAPIGetGridSsidClientsRequest) (*OperationResponseClientGridVOSsidClientVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3696,11 +5856,7 @@ func (a *ClientAPIService) GetGridSsidClientsExecute(r ClientAPIGetGridSsidClien
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryDataVO == nil {
-		return localVarReturnValue, nil, reportError("queryDataVO is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryDataVO", r.queryDataVO, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3788,9 +5944,9 @@ func (r ClientAPIGetVigiDetailStat5MinRequest) Execute() (*OperationResponseClie
 }
 
 /*
-GetVigiDetailStat5Min Get VIGI device statistical data details at a 5-minute interval.
+GetVigiDetailStat5Min Query VIGI device statistical data details at a 5-minute interval
 
-Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device statistical data details at a 5-minute interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3924,9 +6080,9 @@ func (r ClientAPIGetVigiDetailStatDailyRequest) Execute() (*OperationResponseCli
 }
 
 /*
-GetVigiDetailStatDaily Get VIGI device statistical data details at a daily interval.
+GetVigiDetailStatDaily Query VIGI device statistical data details at a daily interval
 
-Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device statistical data details at a daily interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4060,9 +6216,9 @@ func (r ClientAPIGetVigiDetailStatHourlyRequest) Execute() (*OperationResponseCl
 }
 
 /*
-GetVigiDetailStatHourly Get VIGI device statistical data details at a hourly interval.
+GetVigiDetailStatHourly Query VIGI device statistical data details at a hourly interval
 
-Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device statistical data details at a hourly interval.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4187,13 +6343,13 @@ type ClientAPIGetVigiJourneyRequest struct {
 	end *int64
 }
 
-// Start timestamp, unit: ms
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r ClientAPIGetVigiJourneyRequest) Start(start int64) ClientAPIGetVigiJourneyRequest {
 	r.start = &start
 	return r
 }
 
-// End timestamp, unit: ms
+// End timestamp, in milliseconds, such as 1749600000000
 func (r ClientAPIGetVigiJourneyRequest) End(end int64) ClientAPIGetVigiJourneyRequest {
 	r.end = &end
 	return r
@@ -4206,7 +6362,7 @@ func (r ClientAPIGetVigiJourneyRequest) Execute() (*OperationResponseClientConne
 /*
 GetVigiJourney Get VIGI device connection histories
 
-Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device connection histories.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4335,13 +6491,13 @@ type ClientAPIGetVigiTimelineRequest struct {
 	type_ *int32
 }
 
-// Start timestamp, unit: ms
+// Start timestamp, in milliseconds, such as 1749513600000
 func (r ClientAPIGetVigiTimelineRequest) Start(start int64) ClientAPIGetVigiTimelineRequest {
 	r.start = &start
 	return r
 }
 
-// End timestamp, unit: ms
+// End timestamp, in milliseconds, such as 1749600000000
 func (r ClientAPIGetVigiTimelineRequest) End(end int64) ClientAPIGetVigiTimelineRequest {
 	r.end = &end
 	return r
@@ -4353,14 +6509,14 @@ func (r ClientAPIGetVigiTimelineRequest) Type_(type_ int32) ClientAPIGetVigiTime
 	return r
 }
 
-func (r ClientAPIGetVigiTimelineRequest) Execute() (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error) {
+func (r ClientAPIGetVigiTimelineRequest) Execute() (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error) {
 	return r.ApiService.GetVigiTimelineExecute(r)
 }
 
 /*
 GetVigiTimeline Get VIGI device timeline events
 
-Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device timeline events.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4379,13 +6535,13 @@ func (a *ClientAPIService) GetVigiTimeline(ctx context.Context, omadacId string,
 }
 
 // Execute executes the request
-//  @return OperationResponseListActivityRecordsOfAClientSSingleConnections
-func (a *ClientAPIService) GetVigiTimelineExecute(r ClientAPIGetVigiTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSSingleConnections, *http.Response, error) {
+//  @return OperationResponseListActivityRecordsOfAClientSingleConnections
+func (a *ClientAPIService) GetVigiTimelineExecute(r ClientAPIGetVigiTimelineRequest) (*OperationResponseListActivityRecordsOfAClientSingleConnections, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListActivityRecordsOfAClientSSingleConnections
+		localVarReturnValue  *OperationResponseListActivityRecordsOfAClientSingleConnections
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.GetVigiTimeline")
@@ -4495,9 +6651,9 @@ func (r ClientAPIGetVigiTopologyRequest) Execute() (*OperationResponseListClient
 }
 
 /*
-GetVigiTopology Get VIGI device link topology
+GetVigiTopology Query VIGI device link topology
 
-Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get VIGI device link topology.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4624,9 +6780,9 @@ func (r ClientAPIGlobalClientStatByDeviceRequest) Execute() (*OperationResponseL
 }
 
 /*
-GlobalClientStatByDevice Get global client statistics by device.
+GlobalClientStatByDevice Query global client statistics by device
 
-Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get global client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4752,9 +6908,9 @@ func (r ClientAPIGlobalExportAllClientListRequest) Execute() (*OperationResponse
 }
 
 /*
-GlobalExportAllClientList Export all client list in GLOBAL view
+GlobalExportAllClientList Export all client list in global view
 
-Export all client list in GLOBAL view, .<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.
+Export all client list in global view, . Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30333  -  XLSX Export Limit Exceeded. The number of items to be exported to XLSX exceeds 1 million. Please export data via separate modules or in CSV format.<br/>-30341  -  Another export is already in progress. Please wait for it to finish and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4863,6 +7019,280 @@ func (a *ClientAPIService) GlobalExportAllClientListExecute(r ClientAPIGlobalExp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPIListBatchOperationsRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+}
+
+func (r ClientAPIListBatchOperationsRequest) Execute() (*OperationResponseClientBatchOperations, *http.Response, error) {
+	return r.ApiService.ListBatchOperationsExecute(r)
+}
+
+/*
+ListBatchOperations Get batch client operation results
+
+Get full, non-paginated results for the active task of each operation type, or its latest retained completed task. Completed results are retained for up to 15 minutes subject to cache capacity. Returns an empty operations array when no results are retained.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ClientAPIListBatchOperationsRequest
+*/
+func (a *ClientAPIService) ListBatchOperations(ctx context.Context, omadacId string, siteId string) ClientAPIListBatchOperationsRequest {
+	return ClientAPIListBatchOperationsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientBatchOperations
+func (a *ClientAPIService) ListBatchOperationsExecute(r ClientAPIListBatchOperationsRequest) (*OperationResponseClientBatchOperations, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientBatchOperations
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.ListBatchOperations")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/clients/batch-operations"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientAPIListSsidClientsRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	ssidId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ClientAPIListSsidClientsRequest) Page(page int32) ClientAPIListSsidClientsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ClientAPIListSsidClientsRequest) PageSize(pageSize int32) ClientAPIListSsidClientsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ClientAPIListSsidClientsRequest) Execute() (*OperationResponseClientGridVOSsidClientVO, *http.Response, error) {
+	return r.ApiService.ListSsidClientsExecute(r)
+}
+
+/*
+ListSsidClients Get the client list of an SSID
+
+Get the client list of an SSID<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param ssidId SSID ID
+ @return ClientAPIListSsidClientsRequest
+*/
+func (a *ClientAPIService) ListSsidClients(ctx context.Context, omadacId string, siteId string, ssidId string) ClientAPIListSsidClientsRequest {
+	return ClientAPIListSsidClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		ssidId: ssidId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientGridVOSsidClientVO
+func (a *ClientAPIService) ListSsidClientsExecute(r ClientAPIListSsidClientsRequest) (*OperationResponseClientGridVOSsidClientVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientGridVOSsidClientVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.ListSsidClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/client-list/{ssidId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ssidId"+"}", url.PathEscape(parameterValueToString(r.ssidId, "ssidId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIModifyClientIpSettingRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -4884,13 +7314,15 @@ func (r ClientAPIModifyClientIpSettingRequest) Execute() (*OperationResponseWith
 /*
 ModifyClientIpSetting Set ip setting for given client
 
-Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify
+Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIModifyClientIpSettingRequest
+
+Deprecated
 */
 func (a *ClientAPIService) ModifyClientIpSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIModifyClientIpSettingRequest {
 	return ClientAPIModifyClientIpSettingRequest{
@@ -4904,6 +7336,7 @@ func (a *ClientAPIService) ModifyClientIpSetting(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ClientAPIService) ModifyClientIpSettingExecute(r ClientAPIModifyClientIpSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -4999,134 +7432,6 @@ func (a *ClientAPIService) ModifyClientIpSettingExecute(r ClientAPIModifyClientI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ClientAPIMspClientStatByDeviceRequest struct {
-	ctx context.Context
-	ApiService ClientAPI
-	mspId string
-	mspDevicesQueryOpenApiVO *MspDevicesQueryOpenApiVO
-}
-
-func (r ClientAPIMspClientStatByDeviceRequest) MspDevicesQueryOpenApiVO(mspDevicesQueryOpenApiVO MspDevicesQueryOpenApiVO) ClientAPIMspClientStatByDeviceRequest {
-	r.mspDevicesQueryOpenApiVO = &mspDevicesQueryOpenApiVO
-	return r
-}
-
-func (r ClientAPIMspClientStatByDeviceRequest) Execute() (*OperationResponseListMspDeviceClientNumOpenApiVO, *http.Response, error) {
-	return r.ApiService.MspClientStatByDeviceExecute(r)
-}
-
-/*
-MspClientStatByDevice Get msp client statistics by device.
-
-Get Msp level client statistics by device.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return ClientAPIMspClientStatByDeviceRequest
-*/
-func (a *ClientAPIService) MspClientStatByDevice(ctx context.Context, mspId string) ClientAPIMspClientStatByDeviceRequest {
-	return ClientAPIMspClientStatByDeviceRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListMspDeviceClientNumOpenApiVO
-func (a *ClientAPIService) MspClientStatByDeviceExecute(r ClientAPIMspClientStatByDeviceRequest) (*OperationResponseListMspDeviceClientNumOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListMspDeviceClientNumOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.MspClientStatByDevice")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/clients/stat/devices"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.mspDevicesQueryOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("mspDevicesQueryOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.mspDevicesQueryOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ClientAPIRebootClientRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -5148,12 +7453,12 @@ func (r ClientAPIRebootClientRequest) Execute() (*OperationResponse, *http.Respo
 /*
 RebootClient Reboot the client
 
-Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
+Reboot the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-41031  -  Unable to reboot.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIRebootClientRequest
 */
 func (a *ClientAPIService) RebootClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIRebootClientRequest {
@@ -5278,12 +7583,12 @@ func (r ClientAPIReconnectClientRequest) Execute() (*OperationResponseWithoutRes
 /*
 ReconnectClient Reconnect the client
 
-Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
+Reconnect the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41025  -  Unable to reconnect wired client.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIReconnectClientRequest
 */
 func (a *ClientAPIService) ReconnectClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIReconnectClientRequest {
@@ -5388,6 +7693,142 @@ func (a *ClientAPIService) ReconnectClientExecute(r ClientAPIReconnectClientRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ClientAPISetClientIpSettingRequest struct {
+	ctx context.Context
+	ApiService ClientAPI
+	omadacId string
+	siteId string
+	clientMac string
+	openApiClientIpSetting *OpenApiClientIpSetting
+}
+
+func (r ClientAPISetClientIpSettingRequest) OpenApiClientIpSetting(openApiClientIpSetting OpenApiClientIpSetting) ClientAPISetClientIpSettingRequest {
+	r.openApiClientIpSetting = &openApiClientIpSetting
+	return r
+}
+
+func (r ClientAPISetClientIpSettingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.SetClientIpSettingExecute(r)
+}
+
+/*
+SetClientIpSetting Set IP setting for given client
+
+Set ip setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
+ @return ClientAPISetClientIpSettingRequest
+*/
+func (a *ClientAPIService) SetClientIpSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPISetClientIpSettingRequest {
+	return ClientAPISetClientIpSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		clientMac: clientMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ClientAPIService) SetClientIpSettingExecute(r ClientAPISetClientIpSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientAPIService.SetClientIpSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/network/sites/{siteId}/cmd/clients/{clientMac}/set-ip-setting"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"clientMac"+"}", url.PathEscape(parameterValueToString(r.clientMac, "clientMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.openApiClientIpSetting == nil {
+		return localVarReturnValue, nil, reportError("openApiClientIpSetting is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.openApiClientIpSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ClientAPIUnblockClientRequest struct {
 	ctx context.Context
 	ApiService ClientAPI
@@ -5403,12 +7844,12 @@ func (r ClientAPIUnblockClientRequest) Execute() (*OperationResponseWithoutResul
 /*
 UnblockClient Unblock the client
 
-Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Insight Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
+Unblock the client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Insight Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41004  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIUnblockClientRequest
 */
 func (a *ClientAPIService) UnblockClient(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUnblockClientRequest {
@@ -5532,14 +7973,14 @@ func (r ClientAPIUpdateClientLockToApSettingRequest) Execute() (*OperationRespon
 }
 
 /*
-UpdateClientLockToApSetting Lock the given client to aps
+UpdateClientLockToApSetting Lock the given client to APs
 
-Lock the given client to aps.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
+Lock the given client to APs.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.<br/>-41020  -  Only wireless clients support Lock to wireless device.<br/>-41021  -  The number of Lock to wireless device entries has reached the upper limit.<br/>-41022  -  Blocked clients cannot be locked to wireless device.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIUpdateClientLockToApSettingRequest
 */
 func (a *ClientAPIService) UpdateClientLockToApSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientLockToApSettingRequest {
@@ -5670,12 +8111,12 @@ func (r ClientAPIUpdateClientNameRequest) Execute() (*OperationResponseWithoutRe
 /*
 UpdateClientName Set name for given client
 
-Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
+Set name for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-41011  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIUpdateClientNameRequest
 */
 func (a *ClientAPIService) UpdateClientName(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientNameRequest {
@@ -5806,12 +8247,12 @@ func (r ClientAPIUpdateClientRateLimitSettingRequest) Execute() (*OperationRespo
 /*
 UpdateClientRateLimitSetting Set ratelimit setting for given client
 
-Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
+Set ratelimit setting for given client.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33732  -  The Rate Limit profile does not exist.<br/>-41008  -  The number of clients to be configured with Rate Limit has reached the limit.<br/>-41011  -  This client does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return ClientAPIUpdateClientRateLimitSettingRequest
 */
 func (a *ClientAPIService) UpdateClientRateLimitSetting(ctx context.Context, omadacId string, siteId string, clientMac string) ClientAPIUpdateClientRateLimitSettingRequest {

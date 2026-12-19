@@ -1,13 +1,13 @@
 # LanMulticastAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateLanMulticast**](LanMulticastAPI.md#createlanmulticast) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts | Create new lan multicast
-[**DeleteLanMulticast**](LanMulticastAPI.md#deletelanmulticast) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts/{multicastId} | Delete an existing lan multicast
-[**GetGridLanMulticasts**](LanMulticastAPI.md#getgridlanmulticasts) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts | Get lan multicast list
-[**ModifyLanMulticast**](LanMulticastAPI.md#modifylanmulticast) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts/{multicastId} | Modify a lan multicast
+[**CreateLanMulticast**](LanMulticastAPI.md#createlanmulticast) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts | Create new LAN multicast
+[**DeleteLanMulticast**](LanMulticastAPI.md#deletelanmulticast) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts/{multicastId} | Delete an existing LAN multicast
+[**GetGridLanMulticasts**](LanMulticastAPI.md#getgridlanmulticasts) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts | Get LAN multicast list
+[**ModifyLanMulticast**](LanMulticastAPI.md#modifylanmulticast) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-multicasts/{multicastId} | Modify a LAN multicast
 
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 > OperationResponseResponseIdVO CreateLanMulticast(ctx, omadacId, siteId).LanMulticastVO(lanMulticastVO).Execute()
 
-Create new lan multicast
+Create new LAN multicast
 
 
 
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteLanMulticast(ctx, omadacId, siteId, multicastId).Execute()
 
-Delete an existing lan multicast
+Delete an existing LAN multicast
 
 
 
@@ -166,7 +166,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOLanMulticastVO GetGridLanMulticasts(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get lan multicast list
+Get LAN multicast list
 
 
 
@@ -183,10 +183,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -216,10 +216,10 @@ Other parameters are passed through a pointer to a apiGetGridLanMulticastsReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -243,7 +243,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyLanMulticast(ctx, omadacId, siteId, multicastId).LanMulticastVO(lanMulticastVO).Execute()
 
-Modify a lan multicast
+Modify a LAN multicast
 
 
 

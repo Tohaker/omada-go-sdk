@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTime** | Pointer to **int64** |  | [optional] 
-**ExistingNum** | Pointer to **int32** |  | [optional] 
-**NewNum** | Pointer to **int32** |  | [optional] 
-**StartTime** | Pointer to **int64** |  | [optional] 
+**EndTime** | Pointer to **int64** | End time of the interval as a UNIX timestamp. unit: millisecond | [optional] 
+**ExistingNum** | Pointer to **int32** | Number of existing or continuously authenticated clients during the interval. | [optional] 
+**NewNum** | Pointer to **int32** | Number of newly authenticated clients during the interval. | [optional] 
+**StartTime** | Pointer to **int64** | Start time of the interval as a UNIX timestamp. unit: millisecond | [optional] 
 
 ## Methods
 

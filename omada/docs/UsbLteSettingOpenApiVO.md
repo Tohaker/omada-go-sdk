@@ -5,21 +5,21 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthType** | **int32** | 0:Auto, 1:PAP, 2:CHAP | 
-**AutoConfig** | Pointer to [**AutoConfigOpenApiVO**](AutoConfigOpenApiVO.md) |  | [optional] 
+**AutoConfig** | Pointer to [**AutoConfigOpenApiVO**](AutoConfigOpenApiVO.md) | It is required when [configType] is 0. | [optional] 
 **ConfigType** | **int32** | 0: Auto; 1：Manually. | 
 **ConnectionMode** | **int32** | 1: Connect Automatically, 2: Connect Manually | 
-**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) |  | [optional] 
-**DnsConfig** | Pointer to [**DnsConfigOpenApiVO**](DnsConfigOpenApiVO.md) |  | [optional] 
-**DnsEnable** | **bool** |  | 
-**ManuallyConfig** | Pointer to [**ManuallyConfigOpenApiVO**](ManuallyConfigOpenApiVO.md) |  | [optional] 
+**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) | DHCP options for the USB LTE WAN connection. | [optional] 
+**DnsConfig** | Pointer to [**DnsConfigOpenApiVO**](DnsConfigOpenApiVO.md) | It is required when [dnsEnable] is true | [optional] 
+**DnsEnable** | **bool** | Whether to enable custom DNS configuration. | 
+**ManuallyConfig** | Pointer to [**ManuallyConfigOpenApiVO**](ManuallyConfigOpenApiVO.md) | It is required when [configType] is 1. | [optional] 
 **MtuSize** | **int32** | MTU range from 576 ~ 1500 | 
 **Pin** | Pointer to **string** | It is required when [usbModemMsgId] is 1 or 3 | [optional] 
 **PortDescription** | Pointer to **string** | Port description | [optional] 
 **PortId** | **string** | Port ID | 
 **PortName** | Pointer to **string** | Port Name | [optional] 
-**ReduceUsbRif** | Pointer to **bool** | whether to use usb2.0, false means close, default is open | [optional] 
+**ReduceUsbRfi** | Pointer to **bool** | whether to use usb2.0, false means close, default is open | [optional] 
 **UsbModem** | Pointer to **string** | USB modem name | [optional] 
-**UsbModemMsgId** | Pointer to **int32** |  | [optional] 
+**UsbModemMsgId** | Pointer to **int32** | USB modem status message ID. Values range from 0 to 8; PIN is required when the value is 1 or 3. | [optional] 
 
 ## Methods
 
@@ -335,30 +335,30 @@ SetPortName sets PortName field to given value.
 
 HasPortName returns a boolean if a field has been set.
 
-### GetReduceUsbRif
+### GetReduceUsbRfi
 
-`func (o *UsbLteSettingOpenApiVO) GetReduceUsbRif() bool`
+`func (o *UsbLteSettingOpenApiVO) GetReduceUsbRfi() bool`
 
-GetReduceUsbRif returns the ReduceUsbRif field if non-nil, zero value otherwise.
+GetReduceUsbRfi returns the ReduceUsbRfi field if non-nil, zero value otherwise.
 
-### GetReduceUsbRifOk
+### GetReduceUsbRfiOk
 
-`func (o *UsbLteSettingOpenApiVO) GetReduceUsbRifOk() (*bool, bool)`
+`func (o *UsbLteSettingOpenApiVO) GetReduceUsbRfiOk() (*bool, bool)`
 
-GetReduceUsbRifOk returns a tuple with the ReduceUsbRif field if it's non-nil, zero value otherwise
+GetReduceUsbRfiOk returns a tuple with the ReduceUsbRfi field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetReduceUsbRif
+### SetReduceUsbRfi
 
-`func (o *UsbLteSettingOpenApiVO) SetReduceUsbRif(v bool)`
+`func (o *UsbLteSettingOpenApiVO) SetReduceUsbRfi(v bool)`
 
-SetReduceUsbRif sets ReduceUsbRif field to given value.
+SetReduceUsbRfi sets ReduceUsbRfi field to given value.
 
-### HasReduceUsbRif
+### HasReduceUsbRfi
 
-`func (o *UsbLteSettingOpenApiVO) HasReduceUsbRif() bool`
+`func (o *UsbLteSettingOpenApiVO) HasReduceUsbRfi() bool`
 
-HasReduceUsbRif returns a boolean if a field has been set.
+HasReduceUsbRfi returns a boolean if a field has been set.
 
 ### GetUsbModem
 

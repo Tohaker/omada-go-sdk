@@ -17,7 +17,7 @@ import (
 // checks if the MadSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MadSettingVO{}
 
-// MadSettingVO Mad Setting
+// MadSettingVO struct for MadSettingVO
 type MadSettingVO struct {
 	// Enable
 	Enable *bool `json:"enable,omitempty"`

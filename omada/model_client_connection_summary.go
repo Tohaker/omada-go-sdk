@@ -17,7 +17,7 @@ import (
 // checks if the ClientConnectionSummary type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientConnectionSummary{}
 
-// ClientConnectionSummary Summary of client count statistics.
+// ClientConnectionSummary struct for ClientConnectionSummary
 type ClientConnectionSummary struct {
 	// Total client number.
 	TotalClients *int32 `json:"totalClients,omitempty"`

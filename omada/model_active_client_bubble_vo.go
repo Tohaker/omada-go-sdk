@@ -19,25 +19,51 @@ var _ MappedNullable = &ActiveClientBubbleVO{}
 
 // ActiveClientBubbleVO struct for ActiveClientBubbleVO
 type ActiveClientBubbleVO struct {
+	// Name of the AP to which the client is currently connected.
 	ApName *string `json:"apName,omitempty"`
+	// Client operating bandwidth: 0 means 20 MHz, 1 means 40 MHz, 2 means 80 MHz, and 3 means 160 MHz.
 	BandWidth *int32 `json:"bandWidth,omitempty"`
+	// Wireless channel currently used by the client.
 	Channel *int32 `json:"channel,omitempty"`
+	// Client download traffic, in bytes.
 	Download *int64 `json:"download,omitempty"`
+	// Percentage of client download traffic among total traffic.
 	DownloadPercent *int32 `json:"downloadPercent,omitempty"`
+	// Client health score.
 	HealthScore *int32 `json:"healthScore,omitempty"`
+	// Number of client incidents.
 	Incidents *int32 `json:"incidents,omitempty"`
+	// Client IPv4 address.
+	Ip *string `json:"ip,omitempty"`
+	// List of client IPv6 addresses.
+	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Client MAC address, returned in the MAC display format configured for the system.
 	Mac *string `json:"mac,omitempty"`
+	// Client device model.
+	Model *string `json:"model,omitempty"`
+	// Client name.
 	Name *string `json:"name,omitempty"`
+	// Wireless band or radio identifier to which the client is currently connected.
 	RadioId *int32 `json:"radioId,omitempty"`
+	// Client received signal strength RSSI, in dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
+	// Client wireless signal level.
 	SignalLevel *int32 `json:"signalLevel,omitempty"`
+	// Client signal-to-noise ratio.
 	Snr *int32 `json:"snr,omitempty"`
+	// Total client upload and download traffic, in bytes.
 	Traffic *int64 `json:"traffic,omitempty"`
+	// Percentage of the client's total traffic among total traffic.
 	TrafficPercent *int32 `json:"trafficPercent,omitempty"`
+	// Client's latest transmit rate, in kbps.
 	TxRate *int64 `json:"txRate,omitempty"`
+	// Client device type.
 	Type *string `json:"type,omitempty"`
+	// Client upload traffic, in bytes.
 	Upload *int64 `json:"upload,omitempty"`
+	// Percentage of client upload traffic among total traffic.
 	UploadPercent *int32 `json:"uploadPercent,omitempty"`
+	// Wi-Fi protocol currently used by the client.
 	WifiProtocol *string `json:"wifiProtocol,omitempty"`
 }
 
@@ -282,6 +308,70 @@ func (o *ActiveClientBubbleVO) SetIncidents(v int32) {
 	o.Incidents = &v
 }
 
+// GetIp returns the Ip field value if set, zero value otherwise.
+func (o *ActiveClientBubbleVO) GetIp() string {
+	if o == nil || IsNil(o.Ip) {
+		var ret string
+		return ret
+	}
+	return *o.Ip
+}
+
+// GetIpOk returns a tuple with the Ip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActiveClientBubbleVO) GetIpOk() (*string, bool) {
+	if o == nil || IsNil(o.Ip) {
+		return nil, false
+	}
+	return o.Ip, true
+}
+
+// HasIp returns a boolean if a field has been set.
+func (o *ActiveClientBubbleVO) HasIp() bool {
+	if o != nil && !IsNil(o.Ip) {
+		return true
+	}
+
+	return false
+}
+
+// SetIp gets a reference to the given string and assigns it to the Ip field.
+func (o *ActiveClientBubbleVO) SetIp(v string) {
+	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *ActiveClientBubbleVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActiveClientBubbleVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *ActiveClientBubbleVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *ActiveClientBubbleVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
+}
+
 // GetMac returns the Mac field value if set, zero value otherwise.
 func (o *ActiveClientBubbleVO) GetMac() string {
 	if o == nil || IsNil(o.Mac) {
@@ -312,6 +402,38 @@ func (o *ActiveClientBubbleVO) HasMac() bool {
 // SetMac gets a reference to the given string and assigns it to the Mac field.
 func (o *ActiveClientBubbleVO) SetMac(v string) {
 	o.Mac = &v
+}
+
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *ActiveClientBubbleVO) GetModel() string {
+	if o == nil || IsNil(o.Model) {
+		var ret string
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActiveClientBubbleVO) GetModelOk() (*string, bool) {
+	if o == nil || IsNil(o.Model) {
+		return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *ActiveClientBubbleVO) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *ActiveClientBubbleVO) SetModel(v string) {
+	o.Model = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -729,8 +851,17 @@ func (o ActiveClientBubbleVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Incidents) {
 		toSerialize["incidents"] = o.Incidents
 	}
+	if !IsNil(o.Ip) {
+		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
+	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
+	}
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

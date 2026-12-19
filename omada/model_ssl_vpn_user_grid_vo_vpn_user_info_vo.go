@@ -19,17 +19,23 @@ var _ MappedNullable = &SslVpnUserGridVOVpnUserInfoVO{}
 
 // SslVpnUserGridVOVpnUserInfoVO struct for SslVpnUserGridVOVpnUserInfoVO
 type SslVpnUserGridVOVpnUserInfoVO struct {
+	// Number of unexpired items.
 	Available *int32 `json:"available,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VpnUserInfoVO `json:"data,omitempty"`
+	// Number of expired items.
 	Expired *int32 `json:"expired,omitempty"`
+	// Maximum number of concurrent users supported.
 	SslVpnMaxConUserNum *int32 `json:"sslVpnMaxConUserNum,omitempty"`
+	// Limit on the number of subnets in user.
 	SubnetsLimitSize *int32 `json:"subnetsLimitSize,omitempty"`
+	// Number of total items.
 	Total *int32 `json:"total,omitempty"`
-	// Total rows of all items.
+	// The data depends on filters.valid, 0: equal to total, 1: equal to available, 2: equal to expired.
 	TotalRows *int64 `json:"totalRows,omitempty"`
 }
 

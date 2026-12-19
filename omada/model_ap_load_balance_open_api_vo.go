@@ -17,7 +17,7 @@ import (
 // checks if the ApLoadBalanceOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApLoadBalanceOpenApiVO{}
 
-// ApLoadBalanceOpenApiVO Load Balance setting of 6 GHz.
+// ApLoadBalanceOpenApiVO struct for ApLoadBalanceOpenApiVO
 type ApLoadBalanceOpenApiVO struct {
 	// Load Balance enabled or not.
 	LbEnable *bool `json:"lbEnable,omitempty"`

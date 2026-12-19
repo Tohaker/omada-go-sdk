@@ -21,12 +21,13 @@ var _ MappedNullable = &ExportGlobalDeviceListOpenApiVO{}
 
 // ExportGlobalDeviceListOpenApiVO struct for ExportGlobalDeviceListOpenApiVO
 type ExportGlobalDeviceListOpenApiVO struct {
-	// In mode 1, the displayColumns cannot be empty. Allowed column name for input : ['deviceName', 'serialNumber', 'macAddress', 'ipAddress', 'publicIpAddress',  'ipv6Address', 'status', 'model', 'version', 'uplink', 'downlink', 'uptime', 'memoryUsage', 'cpuUsage',  'clients', 'downloadTraffic', 'uploadTraffic', 'loopback', 'hop', 'wlanGroup', 'override',  'radio2G', 'radio5G', 'radio6G', '2gClients', '5gClients', '6gClients', 'bSsid', 'txRate', 'rxRate', 'channel', 'channelUtilization2G', 'channelUtilization5G', 'channelUtilization6G', 'tags', 'lastSeen',  'configurationResult', 'licenseStatus'(pro controller exclusive), 'dueTime'(pro controller exclusive), 'series'(pro controller exclusive), 'health'(pro controller exclusive), 'stackGroup'(site view exclusive),  'uplinkDeviceName'(site view exclusive), 'uplinkDevicePort'(site view exclusive),  'linkSpeed'(site view exclusive), 'duplex'(site view exclusive)]
+	// In mode 1, the displayColumns cannot be empty. Allowed column name for input : ['deviceName', 'serialNumber', 'macAddress', 'ipAddress', 'publicIpAddress',  'ipv6Address', 'status', 'model', 'version', 'uplink', 'downlink', 'uptime', 'memoryUsage', 'cpuUsage',  'clients', 'downloadTraffic', 'uploadTraffic', 'loopback', 'hop', 'wlanGroup', 'override',  'radio2G', 'radio5G', 'radio6G', '2gClients', '5gClients', '6gClients', 'bSsid', 'txRate', 'rxRate', 'channel', 'channelUtilization2G', 'channelUtilization5G', 'channelUtilization6G', 'tags', 'lastSeen',  'configurationResult', 'licenseStatus', 'dueTime', 'series', 'health', 'stackGroup'(site view exclusive),  'uplinkDeviceName'(site view exclusive), 'uplinkDevicePort'(site view exclusive),  'linkSpeed'(site view exclusive), 'duplex'(site view exclusive)]
 	DisplayColumns []string `json:"displayColumns,omitempty"`
-	// Format should be a value as follows. 0 means CSV , 1 means XLSX.
+	// Format should be a value as follows. 0 means CSV , 1 means XLSX. Required.
 	Format int32 `json:"format"`
-	// Value of mode should be 0 or 1 or 2. 0 : All columns, 1 : Customize the export columns, 2 : Default columns.
+	// Value of mode should be 0 or 1 or 2. 0 : All columns, 1 : Customize theexport columns, 2 : Default columns. Required.
 	Mode int32 `json:"mode"`
+	// Query criteria for voucher groups
 	QueryData *OpenApiQueryDataVO `json:"queryData,omitempty"`
 }
 

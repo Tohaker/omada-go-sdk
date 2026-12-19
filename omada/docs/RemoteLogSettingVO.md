@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Whether to enable the feature | 
+**Enable** | **bool** | Whether to enable the feature. true: remote logging is enabled; false: remote logging is disabled. Required. | 
 **Host** | Pointer to **string** | The IP address of the remote log server | [optional] 
-**MoreClientLog** | Pointer to **bool** | Whether it contains client log | [optional] 
+**MoreClientLog** | Pointer to **bool** | Whether it contains client log. true: client logs are included; false: client logs are not included. | [optional] 
 **Port** | Pointer to **int32** | Port of the remote log server, port should be within the range of 1-65535 | [optional] 
+**Protocol** | Pointer to **int32** | Syslog Protocol. 0：default; 1：RFC 5424; 2：RFC 3164 | [optional] 
 **Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
 
 ## Methods
@@ -123,6 +124,31 @@ SetPort sets Port field to given value.
 `func (o *RemoteLogSettingVO) HasPort() bool`
 
 HasPort returns a boolean if a field has been set.
+
+### GetProtocol
+
+`func (o *RemoteLogSettingVO) GetProtocol() int32`
+
+GetProtocol returns the Protocol field if non-nil, zero value otherwise.
+
+### GetProtocolOk
+
+`func (o *RemoteLogSettingVO) GetProtocolOk() (*int32, bool)`
+
+GetProtocolOk returns a tuple with the Protocol field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProtocol
+
+`func (o *RemoteLogSettingVO) SetProtocol(v int32)`
+
+SetProtocol sets Protocol field to given value.
+
+### HasProtocol
+
+`func (o *RemoteLogSettingVO) HasProtocol() bool`
+
+HasProtocol returns a boolean if a field has been set.
 
 ### GetResource
 

@@ -19,7 +19,7 @@ import (
 // checks if the ServicePortProfileDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ServicePortProfileDTO{}
 
-// ServicePortProfileDTO Content
+// ServicePortProfileDTO struct for ServicePortProfileDTO
 type ServicePortProfileDTO struct {
 	// Service port number. The entriesNumber should be within the range of 0 to 127.
 	EntriesNumber *int32 `json:"entriesNumber,omitempty"`

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RssiEnable** | Pointer to **bool** |  | [optional] 
-**Threshold** | Pointer to **int32** |  | [optional] 
+**RssiEnable** | Pointer to **bool** | Rssi Threshold enabled or not. | [optional] 
+**Threshold** | Pointer to **int32** | Value of rssi threshold. | [optional] 
 
 ## Methods
 

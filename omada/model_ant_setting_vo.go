@@ -17,7 +17,7 @@ import (
 // checks if the AntSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AntSettingVO{}
 
-// AntSettingVO Antenna Setting in radio 6g.
+// AntSettingVO struct for AntSettingVO
 type AntSettingVO struct {
 	// antenna gain
 	AntGain *int32 `json:"antGain,omitempty"`

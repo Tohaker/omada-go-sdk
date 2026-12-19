@@ -17,10 +17,11 @@ import (
 // checks if the SubSingleHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SubSingleHealthInfoDetailVO{}
 
-// SubSingleHealthInfoDetailVO Rssi score detail info
+// SubSingleHealthInfoDetailVO struct for SubSingleHealthInfoDetailVO
 type SubSingleHealthInfoDetailVO struct {
 	// Incident information for this health dimension, null if no incidents
 	Incidents []AnomalyBriefCountVO `json:"incidents,omitempty"`
+	// Health score timeline for this dimension
 	Scores []TimeScoreItemVO `json:"scores,omitempty"`
 	// Sub dimension health score
 	SummaryScore *int32 `json:"summaryScore,omitempty"`

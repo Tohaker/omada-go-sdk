@@ -28,11 +28,11 @@ type ApVlansVO struct {
 	// Network Name
 	Name *string `json:"name,omitempty"`
 	// Native Port List
-	NativePort []string `json:"nativePort,omitempty"`
+	NativePorts []string `json:"nativePorts,omitempty"`
 	// Tag Port List
-	TagPort []string `json:"tagPort,omitempty"`
+	TagPorts []string `json:"tagPorts,omitempty"`
 	// Untag Port List
-	UntagPort []string `json:"untagPort,omitempty"`
+	UntagPorts []string `json:"untagPorts,omitempty"`
 }
 
 // NewApVlansVO instantiates a new ApVlansVO object
@@ -180,100 +180,100 @@ func (o *ApVlansVO) SetName(v string) {
 	o.Name = &v
 }
 
-// GetNativePort returns the NativePort field value if set, zero value otherwise.
-func (o *ApVlansVO) GetNativePort() []string {
-	if o == nil || IsNil(o.NativePort) {
+// GetNativePorts returns the NativePorts field value if set, zero value otherwise.
+func (o *ApVlansVO) GetNativePorts() []string {
+	if o == nil || IsNil(o.NativePorts) {
 		var ret []string
 		return ret
 	}
-	return o.NativePort
+	return o.NativePorts
 }
 
-// GetNativePortOk returns a tuple with the NativePort field value if set, nil otherwise
+// GetNativePortsOk returns a tuple with the NativePorts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApVlansVO) GetNativePortOk() ([]string, bool) {
-	if o == nil || IsNil(o.NativePort) {
+func (o *ApVlansVO) GetNativePortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.NativePorts) {
 		return nil, false
 	}
-	return o.NativePort, true
+	return o.NativePorts, true
 }
 
-// HasNativePort returns a boolean if a field has been set.
-func (o *ApVlansVO) HasNativePort() bool {
-	if o != nil && !IsNil(o.NativePort) {
+// HasNativePorts returns a boolean if a field has been set.
+func (o *ApVlansVO) HasNativePorts() bool {
+	if o != nil && !IsNil(o.NativePorts) {
 		return true
 	}
 
 	return false
 }
 
-// SetNativePort gets a reference to the given []string and assigns it to the NativePort field.
-func (o *ApVlansVO) SetNativePort(v []string) {
-	o.NativePort = v
+// SetNativePorts gets a reference to the given []string and assigns it to the NativePorts field.
+func (o *ApVlansVO) SetNativePorts(v []string) {
+	o.NativePorts = v
 }
 
-// GetTagPort returns the TagPort field value if set, zero value otherwise.
-func (o *ApVlansVO) GetTagPort() []string {
-	if o == nil || IsNil(o.TagPort) {
+// GetTagPorts returns the TagPorts field value if set, zero value otherwise.
+func (o *ApVlansVO) GetTagPorts() []string {
+	if o == nil || IsNil(o.TagPorts) {
 		var ret []string
 		return ret
 	}
-	return o.TagPort
+	return o.TagPorts
 }
 
-// GetTagPortOk returns a tuple with the TagPort field value if set, nil otherwise
+// GetTagPortsOk returns a tuple with the TagPorts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApVlansVO) GetTagPortOk() ([]string, bool) {
-	if o == nil || IsNil(o.TagPort) {
+func (o *ApVlansVO) GetTagPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.TagPorts) {
 		return nil, false
 	}
-	return o.TagPort, true
+	return o.TagPorts, true
 }
 
-// HasTagPort returns a boolean if a field has been set.
-func (o *ApVlansVO) HasTagPort() bool {
-	if o != nil && !IsNil(o.TagPort) {
+// HasTagPorts returns a boolean if a field has been set.
+func (o *ApVlansVO) HasTagPorts() bool {
+	if o != nil && !IsNil(o.TagPorts) {
 		return true
 	}
 
 	return false
 }
 
-// SetTagPort gets a reference to the given []string and assigns it to the TagPort field.
-func (o *ApVlansVO) SetTagPort(v []string) {
-	o.TagPort = v
+// SetTagPorts gets a reference to the given []string and assigns it to the TagPorts field.
+func (o *ApVlansVO) SetTagPorts(v []string) {
+	o.TagPorts = v
 }
 
-// GetUntagPort returns the UntagPort field value if set, zero value otherwise.
-func (o *ApVlansVO) GetUntagPort() []string {
-	if o == nil || IsNil(o.UntagPort) {
+// GetUntagPorts returns the UntagPorts field value if set, zero value otherwise.
+func (o *ApVlansVO) GetUntagPorts() []string {
+	if o == nil || IsNil(o.UntagPorts) {
 		var ret []string
 		return ret
 	}
-	return o.UntagPort
+	return o.UntagPorts
 }
 
-// GetUntagPortOk returns a tuple with the UntagPort field value if set, nil otherwise
+// GetUntagPortsOk returns a tuple with the UntagPorts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApVlansVO) GetUntagPortOk() ([]string, bool) {
-	if o == nil || IsNil(o.UntagPort) {
+func (o *ApVlansVO) GetUntagPortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.UntagPorts) {
 		return nil, false
 	}
-	return o.UntagPort, true
+	return o.UntagPorts, true
 }
 
-// HasUntagPort returns a boolean if a field has been set.
-func (o *ApVlansVO) HasUntagPort() bool {
-	if o != nil && !IsNil(o.UntagPort) {
+// HasUntagPorts returns a boolean if a field has been set.
+func (o *ApVlansVO) HasUntagPorts() bool {
+	if o != nil && !IsNil(o.UntagPorts) {
 		return true
 	}
 
 	return false
 }
 
-// SetUntagPort gets a reference to the given []string and assigns it to the UntagPort field.
-func (o *ApVlansVO) SetUntagPort(v []string) {
-	o.UntagPort = v
+// SetUntagPorts gets a reference to the given []string and assigns it to the UntagPorts field.
+func (o *ApVlansVO) SetUntagPorts(v []string) {
+	o.UntagPorts = v
 }
 
 func (o ApVlansVO) MarshalJSON() ([]byte, error) {
@@ -298,14 +298,14 @@ func (o ApVlansVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.NativePort) {
-		toSerialize["nativePort"] = o.NativePort
+	if !IsNil(o.NativePorts) {
+		toSerialize["nativePorts"] = o.NativePorts
 	}
-	if !IsNil(o.TagPort) {
-		toSerialize["tagPort"] = o.TagPort
+	if !IsNil(o.TagPorts) {
+		toSerialize["tagPorts"] = o.TagPorts
 	}
-	if !IsNil(o.UntagPort) {
-		toSerialize["untagPort"] = o.UntagPort
+	if !IsNil(o.UntagPorts) {
+		toSerialize["untagPorts"] = o.UntagPorts
 	}
 	return toSerialize, nil
 }

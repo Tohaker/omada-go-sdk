@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LocateEnable** | Pointer to **bool** |  | [optional] 
+**LocateEnable** | Pointer to **bool** | true: The locate function is enabled; false: The locate function is disabled. | [optional] 
 **PortList** | Pointer to **[]int32** | Ports to be located | [optional] 
 
 ## Methods

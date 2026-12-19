@@ -27,8 +27,11 @@ type RebootScheduleOpenApiVO struct {
 	Id *string `json:"id,omitempty"`
 	// Reboot Schedule name should contain 1 to 128 characters.
 	Name string `json:"name"`
+	// Stack IDs of the selected OSW devices.
+	OswStackIds []string `json:"oswStackIds,omitempty"`
 	// Reboot Schedule status.
 	Status bool `json:"status"`
+	// Execution time setting.
 	Time RebootScheduleTimeOpenApiVO `json:"time"`
 }
 
@@ -135,6 +138,38 @@ func (o *RebootScheduleOpenApiVO) SetName(v string) {
 	o.Name = v
 }
 
+// GetOswStackIds returns the OswStackIds field value if set, zero value otherwise.
+func (o *RebootScheduleOpenApiVO) GetOswStackIds() []string {
+	if o == nil || IsNil(o.OswStackIds) {
+		var ret []string
+		return ret
+	}
+	return o.OswStackIds
+}
+
+// GetOswStackIdsOk returns a tuple with the OswStackIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RebootScheduleOpenApiVO) GetOswStackIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.OswStackIds) {
+		return nil, false
+	}
+	return o.OswStackIds, true
+}
+
+// HasOswStackIds returns a boolean if a field has been set.
+func (o *RebootScheduleOpenApiVO) HasOswStackIds() bool {
+	if o != nil && !IsNil(o.OswStackIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetOswStackIds gets a reference to the given []string and assigns it to the OswStackIds field.
+func (o *RebootScheduleOpenApiVO) SetOswStackIds(v []string) {
+	o.OswStackIds = v
+}
+
 // GetStatus returns the Status field value
 func (o *RebootScheduleOpenApiVO) GetStatus() bool {
 	if o == nil {
@@ -198,6 +233,9 @@ func (o RebootScheduleOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["id"] = o.Id
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.OswStackIds) {
+		toSerialize["oswStackIds"] = o.OswStackIds
+	}
 	toSerialize["status"] = o.Status
 	toSerialize["time"] = o.Time
 	return toSerialize, nil

@@ -6,24 +6,24 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllLan** | Pointer to **bool** | When Internet pre-config is closed or Internet pre-config is Universal, allLAN is \&quot;true\&quot;; after adopting gateway, allLAN is \&quot;false\&quot;. | [optional] 
 **Application** | Pointer to **int32** | Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch | [optional] 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) | Legal DHCP Server | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**DhcpSettingsVO** | Pointer to [**DhcpSettingConfig**](DhcpSettingConfig.md) |  | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**DhcpSettingsVO** | Pointer to [**DhcpSettingConfig**](DhcpSettingConfig.md) | Configure DHCP settings | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) | Legal DHCPv6 Server | [optional] 
 **Domain** | Pointer to **string** | The domain of this network | [optional] 
 **GatewaySubnet** | Pointer to **string** | When purpose is interface, gateway subnet is needed. Format: IP/Mask | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
 **InterfaceIds** | Pointer to **[]string** | Gateway LAN port IDs, which are acquired from \&quot;Check WAN/LAN status\&quot; | [optional] 
-**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) |  | [optional] 
+**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) | LAN network IPv6 config | [optional] 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 
 **Purpose** | **int32** | LAN network purpose should be a value as follows: 0: VLAN; 1: interface | 
 **QosQueueEnable** | Pointer to **bool** | The switch of QoS queue. | [optional] 
 **QueueId** | Pointer to **int32** | QoS queue Id. | [optional] 
 **SubnetOverrideEnable** | Pointer to **bool** | The switch status of DHCP Settings Overrides. | [optional] 
-**Vlan** | Pointer to **int32** | Only Valid when vlanType is 0. Vlan should be within the range of 1-4094. | [optional] 
+**Vlan** | Pointer to **int32** | When vlanType is 0. Vlan is required and should be within the range of 1-4094. | [optional] 
 **VlanType** | Pointer to **int32** | When purpose is interface, VLANType should be a value as follows: 0: Single; 1: Multiple | [optional] 
-**Vlans** | Pointer to **string** | When purpose is \&quot;interface\&quot; and VLANType is 1, batch create VLANs. VLAN format: 200, 1-100. | [optional] 
+**Vlans** | Pointer to **string** | When purpose is \&quot;interface\&quot; and vlanType is 1, vlans is required for batch create VLANs. VLAN format: 200, 1-100. | [optional] 
 
 ## Methods
 

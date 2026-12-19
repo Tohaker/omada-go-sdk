@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Block** | Pointer to **bool** | Block, filter by block field if provided. | [optional] 
 **ConnectSuccess** | Pointer to **bool** | Connect success, filter by connectSuccess field if provided. | [optional] 
-**End** | Pointer to **int64** | End timestamp, in seconds, such as 1682000000. | [optional] 
 **Guest** | Pointer to **bool** | Guest, filter by guest field if provided. | [optional] 
 **RateLimit** | Pointer to **bool** | RateLimit, filter by rateLimit field if provided. | [optional] 
 **SearchKey** | Pointer to **string** | Searching for clients to delete, Searching by client mac, client name. | [optional] 
-**Start** | Pointer to **int64** | Start timestamp, in seconds, such as 1682000000. | [optional] 
+**TimeEnd** | Pointer to **int64** | End timestamp, in seconds, such as 1682000000. | [optional] 
+**TimeStart** | Pointer to **int64** | Start timestamp, in seconds, such as 1682000000. | [optional] 
 **Wireless** | Pointer to **bool** | Wireless, filter by wireless field if provided. | [optional] 
 
 ## Methods
@@ -81,31 +81,6 @@ SetConnectSuccess sets ConnectSuccess field to given value.
 `func (o *ClientDeleteFilter) HasConnectSuccess() bool`
 
 HasConnectSuccess returns a boolean if a field has been set.
-
-### GetEnd
-
-`func (o *ClientDeleteFilter) GetEnd() int64`
-
-GetEnd returns the End field if non-nil, zero value otherwise.
-
-### GetEndOk
-
-`func (o *ClientDeleteFilter) GetEndOk() (*int64, bool)`
-
-GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnd
-
-`func (o *ClientDeleteFilter) SetEnd(v int64)`
-
-SetEnd sets End field to given value.
-
-### HasEnd
-
-`func (o *ClientDeleteFilter) HasEnd() bool`
-
-HasEnd returns a boolean if a field has been set.
 
 ### GetGuest
 
@@ -182,30 +157,55 @@ SetSearchKey sets SearchKey field to given value.
 
 HasSearchKey returns a boolean if a field has been set.
 
-### GetStart
+### GetTimeEnd
 
-`func (o *ClientDeleteFilter) GetStart() int64`
+`func (o *ClientDeleteFilter) GetTimeEnd() int64`
 
-GetStart returns the Start field if non-nil, zero value otherwise.
+GetTimeEnd returns the TimeEnd field if non-nil, zero value otherwise.
 
-### GetStartOk
+### GetTimeEndOk
 
-`func (o *ClientDeleteFilter) GetStartOk() (*int64, bool)`
+`func (o *ClientDeleteFilter) GetTimeEndOk() (*int64, bool)`
 
-GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
+GetTimeEndOk returns a tuple with the TimeEnd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStart
+### SetTimeEnd
 
-`func (o *ClientDeleteFilter) SetStart(v int64)`
+`func (o *ClientDeleteFilter) SetTimeEnd(v int64)`
 
-SetStart sets Start field to given value.
+SetTimeEnd sets TimeEnd field to given value.
 
-### HasStart
+### HasTimeEnd
 
-`func (o *ClientDeleteFilter) HasStart() bool`
+`func (o *ClientDeleteFilter) HasTimeEnd() bool`
 
-HasStart returns a boolean if a field has been set.
+HasTimeEnd returns a boolean if a field has been set.
+
+### GetTimeStart
+
+`func (o *ClientDeleteFilter) GetTimeStart() int64`
+
+GetTimeStart returns the TimeStart field if non-nil, zero value otherwise.
+
+### GetTimeStartOk
+
+`func (o *ClientDeleteFilter) GetTimeStartOk() (*int64, bool)`
+
+GetTimeStartOk returns a tuple with the TimeStart field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimeStart
+
+`func (o *ClientDeleteFilter) SetTimeStart(v int64)`
+
+SetTimeStart sets TimeStart field to given value.
+
+### HasTimeStart
+
+`func (o *ClientDeleteFilter) HasTimeStart() bool`
+
+HasTimeStart returns a boolean if a field has been set.
 
 ### GetWireless
 

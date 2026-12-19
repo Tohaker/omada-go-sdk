@@ -17,16 +17,19 @@ import (
 // checks if the ApplicationEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApplicationEntity{}
 
-// ApplicationEntity Application list
+// ApplicationEntity struct for ApplicationEntity
 type ApplicationEntity struct {
-	// Application ID
-	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// Application name
-	ApplicationName *string `json:"applicationName,omitempty"`
+	Application *string `json:"application,omitempty"`
+	// The id of the application. This field will be removed in a future release; use id instead.
+	// Deprecated
+	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// Description of application
 	Description *string `json:"description,omitempty"`
 	// Family of application
 	Family *string `json:"family,omitempty"`
+	// The id of the application, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
 }
 
 // NewApplicationEntity instantiates a new ApplicationEntity object
@@ -46,7 +49,40 @@ func NewApplicationEntityWithDefaults() *ApplicationEntity {
 	return &this
 }
 
+// GetApplication returns the Application field value if set, zero value otherwise.
+func (o *ApplicationEntity) GetApplication() string {
+	if o == nil || IsNil(o.Application) {
+		var ret string
+		return ret
+	}
+	return *o.Application
+}
+
+// GetApplicationOk returns a tuple with the Application field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationEntity) GetApplicationOk() (*string, bool) {
+	if o == nil || IsNil(o.Application) {
+		return nil, false
+	}
+	return o.Application, true
+}
+
+// HasApplication returns a boolean if a field has been set.
+func (o *ApplicationEntity) HasApplication() bool {
+	if o != nil && !IsNil(o.Application) {
+		return true
+	}
+
+	return false
+}
+
+// SetApplication gets a reference to the given string and assigns it to the Application field.
+func (o *ApplicationEntity) SetApplication(v string) {
+	o.Application = &v
+}
+
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApplicationEntity) GetApplicationId() int32 {
 	if o == nil || IsNil(o.ApplicationId) {
 		var ret int32
@@ -57,6 +93,7 @@ func (o *ApplicationEntity) GetApplicationId() int32 {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApplicationEntity) GetApplicationIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ApplicationId) {
 		return nil, false
@@ -74,40 +111,9 @@ func (o *ApplicationEntity) HasApplicationId() bool {
 }
 
 // SetApplicationId gets a reference to the given int32 and assigns it to the ApplicationId field.
+// Deprecated
 func (o *ApplicationEntity) SetApplicationId(v int32) {
 	o.ApplicationId = &v
-}
-
-// GetApplicationName returns the ApplicationName field value if set, zero value otherwise.
-func (o *ApplicationEntity) GetApplicationName() string {
-	if o == nil || IsNil(o.ApplicationName) {
-		var ret string
-		return ret
-	}
-	return *o.ApplicationName
-}
-
-// GetApplicationNameOk returns a tuple with the ApplicationName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApplicationEntity) GetApplicationNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ApplicationName) {
-		return nil, false
-	}
-	return o.ApplicationName, true
-}
-
-// HasApplicationName returns a boolean if a field has been set.
-func (o *ApplicationEntity) HasApplicationName() bool {
-	if o != nil && !IsNil(o.ApplicationName) {
-		return true
-	}
-
-	return false
-}
-
-// SetApplicationName gets a reference to the given string and assigns it to the ApplicationName field.
-func (o *ApplicationEntity) SetApplicationName(v string) {
-	o.ApplicationName = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -174,6 +180,38 @@ func (o *ApplicationEntity) SetFamily(v string) {
 	o.Family = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApplicationEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApplicationEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *ApplicationEntity) SetId(v int32) {
+	o.Id = &v
+}
+
 func (o ApplicationEntity) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -184,17 +222,20 @@ func (o ApplicationEntity) MarshalJSON() ([]byte, error) {
 
 func (o ApplicationEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Application) {
+		toSerialize["application"] = o.Application
+	}
 	if !IsNil(o.ApplicationId) {
 		toSerialize["applicationId"] = o.ApplicationId
-	}
-	if !IsNil(o.ApplicationName) {
-		toSerialize["applicationName"] = o.ApplicationName
 	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
 	if !IsNil(o.Family) {
 		toSerialize["family"] = o.Family
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

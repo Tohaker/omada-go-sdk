@@ -21,9 +21,11 @@ var _ MappedNullable = &BatchStackPortSettingOpenApiVO{}
 
 // BatchStackPortSettingOpenApiVO struct for BatchStackPortSettingOpenApiVO
 type BatchStackPortSettingOpenApiVO struct {
+	// Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit).
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
-	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
+	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false: 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true.
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Dot1p Priority
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
@@ -49,7 +51,7 @@ type BatchStackPortSettingOpenApiVO struct {
 	LoopbackDetectVlanBasedEnable *bool `json:"loopbackDetectVlanBasedEnable,omitempty"`
 	// Indicates whether mld fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
-	// Port name
+	// Port name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \", should not start with +, @, = or -, and should not contain emoji characters.
 	Name *string `json:"name,omitempty"`
 	// Operation should be a value as follows: SWITCHING; 
 	Operation *string `json:"operation,omitempty"`
@@ -63,7 +65,9 @@ type BatchStackPortSettingOpenApiVO struct {
 	ProfileOverrideEnable *bool `json:"profileOverrideEnable,omitempty"`
 	// SpanningTree enable status
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// Storm Control. Required when bandWidthCtrlType is 2 (Storming Control).
 	StormCtrl *OswStormCtrlVO `json:"stormCtrl,omitempty"`
 	// TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP
 	TrustMode *int32 `json:"trustMode,omitempty"`

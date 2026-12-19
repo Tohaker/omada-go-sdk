@@ -19,7 +19,7 @@ import (
 // checks if the CreateMacAddressOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CreateMacAddressOpenApiVO{}
 
-// CreateMacAddressOpenApiVO MAC address list. [type] value of 2 is required
+// CreateMacAddressOpenApiVO struct for CreateMacAddressOpenApiVO
 type CreateMacAddressOpenApiVO struct {
 	// MAC address, should be a valid MAC address format, e.g. AA-BB-CC-DD-11-22
 	MacAddress string `json:"macAddress"`

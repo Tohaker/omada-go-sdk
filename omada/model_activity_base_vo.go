@@ -19,17 +19,23 @@ var _ MappedNullable = &ActivityBaseVO{}
 
 // ActivityBaseVO struct for ActivityBaseVO
 type ActivityBaseVO struct {
-	// rx traffic of internet
+	// Rx traffic of internet
 	Download *int64 `json:"download,omitempty"`
-	// time
+	// Average jitter across multiple WAN ports, Unit: ms
+	JitterAvg *int32 `json:"jitterAvg,omitempty"`
+	// Average WAN latency, when mode is WAN and device is connected, Unit: ms
+	LatencyAvg *int32 `json:"latencyAvg,omitempty"`
+	// Average packet loss rate across multiple WAN ports
+	PktLossRateAvg *float64 `json:"pktLossRateAvg,omitempty"`
+	// Time
 	Time *int64 `json:"time,omitempty"`
-	// total traffic
+	// Total traffic
 	TotalData *int64 `json:"totalData,omitempty"`
-	// tx traffic of internet
+	// Tx traffic of internet
 	Upload *int64 `json:"upload,omitempty"`
-	// number of wireless device
+	// Number of wireless device
 	WiredCount *int64 `json:"wiredCount,omitempty"`
-	// number of wireless device
+	// Number of wireless device
 	WirelessCount *int64 `json:"wirelessCount,omitempty"`
 }
 
@@ -80,6 +86,102 @@ func (o *ActivityBaseVO) HasDownload() bool {
 // SetDownload gets a reference to the given int64 and assigns it to the Download field.
 func (o *ActivityBaseVO) SetDownload(v int64) {
 	o.Download = &v
+}
+
+// GetJitterAvg returns the JitterAvg field value if set, zero value otherwise.
+func (o *ActivityBaseVO) GetJitterAvg() int32 {
+	if o == nil || IsNil(o.JitterAvg) {
+		var ret int32
+		return ret
+	}
+	return *o.JitterAvg
+}
+
+// GetJitterAvgOk returns a tuple with the JitterAvg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActivityBaseVO) GetJitterAvgOk() (*int32, bool) {
+	if o == nil || IsNil(o.JitterAvg) {
+		return nil, false
+	}
+	return o.JitterAvg, true
+}
+
+// HasJitterAvg returns a boolean if a field has been set.
+func (o *ActivityBaseVO) HasJitterAvg() bool {
+	if o != nil && !IsNil(o.JitterAvg) {
+		return true
+	}
+
+	return false
+}
+
+// SetJitterAvg gets a reference to the given int32 and assigns it to the JitterAvg field.
+func (o *ActivityBaseVO) SetJitterAvg(v int32) {
+	o.JitterAvg = &v
+}
+
+// GetLatencyAvg returns the LatencyAvg field value if set, zero value otherwise.
+func (o *ActivityBaseVO) GetLatencyAvg() int32 {
+	if o == nil || IsNil(o.LatencyAvg) {
+		var ret int32
+		return ret
+	}
+	return *o.LatencyAvg
+}
+
+// GetLatencyAvgOk returns a tuple with the LatencyAvg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActivityBaseVO) GetLatencyAvgOk() (*int32, bool) {
+	if o == nil || IsNil(o.LatencyAvg) {
+		return nil, false
+	}
+	return o.LatencyAvg, true
+}
+
+// HasLatencyAvg returns a boolean if a field has been set.
+func (o *ActivityBaseVO) HasLatencyAvg() bool {
+	if o != nil && !IsNil(o.LatencyAvg) {
+		return true
+	}
+
+	return false
+}
+
+// SetLatencyAvg gets a reference to the given int32 and assigns it to the LatencyAvg field.
+func (o *ActivityBaseVO) SetLatencyAvg(v int32) {
+	o.LatencyAvg = &v
+}
+
+// GetPktLossRateAvg returns the PktLossRateAvg field value if set, zero value otherwise.
+func (o *ActivityBaseVO) GetPktLossRateAvg() float64 {
+	if o == nil || IsNil(o.PktLossRateAvg) {
+		var ret float64
+		return ret
+	}
+	return *o.PktLossRateAvg
+}
+
+// GetPktLossRateAvgOk returns a tuple with the PktLossRateAvg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActivityBaseVO) GetPktLossRateAvgOk() (*float64, bool) {
+	if o == nil || IsNil(o.PktLossRateAvg) {
+		return nil, false
+	}
+	return o.PktLossRateAvg, true
+}
+
+// HasPktLossRateAvg returns a boolean if a field has been set.
+func (o *ActivityBaseVO) HasPktLossRateAvg() bool {
+	if o != nil && !IsNil(o.PktLossRateAvg) {
+		return true
+	}
+
+	return false
+}
+
+// SetPktLossRateAvg gets a reference to the given float64 and assigns it to the PktLossRateAvg field.
+func (o *ActivityBaseVO) SetPktLossRateAvg(v float64) {
+	o.PktLossRateAvg = &v
 }
 
 // GetTime returns the Time field value if set, zero value otherwise.
@@ -254,6 +356,15 @@ func (o ActivityBaseVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Download) {
 		toSerialize["download"] = o.Download
+	}
+	if !IsNil(o.JitterAvg) {
+		toSerialize["jitterAvg"] = o.JitterAvg
+	}
+	if !IsNil(o.LatencyAvg) {
+		toSerialize["latencyAvg"] = o.LatencyAvg
+	}
+	if !IsNil(o.PktLossRateAvg) {
+		toSerialize["pktLossRateAvg"] = o.PktLossRateAvg
 	}
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time

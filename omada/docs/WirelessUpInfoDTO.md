@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Channel** | Pointer to **int32** | channel in link | [optional] 
-**DownRate** | Pointer to **int64** | downRate of this radio Id | [optional] 
-**MeshRadioId** | Pointer to **int32** | radio Id used in mesh link | [optional] 
-**PartnerLinks** | Pointer to [**[]PartnerLinkDTO**](PartnerLinkDTO.md) | partner link info in mlo mesh link | [optional] 
-**Rssi** | Pointer to **int32** | Rssi | [optional] 
-**RssiPercent** | Pointer to **float32** | Rssi Percent | [optional] 
-**Rx** | Pointer to **int32** | Rx | [optional] 
-**RxDropPkts** | Pointer to **int64** | Rx Dropped Packets | [optional] 
-**RxErrPkts** | Pointer to **int64** | Rx Error Packets | [optional] 
-**RxRate** | Pointer to **string** | Rx Rate | [optional] 
-**Snr** | Pointer to **int32** | Wireless P2P Ap Snr | [optional] 
-**Tx** | Pointer to **int32** | Tx | [optional] 
-**TxDropPkts** | Pointer to **int64** | Tx Dropped Packets | [optional] 
-**TxErrPkts** | Pointer to **int64** | Tx Error Packets | [optional] 
-**TxRate** | Pointer to **string** | Tx Rate | [optional] 
-**UpRate** | Pointer to **int64** | upRate of this radio Id | [optional] 
+**Channel** | Pointer to **int32** | Channel in link | [optional] 
+**DownRate** | Pointer to **int64** | Downlink rate of this radio in bps. | [optional] 
+**MeshRadioId** | Pointer to **int32** | Radio ID used for the mesh link. | [optional] 
+**PartnerLinks** | Pointer to [**[]PartnerLinkDTO**](PartnerLinkDTO.md) | Partner link information for an MLO mesh link. | [optional] 
+**Rssi** | Pointer to **int32** | Wireless signal strength in dBm. | [optional] 
+**RssiPercent** | Pointer to **float32** | Wireless signal strength percentage from 0 to 100. | [optional] 
+**Rx** | Pointer to **int32** | Wireless receive rate from the parent AP, in Mbps. | [optional] 
+**RxDropPkts** | Pointer to **int64** | Number of packets dropped on receive. | [optional] 
+**RxErrPkts** | Pointer to **int64** | Number of packets with receive errors. | [optional] 
+**RxRate** | Pointer to **string** | Wireless receive rate from the parent AP. | [optional] 
+**Snr** | Pointer to **int32** | Wireless P2P AP signal-to-noise ratio (SNR). | [optional] 
+**Tx** | Pointer to **int32** | Wireless transmit rate toward the parent AP, in Mbps. | [optional] 
+**TxDropPkts** | Pointer to **int64** | Number of packets dropped on transmit. | [optional] 
+**TxErrPkts** | Pointer to **int64** | Number of packets with transmit errors. | [optional] 
+**TxRate** | Pointer to **string** | Wireless transmit rate toward the parent AP. | [optional] 
+**UpRate** | Pointer to **int64** | Uplink rate of this radio in bps. | [optional] 
 
 ## Methods
 

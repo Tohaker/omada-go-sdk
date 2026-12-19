@@ -19,10 +19,12 @@ var _ MappedNullable = &ClientDhcpLeaseTimeOpenApiVO{}
 
 // ClientDhcpLeaseTimeOpenApiVO struct for ClientDhcpLeaseTimeOpenApiVO
 type ClientDhcpLeaseTimeOpenApiVO struct {
-	// lease time of the client
+	// lease time of the client. Unit: second.
 	LeaseTime *int32 `json:"leaseTime,omitempty"`
 	// device mac
 	Mac *string `json:"mac,omitempty"`
+	// Status should be a value as follows: 0: Dynamic Binding; 1: Static Binding
+	Status *int32 `json:"status,omitempty"`
 }
 
 // NewClientDhcpLeaseTimeOpenApiVO instantiates a new ClientDhcpLeaseTimeOpenApiVO object
@@ -106,6 +108,38 @@ func (o *ClientDhcpLeaseTimeOpenApiVO) SetMac(v string) {
 	o.Mac = &v
 }
 
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *ClientDhcpLeaseTimeOpenApiVO) GetStatus() int32 {
+	if o == nil || IsNil(o.Status) {
+		var ret int32
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientDhcpLeaseTimeOpenApiVO) GetStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.Status) {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *ClientDhcpLeaseTimeOpenApiVO) HasStatus() bool {
+	if o != nil && !IsNil(o.Status) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given int32 and assigns it to the Status field.
+func (o *ClientDhcpLeaseTimeOpenApiVO) SetStatus(v int32) {
+	o.Status = &v
+}
+
 func (o ClientDhcpLeaseTimeOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o ClientDhcpLeaseTimeOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
+	}
+	if !IsNil(o.Status) {
+		toSerialize["status"] = o.Status
 	}
 	return toSerialize, nil
 }

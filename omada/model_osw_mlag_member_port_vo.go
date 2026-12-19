@@ -19,9 +19,16 @@ var _ MappedNullable = &OswMlagMemberPortVO{}
 
 // OswMlagMemberPortVO struct for OswMlagMemberPortVO
 type OswMlagMemberPortVO struct {
+	// LAG ID of the member port
+	Id *int32 `json:"id,omitempty"`
+	// LAG ID of the member port. This field will be removed in a future release; use id instead.
+	// Deprecated
 	LagId *int32 `json:"lagId,omitempty"`
+	// LAG name per device. The map key is the device MAC address; the map value is the LAG name.
 	MacLagNames *map[string]string `json:"macLagNames,omitempty"`
+	// Member ports per device. The map key is the device MAC address; the map value is the list of member port numbers.
 	MacPorts *map[string][]int32 `json:"macPorts,omitempty"`
+	// Whether M-LAG is enabled on the LAG.
 	MlagEnable *bool `json:"mlagEnable,omitempty"`
 }
 
@@ -42,7 +49,40 @@ func NewOswMlagMemberPortVOWithDefaults() *OswMlagMemberPortVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswMlagMemberPortVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswMlagMemberPortVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswMlagMemberPortVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *OswMlagMemberPortVO) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetLagId returns the LagId field value if set, zero value otherwise.
+// Deprecated
 func (o *OswMlagMemberPortVO) GetLagId() int32 {
 	if o == nil || IsNil(o.LagId) {
 		var ret int32
@@ -53,6 +93,7 @@ func (o *OswMlagMemberPortVO) GetLagId() int32 {
 
 // GetLagIdOk returns a tuple with the LagId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswMlagMemberPortVO) GetLagIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.LagId) {
 		return nil, false
@@ -70,6 +111,7 @@ func (o *OswMlagMemberPortVO) HasLagId() bool {
 }
 
 // SetLagId gets a reference to the given int32 and assigns it to the LagId field.
+// Deprecated
 func (o *OswMlagMemberPortVO) SetLagId(v int32) {
 	o.LagId = &v
 }
@@ -180,6 +222,9 @@ func (o OswMlagMemberPortVO) MarshalJSON() ([]byte, error) {
 
 func (o OswMlagMemberPortVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
 	}

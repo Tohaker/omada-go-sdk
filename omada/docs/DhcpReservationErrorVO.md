@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ErrorMap** | Pointer to **map[string]int32** | Error details when importing some entries fails: 0: The imported MAC entries conflict; 1: The server device&#39;s user list has reached its limit. | [optional] 
+**ErrorMap** | Pointer to **map[string]int32** | Error details when importing some entries fails. The map key is the MAC address of the failed entry, and the map value is the error code: 0: The imported MAC entries conflict; 1: The server device&#39;s user list has reached its limit. | [optional] 
 
 ## Methods
 

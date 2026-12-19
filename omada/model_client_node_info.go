@@ -17,7 +17,7 @@ import (
 // checks if the ClientNodeInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientNodeInfo{}
 
-// ClientNodeInfo Client node info.
+// ClientNodeInfo struct for ClientNodeInfo
 type ClientNodeInfo struct {
 	// Authentication status should be a value as follows: <br/>0: CONNECTED // Access without any authentication method; <br/>1: PENDING // Access to Portal, but authentication failed; <br/>2: AUTHORIZED // Pass through portal, pass other authentication without portal; <br/>3: AUTH-FREE // No portal authentication required.
 	AuthStatus *int32 `json:"authStatus,omitempty"`
@@ -43,9 +43,13 @@ type ClientNodeInfo struct {
 	Model *string `json:"model,omitempty"`
 	// Client name.
 	Name *string `json:"name,omitempty"`
+	// Uplink AP info, exists when parameter [upDeviceType] is 0.
 	UpApInfo *UplinkAPInfo `json:"upApInfo,omitempty"`
 	// Uplink device type, 0: AP; 1: Switch; 2: Gateway.
 	UpDeviceType *int32 `json:"upDeviceType,omitempty"`
+	// Uplink gateway wired info, exists when parameter [upDeviceType] is 2.
+	UpOsgInfo *UplinkGatewayWiredInfo `json:"upOsgInfo,omitempty"`
+	// Uplink switch info, exists when parameter [upDeviceType] is 1.
 	UpOswInfo *UplinkSwitchInfo `json:"upOswInfo,omitempty"`
 	// true: Wireless client;  false: Not wireless client
 	Wireless *bool `json:"wireless,omitempty"`
@@ -516,6 +520,38 @@ func (o *ClientNodeInfo) SetUpDeviceType(v int32) {
 	o.UpDeviceType = &v
 }
 
+// GetUpOsgInfo returns the UpOsgInfo field value if set, zero value otherwise.
+func (o *ClientNodeInfo) GetUpOsgInfo() UplinkGatewayWiredInfo {
+	if o == nil || IsNil(o.UpOsgInfo) {
+		var ret UplinkGatewayWiredInfo
+		return ret
+	}
+	return *o.UpOsgInfo
+}
+
+// GetUpOsgInfoOk returns a tuple with the UpOsgInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientNodeInfo) GetUpOsgInfoOk() (*UplinkGatewayWiredInfo, bool) {
+	if o == nil || IsNil(o.UpOsgInfo) {
+		return nil, false
+	}
+	return o.UpOsgInfo, true
+}
+
+// HasUpOsgInfo returns a boolean if a field has been set.
+func (o *ClientNodeInfo) HasUpOsgInfo() bool {
+	if o != nil && !IsNil(o.UpOsgInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpOsgInfo gets a reference to the given UplinkGatewayWiredInfo and assigns it to the UpOsgInfo field.
+func (o *ClientNodeInfo) SetUpOsgInfo(v UplinkGatewayWiredInfo) {
+	o.UpOsgInfo = &v
+}
+
 // GetUpOswInfo returns the UpOswInfo field value if set, zero value otherwise.
 func (o *ClientNodeInfo) GetUpOswInfo() UplinkSwitchInfo {
 	if o == nil || IsNil(o.UpOswInfo) {
@@ -631,6 +667,9 @@ func (o ClientNodeInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.UpDeviceType) {
 		toSerialize["upDeviceType"] = o.UpDeviceType
+	}
+	if !IsNil(o.UpOsgInfo) {
+		toSerialize["upOsgInfo"] = o.UpOsgInfo
 	}
 	if !IsNil(o.UpOswInfo) {
 		toSerialize["upOswInfo"] = o.UpOswInfo

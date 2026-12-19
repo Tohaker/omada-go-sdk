@@ -21,17 +21,29 @@ var _ MappedNullable = &OuiBasedVlanRuleVO{}
 
 // OuiBasedVlanRuleVO struct for OuiBasedVlanRuleVO
 type OuiBasedVlanRuleVO struct {
+	// The devices configured for the rule.
 	DeviceList []DeviceOuiModeVO `json:"deviceList,omitempty"`
+	// Whether the rule is enabled. When true, the related fields are validated and the configuration is delivered to the devices.
 	Enable bool `json:"enable"`
+	// The devices on which the rule does not take effect.
 	ExcludeDeviceList []OuiBasedVlanDeviceInfoVO `json:"excludeDeviceList,omitempty"`
+	// The ID of the OUI-based VLAN rule.
 	Id *string `json:"id,omitempty"`
+	// The mode of the rule. It should be a value as follows: 0: All device port; 1: Custom device port
 	Mode *int32 `json:"mode,omitempty"`
+	// The name of the rule. It should contain 1 to 128 characters.
 	Name string `json:"name"`
+	// The source of the rule. It should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
+	// The VLAN-OUI-priority combinations of the rule. It should contain 1 to 256 entries.
 	RuleCombine []VlanOuiModeVO `json:"ruleCombine"`
+	// The interface types selected for the rule. Each item should be a value as follows: 0: LAN; 1: WLAN
 	RuleInterface []int32 `json:"ruleInterface,omitempty"`
+	// The list of SSID IDs used when creating or modifying the rule.
 	SsidIdList []string `json:"ssidIdList,omitempty"`
+	// The SSIDs selected for the rule.
 	SsidList []SsidOuiModeVO `json:"ssidList,omitempty"`
+	// The device type of the rule. It should be a value as follows: 2: switch; 3: ap
 	Type int32 `json:"type"`
 }
 

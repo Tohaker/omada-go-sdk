@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Day** | **int32** | Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday. | 
-**Hour** | **int32** | Hour of the DST config should be within the range of 0–23. | 
-**Minute** | **int32** | Minute of the DST config should be within the range of 0–59. | 
-**Month** | **int32** | Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December. | 
-**Serial** | **int32** | Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last. | 
+**Day** | **int32** | Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday. Required. | 
+**Hour** | **int32** | Hour of the DST config should be within the range of 0–23. Required. | 
+**Minute** | **int32** | Minute of the DST config should be within the range of 0–59. Required. | 
+**Month** | **int32** | Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December. Required. | 
+**Serial** | **int32** | Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last. Required. | 
 
 ## Methods
 

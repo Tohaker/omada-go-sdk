@@ -21,10 +21,11 @@ var _ MappedNullable = &NatTraversalSingleTunnelStatusVO{}
 type NatTraversalSingleTunnelStatusVO struct {
 	// Name of the remote access tunnel.
 	Name *string `json:"name,omitempty"`
-	// The open and closed status of the remote access tunnel.
+	// The open and closed status of the remote access tunnel. true: The remote access tunnel is connected; false: The remote access tunnel is disconnected.
 	OpenStatus *bool `json:"openStatus,omitempty"`
-	// Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Opening, -1: Heartbeat Missed, -2: Expired.
+	// Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired.
 	Status *int32 `json:"status,omitempty"`
+	// ID of the remote access tunnel.
 	TunnelId *int32 `json:"tunnelId,omitempty"`
 }
 

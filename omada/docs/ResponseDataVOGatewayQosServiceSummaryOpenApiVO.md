@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**[]GatewayQosServiceSummaryOpenApiVO**](GatewayQosServiceSummaryOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]GatewayQosServiceSummaryOpenApiVO**](GatewayQosServiceSummaryOpenApiVO.md) | List of data objects returned by this operation. | [optional] 
 
 ## Methods
 

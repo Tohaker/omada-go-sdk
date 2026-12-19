@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**InterfaceInfo** | Pointer to [**OswInterfaceInfoVO**](OswInterfaceInfoVO.md) | Interface information. | [optional] 
 **Ip** | **string** | IP address. | 
 **LoopbackId** | **int32** | Loopback ID. | 
-**Name** | **string** | Loopback Interface name. | 
+**Name** | **string** | Loopback Interface name. It may contain 1 to 128 characters, cannot start with space, +, -, @ or &#x3D;, cannot end with space, and cannot contain ? or \&quot;. | 
 **Status** | **int32** | Interface status.0: disable, 1: enable. | 
 **VrfId** | Pointer to **string** | VRF ID. This field is non-empty when the device supports VRF. | [optional] 
 
@@ -28,6 +29,31 @@ will change when the set of required properties is changed
 NewOswLoopbackInterfaceVOWithDefaults instantiates a new OswLoopbackInterfaceVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetInterfaceInfo
+
+`func (o *OswLoopbackInterfaceVO) GetInterfaceInfo() OswInterfaceInfoVO`
+
+GetInterfaceInfo returns the InterfaceInfo field if non-nil, zero value otherwise.
+
+### GetInterfaceInfoOk
+
+`func (o *OswLoopbackInterfaceVO) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool)`
+
+GetInterfaceInfoOk returns a tuple with the InterfaceInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInterfaceInfo
+
+`func (o *OswLoopbackInterfaceVO) SetInterfaceInfo(v OswInterfaceInfoVO)`
+
+SetInterfaceInfo sets InterfaceInfo field to given value.
+
+### HasInterfaceInfo
+
+`func (o *OswLoopbackInterfaceVO) HasInterfaceInfo() bool`
+
+HasInterfaceInfo returns a boolean if a field has been set.
 
 ### GetIp
 

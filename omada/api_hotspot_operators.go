@@ -25,7 +25,7 @@ type HotspotOperatorsAPI interface {
 	/*
 	CreateHotspotOperator Create a new hotspot operator
 
-	Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Create a new hotspot operator. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -35,21 +35,21 @@ type HotspotOperatorsAPI interface {
 	CreateHotspotOperator(ctx context.Context, omadacId string, siteId string) HotspotOperatorsAPICreateHotspotOperatorRequest
 
 	// CreateHotspotOperatorExecute executes the request
-	//  @return OperationResponse
-	CreateHotspotOperatorExecute(r HotspotOperatorsAPICreateHotspotOperatorRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseResponseIdVO
+	CreateHotspotOperatorExecute(r HotspotOperatorsAPICreateHotspotOperatorRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	DeleteHotspotOperator Delete an existing hotspot operator
 
-	Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Hotspot Operator ID
+	@param operatorId Hotspot Operator ID
 	@return HotspotOperatorsAPIDeleteHotspotOperatorRequest
 	*/
-	DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIDeleteHotspotOperatorRequest
+	DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIDeleteHotspotOperatorRequest
 
 	// DeleteHotspotOperatorExecute executes the request
 	//  @return OperationResponse
@@ -58,15 +58,15 @@ type HotspotOperatorsAPI interface {
 	/*
 	GetHotspotOperatorDetail Get hotspot operator detail
 
-	Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Hotspot Operator ID
+	@param operatorId Hotspot Operator ID
 	@return HotspotOperatorsAPIGetHotspotOperatorDetailRequest
 	*/
-	GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIGetHotspotOperatorDetailRequest
+	GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIGetHotspotOperatorDetailRequest
 
 	// GetHotspotOperatorDetailExecute executes the request
 	//  @return OperationResponseOperatorResponse
@@ -75,7 +75,7 @@ type HotspotOperatorsAPI interface {
 	/*
 	GetHotspotOperatorList Get hotspot operators list
 
-	Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -91,15 +91,15 @@ type HotspotOperatorsAPI interface {
 	/*
 	ModifyHotspotOperator Modify an existing hotspot operator
 
-	Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Hotspot Operator ID
+	@param operatorId Hotspot Operator ID
 	@return HotspotOperatorsAPIModifyHotspotOperatorRequest
 	*/
-	ModifyHotspotOperator(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIModifyHotspotOperatorRequest
+	ModifyHotspotOperator(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIModifyHotspotOperatorRequest
 
 	// ModifyHotspotOperatorExecute executes the request
 	//  @return OperationResponseString
@@ -122,14 +122,14 @@ func (r HotspotOperatorsAPICreateHotspotOperatorRequest) HotspotOperator(hotspot
 	return r
 }
 
-func (r HotspotOperatorsAPICreateHotspotOperatorRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r HotspotOperatorsAPICreateHotspotOperatorRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
 	return r.ApiService.CreateHotspotOperatorExecute(r)
 }
 
 /*
 CreateHotspotOperator Create a new hotspot operator
 
-Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Create a new hotspot operator. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -146,13 +146,13 @@ func (a *HotspotOperatorsAPIService) CreateHotspotOperator(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *HotspotOperatorsAPIService) CreateHotspotOperatorExecute(r HotspotOperatorsAPICreateHotspotOperatorRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseResponseIdVO
+func (a *HotspotOperatorsAPIService) CreateHotspotOperatorExecute(r HotspotOperatorsAPICreateHotspotOperatorRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseResponseIdVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HotspotOperatorsAPIService.CreateHotspotOperator")
@@ -246,7 +246,7 @@ type HotspotOperatorsAPIDeleteHotspotOperatorRequest struct {
 	ApiService HotspotOperatorsAPI
 	omadacId string
 	siteId string
-	id string
+	operatorId string
 }
 
 func (r HotspotOperatorsAPIDeleteHotspotOperatorRequest) Execute() (*OperationResponse, *http.Response, error) {
@@ -256,21 +256,21 @@ func (r HotspotOperatorsAPIDeleteHotspotOperatorRequest) Execute() (*OperationRe
 /*
 DeleteHotspotOperator Delete an existing hotspot operator
 
-Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Delete an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Hotspot Operator ID
+ @param operatorId Hotspot Operator ID
  @return HotspotOperatorsAPIDeleteHotspotOperatorRequest
 */
-func (a *HotspotOperatorsAPIService) DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIDeleteHotspotOperatorRequest {
+func (a *HotspotOperatorsAPIService) DeleteHotspotOperator(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIDeleteHotspotOperatorRequest {
 	return HotspotOperatorsAPIDeleteHotspotOperatorRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		operatorId: operatorId,
 	}
 }
 
@@ -289,10 +289,10 @@ func (a *HotspotOperatorsAPIService) DeleteHotspotOperatorExecute(r HotspotOpera
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operatorId"+"}", url.PathEscape(parameterValueToString(r.operatorId, "operatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -371,7 +371,7 @@ type HotspotOperatorsAPIGetHotspotOperatorDetailRequest struct {
 	ApiService HotspotOperatorsAPI
 	omadacId string
 	siteId string
-	id string
+	operatorId string
 }
 
 func (r HotspotOperatorsAPIGetHotspotOperatorDetailRequest) Execute() (*OperationResponseOperatorResponse, *http.Response, error) {
@@ -381,21 +381,21 @@ func (r HotspotOperatorsAPIGetHotspotOperatorDetailRequest) Execute() (*Operatio
 /*
 GetHotspotOperatorDetail Get hotspot operator detail
 
-Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get hotspot operator detail.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Hotspot Operator ID
+ @param operatorId Hotspot Operator ID
  @return HotspotOperatorsAPIGetHotspotOperatorDetailRequest
 */
-func (a *HotspotOperatorsAPIService) GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIGetHotspotOperatorDetailRequest {
+func (a *HotspotOperatorsAPIService) GetHotspotOperatorDetail(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIGetHotspotOperatorDetailRequest {
 	return HotspotOperatorsAPIGetHotspotOperatorDetailRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		operatorId: operatorId,
 	}
 }
 
@@ -414,10 +414,10 @@ func (a *HotspotOperatorsAPIService) GetHotspotOperatorDetailExecute(r HotspotOp
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operatorId"+"}", url.PathEscape(parameterValueToString(r.operatorId, "operatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -502,13 +502,13 @@ type HotspotOperatorsAPIGetHotspotOperatorListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r HotspotOperatorsAPIGetHotspotOperatorListRequest) Page(page int32) HotspotOperatorsAPIGetHotspotOperatorListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r HotspotOperatorsAPIGetHotspotOperatorListRequest) PageSize(pageSize int32) HotspotOperatorsAPIGetHotspotOperatorListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -533,7 +533,7 @@ func (r HotspotOperatorsAPIGetHotspotOperatorListRequest) Execute() (*OperationR
 /*
 GetHotspotOperatorList Get hotspot operators list
 
-Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get hotspot operators list.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -571,15 +571,21 @@ func (a *HotspotOperatorsAPIService) GetHotspotOperatorListExecute(r HotspotOper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -659,7 +665,7 @@ type HotspotOperatorsAPIModifyHotspotOperatorRequest struct {
 	ApiService HotspotOperatorsAPI
 	omadacId string
 	siteId string
-	id string
+	operatorId string
 	hotspotOperator *HotspotOperator
 }
 
@@ -675,21 +681,21 @@ func (r HotspotOperatorsAPIModifyHotspotOperatorRequest) Execute() (*OperationRe
 /*
 ModifyHotspotOperator Modify an existing hotspot operator
 
-Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Modify an existing hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Hotspot Operator ID
+ @param operatorId Hotspot Operator ID
  @return HotspotOperatorsAPIModifyHotspotOperatorRequest
 */
-func (a *HotspotOperatorsAPIService) ModifyHotspotOperator(ctx context.Context, omadacId string, siteId string, id string) HotspotOperatorsAPIModifyHotspotOperatorRequest {
+func (a *HotspotOperatorsAPIService) ModifyHotspotOperator(ctx context.Context, omadacId string, siteId string, operatorId string) HotspotOperatorsAPIModifyHotspotOperatorRequest {
 	return HotspotOperatorsAPIModifyHotspotOperatorRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		operatorId: operatorId,
 	}
 }
 
@@ -708,10 +714,10 @@ func (a *HotspotOperatorsAPIService) ModifyHotspotOperatorExecute(r HotspotOpera
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"operatorId"+"}", url.PathEscape(parameterValueToString(r.operatorId, "operatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **Hour** | Pointer to **int32** | The hour of the day selected by the user, It should be within the range of 0-23 | [optional] 
 **Minute** | Pointer to **int32** | The minute in the hour selected by the user, It should be within the range of 0-59 | [optional] 
 **MonthOfYear** | Pointer to **int32** | The month of the year selected by the user, It should be within the range of 1-12 | [optional] 
-**ScheduleType** | **int32** | The type of upgrade execution time, where 0 represents now and 1 represents the specified time | 
-**Sites** | **[]string** | List of site ID selected by the user | 
+**ScheduleType** | **int32** | The type of upgrade execution time, where 0 represents now and 1 represents the specified time. Required. | 
+**Sites** | **[]string** | List of site ID selected by the user. Required. | 
 **Year** | Pointer to **int32** | The year selected by the user | [optional] 
 
 ## Methods

@@ -19,13 +19,21 @@ var _ MappedNullable = &ClientHealthDetailVO{}
 
 // ClientHealthDetailVO struct for ClientHealthDetailVO
 type ClientHealthDetailVO struct {
+	// Association time health info and score
 	AssociationTime *CommonSubHealthInfoDetailVOInteger `json:"associationTime,omitempty"`
+	// Connect score info (wired clients only)
 	ConnectScore *CommonSubHealthInfoDetailVOInteger `json:"connectScore,omitempty"`
+	// incident health info and score
 	Incident *IncidentSubHealthInfoDetailVO `json:"incident,omitempty"`
+	// Link error score info (wired clients only)
 	LinkErrorScore *CommonSubHealthInfoDetailVOInteger `json:"linkErrorScore,omitempty"`
+	// Negotiation rate health info and score
 	Rate *CommonSubHealthInfoDetailVOLong `json:"rate,omitempty"`
+	// Rssi health info and score
 	Rssi *CommonSubHealthInfoDetailVOInteger `json:"rssi,omitempty"`
+	// Overall client health score
 	Score *int32 `json:"score,omitempty"`
+	// SNR health info and score
 	Snr *CommonSubHealthInfoDetailVOInteger `json:"snr,omitempty"`
 }
 

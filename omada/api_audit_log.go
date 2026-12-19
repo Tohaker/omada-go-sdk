@@ -25,7 +25,7 @@ type AuditLogAPI interface {
 	/*
 	ExportAuditLogListForGlobal Export audit log list in global view
 
-	Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+	Export audit log list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -34,13 +34,46 @@ type AuditLogAPI interface {
 	ExportAuditLogListForGlobal(ctx context.Context, omadacId string) AuditLogAPIExportAuditLogListForGlobalRequest
 
 	// ExportAuditLogListForGlobalExecute executes the request
-	//  @return OperationResponse
-	ExportAuditLogListForGlobalExecute(r AuditLogAPIExportAuditLogListForGlobalRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	ExportAuditLogListForGlobalExecute(r AuditLogAPIExportAuditLogListForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetApSsidOverridesAuditLogs Get ap ssidoverride audit log list
+	ExportGlobalAuditLogZipFileByVersionHeader Export all audit log list for global V2
 
-	Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param format File format. 0: CSV, 1: XLSX
+	@return AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest
+	*/
+	ExportGlobalAuditLogZipFileByVersionHeader(ctx context.Context, omadacId string, format string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest
+
+	// ExportGlobalAuditLogZipFileByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportGlobalAuditLogZipFileByVersionHeaderExecute(r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportSiteAuditLogZipFileByVersionHeader Export all audit log list for site V2
+
+	Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param format File format. 0: CSV, 1: XLSX
+	@return AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest
+	*/
+	ExportSiteAuditLogZipFileByVersionHeader(ctx context.Context, omadacId string, siteId string, format string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest
+
+	// ExportSiteAuditLogZipFileByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportSiteAuditLogZipFileByVersionHeaderExecute(r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetApSsidOverridesAuditLogs Get AP ssidoverride audit log list
+
+	Get AP ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +90,7 @@ type AuditLogAPI interface {
 	/*
 	GetAuditLogSettingForGlobal Get global audit log notification
 
-	Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,7 +105,7 @@ type AuditLogAPI interface {
 	/*
 	GetAuditLogSettingForMsp1 Get site audit log notification
 
-	Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -88,7 +121,7 @@ type AuditLogAPI interface {
 	/*
 	GetAuditLogsForGlobal Get global audit log list
 
-	Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+	Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -103,7 +136,7 @@ type AuditLogAPI interface {
 	/*
 	GetAuditLogsForSite Get site audit log list
 
-	Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+	Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -119,7 +152,7 @@ type AuditLogAPI interface {
 	/*
 	ModifyAuditLogSettingGlobal Modify global audit log notification
 
-	Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+	Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -134,7 +167,7 @@ type AuditLogAPI interface {
 	/*
 	ModifyAuditLogSettingSite1 Modify site audit log notification
 
-	Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+	Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -163,14 +196,14 @@ func (r AuditLogAPIExportAuditLogListForGlobalRequest) ExportLogOpenApiVO(export
 	return r
 }
 
-func (r AuditLogAPIExportAuditLogListForGlobalRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r AuditLogAPIExportAuditLogListForGlobalRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ExportAuditLogListForGlobalExecute(r)
 }
 
 /*
 ExportAuditLogListForGlobal Export audit log list in global view
 
-Export audit log list in global view.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+Export audit log list in global view. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -185,13 +218,13 @@ func (a *AuditLogAPIService) ExportAuditLogListForGlobal(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *AuditLogAPIService) ExportAuditLogListForGlobalExecute(r AuditLogAPIExportAuditLogListForGlobalRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *AuditLogAPIService) ExportAuditLogListForGlobalExecute(r AuditLogAPIExportAuditLogListForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuditLogAPIService.ExportAuditLogListForGlobal")
@@ -279,6 +312,436 @@ func (a *AuditLogAPIService) ExportAuditLogListForGlobalExecute(r AuditLogAPIExp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService AuditLogAPI
+	omadacId string
+	format string
+	mode *int32
+	apiVersion *string
+	sortsTime *string
+	filtersResult *int32
+	filtersLevel *string
+	filtersAuditTypes *string
+	filtersTimes *string
+	searchKey *string
+	displayColumns *string
+}
+
+// Select the audit log export columns: 0 for all columns, 1 for the currently displayed columns, or 2 for the default columns.
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) Mode(mode int32) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.mode = &mode
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) ApiVersion(apiVersion string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) SortsTime(sortsTime string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.sortsTime = &sortsTime
+	return r
+}
+
+// Filter query parameters, support field result,it should be a value as follows: 0: successful; 1: failed,example:0
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) FiltersResult(filtersResult int32) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.filtersResult = &filtersResult
+	return r
+}
+
+// Filter query parameters, support field level,it should be a value as follows: Error; Warning; Information, example:Error
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) FiltersLevel(filtersLevel string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.filtersLevel = &filtersLevel
+	return r
+}
+
+// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 7.2.2 of the OpenAPI Access Guide, example:Log,Cloud Access,User Interface.
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) FiltersAuditTypes(filtersAuditTypes string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.filtersAuditTypes = &filtersAuditTypes
+	return r
+}
+
+// Filter query parameters, support field times, example:[{\&quot;timeStart\&quot;:1678060800000,\&quot;timeEnd\&quot;:1678665599999}](UrlEncode:%5B%7B%22timeStart%22%3A1678060800000%2C%22timeEnd%22%3A1678665599999%7D%5D).If this parameter is not specified (not included or empty array), the interface will query data within the default time period: [{\&quot;timeStart\&quot;:  Current timestamp minus milliseconds of 7 days,\&quot;timeEnd\&quot;: Current timestamp}].
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) FiltersTimes(filtersTimes string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.filtersTimes = &filtersTimes
+	return r
+}
+
+// Fuzzy query parameters, support field content
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) SearchKey(searchKey string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// A JSON array encoded as a string that lists the columns to export when mode is 1, for example [\&quot;time\&quot;,\&quot;operator\&quot;,\&quot;auditType\&quot;,\&quot;result\&quot;,\&quot;detailInfo\&quot;].
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) DisplayColumns(displayColumns string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	r.displayColumns = &displayColumns
+	return r
+}
+
+func (r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportGlobalAuditLogZipFileByVersionHeaderExecute(r)
+}
+
+/*
+ExportGlobalAuditLogZipFileByVersionHeader Export all audit log list for global V2
+
+Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param format File format. 0: CSV, 1: XLSX
+ @return AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest
+*/
+func (a *AuditLogAPIService) ExportGlobalAuditLogZipFileByVersionHeader(ctx context.Context, omadacId string, format string) AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest {
+	return AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		format: format,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *AuditLogAPIService) ExportGlobalAuditLogZipFileByVersionHeaderExecute(r AuditLogAPIExportGlobalAuditLogZipFileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuditLogAPIService.ExportGlobalAuditLogZipFileByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/audit-log/export/{format}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"format"+"}", url.PathEscape(parameterValueToString(r.format, "format")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mode == nil {
+		return localVarReturnValue, nil, reportError("mode is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.sortsTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.time", r.sortsTime, "form", "")
+	}
+	if r.filtersResult != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.result", r.filtersResult, "form", "")
+	}
+	if r.filtersLevel != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.level", r.filtersLevel, "form", "")
+	}
+	if r.filtersAuditTypes != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.auditTypes", r.filtersAuditTypes, "form", "")
+	}
+	if r.filtersTimes != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.times", r.filtersTimes, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "mode", r.mode, "form", "")
+	if r.displayColumns != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "displayColumns", r.displayColumns, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService AuditLogAPI
+	omadacId string
+	siteId string
+	format string
+	mode *int32
+	apiVersion *string
+	sortsTime *string
+	filtersResult *int32
+	filtersLevel *string
+	filtersAuditTypes *string
+	filtersTimes *string
+	searchKey *string
+	displayColumns *string
+}
+
+// Select the audit log export columns: 0 for all columns, 1 for the currently displayed columns, or 2 for the default columns.
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) Mode(mode int32) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.mode = &mode
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) ApiVersion(apiVersion string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) SortsTime(sortsTime string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.sortsTime = &sortsTime
+	return r
+}
+
+// Filter query parameters, support field result,it should be a value as follows: 0: successful; 1: failed,example:0
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) FiltersResult(filtersResult int32) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.filtersResult = &filtersResult
+	return r
+}
+
+// Filter query parameters, support field level,it should be a value as follows: Error; Warning; Information, example:Error
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) FiltersLevel(filtersLevel string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.filtersLevel = &filtersLevel
+	return r
+}
+
+// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 7.2.2 of the OpenAPI Access Guide, example:Log,Cloud Access,User Interface.
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) FiltersAuditTypes(filtersAuditTypes string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.filtersAuditTypes = &filtersAuditTypes
+	return r
+}
+
+// Filter query parameters, support field times, example:[{\&quot;timeStart\&quot;:1678060800000,\&quot;timeEnd\&quot;:1678665599999}](UrlEncode:%5B%7B%22timeStart%22%3A1678060800000%2C%22timeEnd%22%3A1678665599999%7D%5D).If this parameter is not specified (not included or empty array), the interface will query data within the default time period: [{\&quot;timeStart\&quot;:  Current timestamp minus milliseconds of 7 days,\&quot;timeEnd\&quot;: Current timestamp}].
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) FiltersTimes(filtersTimes string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.filtersTimes = &filtersTimes
+	return r
+}
+
+// Fuzzy query parameters, support field content
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) SearchKey(searchKey string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// A JSON array encoded as a string that lists the columns to export when mode is 1, for example [\&quot;time\&quot;,\&quot;operator\&quot;,\&quot;auditType\&quot;,\&quot;result\&quot;,\&quot;detailInfo\&quot;].
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) DisplayColumns(displayColumns string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	r.displayColumns = &displayColumns
+	return r
+}
+
+func (r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportSiteAuditLogZipFileByVersionHeaderExecute(r)
+}
+
+/*
+ExportSiteAuditLogZipFileByVersionHeader Export all audit log list for site V2
+
+Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param format File format. 0: CSV, 1: XLSX
+ @return AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest
+*/
+func (a *AuditLogAPIService) ExportSiteAuditLogZipFileByVersionHeader(ctx context.Context, omadacId string, siteId string, format string) AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest {
+	return AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		format: format,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *AuditLogAPIService) ExportSiteAuditLogZipFileByVersionHeaderExecute(r AuditLogAPIExportSiteAuditLogZipFileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuditLogAPIService.ExportSiteAuditLogZipFileByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/audit-log/export/{format}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"format"+"}", url.PathEscape(parameterValueToString(r.format, "format")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mode == nil {
+		return localVarReturnValue, nil, reportError("mode is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.sortsTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.time", r.sortsTime, "form", "")
+	}
+	if r.filtersResult != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.result", r.filtersResult, "form", "")
+	}
+	if r.filtersLevel != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.level", r.filtersLevel, "form", "")
+	}
+	if r.filtersAuditTypes != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.auditTypes", r.filtersAuditTypes, "form", "")
+	}
+	if r.filtersTimes != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.times", r.filtersTimes, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "mode", r.mode, "form", "")
+	if r.displayColumns != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "displayColumns", r.displayColumns, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AuditLogAPIGetApSsidOverridesAuditLogsRequest struct {
 	ctx context.Context
 	ApiService AuditLogAPI
@@ -291,13 +754,13 @@ type AuditLogAPIGetApSsidOverridesAuditLogsRequest struct {
 	filtersTimes *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r AuditLogAPIGetApSsidOverridesAuditLogsRequest) Page(page int32) AuditLogAPIGetApSsidOverridesAuditLogsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r AuditLogAPIGetApSsidOverridesAuditLogsRequest) PageSize(pageSize int32) AuditLogAPIGetApSsidOverridesAuditLogsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -320,9 +783,9 @@ func (r AuditLogAPIGetApSsidOverridesAuditLogsRequest) Execute() (*OperationResp
 }
 
 /*
-GetApSsidOverridesAuditLogs Get ap ssidoverride audit log list
+GetApSsidOverridesAuditLogs Get AP ssidoverride audit log list
 
-Get ap ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get AP ssidoverride audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -363,15 +826,21 @@ func (a *AuditLogAPIService) GetApSsidOverridesAuditLogsExecute(r AuditLogAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.time", r.sortsTime, "form", "")
 	}
@@ -459,7 +928,7 @@ func (r AuditLogAPIGetAuditLogSettingForGlobalRequest) Execute() (*OperationResp
 /*
 GetAuditLogSettingForGlobal Get global audit log notification
 
-Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -577,7 +1046,7 @@ func (r AuditLogAPIGetAuditLogSettingForMsp1Request) Execute() (*OperationRespon
 /*
 GetAuditLogSettingForMsp1 Get site audit log notification
 
-Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -698,13 +1167,13 @@ type AuditLogAPIGetAuditLogsForGlobalRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r AuditLogAPIGetAuditLogsForGlobalRequest) Page(page int32) AuditLogAPIGetAuditLogsForGlobalRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r AuditLogAPIGetAuditLogsForGlobalRequest) PageSize(pageSize int32) AuditLogAPIGetAuditLogsForGlobalRequest {
 	r.pageSize = &pageSize
 	return r
@@ -728,7 +1197,7 @@ func (r AuditLogAPIGetAuditLogsForGlobalRequest) FiltersLevel(filtersLevel strin
 	return r
 }
 
-// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 5.2.2 of the Open API Access Guide, example:Log,Cloud Access,User Interface.
+// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 7.2.2 of the OpenAPI Access Guide, example:Log,Cloud Access,User Interface.
 func (r AuditLogAPIGetAuditLogsForGlobalRequest) FiltersAuditTypes(filtersAuditTypes string) AuditLogAPIGetAuditLogsForGlobalRequest {
 	r.filtersAuditTypes = &filtersAuditTypes
 	return r
@@ -753,7 +1222,7 @@ func (r AuditLogAPIGetAuditLogsForGlobalRequest) Execute() (*OperationResponseGr
 /*
 GetAuditLogsForGlobal Get global audit log list
 
-Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager View Only
+Get audit logs in global audit page.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -788,15 +1257,21 @@ func (a *AuditLogAPIService) GetAuditLogsForGlobalExecute(r AuditLogAPIGetAuditL
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.time", r.sortsTime, "form", "")
 	}
@@ -898,13 +1373,13 @@ type AuditLogAPIGetAuditLogsForSiteRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r AuditLogAPIGetAuditLogsForSiteRequest) Page(page int32) AuditLogAPIGetAuditLogsForSiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r AuditLogAPIGetAuditLogsForSiteRequest) PageSize(pageSize int32) AuditLogAPIGetAuditLogsForSiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -928,7 +1403,7 @@ func (r AuditLogAPIGetAuditLogsForSiteRequest) FiltersLevel(filtersLevel string)
 	return r
 }
 
-// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 5.2.2 of the Open API Access Guide, example:Log,Cloud Access,User Interface.
+// Filter query parameters, support field auditTypes, for the values of auditLog type, refer to section 7.2.2 of the OpenAPI Access Guide, example:Log,Cloud Access,User Interface.
 func (r AuditLogAPIGetAuditLogsForSiteRequest) FiltersAuditTypes(filtersAuditTypes string) AuditLogAPIGetAuditLogsForSiteRequest {
 	r.filtersAuditTypes = &filtersAuditTypes
 	return r
@@ -953,7 +1428,7 @@ func (r AuditLogAPIGetAuditLogsForSiteRequest) Execute() (*OperationResponseGrid
 /*
 GetAuditLogsForSite Get site audit log list
 
-Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager View Only
+Get audit logs in site audit page.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -991,15 +1466,21 @@ func (a *AuditLogAPIService) GetAuditLogsForSiteExecute(r AuditLogAPIGetAuditLog
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.time", r.sortsTime, "form", "")
 	}
@@ -1105,7 +1586,7 @@ func (r AuditLogAPIModifyAuditLogSettingGlobalRequest) Execute() (*OperationResp
 /*
 ModifyAuditLogSettingGlobal Modify global audit log notification
 
-Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Log & Audit Log Manager Modify
+Modify global audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Global Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1234,7 +1715,7 @@ func (r AuditLogAPIModifyAuditLogSettingSite1Request) Execute() (*OperationRespo
 /*
 ModifyAuditLogSettingSite1 Modify site audit log notification
 
-Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Log & Audit Log Manager Modify
+Modify site audit log notification.<br/><br/>The interface requires one of the permissions: <br/>Site Logs Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

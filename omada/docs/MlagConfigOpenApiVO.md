@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MembersConfig** | Pointer to [**[]MlagMemberConfigVO**](MlagMemberConfigVO.md) | M-LAG group members configuration | [optional] 
+**MembersConfig** | [**[]MlagMemberConfigVO**](MlagMemberConfigVO.md) | M-LAG group members configuration, it should contain 1 to 2 members. | 
 **Name** | **string** | MLAG group name should be between 1 and 31 characters. Only letters, numbers, and the following symbols are allowed: - . / : @ _ + # | 
 
 ## Methods
 
 ### NewMlagConfigOpenApiVO
 
-`func NewMlagConfigOpenApiVO(name string, ) *MlagConfigOpenApiVO`
+`func NewMlagConfigOpenApiVO(membersConfig []MlagMemberConfigVO, name string, ) *MlagConfigOpenApiVO`
 
 NewMlagConfigOpenApiVO instantiates a new MlagConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -45,11 +45,6 @@ and a boolean to check if the value has been set.
 
 SetMembersConfig sets MembersConfig field to given value.
 
-### HasMembersConfig
-
-`func (o *MlagConfigOpenApiVO) HasMembersConfig() bool`
-
-HasMembersConfig returns a boolean if a field has been set.
 
 ### GetName
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Name should contain 1 to 128 characters. | 
+**Name** | **string** | Name should contain 1 to 128 characters, without leading or trailing spaces. It cannot contain ? or \&quot;, cannot start with +, @, &#x3D; or -, and cannot contain emoji characters. | 
 
 ## Methods
 

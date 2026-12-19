@@ -17,7 +17,7 @@ import (
 // checks if the IncidentRankingClientItemVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncidentRankingClientItemVO{}
 
-// IncidentRankingClientItemVO Top clients ranked by incident count
+// IncidentRankingClientItemVO struct for IncidentRankingClientItemVO
 type IncidentRankingClientItemVO struct {
 	// Number of incidents involving this client
 	Incidents *int32 `json:"incidents,omitempty"`

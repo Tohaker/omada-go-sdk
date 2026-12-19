@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Password** | Pointer to **string** |  | [optional] 
-**PortSettings** | Pointer to [**PortSettingVO**](PortSettingVO.md) |  | [optional] 
+**Password** | Pointer to **string** | Telephony provider password. | [optional] 
+**PortSettings** | Pointer to [**PortSettingVO**](PortSettingVO.md) | Parameter [portSettings] should not be null when parameter [provider] is 6. | [optional] 
 **Provider** | **int32** | The telephony providers supported. The range is between 0 and 13. 0: Other Provider; 1: 1 &amp; 1 Internet; 2: Congstar; 3: Vodafone/Arcor; 4: DUS.net; 5: Easybell; 6: Kabel Deutschland; 7: QSC/Q-DSL home; 8: Sipgate.de; 9: Sipgate Team; 10: Sipload; 11: Ventengo; 12: Telekom; 13: Bellsip. The default value is 0. | 
 **RegistrarAddress** | Pointer to **string** | When parameter [provider] is a value in[0, 6], parameter [registrarAddress] should not be null. | [optional] 
 **Username** | Pointer to **string** | When parameter [provider] is a value in [0, 2, 4, 5, 8, 9, 10, 11, 12, 13], parameter [username] should not be null. | [optional] 

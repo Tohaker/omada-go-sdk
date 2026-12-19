@@ -17,7 +17,7 @@ import (
 // checks if the GatewayWanStatus type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewayWanStatus{}
 
-// GatewayWanStatus wan status infos.
+// GatewayWanStatus struct for GatewayWanStatus
 type GatewayWanStatus struct {
 	// Port duplex, 1-Half，2-Full
 	Duplex *int32 `json:"duplex,omitempty"`
@@ -39,7 +39,7 @@ type GatewayWanStatus struct {
 	Name *string `json:"name,omitempty"`
 	// online status, 0-offline, 1-online
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
-	// SFP port type, 0:normal,1:SFP,2:SFP+;
+	// SFP port type, 0:normal,1:SFP,2:SFP+,-1:UNTYPED;
 	PhysicalType *int32 `json:"physicalType,omitempty"`
 	// Port serial number
 	Port *int32 `json:"port,omitempty"`
@@ -69,7 +69,7 @@ type GatewayWanStatus struct {
 	TxPktRate *int64 `json:"txPktRate,omitempty"`
 	// Port tx rate, Unit: KB/s;
 	TxRate *int64 `json:"txRate,omitempty"`
-	// Port type, 0:WAN,1:WAN/LAN,2:LAN,3:SFP WAN;
+	// Port type, 0:WAN,1:WAN/LAN,2:LAN,3:SFP WAN,6:DSL WAN;
 	Type *int32 `json:"type,omitempty"`
 }
 

@@ -19,8 +19,11 @@ var _ MappedNullable = &VirtualWanIpv4SettingInfoOpenApiVO{}
 
 // VirtualWanIpv4SettingInfoOpenApiVO VirtualWanIpv4SettingInfo
 type VirtualWanIpv4SettingInfoOpenApiVO struct {
+	// IPv4 DHCP settings. Available when [proto] is DHCP.
 	Ipv4Dhcp *VirtualWanIpv4DhcpOpenApiVO `json:"ipv4Dhcp,omitempty"`
+	// IPv4 PPPoE settings. Available when [proto] is PPPoE.
 	Ipv4Pppoe *VirtualWanIpv4PppoeOpenApiVO `json:"ipv4Pppoe,omitempty"`
+	// IPv4 static settings. Available when [proto] is static.
 	Ipv4Static *VirtualWanIpv4StaticOpenApiVO `json:"ipv4Static,omitempty"`
 	// Virtual WAN IPv4 connection type.
 	Proto *string `json:"proto,omitempty"`

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Description of Gateway Features | [optional] 
 **Id** | Pointer to **string** | ID of the SSL VPN user group | [optional] 
-**LdapAttribute** | Pointer to **string** | Attribute value used for LDAP authentication | [optional] 
-**Name** | **string** | Name of the SSL VPN user group | 
+**Name** | **string** | Name of the SSL VPN user group. Required. | 
 **RadiusAttribute** | Pointer to **string** | Attribute value used for radius authentication | [optional] 
 **ResourceGroupList** | Pointer to [**[]SslVpnResourceGroupBriefInfo**](SslVpnResourceGroupBriefInfo.md) | Resource group list of the SSL VPN user group | [optional] 
 **UserList** | Pointer to **[]string** | User list of the SSL VPN user group | [optional] 
@@ -30,6 +30,31 @@ will change when the set of required properties is changed
 NewSslVpnUserGroupEntityWithDefaults instantiates a new SslVpnUserGroupEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetFeatureDescription
+
+`func (o *SslVpnUserGroupEntity) GetFeatureDescription() []FeatureInfoVO`
+
+GetFeatureDescription returns the FeatureDescription field if non-nil, zero value otherwise.
+
+### GetFeatureDescriptionOk
+
+`func (o *SslVpnUserGroupEntity) GetFeatureDescriptionOk() (*[]FeatureInfoVO, bool)`
+
+GetFeatureDescriptionOk returns a tuple with the FeatureDescription field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFeatureDescription
+
+`func (o *SslVpnUserGroupEntity) SetFeatureDescription(v []FeatureInfoVO)`
+
+SetFeatureDescription sets FeatureDescription field to given value.
+
+### HasFeatureDescription
+
+`func (o *SslVpnUserGroupEntity) HasFeatureDescription() bool`
+
+HasFeatureDescription returns a boolean if a field has been set.
 
 ### GetId
 
@@ -55,31 +80,6 @@ SetId sets Id field to given value.
 `func (o *SslVpnUserGroupEntity) HasId() bool`
 
 HasId returns a boolean if a field has been set.
-
-### GetLdapAttribute
-
-`func (o *SslVpnUserGroupEntity) GetLdapAttribute() string`
-
-GetLdapAttribute returns the LdapAttribute field if non-nil, zero value otherwise.
-
-### GetLdapAttributeOk
-
-`func (o *SslVpnUserGroupEntity) GetLdapAttributeOk() (*string, bool)`
-
-GetLdapAttributeOk returns a tuple with the LdapAttribute field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLdapAttribute
-
-`func (o *SslVpnUserGroupEntity) SetLdapAttribute(v string)`
-
-SetLdapAttribute sets LdapAttribute field to given value.
-
-### HasLdapAttribute
-
-`func (o *SslVpnUserGroupEntity) HasLdapAttribute() bool`
-
-HasLdapAttribute returns a boolean if a field has been set.
 
 ### GetName
 

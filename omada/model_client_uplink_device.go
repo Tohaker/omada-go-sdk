@@ -17,7 +17,7 @@ import (
 // checks if the ClientUplinkDevice type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientUplinkDevice{}
 
-// ClientUplinkDevice The client uplinkDevice
+// ClientUplinkDevice struct for ClientUplinkDevice
 type ClientUplinkDevice struct {
 	// The client UplinkDevice deviceType
 	DeviceType *int32 `json:"deviceType,omitempty"`

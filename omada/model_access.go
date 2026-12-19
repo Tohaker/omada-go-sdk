@@ -19,6 +19,7 @@ var _ MappedNullable = &Access{}
 
 // Access struct for Access
 type Access struct {
+	// Access control entries allowed to send SMS commands.
 	Accesses []AccessItem `json:"accesses,omitempty"`
 }
 

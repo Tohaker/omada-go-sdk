@@ -14,36 +14,36 @@ import (
 	"encoding/json"
 )
 
-// checks if the TopologyAvailableNetworkAndSSID type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &TopologyAvailableNetworkAndSSID{}
+// checks if the TopologyAvailableNetworkAndSsid type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &TopologyAvailableNetworkAndSsid{}
 
-// TopologyAvailableNetworkAndSSID Available Network split by vlan and ssids.
-type TopologyAvailableNetworkAndSSID struct {
+// TopologyAvailableNetworkAndSsid Available Network split by vlan and ssids.
+type TopologyAvailableNetworkAndSsid struct {
 	// Networks split by vlan.
 	SplitNetworks []TopologySplitWiredNetwork `json:"splitNetworks,omitempty"`
 	// SSID List.
 	Ssids []TopologySSID `json:"ssids,omitempty"`
 }
 
-// NewTopologyAvailableNetworkAndSSID instantiates a new TopologyAvailableNetworkAndSSID object
+// NewTopologyAvailableNetworkAndSsid instantiates a new TopologyAvailableNetworkAndSsid object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTopologyAvailableNetworkAndSSID() *TopologyAvailableNetworkAndSSID {
-	this := TopologyAvailableNetworkAndSSID{}
+func NewTopologyAvailableNetworkAndSsid() *TopologyAvailableNetworkAndSsid {
+	this := TopologyAvailableNetworkAndSsid{}
 	return &this
 }
 
-// NewTopologyAvailableNetworkAndSSIDWithDefaults instantiates a new TopologyAvailableNetworkAndSSID object
+// NewTopologyAvailableNetworkAndSsidWithDefaults instantiates a new TopologyAvailableNetworkAndSsid object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewTopologyAvailableNetworkAndSSIDWithDefaults() *TopologyAvailableNetworkAndSSID {
-	this := TopologyAvailableNetworkAndSSID{}
+func NewTopologyAvailableNetworkAndSsidWithDefaults() *TopologyAvailableNetworkAndSsid {
+	this := TopologyAvailableNetworkAndSsid{}
 	return &this
 }
 
 // GetSplitNetworks returns the SplitNetworks field value if set, zero value otherwise.
-func (o *TopologyAvailableNetworkAndSSID) GetSplitNetworks() []TopologySplitWiredNetwork {
+func (o *TopologyAvailableNetworkAndSsid) GetSplitNetworks() []TopologySplitWiredNetwork {
 	if o == nil || IsNil(o.SplitNetworks) {
 		var ret []TopologySplitWiredNetwork
 		return ret
@@ -53,7 +53,7 @@ func (o *TopologyAvailableNetworkAndSSID) GetSplitNetworks() []TopologySplitWire
 
 // GetSplitNetworksOk returns a tuple with the SplitNetworks field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyAvailableNetworkAndSSID) GetSplitNetworksOk() ([]TopologySplitWiredNetwork, bool) {
+func (o *TopologyAvailableNetworkAndSsid) GetSplitNetworksOk() ([]TopologySplitWiredNetwork, bool) {
 	if o == nil || IsNil(o.SplitNetworks) {
 		return nil, false
 	}
@@ -61,7 +61,7 @@ func (o *TopologyAvailableNetworkAndSSID) GetSplitNetworksOk() ([]TopologySplitW
 }
 
 // HasSplitNetworks returns a boolean if a field has been set.
-func (o *TopologyAvailableNetworkAndSSID) HasSplitNetworks() bool {
+func (o *TopologyAvailableNetworkAndSsid) HasSplitNetworks() bool {
 	if o != nil && !IsNil(o.SplitNetworks) {
 		return true
 	}
@@ -70,12 +70,12 @@ func (o *TopologyAvailableNetworkAndSSID) HasSplitNetworks() bool {
 }
 
 // SetSplitNetworks gets a reference to the given []TopologySplitWiredNetwork and assigns it to the SplitNetworks field.
-func (o *TopologyAvailableNetworkAndSSID) SetSplitNetworks(v []TopologySplitWiredNetwork) {
+func (o *TopologyAvailableNetworkAndSsid) SetSplitNetworks(v []TopologySplitWiredNetwork) {
 	o.SplitNetworks = v
 }
 
 // GetSsids returns the Ssids field value if set, zero value otherwise.
-func (o *TopologyAvailableNetworkAndSSID) GetSsids() []TopologySSID {
+func (o *TopologyAvailableNetworkAndSsid) GetSsids() []TopologySSID {
 	if o == nil || IsNil(o.Ssids) {
 		var ret []TopologySSID
 		return ret
@@ -85,7 +85,7 @@ func (o *TopologyAvailableNetworkAndSSID) GetSsids() []TopologySSID {
 
 // GetSsidsOk returns a tuple with the Ssids field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyAvailableNetworkAndSSID) GetSsidsOk() ([]TopologySSID, bool) {
+func (o *TopologyAvailableNetworkAndSsid) GetSsidsOk() ([]TopologySSID, bool) {
 	if o == nil || IsNil(o.Ssids) {
 		return nil, false
 	}
@@ -93,7 +93,7 @@ func (o *TopologyAvailableNetworkAndSSID) GetSsidsOk() ([]TopologySSID, bool) {
 }
 
 // HasSsids returns a boolean if a field has been set.
-func (o *TopologyAvailableNetworkAndSSID) HasSsids() bool {
+func (o *TopologyAvailableNetworkAndSsid) HasSsids() bool {
 	if o != nil && !IsNil(o.Ssids) {
 		return true
 	}
@@ -102,11 +102,11 @@ func (o *TopologyAvailableNetworkAndSSID) HasSsids() bool {
 }
 
 // SetSsids gets a reference to the given []TopologySSID and assigns it to the Ssids field.
-func (o *TopologyAvailableNetworkAndSSID) SetSsids(v []TopologySSID) {
+func (o *TopologyAvailableNetworkAndSsid) SetSsids(v []TopologySSID) {
 	o.Ssids = v
 }
 
-func (o TopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte, error) {
+func (o TopologyAvailableNetworkAndSsid) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -114,7 +114,7 @@ func (o TopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o TopologyAvailableNetworkAndSSID) ToMap() (map[string]interface{}, error) {
+func (o TopologyAvailableNetworkAndSsid) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.SplitNetworks) {
 		toSerialize["splitNetworks"] = o.SplitNetworks
@@ -125,38 +125,38 @@ func (o TopologyAvailableNetworkAndSSID) ToMap() (map[string]interface{}, error)
 	return toSerialize, nil
 }
 
-type NullableTopologyAvailableNetworkAndSSID struct {
-	value *TopologyAvailableNetworkAndSSID
+type NullableTopologyAvailableNetworkAndSsid struct {
+	value *TopologyAvailableNetworkAndSsid
 	isSet bool
 }
 
-func (v NullableTopologyAvailableNetworkAndSSID) Get() *TopologyAvailableNetworkAndSSID {
+func (v NullableTopologyAvailableNetworkAndSsid) Get() *TopologyAvailableNetworkAndSsid {
 	return v.value
 }
 
-func (v *NullableTopologyAvailableNetworkAndSSID) Set(val *TopologyAvailableNetworkAndSSID) {
+func (v *NullableTopologyAvailableNetworkAndSsid) Set(val *TopologyAvailableNetworkAndSsid) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableTopologyAvailableNetworkAndSSID) IsSet() bool {
+func (v NullableTopologyAvailableNetworkAndSsid) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableTopologyAvailableNetworkAndSSID) Unset() {
+func (v *NullableTopologyAvailableNetworkAndSsid) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableTopologyAvailableNetworkAndSSID(val *TopologyAvailableNetworkAndSSID) *NullableTopologyAvailableNetworkAndSSID {
-	return &NullableTopologyAvailableNetworkAndSSID{value: val, isSet: true}
+func NewNullableTopologyAvailableNetworkAndSsid(val *TopologyAvailableNetworkAndSsid) *NullableTopologyAvailableNetworkAndSsid {
+	return &NullableTopologyAvailableNetworkAndSsid{value: val, isSet: true}
 }
 
-func (v NullableTopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte, error) {
+func (v NullableTopologyAvailableNetworkAndSsid) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableTopologyAvailableNetworkAndSSID) UnmarshalJSON(src []byte) error {
+func (v *NullableTopologyAvailableNetworkAndSsid) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

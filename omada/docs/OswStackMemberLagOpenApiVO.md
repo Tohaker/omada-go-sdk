@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) |  | [optional] 
-**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) | Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit). | [optional] 
+**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false: 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true. | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) | Dhcp L2 Relay Setting | [optional] 
 **Dot1pPriority** | Pointer to **int32** | Dot1p Priority | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
 **EeeEnable** | Pointer to **bool** | Indicates whether EEE is enabled | [optional] 
@@ -17,14 +17,14 @@ Name | Type | Description | Notes
 **LoopbackDetectEnable** | Pointer to **bool** | Indicates whether loopbackDetect port based is enabled | [optional] 
 **LoopbackDetectVlanBasedEnable** | Pointer to **bool** | Indicates whether loopbackDetect vlan based is enabled | [optional] 
 **MldFastLeaveEnable** | Pointer to **bool** | Indicates whether mld fast leave is enabled | [optional] 
-**Name** | Pointer to **string** | Lag Name | [optional] 
+**Name** | Pointer to **string** | Lag Name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \&quot;, should not start with +, @, &#x3D; or -, and should not contain emoji characters. | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Indicates whether port isolation is enabled | [optional] 
 **ProfileId** | Pointer to **string** | Profile ID | [optional] 
 **ProfileOverrideEnable** | **bool** | Indicates whether to enable Profile Override | 
 **SpanningTreeEnable** | Pointer to **bool** | Indicates whether SpanningTree is enabled | [optional] 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | LAG Standard ports | [optional] 
-**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) |  | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Setting | [optional] 
+**StandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | LAG Standard ports, each port must contain unit, slot and port. | [optional] 
+**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) | Storm Control. Required when bandWidthCtrlType is 2 (Storming Control). | [optional] 
 **TrustMode** | Pointer to **int32** | TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP | [optional] 
 
 ## Methods

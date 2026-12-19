@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Queue** | **int32** |  | 
-**Type** | **int32** |  | 
-**Weight** | Pointer to **int32** |  | [optional] 
+**Queue** | **int32** | Queue index from TC-0 to TC-7, where 0 means TC-0 and 7 means TC-7. | 
+**Type** | **int32** | Scheduler type, should be 1 or 2: 1 for Strict, 2 for Weighted. | 
+**Weight** | Pointer to **int32** | Queue weight ratio, should be between 1 and 127. Editable only when scheduler type is Weighted. Default is null. | [optional] 
 
 ## Methods
 

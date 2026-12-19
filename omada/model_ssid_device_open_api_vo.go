@@ -19,11 +19,11 @@ var _ MappedNullable = &SsidDeviceOpenApiVO{}
 
 // SsidDeviceOpenApiVO struct for SsidDeviceOpenApiVO
 type SsidDeviceOpenApiVO struct {
-	// apGroupId
+	// AP group ID
 	ApGroupId *string `json:"apGroupId,omitempty"`
 	// AP Group Name
 	ApGroupName *string `json:"apGroupName,omitempty"`
-	// number of clients connected to Device
+	// Number of clients connected to device
 	ClientNum *int64 `json:"clientNum,omitempty"`
 	// Device type, such as EAP, Gateway
 	DeviceType *string `json:"deviceType,omitempty"`
@@ -47,7 +47,7 @@ type SsidDeviceOpenApiVO struct {
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
-	// total traffic of Device
+	// Total traffic of device
 	Traffic *int64 `json:"traffic,omitempty"`
 }
 

@@ -55,6 +55,22 @@ func Test_omada_NetworkAnalyzeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test NetworkAnalyzeAPIService GetCaptureDevices", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceType string
+
+		resp, httpRes, err := apiClient.NetworkAnalyzeAPI.GetCaptureDevices(context.Background(), omadacId, siteId, deviceType).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NetworkAnalyzeAPIService GetDeviceInterfaces", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -80,6 +96,21 @@ func Test_omada_NetworkAnalyzeAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.NetworkAnalyzeAPI.GetLastCaptureDevice(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NetworkAnalyzeAPIService GetLastCaptureDeviceInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.NetworkAnalyzeAPI.GetLastCaptureDeviceInfo(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

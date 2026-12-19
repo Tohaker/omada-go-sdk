@@ -1,30 +1,37 @@
 # OLTONURegisterAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddAuthenticationConfig**](OLTONURegisterAPI.md#addauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/add | Create authentication config
 [**AddOnuAutoAuthenticationRuleConfig**](OLTONURegisterAPI.md#addonuautoauthenticationruleconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/add | Create ONU auto authentication rule
 [**AuthOnu**](OLTONURegisterAPI.md#authonu) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/auth | Authenticate ONU
+[**BatchDeleteAutoAuthenticationRules**](OLTONURegisterAPI.md#batchdeleteautoauthenticationrules) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/batch-delete | Batch delete ONU auto authentication rules
+[**BatchDeleteOnuRegisterAuthentications**](OLTONURegisterAPI.md#batchdeleteonuregisterauthentications) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/batch-delete | Batch delete existing authentication config
 [**ClearOnuAutofindConfig**](OLTONURegisterAPI.md#clearonuautofindconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/onus/clear | Batch delete existing ONU auto find config
+[**CreateAuthentications**](OLTONURegisterAPI.md#createauthentications) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications | Create authentication config
+[**CreateRules**](OLTONURegisterAPI.md#createrules) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules | Create ONU auto authentication rule
 [**DeleteAuthenticationConfig**](OLTONURegisterAPI.md#deleteauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/delete | Batch delete existing authentication config
 [**DeleteOnuAutoAuthenticationRuleConfig**](OLTONURegisterAPI.md#deleteonuautoauthenticationruleconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/delete | Delete an existing ONU auto authentication rule
 [**EditAuthenticationConfig**](OLTONURegisterAPI.md#editauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/edit | Modify an existing authentication config
 [**EditOnuAdminStatus**](OLTONURegisterAPI.md#editonuadminstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/admin-status/edit | Modify an existing ONU admin status
 [**EditOnuAutoAuthenticationConfig**](OLTONURegisterAPI.md#editonuautoauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/edit | Modify an existing ONU auto authentication config
 [**EditOnuAutoAuthenticationRuleConfig**](OLTONURegisterAPI.md#editonuautoauthenticationruleconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/edit | Modify an existing ONU auto authentication rule
-[**EditOnuPonAutoAuthenticationConfig**](OLTONURegisterAPI.md#editonuponautoauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit | Modify an existing ONU pon auto authentication config
+[**EditOnuPonAutoAuthenticationConfig**](OLTONURegisterAPI.md#editonuponautoauthenticationconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/edit | Modify an existing ONU PON auto authentication config
 [**EditOnuRegisterAutofindConfig**](OLTONURegisterAPI.md#editonuregisterautofindconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/edit | Modify an existing ONU register auto find config
 [**GetAuthenticationConfigList**](OLTONURegisterAPI.md#getauthenticationconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/list | Get authentication config list
 [**GetAuthenticationConfigPage**](OLTONURegisterAPI.md#getauthenticationconfigpage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/page | Get authentication config page
 [**GetOnuAutoAuthenticationConfig**](OLTONURegisterAPI.md#getonuautoauthenticationconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs/get | Get ONU auto authentication config
+[**GetOnuAutoAuthenticationConfigNew**](OLTONURegisterAPI.md#getonuautoauthenticationconfignew) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs | Get ONU auto authentication config
 [**GetOnuAutoAuthenticationRuleConfigList**](OLTONURegisterAPI.md#getonuautoauthenticationruleconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/list | Get ONU auto authentication rule list
 [**GetOnuAutoAuthenticationRuleConfigPage**](OLTONURegisterAPI.md#getonuautoauthenticationruleconfigpage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/page | Get ONU auto authentication rule page
 [**GetOnuAutofindConfigList**](OLTONURegisterAPI.md#getonuautofindconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/list | Get ONU auto find config list
-[**GetOnuAutofindConfigPage**](OLTONURegisterAPI.md#getonuautofindconfigpage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page | get ONU auto find config page
+[**GetOnuAutofindConfigPage**](OLTONURegisterAPI.md#getonuautofindconfigpage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofinds/page | Get ONU auto find config page
 [**GetOnuPonAutoAuthenticationConfig**](OLTONURegisterAPI.md#getonuponautoauthenticationconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs/get | Get ONU pon auto authentication config
 [**GetOnuRegisterAutofindConfig**](OLTONURegisterAPI.md#getonuregisterautofindconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get | Get ONU register auto find config
+[**GetOnuRegisterAutofindConfigNew**](OLTONURegisterAPI.md#getonuregisterautofindconfignew) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs | Get ONU register auto find config
+[**GetPortConfigs**](OLTONURegisterAPI.md#getportconfigs) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs | Get ONU PON auto authentication config
 
 
 
@@ -262,6 +269,162 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchDeleteAutoAuthenticationRules
+
+> OperationResponseDeviceResponseBodyVoid BatchDeleteAutoAuthenticationRules(ctx, omadacId, siteId, deviceMac).PonAutoAuthenticationRuleConfigDeleteDTO(ponAutoAuthenticationRuleConfigDeleteDTO).Execute()
+
+Batch delete ONU auto authentication rules
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	ponAutoAuthenticationRuleConfigDeleteDTO := *openapiclient.NewPonAutoAuthenticationRuleConfigDeleteDTO([]string{"Keys_example"}, "PonPort_example") // PonAutoAuthenticationRuleConfigDeleteDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.BatchDeleteAutoAuthenticationRules(context.Background(), omadacId, siteId, deviceMac).PonAutoAuthenticationRuleConfigDeleteDTO(ponAutoAuthenticationRuleConfigDeleteDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.BatchDeleteAutoAuthenticationRules``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteAutoAuthenticationRules`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.BatchDeleteAutoAuthenticationRules`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteAutoAuthenticationRulesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **ponAutoAuthenticationRuleConfigDeleteDTO** | [**PonAutoAuthenticationRuleConfigDeleteDTO**](PonAutoAuthenticationRuleConfigDeleteDTO.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteOnuRegisterAuthentications
+
+> OperationResponseDeviceResponseBodyVoid BatchDeleteOnuRegisterAuthentications(ctx, omadacId, siteId, deviceMac).StringKeyListRequest(stringKeyListRequest).Execute()
+
+Batch delete existing authentication config
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	stringKeyListRequest := *openapiclient.NewStringKeyListRequest([]string{"Keys_example"}) // StringKeyListRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.BatchDeleteOnuRegisterAuthentications(context.Background(), omadacId, siteId, deviceMac).StringKeyListRequest(stringKeyListRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.BatchDeleteOnuRegisterAuthentications``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteOnuRegisterAuthentications`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.BatchDeleteOnuRegisterAuthentications`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteOnuRegisterAuthenticationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **stringKeyListRequest** | [**StringKeyListRequest**](StringKeyListRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ClearOnuAutofindConfig
 
 > OperationResponseDeviceResponseBodyVoid ClearOnuAutofindConfig(ctx, omadacId, siteId, deviceMac).StringKeyListRequest(stringKeyListRequest).Execute()
@@ -321,6 +484,162 @@ Name | Type | Description  | Notes
 
 
  **stringKeyListRequest** | [**StringKeyListRequest**](StringKeyListRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateAuthentications
+
+> OperationResponseDeviceResponseBodyVoid CreateAuthentications(ctx, omadacId, siteId, deviceMac).AuthenticationConfigAddDTO(authenticationConfigAddDTO).Execute()
+
+Create authentication config
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	authenticationConfigAddDTO := *openapiclient.NewAuthenticationConfigAddDTO("PortId_example") // AuthenticationConfigAddDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.CreateAuthentications(context.Background(), omadacId, siteId, deviceMac).AuthenticationConfigAddDTO(authenticationConfigAddDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.CreateAuthentications``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAuthentications`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.CreateAuthentications`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAuthenticationsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **authenticationConfigAddDTO** | [**AuthenticationConfigAddDTO**](AuthenticationConfigAddDTO.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateRules
+
+> OperationResponseDeviceResponseBodyVoid CreateRules(ctx, omadacId, siteId, deviceMac).PonAutoAuthenticationRuleConfigDTO(ponAutoAuthenticationRuleConfigDTO).Execute()
+
+Create ONU auto authentication rule
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	ponAutoAuthenticationRuleConfigDTO := *openapiclient.NewPonAutoAuthenticationRuleConfigDTO("LineProfile_example", "PonPort_example", "ServiceProfile_example") // PonAutoAuthenticationRuleConfigDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.CreateRules(context.Background(), omadacId, siteId, deviceMac).PonAutoAuthenticationRuleConfigDTO(ponAutoAuthenticationRuleConfigDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.CreateRules``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateRules`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.CreateRules`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateRulesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **ponAutoAuthenticationRuleConfigDTO** | [**PonAutoAuthenticationRuleConfigDTO**](PonAutoAuthenticationRuleConfigDTO.md) |  | 
 
 ### Return type
 
@@ -812,7 +1131,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDeviceResponseBodyVoid EditOnuPonAutoAuthenticationConfig(ctx, omadacId, siteId, deviceMac).PonAutoAuthenticationConfigDTO(ponAutoAuthenticationConfigDTO).Execute()
 
-Modify an existing ONU pon auto authentication config
+Modify an existing ONU PON auto authentication config
 
 
 
@@ -910,7 +1229,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	autofindConfigDTO := *openapiclient.NewAutofindConfigDTO("AgingTimeStatus_example", int32(123)) // AutofindConfigDTO | 
+	autofindConfigDTO := *openapiclient.NewAutofindConfigDTO("AgingTimeStatus_example") // AutofindConfigDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -966,7 +1285,7 @@ Name | Type | Description  | Notes
 
 ## GetAuthenticationConfigList
 
-> OperationResponseListAuthenticationConfigDTO GetAuthenticationConfigList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListAuthenticationConfigDTO GetAuthenticationConfigList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get authentication config list
 
@@ -988,11 +1307,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAuthenPageQueryRequestDTO("PonPort_example") // OnuRegisterAuthenPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetAuthenticationConfigList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetAuthenticationConfigList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetAuthenticationConfigList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1022,7 +1340,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAuthenPageQueryRequestDTO**](OnuRegisterAuthenPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1044,7 +1361,7 @@ Name | Type | Description  | Notes
 
 ## GetAuthenticationConfigPage
 
-> OperationResponsePageResponseAuthenticationConfigDTO GetAuthenticationConfigPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseAuthenticationConfigDTO GetAuthenticationConfigPage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get authentication config page
 
@@ -1066,11 +1383,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAuthenPageQueryRequestDTO("PonPort_example") // OnuRegisterAuthenPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetAuthenticationConfigPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetAuthenticationConfigPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetAuthenticationConfigPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1100,7 +1416,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAuthenPageQueryRequestDTO**](OnuRegisterAuthenPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1196,9 +1511,85 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOnuAutoAuthenticationConfigNew
+
+> OperationResponseAutoAuthenticationConfigDTO GetOnuAutoAuthenticationConfigNew(ctx, omadacId, siteId, deviceMac).Execute()
+
+Get ONU auto authentication config
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationConfigNew(context.Background(), omadacId, siteId, deviceMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuAutoAuthenticationConfigNew``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOnuAutoAuthenticationConfigNew`: OperationResponseAutoAuthenticationConfigDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.GetOnuAutoAuthenticationConfigNew`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOnuAutoAuthenticationConfigNewRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseAutoAuthenticationConfigDTO**](OperationResponseAutoAuthenticationConfigDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetOnuAutoAuthenticationRuleConfigList
 
-> OperationResponseListPonAutoAuthenticationRuleConfigDTO GetOnuAutoAuthenticationRuleConfigList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListPonAutoAuthenticationRuleConfigDTO GetOnuAutoAuthenticationRuleConfigList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get ONU auto authentication rule list
 
@@ -1220,11 +1611,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAuthenticationPageQueryRequestDTO("PonPort_example") // OnuRegisterAuthenticationPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1254,7 +1644,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAuthenticationPageQueryRequestDTO**](OnuRegisterAuthenticationPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1276,7 +1665,7 @@ Name | Type | Description  | Notes
 
 ## GetOnuAutoAuthenticationRuleConfigPage
 
-> OperationResponsePageResponsePonAutoAuthenticationRuleConfigDTO GetOnuAutoAuthenticationRuleConfigPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponsePonAutoAuthenticationRuleConfigDTO GetOnuAutoAuthenticationRuleConfigPage(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get ONU auto authentication rule page
 
@@ -1298,11 +1687,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAuthenticationPageQueryRequestDTO("PonPort_example") // OnuRegisterAuthenticationPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuAutoAuthenticationRuleConfigPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1332,7 +1720,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAuthenticationPageQueryRequestDTO**](OnuRegisterAuthenticationPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1354,7 +1741,7 @@ Name | Type | Description  | Notes
 
 ## GetOnuAutofindConfigList
 
-> OperationResponseListOnuAutofindConfigDTO GetOnuAutofindConfigList(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponseListOnuAutofindConfigDTO GetOnuAutofindConfigList(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get ONU auto find config list
 
@@ -1376,11 +1763,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAutoFindPageQueryRequestDTO("PonPort_example") // OnuRegisterAutoFindPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutofindConfigList(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutofindConfigList(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuAutofindConfigList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1410,7 +1796,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAutoFindPageQueryRequestDTO**](OnuRegisterAutoFindPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1432,9 +1817,9 @@ Name | Type | Description  | Notes
 
 ## GetOnuAutofindConfigPage
 
-> OperationResponsePageResponseOnuAutofindConfigDTO GetOnuAutofindConfigPage(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseOnuAutofindConfigDTO GetOnuAutofindConfigPage(ctx, omadacId, siteId, deviceMac).Execute()
 
-get ONU auto find config page
+Get ONU auto find config page
 
 
 
@@ -1454,11 +1839,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewOnuRegisterAutoFindPageQueryRequestDTO("PonPort_example") // OnuRegisterAutoFindPageQueryRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutofindConfigPage(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuAutofindConfigPage(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuAutofindConfigPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1488,7 +1872,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OnuRegisterAutoFindPageQueryRequestDTO**](OnuRegisterAutoFindPageQueryRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1510,7 +1893,7 @@ Name | Type | Description  | Notes
 
 ## GetOnuPonAutoAuthenticationConfig
 
-> OperationResponsePonAutoAuthenticationConfigDTO GetOnuPonAutoAuthenticationConfig(ctx, omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+> OperationResponsePonAutoAuthenticationConfigDTO GetOnuPonAutoAuthenticationConfig(ctx, omadacId, siteId, deviceMac).Execute()
 
 Get ONU pon auto authentication config
 
@@ -1532,11 +1915,10 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	queryParam := *openapiclient.NewPonPortRequestDTO("PonPort_example") // PonPortRequestDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuPonAutoAuthenticationConfig(context.Background(), omadacId, siteId, deviceMac).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuPonAutoAuthenticationConfig(context.Background(), omadacId, siteId, deviceMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuPonAutoAuthenticationConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1566,7 +1948,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**PonPortRequestDTO**](PonPortRequestDTO.md) |  | 
 
 ### Return type
 
@@ -1647,6 +2028,158 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseAutofindConfigDTO**](OperationResponseAutofindConfigDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetOnuRegisterAutofindConfigNew
+
+> OperationResponseAutofindConfigDTO GetOnuRegisterAutofindConfigNew(ctx, omadacId, siteId, deviceMac).Execute()
+
+Get ONU register auto find config
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.GetOnuRegisterAutofindConfigNew(context.Background(), omadacId, siteId, deviceMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetOnuRegisterAutofindConfigNew``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOnuRegisterAutofindConfigNew`: OperationResponseAutofindConfigDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.GetOnuRegisterAutofindConfigNew`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOnuRegisterAutofindConfigNewRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseAutofindConfigDTO**](OperationResponseAutofindConfigDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetPortConfigs
+
+> OperationResponsePonAutoAuthenticationConfigDTO GetPortConfigs(ctx, omadacId, siteId, deviceMac).Execute()
+
+Get ONU PON auto authentication config
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTONURegisterAPI.GetPortConfigs(context.Background(), omadacId, siteId, deviceMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTONURegisterAPI.GetPortConfigs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetPortConfigs`: OperationResponsePonAutoAuthenticationConfigDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTONURegisterAPI.GetPortConfigs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetPortConfigsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponsePonAutoAuthenticationConfigDTO**](OperationResponsePonAutoAuthenticationConfigDTO.md)
 
 ### Authorization
 

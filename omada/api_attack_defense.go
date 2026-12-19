@@ -25,66 +25,142 @@ type AttackDefenseAPI interface {
 	/*
 	GetAttackDefenseSetting Get attack and defense setting
 
-	Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return AttackDefenseAPIGetAttackDefenseSettingRequest
+
+	Deprecated
 	*/
 	GetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetAttackDefenseSettingRequest
 
 	// GetAttackDefenseSettingExecute executes the request
 	//  @return OperationResponseAttackDefenseSettingForQuery
+	// Deprecated
 	GetAttackDefenseSettingExecute(r AttackDefenseAPIGetAttackDefenseSettingRequest) (*OperationResponseAttackDefenseSettingForQuery, *http.Response, error)
+
+	/*
+	GetAttackDefensesSetting Get attack and defense setting
+
+	Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return AttackDefenseAPIGetAttackDefensesSettingRequest
+	*/
+	GetAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetAttackDefensesSettingRequest
+
+	// GetAttackDefensesSettingExecute executes the request
+	//  @return OperationResponseAttackDefenseSettingForQuery
+	GetAttackDefensesSettingExecute(r AttackDefenseAPIGetAttackDefensesSettingRequest) (*OperationResponseAttackDefenseSettingForQuery, *http.Response, error)
 
 	/*
 	GetDefaultAttackDefense Get attack and defense default setting
 
-	Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return AttackDefenseAPIGetDefaultAttackDefenseRequest
+
+	Deprecated
 	*/
 	GetDefaultAttackDefense(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetDefaultAttackDefenseRequest
 
 	// GetDefaultAttackDefenseExecute executes the request
 	//  @return OperationResponseAttackDefenseSetting
+	// Deprecated
 	GetDefaultAttackDefenseExecute(r AttackDefenseAPIGetDefaultAttackDefenseRequest) (*OperationResponseAttackDefenseSetting, *http.Response, error)
+
+	/*
+	GetDefaultAttackDefenses Get attack and defense default setting
+
+	Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return AttackDefenseAPIGetDefaultAttackDefensesRequest
+	*/
+	GetDefaultAttackDefenses(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetDefaultAttackDefensesRequest
+
+	// GetDefaultAttackDefensesExecute executes the request
+	//  @return OperationResponseAttackDefenseSetting
+	GetDefaultAttackDefensesExecute(r AttackDefenseAPIGetDefaultAttackDefensesRequest) (*OperationResponseAttackDefenseSetting, *http.Response, error)
 
 	/*
 	ModifyAttackDefenseSetting Modify attack and defense setting
 
-	Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
+	Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return AttackDefenseAPIModifyAttackDefenseSettingRequest
+
+	Deprecated
 	*/
 	ModifyAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIModifyAttackDefenseSettingRequest
 
 	// ModifyAttackDefenseSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyAttackDefenseSettingExecute(r AttackDefenseAPIModifyAttackDefenseSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyAttackDefensesSetting Modify attack and defense setting
+
+	Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return AttackDefenseAPIModifyAttackDefensesSettingRequest
+	*/
+	ModifyAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIModifyAttackDefensesSettingRequest
+
+	// ModifyAttackDefensesSettingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyAttackDefensesSettingExecute(r AttackDefenseAPIModifyAttackDefensesSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ResetAttackDefenseSetting Reset attack and defense setting
 
-	Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return AttackDefenseAPIResetAttackDefenseSettingRequest
+
+	Deprecated
 	*/
 	ResetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIResetAttackDefenseSettingRequest
 
 	// ResetAttackDefenseSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ResetAttackDefenseSettingExecute(r AttackDefenseAPIResetAttackDefenseSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ResetAttackDefensesSetting Reset attack and defense setting
+
+	Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return AttackDefenseAPIResetAttackDefensesSettingRequest
+	*/
+	ResetAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIResetAttackDefensesSettingRequest
+
+	// ResetAttackDefensesSettingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ResetAttackDefensesSettingExecute(r AttackDefenseAPIResetAttackDefensesSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // AttackDefenseAPIService AttackDefenseAPI service
@@ -104,12 +180,14 @@ func (r AttackDefenseAPIGetAttackDefenseSettingRequest) Execute() (*OperationRes
 /*
 GetAttackDefenseSetting Get attack and defense setting
 
-Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return AttackDefenseAPIGetAttackDefenseSettingRequest
+
+Deprecated
 */
 func (a *AttackDefenseAPIService) GetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetAttackDefenseSettingRequest {
 	return AttackDefenseAPIGetAttackDefenseSettingRequest{
@@ -122,6 +200,7 @@ func (a *AttackDefenseAPIService) GetAttackDefenseSetting(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseAttackDefenseSettingForQuery
+// Deprecated
 func (a *AttackDefenseAPIService) GetAttackDefenseSettingExecute(r AttackDefenseAPIGetAttackDefenseSettingRequest) (*OperationResponseAttackDefenseSettingForQuery, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -211,6 +290,127 @@ func (a *AttackDefenseAPIService) GetAttackDefenseSettingExecute(r AttackDefense
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AttackDefenseAPIGetAttackDefensesSettingRequest struct {
+	ctx context.Context
+	ApiService AttackDefenseAPI
+	omadacId string
+	siteId string
+}
+
+func (r AttackDefenseAPIGetAttackDefensesSettingRequest) Execute() (*OperationResponseAttackDefenseSettingForQuery, *http.Response, error) {
+	return r.ApiService.GetAttackDefensesSettingExecute(r)
+}
+
+/*
+GetAttackDefensesSetting Get attack and defense setting
+
+Get attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return AttackDefenseAPIGetAttackDefensesSettingRequest
+*/
+func (a *AttackDefenseAPIService) GetAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetAttackDefensesSettingRequest {
+	return AttackDefenseAPIGetAttackDefensesSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAttackDefenseSettingForQuery
+func (a *AttackDefenseAPIService) GetAttackDefensesSettingExecute(r AttackDefenseAPIGetAttackDefensesSettingRequest) (*OperationResponseAttackDefenseSettingForQuery, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAttackDefenseSettingForQuery
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AttackDefenseAPIService.GetAttackDefensesSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defenses"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AttackDefenseAPIGetDefaultAttackDefenseRequest struct {
 	ctx context.Context
 	ApiService AttackDefenseAPI
@@ -225,12 +425,14 @@ func (r AttackDefenseAPIGetDefaultAttackDefenseRequest) Execute() (*OperationRes
 /*
 GetDefaultAttackDefense Get attack and defense default setting
 
-Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return AttackDefenseAPIGetDefaultAttackDefenseRequest
+
+Deprecated
 */
 func (a *AttackDefenseAPIService) GetDefaultAttackDefense(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetDefaultAttackDefenseRequest {
 	return AttackDefenseAPIGetDefaultAttackDefenseRequest{
@@ -243,6 +445,7 @@ func (a *AttackDefenseAPIService) GetDefaultAttackDefense(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseAttackDefenseSetting
+// Deprecated
 func (a *AttackDefenseAPIService) GetDefaultAttackDefenseExecute(r AttackDefenseAPIGetDefaultAttackDefenseRequest) (*OperationResponseAttackDefenseSetting, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -257,6 +460,127 @@ func (a *AttackDefenseAPIService) GetDefaultAttackDefenseExecute(r AttackDefense
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defense/default"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AttackDefenseAPIGetDefaultAttackDefensesRequest struct {
+	ctx context.Context
+	ApiService AttackDefenseAPI
+	omadacId string
+	siteId string
+}
+
+func (r AttackDefenseAPIGetDefaultAttackDefensesRequest) Execute() (*OperationResponseAttackDefenseSetting, *http.Response, error) {
+	return r.ApiService.GetDefaultAttackDefensesExecute(r)
+}
+
+/*
+GetDefaultAttackDefenses Get attack and defense default setting
+
+Get attack and defense default setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return AttackDefenseAPIGetDefaultAttackDefensesRequest
+*/
+func (a *AttackDefenseAPIService) GetDefaultAttackDefenses(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIGetDefaultAttackDefensesRequest {
+	return AttackDefenseAPIGetDefaultAttackDefensesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAttackDefenseSetting
+func (a *AttackDefenseAPIService) GetDefaultAttackDefensesExecute(r AttackDefenseAPIGetDefaultAttackDefensesRequest) (*OperationResponseAttackDefenseSetting, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAttackDefenseSetting
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AttackDefenseAPIService.GetDefaultAttackDefenses")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defenses/default"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -352,12 +676,14 @@ func (r AttackDefenseAPIModifyAttackDefenseSettingRequest) Execute() (*Operation
 /*
 ModifyAttackDefenseSetting Modify attack and defense setting
 
-Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
+Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return AttackDefenseAPIModifyAttackDefenseSettingRequest
+
+Deprecated
 */
 func (a *AttackDefenseAPIService) ModifyAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIModifyAttackDefenseSettingRequest {
 	return AttackDefenseAPIModifyAttackDefenseSettingRequest{
@@ -370,6 +696,7 @@ func (a *AttackDefenseAPIService) ModifyAttackDefenseSetting(ctx context.Context
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *AttackDefenseAPIService) ModifyAttackDefenseSettingExecute(r AttackDefenseAPIModifyAttackDefenseSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -464,6 +791,138 @@ func (a *AttackDefenseAPIService) ModifyAttackDefenseSettingExecute(r AttackDefe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AttackDefenseAPIModifyAttackDefensesSettingRequest struct {
+	ctx context.Context
+	ApiService AttackDefenseAPI
+	omadacId string
+	siteId string
+	attackDefenseSetting *AttackDefenseSetting
+}
+
+func (r AttackDefenseAPIModifyAttackDefensesSettingRequest) AttackDefenseSetting(attackDefenseSetting AttackDefenseSetting) AttackDefenseAPIModifyAttackDefensesSettingRequest {
+	r.attackDefenseSetting = &attackDefenseSetting
+	return r
+}
+
+func (r AttackDefenseAPIModifyAttackDefensesSettingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyAttackDefensesSettingExecute(r)
+}
+
+/*
+ModifyAttackDefensesSetting Modify attack and defense setting
+
+Modify attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33667  -  The gateway does not support custom large ping threshold.<br/>-33668  -  The gateway does not support Block TCP Scan with RST.<br/>-33669  -  The gateway does not support ICMP Timestamp Request.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return AttackDefenseAPIModifyAttackDefensesSettingRequest
+*/
+func (a *AttackDefenseAPIService) ModifyAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIModifyAttackDefensesSettingRequest {
+	return AttackDefenseAPIModifyAttackDefensesSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *AttackDefenseAPIService) ModifyAttackDefensesSettingExecute(r AttackDefenseAPIModifyAttackDefensesSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AttackDefenseAPIService.ModifyAttackDefensesSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defenses"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.attackDefenseSetting == nil {
+		return localVarReturnValue, nil, reportError("attackDefenseSetting is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.attackDefenseSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AttackDefenseAPIResetAttackDefenseSettingRequest struct {
 	ctx context.Context
 	ApiService AttackDefenseAPI
@@ -478,12 +937,14 @@ func (r AttackDefenseAPIResetAttackDefenseSettingRequest) Execute() (*OperationR
 /*
 ResetAttackDefenseSetting Reset attack and defense setting
 
-Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return AttackDefenseAPIResetAttackDefenseSettingRequest
+
+Deprecated
 */
 func (a *AttackDefenseAPIService) ResetAttackDefenseSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIResetAttackDefenseSettingRequest {
 	return AttackDefenseAPIResetAttackDefenseSettingRequest{
@@ -496,6 +957,7 @@ func (a *AttackDefenseAPIService) ResetAttackDefenseSetting(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *AttackDefenseAPIService) ResetAttackDefenseSettingExecute(r AttackDefenseAPIResetAttackDefenseSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -510,6 +972,127 @@ func (a *AttackDefenseAPIService) ResetAttackDefenseSettingExecute(r AttackDefen
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defense/reset"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AttackDefenseAPIResetAttackDefensesSettingRequest struct {
+	ctx context.Context
+	ApiService AttackDefenseAPI
+	omadacId string
+	siteId string
+}
+
+func (r AttackDefenseAPIResetAttackDefensesSettingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ResetAttackDefensesSettingExecute(r)
+}
+
+/*
+ResetAttackDefensesSetting Reset attack and defense setting
+
+Reset attack and defense setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return AttackDefenseAPIResetAttackDefensesSettingRequest
+*/
+func (a *AttackDefenseAPIService) ResetAttackDefensesSetting(ctx context.Context, omadacId string, siteId string) AttackDefenseAPIResetAttackDefensesSettingRequest {
+	return AttackDefenseAPIResetAttackDefensesSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *AttackDefenseAPIService) ResetAttackDefensesSettingExecute(r AttackDefenseAPIResetAttackDefensesSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AttackDefenseAPIService.ResetAttackDefensesSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/attack-defenses/reset"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 

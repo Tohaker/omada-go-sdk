@@ -19,19 +19,19 @@ var _ MappedNullable = &AnomalyBriefCountVO{}
 
 // AnomalyBriefCountVO Anomaly brief information with count for device/client health view
 type AnomalyBriefCountVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode *string `json:"anomalyCode,omitempty"`
-	// Anomaly category. 11: Network, 12: Device, 13: Client, etc.
+	// Anomaly category. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security.
 	Category *int32 `json:"category,omitempty"`
-	// Root cause information map
+	// Root causes of the anomaly. The map key is the cause code, and the map value is the root cause details.
 	Causes *map[string]AnomalyCauseVO `json:"causes,omitempty"`
-	// Client objects map, key is MAC address
+	// Client objects used by this anomaly. The map key is the client MAC address, and the map value is the client object.
 	Clients *map[string]ClientObjectDTO `json:"clients,omitempty"`
-	// Content parameters for anomaly message
+	// Content parameters for the anomaly message. The map key is the parameter name, and the map value is the parameter value.
 	ContentParams *map[string]string `json:"contentParams,omitempty"`
 	// Total occurrence count
 	Count *int32 `json:"count,omitempty"`
-	// Device objects map, key is MAC address
+	// Device objects used by this anomaly. The map key is the device MAC address, and the map value is the device object.
 	Devices *map[string]DeviceObjectDTO `json:"devices,omitempty"`
 	// Incident ID
 	IncidentId *string `json:"incidentId,omitempty"`
@@ -39,17 +39,17 @@ type AnomalyBriefCountVO struct {
 	InfluencingClients []string `json:"influencingClients,omitempty"`
 	// List of influenced device MAC addresses
 	InfluencingDevices []string `json:"influencingDevices,omitempty"`
-	// Last occurrence timestamp (ms)
+	// Last occurrence timestamp (ms). unit: millisecond
 	LastTime *int64 `json:"lastTime,omitempty"`
-	// Anomaly severity level
+	// Event severity level. 0: Critical, 1: Error, 2: Warning, 3: Info.
 	Level *int32 `json:"level,omitempty"`
 	// List of affected device MAC addresses
 	Macs []string `json:"macs,omitempty"`
 	// List of affected device MAC addresses
 	Object []string `json:"object,omitempty"`
-	// Anomaly incident status (0=unresolved, 1=resolved, 2=ignored, 3=ongoing)
+	// Anomaly incident status. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from 6.4), 3: Ongoing (deprecated from 6.4), 4: Mac Ignored. As of v6.4, 2 and 3 are legacy: v6.4+ endpoints collapse them into 0 and never return them; only pre-v6.4 endpoints may still return the raw legacy values.
 	Status *int32 `json:"status,omitempty"`
-	// Title parameters for anomaly message
+	// Title parameters for the anomaly message. The map key is the parameter name, and the map value is the parameter value.
 	TitleParams *map[string]string `json:"titleParams,omitempty"`
 }
 

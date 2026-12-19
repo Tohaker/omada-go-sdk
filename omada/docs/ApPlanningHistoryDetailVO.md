@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**DeviceMsg** | Pointer to **string** | Whole-device optimization message. | [optional] 
+**DeviceMsgCode** | Pointer to **int32** | Whole-device optimization message code. | [optional] 
 **FailMsg** | Pointer to **string** | Fail message. | [optional] 
 **FailMsgType** | Pointer to **int32** | Fail message type. -1: Success. 0: Failed to optimize device because of no scan result. 1: Failed to apply deploy config because the device is not connected or the configuration is invalid. | [optional] 
 **Ip** | Pointer to **string** | IP Address. | [optional] 
@@ -11,10 +13,11 @@ Name | Type | Description | Notes
 **ModelVersion** | Pointer to **string** | Device model version. | [optional] 
 **Name** | Pointer to **string** | Device name. | [optional] 
 **OptimizeSuccess** | Pointer to **bool** | Parameter [optimizeSuccess] indicates whether the optimization has been executed successfully. | [optional] 
-**Radio2g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) |  | [optional] 
-**Radio5g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) |  | [optional] 
-**Radio5g2** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) |  | [optional] 
-**Radio6g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) |  | [optional] 
+**OptimizeType** | Pointer to **int32** | Final device-level optimization result. 0: Succeeded. 1: Failed. 2: No Action. | [optional] 
+**Radio2g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) | Optimization results in band 2.4 GHz. | [optional] 
+**Radio5g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) | Optimization results in band 5 GHz. | [optional] 
+**Radio5g2** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) | Optimization results in band 5 GHz-2. | [optional] 
+**Radio6g** | Pointer to [**ApPlanningRadioVO**](ApPlanningRadioVO.md) | Optimization results in band 6 GHz. | [optional] 
 **Support5g2** | Pointer to **bool** | Parameter [support5g2] indicates whether the device supports 5 GHz-2. | [optional] 
 **TriggerReason** | Pointer to **int32** | Trigger reason. 0: none. 1: Strong Interference. 2: new ap | [optional] 
 **Type** | Pointer to **string** | Device type. | [optional] 
@@ -37,6 +40,56 @@ will change when the set of required properties is changed
 NewApPlanningHistoryDetailVOWithDefaults instantiates a new ApPlanningHistoryDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDeviceMsg
+
+`func (o *ApPlanningHistoryDetailVO) GetDeviceMsg() string`
+
+GetDeviceMsg returns the DeviceMsg field if non-nil, zero value otherwise.
+
+### GetDeviceMsgOk
+
+`func (o *ApPlanningHistoryDetailVO) GetDeviceMsgOk() (*string, bool)`
+
+GetDeviceMsgOk returns a tuple with the DeviceMsg field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceMsg
+
+`func (o *ApPlanningHistoryDetailVO) SetDeviceMsg(v string)`
+
+SetDeviceMsg sets DeviceMsg field to given value.
+
+### HasDeviceMsg
+
+`func (o *ApPlanningHistoryDetailVO) HasDeviceMsg() bool`
+
+HasDeviceMsg returns a boolean if a field has been set.
+
+### GetDeviceMsgCode
+
+`func (o *ApPlanningHistoryDetailVO) GetDeviceMsgCode() int32`
+
+GetDeviceMsgCode returns the DeviceMsgCode field if non-nil, zero value otherwise.
+
+### GetDeviceMsgCodeOk
+
+`func (o *ApPlanningHistoryDetailVO) GetDeviceMsgCodeOk() (*int32, bool)`
+
+GetDeviceMsgCodeOk returns a tuple with the DeviceMsgCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceMsgCode
+
+`func (o *ApPlanningHistoryDetailVO) SetDeviceMsgCode(v int32)`
+
+SetDeviceMsgCode sets DeviceMsgCode field to given value.
+
+### HasDeviceMsgCode
+
+`func (o *ApPlanningHistoryDetailVO) HasDeviceMsgCode() bool`
+
+HasDeviceMsgCode returns a boolean if a field has been set.
 
 ### GetFailMsg
 
@@ -212,6 +265,31 @@ SetOptimizeSuccess sets OptimizeSuccess field to given value.
 `func (o *ApPlanningHistoryDetailVO) HasOptimizeSuccess() bool`
 
 HasOptimizeSuccess returns a boolean if a field has been set.
+
+### GetOptimizeType
+
+`func (o *ApPlanningHistoryDetailVO) GetOptimizeType() int32`
+
+GetOptimizeType returns the OptimizeType field if non-nil, zero value otherwise.
+
+### GetOptimizeTypeOk
+
+`func (o *ApPlanningHistoryDetailVO) GetOptimizeTypeOk() (*int32, bool)`
+
+GetOptimizeTypeOk returns a tuple with the OptimizeType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOptimizeType
+
+`func (o *ApPlanningHistoryDetailVO) SetOptimizeType(v int32)`
+
+SetOptimizeType sets OptimizeType field to given value.
+
+### HasOptimizeType
+
+`func (o *ApPlanningHistoryDetailVO) HasOptimizeType() bool`
+
+HasOptimizeType returns a boolean if a field has been set.
 
 ### GetRadio2g
 

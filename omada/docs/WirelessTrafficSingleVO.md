@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RxTraffic** | Pointer to **int64** | client rx traffic | [optional] 
 **TotalTraffic** | Pointer to **int64** | total traffic | [optional] 
-**TrafficTrend** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) |  | [optional] 
+**TrafficTrend** | Pointer to [**[]WirelessTrafficTrendVO**](WirelessTrafficTrendVO.md) | Wireless traffic trend | [optional] 
 **TxTraffic** | Pointer to **int64** | client tx traffic | [optional] 
 
 ## Methods

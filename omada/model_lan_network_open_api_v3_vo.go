@@ -21,18 +21,25 @@ var _ MappedNullable = &LanNetworkOpenApiV3VO{}
 
 // LanNetworkOpenApiV3VO LANNetworkOpenApiVO
 type LanNetworkOpenApiV3VO struct {
+	// Enable allow internet access.
+	AllowInternetAccess *bool `json:"allowInternetAccess,omitempty"`
 	// Enable arp detection. Only valid when deviceType is 1 and gateway supports this feature.
 	ArpDetectionEnable *bool `json:"arpDetectionEnable,omitempty"`
 	// DHCP Server Device mac. Only valid when deviceType is 1 or 2. When deviceType is 1, deviceMac can be empty when there is no gateway in the site.
 	DeviceMac *string `json:"deviceMac,omitempty"`
 	// DHCP Server Device type. It should be a value as follows: 0:External Device 1:gateway 2:switch 3:none
 	DeviceType int32 `json:"deviceType"`
+	// Legal DHCP Server
 	DhcpGuard *DhcpServersSetting `json:"dhcpGuard,omitempty"`
 	// The switch of DHCP L2 relay
 	DhcpL2RelayEnable *bool `json:"dhcpL2RelayEnable,omitempty"`
+	// Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2
 	DhcpRelay *OswDhcpRelayOpenApiVO `json:"dhcpRelay,omitempty"`
+	// Network DHCP server settings. Only valid when deviceType is 2 and mode is 1.
 	DhcpServer *OswDhcpServerOpenApiVO `json:"dhcpServer,omitempty"`
+	// Configure DHCP settings
 	DhcpSettings *DhcpSettingConfig `json:"dhcpSettings,omitempty"`
+	// Legal DHCPv6 Server
 	Dhcpv6Guard *Dhcpv6ServersSetting `json:"dhcpv6Guard,omitempty"`
 	// The domain of this network
 	Domain *string `json:"domain,omitempty"`
@@ -40,9 +47,11 @@ type LanNetworkOpenApiV3VO struct {
 	GatewaySubnet *string `json:"gatewaySubnet,omitempty"`
 	// Enable IGMP snooping
 	IgmpSnoopEnable bool `json:"igmpSnoopEnable"`
+	// Network IP setting. Only valid when deviceType is 2.
 	Ip *OswIpSettingBriefOpenapiVO `json:"ip,omitempty"`
 	// Whether network isolated.
 	Isolation *bool `json:"isolation,omitempty"`
+	// LAN network IPv6 config
 	LanNetworkIpv6Config *LanNetworkIPV6Config `json:"lanNetworkIpv6Config,omitempty"`
 	// Enable MLD snooping
 	MldSnoopEnable *bool `json:"mldSnoopEnable,omitempty"`
@@ -88,6 +97,38 @@ func NewLanNetworkOpenApiV3VO(deviceType int32, igmpSnoopEnable bool, name strin
 func NewLanNetworkOpenApiV3VOWithDefaults() *LanNetworkOpenApiV3VO {
 	this := LanNetworkOpenApiV3VO{}
 	return &this
+}
+
+// GetAllowInternetAccess returns the AllowInternetAccess field value if set, zero value otherwise.
+func (o *LanNetworkOpenApiV3VO) GetAllowInternetAccess() bool {
+	if o == nil || IsNil(o.AllowInternetAccess) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowInternetAccess
+}
+
+// GetAllowInternetAccessOk returns a tuple with the AllowInternetAccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkOpenApiV3VO) GetAllowInternetAccessOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowInternetAccess) {
+		return nil, false
+	}
+	return o.AllowInternetAccess, true
+}
+
+// HasAllowInternetAccess returns a boolean if a field has been set.
+func (o *LanNetworkOpenApiV3VO) HasAllowInternetAccess() bool {
+	if o != nil && !IsNil(o.AllowInternetAccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowInternetAccess gets a reference to the given bool and assigns it to the AllowInternetAccess field.
+func (o *LanNetworkOpenApiV3VO) SetAllowInternetAccess(v bool) {
+	o.AllowInternetAccess = &v
 }
 
 // GetArpDetectionEnable returns the ArpDetectionEnable field value if set, zero value otherwise.
@@ -908,6 +949,9 @@ func (o LanNetworkOpenApiV3VO) MarshalJSON() ([]byte, error) {
 
 func (o LanNetworkOpenApiV3VO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AllowInternetAccess) {
+		toSerialize["allowInternetAccess"] = o.AllowInternetAccess
+	}
 	if !IsNil(o.ArpDetectionEnable) {
 		toSerialize["arpDetectionEnable"] = o.ArpDetectionEnable
 	}

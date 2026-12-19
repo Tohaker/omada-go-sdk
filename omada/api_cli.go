@@ -25,7 +25,7 @@ type CLIAPI interface {
 	/*
 	ApplyCliConfig Apply the CLI configuration
 
-	Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+	Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,9 +40,26 @@ type CLIAPI interface {
 	ApplyCliConfigExecute(r CLIAPIApplyCliConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	BatchDeleteCliConfigs Batch delete existing CLI configurations
+
+	Batch delete existing CLI configurations by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+	@return CLIAPIBatchDeleteCliConfigsRequest
+	*/
+	BatchDeleteCliConfigs(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIBatchDeleteCliConfigsRequest
+
+	// BatchDeleteCliConfigsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteCliConfigsExecute(r CLIAPIBatchDeleteCliConfigsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	CreateCliConfig Create a new CLI configuration
 
-	Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Create a new CLI configuration. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -59,24 +76,27 @@ type CLIAPI interface {
 	/*
 	DeleteCliConfig Delete the CLI configuration
 
-	Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
 	@return CLIAPIDeleteCliConfigRequest
+
+	Deprecated
 	*/
 	DeleteCliConfig(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIDeleteCliConfigRequest
 
 	// DeleteCliConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteCliConfigExecute(r CLIAPIDeleteCliConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ExportCliVariableToFile Export CLI variable
 
-	Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
+	Export CLI variable,filename is a UTF-8 string encoded by URL Encoder. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,7 +112,7 @@ type CLIAPI interface {
 	/*
 	GetCliConfig Get the CLI configuration content
 
-	Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -110,7 +130,7 @@ type CLIAPI interface {
 	/*
 	GetCliDevice Get device list when importing device configuration
 
-	Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -126,7 +146,7 @@ type CLIAPI interface {
 	/*
 	GetCliDeviceByType Get device list when creating CLI
 
-	Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -143,7 +163,7 @@ type CLIAPI interface {
 	/*
 	GetCliList Get the CLI configuration list
 
-	Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -159,9 +179,9 @@ type CLIAPI interface {
 	GetCliListExecute(r CLIAPIGetCliListRequest) (*OperationResponseGridVOCliVO, *http.Response, error)
 
 	/*
-	GetModelAndVersionListByType Get model and version for model CLI.
+	GetModelAndVersionListByType Get model and version for model CLI
 
-	Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -178,7 +198,7 @@ type CLIAPI interface {
 	/*
 	ImportCliVariableToFile Import CLI variable
 
-	Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+	Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -194,7 +214,7 @@ type CLIAPI interface {
 	/*
 	ModifyCliConfig Modify the CLI configuration content
 
-	Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -208,6 +228,23 @@ type CLIAPI interface {
 	// ModifyCliConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyCliConfigExecute(r CLIAPIModifyCliConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ValidateDeviceCliName Validate if the CLI name is duplicate
+
+	Validate if the CLI name is duplicate<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+	@return CLIAPIValidateDeviceCliNameRequest
+	*/
+	ValidateDeviceCliName(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIValidateDeviceCliNameRequest
+
+	// ValidateDeviceCliNameExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ValidateDeviceCliNameExecute(r CLIAPIValidateDeviceCliNameRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // CLIAPIService CLIAPI service
@@ -228,7 +265,7 @@ func (r CLIAPIApplyCliConfigRequest) Execute() (*OperationResponseWithoutResult,
 /*
 ApplyCliConfig Apply the CLI configuration
 
-Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
+Apply the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -338,6 +375,142 @@ func (a *CLIAPIService) ApplyCliConfigExecute(r CLIAPIApplyCliConfigRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type CLIAPIBatchDeleteCliConfigsRequest struct {
+	ctx context.Context
+	ApiService CLIAPI
+	omadacId string
+	siteId string
+	cliType string
+	deleteCliOpenApiVO *DeleteCliOpenApiVO
+}
+
+func (r CLIAPIBatchDeleteCliConfigsRequest) DeleteCliOpenApiVO(deleteCliOpenApiVO DeleteCliOpenApiVO) CLIAPIBatchDeleteCliConfigsRequest {
+	r.deleteCliOpenApiVO = &deleteCliOpenApiVO
+	return r
+}
+
+func (r CLIAPIBatchDeleteCliConfigsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteCliConfigsExecute(r)
+}
+
+/*
+BatchDeleteCliConfigs Batch delete existing CLI configurations
+
+Batch delete existing CLI configurations by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+ @return CLIAPIBatchDeleteCliConfigsRequest
+*/
+func (a *CLIAPIService) BatchDeleteCliConfigs(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIBatchDeleteCliConfigsRequest {
+	return CLIAPIBatchDeleteCliConfigsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		cliType: cliType,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *CLIAPIService) BatchDeleteCliConfigsExecute(r CLIAPIBatchDeleteCliConfigsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CLIAPIService.BatchDeleteCliConfigs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"cliType"+"}", url.PathEscape(parameterValueToString(r.cliType, "cliType")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteCliOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteCliOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteCliOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type CLIAPICreateCliConfigRequest struct {
 	ctx context.Context
 	ApiService CLIAPI
@@ -359,7 +532,7 @@ func (r CLIAPICreateCliConfigRequest) Execute() (*OperationResponseWithoutResult
 /*
 CreateCliConfig Create a new CLI configuration
 
-Create a new CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Create a new CLI configuration. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -495,13 +668,15 @@ func (r CLIAPIDeleteCliConfigRequest) Execute() (*OperationResponseWithoutResult
 /*
 DeleteCliConfig Delete the CLI configuration
 
-Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Delete the CLI configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
  @return CLIAPIDeleteCliConfigRequest
+
+Deprecated
 */
 func (a *CLIAPIService) DeleteCliConfig(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIDeleteCliConfigRequest {
 	return CLIAPIDeleteCliConfigRequest{
@@ -515,6 +690,7 @@ func (a *CLIAPIService) DeleteCliConfig(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *CLIAPIService) DeleteCliConfigExecute(r CLIAPIDeleteCliConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -630,7 +806,7 @@ func (r CLIAPIExportCliVariableToFileRequest) Execute() (*OperationResponseWitho
 /*
 ExportCliVariableToFile Export CLI variable
 
-Export CLI variable,filename is a UTF-8 string encoded by URL Encoder<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
+Export CLI variable,filename is a UTF-8 string encoded by URL Encoder. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33713  -  Failed to process the files.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -758,7 +934,7 @@ func (r CLIAPIGetCliConfigRequest) Execute() (*OperationResponseCliConfigOpenApi
 /*
 GetCliConfig Get the CLI configuration content
 
-Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -885,7 +1061,7 @@ func (r CLIAPIGetCliDeviceRequest) Execute() (*OperationResponseListSupportCliDe
 /*
 GetCliDevice Get device list when importing device configuration
 
-Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get device list when importing device configuration<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1007,7 +1183,7 @@ func (r CLIAPIGetCliDeviceByTypeRequest) Execute() (*OperationResponseListCliDev
 /*
 GetCliDeviceByType Get device list when creating CLI
 
-Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get device list when creating CLI<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1120,21 +1296,21 @@ func (a *CLIAPIService) GetCliDeviceByTypeExecute(r CLIAPIGetCliDeviceByTypeRequ
 type CLIAPIGetCliListRequest struct {
 	ctx context.Context
 	ApiService CLIAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	cliType string
 	deviceType string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r CLIAPIGetCliListRequest) Page(page int32) CLIAPIGetCliListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r CLIAPIGetCliListRequest) PageSize(pageSize int32) CLIAPIGetCliListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1147,7 +1323,7 @@ func (r CLIAPIGetCliListRequest) Execute() (*OperationResponseGridVOCliVO, *http
 /*
 GetCliList Get the CLI configuration list
 
-Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the CLI configuration list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1191,15 +1367,21 @@ func (a *CLIAPIService) GetCliListExecute(r CLIAPIGetCliListRequest) (*Operation
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1281,9 +1463,9 @@ func (r CLIAPIGetModelAndVersionListByTypeRequest) Execute() (*OperationResponse
 }
 
 /*
-GetModelAndVersionListByType Get model and version for model CLI.
+GetModelAndVersionListByType Get model and version for model CLI
 
-Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get model and version for model CLI.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1413,7 +1595,7 @@ func (r CLIAPIImportCliVariableToFileRequest) Execute() (*OperationResponseImpor
 /*
 ImportCliVariableToFile Import CLI variable
 
-Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request type.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
+Import CLI variable<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1004  -  Invalid request.<br/>-1005  -  Operation forbidden.<br/>-30306  -  Invalid files.<br/>-33713  -  Failed to process the files.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1544,7 +1726,7 @@ func (r CLIAPIModifyCliConfigRequest) Execute() (*OperationResponseWithoutResult
 /*
 ModifyCliConfig Modify the CLI configuration content
 
-Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Modify the CLI configuration content<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1611,6 +1793,152 @@ func (a *CLIAPIService) ModifyCliConfigExecute(r CLIAPIModifyCliConfigRequest) (
 	}
 	// body params
 	localVarPostBody = r.modifyCliOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type CLIAPIValidateDeviceCliNameRequest struct {
+	ctx context.Context
+	ApiService CLIAPI
+	omadacId string
+	siteId string
+	cliType string
+	name *string
+	configId *string
+}
+
+// The CLI configuration name to validate. It must comply with the naming rules for the selected CLI type.
+func (r CLIAPIValidateDeviceCliNameRequest) Name(name string) CLIAPIValidateDeviceCliNameRequest {
+	r.name = &name
+	return r
+}
+
+// CLI Config ID
+func (r CLIAPIValidateDeviceCliNameRequest) ConfigId(configId string) CLIAPIValidateDeviceCliNameRequest {
+	r.configId = &configId
+	return r
+}
+
+func (r CLIAPIValidateDeviceCliNameRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ValidateDeviceCliNameExecute(r)
+}
+
+/*
+ValidateDeviceCliName Validate if the CLI name is duplicate
+
+Validate if the CLI name is duplicate<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param cliType CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+ @return CLIAPIValidateDeviceCliNameRequest
+*/
+func (a *CLIAPIService) ValidateDeviceCliName(ctx context.Context, omadacId string, siteId string, cliType string) CLIAPIValidateDeviceCliNameRequest {
+	return CLIAPIValidateDeviceCliNameRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		cliType: cliType,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *CLIAPIService) ValidateDeviceCliNameExecute(r CLIAPIValidateDeviceCliNameRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CLIAPIService.ValidateDeviceCliName")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/validate-name"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"cliType"+"}", url.PathEscape(parameterValueToString(r.cliType, "cliType")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.name == nil {
+		return localVarReturnValue, nil, reportError("name is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "form", "")
+	if r.configId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "configId", r.configId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

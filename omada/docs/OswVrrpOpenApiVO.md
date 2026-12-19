@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdvertiseTimer** | **int32** | AdvertiseTimer should be within the range of 1-255, the default setting value is 100 and the unit is millimeter second. | 
 **Authentication** | **int32** | Authentication type should be a value as follows: 0: NONE, 1: Simple, 2: MD5 | 
-**DelayTime** | **int32** | DelayTime should be within the range of 0-255, default setting is 0 and the unit is second | 
+**DelayTime** | **int32** | DelayTime should be within the range of 0-255, default setting is 0. Unit: second. and the unit is second | 
 **DeviceList** | Pointer to [**[]OswVrrpDeviceOpenApiVO**](OswVrrpDeviceOpenApiVO.md) | Up to 8 entries are allowed for the deviceList, and it cannot be empty. | [optional] 
 **Id** | Pointer to **string** | VRRP ID | [optional] 
 **IpV6Global** | Pointer to **[]string** | Up to 15 entries are allowed for the ipV6Global. | [optional] 

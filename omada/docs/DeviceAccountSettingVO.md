@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Password** | **string** |  | 
-**Username** | **string** |  | 
+**Password** | **string** | Device management account password. Visible ASCII, between 1 and 64 characters. | 
+**Username** | **string** | Device management account username. Visible ASCII, between 1 and 64 characters. | 
 
 ## Methods
 

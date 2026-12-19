@@ -19,6 +19,7 @@ var _ MappedNullable = &HealthStatisticsTimeScoreItemVO{}
 
 // HealthStatisticsTimeScoreItemVO struct for HealthStatisticsTimeScoreItemVO
 type HealthStatisticsTimeScoreItemVO struct {
+	// Client health score statistics for the site
 	ScoreDetail *HealthStatisticsScoreVO `json:"scoreDetail,omitempty"`
 	// Time(unit:ms)
 	Time *int64 `json:"time,omitempty"`

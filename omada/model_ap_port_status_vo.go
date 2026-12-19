@@ -17,7 +17,7 @@ import (
 // checks if the ApPortStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApPortStatusVO{}
 
-// ApPortStatusVO Port Status
+// ApPortStatusVO struct for ApPortStatusVO
 type ApPortStatusVO struct {
 	// Rx Bytes
 	Rx *int64 `json:"rx,omitempty"`

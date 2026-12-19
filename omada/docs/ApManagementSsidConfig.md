@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Broadcast** | **bool** | SSID broadcast config status. True: enable, false: disable. | 
-**EntSetting** | Pointer to [**ApMgtSsidEnterpriseSettingOpenApiVO**](ApMgtSsidEnterpriseSettingOpenApiVO.md) |  | [optional] 
 **Name** | **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | 
-**PskSetting** | Pointer to [**ApMgtSsidPskSettingOpenApiVO**](ApMgtSsidPskSettingOpenApiVO.md) |  | [optional] 
+**PskSetting** | Pointer to [**ApMgtSsidPskSettingOpenApiVO**](ApMgtSsidPskSettingOpenApiVO.md) | WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal). | [optional] 
 **Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal.  | 
 **Status** | **bool** | SSID config status. True: enable, false: disable. | 
-**VlanSetting** | Pointer to [**ApMgtSsidVlanSettingOpenApiVO**](ApMgtSsidVlanSettingOpenApiVO.md) |  | [optional] 
+**VlanSetting** | Pointer to [**ApMgtSsidVlanSettingOpenApiVO**](ApMgtSsidVlanSettingOpenApiVO.md) | SSID VLAN configuration. | [optional] 
+**WpaSetting** | Pointer to [**ApMgtSsidEnterpriseSettingOpenApiVO**](ApMgtSsidEnterpriseSettingOpenApiVO.md) | WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise). | [optional] 
 
 ## Methods
 
@@ -50,31 +50,6 @@ and a boolean to check if the value has been set.
 
 SetBroadcast sets Broadcast field to given value.
 
-
-### GetEntSetting
-
-`func (o *ApManagementSsidConfig) GetEntSetting() ApMgtSsidEnterpriseSettingOpenApiVO`
-
-GetEntSetting returns the EntSetting field if non-nil, zero value otherwise.
-
-### GetEntSettingOk
-
-`func (o *ApManagementSsidConfig) GetEntSettingOk() (*ApMgtSsidEnterpriseSettingOpenApiVO, bool)`
-
-GetEntSettingOk returns a tuple with the EntSetting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEntSetting
-
-`func (o *ApManagementSsidConfig) SetEntSetting(v ApMgtSsidEnterpriseSettingOpenApiVO)`
-
-SetEntSetting sets EntSetting field to given value.
-
-### HasEntSetting
-
-`func (o *ApManagementSsidConfig) HasEntSetting() bool`
-
-HasEntSetting returns a boolean if a field has been set.
 
 ### GetName
 
@@ -185,6 +160,31 @@ SetVlanSetting sets VlanSetting field to given value.
 `func (o *ApManagementSsidConfig) HasVlanSetting() bool`
 
 HasVlanSetting returns a boolean if a field has been set.
+
+### GetWpaSetting
+
+`func (o *ApManagementSsidConfig) GetWpaSetting() ApMgtSsidEnterpriseSettingOpenApiVO`
+
+GetWpaSetting returns the WpaSetting field if non-nil, zero value otherwise.
+
+### GetWpaSettingOk
+
+`func (o *ApManagementSsidConfig) GetWpaSettingOk() (*ApMgtSsidEnterpriseSettingOpenApiVO, bool)`
+
+GetWpaSettingOk returns a tuple with the WpaSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWpaSetting
+
+`func (o *ApManagementSsidConfig) SetWpaSetting(v ApMgtSsidEnterpriseSettingOpenApiVO)`
+
+SetWpaSetting sets WpaSetting field to given value.
+
+### HasWpaSetting
+
+`func (o *ApManagementSsidConfig) HasWpaSetting() bool`
+
+HasWpaSetting returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

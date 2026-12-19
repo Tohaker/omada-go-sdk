@@ -17,12 +17,13 @@ import (
 // checks if the VoucherPatternOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoucherPatternOpenApiVO{}
 
-// VoucherPatternOpenApiVO Voucher pattern 
+// VoucherPatternOpenApiVO struct for VoucherPatternOpenApiVO
 type VoucherPatternOpenApiVO struct {
 	// Whether to print duration of the voucher
 	DurationEnable *bool `json:"durationEnable,omitempty"`
 	// Whether to print limit info of the voucher. Limit info is limited usage count or limited online user number depending on the setting of the voucher group.
 	LimitEnable *bool `json:"limitEnable,omitempty"`
+	// Logo info of the voucher pattern, used when pattern type is 0
 	LogoPicture *VoucherLogoVO `json:"logoPicture,omitempty"`
 	// Logo size of the voucher pattern, used when pattern type is 0
 	LogoSize *int32 `json:"logoSize,omitempty"`

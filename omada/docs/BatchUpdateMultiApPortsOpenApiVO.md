@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **ApMacList** | **[]string** | AP mac list | 
 **BandwidthControlEnable** | Pointer to **bool** | Whether to enable bandwidthControl. | [optional] 
 **Custom** | Pointer to **bool** | Whether to enter a tagged vlan customically. Enter the VLAN ID manually if it is true. and select LAN network profile if it is false. | [optional] 
-**EgressRateLimit** | Pointer to [**ONUPortRateLimitVO**](ONUPortRateLimitVO.md) |  | [optional] 
-**IngressRateLimit** | Pointer to [**ONUPortRateLimitVO**](ONUPortRateLimitVO.md) |  | [optional] 
+**EgressRateLimit** | Pointer to [**ONUPortRateLimitVO**](ONUPortRateLimitVO.md) | Optical ap egress Rate Limit. | [optional] 
+**IngressRateLimit** | Pointer to [**ONUPortRateLimitVO**](ONUPortRateLimitVO.md) | Optical ap ingress Rate Limit. | [optional] 
 **LanPortList** | **[]string** | The list of ap ports which are configured in batches. | 
 **LocalVlanEnable** | Pointer to **bool** | Specifies whether to enable the port. | [optional] 
 **LocalVlanId** | Pointer to **int32** | Local vlan ID should be within the range of 1-4094, which has a value only if Status is true. | [optional] 

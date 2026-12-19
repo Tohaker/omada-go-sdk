@@ -17,7 +17,7 @@ import (
 // checks if the PortIpOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortIpOpenApiVO{}
 
-// PortIpOpenApiVO WAN IPs. Wan IPs can be obtained from 'Get internet ports config' interface
+// PortIpOpenApiVO struct for PortIpOpenApiVO
 type PortIpOpenApiVO struct {
 	// IP address
 	Ip *string `json:"ip,omitempty"`

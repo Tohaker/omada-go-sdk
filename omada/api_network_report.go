@@ -25,7 +25,7 @@ type NetworkReportAPI interface {
 	/*
 	EmailNetworkReportLater Email Network Report Later
 
-	Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -44,7 +44,7 @@ type NetworkReportAPI interface {
 	/*
 	EmailNetworkReportSchedule Email Network Report Schedule
 
-	Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -84,7 +84,7 @@ func (r NetworkReportAPIEmailNetworkReportLaterRequest) Execute() (*OperationRes
 /*
 EmailNetworkReportLater Email Network Report Later
 
-Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Set the timing task configuration that send reports latterly.This interface has been deprecated. Please use the following interface instead: Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -219,7 +219,7 @@ func (r NetworkReportAPIEmailNetworkReportScheduleRequest) Execute() (*Operation
 /*
 EmailNetworkReportSchedule Email Network Report Schedule
 
-Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Set the timing task configuration that send reports periodically.This interface has been deprecated. Please use the following interface instead: Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

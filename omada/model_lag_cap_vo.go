@@ -17,7 +17,7 @@ import (
 // checks if the LagCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LagCapVO{}
 
-// LagCapVO Capability of lag
+// LagCapVO struct for LagCapVO
 type LagCapVO struct {
 	// Lacp Mod Support
 	LacpModSupport *bool `json:"lacpModSupport,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the StaticIpSettingEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StaticIpSettingEntity{}
 
-// StaticIpSettingEntity Static IP setting
+// StaticIpSettingEntity struct for StaticIpSettingEntity
 type StaticIpSettingEntity struct {
 	// Secondary DNS server
 	AlternateDNS *string `json:"alternateDNS,omitempty"`

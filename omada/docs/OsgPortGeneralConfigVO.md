@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Port** | Pointer to **int32** |  | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
-**TagSet** | Pointer to **[]string** |  | [optional] 
+**Port** | Pointer to **int32** | Port Id. | [optional] 
+**Resource** | Pointer to **int32** | Port configuration source. | [optional] 
+**TagSet** | Pointer to **[]string** | Port labels. | [optional] 
 
 ## Methods
 

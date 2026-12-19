@@ -21,7 +21,7 @@ var _ MappedNullable = &EditFilterEntity{}
 
 // EditFilterEntity struct for EditFilterEntity
 type EditFilterEntity struct {
-	// Description of filter. It should be 1 - 128 characters
+	// Description of filter. It should be 0 - 128 characters
 	Description *string `json:"description,omitempty"`
 	// Filter name. It should be 1 - 128 characters
 	FilterName string `json:"filterName"`

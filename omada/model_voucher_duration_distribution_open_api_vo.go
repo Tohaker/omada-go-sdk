@@ -23,7 +23,7 @@ type VoucherDurationDistributionOpenApiVO struct {
 	Duration *int64 `json:"duration,omitempty"`
 	// The duration type of the voucher. It should be a value as follows: 0: Client duration, each client expires after the duration is used. 1: Voucher duration, after reaching the voucher duration, clients using the voucher will expire
 	DurationType *int32 `json:"durationType,omitempty"`
-	// Total duration of vouchers, unit: minutes
+	// Total duration of vouchers, unit: millisecond
 	TotalDuration *int64 `json:"totalDuration,omitempty"`
 	// Used count of vouchers
 	UsedCount *int32 `json:"usedCount,omitempty"`

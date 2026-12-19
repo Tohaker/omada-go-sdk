@@ -21,7 +21,7 @@ var _ MappedNullable = &CheckReplaceVO{}
 
 // CheckReplaceVO struct for CheckReplaceVO
 type CheckReplaceVO struct {
-	// Device Key.
+	// Device Key. Required.
 	DeviceKey string `json:"deviceKey"`
 }
 

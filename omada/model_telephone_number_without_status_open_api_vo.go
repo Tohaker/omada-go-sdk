@@ -19,7 +19,7 @@ import (
 // checks if the TelephoneNumberWithoutStatusOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TelephoneNumberWithoutStatusOpenApiVO{}
 
-// TelephoneNumberWithoutStatusOpenApiVO The list of telephone number without status.
+// TelephoneNumberWithoutStatusOpenApiVO struct for TelephoneNumberWithoutStatusOpenApiVO
 type TelephoneNumberWithoutStatusOpenApiVO struct {
 	// Device MAC.
 	DeviceMac string `json:"deviceMac"`

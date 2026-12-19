@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DnsType** | **int32** | DNS Address Type should be a value as follows: 0: dynamic, 1: static. | 
 **GetIpv6Type** | **int32** | It should be a value as follows: 0: SLAAC, 1: DHCPv6, 2: specified, 3: auto, 4:non_address, which ranges from 48 ~ 64. | 
-**Password** | **string** |  | 
+**Password** | **string** | Password for PPPoE authentication | 
 **PppShare** | **bool** | Share the same PPPoE session with IPv4 | 
-**PrefixEnable** | **bool** |  | 
+**PrefixEnable** | **bool** | Whether prefix delegation is enabled | 
 **PrefixSize** | Pointer to **int32** | It is required when [prefixEnable] is true. | [optional] 
 **PrimaryDns** | Pointer to **string** | It is required when [dnsType] is 1. | [optional] 
 **SecondaryDns** | Pointer to **string** | It takes effect when [dnsType] is 1. | [optional] 
 **SpecificIp** | Pointer to **string** | It is required when [getIpv6Type] is 2. | [optional] 
-**UserName** | **string** |  | 
+**UserName** | **string** | Username for PPPoE authentication | 
 
 ## Methods
 

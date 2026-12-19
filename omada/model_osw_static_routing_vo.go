@@ -39,6 +39,7 @@ type OswStaticRoutingVO struct {
 	Name *string `json:"name,omitempty"`
 	// NextHopIp
 	NextHopIp *string `json:"nextHopIp,omitempty"`
+	// VRF ID of the next hop.
 	NextHopVrfId *string `json:"nextHopVrfId,omitempty"`
 	// Omada ID
 	OmadacId *string `json:"omadacId,omitempty"`
@@ -48,6 +49,7 @@ type OswStaticRoutingVO struct {
 	SiteId *string `json:"siteId,omitempty"`
 	// StaticRouting status
 	Status bool `json:"status"`
+	// VRF ID of the static route.
 	VrfId *string `json:"vrfId,omitempty"`
 }
 

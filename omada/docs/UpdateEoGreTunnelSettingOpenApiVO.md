@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GreEnable** | **bool** | EoGRE Tunnel global config status; True: enable, false: disable. | 
+**GreEnable** | **bool** | EoGRE Tunnel global config status; true: enable, false: disable. Required. | 
 **Interval** | Pointer to **int32** | EoGRE Tunnel keep interval config(Unit: Seconds); It should be within the range of 10–600. | [optional] 
 **MaxCount** | Pointer to **int32** | EoGRE Tunnel max keepalive skip count config; It should be within the range of 3–10. | [optional] 
 **PrimaryAddress** | Pointer to **string** | EoGRE Tunnel primary gateway IP address config | [optional] 
 **SecondaryAddress** | Pointer to **string** | EoGRE Tunnel secondary gateway IP address config | [optional] 
-**TunnelMtu** | **int32** | Maximum Transmission Unit. The value of parameter [tunnelMtu] should be between [850, 1500]. | 
+**TunnelMtu** | **int32** | Maximum Transmission Unit. The value of parameter [tunnelMtu] should be between [850, 1500]. Required. | 
 
 ## Methods
 

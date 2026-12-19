@@ -21,15 +21,15 @@ var _ MappedNullable = &DeleteGlobalAlertLogListOpenApiVO{}
 
 // DeleteGlobalAlertLogListOpenApiVO struct for DeleteGlobalAlertLogListOpenApiVO
 type DeleteGlobalAlertLogListOpenApiVO struct {
-	// The end timeStamp of the delete global alert log, unit: MS.
+	// The end timeStamp of the delete global alert log, unit: millisecond
 	EndTime int64 `json:"endTime"`
-	// The module of the delete global log; It is required when [selectType] is 'all', filterModule should be a value as follows: 'System' or 'Device'.
+	// The module of the delete global log; filterModule should be a value as follows: 'System' or 'Device'.
 	FilterModule *string `json:"filterModule,omitempty"`
-	// Select the logs to delete; Log ID list can be obtained from 'Get global alert log list' interface.
+	// Select the logs to delete(When selectType is exclude or include, the input logs cannot be empty); Log ID list can be obtained from 'Get global alert log list' interface.
 	Logs []string `json:"logs,omitempty"`
 	// Select type of logs. include: include selected logs, exclude: all but exclude selected logs, all: include all logs(Parameter [logs] need input '[]').
 	SelectType string `json:"selectType"`
-	// The start timeStamp of the delete global alert log, unit: MS.
+	// The start timeStamp of the delete global alert log, unit: millisecond
 	StartTime int64 `json:"startTime"`
 }
 

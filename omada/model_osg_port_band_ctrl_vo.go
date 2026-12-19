@@ -21,10 +21,22 @@ var _ MappedNullable = &OsgPortBandCtrlVO{}
 
 // OsgPortBandCtrlVO struct for OsgPortBandCtrlVO
 type OsgPortBandCtrlVO struct {
+	// Egress bandwidth control enabled status.
 	EgressEnable bool `json:"egressEnable"`
+	// Egress bandwidth limit in Mbps.
 	EgressLimit *int32 `json:"egressLimit,omitempty"`
+	// Egress bandwidth limit unit, allowed value: 2 (Mbps).
+	EgressUnit *int32 `json:"egressUnit,omitempty"`
+	// Ingress bandwidth control enabled status.
 	IngressEnable bool `json:"ingressEnable"`
+	// Ingress bandwidth limit in Mbps.
 	IngressLimit *int32 `json:"ingressLimit,omitempty"`
+	// Ingress bandwidth limit unit, allowed value: 2 (Mbps).
+	IngressUnit *int32 `json:"ingressUnit,omitempty"`
+	// Supported bandwidth limit ranges.
+	LimitRange []BandCtrlLimitRangeVO `json:"limitRange,omitempty"`
+	// Supported bandwidth units, 1: kbps, 2: Mbps.
+	UnitSupport []int32 `json:"unitSupport,omitempty"`
 }
 
 type _OsgPortBandCtrlVO OsgPortBandCtrlVO
@@ -104,6 +116,38 @@ func (o *OsgPortBandCtrlVO) SetEgressLimit(v int32) {
 	o.EgressLimit = &v
 }
 
+// GetEgressUnit returns the EgressUnit field value if set, zero value otherwise.
+func (o *OsgPortBandCtrlVO) GetEgressUnit() int32 {
+	if o == nil || IsNil(o.EgressUnit) {
+		var ret int32
+		return ret
+	}
+	return *o.EgressUnit
+}
+
+// GetEgressUnitOk returns a tuple with the EgressUnit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortBandCtrlVO) GetEgressUnitOk() (*int32, bool) {
+	if o == nil || IsNil(o.EgressUnit) {
+		return nil, false
+	}
+	return o.EgressUnit, true
+}
+
+// HasEgressUnit returns a boolean if a field has been set.
+func (o *OsgPortBandCtrlVO) HasEgressUnit() bool {
+	if o != nil && !IsNil(o.EgressUnit) {
+		return true
+	}
+
+	return false
+}
+
+// SetEgressUnit gets a reference to the given int32 and assigns it to the EgressUnit field.
+func (o *OsgPortBandCtrlVO) SetEgressUnit(v int32) {
+	o.EgressUnit = &v
+}
+
 // GetIngressEnable returns the IngressEnable field value
 func (o *OsgPortBandCtrlVO) GetIngressEnable() bool {
 	if o == nil {
@@ -160,6 +204,102 @@ func (o *OsgPortBandCtrlVO) SetIngressLimit(v int32) {
 	o.IngressLimit = &v
 }
 
+// GetIngressUnit returns the IngressUnit field value if set, zero value otherwise.
+func (o *OsgPortBandCtrlVO) GetIngressUnit() int32 {
+	if o == nil || IsNil(o.IngressUnit) {
+		var ret int32
+		return ret
+	}
+	return *o.IngressUnit
+}
+
+// GetIngressUnitOk returns a tuple with the IngressUnit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortBandCtrlVO) GetIngressUnitOk() (*int32, bool) {
+	if o == nil || IsNil(o.IngressUnit) {
+		return nil, false
+	}
+	return o.IngressUnit, true
+}
+
+// HasIngressUnit returns a boolean if a field has been set.
+func (o *OsgPortBandCtrlVO) HasIngressUnit() bool {
+	if o != nil && !IsNil(o.IngressUnit) {
+		return true
+	}
+
+	return false
+}
+
+// SetIngressUnit gets a reference to the given int32 and assigns it to the IngressUnit field.
+func (o *OsgPortBandCtrlVO) SetIngressUnit(v int32) {
+	o.IngressUnit = &v
+}
+
+// GetLimitRange returns the LimitRange field value if set, zero value otherwise.
+func (o *OsgPortBandCtrlVO) GetLimitRange() []BandCtrlLimitRangeVO {
+	if o == nil || IsNil(o.LimitRange) {
+		var ret []BandCtrlLimitRangeVO
+		return ret
+	}
+	return o.LimitRange
+}
+
+// GetLimitRangeOk returns a tuple with the LimitRange field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortBandCtrlVO) GetLimitRangeOk() ([]BandCtrlLimitRangeVO, bool) {
+	if o == nil || IsNil(o.LimitRange) {
+		return nil, false
+	}
+	return o.LimitRange, true
+}
+
+// HasLimitRange returns a boolean if a field has been set.
+func (o *OsgPortBandCtrlVO) HasLimitRange() bool {
+	if o != nil && !IsNil(o.LimitRange) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitRange gets a reference to the given []BandCtrlLimitRangeVO and assigns it to the LimitRange field.
+func (o *OsgPortBandCtrlVO) SetLimitRange(v []BandCtrlLimitRangeVO) {
+	o.LimitRange = v
+}
+
+// GetUnitSupport returns the UnitSupport field value if set, zero value otherwise.
+func (o *OsgPortBandCtrlVO) GetUnitSupport() []int32 {
+	if o == nil || IsNil(o.UnitSupport) {
+		var ret []int32
+		return ret
+	}
+	return o.UnitSupport
+}
+
+// GetUnitSupportOk returns a tuple with the UnitSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortBandCtrlVO) GetUnitSupportOk() ([]int32, bool) {
+	if o == nil || IsNil(o.UnitSupport) {
+		return nil, false
+	}
+	return o.UnitSupport, true
+}
+
+// HasUnitSupport returns a boolean if a field has been set.
+func (o *OsgPortBandCtrlVO) HasUnitSupport() bool {
+	if o != nil && !IsNil(o.UnitSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitSupport gets a reference to the given []int32 and assigns it to the UnitSupport field.
+func (o *OsgPortBandCtrlVO) SetUnitSupport(v []int32) {
+	o.UnitSupport = v
+}
+
 func (o OsgPortBandCtrlVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -174,9 +314,21 @@ func (o OsgPortBandCtrlVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EgressLimit) {
 		toSerialize["egressLimit"] = o.EgressLimit
 	}
+	if !IsNil(o.EgressUnit) {
+		toSerialize["egressUnit"] = o.EgressUnit
+	}
 	toSerialize["ingressEnable"] = o.IngressEnable
 	if !IsNil(o.IngressLimit) {
 		toSerialize["ingressLimit"] = o.IngressLimit
+	}
+	if !IsNil(o.IngressUnit) {
+		toSerialize["ingressUnit"] = o.IngressUnit
+	}
+	if !IsNil(o.LimitRange) {
+		toSerialize["limitRange"] = o.LimitRange
+	}
+	if !IsNil(o.UnitSupport) {
+		toSerialize["unitSupport"] = o.UnitSupport
 	}
 	return toSerialize, nil
 }

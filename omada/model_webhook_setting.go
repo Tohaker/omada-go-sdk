@@ -19,6 +19,8 @@ var _ MappedNullable = &WebhookSetting{}
 
 // WebhookSetting struct for WebhookSetting
 type WebhookSetting struct {
+	// Webhook ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Webhook setting last update time (ms)
 	LastTime *int64 `json:"lastTime,omitempty"`
 	// Webhook Name
@@ -33,7 +35,8 @@ type WebhookSetting struct {
 	UrlList []string `json:"urlList,omitempty"`
 	// Webhook URL Number
 	UrlNum *int32 `json:"urlNum,omitempty"`
-	// Webhook ID
+	// Webhook ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	WebhookId *string `json:"webhookId,omitempty"`
 }
 
@@ -52,6 +55,38 @@ func NewWebhookSetting() *WebhookSetting {
 func NewWebhookSettingWithDefaults() *WebhookSetting {
 	this := WebhookSetting{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *WebhookSetting) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WebhookSetting) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *WebhookSetting) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *WebhookSetting) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLastTime returns the LastTime field value if set, zero value otherwise.
@@ -279,6 +314,7 @@ func (o *WebhookSetting) SetUrlNum(v int32) {
 }
 
 // GetWebhookId returns the WebhookId field value if set, zero value otherwise.
+// Deprecated
 func (o *WebhookSetting) GetWebhookId() string {
 	if o == nil || IsNil(o.WebhookId) {
 		var ret string
@@ -289,6 +325,7 @@ func (o *WebhookSetting) GetWebhookId() string {
 
 // GetWebhookIdOk returns a tuple with the WebhookId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *WebhookSetting) GetWebhookIdOk() (*string, bool) {
 	if o == nil || IsNil(o.WebhookId) {
 		return nil, false
@@ -306,6 +343,7 @@ func (o *WebhookSetting) HasWebhookId() bool {
 }
 
 // SetWebhookId gets a reference to the given string and assigns it to the WebhookId field.
+// Deprecated
 func (o *WebhookSetting) SetWebhookId(v string) {
 	o.WebhookId = &v
 }
@@ -320,6 +358,9 @@ func (o WebhookSetting) MarshalJSON() ([]byte, error) {
 
 func (o WebhookSetting) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LastTime) {
 		toSerialize["lastTime"] = o.LastTime
 	}

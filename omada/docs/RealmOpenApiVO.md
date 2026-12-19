@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Eap** | [**[]EapMethodOpenApiVO**](EapMethodOpenApiVO.md) | EAP Method list.&lt;br /&gt;Note: Up to 4 entries are allowed for the EAP Method list. | 
-**Encoding** | **int32** | Encoding format.&lt;br /&gt;Parameter encoding should be a value as follows:[0:RFC4282;1:UTF-8]. | 
-**Name** | **string** | The name of the NAI realm. Usually the domain name of the service provider.&lt;br /&gt;Note: It should contain 1 to 64 UTF-8 characters. | 
+**Eap** | [**[]EapMethodOpenApiVO**](EapMethodOpenApiVO.md) | EAP Method list. Note: Up to 4 entries are allowed for the EAP Method list. Required. | 
+**Encoding** | **int32** | Encoding format. Parameter encoding should be a value as follows:[0:RFC4282;1:UTF-8]. Required. | 
+**Name** | **string** | The name of the NAI realm. Usually the domain name of the service provider. Note: It should contain 1 to 64 UTF-8 characters. Required. | 
 
 ## Methods
 

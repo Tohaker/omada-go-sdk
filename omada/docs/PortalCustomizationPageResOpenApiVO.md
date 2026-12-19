@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ImportedPortalPage** | Pointer to [**ImportedPortalPageResOpenApiVO**](ImportedPortalPageResOpenApiVO.md) |  | [optional] 
+**ImportedPortalPage** | Pointer to [**ImportedPortalPageResOpenApiVO**](ImportedPortalPageResOpenApiVO.md) | Imported portal page setting, required when parameter [pageType] is 2 | [optional] 
 **PageType** | Pointer to **int32** | Page type, should be a value as follows: 1: Use default page, 2: use uploaded page. Required when portal auth type is not 4: External Portal Server | [optional] 
-**PortalCustomize** | Pointer to [**PortalCustomizeResOpenApiVO**](PortalCustomizeResOpenApiVO.md) |  | [optional] 
+**PortalCustomize** | Pointer to [**PortalCustomizeResOpenApiVO**](PortalCustomizeResOpenApiVO.md) | Portal customize setting, required when parameter [pageType] is 1 | [optional] 
 
 ## Methods
 

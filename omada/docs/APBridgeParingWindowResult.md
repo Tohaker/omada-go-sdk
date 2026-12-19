@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientAps** | Pointer to [**[]ApBridgeClientApOpenApiVO**](ApBridgeClientApOpenApiVO.md) |  | [optional] 
-**Countdown** | Pointer to **int64** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
+**ClientAps** | Pointer to [**[]ApBridgeClientApOpenApiVO**](ApBridgeClientApOpenApiVO.md) | List of client APs detected during the pairing window. | [optional] 
+**Countdown** | Pointer to **int64** | Elapsed time since the pairing window started, unit: millisecond. | [optional] 
+**Status** | Pointer to **int32** | Pairing window status, 0: Off; 1: On. | [optional] 
 
 ## Methods
 

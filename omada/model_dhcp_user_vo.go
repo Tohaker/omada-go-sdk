@@ -19,9 +19,10 @@ var _ MappedNullable = &DhcpUserVO{}
 
 // DhcpUserVO struct for DhcpUserVO
 type DhcpUserVO struct {
+	// Whether the DHCP user can be added to DHCP reservation
+	EnableAdd *bool `json:"enableAdd,omitempty"`
 	// IP Address
 	IpAddress *string `json:"ipAddress,omitempty"`
-	IpLong *int64 `json:"ipLong,omitempty"`
 	// Left Lease Time
 	LeftLeaseTime *string `json:"leftLeaseTime,omitempty"`
 	// Mac Address
@@ -67,6 +68,38 @@ func NewDhcpUserVOWithDefaults() *DhcpUserVO {
 	return &this
 }
 
+// GetEnableAdd returns the EnableAdd field value if set, zero value otherwise.
+func (o *DhcpUserVO) GetEnableAdd() bool {
+	if o == nil || IsNil(o.EnableAdd) {
+		var ret bool
+		return ret
+	}
+	return *o.EnableAdd
+}
+
+// GetEnableAddOk returns a tuple with the EnableAdd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DhcpUserVO) GetEnableAddOk() (*bool, bool) {
+	if o == nil || IsNil(o.EnableAdd) {
+		return nil, false
+	}
+	return o.EnableAdd, true
+}
+
+// HasEnableAdd returns a boolean if a field has been set.
+func (o *DhcpUserVO) HasEnableAdd() bool {
+	if o != nil && !IsNil(o.EnableAdd) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnableAdd gets a reference to the given bool and assigns it to the EnableAdd field.
+func (o *DhcpUserVO) SetEnableAdd(v bool) {
+	o.EnableAdd = &v
+}
+
 // GetIpAddress returns the IpAddress field value if set, zero value otherwise.
 func (o *DhcpUserVO) GetIpAddress() string {
 	if o == nil || IsNil(o.IpAddress) {
@@ -97,38 +130,6 @@ func (o *DhcpUserVO) HasIpAddress() bool {
 // SetIpAddress gets a reference to the given string and assigns it to the IpAddress field.
 func (o *DhcpUserVO) SetIpAddress(v string) {
 	o.IpAddress = &v
-}
-
-// GetIpLong returns the IpLong field value if set, zero value otherwise.
-func (o *DhcpUserVO) GetIpLong() int64 {
-	if o == nil || IsNil(o.IpLong) {
-		var ret int64
-		return ret
-	}
-	return *o.IpLong
-}
-
-// GetIpLongOk returns a tuple with the IpLong field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DhcpUserVO) GetIpLongOk() (*int64, bool) {
-	if o == nil || IsNil(o.IpLong) {
-		return nil, false
-	}
-	return o.IpLong, true
-}
-
-// HasIpLong returns a boolean if a field has been set.
-func (o *DhcpUserVO) HasIpLong() bool {
-	if o != nil && !IsNil(o.IpLong) {
-		return true
-	}
-
-	return false
-}
-
-// SetIpLong gets a reference to the given int64 and assigns it to the IpLong field.
-func (o *DhcpUserVO) SetIpLong(v int64) {
-	o.IpLong = &v
 }
 
 // GetLeftLeaseTime returns the LeftLeaseTime field value if set, zero value otherwise.
@@ -557,11 +558,11 @@ func (o DhcpUserVO) MarshalJSON() ([]byte, error) {
 
 func (o DhcpUserVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.EnableAdd) {
+		toSerialize["enableAdd"] = o.EnableAdd
+	}
 	if !IsNil(o.IpAddress) {
 		toSerialize["ipAddress"] = o.IpAddress
-	}
-	if !IsNil(o.IpLong) {
-		toSerialize["ipLong"] = o.IpLong
 	}
 	if !IsNil(o.LeftLeaseTime) {
 		toSerialize["leftLeaseTime"] = o.LeftLeaseTime

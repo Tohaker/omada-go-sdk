@@ -19,7 +19,7 @@ import (
 // checks if the DomainOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DomainOpenApiVO{}
 
-// DomainOpenApiVO Domain info. Handle situations where there are ports, [type] value of 7 is required
+// DomainOpenApiVO struct for DomainOpenApiVO
 type DomainOpenApiVO struct {
 	// Domain address, should be a valid domain address
 	Address string `json:"address"`

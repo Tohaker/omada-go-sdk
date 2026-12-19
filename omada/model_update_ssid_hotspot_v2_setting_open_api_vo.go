@@ -25,13 +25,13 @@ type UpdateSsidHotspotV2SettingOpenApiVO struct {
 	AvailabilityIpv4 *int32 `json:"availabilityIpv4,omitempty"`
 	// Available type information of IPv6 addresses.<br /> Parameter availabilityIpv6 should be a value as follows: [0: Address type not available; 1: Address type available; 2: Availability of the address type not known].
 	AvailabilityIpv6 *int32 `json:"availabilityIpv6,omitempty"`
-	// Whether to enable DGAF(downstream group-addressed forwarding) disable mode.<br />In DGAF disable mode, the AP will not forward downstream multicast and broadcast packets.
+	// Whether to enable DGAF(downstream group-addressed forwarding) disable mode. true: enabled; false: disabled.<br />In DGAF disable mode, the AP will not forward downstream multicast and broadcast packets.
 	DgafDisable *bool `json:"dgafDisable,omitempty"`
 	// Homogenous Extended Service Set Identifier, it is used to identify the same type of ESS network set.<br />Note: HESSID should be consistent with one of the BSSIDs of the APs in the zone.
 	HeSsid *string `json:"heSsid,omitempty"`
-	// Whether Hotspot2.0 is enabled.<br />If hotspot2.0 is disabled, other parameters in Hotspot2.0 will be invalid.
+	// Whether Hotspot2.0 is enabled. true: enabled; false: disabled.<br />If hotspot2.0 is disabled, other parameters in Hotspot2.0 will be invalid. Required.
 	HotspotV2Enable bool `json:"hotspotV2Enable"`
-	// Internet access support status (network reachability), which indicates that the network is allowed to access the Internet.
+	// Internet access support status (network reachability). true: the network is allowed to access the Internet; false: the network is not allowed to access the Internet.
 	Internet *bool `json:"internet,omitempty"`
 	// Specify the 802.11u network type.<br /> Parameter networkType should be a value as follows: [0: Private network; 1: Private network with guest access; 2: Chargeable public network; 3: Free public network; 4: Personal device network; 5: Emergency services only network; 14: Test or experimental; 15: Wildcard].
 	NetworkType *int32 `json:"networkType,omitempty"`
@@ -45,6 +45,7 @@ type UpdateSsidHotspotV2SettingOpenApiVO struct {
 	RealmList []RealmOpenApiVO `json:"realmList,omitempty"`
 	// Roaming Consortium Oi list, enter the 802.11u roaming organization identifiers.<br />Note: Up to 3 entries are allowed for the Roaming Consortium Oi list.
 	RoamingConsortiumOi []RoamingConsortiumOiOpenApiVO `json:"roamingConsortiumOi,omitempty"`
+	// Indicates the venue information using the combination of the network's venue group and venue type (using the international building code).
 	VenueInfo *VenueInfoOpenApiVO `json:"venueInfo,omitempty"`
 }
 

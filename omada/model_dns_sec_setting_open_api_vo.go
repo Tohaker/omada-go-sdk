@@ -19,9 +19,9 @@ import (
 // checks if the DnsSecSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DnsSecSettingOpenApiVO{}
 
-// DnsSecSettingOpenApiVO DNS proxy DNSSEC setting, valid when parameter [type] is 0
+// DnsSecSettingOpenApiVO struct for DnsSecSettingOpenApiVO
 type DnsSecSettingOpenApiVO struct {
-	// Bogus DNS reply policy type. ReplyPolicy should be a value as follows: 0: Pass, 1: Drop
+	// Bogus DNS reply policy type. replyPolicy should be a value as follows: 0: Pass; 1: Drop.
 	ReplyPolicy int32 `json:"replyPolicy"`
 	// DNS Server IP list, Up to 2 entries are allowed for the server list
 	Servers []string `json:"servers"`

@@ -19,7 +19,9 @@ var _ MappedNullable = &DeviceClientStatVO{}
 
 // DeviceClientStatVO struct for DeviceClientStatVO
 type DeviceClientStatVO struct {
+	// Number of clients on this device. The default value is 0.
 	Clients *int32 `json:"clients,omitempty"`
+	// Statistics timestamp.
 	Time *int64 `json:"time,omitempty"`
 }
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) |  | [optional] 
-**DeviceHealthScoreDetail** | Pointer to [**SiteDeviceSubHealthScoreVO**](SiteDeviceSubHealthScoreVO.md) |  | [optional] 
-**IncidentDetail** | Pointer to [**AnomalyStateVO**](AnomalyStateVO.md) |  | [optional] 
-**WanScoreDetail** | Pointer to [**WanHealthListVO**](WanHealthListVO.md) |  | [optional] 
+**ClientHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) | Client health score detail | [optional] 
+**DeviceHealthScoreDetail** | Pointer to [**SiteDeviceSubHealthScoreVO**](SiteDeviceSubHealthScoreVO.md) | Device health score detail | [optional] 
+**IncidentDetail** | Pointer to [**AnomalyStateVO**](AnomalyStateVO.md) | Incident counts of different severity levels | [optional] 
+**WanScoreDetail** | Pointer to [**WanHealthListVO**](WanHealthListVO.md) | WAN health score detail | [optional] 
 
 ## Methods
 

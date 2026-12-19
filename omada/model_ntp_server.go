@@ -17,7 +17,7 @@ import (
 // checks if the NtpServer type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NtpServer{}
 
-// NtpServer NTP server address; Up to 5 entries are allowed for the NTP server address list.
+// NtpServer struct for NtpServer
 type NtpServer struct {
 	// NTP server address.
 	Address *string `json:"address,omitempty"`

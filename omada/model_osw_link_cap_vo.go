@@ -17,7 +17,7 @@ import (
 // checks if the OswLinkCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswLinkCapVO{}
 
-// OswLinkCapVO Port Capability
+// OswLinkCapVO struct for OswLinkCapVO
 type OswLinkCapVO struct {
 	// Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`

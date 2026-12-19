@@ -21,6 +21,7 @@ var _ MappedNullable = &BatchSiteFileServerRestoreVO{}
 
 // BatchSiteFileServerRestoreVO struct for BatchSiteFileServerRestoreVO
 type BatchSiteFileServerRestoreVO struct {
+	// File server configuration.
 	ServerConfig FileServerOpenApiVO `json:"serverConfig"`
 	// Sites to restore.
 	SiteInfos []FileServerSiteRestoreVO `json:"siteInfos"`

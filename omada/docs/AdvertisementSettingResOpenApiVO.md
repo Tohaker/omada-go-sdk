@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enable** | Pointer to **bool** | Whether to enable Advertisement setting | [optional] 
-**PictureInterval** | Pointer to **int32** | Advertisement picture interval, should be within the range of 1–10 seconds | [optional] 
+**PictureInterval** | Pointer to **int32** | Advertisement picture interval, should be within the range of 1–10 seconds. unit: second | [optional] 
 **Pictures** | Pointer to [**[]PortalPictureInfo**](PortalPictureInfo.md) | Advertisement picture list. Up to 5 entries are allowed for the pictures list | [optional] 
 **SkipDelay** | Pointer to **int32** | Skip delay, should be within the range of 1–10, time unit is second. | [optional] 
 **SkipEnable** | Pointer to **bool** | Whether to allow users to skip the advertisement | [optional] 
-**TotalDuration** | Pointer to **int32** | Total duration of advertisement, should be within the range of 1–30 seconds | [optional] 
+**TotalDuration** | Pointer to **int32** | Total duration of advertisement, should be within the range of 1–30 seconds. unit: second | [optional] 
 
 ## Methods
 

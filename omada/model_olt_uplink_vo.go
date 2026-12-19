@@ -17,7 +17,7 @@ import (
 // checks if the OltUplinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OltUplinkVO{}
 
-// OltUplinkVO Up-link device
+// OltUplinkVO struct for OltUplinkVO
 type OltUplinkVO struct {
 	// HwVersion
 	HwVersion *string `json:"hwVersion,omitempty"`

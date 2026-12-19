@@ -19,7 +19,7 @@ import (
 // checks if the OswDhcpServerRangeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDhcpServerRangeVO{}
 
-// OswDhcpServerRangeVO The list of DHCP Range
+// OswDhcpServerRangeVO struct for OswDhcpServerRangeVO
 type OswDhcpServerRangeVO struct {
 	// DHCP Range End IP
 	EndIp string `json:"endIp"`

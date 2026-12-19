@@ -25,7 +25,7 @@ type GatewayQoSAPI interface {
 	/*
 	CreateBwCtrl Create new bandwidth control rule
 
-	Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
+	Create new bandwidth control rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type GatewayQoSAPI interface {
 	/*
 	CreateClassRule Create new class rule
 
-	Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+	Create new class rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,15 +57,15 @@ type GatewayQoSAPI interface {
 	/*
 	DeleteBwCtrl Delete an existing bandwidth control rule
 
-	Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bandwidth control rule ID
+	@param bwcId Bandwidth control rule ID
 	@return GatewayQoSAPIDeleteBwCtrlRequest
 	*/
-	DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIDeleteBwCtrlRequest
+	DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, bwcId string) GatewayQoSAPIDeleteBwCtrlRequest
 
 	// DeleteBwCtrlExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -74,15 +74,15 @@ type GatewayQoSAPI interface {
 	/*
 	DeleteClassRule Delete an existing class rule
 
-	Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Class rule ID
+	@param classRuleId Class rule ID
 	@return GatewayQoSAPIDeleteClassRuleRequest
 	*/
-	DeleteClassRule(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIDeleteClassRuleRequest
+	DeleteClassRule(ctx context.Context, omadacId string, siteId string, classRuleId string) GatewayQoSAPIDeleteClassRuleRequest
 
 	// DeleteClassRuleExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -91,7 +91,7 @@ type GatewayQoSAPI interface {
 	/*
 	GetBandwidthCtrlGrid Get bandwidth control rule list
 
-	Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
+	Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -101,13 +101,13 @@ type GatewayQoSAPI interface {
 	GetBandwidthCtrlGrid(ctx context.Context, omadacId string, siteId string) GatewayQoSAPIGetBandwidthCtrlGridRequest
 
 	// GetBandwidthCtrlGridExecute executes the request
-	//  @return OperationResponseGridVOQosBwcDetailOpenApiVO
-	GetBandwidthCtrlGridExecute(r GatewayQoSAPIGetBandwidthCtrlGridRequest) (*OperationResponseGridVOQosBwcDetailOpenApiVO, *http.Response, error)
+	//  @return OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO
+	GetBandwidthCtrlGridExecute(r GatewayQoSAPIGetBandwidthCtrlGridRequest) (*OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO, *http.Response, error)
 
 	/*
 	GetClassRuleGrid Get class rule list
 
-	Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,9 +121,9 @@ type GatewayQoSAPI interface {
 	GetClassRuleGridExecute(r GatewayQoSAPIGetClassRuleGridRequest) (*OperationResponseGridVOClassRuleDetailOpenApiVO, *http.Response, error)
 
 	/*
-	GetQosWans Get WAN ports info for Gateway QoS
+	GetQosWans Get WAN ports info for gateway QoS
 
-	Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,9 +137,9 @@ type GatewayQoSAPI interface {
 	GetQosWansExecute(r GatewayQoSAPIGetQosWansRequest) (*OperationResponseResponseDataVOQosBwcWanInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetTagOut Get Tag Outbound Traffic info
+	GetTagOut Get tag Outbound traffic info
 
-	Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,7 +155,7 @@ type GatewayQoSAPI interface {
 	/*
 	GetVoip Get VoIP Prioritization info
 
-	Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -171,15 +171,15 @@ type GatewayQoSAPI interface {
 	/*
 	ModifyBwCtrl Modify an existing bandwidth control rule
 
-	Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
+	Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bandwidth control rule ID
+	@param bwcId Bandwidth control rule ID
 	@return GatewayQoSAPIModifyBwCtrlRequest
 	*/
-	ModifyBwCtrl(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIModifyBwCtrlRequest
+	ModifyBwCtrl(ctx context.Context, omadacId string, siteId string, bwcId string) GatewayQoSAPIModifyBwCtrlRequest
 
 	// ModifyBwCtrlExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -188,24 +188,24 @@ type GatewayQoSAPI interface {
 	/*
 	ModifyClassRule Modify an existing class rule
 
-	Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+	Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Class rule ID
+	@param classRuleId Class rule ID
 	@return GatewayQoSAPIModifyClassRuleRequest
 	*/
-	ModifyClassRule(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIModifyClassRuleRequest
+	ModifyClassRule(ctx context.Context, omadacId string, siteId string, classRuleId string) GatewayQoSAPIModifyClassRuleRequest
 
 	// ModifyClassRuleExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyClassRuleExecute(r GatewayQoSAPIModifyClassRuleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyTagOut Modify Tag Outbound Traffic info
+	ModifyTagOut Modify tag Outbound traffic info
 
-	Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
+	Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -221,7 +221,7 @@ type GatewayQoSAPI interface {
 	/*
 	ModifyVoip Modify VoIP Prioritization info
 
-	Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
+	Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -233,6 +233,22 @@ type GatewayQoSAPI interface {
 	// ModifyVoipExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyVoipExecute(r GatewayQoSAPIModifyVoipRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	QuerySiteDeviceAndClient Query site device and clients
+
+	Query Devices and Clients on site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return GatewayQoSAPIQuerySiteDeviceAndClientRequest
+	*/
+	QuerySiteDeviceAndClient(ctx context.Context, omadacId string, siteId string) GatewayQoSAPIQuerySiteDeviceAndClientRequest
+
+	// QuerySiteDeviceAndClientExecute executes the request
+	//  @return OperationResponseGridVODeviceInfoVO
+	QuerySiteDeviceAndClientExecute(r GatewayQoSAPIQuerySiteDeviceAndClientRequest) (*OperationResponseGridVODeviceInfoVO, *http.Response, error)
 }
 
 // GatewayQoSAPIService GatewayQoSAPI service
@@ -258,7 +274,7 @@ func (r GatewayQoSAPICreateBwCtrlRequest) Execute() (*OperationResponseResponseI
 /*
 CreateBwCtrl Create new bandwidth control rule
 
-Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
+Create new bandwidth control rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -390,7 +406,7 @@ func (r GatewayQoSAPICreateClassRuleRequest) Execute() (*OperationResponseRespon
 /*
 CreateClassRule Create new class rule
 
-Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+Create new class rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -507,7 +523,7 @@ type GatewayQoSAPIDeleteBwCtrlRequest struct {
 	ApiService GatewayQoSAPI
 	omadacId string
 	siteId string
-	id string
+	bwcId string
 }
 
 func (r GatewayQoSAPIDeleteBwCtrlRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -517,21 +533,21 @@ func (r GatewayQoSAPIDeleteBwCtrlRequest) Execute() (*OperationResponseWithoutRe
 /*
 DeleteBwCtrl Delete an existing bandwidth control rule
 
-Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bandwidth control rule ID
+ @param bwcId Bandwidth control rule ID
  @return GatewayQoSAPIDeleteBwCtrlRequest
 */
-func (a *GatewayQoSAPIService) DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIDeleteBwCtrlRequest {
+func (a *GatewayQoSAPIService) DeleteBwCtrl(ctx context.Context, omadacId string, siteId string, bwcId string) GatewayQoSAPIDeleteBwCtrlRequest {
 	return GatewayQoSAPIDeleteBwCtrlRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		bwcId: bwcId,
 	}
 }
 
@@ -550,10 +566,10 @@ func (a *GatewayQoSAPIService) DeleteBwCtrlExecute(r GatewayQoSAPIDeleteBwCtrlRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{bwcId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"bwcId"+"}", url.PathEscape(parameterValueToString(r.bwcId, "bwcId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -632,7 +648,7 @@ type GatewayQoSAPIDeleteClassRuleRequest struct {
 	ApiService GatewayQoSAPI
 	omadacId string
 	siteId string
-	id string
+	classRuleId string
 }
 
 func (r GatewayQoSAPIDeleteClassRuleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -642,21 +658,21 @@ func (r GatewayQoSAPIDeleteClassRuleRequest) Execute() (*OperationResponseWithou
 /*
 DeleteClassRule Delete an existing class rule
 
-Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Class rule ID
+ @param classRuleId Class rule ID
  @return GatewayQoSAPIDeleteClassRuleRequest
 */
-func (a *GatewayQoSAPIService) DeleteClassRule(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIDeleteClassRuleRequest {
+func (a *GatewayQoSAPIService) DeleteClassRule(ctx context.Context, omadacId string, siteId string, classRuleId string) GatewayQoSAPIDeleteClassRuleRequest {
 	return GatewayQoSAPIDeleteClassRuleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		classRuleId: classRuleId,
 	}
 }
 
@@ -675,10 +691,10 @@ func (a *GatewayQoSAPIService) DeleteClassRuleExecute(r GatewayQoSAPIDeleteClass
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{classRuleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"classRuleId"+"}", url.PathEscape(parameterValueToString(r.classRuleId, "classRuleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -761,26 +777,26 @@ type GatewayQoSAPIGetBandwidthCtrlGridRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r GatewayQoSAPIGetBandwidthCtrlGridRequest) Page(page int32) GatewayQoSAPIGetBandwidthCtrlGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r GatewayQoSAPIGetBandwidthCtrlGridRequest) PageSize(pageSize int32) GatewayQoSAPIGetBandwidthCtrlGridRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r GatewayQoSAPIGetBandwidthCtrlGridRequest) Execute() (*OperationResponseGridVOQosBwcDetailOpenApiVO, *http.Response, error) {
+func (r GatewayQoSAPIGetBandwidthCtrlGridRequest) Execute() (*OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetBandwidthCtrlGridExecute(r)
 }
 
 /*
 GetBandwidthCtrlGrid Get bandwidth control rule list
 
-Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.
+Get bandwidth control rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -797,13 +813,13 @@ func (a *GatewayQoSAPIService) GetBandwidthCtrlGrid(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponseGridVOQosBwcDetailOpenApiVO
-func (a *GatewayQoSAPIService) GetBandwidthCtrlGridExecute(r GatewayQoSAPIGetBandwidthCtrlGridRequest) (*OperationResponseGridVOQosBwcDetailOpenApiVO, *http.Response, error) {
+//  @return OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO
+func (a *GatewayQoSAPIService) GetBandwidthCtrlGridExecute(r GatewayQoSAPIGetBandwidthCtrlGridRequest) (*OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOQosBwcDetailOpenApiVO
+		localVarReturnValue  *OperationResponseQosBwcOpenApiGridVOQosBwcDetailOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayQoSAPIService.GetBandwidthCtrlGrid")
@@ -818,15 +834,21 @@ func (a *GatewayQoSAPIService) GetBandwidthCtrlGridExecute(r GatewayQoSAPIGetBan
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -904,13 +926,13 @@ type GatewayQoSAPIGetClassRuleGridRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r GatewayQoSAPIGetClassRuleGridRequest) Page(page int32) GatewayQoSAPIGetClassRuleGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r GatewayQoSAPIGetClassRuleGridRequest) PageSize(pageSize int32) GatewayQoSAPIGetClassRuleGridRequest {
 	r.pageSize = &pageSize
 	return r
@@ -923,7 +945,7 @@ func (r GatewayQoSAPIGetClassRuleGridRequest) Execute() (*OperationResponseGridV
 /*
 GetClassRuleGrid Get class rule list
 
-Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get class rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -961,15 +983,21 @@ func (a *GatewayQoSAPIService) GetClassRuleGridExecute(r GatewayQoSAPIGetClassRu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1050,9 +1078,9 @@ func (r GatewayQoSAPIGetQosWansRequest) Execute() (*OperationResponseResponseDat
 }
 
 /*
-GetQosWans Get WAN ports info for Gateway QoS
+GetQosWans Get WAN ports info for gateway QoS
 
-Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get WAN ports info for Gateway QoS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1171,9 +1199,9 @@ func (r GatewayQoSAPIGetTagOutRequest) Execute() (*OperationResponseTagOutConfig
 }
 
 /*
-GetTagOut Get Tag Outbound Traffic info
+GetTagOut Get tag Outbound traffic info
 
-Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1294,7 +1322,7 @@ func (r GatewayQoSAPIGetVoipRequest) Execute() (*OperationResponseVoipOpenApiVO,
 /*
 GetVoip Get VoIP Prioritization info
 
-Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1406,7 +1434,7 @@ type GatewayQoSAPIModifyBwCtrlRequest struct {
 	ApiService GatewayQoSAPI
 	omadacId string
 	siteId string
-	id string
+	bwcId string
 	qosBwcEditOpenApiVO *QosBwcEditOpenApiVO
 }
 
@@ -1422,21 +1450,21 @@ func (r GatewayQoSAPIModifyBwCtrlRequest) Execute() (*OperationResponseWithoutRe
 /*
 ModifyBwCtrl Modify an existing bandwidth control rule
 
-Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
+Modify an existing bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43304  -  The bandwidth control entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bandwidth control rule ID
+ @param bwcId Bandwidth control rule ID
  @return GatewayQoSAPIModifyBwCtrlRequest
 */
-func (a *GatewayQoSAPIService) ModifyBwCtrl(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIModifyBwCtrlRequest {
+func (a *GatewayQoSAPIService) ModifyBwCtrl(ctx context.Context, omadacId string, siteId string, bwcId string) GatewayQoSAPIModifyBwCtrlRequest {
 	return GatewayQoSAPIModifyBwCtrlRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		bwcId: bwcId,
 	}
 }
 
@@ -1455,10 +1483,10 @@ func (a *GatewayQoSAPIService) ModifyBwCtrlExecute(r GatewayQoSAPIModifyBwCtrlRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/bwcs/{bwcId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"bwcId"+"}", url.PathEscape(parameterValueToString(r.bwcId, "bwcId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1542,7 +1570,7 @@ type GatewayQoSAPIModifyClassRuleRequest struct {
 	ApiService GatewayQoSAPI
 	omadacId string
 	siteId string
-	id string
+	classRuleId string
 	classRuleOpenApiVO *ClassRuleOpenApiVO
 }
 
@@ -1558,21 +1586,21 @@ func (r GatewayQoSAPIModifyClassRuleRequest) Execute() (*OperationResponseWithou
 /*
 ModifyClassRule Modify an existing class rule
 
-Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+Modify an existing class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43306  -  The class rule does not exist.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Class rule ID
+ @param classRuleId Class rule ID
  @return GatewayQoSAPIModifyClassRuleRequest
 */
-func (a *GatewayQoSAPIService) ModifyClassRule(ctx context.Context, omadacId string, siteId string, id string) GatewayQoSAPIModifyClassRuleRequest {
+func (a *GatewayQoSAPIService) ModifyClassRule(ctx context.Context, omadacId string, siteId string, classRuleId string) GatewayQoSAPIModifyClassRuleRequest {
 	return GatewayQoSAPIModifyClassRuleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		classRuleId: classRuleId,
 	}
 }
 
@@ -1591,10 +1619,10 @@ func (a *GatewayQoSAPIService) ModifyClassRuleExecute(r GatewayQoSAPIModifyClass
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/qos/gateway/class-rules/{classRuleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"classRuleId"+"}", url.PathEscape(parameterValueToString(r.classRuleId, "classRuleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1691,9 +1719,9 @@ func (r GatewayQoSAPIModifyTagOutRequest) Execute() (*OperationResponseWithoutRe
 }
 
 /*
-ModifyTagOut Modify Tag Outbound Traffic info
+ModifyTagOut Modify tag Outbound traffic info
 
-Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
+Modify Tag Outbound Traffic info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1825,7 +1853,7 @@ func (r GatewayQoSAPIModifyVoipRequest) Execute() (*OperationResponseWithoutResu
 /*
 ModifyVoip Modify VoIP Prioritization info
 
-Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
+Modify VoIP Prioritization info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1886,6 +1914,165 @@ func (a *GatewayQoSAPIService) ModifyVoipExecute(r GatewayQoSAPIModifyVoipReques
 	}
 	// body params
 	localVarPostBody = r.voipOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GatewayQoSAPIQuerySiteDeviceAndClientRequest struct {
+	ctx context.Context
+	ApiService GatewayQoSAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r GatewayQoSAPIQuerySiteDeviceAndClientRequest) Page(page int32) GatewayQoSAPIQuerySiteDeviceAndClientRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r GatewayQoSAPIQuerySiteDeviceAndClientRequest) PageSize(pageSize int32) GatewayQoSAPIQuerySiteDeviceAndClientRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy parameter to search Name
+func (r GatewayQoSAPIQuerySiteDeviceAndClientRequest) SearchKey(searchKey string) GatewayQoSAPIQuerySiteDeviceAndClientRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r GatewayQoSAPIQuerySiteDeviceAndClientRequest) Execute() (*OperationResponseGridVODeviceInfoVO, *http.Response, error) {
+	return r.ApiService.QuerySiteDeviceAndClientExecute(r)
+}
+
+/*
+QuerySiteDeviceAndClient Query site device and clients
+
+Query Devices and Clients on site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return GatewayQoSAPIQuerySiteDeviceAndClientRequest
+*/
+func (a *GatewayQoSAPIService) QuerySiteDeviceAndClient(ctx context.Context, omadacId string, siteId string) GatewayQoSAPIQuerySiteDeviceAndClientRequest {
+	return GatewayQoSAPIQuerySiteDeviceAndClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceInfoVO
+func (a *GatewayQoSAPIService) QuerySiteDeviceAndClientExecute(r GatewayQoSAPIQuerySiteDeviceAndClientRequest) (*OperationResponseGridVODeviceInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayQoSAPIService.QuerySiteDeviceAndClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/device-and-client"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

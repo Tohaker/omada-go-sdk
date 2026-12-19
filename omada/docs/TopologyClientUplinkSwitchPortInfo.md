@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **LagId** | Pointer to **int32** | Lag Id. | [optional] 
-**LagPort** | Pointer to **[]int32** | Lag Ports. | [optional] 
+**LagPorts** | Pointer to **[]int32** | Lag Ports. | [optional] 
 **Port** | Pointer to **int32** | Real Port Number or Port Number of Lag. | [optional] 
 **StandardPort** | Pointer to **string** | Standard Port of Stack, for Uplink Device is Stack. | [optional] 
 
@@ -53,30 +53,30 @@ SetLagId sets LagId field to given value.
 
 HasLagId returns a boolean if a field has been set.
 
-### GetLagPort
+### GetLagPorts
 
-`func (o *TopologyClientUplinkSwitchPortInfo) GetLagPort() []int32`
+`func (o *TopologyClientUplinkSwitchPortInfo) GetLagPorts() []int32`
 
-GetLagPort returns the LagPort field if non-nil, zero value otherwise.
+GetLagPorts returns the LagPorts field if non-nil, zero value otherwise.
 
-### GetLagPortOk
+### GetLagPortsOk
 
-`func (o *TopologyClientUplinkSwitchPortInfo) GetLagPortOk() (*[]int32, bool)`
+`func (o *TopologyClientUplinkSwitchPortInfo) GetLagPortsOk() (*[]int32, bool)`
 
-GetLagPortOk returns a tuple with the LagPort field if it's non-nil, zero value otherwise
+GetLagPortsOk returns a tuple with the LagPorts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLagPort
+### SetLagPorts
 
-`func (o *TopologyClientUplinkSwitchPortInfo) SetLagPort(v []int32)`
+`func (o *TopologyClientUplinkSwitchPortInfo) SetLagPorts(v []int32)`
 
-SetLagPort sets LagPort field to given value.
+SetLagPorts sets LagPorts field to given value.
 
-### HasLagPort
+### HasLagPorts
 
-`func (o *TopologyClientUplinkSwitchPortInfo) HasLagPort() bool`
+`func (o *TopologyClientUplinkSwitchPortInfo) HasLagPorts() bool`
 
-HasLagPort returns a boolean if a field has been set.
+HasLagPorts returns a boolean if a field has been set.
 
 ### GetPort
 

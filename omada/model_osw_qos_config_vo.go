@@ -19,7 +19,7 @@ import (
 // checks if the OswQosConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswQosConfigVO{}
 
-// OswQosConfigVO Switch qos config
+// OswQosConfigVO struct for OswQosConfigVO
 type OswQosConfigVO struct {
 	// Dot1p Queue Mapping ID
 	Dot1pQueueMappingId string `json:"dot1pQueueMappingId"`

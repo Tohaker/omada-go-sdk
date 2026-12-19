@@ -17,7 +17,7 @@ import (
 // checks if the SelectMacsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectMacsVO{}
 
-// SelectMacsVO Parameter [selectMacs] should not be null when parameter [delete] is false. 
+// SelectMacsVO struct for SelectMacsVO
 type SelectMacsVO struct {
 	// MAC list. When parameter [selectType] is 'all', it should be null.When parameter [selectType] is 'include', it means the MAC list that needs to be included.When parameter [selectType] is 'exclude', it means the MAC list that needs to be excluded.
 	Macs []string `json:"macs,omitempty"`

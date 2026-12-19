@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Duration** | Pointer to **int64** | Duration of single voucher, unit: minutes | [optional] 
 **DurationType** | Pointer to **int32** | The duration type of the voucher. It should be a value as follows: 0: Client duration, each client expires after the duration is used. 1: Voucher duration, after reaching the voucher duration, clients using the voucher will expire | [optional] 
-**TotalDuration** | Pointer to **int64** | Total duration of vouchers, unit: minutes | [optional] 
+**TotalDuration** | Pointer to **int64** | Total duration of vouchers, unit: millisecond | [optional] 
 **UsedCount** | Pointer to **int32** | Used count of vouchers | [optional] 
 
 ## Methods

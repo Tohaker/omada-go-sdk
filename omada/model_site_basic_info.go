@@ -17,7 +17,7 @@ import (
 // checks if the SiteBasicInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteBasicInfo{}
 
-// SiteBasicInfo Site basic information on one page.
+// SiteBasicInfo struct for SiteBasicInfo
 type SiteBasicInfo struct {
 	// Site ID
 	Id *string `json:"id,omitempty"`

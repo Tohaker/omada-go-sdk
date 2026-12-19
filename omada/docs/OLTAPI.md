@@ -1,36 +1,30 @@
 # OLTAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**EditConfig**](OLTAPI.md#editconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit | Modify OLT description info
-[**EditConfigForMsp**](OLTAPI.md#editconfigformsp) | **Post** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit | Modify OLT description info(MSP mode)
-[**EditLagsConfigList**](OLTAPI.md#editlagsconfiglist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit | Batch modify ETH LAG(Link Aggregation Group) config
-[**EditManagementSystemInterfaces**](OLTAPI.md#editmanagementsysteminterfaces) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/edit | Modify OLT Management System Interface
-[**EditPortsConfigList**](OLTAPI.md#editportsconfiglist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit | Batch Modify ETH Unit1 port of olt
+[**EditLagsConfigList**](OLTAPI.md#editlagsconfiglist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/edit | Batch modify ETH LAG(link Aggregation group) config
+[**EditManagementSystemInterfaces**](OLTAPI.md#editmanagementsysteminterfaces) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/edit | Modify OLT management System interface
+[**EditPortsConfigList**](OLTAPI.md#editportsconfiglist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/edit | Batch modify ETH Unit1 port of OLT
 [**GetConfig**](OLTAPI.md#getconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs | Get OLT description info
-[**GetConfigForMsp**](OLTAPI.md#getconfigformsp) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs | Get OLT description info(MSP mode)
 [**GetDetail**](OLTAPI.md#getdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} | Get OLT info
-[**GetEthAndPonList**](OLTAPI.md#getethandponlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/eth-port/and/pon-port/list | Get pon port and eth port of OLT
-[**GetEthAndPonListForMsp**](OLTAPI.md#getethandponlistformsp) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list | Get pon port and eth port of OLT(MSP mode)
-[**GetLagsConfigList**](OLTAPI.md#getlagsconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list | Get ETH LAG(Link Aggregation Group) config list
+[**GetEthAndPonList**](OLTAPI.md#getethandponlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/eth-port/and/pon-port/list | Get PON port and ETH port of OLT
+[**GetLagsConfigList**](OLTAPI.md#getlagsconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/lags/list | Get ETH LAG(link Aggregation group) config list
+[**GetManagementSystemInterface**](OLTAPI.md#getmanagementsysteminterface) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface | Get OLT management System interface list
 [**GetManagementSystemInterfaces**](OLTAPI.md#getmanagementsysteminterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/get | Get OLT Management System Interface list
-[**GetOltDetailForMsp**](OLTAPI.md#getoltdetailformsp) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} | Get OLT info(MSP mode)
-[**GetOltPortsDDMStatus**](OLTAPI.md#getoltportsddmstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info | Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
-[**GetPortsConfigList**](OLTAPI.md#getportsconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list | Get ETH Unit1 port list of olt
-[**GetPortsConfigListForMsp**](OLTAPI.md#getportsconfiglistformsp) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list | Get ETH Unit1 port list of olt(MSP mode)
-[**ModifyOltConfig**](OLTAPI.md#modifyoltconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} | Modify olt config
-[**ModifyOltConfigForMsp**](OLTAPI.md#modifyoltconfigformsp) | **Patch** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac} | Modify olt config(MSP mode)
+[**GetOltPortsDDMStatus**](OLTAPI.md#getoltportsddmstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/olt/{deviceMac}/ddm/info | Query DDM(Digital Diagnostic Monitoring) status list of OLT port list
+[**GetPortsConfigList**](OLTAPI.md#getportsconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list | Get ETH Unit1 port list of OLT
+[**ModifyOltConfig**](OLTAPI.md#modifyoltconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac} | Modify OLT config
 [**MoveToSite**](OLTAPI.md#movetosite) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/olts/move | Move OLT to another site
-[**MspMoveToCustomer1**](OLTAPI.md#mspmovetocustomer1) | **Post** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move | Move OLT to another customer(MSP mode)
 [**RebootNow**](OLTAPI.md#rebootnow) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/system-tools/reboot/now | Reboot OLT
 
 
 
 ## EditConfig
 
-> DeviceResponseBodyVoid EditConfig(ctx, omadacId, siteId, deviceMac).SystemInfoAppModifyDTO(systemInfoAppModifyDTO).Execute()
+> OperationResponseDeviceResponseBodyVoid EditConfig(ctx, omadacId, siteId, deviceMac).SystemInfoAppModifyDTO(systemInfoAppModifyDTO).Execute()
 
 Modify OLT description info
 
@@ -61,7 +55,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.EditConfig``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditConfig`: DeviceResponseBodyVoid
+	// response from `EditConfig`: OperationResponseDeviceResponseBodyVoid
 	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.EditConfig`: %v\n", resp)
 }
 ```
@@ -90,88 +84,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeviceResponseBodyVoid**](DeviceResponseBodyVoid.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## EditConfigForMsp
-
-> DeviceResponseBodyVoid EditConfigForMsp(ctx, siteId, deviceMac, mspId, customerId).SystemInfoAppModifyDTO(systemInfoAppModifyDTO).Execute()
-
-Modify OLT description info(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	siteId := "siteId_example" // string | Site ID
-	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-	systemInfoAppModifyDTO := *openapiclient.NewSystemInfoAppModifyDTO() // SystemInfoAppModifyDTO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.EditConfigForMsp(context.Background(), siteId, deviceMac, mspId, customerId).SystemInfoAppModifyDTO(systemInfoAppModifyDTO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.EditConfigForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EditConfigForMsp`: DeviceResponseBodyVoid
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.EditConfigForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEditConfigForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **systemInfoAppModifyDTO** | [**SystemInfoAppModifyDTO**](SystemInfoAppModifyDTO.md) |  | 
-
-### Return type
-
-[**DeviceResponseBodyVoid**](DeviceResponseBodyVoid.md)
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
 
 ### Authorization
 
@@ -189,9 +102,9 @@ Name | Type | Description  | Notes
 
 ## EditLagsConfigList
 
-> DeviceResponseBodyVoid EditLagsConfigList(ctx, omadacId, siteId, deviceMac).EthLagPortAppListDTO(ethLagPortAppListDTO).Execute()
+> OperationResponseDeviceResponseBodyVoid EditLagsConfigList(ctx, omadacId, siteId, deviceMac).EthLagPortAppListDTO(ethLagPortAppListDTO).Execute()
 
-Batch modify ETH LAG(Link Aggregation Group) config
+Batch modify ETH LAG(link Aggregation group) config
 
 
 
@@ -220,7 +133,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.EditLagsConfigList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditLagsConfigList`: DeviceResponseBodyVoid
+	// response from `EditLagsConfigList`: OperationResponseDeviceResponseBodyVoid
 	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.EditLagsConfigList`: %v\n", resp)
 }
 ```
@@ -249,7 +162,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeviceResponseBodyVoid**](DeviceResponseBodyVoid.md)
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
 
 ### Authorization
 
@@ -269,7 +182,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult EditManagementSystemInterfaces(ctx, omadacId, siteId, deviceMac).ManagementSystemInterfaceDTO(managementSystemInterfaceDTO).Execute()
 
-Modify OLT Management System Interface
+Modify OLT management System interface
 
 
 
@@ -345,9 +258,9 @@ Name | Type | Description  | Notes
 
 ## EditPortsConfigList
 
-> DeviceResponseBodyVoid EditPortsConfigList(ctx, omadacId, siteId, deviceMac).EthUnit1PortAppListDTO(ethUnit1PortAppListDTO).Execute()
+> OperationResponseDeviceResponseBodyVoid EditPortsConfigList(ctx, omadacId, siteId, deviceMac).EthUnit1PortAppListDTO(ethUnit1PortAppListDTO).Execute()
 
-Batch Modify ETH Unit1 port of olt
+Batch modify ETH Unit1 port of OLT
 
 
 
@@ -376,7 +289,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.EditPortsConfigList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditPortsConfigList`: DeviceResponseBodyVoid
+	// response from `EditPortsConfigList`: OperationResponseDeviceResponseBodyVoid
 	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.EditPortsConfigList`: %v\n", resp)
 }
 ```
@@ -405,7 +318,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**DeviceResponseBodyVoid**](DeviceResponseBodyVoid.md)
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
 
 ### Authorization
 
@@ -475,85 +388,6 @@ Other parameters are passed through a pointer to a apiGetConfigRequest struct vi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseSystemInfoAppDTO**](OperationResponseSystemInfoAppDTO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetConfigForMsp
-
-> OperationResponseSystemInfoAppDTO GetConfigForMsp(ctx, siteId, deviceMac, mspId, customerId).Execute()
-
-Get OLT description info(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	siteId := "siteId_example" // string | Site ID
-	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.GetConfigForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.GetConfigForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetConfigForMsp`: OperationResponseSystemInfoAppDTO
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.GetConfigForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetConfigForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
 
 
 
@@ -656,7 +490,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseEthAndPonListDTO GetEthAndPonList(ctx, omadacId, siteId, deviceMac).Execute()
 
-Get pon port and eth port of OLT
+Get PON port and ETH port of OLT
 
 
 
@@ -728,87 +562,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetEthAndPonListForMsp
-
-> OperationResponseEthAndPonListDTO GetEthAndPonListForMsp(ctx, mspId, customerId, siteId).Execute()
-
-Get pon port and eth port of OLT(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.GetEthAndPonListForMsp(context.Background(), mspId, customerId, siteId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.GetEthAndPonListForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetEthAndPonListForMsp`: OperationResponseEthAndPonListDTO
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.GetEthAndPonListForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetEthAndPonListForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseEthAndPonListDTO**](OperationResponseEthAndPonListDTO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetLagsConfigList
 
 > OperationResponseListEthLagPortAppDTO GetLagsConfigList(ctx, omadacId, siteId, deviceMac).Execute()
 
-Get ETH LAG(Link Aggregation Group) config list
+Get ETH LAG(link Aggregation group) config list
 
 
 
@@ -865,6 +623,82 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseListEthLagPortAppDTO**](OperationResponseListEthLagPortAppDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetManagementSystemInterface
+
+> OperationResponseManagementSystemInterfaceDTO GetManagementSystemInterface(ctx, omadacId, siteId, deviceMac).Execute()
+
+Get OLT management System interface list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTAPI.GetManagementSystemInterface(context.Background(), omadacId, siteId, deviceMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.GetManagementSystemInterface``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetManagementSystemInterface`: OperationResponseManagementSystemInterfaceDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.GetManagementSystemInterface`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetManagementSystemInterfaceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseManagementSystemInterfaceDTO**](OperationResponseManagementSystemInterfaceDTO.md)
 
 ### Authorization
 
@@ -956,90 +790,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetOltDetailForMsp
-
-> OperationResponseOltDetailVO GetOltDetailForMsp(ctx, siteId, deviceMac, mspId, customerId).Execute()
-
-Get OLT info(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	siteId := "siteId_example" // string | Site ID
-	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.GetOltDetailForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.GetOltDetailForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetOltDetailForMsp`: OperationResponseOltDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.GetOltDetailForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetOltDetailForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-
-### Return type
-
-[**OperationResponseOltDetailVO**](OperationResponseOltDetailVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetOltPortsDDMStatus
 
 > OperationResponseListDDMStatusResultVO GetOltPortsDDMStatus(ctx, omadacId, siteId, deviceMac).DDMStatusRequestVO(dDMStatusRequestVO).Execute()
 
-Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+Query DDM(Digital Diagnostic Monitoring) status list of OLT port list
 
 
 
@@ -1117,7 +872,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListEthUnit1PortAppDTO GetPortsConfigList(ctx, omadacId, siteId, deviceMac).Execute()
 
-Get ETH Unit1 port list of olt
+Get ETH Unit1 port list of OLT
 
 
 
@@ -1189,90 +944,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetPortsConfigListForMsp
-
-> OperationResponseListEthUnit1PortAppDTO GetPortsConfigListForMsp(ctx, siteId, deviceMac, mspId, customerId).Execute()
-
-Get ETH Unit1 port list of olt(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	siteId := "siteId_example" // string | Site ID
-	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.GetPortsConfigListForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.GetPortsConfigListForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetPortsConfigListForMsp`: OperationResponseListEthUnit1PortAppDTO
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.GetPortsConfigListForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetPortsConfigListForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-
-### Return type
-
-[**OperationResponseListEthUnit1PortAppDTO**](OperationResponseListEthUnit1PortAppDTO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ModifyOltConfig
 
 > OperationResponseOltDetailVO ModifyOltConfig(ctx, omadacId, siteId, deviceMac).OltConfigModifyDTO(oltConfigModifyDTO).Execute()
 
-Modify olt config
+Modify OLT config
 
 
 
@@ -1346,87 +1022,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyOltConfigForMsp
-
-> OperationResponseOltDetailVO ModifyOltConfigForMsp(ctx, mspId, customerId, siteId, deviceMac).OltConfigModifyDTO(oltConfigModifyDTO).Execute()
-
-Modify olt config(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-	siteId := "siteId_example" // string | Site ID
-	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
-	oltConfigModifyDTO := *openapiclient.NewOltConfigModifyDTO() // OltConfigModifyDTO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.ModifyOltConfigForMsp(context.Background(), mspId, customerId, siteId, deviceMac).OltConfigModifyDTO(oltConfigModifyDTO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.ModifyOltConfigForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyOltConfigForMsp`: OperationResponseOltDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.ModifyOltConfigForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyOltConfigForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **oltConfigModifyDTO** | [**OltConfigModifyDTO**](OltConfigModifyDTO.md) |  | 
-
-### Return type
-
-[**OperationResponseOltDetailVO**](OperationResponseOltDetailVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## MoveToSite
 
 > OperationResponseMoveSiteProcessVO MoveToSite(ctx, omadacId, siteId).MoveToSiteVO(moveToSiteVO).Execute()
@@ -1450,7 +1045,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	moveToSiteVO := *openapiclient.NewMoveToSiteVO() // MoveToSiteVO | 
+	moveToSiteVO := *openapiclient.NewMoveToSiteVO("Site_example") // MoveToSiteVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1487,84 +1082,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseMoveSiteProcessVO**](OperationResponseMoveSiteProcessVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## MspMoveToCustomer1
-
-> DeviceResponseBodyVoid MspMoveToCustomer1(ctx, siteId, mspId, customerId).MoveToCustomerVO(moveToCustomerVO).Execute()
-
-Move OLT to another customer(MSP mode)
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	siteId := "siteId_example" // string | Site ID
-	mspId := "mspId_example" // string | mspId
-	customerId := "customerId_example" // string | customerId
-	moveToCustomerVO := *openapiclient.NewMoveToCustomerVO("Customer_example", []string{"DeviceMacs_example"}) // MoveToCustomerVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTAPI.MspMoveToCustomer1(context.Background(), siteId, mspId, customerId).MoveToCustomerVO(moveToCustomerVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `OLTAPI.MspMoveToCustomer1``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `MspMoveToCustomer1`: DeviceResponseBodyVoid
-	fmt.Fprintf(os.Stdout, "Response from `OLTAPI.MspMoveToCustomer1`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**siteId** | **string** | Site ID | 
-**mspId** | **string** | mspId | 
-**customerId** | **string** | customerId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiMspMoveToCustomer1Request struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **moveToCustomerVO** | [**MoveToCustomerVO**](MoveToCustomerVO.md) |  | 
-
-### Return type
-
-[**DeviceResponseBodyVoid**](DeviceResponseBodyVoid.md)
 
 ### Authorization
 

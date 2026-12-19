@@ -1,54 +1,69 @@
 # ApplicationControlAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddAssignRestriction**](ApplicationControlAPI.md#addassignrestriction) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions | Create new restriction assigned to lan network
-[**AddAssignRestrictionTemplate**](ApplicationControlAPI.md#addassignrestrictiontemplate) | **Post** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions | Create new restriction assigned to lan network
+[**AddAssignRestrictionV2**](ApplicationControlAPI.md#addassignrestrictionv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions | Create new restriction assigned to LAN network
 [**AddFilter**](ApplicationControlAPI.md#addfilter) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters | Create new filter
-[**AddFilterTemplate**](ApplicationControlAPI.md#addfiltertemplate) | **Post** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters | Create new filter
+[**AddFilterV2**](ApplicationControlAPI.md#addfilterv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/application-control/filters | Create new filter
 [**AddRule**](ApplicationControlAPI.md#addrule) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules | Create new rule
-[**AddRuleTemplate**](ApplicationControlAPI.md#addruletemplate) | **Post** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules | Create new rule
+[**AddRuleV2**](ApplicationControlAPI.md#addrulev2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/application-control/rules | Create new rule
 [**ClearDpiData**](ApplicationControlAPI.md#cleardpidata) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stat/dpi | Clear DPI data
+[**ClearDpiDataByPost**](ApplicationControlAPI.md#cleardpidatabypost) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/dpi | Clear DPI data
 [**DeleteAssignRestrictions**](ApplicationControlAPI.md#deleteassignrestrictions) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions/{restrictionId} | Delete an existing restriction
-[**DeleteAssignRestrictionsTemplate**](ApplicationControlAPI.md#deleteassignrestrictionstemplate) | **Delete** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId} | Delete an existing restriction
+[**DeleteAssignRestrictionsV2**](ApplicationControlAPI.md#deleteassignrestrictionsv2) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions/{restrictionId} | Delete an existing restriction
 [**DeleteFilters**](ApplicationControlAPI.md#deletefilters) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters/{filterId} | Delete an existing filter
-[**DeleteFiltersTemplate**](ApplicationControlAPI.md#deletefilterstemplate) | **Delete** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId} | Delete an existing filter
+[**DeleteFiltersV2**](ApplicationControlAPI.md#deletefiltersv2) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/application-control/filters/{filterId} | Delete an existing filter
 [**DeleteRules**](ApplicationControlAPI.md#deleterules) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules/{ruleId} | Delete an existing rule
-[**DeleteRulesTemplate**](ApplicationControlAPI.md#deleterulestemplate) | **Delete** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId} | Delete an existing rule
+[**DeleteRulesV2**](ApplicationControlAPI.md#deleterulesv2) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/application-control/rules/{ruleId} | Delete an existing rule
 [**EditApplicationControlStatus**](ApplicationControlAPI.md#editapplicationcontrolstatus) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/status | Modify application control general settings
-[**EditApplicationControlStatusTemplate**](ApplicationControlAPI.md#editapplicationcontrolstatustemplate) | **Put** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status | Modify application control general settings
+[**EditApplicationControlStatusV2**](ApplicationControlAPI.md#editapplicationcontrolstatusv2) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/application-control/status | Modify application control general settings
 [**EditAssignRestrictions**](ApplicationControlAPI.md#editassignrestrictions) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions/{restrictionId} | Modify an existing restriction
-[**EditAssignRestrictionsTemplate**](ApplicationControlAPI.md#editassignrestrictionstemplate) | **Put** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId} | Modify an existing restriction
+[**EditAssignRestrictionsV2**](ApplicationControlAPI.md#editassignrestrictionsv2) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions/{restrictionId} | Modify an existing restriction
 [**EditFilters**](ApplicationControlAPI.md#editfilters) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters/{filterId} | Modify an existing filter
-[**EditFiltersTemplate**](ApplicationControlAPI.md#editfilterstemplate) | **Put** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId} | Modify an existing filter
+[**EditFiltersV2**](ApplicationControlAPI.md#editfiltersv2) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/application-control/filters/{filterId} | Modify an existing filter
 [**EditRule**](ApplicationControlAPI.md#editrule) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules/{ruleId} | Modify an existing rule
-[**EditRulesTemplate**](ApplicationControlAPI.md#editrulestemplate) | **Put** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId} | Modify an existing rule
+[**EditRulesV2**](ApplicationControlAPI.md#editrulesv2) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/application-control/rules/{ruleId} | Modify an existing rule
 [**GetAllowApp**](ApplicationControlAPI.md#getallowapp) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allowApp | Get allow app
+[**GetAllowAppV2**](ApplicationControlAPI.md#getallowappv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/allow-app | Get allow app
 [**GetApplicationControlStatus**](ApplicationControlAPI.md#getapplicationcontrolstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/status | Get application control general settings
-[**GetApplicationControlStatusTemplate**](ApplicationControlAPI.md#getapplicationcontrolstatustemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status | Get application control general settings
+[**GetApplicationControlStatusV2**](ApplicationControlAPI.md#getapplicationcontrolstatusv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/status | Get application control general settings
 [**GetApplicationControlTraffics**](ApplicationControlAPI.md#getapplicationcontroltraffics) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/traffics | Get top 10 application traffics
+[**GetApplicationControlTrafficsV2**](ApplicationControlAPI.md#getapplicationcontroltrafficsv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/traffics | Get top 10 application traffics
+[**GetApplicationTraffic**](ApplicationControlAPI.md#getapplicationtraffic) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/appTraffic | Get specific application
+[**GetApplicationTrafficV2**](ApplicationControlAPI.md#getapplicationtrafficv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/app-traffic | Get specific application
 [**GetApplications**](ApplicationControlAPI.md#getapplications) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/applications | Get application list
-[**GetApplicationsTemplate**](ApplicationControlAPI.md#getapplicationstemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/applications | Get application list
+[**GetApplicationsV2**](ApplicationControlAPI.md#getapplicationsv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/applications | Get application list
 [**GetAssignRestrictions**](ApplicationControlAPI.md#getassignrestrictions) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/restrictions | Get application control assigned restriction list
-[**GetAssignRestrictionsTemplate**](ApplicationControlAPI.md#getassignrestrictionstemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions | Get application control assigned restriction list
+[**GetAssignRestrictionsV2**](ApplicationControlAPI.md#getassignrestrictionsv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions | Get application control assigned restriction list
 [**GetBlockApp**](ApplicationControlAPI.md#getblockapp) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/blockApp | Get block app
+[**GetBlockAppV2**](ApplicationControlAPI.md#getblockappv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/block-app | Get block app
 [**GetCategoryAppInfo**](ApplicationControlAPI.md#getcategoryappinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryAppInfo/{familyId} | Get app traffic in specific category
+[**GetCategoryAppInfoV2**](ApplicationControlAPI.md#getcategoryappinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-app-info/{familyId} | Get app traffic in specific category
 [**GetCategoryInfo**](ApplicationControlAPI.md#getcategoryinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryInfo | Get category info
+[**GetCategoryInfoV2**](ApplicationControlAPI.md#getcategoryinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-info | Get category info
 [**GetCategoryUserInfo**](ApplicationControlAPI.md#getcategoryuserinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/categoryUserInfo/{familyId} | Get client traffic in specific category
+[**GetCategoryUserInfoV2**](ApplicationControlAPI.md#getcategoryuserinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-user-info/{familyId} | Get client traffic in specific category
 [**GetClientTraffic**](ApplicationControlAPI.md#getclienttraffic) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clientTraffic | Get clients traffic
+[**GetClientTrafficByGetV2**](ApplicationControlAPI.md#getclienttrafficbygetv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-traffic | Get clients traffic
+[**GetClientTrafficByPostV2**](ApplicationControlAPI.md#getclienttrafficbypostv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-traffic | Query clients traffic
 [**GetClientTrafficList**](ApplicationControlAPI.md#getclienttrafficlist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/dpi/clients/trafficList | Get clients traffic list
+[**GetClientTrafficListV2**](ApplicationControlAPI.md#getclienttrafficlistv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stat/dpi/clients/traffic-list | Query clients traffic list
 [**GetClientTrafficV2**](ApplicationControlAPI.md#getclienttrafficv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/clientTraffic | Get clients traffic V2
 [**GetFamilies**](ApplicationControlAPI.md#getfamilies) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/families | Get family list
-[**GetFamiliesTemplate**](ApplicationControlAPI.md#getfamiliestemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/families | Get family list
+[**GetFamiliesV2**](ApplicationControlAPI.md#getfamiliesv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/families | Get family list
 [**GetFilters**](ApplicationControlAPI.md#getfilters) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/filters | Get filter list
-[**GetFiltersTemplate**](ApplicationControlAPI.md#getfilterstemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters | Get filter list
+[**GetFiltersV2**](ApplicationControlAPI.md#getfiltersv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/filters | Get filter list
 [**GetMostActiveApplications**](ApplicationControlAPI.md#getmostactiveapplications) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/mostActiveAppTraffic | Get most active applications
+[**GetMostActiveApplicationsV2**](ApplicationControlAPI.md#getmostactiveapplicationsv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-app-traffic | Get most active applications
 [**GetRules**](ApplicationControlAPI.md#getrules) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/applicationControl/rules | Get rule list
-[**GetRulesTemplate**](ApplicationControlAPI.md#getrulestemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules | Get rule list
+[**GetRulesV2**](ApplicationControlAPI.md#getrulesv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/application-control/rules | Get rule list
 [**GetSpecificAppInfo**](ApplicationControlAPI.md#getspecificappinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificAppInfo/{applicationId} | Get client traffic in specific app
+[**GetSpecificAppInfoV2**](ApplicationControlAPI.md#getspecificappinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specific-app-info/{applicationId} | Get client traffic in specific app
 [**GetSpecificClientInfo**](ApplicationControlAPI.md#getspecificclientinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specificClientInfo/{clientMac} | Get app traffic in specific client
+[**GetSpecificClientInfoV2**](ApplicationControlAPI.md#getspecificclientinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dashboard/specific-client-info/{clientMac} | Get app traffic in specific client
 
 
 
@@ -127,11 +142,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## AddAssignRestrictionTemplate
+## AddAssignRestrictionV2
 
-> OperationResponseRestrictionResultEntity AddAssignRestrictionTemplate(ctx, omadacId, siteTemplateId).RestrictionEntity(restrictionEntity).Execute()
+> OperationResponseRestrictionResultEntity AddAssignRestrictionV2(ctx, omadacId, siteId).RestrictionEntity(restrictionEntity).Execute()
 
-Create new restriction assigned to lan network
+Create new restriction assigned to LAN network
 
 
 
@@ -149,18 +164,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	restrictionEntity := *openapiclient.NewRestrictionEntity(int32(123), "NetworkName_example") // RestrictionEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.AddAssignRestrictionTemplate(context.Background(), omadacId, siteTemplateId).RestrictionEntity(restrictionEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.AddAssignRestrictionV2(context.Background(), omadacId, siteId).RestrictionEntity(restrictionEntity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddAssignRestrictionTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddAssignRestrictionV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddAssignRestrictionTemplate`: OperationResponseRestrictionResultEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddAssignRestrictionTemplate`: %v\n", resp)
+	// response from `AddAssignRestrictionV2`: OperationResponseRestrictionResultEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddAssignRestrictionV2`: %v\n", resp)
 }
 ```
 
@@ -171,11 +186,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiAddAssignRestrictionTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiAddAssignRestrictionV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -225,7 +240,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	addFilterEntity := *openapiclient.NewAddFilterEntity("Description_example", "FilterName_example", []int32{int32(123)}) // AddFilterEntity | 
+	addFilterEntity := *openapiclient.NewAddFilterEntity("FilterName_example", []int32{int32(123)}) // AddFilterEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -277,9 +292,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## AddFilterTemplate
+## AddFilterV2
 
-> OperationResponseFilterEntity AddFilterTemplate(ctx, omadacId, siteTemplateId).AddFilterEntity(addFilterEntity).Execute()
+> OperationResponseFilterEntity AddFilterV2(ctx, omadacId, siteId).AddFilterEntity(addFilterEntity).Execute()
 
 Create new filter
 
@@ -299,18 +314,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	addFilterEntity := *openapiclient.NewAddFilterEntity("Description_example", "FilterName_example", []int32{int32(123)}) // AddFilterEntity | 
+	siteId := "siteId_example" // string | Site ID
+	addFilterEntity := *openapiclient.NewAddFilterEntity("FilterName_example", []int32{int32(123)}) // AddFilterEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.AddFilterTemplate(context.Background(), omadacId, siteTemplateId).AddFilterEntity(addFilterEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.AddFilterV2(context.Background(), omadacId, siteId).AddFilterEntity(addFilterEntity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddFilterTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddFilterV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddFilterTemplate`: OperationResponseFilterEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddFilterTemplate`: %v\n", resp)
+	// response from `AddFilterV2`: OperationResponseFilterEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddFilterV2`: %v\n", resp)
 }
 ```
 
@@ -321,11 +336,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiAddFilterTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiAddFilterV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -375,7 +390,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	addRuleEntity := *openapiclient.NewAddRuleEntity([]int32{int32(123)}, false, "RuleName_example", "Schedule_example", "SelectType_example") // AddRuleEntity | 
+	addRuleEntity := *openapiclient.NewAddRuleEntity(false, "RuleName_example", "Schedule_example", "SelectType_example") // AddRuleEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -427,9 +442,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## AddRuleTemplate
+## AddRuleV2
 
-> OperationResponseRuleResultEntity AddRuleTemplate(ctx, omadacId, siteTemplateId).AddRuleEntity(addRuleEntity).Execute()
+> OperationResponseRuleResultEntity AddRuleV2(ctx, omadacId, siteId).AddRuleV2Entity(addRuleV2Entity).Execute()
 
 Create new rule
 
@@ -449,18 +464,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	addRuleEntity := *openapiclient.NewAddRuleEntity([]int32{int32(123)}, false, "RuleName_example", "Schedule_example", "SelectType_example") // AddRuleEntity | 
+	siteId := "siteId_example" // string | Site ID
+	addRuleV2Entity := *openapiclient.NewAddRuleV2Entity(false, "RuleName_example", "Schedule_example", "SelectType_example") // AddRuleV2Entity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.AddRuleTemplate(context.Background(), omadacId, siteTemplateId).AddRuleEntity(addRuleEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.AddRuleV2(context.Background(), omadacId, siteId).AddRuleV2Entity(addRuleV2Entity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddRuleTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.AddRuleV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddRuleTemplate`: OperationResponseRuleResultEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddRuleTemplate`: %v\n", resp)
+	// response from `AddRuleV2`: OperationResponseRuleResultEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.AddRuleV2`: %v\n", resp)
 }
 ```
 
@@ -471,18 +486,18 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiAddRuleTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiAddRuleV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **addRuleEntity** | [**AddRuleEntity**](AddRuleEntity.md) |  | 
+ **addRuleV2Entity** | [**AddRuleV2Entity**](AddRuleV2Entity.md) |  | 
 
 ### Return type
 
@@ -577,6 +592,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ClearDpiDataByPost
+
+> OperationResponseWithoutResult ClearDpiDataByPost(ctx, omadacId, siteId).ClearDpiDataRequest(clearDpiDataRequest).Execute()
+
+Clear DPI data
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clearDpiDataRequest := *openapiclient.NewClearDpiDataRequest(int64(123), int64(123)) // ClearDpiDataRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.ClearDpiDataByPost(context.Background(), omadacId, siteId).ClearDpiDataRequest(clearDpiDataRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.ClearDpiDataByPost``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ClearDpiDataByPost`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.ClearDpiDataByPost`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiClearDpiDataByPostRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clearDpiDataRequest** | [**ClearDpiDataRequest**](ClearDpiDataRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteAssignRestrictions
 
 > OperationResponse DeleteAssignRestrictions(ctx, omadacId, siteId, restrictionId).Execute()
@@ -653,9 +743,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteAssignRestrictionsTemplate
+## DeleteAssignRestrictionsV2
 
-> OperationResponse DeleteAssignRestrictionsTemplate(ctx, omadacId, siteTemplateId, restrictionId).Execute()
+> OperationResponseWithoutResult DeleteAssignRestrictionsV2(ctx, omadacId, siteId, restrictionId).Execute()
 
 Delete an existing restriction
 
@@ -675,18 +765,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	restrictionId := "restrictionId_example" // string | Restriction ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.DeleteAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId, restrictionId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.DeleteAssignRestrictionsV2(context.Background(), omadacId, siteId, restrictionId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteAssignRestrictionsTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteAssignRestrictionsV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteAssignRestrictionsTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteAssignRestrictionsTemplate`: %v\n", resp)
+	// response from `DeleteAssignRestrictionsV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteAssignRestrictionsV2`: %v\n", resp)
 }
 ```
 
@@ -697,12 +787,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **restrictionId** | **string** | Restriction ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteAssignRestrictionsTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteAssignRestrictionsV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -713,7 +803,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -805,9 +895,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteFiltersTemplate
+## DeleteFiltersV2
 
-> OperationResponse DeleteFiltersTemplate(ctx, omadacId, siteTemplateId, filterId).Execute()
+> OperationResponseWithoutResult DeleteFiltersV2(ctx, omadacId, siteId, filterId).Execute()
 
 Delete an existing filter
 
@@ -827,18 +917,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	filterId := "filterId_example" // string | Filter ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.DeleteFiltersTemplate(context.Background(), omadacId, siteTemplateId, filterId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.DeleteFiltersV2(context.Background(), omadacId, siteId, filterId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteFiltersTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteFiltersV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteFiltersTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteFiltersTemplate`: %v\n", resp)
+	// response from `DeleteFiltersV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteFiltersV2`: %v\n", resp)
 }
 ```
 
@@ -849,12 +939,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **filterId** | **string** | Filter ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteFiltersTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteFiltersV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -865,7 +955,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -957,9 +1047,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteRulesTemplate
+## DeleteRulesV2
 
-> OperationResponse DeleteRulesTemplate(ctx, omadacId, siteTemplateId, ruleId).Execute()
+> OperationResponseWithoutResult DeleteRulesV2(ctx, omadacId, siteId, ruleId).Execute()
 
 Delete an existing rule
 
@@ -979,18 +1069,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	ruleId := "ruleId_example" // string | Rule ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.DeleteRulesTemplate(context.Background(), omadacId, siteTemplateId, ruleId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.DeleteRulesV2(context.Background(), omadacId, siteId, ruleId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteRulesTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.DeleteRulesV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteRulesTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteRulesTemplate`: %v\n", resp)
+	// response from `DeleteRulesV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.DeleteRulesV2`: %v\n", resp)
 }
 ```
 
@@ -1001,12 +1091,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **ruleId** | **string** | Rule ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteRulesTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteRulesV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1017,7 +1107,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1108,9 +1198,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EditApplicationControlStatusTemplate
+## EditApplicationControlStatusV2
 
-> OperationResponse EditApplicationControlStatusTemplate(ctx, omadacId, siteTemplateId).DpiSettings(dpiSettings).Execute()
+> OperationResponseWithoutResult EditApplicationControlStatusV2(ctx, omadacId, siteId).DpiSettings(dpiSettings).Execute()
 
 Modify application control general settings
 
@@ -1130,18 +1220,18 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	dpiSettings := *openapiclient.NewDpiSettings(false, false) // DpiSettings | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.EditApplicationControlStatusTemplate(context.Background(), omadacId, siteTemplateId).DpiSettings(dpiSettings).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.EditApplicationControlStatusV2(context.Background(), omadacId, siteId).DpiSettings(dpiSettings).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditApplicationControlStatusTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditApplicationControlStatusV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditApplicationControlStatusTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditApplicationControlStatusTemplate`: %v\n", resp)
+	// response from `EditApplicationControlStatusV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditApplicationControlStatusV2`: %v\n", resp)
 }
 ```
 
@@ -1152,11 +1242,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiEditApplicationControlStatusTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiEditApplicationControlStatusV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1167,7 +1257,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1261,9 +1351,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EditAssignRestrictionsTemplate
+## EditAssignRestrictionsV2
 
-> OperationResponse EditAssignRestrictionsTemplate(ctx, omadacId, siteTemplateId, restrictionId).RestrictionEntity(restrictionEntity).Execute()
+> OperationResponseWithoutResult EditAssignRestrictionsV2(ctx, omadacId, siteId, restrictionId).RestrictionEntity(restrictionEntity).Execute()
 
 Modify an existing restriction
 
@@ -1283,19 +1373,19 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	restrictionId := "restrictionId_example" // string | Restriction ID
 	restrictionEntity := *openapiclient.NewRestrictionEntity(int32(123), "NetworkName_example") // RestrictionEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.EditAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId, restrictionId).RestrictionEntity(restrictionEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.EditAssignRestrictionsV2(context.Background(), omadacId, siteId, restrictionId).RestrictionEntity(restrictionEntity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditAssignRestrictionsTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditAssignRestrictionsV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditAssignRestrictionsTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditAssignRestrictionsTemplate`: %v\n", resp)
+	// response from `EditAssignRestrictionsV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditAssignRestrictionsV2`: %v\n", resp)
 }
 ```
 
@@ -1306,12 +1396,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **restrictionId** | **string** | Restriction ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiEditAssignRestrictionsTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiEditAssignRestrictionsV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1323,7 +1413,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1417,9 +1507,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EditFiltersTemplate
+## EditFiltersV2
 
-> OperationResponse EditFiltersTemplate(ctx, omadacId, siteTemplateId, filterId).EditFilterEntity(editFilterEntity).Execute()
+> OperationResponseWithoutResult EditFiltersV2(ctx, omadacId, siteId, filterId).EditFilterEntity(editFilterEntity).Execute()
 
 Modify an existing filter
 
@@ -1439,19 +1529,19 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	filterId := "filterId_example" // string | Filter ID
 	editFilterEntity := *openapiclient.NewEditFilterEntity("FilterName_example", []int32{int32(123)}) // EditFilterEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.EditFiltersTemplate(context.Background(), omadacId, siteTemplateId, filterId).EditFilterEntity(editFilterEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.EditFiltersV2(context.Background(), omadacId, siteId, filterId).EditFilterEntity(editFilterEntity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditFiltersTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditFiltersV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditFiltersTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditFiltersTemplate`: %v\n", resp)
+	// response from `EditFiltersV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditFiltersV2`: %v\n", resp)
 }
 ```
 
@@ -1462,12 +1552,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **filterId** | **string** | Filter ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiEditFiltersTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiEditFiltersV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1479,7 +1569,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1573,9 +1663,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EditRulesTemplate
+## EditRulesV2
 
-> OperationResponse EditRulesTemplate(ctx, omadacId, siteTemplateId, ruleId).EditRuleEntity(editRuleEntity).Execute()
+> OperationResponseWithoutResult EditRulesV2(ctx, omadacId, siteId, ruleId).EditRuleEntity(editRuleEntity).Execute()
 
 Modify an existing rule
 
@@ -1595,19 +1685,19 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 	ruleId := "ruleId_example" // string | Rule ID
 	editRuleEntity := *openapiclient.NewEditRuleEntity([]int32{int32(123)}, false, "RuleName_example", "Schedule_example") // EditRuleEntity | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.EditRulesTemplate(context.Background(), omadacId, siteTemplateId, ruleId).EditRuleEntity(editRuleEntity).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.EditRulesV2(context.Background(), omadacId, siteId, ruleId).EditRuleEntity(editRuleEntity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditRulesTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.EditRulesV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EditRulesTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditRulesTemplate`: %v\n", resp)
+	// response from `EditRulesV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.EditRulesV2`: %v\n", resp)
 }
 ```
 
@@ -1618,12 +1708,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 **ruleId** | **string** | Rule ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiEditRulesTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiEditRulesV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1635,7 +1725,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1676,8 +1766,8 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1711,8 +1801,89 @@ Name | Type | Description  | Notes
 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
+
+### Return type
+
+[**OperationResponseApplicationGridVOApplicationStatTraffic**](OperationResponseApplicationGridVOApplicationStatTraffic.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAllowAppV2
+
+> OperationResponseApplicationGridVOApplicationStatTraffic GetAllowAppV2(ctx, omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get allow app
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetAllowAppV2(context.Background(), omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetAllowAppV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAllowAppV2`: OperationResponseApplicationGridVOApplicationStatTraffic
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetAllowAppV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAllowAppV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1805,9 +1976,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetApplicationControlStatusTemplate
+## GetApplicationControlStatusV2
 
-> OperationResponseDpiSettings GetApplicationControlStatusTemplate(ctx, omadacId, siteTemplateId).Execute()
+> OperationResponseDpiSettings GetApplicationControlStatusV2(ctx, omadacId, siteId).Execute()
 
 Get application control general settings
 
@@ -1827,17 +1998,17 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationControlStatusTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationControlStatusV2(context.Background(), omadacId, siteId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationControlStatusTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationControlStatusV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetApplicationControlStatusTemplate`: OperationResponseDpiSettings
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationControlStatusTemplate`: %v\n", resp)
+	// response from `GetApplicationControlStatusV2`: OperationResponseDpiSettings
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationControlStatusV2`: %v\n", resp)
 }
 ```
 
@@ -1848,11 +2019,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetApplicationControlStatusTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetApplicationControlStatusV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1955,6 +2126,241 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetApplicationControlTrafficsV2
+
+> OperationResponseListTrafficOpenApiVO GetApplicationControlTrafficsV2(ctx, omadacId, siteId).DateStart(dateStart).DateEnd(dateEnd).Execute()
+
+Get top 10 application traffics
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	dateStart := int64(789) // int64 | Date Start
+	dateEnd := int64(789) // int64 | Date End
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationControlTrafficsV2(context.Background(), omadacId, siteId).DateStart(dateStart).DateEnd(dateEnd).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationControlTrafficsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetApplicationControlTrafficsV2`: OperationResponseListTrafficOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationControlTrafficsV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetApplicationControlTrafficsV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **dateStart** | **int64** | Date Start | 
+ **dateEnd** | **int64** | Date End | 
+
+### Return type
+
+[**OperationResponseListTrafficOpenApiVO**](OperationResponseListTrafficOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetApplicationTraffic
+
+> OperationResponseApplicationTrafficWithClientCount GetApplicationTraffic(ctx, omadacId, siteId).Start(start).End(end).ApplicationId(applicationId).Execute()
+
+Get specific application
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	applicationId := int32(56) // int32 | Application ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationTraffic(context.Background(), omadacId, siteId).Start(start).End(end).ApplicationId(applicationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationTraffic``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetApplicationTraffic`: OperationResponseApplicationTrafficWithClientCount
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationTraffic`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetApplicationTrafficRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **applicationId** | **int32** | Application ID | 
+
+### Return type
+
+[**OperationResponseApplicationTrafficWithClientCount**](OperationResponseApplicationTrafficWithClientCount.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetApplicationTrafficV2
+
+> OperationResponseApplicationTrafficWithClientCount GetApplicationTrafficV2(ctx, omadacId, siteId).Start(start).End(end).ApplicationId(applicationId).Execute()
+
+Get specific application
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	applicationId := int32(56) // int32 | Application ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationTrafficV2(context.Background(), omadacId, siteId).Start(start).End(end).ApplicationId(applicationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationTrafficV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetApplicationTrafficV2`: OperationResponseApplicationTrafficWithClientCount
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationTrafficV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetApplicationTrafficV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **applicationId** | **int32** | Application ID | 
+
+### Return type
+
+[**OperationResponseApplicationTrafficWithClientCount**](OperationResponseApplicationTrafficWithClientCount.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetApplications
 
 > OperationResponseGridVOApplicationEntity GetApplications(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersFamilyId(filtersFamilyId).Execute()
@@ -1978,10 +2384,10 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field application name (optional)
-	filtersFamilyId := int32(56) // int32 | Filter query parameters, support field 0 (optional)
+	filtersFamilyId := int32(56) // int32 | Filter query parameters, support field familyId (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2013,10 +2419,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
  **searchKey** | **string** | Fuzzy query parameters, support field application name | 
- **filtersFamilyId** | **int32** | Filter query parameters, support field 0 | 
+ **filtersFamilyId** | **int32** | Filter query parameters, support field familyId | 
 
 ### Return type
 
@@ -2036,9 +2442,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetApplicationsTemplate
+## GetApplicationsV2
 
-> OperationResponseGridVOApplicationEntity GetApplicationsTemplate(ctx, omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersFamilyId(filtersFamilyId).Execute()
+> OperationResponseGridVOApplicationEntity GetApplicationsV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersFamilyId(filtersFamilyId).Execute()
 
 Get application list
 
@@ -2058,21 +2464,21 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field application name (optional)
-	filtersFamilyId := int32(56) // int32 | Filter query parameters, support field 0 (optional)
+	filtersFamilyId := int32(56) // int32 | Filter query parameters, support field familyId (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationsTemplate(context.Background(), omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersFamilyId(filtersFamilyId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetApplicationsV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersFamilyId(filtersFamilyId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationsTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetApplicationsV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetApplicationsTemplate`: OperationResponseGridVOApplicationEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationsTemplate`: %v\n", resp)
+	// response from `GetApplicationsV2`: OperationResponseGridVOApplicationEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetApplicationsV2`: %v\n", resp)
 }
 ```
 
@@ -2083,21 +2489,21 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetApplicationsTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetApplicationsV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field application name | 
- **filtersFamilyId** | **int32** | Filter query parameters, support field 0 | 
+ **filtersFamilyId** | **int32** | Filter query parameters, support field familyId | 
 
 ### Return type
 
@@ -2140,8 +2546,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2173,8 +2579,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
 
 ### Return type
 
@@ -2194,9 +2600,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAssignRestrictionsTemplate
+## GetAssignRestrictionsV2
 
-> OperationResponseGridVORestrictionResultEntity GetAssignRestrictionsTemplate(ctx, omadacId, siteTemplateId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVORestrictionResultEntity GetAssignRestrictionsV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get application control assigned restriction list
 
@@ -2216,19 +2622,19 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetAssignRestrictionsTemplate(context.Background(), omadacId, siteTemplateId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetAssignRestrictionsV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetAssignRestrictionsTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetAssignRestrictionsV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAssignRestrictionsTemplate`: OperationResponseGridVORestrictionResultEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetAssignRestrictionsTemplate`: %v\n", resp)
+	// response from `GetAssignRestrictionsV2`: OperationResponseGridVORestrictionResultEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetAssignRestrictionsV2`: %v\n", resp)
 }
 ```
 
@@ -2239,19 +2645,19 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetAssignRestrictionsTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetAssignRestrictionsV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2296,8 +2702,8 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2331,8 +2737,89 @@ Name | Type | Description  | Notes
 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
+
+### Return type
+
+[**OperationResponseApplicationGridVOApplicationStatTraffic**](OperationResponseApplicationGridVOApplicationStatTraffic.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBlockAppV2
+
+> OperationResponseApplicationGridVOApplicationStatTraffic GetBlockAppV2(ctx, omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get block app
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetBlockAppV2(context.Background(), omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetBlockAppV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBlockAppV2`: OperationResponseApplicationGridVOApplicationStatTraffic
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetBlockAppV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBlockAppV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2375,9 +2862,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	familyId := "familyId_example" // string | Family Id
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	familyId := "familyId_example" // string | familyId
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2399,7 +2886,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**familyId** | **string** | Family Id | 
+**familyId** | **string** | familyId | 
 
 ### Other Parameters
 
@@ -2410,13 +2897,97 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
-
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+
 
 ### Return type
 
 [**OperationResponseListApplicationStatTraffic**](OperationResponseListApplicationStatTraffic.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCategoryAppInfoV2
+
+> OperationResponseGridVOApplicationStatTraffic GetCategoryAppInfoV2(ctx, omadacId, siteId, familyId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get app traffic in specific category
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	familyId := "familyId_example" // string | Family ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetCategoryAppInfoV2(context.Background(), omadacId, siteId, familyId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetCategoryAppInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCategoryAppInfoV2`: OperationResponseGridVOApplicationStatTraffic
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetCategoryAppInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**familyId** | **string** | Family ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCategoryAppInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOApplicationStatTraffic**](OperationResponseGridVOApplicationStatTraffic.md)
 
 ### Authorization
 
@@ -2457,8 +3028,8 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2492,8 +3063,89 @@ Name | Type | Description  | Notes
 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
+
+### Return type
+
+[**OperationResponseApplicationGridVOCategoryTraffic**](OperationResponseApplicationGridVOCategoryTraffic.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCategoryInfoV2
+
+> OperationResponseApplicationGridVOCategoryTraffic GetCategoryInfoV2(ctx, omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get category info
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetCategoryInfoV2(context.Background(), omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetCategoryInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCategoryInfoV2`: OperationResponseApplicationGridVOCategoryTraffic
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetCategoryInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCategoryInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2536,7 +3188,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	familyId := "familyId_example" // string | Family Id
+	familyId := "familyId_example" // string | Family ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
 
@@ -2560,7 +3212,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**familyId** | **string** | Family Id | 
+**familyId** | **string** | Family ID | 
 
 ### Other Parameters
 
@@ -2578,6 +3230,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseListClientTrafficWithApplicationDetail**](OperationResponseListClientTrafficWithApplicationDetail.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCategoryUserInfoV2
+
+> OperationResponseGridVOClientTrafficWithApplicationDetail GetCategoryUserInfoV2(ctx, omadacId, siteId, familyId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get client traffic in specific category
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	familyId := "familyId_example" // string | Family ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetCategoryUserInfoV2(context.Background(), omadacId, siteId, familyId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetCategoryUserInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCategoryUserInfoV2`: OperationResponseGridVOClientTrafficWithApplicationDetail
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetCategoryUserInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**familyId** | **string** | Family ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCategoryUserInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOClientTrafficWithApplicationDetail**](OperationResponseGridVOClientTrafficWithApplicationDetail.md)
 
 ### Authorization
 
@@ -2618,8 +3354,8 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2653,8 +3389,8 @@ Name | Type | Description  | Notes
 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
 
 ### Return type
 
@@ -2667,6 +3403,162 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetClientTrafficByGetV2
+
+> OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail GetClientTrafficByGetV2(ctx, omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get clients traffic
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetClientTrafficByGetV2(context.Background(), omadacId, siteId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetClientTrafficByGetV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientTrafficByGetV2`: OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetClientTrafficByGetV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetClientTrafficByGetV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail**](OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetClientTrafficByPostV2
+
+> OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail GetClientTrafficByPostV2(ctx, omadacId, siteId).ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest).Execute()
+
+Query clients traffic
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientTrafficV2QueryRequest := *openapiclient.NewClientTrafficV2QueryRequest() // ClientTrafficV2QueryRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetClientTrafficByPostV2(context.Background(), omadacId, siteId).ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetClientTrafficByPostV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientTrafficByPostV2`: OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetClientTrafficByPostV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetClientTrafficByPostV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientTrafficV2QueryRequest** | [**ClientTrafficV2QueryRequest**](ClientTrafficV2QueryRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail**](OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2697,7 +3589,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientTrafficOpenApiQueryDataV2VO := *openapiclient.NewClientTrafficOpenApiQueryDataV2VO(int32(123), int32(123)) // ClientTrafficOpenApiQueryDataV2VO | 
+	clientTrafficOpenApiQueryDataV2VO := *openapiclient.NewClientTrafficOpenApiQueryDataV2VO() // ClientTrafficOpenApiQueryDataV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2749,6 +3641,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetClientTrafficListV2
+
+> OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO GetClientTrafficListV2(ctx, omadacId, siteId).ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest).Execute()
+
+Query clients traffic list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientTrafficV2QueryRequest := *openapiclient.NewClientTrafficV2QueryRequest() // ClientTrafficV2QueryRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetClientTrafficListV2(context.Background(), omadacId, siteId).ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetClientTrafficListV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientTrafficListV2`: OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetClientTrafficListV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetClientTrafficListV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **clientTrafficV2QueryRequest** | [**ClientTrafficV2QueryRequest**](ClientTrafficV2QueryRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO**](OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetClientTrafficV2
 
 > OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail GetClientTrafficV2(ctx, omadacId, siteId).ClientTrafficOpenApiQueryDataVO(clientTrafficOpenApiQueryDataVO).Execute()
@@ -2772,7 +3739,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientTrafficOpenApiQueryDataVO := *openapiclient.NewClientTrafficOpenApiQueryDataVO(int32(123), int32(123)) // ClientTrafficOpenApiQueryDataVO | 
+	clientTrafficOpenApiQueryDataVO := *openapiclient.NewClientTrafficOpenApiQueryDataVO() // ClientTrafficOpenApiQueryDataVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2897,9 +3864,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetFamiliesTemplate
+## GetFamiliesV2
 
-> OperationResponseListFamilyEntity GetFamiliesTemplate(ctx, omadacId, siteTemplateId).Execute()
+> OperationResponseListFamilyEntity GetFamiliesV2(ctx, omadacId, siteId).Execute()
 
 Get family list
 
@@ -2919,17 +3886,17 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetFamiliesTemplate(context.Background(), omadacId, siteTemplateId).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetFamiliesV2(context.Background(), omadacId, siteId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetFamiliesTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetFamiliesV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetFamiliesTemplate`: OperationResponseListFamilyEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetFamiliesTemplate`: %v\n", resp)
+	// response from `GetFamiliesV2`: OperationResponseListFamilyEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetFamiliesV2`: %v\n", resp)
 }
 ```
 
@@ -2940,11 +3907,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetFamiliesTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetFamiliesV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2993,8 +3960,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field filter name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3027,8 +3994,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
  **searchKey** | **string** | Fuzzy query parameters, support field filter name | 
 
 ### Return type
@@ -3049,9 +4016,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetFiltersTemplate
+## GetFiltersV2
 
-> OperationResponseGridVOFilterEntity GetFiltersTemplate(ctx, omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+> OperationResponseGridVOFilterEntity GetFiltersV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
 Get filter list
 
@@ -3071,20 +4038,20 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field filter name (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetFiltersTemplate(context.Background(), omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetFiltersV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetFiltersTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetFiltersV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetFiltersTemplate`: OperationResponseGridVOFilterEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetFiltersTemplate`: %v\n", resp)
+	// response from `GetFiltersV2`: OperationResponseGridVOFilterEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetFiltersV2`: %v\n", resp)
 }
 ```
 
@@ -3095,19 +4062,19 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetFiltersTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetFiltersV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field filter name | 
 
 ### Return type
@@ -3130,7 +4097,7 @@ Name | Type | Description  | Notes
 
 ## GetMostActiveApplications
 
-> OperationResponseListApplicationTrafficWithClientCount GetMostActiveApplications(ctx, omadacId, siteId).Start(start).End(end).Execute()
+> OperationResponseListApplicationTrafficWithClientCount GetMostActiveApplications(ctx, omadacId, siteId).Start(start).End(end).TopNum(topNum).Execute()
 
 Get most active applications
 
@@ -3153,10 +4120,11 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	topNum := int32(56) // int32 | Top number, such as 10. Defaults to 5. (optional) (default to 5)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetMostActiveApplications(context.Background(), omadacId, siteId).Start(start).End(end).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetMostActiveApplications(context.Background(), omadacId, siteId).Start(start).End(end).TopNum(topNum).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetMostActiveApplications``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3186,6 +4154,86 @@ Name | Type | Description  | Notes
 
  **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
  **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **topNum** | **int32** | Top number, such as 10. Defaults to 5. | [default to 5]
+
+### Return type
+
+[**OperationResponseListApplicationTrafficWithClientCount**](OperationResponseListApplicationTrafficWithClientCount.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMostActiveApplicationsV2
+
+> OperationResponseListApplicationTrafficWithClientCount GetMostActiveApplicationsV2(ctx, omadacId, siteId).Start(start).End(end).TopNum(topNum).Execute()
+
+Get most active applications
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	topNum := int32(56) // int32 | Top number, such as 10. Defaults to 5. (optional) (default to 5)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetMostActiveApplicationsV2(context.Background(), omadacId, siteId).Start(start).End(end).TopNum(topNum).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetMostActiveApplicationsV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMostActiveApplicationsV2`: OperationResponseListApplicationTrafficWithClientCount
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetMostActiveApplicationsV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMostActiveApplicationsV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **topNum** | **int32** | Top number, such as 10. Defaults to 5. | [default to 5]
 
 ### Return type
 
@@ -3228,8 +4276,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field rule name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3262,8 +4310,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
  **searchKey** | **string** | Fuzzy query parameters, support field rule name | 
 
 ### Return type
@@ -3284,9 +4332,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetRulesTemplate
+## GetRulesV2
 
-> OperationResponseGridVORuleResultEntity GetRulesTemplate(ctx, omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+> OperationResponseGridVORuleResultEntity GetRulesV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
 Get rule list
 
@@ -3306,20 +4354,20 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field rule name (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ApplicationControlAPI.GetRulesTemplate(context.Background(), omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.ApplicationControlAPI.GetRulesV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetRulesTemplate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetRulesV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRulesTemplate`: OperationResponseGridVORuleResultEntity
-	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetRulesTemplate`: %v\n", resp)
+	// response from `GetRulesV2`: OperationResponseGridVORuleResultEntity
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetRulesV2`: %v\n", resp)
 }
 ```
 
@@ -3330,19 +4378,19 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetRulesTemplateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetRulesV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field rule name | 
 
 ### Return type
@@ -3386,7 +4434,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	applicationId := "applicationId_example" // string | Application Id
+	applicationId := "applicationId_example" // string | Application ID
 	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
 	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
 
@@ -3410,7 +4458,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**applicationId** | **string** | Application Id | 
+**applicationId** | **string** | Application ID | 
 
 ### Other Parameters
 
@@ -3428,6 +4476,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseListClientTrafficWithApplicationDetail**](OperationResponseListClientTrafficWithApplicationDetail.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSpecificAppInfoV2
+
+> OperationResponseGridVOClientTrafficWithApplicationDetail GetSpecificAppInfoV2(ctx, omadacId, siteId, applicationId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get client traffic in specific app
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	applicationId := "applicationId_example" // string | Application ID
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetSpecificAppInfoV2(context.Background(), omadacId, siteId, applicationId).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetSpecificAppInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSpecificAppInfoV2`: OperationResponseGridVOClientTrafficWithApplicationDetail
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetSpecificAppInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**applicationId** | **string** | Application ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSpecificAppInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOClientTrafficWithApplicationDetail**](OperationResponseGridVOClientTrafficWithApplicationDetail.md)
 
 ### Authorization
 
@@ -3508,6 +4640,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseListApplicationStatTraffic**](OperationResponseListApplicationStatTraffic.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSpecificClientInfoV2
+
+> OperationResponseGridVOApplicationStatTraffic GetSpecificClientInfoV2(ctx, omadacId, siteId, clientMac).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+
+Get app traffic in specific client
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
+	start := int64(789) // int64 | Start timestamp, in seconds, such as 1682000000
+	end := int64(789) // int64 | End timestamp, in seconds, such as 1682000000
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ApplicationControlAPI.GetSpecificClientInfoV2(context.Background(), omadacId, siteId, clientMac).Start(start).End(end).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationControlAPI.GetSpecificClientInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSpecificClientInfoV2`: OperationResponseGridVOApplicationStatTraffic
+	fmt.Fprintf(os.Stdout, "Response from `ApplicationControlAPI.GetSpecificClientInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSpecificClientInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **start** | **int64** | Start timestamp, in seconds, such as 1682000000 | 
+ **end** | **int64** | End timestamp, in seconds, such as 1682000000 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOApplicationStatTraffic**](OperationResponseGridVOApplicationStatTraffic.md)
 
 ### Authorization
 

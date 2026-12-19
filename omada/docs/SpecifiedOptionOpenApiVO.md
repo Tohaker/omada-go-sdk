@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **NoOperationEnable** | Pointer to **bool** | No Operation Option of the attack defense setting. | [optional] 
 **RecordRouteEnable** | Pointer to **bool** | Record Route Option of the attack defense setting. | [optional] 
-**SecurityOptionEnable** | Pointer to **bool** | Security Option of the attack defense setting. | [optional] 
+**SecurityEnable** | Pointer to **bool** | Security Option of the attack defense setting. | [optional] 
 **StreamEnable** | Pointer to **bool** | Stream Option of the attack defense setting. | [optional] 
 **TimestampEnable** | Pointer to **bool** | Timestamp Option of the attack defense setting. | [optional] 
 
@@ -79,30 +79,30 @@ SetRecordRouteEnable sets RecordRouteEnable field to given value.
 
 HasRecordRouteEnable returns a boolean if a field has been set.
 
-### GetSecurityOptionEnable
+### GetSecurityEnable
 
-`func (o *SpecifiedOptionOpenApiVO) GetSecurityOptionEnable() bool`
+`func (o *SpecifiedOptionOpenApiVO) GetSecurityEnable() bool`
 
-GetSecurityOptionEnable returns the SecurityOptionEnable field if non-nil, zero value otherwise.
+GetSecurityEnable returns the SecurityEnable field if non-nil, zero value otherwise.
 
-### GetSecurityOptionEnableOk
+### GetSecurityEnableOk
 
-`func (o *SpecifiedOptionOpenApiVO) GetSecurityOptionEnableOk() (*bool, bool)`
+`func (o *SpecifiedOptionOpenApiVO) GetSecurityEnableOk() (*bool, bool)`
 
-GetSecurityOptionEnableOk returns a tuple with the SecurityOptionEnable field if it's non-nil, zero value otherwise
+GetSecurityEnableOk returns a tuple with the SecurityEnable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSecurityOptionEnable
+### SetSecurityEnable
 
-`func (o *SpecifiedOptionOpenApiVO) SetSecurityOptionEnable(v bool)`
+`func (o *SpecifiedOptionOpenApiVO) SetSecurityEnable(v bool)`
 
-SetSecurityOptionEnable sets SecurityOptionEnable field to given value.
+SetSecurityEnable sets SecurityEnable field to given value.
 
-### HasSecurityOptionEnable
+### HasSecurityEnable
 
-`func (o *SpecifiedOptionOpenApiVO) HasSecurityOptionEnable() bool`
+`func (o *SpecifiedOptionOpenApiVO) HasSecurityEnable() bool`
 
-HasSecurityOptionEnable returns a boolean if a field has been set.
+HasSecurityEnable returns a boolean if a field has been set.
 
 ### GetStreamEnable
 

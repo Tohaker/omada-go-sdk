@@ -1,48 +1,53 @@
 # WirelessNetworkAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CountApGroups**](WirelessNetworkAPI.md#countapgroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/count-ap-groups | Check if the number of AP Groups is out of limit
+[**CountApGroups**](WirelessNetworkAPI.md#countapgroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/count-ap-groups | Check if the number of AP groups is out of limit
 [**CountWlans**](WirelessNetworkAPI.md#countwlans) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/cmd/countWlans | Check if the number of WLAN groups is out of limit
-[**CreateApGroup**](WirelessNetworkAPI.md#createapgroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups | Create new AP Group
+[**CountWlansV2ByVersionHeader**](WirelessNetworkAPI.md#countwlansv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/cmd/count-wlans | Check if the number of AP groups is out of limit V2
+[**CreateApGroup**](WirelessNetworkAPI.md#createapgroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups | Create new AP group
 [**CreateSsid**](WirelessNetworkAPI.md#createssid) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids | Create new SSID
+[**CreateSsidOperationV2ByVersionHeader**](WirelessNetworkAPI.md#createssidoperationv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids | Create new SSID V2
 [**CreateSsidV2**](WirelessNetworkAPI.md#createssidv2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/wireless-network/ssids | Create new SSID v2
 [**CreateWlanGroup**](WirelessNetworkAPI.md#createwlangroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans | Create new WLAN Group
-[**DeleteApGroup**](WirelessNetworkAPI.md#deleteapgroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId} | Delete an existing AP Group
+[**DeleteApGroup**](WirelessNetworkAPI.md#deleteapgroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId} | Delete an existing AP group
 [**DeleteSsid**](WirelessNetworkAPI.md#deletessid) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId} | Delete an existing SSID
 [**DeleteSsidBySite**](WirelessNetworkAPI.md#deletessidbysite) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId} | Delete an existing SSID
 [**DeleteWlanGroup**](WirelessNetworkAPI.md#deletewlangroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId} | Delete an existing WLAN Group
-[**GetAllApGroupListBySite**](WirelessNetworkAPI.md#getallapgrouplistbysite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/aps | Get All AP grouping by ap group
-[**GetApGroupInfo**](WirelessNetworkAPI.md#getapgroupinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId}/info | Get an existing AP Group info
-[**GetApGroupList**](WirelessNetworkAPI.md#getapgrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups | Get AP Group list
+[**GetAllApGroupListBySite**](WirelessNetworkAPI.md#getallapgrouplistbysite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/aps | Get all AP grouping by AP group
+[**GetApGroupInfo**](WirelessNetworkAPI.md#getapgroupinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId}/info | Get an existing AP group info
+[**GetApGroupList**](WirelessNetworkAPI.md#getapgrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups | Get AP group list
 [**GetGridWlanGroup**](WirelessNetworkAPI.md#getgridwlangroup) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/wireless-network/wlans | Get WLAN Group list paging query
-[**GetSiteApExist6G**](WirelessNetworkAPI.md#getsiteapexist6g) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/multi-band-6g/exist | Get the site exists 6G ap
+[**GetGridWlanGroupByVersionHeader**](WirelessNetworkAPI.md#getgridwlangroupbyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans | Get WLAN Group list paging query
+[**GetSiteApExist6G**](WirelessNetworkAPI.md#getsiteapexist6g) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/multi-band-6g/exist | Get the site exists 6G AP
 [**GetSsidDetail**](WirelessNetworkAPI.md#getssiddetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId} | Get SSID detail info
 [**GetSsidDetailV2**](WirelessNetworkAPI.md#getssiddetailv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId} | Get SSID detail info
 [**GetSsidList**](WirelessNetworkAPI.md#getssidlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids | Get SSID list
 [**GetSsidListV2**](WirelessNetworkAPI.md#getssidlistv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/wireless-network/ssids | Get SSID list by site
-[**GetSsidsBySite**](WirelessNetworkAPI.md#getssidsbysite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids | Get all ssids of the site
+[**GetSsidListV2ByVersionHeader**](WirelessNetworkAPI.md#getssidlistv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids | Get SSID list by site V2
 [**GetWlanGroup**](WirelessNetworkAPI.md#getwlangroup) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId} | Get WLAN Group by wlan id
-[**GetWlanGroupList**](WirelessNetworkAPI.md#getwlangrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans | Get WLAN Group list
-[**QuerySsidBindApGroups**](WirelessNetworkAPI.md#queryssidbindapgroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/ap-groups | Query AP Groups bound to the SSID
+[**GetWlanGroupByVersionHeader**](WirelessNetworkAPI.md#getwlangroupbyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId} | Get WLAN group by WLAN ID V2
+[**ListGatewaySsid**](WirelessNetworkAPI.md#listgatewayssid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/gateway-ssid | Get gateway SSID list
+[**ModifySiteWirelessFeaturePingPangEnable**](WirelessNetworkAPI.md#modifysitewirelessfeaturepingpangenable) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable | Enable the wireless feature of ping pang suppression
+[**QuerySsidBindApGroups**](WirelessNetworkAPI.md#queryssidbindapgroups) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/ap-groups | Query AP groups bound to the SSID
 [**QuerySsidDuplicateNameBySite1**](WirelessNetworkAPI.md#queryssidduplicatenamebysite1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/duplicate-name | Query SSIDs with the same name
-[**UpdateApGroup**](WirelessNetworkAPI.md#updateapgroup) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId} | Modify an existing AP Group
+[**UpdateApGroup**](WirelessNetworkAPI.md#updateapgroup) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/ap-groups/{apGroupId} | Modify an existing AP group
 [**UpdateSsidBandSteerConfig**](WirelessNetworkAPI.md#updatessidbandsteerconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-band-steer | Update SSID band steer config
 [**UpdateSsidBandSteerConfigBySite**](WirelessNetworkAPI.md#updatessidbandsteerconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/band-steer | Update SSID band steer config by site
 [**UpdateSsidBasicConfig**](WirelessNetworkAPI.md#updatessidbasicconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-basic-config | Update SSID basic config
 [**UpdateSsidBasicConfigBySite**](WirelessNetworkAPI.md#updatessidbasicconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/basic-config | Update SSID basic config by site
-[**UpdateSsidBindApGroups**](WirelessNetworkAPI.md#updatessidbindapgroups) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/ap-groups | Update SSID binding ap groups
+[**UpdateSsidBindApGroups**](WirelessNetworkAPI.md#updatessidbindapgroups) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/ap-groups | Update SSID binding AP groups
 [**UpdateSsidDhcpOptionConfig**](WirelessNetworkAPI.md#updatessiddhcpoptionconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-dhcp-option | Update SSID DHCP option 82 config
 [**UpdateSsidDhcpOptionConfigBySite**](WirelessNetworkAPI.md#updatessiddhcpoptionconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/dhcp-option | Update SSID DHCP option 82 config by site
-[**UpdateSsidEnableStatusBySite1**](WirelessNetworkAPI.md#updatessidenablestatusbysite1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/enable | Update SSID Enable Status by site
+[**UpdateSsidEnableStatusBySite1**](WirelessNetworkAPI.md#updatessidenablestatusbysite1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/enable | Update SSID enable status by site
 [**UpdateSsidHotspotV2Setting**](WirelessNetworkAPI.md#updatessidhotspotv2setting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-hotspotv2 | Update SSID Hotspot2.0 config
 [**UpdateSsidHotspotV2SettingBySite**](WirelessNetworkAPI.md#updatessidhotspotv2settingbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/hotspotv2 | Update SSID Hotspot2.0 config by site
 [**UpdateSsidLoadBalanceConfig**](WirelessNetworkAPI.md#updatessidloadbalanceconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-load-balance | Update SSID load balance config
 [**UpdateSsidLoadBalanceConfigBySite**](WirelessNetworkAPI.md#updatessidloadbalanceconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/load-balance | Update SSID load balance config by site
 [**UpdateSsidMacFilterConfig**](WirelessNetworkAPI.md#updatessidmacfilterconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-mac-filter | Update SSID mac filter config
-[**UpdateSsidMacFilterConfigBySite**](WirelessNetworkAPI.md#updatessidmacfilterconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/mac-filter | Update SSID mac filter config by site
+[**UpdateSsidMacFilterConfigBySite**](WirelessNetworkAPI.md#updatessidmacfilterconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/mac-filter | Update SSID MAC filter config by site
 [**UpdateSsidMultiCastConfig**](WirelessNetworkAPI.md#updatessidmulticastconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-multicast-config | Update SSID Multicast/Broadcast management config
 [**UpdateSsidMultiCastConfigBySite**](WirelessNetworkAPI.md#updatessidmulticastconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/multicast-config | Update SSID Multicast/Broadcast management config by site
 [**UpdateSsidRateControlConfig**](WirelessNetworkAPI.md#updatessidratecontrolconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-rate-control | Update SSID 802.11 rate control config
@@ -50,7 +55,7 @@ Method | HTTP request | Description
 [**UpdateSsidRateLimitConfig**](WirelessNetworkAPI.md#updatessidratelimitconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-rate-limit | Update SSID rate limit config
 [**UpdateSsidRateLimitConfigBySite**](WirelessNetworkAPI.md#updatessidratelimitconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/rate-limit | Update SSID rate limit config by site
 [**UpdateSsidWifiCallingConfig**](WirelessNetworkAPI.md#updatessidwificallingconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-wifi-calling | Update SSID wifi calling config
-[**UpdateSsidWifiCallingConfigBySite**](WirelessNetworkAPI.md#updatessidwificallingconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/wifi-calling | Update SSID wifi calling config by site
+[**UpdateSsidWifiCallingConfigBySite**](WirelessNetworkAPI.md#updatessidwificallingconfigbysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/wifi-calling | Update SSID Wi-Fi calling config by site
 [**UpdateSsidWlanSchedule**](WirelessNetworkAPI.md#updatessidwlanschedule) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}/ssids/{ssidId}/update-wlan-schedule | Update SSID WLAN schedule config
 [**UpdateSsidWlanScheduleBySite**](WirelessNetworkAPI.md#updatessidwlanschedulebysite) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}/wlan-schedule | Update SSID WLAN schedule config by site
 [**UpdateWlanGroup**](WirelessNetworkAPI.md#updatewlangroup) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId} | Modify an existing WLAN Group
@@ -61,7 +66,7 @@ Method | HTTP request | Description
 
 > OperationResponseApGroupStatusOpenApiVO CountApGroups(ctx, omadacId, siteId).Execute()
 
-Check if the number of AP Groups is out of limit
+Check if the number of AP groups is out of limit
 
 
 
@@ -203,11 +208,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CountWlansV2ByVersionHeader
+
+> OperationResponseWlanGroupStatusOpenApiVO CountWlansV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Execute()
+
+Check if the number of AP groups is out of limit V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WirelessNetworkAPI.CountWlansV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.CountWlansV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CountWlansV2ByVersionHeader`: OperationResponseWlanGroupStatusOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.CountWlansV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCountWlansV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseWlanGroupStatusOpenApiVO**](OperationResponseWlanGroupStatusOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateApGroup
 
 > OperationResponseAddApGroupResultVO CreateApGroup(ctx, omadacId, siteId).CreateApGroupOpenApiVO(createApGroupOpenApiVO).Execute()
 
-Create new AP Group
+Create new AP group
 
 
 
@@ -341,6 +421,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateSsidOperationV2ByVersionHeader
+
+> OperationResponseCreateSsidResultVO CreateSsidOperationV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).CreateSsidOpenApiVO(createSsidOpenApiVO).Execute()
+
+Create new SSID V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	createSsidOpenApiVO := *openapiclient.NewCreateSsidOpenApiVO(int32(123), false, int32(123), false, false, false, false, "Name_example", int32(123), int32(123), false) // CreateSsidOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WirelessNetworkAPI.CreateSsidOperationV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).CreateSsidOpenApiVO(createSsidOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.CreateSsidOperationV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateSsidOperationV2ByVersionHeader`: OperationResponseCreateSsidResultVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.CreateSsidOperationV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSsidOperationV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **createSsidOpenApiVO** | [**CreateSsidOpenApiVO**](CreateSsidOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseCreateSsidResultVO**](OperationResponseCreateSsidResultVO.md)
 
 ### Authorization
 
@@ -510,7 +667,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteApGroup(ctx, omadacId, siteId, apGroupId).Execute()
 
-Delete an existing AP Group
+Delete an existing AP group
 
 
 
@@ -529,7 +686,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	apGroupId := "apGroupId_example" // string | AP GROUP ID
+	apGroupId := "apGroupId_example" // string | AP group ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -551,7 +708,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**apGroupId** | **string** | AP GROUP ID | 
+**apGroupId** | **string** | AP group ID | 
 
 ### Other Parameters
 
@@ -817,7 +974,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOSsidDeviceOpenApiVO GetAllApGroupListBySite(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get All AP grouping by ap group
+Get all AP grouping by AP group
 
 
 
@@ -836,8 +993,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -869,8 +1026,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -894,7 +1051,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseApGroupOpenApiVO GetApGroupInfo(ctx, omadacId, siteId, apGroupId).Execute()
 
-Get an existing AP Group info
+Get an existing AP group info
 
 
 
@@ -913,7 +1070,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	apGroupId := "apGroupId_example" // string | AP GROUP ID
+	apGroupId := "apGroupId_example" // string | AP group ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -935,7 +1092,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**apGroupId** | **string** | AP GROUP ID | 
+**apGroupId** | **string** | AP group ID | 
 
 ### Other Parameters
 
@@ -970,7 +1127,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseApGroupGridVOApGroupOpenApiVO GetApGroupList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
-Get AP Group list
+Get AP group list
 
 
 
@@ -989,8 +1146,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1023,8 +1180,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
 
 ### Return type
@@ -1068,8 +1225,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1102,8 +1259,89 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **searchKey** | **string** | Fuzzy query parameters, support field name | 
+
+### Return type
+
+[**OperationResponseWlanGroupGridOpenApiVO**](OperationResponseWlanGroupGridOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridWlanGroupByVersionHeader
+
+> OperationResponseWlanGroupGridOpenApiVO GetGridWlanGroupByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+
+Get WLAN Group list paging query
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WirelessNetworkAPI.GetGridWlanGroupByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.GetGridWlanGroupByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridWlanGroupByVersionHeader`: OperationResponseWlanGroupGridOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.GetGridWlanGroupByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridWlanGroupByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
 
 ### Return type
@@ -1128,7 +1366,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseApExist6GOpenApiVO GetSiteApExist6G(ctx, omadacId, siteId).Execute()
 
-Get the site exists 6G ap
+Get the site exists 6G AP
 
 
 
@@ -1376,8 +1614,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	wlanId := "wlanId_example" // string | WLAN ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1411,8 +1649,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1455,8 +1693,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := "pageSize_example" // string | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to "20")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1488,8 +1726,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **string** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to &quot;20&quot;]
 
 ### Return type
 
@@ -1509,11 +1747,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetSsidsBySite
+## GetSsidListV2ByVersionHeader
 
-> OperationResponseListWlanSimpleOpenApiVO GetSsidsBySite(ctx, omadacId, siteId).Type_(type_).Execute()
+> OperationResponseGridVOSsidOpenApiVO GetSsidListV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
 
-Get all ssids of the site
+Get SSID list by site V2
 
 
 
@@ -1532,17 +1770,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	type_ := int32(56) // int32 | Device Type. Supported type: ap and wireless router. 1: ap, 2: wireless router, 3: ap and wireless router
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WirelessNetworkAPI.GetSsidsBySite(context.Background(), omadacId, siteId).Type_(type_).Execute()
+	resp, r, err := apiClient.WirelessNetworkAPI.GetSsidListV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.GetSsidsBySite``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.GetSsidListV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSsidsBySite`: OperationResponseListWlanSimpleOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.GetSsidsBySite`: %v\n", resp)
+	// response from `GetSsidListV2ByVersionHeader`: OperationResponseGridVOSsidOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.GetSsidListV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1557,18 +1797,20 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetSsidsBySiteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetSsidListV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **type_** | **int32** | Device Type. Supported type: ap and wireless router. 1: ap, 2: wireless router, 3: ap and wireless router | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseListWlanSimpleOpenApiVO**](OperationResponseListWlanSimpleOpenApiVO.md)
+[**OperationResponseGridVOSsidOpenApiVO**](OperationResponseGridVOSsidOpenApiVO.md)
 
 ### Authorization
 
@@ -1660,11 +1902,89 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetWlanGroupList
+## GetWlanGroupByVersionHeader
 
-> OperationResponseListWlanGroupOpenApiVO GetWlanGroupList(ctx, omadacId, siteId).Execute()
+> OperationResponseWlanGroupOpenApiVO GetWlanGroupByVersionHeader(ctx, omadacId, siteId, wlanId).ApiVersion(apiVersion).Execute()
 
-Get WLAN Group list
+Get WLAN group by WLAN ID V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	wlanId := "wlanId_example" // string | WLAN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WirelessNetworkAPI.GetWlanGroupByVersionHeader(context.Background(), omadacId, siteId, wlanId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.GetWlanGroupByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetWlanGroupByVersionHeader`: OperationResponseWlanGroupOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.GetWlanGroupByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**wlanId** | **string** | WLAN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWlanGroupByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseWlanGroupOpenApiVO**](OperationResponseWlanGroupOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListGatewaySsid
+
+> OperationResponseListGatewaySsidOpenApiVO ListGatewaySsid(ctx, omadacId, siteId).Execute()
+
+Get gateway SSID list
 
 
 
@@ -1686,13 +2006,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WirelessNetworkAPI.GetWlanGroupList(context.Background(), omadacId, siteId).Execute()
+	resp, r, err := apiClient.WirelessNetworkAPI.ListGatewaySsid(context.Background(), omadacId, siteId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.GetWlanGroupList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.ListGatewaySsid``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetWlanGroupList`: OperationResponseListWlanGroupOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.GetWlanGroupList`: %v\n", resp)
+	// response from `ListGatewaySsid`: OperationResponseListGatewaySsidOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.ListGatewaySsid`: %v\n", resp)
 }
 ```
 
@@ -1707,7 +2027,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetWlanGroupListRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiListGatewaySsidRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1717,7 +2037,80 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseListWlanGroupOpenApiVO**](OperationResponseListWlanGroupOpenApiVO.md)
+[**OperationResponseListGatewaySsidOpenApiVO**](OperationResponseListGatewaySsidOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifySiteWirelessFeaturePingPangEnable
+
+> OperationResponseWithoutResult ModifySiteWirelessFeaturePingPangEnable(ctx, omadacId, siteId).Execute()
+
+Enable the wireless feature of ping pang suppression
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WirelessNetworkAPI.ModifySiteWirelessFeaturePingPangEnable(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WirelessNetworkAPI.ModifySiteWirelessFeaturePingPangEnable``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifySiteWirelessFeaturePingPangEnable`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WirelessNetworkAPI.ModifySiteWirelessFeaturePingPangEnable`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifySiteWirelessFeaturePingPangEnableRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1737,7 +2130,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseApGroupDetailOpenApiVO QuerySsidBindApGroups(ctx, omadacId, siteId, ssidId).Execute()
 
-Query AP Groups bound to the SSID
+Query AP groups bound to the SSID
 
 
 
@@ -1886,7 +2279,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateApGroup(ctx, omadacId, siteId, apGroupId).UpdateApGroupOpenApiVO(updateApGroupOpenApiVO).Execute()
 
-Modify an existing AP Group
+Modify an existing AP group
 
 
 
@@ -1905,7 +2298,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	apGroupId := "apGroupId_example" // string | AP GROUP ID
+	apGroupId := "apGroupId_example" // string | AP group ID
 	updateApGroupOpenApiVO := *openapiclient.NewUpdateApGroupOpenApiVO("Name_example") // UpdateApGroupOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1928,7 +2321,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**apGroupId** | **string** | AP GROUP ID | 
+**apGroupId** | **string** | AP group ID | 
 
 ### Other Parameters
 
@@ -2282,7 +2675,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSsidBindApGroups(ctx, omadacId, siteId, ssidId).UpdateSsidBindApGroupOpenApiVO(updateSsidBindApGroupOpenApiVO).Execute()
 
-Update SSID binding ap groups
+Update SSID binding AP groups
 
 
 
@@ -2519,7 +2912,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSsidEnableStatusBySite1(ctx, omadacId, siteId, ssidId).UpdateSsidEnableStatusOpenApiVO(updateSsidEnableStatusOpenApiVO).Execute()
 
-Update SSID Enable Status by site
+Update SSID enable status by site
 
 
 
@@ -2697,7 +3090,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	ssidId := "ssidId_example" // string | ssidId
+	ssidId := "ssidId_example" // string | SSID ID
 	updateSsidHotspotV2SettingOpenApiVO := *openapiclient.NewUpdateSsidHotspotV2SettingOpenApiVO(false) // UpdateSsidHotspotV2SettingOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2720,7 +3113,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**ssidId** | **string** | ssidId | 
+**ssidId** | **string** | SSID ID | 
 
 ### Other Parameters
 
@@ -2996,7 +3389,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSsidMacFilterConfigBySite(ctx, omadacId, siteId, ssidId).UpdateSsidMacFilterOpenApiVO(updateSsidMacFilterOpenApiVO).Execute()
 
-Update SSID mac filter config by site
+Update SSID MAC filter config by site
 
 
 
@@ -3632,7 +4025,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSsidWifiCallingConfigBySite(ctx, omadacId, siteId, ssidId).UpdateWifiCallingOpenApiVO(updateWifiCallingOpenApiVO).Execute()
 
-Update SSID wifi calling config by site
+Update SSID Wi-Fi calling config by site
 
 
 

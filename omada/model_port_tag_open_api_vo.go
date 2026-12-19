@@ -21,11 +21,14 @@ var _ MappedNullable = &PortTagOpenApiVO{}
 
 // PortTagOpenApiVO struct for PortTagOpenApiVO
 type PortTagOpenApiVO struct {
+	// Port label ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Port label name should contain 1 to 128 ASCII characters.
 	Name string `json:"name"`
 	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
-	// Port label ID
+	// Port label ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	TagId string `json:"tagId"`
 }
 
@@ -48,6 +51,38 @@ func NewPortTagOpenApiVO(name string, tagId string) *PortTagOpenApiVO {
 func NewPortTagOpenApiVOWithDefaults() *PortTagOpenApiVO {
 	this := PortTagOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *PortTagOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortTagOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *PortTagOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *PortTagOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetName returns the Name field value
@@ -107,6 +142,7 @@ func (o *PortTagOpenApiVO) SetResource(v int32) {
 }
 
 // GetTagId returns the TagId field value
+// Deprecated
 func (o *PortTagOpenApiVO) GetTagId() string {
 	if o == nil {
 		var ret string
@@ -118,6 +154,7 @@ func (o *PortTagOpenApiVO) GetTagId() string {
 
 // GetTagIdOk returns a tuple with the TagId field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *PortTagOpenApiVO) GetTagIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -126,6 +163,7 @@ func (o *PortTagOpenApiVO) GetTagIdOk() (*string, bool) {
 }
 
 // SetTagId sets field value
+// Deprecated
 func (o *PortTagOpenApiVO) SetTagId(v string) {
 	o.TagId = v
 }
@@ -140,6 +178,9 @@ func (o PortTagOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o PortTagOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource

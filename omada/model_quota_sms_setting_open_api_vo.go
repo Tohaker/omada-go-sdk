@@ -19,13 +19,13 @@ import (
 // checks if the QuotaSmsSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &QuotaSmsSettingOpenApiVO{}
 
-// QuotaSmsSettingOpenApiVO SMS quota setting.
+// QuotaSmsSettingOpenApiVO struct for QuotaSmsSettingOpenApiVO
 type QuotaSmsSettingOpenApiVO struct {
 	// SMS alert for usage is enabled/disabled.
 	Alert *bool `json:"alert,omitempty"`
-	// Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 5.4.1 of the Open API Access Guide.
+	// Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	CallingCode *string `json:"callingCode,omitempty"`
-	// Country code should contain 2 characters. Country code must be entered when entering the calling code. For the values of Country code, refer to section 5.4.1 of the Open API Access Guide.
+	// Country code should contain 2 characters. Country code must be entered when entering the calling code. For the values of Country code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	CountryCode *string `json:"countryCode,omitempty"`
 	// The amount of data allowance in current billing cycle, valid date should be within the range of 0–100000.
 	Credit *int32 `json:"credit,omitempty"`

@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Clients2g** | Pointer to **int32** |  | [optional] 
-**Clients5g** | Pointer to **int32** |  | [optional] 
-**Clients6g** | Pointer to **int32** |  | [optional] 
-**ClientsPercent** | Pointer to **int32** |  | [optional] 
-**TotalClients** | Pointer to **int32** |  | [optional] 
+**Clients2g** | Pointer to **int32** | Number of 2.4 GHz clients in the current signal range. | [optional] 
+**Clients5g** | Pointer to **int32** | Number of 5 GHz clients in the current signal range. The 5 GHz and second 5 GHz radios are counted together. | [optional] 
+**Clients6g** | Pointer to **int32** | Number of 6 GHz clients in the current signal range. | [optional] 
+**ClientsPercent** | Pointer to **int32** | Percentage of clients in the current signal range among all clients. | [optional] 
+**TotalClients** | Pointer to **int32** | Number of clients in the current signal range. | [optional] 
 
 ## Methods
 

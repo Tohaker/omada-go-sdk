@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CardStatus** | Pointer to **int32** | Sim card status. | [optional] 
-**DataSetting** | Pointer to [**QuotaDataSettingOpenApiVO**](QuotaDataSettingOpenApiVO.md) |  | [optional] 
-**Resource** | Pointer to **int32** | Sim quota setting creation resource,such as: 0: new created, 1: from template, 2: override. | [optional] 
-**SimCard** | Pointer to **int32** | When device supports Dual-SIM card, using parameter [simCard] to point which card to configure. 1: SIM1; 2:SIM2. | [optional] 
-**SmsSetting** | Pointer to [**QuotaSmsSettingOpenApiVO**](QuotaSmsSettingOpenApiVO.md) |  | [optional] 
+**CardStatus** | Pointer to **int32** | Sim card status should be a value as follows: 0: NO SIM; 1:UNKNOWN; 2:PIN_LOCK; 3:PIN_VERIFIED; 4:READY; 5:PUK_LOCK; 6:BLOCKED. | [optional] 
+**DataSetting** | Pointer to [**QuotaDataSettingOpenApiVO**](QuotaDataSettingOpenApiVO.md) | Data quota setting. | [optional] 
+**Resource** | Pointer to **int32** | Sim quota setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override. | [optional] 
+**SimCard** | Pointer to **int32** | Parameter [simCard] should be a value as follows: 1: SIM1; 2: SIM2. When device supports Dual-SIM card, use it to point which card to configure. | [optional] 
+**SmsSetting** | Pointer to [**QuotaSmsSettingOpenApiVO**](QuotaSmsSettingOpenApiVO.md) | SMS quota setting. | [optional] 
 
 ## Methods
 

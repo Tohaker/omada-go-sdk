@@ -17,11 +17,11 @@ import (
 // checks if the VpnAdvancedSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VpnAdvancedSettingOpenApiVO{}
 
-// VpnAdvancedSettingOpenApiVO Advanced setting list of the VPN, only for IPSec type.
+// VpnAdvancedSettingOpenApiVO struct for VpnAdvancedSettingOpenApiVO
 type VpnAdvancedSettingOpenApiVO struct {
 	// DPD of the VPN advanced setting.
 	Dpd *bool `json:"dpd,omitempty"`
-	// DPD interval of the VPN advanced setting should be within the range of 1-300 seconds.
+	// DPD interval of the VPN advanced setting should be within the range of 1-300 seconds. Unit: second.
 	DpdInterval *int32 `json:"dpdInterval,omitempty"`
 	// Encapsulation mode should be a value as follows: 0: Tunnel Mode; 1: Transport Mode.
 	EncapsulationMode *int32 `json:"encapsulationMode,omitempty"`

@@ -19,6 +19,7 @@ var _ MappedNullable = &ResponseDataVOGatewayQosServiceSummaryOpenApiVO{}
 
 // ResponseDataVOGatewayQosServiceSummaryOpenApiVO struct for ResponseDataVOGatewayQosServiceSummaryOpenApiVO
 type ResponseDataVOGatewayQosServiceSummaryOpenApiVO struct {
+	// List of data objects returned by this operation.
 	Data []GatewayQosServiceSummaryOpenApiVO `json:"data,omitempty"`
 }
 

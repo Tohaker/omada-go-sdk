@@ -19,19 +19,13 @@ import (
 // checks if the RoamingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RoamingOpenApiVO{}
 
-// RoamingOpenApiVO Site roaming.
+// RoamingOpenApiVO struct for RoamingOpenApiVO
 type RoamingOpenApiVO struct {
-	// Whether to enable AI roaming, this configuration will take effect only when fast roaming is enabled
+	// Whether to enable AI roaming, this configuration will take effect only when fast roaming is enabled. true: AI roaming is enabled; false: AI roaming is disabled. Required.
 	AiRoamingEnable bool `json:"aiRoamingEnable"`
-	// Whether to enable 802.11k report. It has been deprecated.
-	// Deprecated
-	DualBand11kReportEnable *bool `json:"dualBand11kReportEnable,omitempty"`
-	// Whether to enable fast roaming
+	// Whether to enable fast roaming. true: fast roaming is enabled; false: fast roaming is disabled. Required.
 	FastRoamingEnable bool `json:"fastRoamingEnable"`
-	// Whether to enable forced disassociation. Note: This field will no longer be supported since Omada Controller 5.14.24.40.
-	// Deprecated
-	ForceDisassociationEnable *bool `json:"forceDisassociationEnable,omitempty"`
-	// Whether to enable non-stick roaming
+	// Whether to enable non-stick roaming. true: non-stick roaming is enabled; false: non-stick roaming is disabled.
 	NonStickRoamingEnable *bool `json:"nonStickRoamingEnable,omitempty"`
 }
 
@@ -80,41 +74,6 @@ func (o *RoamingOpenApiVO) SetAiRoamingEnable(v bool) {
 	o.AiRoamingEnable = v
 }
 
-// GetDualBand11kReportEnable returns the DualBand11kReportEnable field value if set, zero value otherwise.
-// Deprecated
-func (o *RoamingOpenApiVO) GetDualBand11kReportEnable() bool {
-	if o == nil || IsNil(o.DualBand11kReportEnable) {
-		var ret bool
-		return ret
-	}
-	return *o.DualBand11kReportEnable
-}
-
-// GetDualBand11kReportEnableOk returns a tuple with the DualBand11kReportEnable field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *RoamingOpenApiVO) GetDualBand11kReportEnableOk() (*bool, bool) {
-	if o == nil || IsNil(o.DualBand11kReportEnable) {
-		return nil, false
-	}
-	return o.DualBand11kReportEnable, true
-}
-
-// HasDualBand11kReportEnable returns a boolean if a field has been set.
-func (o *RoamingOpenApiVO) HasDualBand11kReportEnable() bool {
-	if o != nil && !IsNil(o.DualBand11kReportEnable) {
-		return true
-	}
-
-	return false
-}
-
-// SetDualBand11kReportEnable gets a reference to the given bool and assigns it to the DualBand11kReportEnable field.
-// Deprecated
-func (o *RoamingOpenApiVO) SetDualBand11kReportEnable(v bool) {
-	o.DualBand11kReportEnable = &v
-}
-
 // GetFastRoamingEnable returns the FastRoamingEnable field value
 func (o *RoamingOpenApiVO) GetFastRoamingEnable() bool {
 	if o == nil {
@@ -137,41 +96,6 @@ func (o *RoamingOpenApiVO) GetFastRoamingEnableOk() (*bool, bool) {
 // SetFastRoamingEnable sets field value
 func (o *RoamingOpenApiVO) SetFastRoamingEnable(v bool) {
 	o.FastRoamingEnable = v
-}
-
-// GetForceDisassociationEnable returns the ForceDisassociationEnable field value if set, zero value otherwise.
-// Deprecated
-func (o *RoamingOpenApiVO) GetForceDisassociationEnable() bool {
-	if o == nil || IsNil(o.ForceDisassociationEnable) {
-		var ret bool
-		return ret
-	}
-	return *o.ForceDisassociationEnable
-}
-
-// GetForceDisassociationEnableOk returns a tuple with the ForceDisassociationEnable field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *RoamingOpenApiVO) GetForceDisassociationEnableOk() (*bool, bool) {
-	if o == nil || IsNil(o.ForceDisassociationEnable) {
-		return nil, false
-	}
-	return o.ForceDisassociationEnable, true
-}
-
-// HasForceDisassociationEnable returns a boolean if a field has been set.
-func (o *RoamingOpenApiVO) HasForceDisassociationEnable() bool {
-	if o != nil && !IsNil(o.ForceDisassociationEnable) {
-		return true
-	}
-
-	return false
-}
-
-// SetForceDisassociationEnable gets a reference to the given bool and assigns it to the ForceDisassociationEnable field.
-// Deprecated
-func (o *RoamingOpenApiVO) SetForceDisassociationEnable(v bool) {
-	o.ForceDisassociationEnable = &v
 }
 
 // GetNonStickRoamingEnable returns the NonStickRoamingEnable field value if set, zero value otherwise.
@@ -217,13 +141,7 @@ func (o RoamingOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o RoamingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["aiRoamingEnable"] = o.AiRoamingEnable
-	if !IsNil(o.DualBand11kReportEnable) {
-		toSerialize["dualBand11kReportEnable"] = o.DualBand11kReportEnable
-	}
 	toSerialize["fastRoamingEnable"] = o.FastRoamingEnable
-	if !IsNil(o.ForceDisassociationEnable) {
-		toSerialize["forceDisassociationEnable"] = o.ForceDisassociationEnable
-	}
 	if !IsNil(o.NonStickRoamingEnable) {
 		toSerialize["nonStickRoamingEnable"] = o.NonStickRoamingEnable
 	}

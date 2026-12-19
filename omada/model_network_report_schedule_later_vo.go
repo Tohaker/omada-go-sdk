@@ -21,18 +21,30 @@ var _ MappedNullable = &NetworkReportScheduleLaterVO{}
 
 // NetworkReportScheduleLaterVO struct for NetworkReportScheduleLaterVO
 type NetworkReportScheduleLaterVO struct {
+	// Report cards
 	Cards *string `json:"cards,omitempty"`
-	EmailList []string `json:"emailList,omitempty"`
+	// Recipient email list
+	EmailList []string `json:"emailList"`
+	// Whether scheduled report generation and delivery is enabled
 	Enable bool `json:"enable"`
+	// Report data end time as a Unix timestamp in milliseconds.
 	End *int64 `json:"end,omitempty"`
-	Hour *int32 `json:"hour,omitempty"`
-	Minute *int32 `json:"minute,omitempty"`
+	// Hour of day in the controller timezone. Range: 0-23.
+	Hour int32 `json:"hour"`
+	// Minute of hour. Range: 0-59.
+	Minute int32 `json:"minute"`
+	// Report name
 	ReportName *string `json:"reportName,omitempty"`
+	// Report format. 0: PDF, 1: CSV.
 	ReportType *int32 `json:"reportType,omitempty"`
+	// Report data start time as a Unix timestamp in milliseconds.
 	Start *int64 `json:"start,omitempty"`
+	// Report tab. 0: Summary, 1: Wireless Summary, 2: Wired Summary, 3: Wireless Devices, 4: Wired Devices, 5: SSID, 6: Client, 7: Application. 100 is a compatibility value with no corresponding tab; use null for multi-tab reports.
 	Tab *int32 `json:"tab,omitempty"`
+	// Report tab ID list
 	TabIdList []string `json:"tabIdList,omitempty"`
-	Time *int64 `json:"time,omitempty"`
+	// Scheduled report time as a Unix timestamp in milliseconds.
+	Time int64 `json:"time"`
 }
 
 type _NetworkReportScheduleLaterVO NetworkReportScheduleLaterVO
@@ -41,9 +53,13 @@ type _NetworkReportScheduleLaterVO NetworkReportScheduleLaterVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNetworkReportScheduleLaterVO(enable bool) *NetworkReportScheduleLaterVO {
+func NewNetworkReportScheduleLaterVO(emailList []string, enable bool, hour int32, minute int32, time int64) *NetworkReportScheduleLaterVO {
 	this := NetworkReportScheduleLaterVO{}
+	this.EmailList = emailList
 	this.Enable = enable
+	this.Hour = hour
+	this.Minute = minute
+	this.Time = time
 	return &this
 }
 
@@ -87,34 +103,26 @@ func (o *NetworkReportScheduleLaterVO) SetCards(v string) {
 	o.Cards = &v
 }
 
-// GetEmailList returns the EmailList field value if set, zero value otherwise.
+// GetEmailList returns the EmailList field value
 func (o *NetworkReportScheduleLaterVO) GetEmailList() []string {
-	if o == nil || IsNil(o.EmailList) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.EmailList
 }
 
-// GetEmailListOk returns a tuple with the EmailList field value if set, nil otherwise
+// GetEmailListOk returns a tuple with the EmailList field value
 // and a boolean to check if the value has been set.
 func (o *NetworkReportScheduleLaterVO) GetEmailListOk() ([]string, bool) {
-	if o == nil || IsNil(o.EmailList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.EmailList, true
 }
 
-// HasEmailList returns a boolean if a field has been set.
-func (o *NetworkReportScheduleLaterVO) HasEmailList() bool {
-	if o != nil && !IsNil(o.EmailList) {
-		return true
-	}
-
-	return false
-}
-
-// SetEmailList gets a reference to the given []string and assigns it to the EmailList field.
+// SetEmailList sets field value
 func (o *NetworkReportScheduleLaterVO) SetEmailList(v []string) {
 	o.EmailList = v
 }
@@ -175,68 +183,52 @@ func (o *NetworkReportScheduleLaterVO) SetEnd(v int64) {
 	o.End = &v
 }
 
-// GetHour returns the Hour field value if set, zero value otherwise.
+// GetHour returns the Hour field value
 func (o *NetworkReportScheduleLaterVO) GetHour() int32 {
-	if o == nil || IsNil(o.Hour) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Hour
+
+	return o.Hour
 }
 
-// GetHourOk returns a tuple with the Hour field value if set, nil otherwise
+// GetHourOk returns a tuple with the Hour field value
 // and a boolean to check if the value has been set.
 func (o *NetworkReportScheduleLaterVO) GetHourOk() (*int32, bool) {
-	if o == nil || IsNil(o.Hour) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Hour, true
+	return &o.Hour, true
 }
 
-// HasHour returns a boolean if a field has been set.
-func (o *NetworkReportScheduleLaterVO) HasHour() bool {
-	if o != nil && !IsNil(o.Hour) {
-		return true
-	}
-
-	return false
-}
-
-// SetHour gets a reference to the given int32 and assigns it to the Hour field.
+// SetHour sets field value
 func (o *NetworkReportScheduleLaterVO) SetHour(v int32) {
-	o.Hour = &v
+	o.Hour = v
 }
 
-// GetMinute returns the Minute field value if set, zero value otherwise.
+// GetMinute returns the Minute field value
 func (o *NetworkReportScheduleLaterVO) GetMinute() int32 {
-	if o == nil || IsNil(o.Minute) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Minute
+
+	return o.Minute
 }
 
-// GetMinuteOk returns a tuple with the Minute field value if set, nil otherwise
+// GetMinuteOk returns a tuple with the Minute field value
 // and a boolean to check if the value has been set.
 func (o *NetworkReportScheduleLaterVO) GetMinuteOk() (*int32, bool) {
-	if o == nil || IsNil(o.Minute) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Minute, true
+	return &o.Minute, true
 }
 
-// HasMinute returns a boolean if a field has been set.
-func (o *NetworkReportScheduleLaterVO) HasMinute() bool {
-	if o != nil && !IsNil(o.Minute) {
-		return true
-	}
-
-	return false
-}
-
-// SetMinute gets a reference to the given int32 and assigns it to the Minute field.
+// SetMinute sets field value
 func (o *NetworkReportScheduleLaterVO) SetMinute(v int32) {
-	o.Minute = &v
+	o.Minute = v
 }
 
 // GetReportName returns the ReportName field value if set, zero value otherwise.
@@ -399,36 +391,28 @@ func (o *NetworkReportScheduleLaterVO) SetTabIdList(v []string) {
 	o.TabIdList = v
 }
 
-// GetTime returns the Time field value if set, zero value otherwise.
+// GetTime returns the Time field value
 func (o *NetworkReportScheduleLaterVO) GetTime() int64 {
-	if o == nil || IsNil(o.Time) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.Time
+
+	return o.Time
 }
 
-// GetTimeOk returns a tuple with the Time field value if set, nil otherwise
+// GetTimeOk returns a tuple with the Time field value
 // and a boolean to check if the value has been set.
 func (o *NetworkReportScheduleLaterVO) GetTimeOk() (*int64, bool) {
-	if o == nil || IsNil(o.Time) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Time, true
+	return &o.Time, true
 }
 
-// HasTime returns a boolean if a field has been set.
-func (o *NetworkReportScheduleLaterVO) HasTime() bool {
-	if o != nil && !IsNil(o.Time) {
-		return true
-	}
-
-	return false
-}
-
-// SetTime gets a reference to the given int64 and assigns it to the Time field.
+// SetTime sets field value
 func (o *NetworkReportScheduleLaterVO) SetTime(v int64) {
-	o.Time = &v
+	o.Time = v
 }
 
 func (o NetworkReportScheduleLaterVO) MarshalJSON() ([]byte, error) {
@@ -444,19 +428,13 @@ func (o NetworkReportScheduleLaterVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Cards) {
 		toSerialize["cards"] = o.Cards
 	}
-	if !IsNil(o.EmailList) {
-		toSerialize["emailList"] = o.EmailList
-	}
+	toSerialize["emailList"] = o.EmailList
 	toSerialize["enable"] = o.Enable
 	if !IsNil(o.End) {
 		toSerialize["end"] = o.End
 	}
-	if !IsNil(o.Hour) {
-		toSerialize["hour"] = o.Hour
-	}
-	if !IsNil(o.Minute) {
-		toSerialize["minute"] = o.Minute
-	}
+	toSerialize["hour"] = o.Hour
+	toSerialize["minute"] = o.Minute
 	if !IsNil(o.ReportName) {
 		toSerialize["reportName"] = o.ReportName
 	}
@@ -472,9 +450,7 @@ func (o NetworkReportScheduleLaterVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TabIdList) {
 		toSerialize["tabIdList"] = o.TabIdList
 	}
-	if !IsNil(o.Time) {
-		toSerialize["time"] = o.Time
-	}
+	toSerialize["time"] = o.Time
 	return toSerialize, nil
 }
 
@@ -483,7 +459,11 @@ func (o *NetworkReportScheduleLaterVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"emailList",
 		"enable",
+		"hour",
+		"minute",
+		"time",
 	}
 
 	allProperties := make(map[string]interface{})

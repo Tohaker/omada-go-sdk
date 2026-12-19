@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enable** | **bool** | Ap Rule state. | 
 **Name** | **string** | Ap Rule name should contain 1 to 128 characters. | 
-**RuleCombine** | [**[]VlanOuiModeOpenApiVO**](VlanOuiModeOpenApiVO.md) | Basic vlan-oui-priority configuration of oui based vlan rule. Cannot be empty. | 
+**RuleCombine** | [**[]VlanOuiModeOpenApiVO**](VlanOuiModeOpenApiVO.md) | Basic vlan-oui-priority configuration of oui based vlan rule. Cannot be empty, and should contain at most 256 entries. | 
 **SsidIdList** | **[]string** | Configured ssid list. | 
 
 ## Methods

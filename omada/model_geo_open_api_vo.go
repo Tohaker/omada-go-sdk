@@ -17,7 +17,7 @@ import (
 // checks if the GeoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GeoOpenApiVO{}
 
-// GeoOpenApiVO Geo List.
+// GeoOpenApiVO struct for GeoOpenApiVO
 type GeoOpenApiVO struct {
 	// Attempts.
 	Attempts *int64 `json:"attempts,omitempty"`

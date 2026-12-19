@@ -19,9 +19,9 @@ import (
 // checks if the OsgMacFilterAddressOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgMacFilterAddressOpenApiVO{}
 
-// OsgMacFilterAddressOpenApiVO MAC addresses of the MAC filtering entity.
+// OsgMacFilterAddressOpenApiVO struct for OsgMacFilterAddressOpenApiVO
 type OsgMacFilterAddressOpenApiVO struct {
-	// MAC address of the MAC filtering address.
+	// MAC address of the MAC filtering address. Required.
 	MacAddress string `json:"macAddress"`
 	// Name of the MAC filtering address.
 	Name *string `json:"name,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the TrafficProfileAddResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TrafficProfileAddResultDTO{}
 
-// TrafficProfileAddResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// TrafficProfileAddResultDTO struct for TrafficProfileAddResultDTO
 type TrafficProfileAddResultDTO struct {
 	// Name of the traffic profile.
 	Name *string `json:"name,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the OswStackPortListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackPortListVO{}
 
-// OswStackPortListVO List of Stack ID and Standard Ports.
+// OswStackPortListVO struct for OswStackPortListVO
 type OswStackPortListVO struct {
 	// Stack Id
 	StackId *string `json:"stackId,omitempty"`

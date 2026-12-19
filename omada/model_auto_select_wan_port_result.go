@@ -17,7 +17,7 @@ import (
 // checks if the AutoSelectWanPortResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AutoSelectWanPortResult{}
 
-// AutoSelectWanPortResult A list of the auto select Wan port result.
+// AutoSelectWanPortResult struct for AutoSelectWanPortResult
 type AutoSelectWanPortResult struct {
 	// The device MAC of the sdWan member.
 	DeviceMac *string `json:"deviceMac,omitempty"`

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopAp2gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) |  | [optional] 
-**TopAp5gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) |  | [optional] 
-**TopAp6gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) |  | [optional] 
+**TopAp2gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) | Top AP interference in the 2G band | [optional] 
+**TopAp5gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) | Top AP interference in the 5G band | [optional] 
+**TopAp6gInterList** | Pointer to [**[]ApInterferenceVO**](ApInterferenceVO.md) | Top AP interference in the 6G band | [optional] 
 
 ## Methods
 

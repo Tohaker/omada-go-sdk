@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) |  | [optional] 
-**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) | Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit). | [optional] 
+**BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false or the port operation is aggregating (or mirroring, for Storm Control only): 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true. | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) | Dhcp L2 Relay Setting | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable | [optional] 
 **Dot1pPriority** | Pointer to **int32** | Dot1p Priority | [optional] 
 **Dot1x** | Pointer to **int32** | Dot1x should be a value as follows: 0: Force unauthorized; 1: Force authorized; 2: Auto | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **IgmpFastLeaveEnable** | Pointer to **bool** | Indicates whether igmp fast leave is enabled | [optional] 
 **IgmpSnoopingEnable** | Pointer to **bool** | Indicates whether IGMP Snooping is enabled | [optional] 
 **LagDelete** | Pointer to **bool** | When the operation changes from aggregating to switching, this parameter should be set to true, and the \&quot;lagSetting\&quot; parameter needs to include the lagId. | [optional] 
-**LagSetting** | Pointer to [**OswLagBasicVO**](OswLagBasicVO.md) |  | [optional] 
+**LagSetting** | Pointer to [**OswLagBasicVO**](OswLagBasicVO.md) | Lag Setting. Required when operation is \&quot;aggregating\&quot; (with lagId/id and lagType) or lagDelete is true (with lagId/id). | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G | [optional] 
 **LldpMedEnable** | Pointer to **bool** | Indicates whether LLDP-MED is enabled | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | Indicates whether loopbackDetect port based is enabled | [optional] 
@@ -28,37 +28,39 @@ Name | Type | Description | Notes
 **MirroredLags** | Pointer to **[]int32** | Mirrored Lags | [optional] 
 **MirroredPorts** | Pointer to **[]int32** | Mirrored Ports | [optional] 
 **MldFastLeaveEnable** | Pointer to **bool** | Indicates whether mld fast leave is enabled | [optional] 
-**Name** | Pointer to **string** | Port or Lag Name | [optional] 
+**Name** | Pointer to **string** | Port or Lag Name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \&quot;, should not start with +, @, &#x3D; or -, and should not contain emoji characters. | [optional] 
 **NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
-**NativeNetworkId** | Pointer to **string** | Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. | [optional] 
+**NativeNetworkId** | Pointer to **string** | Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. Use \&quot;none\&quot; for no native network. | [optional] 
 **NetworkTagsSetting** | Pointer to **int32** | Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom | [optional] 
-**Operation** | Pointer to **string** | Operation should be a value as follows: \&quot;switching\&quot; or \&quot;mirroring\&quot; or \&quot;aggregating\&quot; | [optional] 
+**Operation** | Pointer to **string** | Operation should be a value as follows: \&quot;switching\&quot; or \&quot;mirroring\&quot; or \&quot;aggregating\&quot;. When operation is \&quot;aggregating\&quot;, lagSetting, lagSetting.lagId (or id) and lagSetting.lagType are required. | [optional] 
 **Poe** | Pointer to **int32** | Poe should be a value as follows: 0: Off; 1: 802.3at/af | [optional] 
 **PortAlertEnable** | Pointer to **bool** | Indicates whether port alert is enabled | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Indicates whether port isolation is enabled | [optional] 
+**PortSecurityLldpSetting** | Pointer to [**PortSecurityLldpVO**](PortSecurityLldpVO.md) | Port Security LLDP Setting | [optional] 
+**PortSecurityMacLearningSetting** | Pointer to [**PortSecurityLearnModeVO**](PortSecurityLearnModeVO.md) | Port Security Mac Learning Setting | [optional] 
 **ProfileId** | Pointer to **string** | Profile ID is required (not null) when modifying a single port. | [optional] 
-**ProfileOverrideEnable** | Pointer to **bool** | Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile | [optional] 
-**ProfileVlanOverrideEnable** | Pointer to **bool** | Indicates the fill mode of vlan configuration: true: custom; false: follow profile | [optional] 
+**ProfileOverrideEnable** | Pointer to **bool** | Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile.Only valid when profileId exist. | [optional] 
+**ProfileVlanOverrideEnable** | Pointer to **bool** | Indicates the fill mode of vlan configuration: true: custom; false: follow profile.Only valid when profileId exist. | [optional] 
 **QosQueueEnable** | Pointer to **bool** | Indicates whether the ES device port has enabled the Qos scheduling queue configuration | [optional] 
 **QueueId** | Pointer to **int32** | ES Qos scheduling queue ID | [optional] 
 **RemovedOuiBasedRuleIds** | Pointer to **[]string** | The id of oui based vlan rule removded. | [optional] 
 **SpanningTreeEnable** | Pointer to **bool** | Indicates whether SpanningTree is enabled | [optional] 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) |  | [optional] 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Setting | [optional] 
+**StackSetting** | Pointer to [**OswPortStackSettingVO**](OswPortStackSettingVO.md) | Configuration of the Stack Mirroring and LAG | [optional] 
+**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) | Storm Control. Required when bandWidthCtrlType is 2 (Storming Control). | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagIds** | Pointer to **[]string** | Tag ID List | [optional] 
-**TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
+**TagNetworkIds** | Pointer to **[]string** | Tag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty. | [optional] 
 **TopoNotifyEnable** | Pointer to **bool** | Indicates whether Topology Notify is enabled | [optional] 
 **TrustMode** | Pointer to **int32** | TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP | [optional] 
-**UnitList** | [**[]OswStackUnitVO**](OswStackUnitVO.md) |  | 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
-**UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
+**UnitList** | [**[]OswStackUnitVO**](OswStackUnitVO.md) | Units and ports to modify in batch. | 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
+**UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty. | [optional] 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
-**VoiceDscp** | Pointer to **int32** | Voice DSCP | [optional] 
+**VoiceDscp** | Pointer to **int32** | Voice DSCP, value of voice DSCP is from 0 to 63. Required when voiceDscpEnable is true. | [optional] 
 **VoiceDscpEnable** | Pointer to **bool** | Indicates whether voice DSCP is enabled | [optional] 
 **VoiceNetworkEnable** | Pointer to **bool** | Indicates whether voice network is enabled | [optional] 
-**VoiceNetworkId** | Pointer to **string** | Voice Network ID | [optional] 
+**VoiceNetworkId** | Pointer to **string** | Voice Network ID. Required when voiceNetworkEnable is true. | [optional] 
 
 ## Methods
 
@@ -878,6 +880,56 @@ SetPortIsolationEnable sets PortIsolationEnable field to given value.
 `func (o *BatchStackPortSettingVO) HasPortIsolationEnable() bool`
 
 HasPortIsolationEnable returns a boolean if a field has been set.
+
+### GetPortSecurityLldpSetting
+
+`func (o *BatchStackPortSettingVO) GetPortSecurityLldpSetting() PortSecurityLldpVO`
+
+GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityLldpSettingOk
+
+`func (o *BatchStackPortSettingVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool)`
+
+GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityLldpSetting
+
+`func (o *BatchStackPortSettingVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO)`
+
+SetPortSecurityLldpSetting sets PortSecurityLldpSetting field to given value.
+
+### HasPortSecurityLldpSetting
+
+`func (o *BatchStackPortSettingVO) HasPortSecurityLldpSetting() bool`
+
+HasPortSecurityLldpSetting returns a boolean if a field has been set.
+
+### GetPortSecurityMacLearningSetting
+
+`func (o *BatchStackPortSettingVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO`
+
+GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityMacLearningSettingOk
+
+`func (o *BatchStackPortSettingVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool)`
+
+GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityMacLearningSetting
+
+`func (o *BatchStackPortSettingVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO)`
+
+SetPortSecurityMacLearningSetting sets PortSecurityMacLearningSetting field to given value.
+
+### HasPortSecurityMacLearningSetting
+
+`func (o *BatchStackPortSettingVO) HasPortSecurityMacLearningSetting() bool`
+
+HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
 
 ### GetProfileId
 

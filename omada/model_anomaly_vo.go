@@ -19,40 +19,47 @@ var _ MappedNullable = &AnomalyVO{}
 
 // AnomalyVO struct for AnomalyVO
 type AnomalyVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode *string `json:"anomalyCode,omitempty"`
-	// Anomaly category. 11: Network, 12: Device, 13: Client, etc.
+	// Anomaly category. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security.
 	Category *int32 `json:"category,omitempty"`
-	// Root causes map. Key is cause code, value is cause detail.
+	// Root causes map. The map key is the cause code, and the map value is the cause detail.
 	Causes *map[string]AnomalyCauseVO `json:"causes,omitempty"`
-	// Client objects map. Key is MAC address, value is client info.
+	// Client objects map. The map key is the client MAC address, and the map value is the client info.
 	Clients *map[string]ClientObjectDTO `json:"clients,omitempty"`
-	// Content parameter map for rendering the event content template.
+	// Content parameters for rendering the event content template. The map key is the parameter name, and the map value is the parameter value.
 	ContentParams *map[string]string `json:"contentParams,omitempty"`
-	// Detailed chart data for the event content display (line chart, timeline, list, bar chart, protocol replay, port POE, etc.).
+	// Detailed chart data for the event content display. The map key is the chart type (for example line chart, timeline, list, bar chart, protocol replay, or port POE), and the map value is the chart data.
 	Detail map[string]map[string]interface{} `json:"detail,omitempty"`
-	// Device objects map. Key is MAC address, value is device info.
+	// Device objects map. The map key is the device MAC address, and the map value is the device info.
 	Devices *map[string]DeviceObjectDTO `json:"devices,omitempty"`
-	// Continuous event end time in milliseconds (Unix timestamp).
+	// Continuous event end time in milliseconds (Unix timestamp). unit: millisecond
 	EndTime *int64 `json:"endTime,omitempty"`
 	// Set of MAC addresses of all clients impacted by this incident.
 	ImpactedClients []string `json:"impactedClients,omitempty"`
 	// Set of MAC addresses of all devices impacted by this incident.
 	ImpactedDevices []string `json:"impactedDevices,omitempty"`
+	// Incident ID
 	IncidentId *string `json:"incidentId,omitempty"`
+	// Incident type: 0=one-time event, 1=continuous event. Null if unclassified.
+	IncidentType *int32 `json:"incidentType,omitempty"`
 	// Event severity level. 0: Critical, 1: Error, 2: Warning, 3: Info.
 	Level *int32 `json:"level,omitempty"`
 	// List of device/client names where the anomaly occurred.
 	Object []string `json:"object,omitempty"`
 	// Object type of the anomaly target: gateway, switch, ap, wiredClient, wirelessClient.
 	ObjectType *string `json:"objectType,omitempty"`
-	// Continuous event start time in milliseconds (Unix timestamp).
+	// Timestamp (ms) when this incident was resolved. Null if not yet resolved. unit: millisecond
+	ResolvedTime *int64 `json:"resolvedTime,omitempty"`
+	// Resolution type: 0=MANUAL, 1=AUTO_RESOLVED, 2=TIMEOUT. Null if not yet resolved.
+	ResolvedType *int32 `json:"resolvedType,omitempty"`
+	// Continuous event start time in milliseconds (Unix timestamp). unit: millisecond
 	StartTime *int64 `json:"startTime,omitempty"`
-	// Event status. 0: Unresolved, 1: Resolved, 2: Ignored.
+	// Event status. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from 6.4), 3: Ongoing (deprecated from 6.4), 4: Mac Ignored. As of v6.4, 2 and 3 are legacy: v6.4+ endpoints collapse them into 0 and never return them; only pre-v6.4 endpoints may still return the raw legacy values.
 	Status *int32 `json:"status,omitempty"`
 	// Event creation time in milliseconds (Unix timestamp).
 	Time *int64 `json:"time,omitempty"`
-	// Title parameter map for rendering the event title template.
+	// Title parameters for rendering the event title template. The map key is the parameter name, and the map value is the parameter value.
 	TitleParams *map[string]string `json:"titleParams,omitempty"`
 }
 
@@ -425,6 +432,38 @@ func (o *AnomalyVO) SetIncidentId(v string) {
 	o.IncidentId = &v
 }
 
+// GetIncidentType returns the IncidentType field value if set, zero value otherwise.
+func (o *AnomalyVO) GetIncidentType() int32 {
+	if o == nil || IsNil(o.IncidentType) {
+		var ret int32
+		return ret
+	}
+	return *o.IncidentType
+}
+
+// GetIncidentTypeOk returns a tuple with the IncidentType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyVO) GetIncidentTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.IncidentType) {
+		return nil, false
+	}
+	return o.IncidentType, true
+}
+
+// HasIncidentType returns a boolean if a field has been set.
+func (o *AnomalyVO) HasIncidentType() bool {
+	if o != nil && !IsNil(o.IncidentType) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncidentType gets a reference to the given int32 and assigns it to the IncidentType field.
+func (o *AnomalyVO) SetIncidentType(v int32) {
+	o.IncidentType = &v
+}
+
 // GetLevel returns the Level field value if set, zero value otherwise.
 func (o *AnomalyVO) GetLevel() int32 {
 	if o == nil || IsNil(o.Level) {
@@ -519,6 +558,70 @@ func (o *AnomalyVO) HasObjectType() bool {
 // SetObjectType gets a reference to the given string and assigns it to the ObjectType field.
 func (o *AnomalyVO) SetObjectType(v string) {
 	o.ObjectType = &v
+}
+
+// GetResolvedTime returns the ResolvedTime field value if set, zero value otherwise.
+func (o *AnomalyVO) GetResolvedTime() int64 {
+	if o == nil || IsNil(o.ResolvedTime) {
+		var ret int64
+		return ret
+	}
+	return *o.ResolvedTime
+}
+
+// GetResolvedTimeOk returns a tuple with the ResolvedTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyVO) GetResolvedTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.ResolvedTime) {
+		return nil, false
+	}
+	return o.ResolvedTime, true
+}
+
+// HasResolvedTime returns a boolean if a field has been set.
+func (o *AnomalyVO) HasResolvedTime() bool {
+	if o != nil && !IsNil(o.ResolvedTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetResolvedTime gets a reference to the given int64 and assigns it to the ResolvedTime field.
+func (o *AnomalyVO) SetResolvedTime(v int64) {
+	o.ResolvedTime = &v
+}
+
+// GetResolvedType returns the ResolvedType field value if set, zero value otherwise.
+func (o *AnomalyVO) GetResolvedType() int32 {
+	if o == nil || IsNil(o.ResolvedType) {
+		var ret int32
+		return ret
+	}
+	return *o.ResolvedType
+}
+
+// GetResolvedTypeOk returns a tuple with the ResolvedType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnomalyVO) GetResolvedTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.ResolvedType) {
+		return nil, false
+	}
+	return o.ResolvedType, true
+}
+
+// HasResolvedType returns a boolean if a field has been set.
+func (o *AnomalyVO) HasResolvedType() bool {
+	if o != nil && !IsNil(o.ResolvedType) {
+		return true
+	}
+
+	return false
+}
+
+// SetResolvedType gets a reference to the given int32 and assigns it to the ResolvedType field.
+func (o *AnomalyVO) SetResolvedType(v int32) {
+	o.ResolvedType = &v
 }
 
 // GetStartTime returns the StartTime field value if set, zero value otherwise.
@@ -692,6 +795,9 @@ func (o AnomalyVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IncidentId) {
 		toSerialize["incidentId"] = o.IncidentId
 	}
+	if !IsNil(o.IncidentType) {
+		toSerialize["incidentType"] = o.IncidentType
+	}
 	if !IsNil(o.Level) {
 		toSerialize["level"] = o.Level
 	}
@@ -700,6 +806,12 @@ func (o AnomalyVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ObjectType) {
 		toSerialize["objectType"] = o.ObjectType
+	}
+	if !IsNil(o.ResolvedTime) {
+		toSerialize["resolvedTime"] = o.ResolvedTime
+	}
+	if !IsNil(o.ResolvedType) {
+		toSerialize["resolvedType"] = o.ResolvedType
 	}
 	if !IsNil(o.StartTime) {
 		toSerialize["startTime"] = o.StartTime

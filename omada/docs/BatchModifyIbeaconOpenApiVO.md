@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Config** | Pointer to [**BatchConfigIotBtIbeaconOpenApiVO**](BatchConfigIotBtIbeaconOpenApiVO.md) |  | [optional] 
+**Config** | Pointer to [**BatchConfigIotBtIbeaconOpenApiVO**](BatchConfigIotBtIbeaconOpenApiVO.md) | Ibeacon config. | [optional] 
 **Ids** | Pointer to **[]string** | A set of Bluetooth Advertising entry ids to be modified. | [optional] 
 
 ## Methods

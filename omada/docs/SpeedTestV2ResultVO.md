@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PortSpeedResults** | Pointer to [**[]SpeedTestV2ResultItemVO**](SpeedTestV2ResultItemVO.md) |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
+**PortSpeedResults** | Pointer to [**[]SpeedTestV2ResultItemVO**](SpeedTestV2ResultItemVO.md) | The list of speed test results for each port. | [optional] 
+**Status** | Pointer to **int32** | The status of speed test. 0: not started, 1: success, 2: in progress | [optional] 
 
 ## Methods
 

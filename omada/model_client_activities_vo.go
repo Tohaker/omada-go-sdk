@@ -19,12 +19,19 @@ var _ MappedNullable = &ClientActivitiesVO{}
 
 // ClientActivitiesVO struct for ClientActivitiesVO
 type ClientActivitiesVO struct {
+	// Number of EAP clients online at the statistics time.
 	ActiveEapClientNum *int32 `json:"activeEapClientNum,omitempty"`
+	// Number of switch clients online at the statistics time.
 	ActiveSwitchClientNum *int32 `json:"activeSwitchClientNum,omitempty"`
+	// Number of EAP clients disconnected during the statistics interval.
 	DisconnectEapClientNum *int32 `json:"disconnectEapClientNum,omitempty"`
+	// Number of switch clients disconnected during the statistics interval.
 	DisconnectSwitchClientNum *int32 `json:"disconnectSwitchClientNum,omitempty"`
+	// Number of newly online EAP clients during the statistics interval.
 	NewEapClientNum *int32 `json:"newEapClientNum,omitempty"`
+	// Number of newly online switch clients during the statistics interval.
 	NewSwitchClientNum *int32 `json:"newSwitchClientNum,omitempty"`
+	// Timestamp of the statistics data, in seconds.
 	Time *int64 `json:"time,omitempty"`
 }
 

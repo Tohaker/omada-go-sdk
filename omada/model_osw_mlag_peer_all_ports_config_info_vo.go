@@ -17,7 +17,7 @@ import (
 // checks if the OswMlagPeerAllPortsConfigInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswMlagPeerAllPortsConfigInfoVO{}
 
-// OswMlagPeerAllPortsConfigInfoVO Configuration information of all M-LAG Peer ports, used to determine whether the port can be selected
+// OswMlagPeerAllPortsConfigInfoVO struct for OswMlagPeerAllPortsConfigInfoVO
 type OswMlagPeerAllPortsConfigInfoVO struct {
 	// all aggregating ports of M-LAG Peer Switch
 	AllAggregatingPorts []int32 `json:"allAggregatingPorts,omitempty"`

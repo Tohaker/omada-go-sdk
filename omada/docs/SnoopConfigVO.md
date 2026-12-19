@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LeaveTime** | Pointer to **int32** | The time it takes to remove the port from the group after receiving the outbound message (unit: s). | [optional] 
-**MemberPortAgingTime** | Pointer to **int32** | The aging time of member ports (unit: s). | [optional] 
+**LeaveTime** | Pointer to **int32** | The time it takes to remove the port from the group after receiving the outbound message. Unit: second. Unit: millisecond. | [optional] 
+**MemberPortAgingTime** | Pointer to **int32** | The aging time of member ports. Unit: second. Unit: millisecond. | [optional] 
 **ReportSuppressionEnable** | Pointer to **bool** | Indicates whether to enable message suppression. | [optional] 
-**ReportSuppressionExceptDevice** | Pointer to [**ReportSuppressionConfigVO**](ReportSuppressionConfigVO.md) |  | [optional] 
-**RouterPortAgingTime** | Pointer to **int32** | The aging time of the routing port (unit: s). | [optional] 
+**ReportSuppressionExceptDevice** | Pointer to [**ReportSuppressionConfigVO**](ReportSuppressionConfigVO.md) | reportSuppressionExceptDevice | [optional] 
+**RouterPortAgingTime** | Pointer to **int32** | The aging time of the routing port. Unit: second. Unit: millisecond. | [optional] 
 
 ## Methods
 

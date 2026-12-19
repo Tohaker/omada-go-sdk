@@ -17,7 +17,7 @@ import (
 // checks if the TopologyOpenApiNodeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyOpenApiNodeVO{}
 
-// TopologyOpenApiNodeVO Topology Nodes
+// TopologyOpenApiNodeVO struct for TopologyOpenApiNodeVO
 type TopologyOpenApiNodeVO struct {
 	// channel2g
 	Channel2g *int32 `json:"channel2g,omitempty"`
@@ -29,6 +29,7 @@ type TopologyOpenApiNodeVO struct {
 	Channel6g *int32 `json:"channel6g,omitempty"`
 	// Client Count
 	ClientCount *int32 `json:"clientCount,omitempty"`
+	// Client Health
 	ClientHealth *ClientAggHealthDTO `json:"clientHealth,omitempty"`
 	// Device Series Type
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
@@ -60,10 +61,13 @@ type TopologyOpenApiNodeVO struct {
 	Support5g2 *bool `json:"support5g2,omitempty"`
 	// Device Type
 	Type *string `json:"type,omitempty"`
-	UpperPort *OswUpInfo `json:"upperPort,omitempty"`
+	// Upper Info of Switch
+	UpperInfo *OswUpInfo `json:"upperInfo,omitempty"`
 	// Wan Port List
 	WanPorts []WanPort `json:"wanPorts,omitempty"`
+	// Wired UpLink Info
 	WiredUpLink *WireUpLink `json:"wiredUpLink,omitempty"`
+	// Wireless UpLink Info
 	WirelessUpLink *WirelessUpLink `json:"wirelessUpLink,omitempty"`
 }
 
@@ -756,36 +760,36 @@ func (o *TopologyOpenApiNodeVO) SetType(v string) {
 	o.Type = &v
 }
 
-// GetUpperPort returns the UpperPort field value if set, zero value otherwise.
-func (o *TopologyOpenApiNodeVO) GetUpperPort() OswUpInfo {
-	if o == nil || IsNil(o.UpperPort) {
+// GetUpperInfo returns the UpperInfo field value if set, zero value otherwise.
+func (o *TopologyOpenApiNodeVO) GetUpperInfo() OswUpInfo {
+	if o == nil || IsNil(o.UpperInfo) {
 		var ret OswUpInfo
 		return ret
 	}
-	return *o.UpperPort
+	return *o.UpperInfo
 }
 
-// GetUpperPortOk returns a tuple with the UpperPort field value if set, nil otherwise
+// GetUpperInfoOk returns a tuple with the UpperInfo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyOpenApiNodeVO) GetUpperPortOk() (*OswUpInfo, bool) {
-	if o == nil || IsNil(o.UpperPort) {
+func (o *TopologyOpenApiNodeVO) GetUpperInfoOk() (*OswUpInfo, bool) {
+	if o == nil || IsNil(o.UpperInfo) {
 		return nil, false
 	}
-	return o.UpperPort, true
+	return o.UpperInfo, true
 }
 
-// HasUpperPort returns a boolean if a field has been set.
-func (o *TopologyOpenApiNodeVO) HasUpperPort() bool {
-	if o != nil && !IsNil(o.UpperPort) {
+// HasUpperInfo returns a boolean if a field has been set.
+func (o *TopologyOpenApiNodeVO) HasUpperInfo() bool {
+	if o != nil && !IsNil(o.UpperInfo) {
 		return true
 	}
 
 	return false
 }
 
-// SetUpperPort gets a reference to the given OswUpInfo and assigns it to the UpperPort field.
-func (o *TopologyOpenApiNodeVO) SetUpperPort(v OswUpInfo) {
-	o.UpperPort = &v
+// SetUpperInfo gets a reference to the given OswUpInfo and assigns it to the UpperInfo field.
+func (o *TopologyOpenApiNodeVO) SetUpperInfo(v OswUpInfo) {
+	o.UpperInfo = &v
 }
 
 // GetWanPorts returns the WanPorts field value if set, zero value otherwise.
@@ -957,8 +961,8 @@ func (o TopologyOpenApiNodeVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.UpperPort) {
-		toSerialize["upperPort"] = o.UpperPort
+	if !IsNil(o.UpperInfo) {
+		toSerialize["upperInfo"] = o.UpperInfo
 	}
 	if !IsNil(o.WanPorts) {
 		toSerialize["wanPorts"] = o.WanPorts

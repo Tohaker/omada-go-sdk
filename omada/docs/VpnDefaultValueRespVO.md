@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Port** | Pointer to **int32** | Default service port. | [optional] 
 **TunnelIp** | Pointer to **string** | Default tunnel IP for Wire Guard. | [optional] 
-**VpnName** | Pointer to **map[string]string** | Default VPN name for each VPN type. | [optional] 
+**VpnName** | Pointer to **map[string]string** | Default VPN name of each VPN type. The map key is the VPN type, and the map value is the default VPN name. | [optional] 
 
 ## Methods
 

@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthenticationType** | Pointer to **int32** | Authentication Type. Not Null when type is 0. It should be a value as follows: 0: None, 1: Simple, 2: MD5. | [optional] 
 **Cost** | **int32** | The link cost. OSPF uses this value in computing shortest paths. It should be within the range of 1–65535. | 
-**DeadInterval** | Pointer to **int32** | The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router&#39;s Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40. | [optional] 
+**DeadInterval** | Pointer to **int32** | The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router&#39;s Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40. Unit: second. | [optional] 
 **DeviceName** | **string** | Device Name | 
-**HelloInterval** | Pointer to **int32** | The hello interval for the specified interface in seconds. Not Null when type is 0. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds. | [optional] 
+**HelloInterval** | Pointer to **int32** | The hello interval for the specified interface in seconds. Not Null when type is 0. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds. Unit: second. | [optional] 
 **LoopbackId** | Pointer to **int32** | Loopback ID should be within the range of 1-64. Not Null when type is 1. | [optional] 
 **LoopbackInterfaceId** | Pointer to **string** | Loopback Interface ID. Not Null when type is 1. | [optional] 
 **Mac** | **string** | Device Mac | 

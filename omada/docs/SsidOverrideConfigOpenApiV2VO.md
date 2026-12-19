@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **SsidPassword** | Pointer to **string** | SSID password. It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits. | [optional] 
 **VlanEnable** | Pointer to **bool** | Enable/disable VLAN | [optional] 
 **VlanId** | Pointer to **int32** | VLAN ID | [optional] 
-**VlanPoolIds** | Pointer to **string** | VLAN POOL IDS | [optional] 
+**VlanPoolIds** | Pointer to **string** | VLAN Pool IDs | [optional] 
 
 ## Methods
 

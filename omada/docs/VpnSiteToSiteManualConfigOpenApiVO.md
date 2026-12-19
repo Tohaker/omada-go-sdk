@@ -4,30 +4,30 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvancedSetting** | [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) |  | 
+**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) | Advanced setting list of the VPN, only for IPSec type. | [optional] 
 **CustomNetwork** | Pointer to [**[]VpnIPSubnetsOpenApiVO**](VpnIPSubnetsOpenApiVO.md) | Custom networks of the VPN. | [optional] 
 **ExistCustomNetwork** | Pointer to **bool** | Whether Local Network Type is Custom. | [optional] 
-**FailoverSetting** | Pointer to [**IPsecFailoverSettingOpenApiVO**](IPsecFailoverSettingOpenApiVO.md) |  | [optional] 
-**Mtu** | **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. | 
+**FailoverSetting** | Pointer to [**IPsecFailoverSettingOpenApiVO**](IPsecFailoverSettingOpenApiVO.md) | Setting of the IPSec failover. | [optional] 
+**Mtu** | Pointer to **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. Parameter [mtu] is required when [vpnType] is 4 (WireGuard). | [optional] 
 **Name** | **string** | Name should contain 1 to 63 characters. | 
 **NetworkList** | Pointer to **[]string** | Network list of the VPN. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
 **NetworkType** | Pointer to **int32** | Network type should be a value as follows: 0: network list; 1: custom networks. | [optional] 
 **Peers** | Pointer to [**[]SiteToSiteManualWgPeerConfigVO**](SiteToSiteManualWgPeerConfigVO.md) | List of Site-To-Site manual WireGuard peer Configuration. | [optional] 
-**PreSharedKey** | **string** | Pre-shared key of the VPN. | 
-**PrivateKey** | **string** | The private key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. | 
-**RemoteIp** | **string** | Remote IP of the VPN. | 
-**RemoteSubnet** | **[]string** | Remote subnet of the VPN. | 
-**ServicePort** | **int32** | Service port should be within the range of 1–65535. | 
+**PreSharedKey** | Pointer to **string** | Pre-shared key of the VPN. Parameter [preSharedKey] is required when [vpnType] is 2 (IPSec). | [optional] 
+**PrivateKey** | Pointer to **string** | The private key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. Parameter [privateKey] is required when [vpnType] is 4 (WireGuard). | [optional] 
+**RemoteIp** | Pointer to **string** | Remote IP of the VPN. Parameter [remoteIp] is required when [vpnType] is 2 (IPSec). | [optional] 
+**RemoteSubnet** | Pointer to **[]string** | Remote subnet of the VPN. Parameter [remoteSubnet] is required when [vpnType] is 2 (IPSec). | [optional] 
+**ServicePort** | Pointer to **int32** | Service port should be within the range of 1–65535. Parameter [servicePort] is required when [vpnType] is 4 (WireGuard). | [optional] 
 **Status** | **bool** | Status of the VPN. | 
-**TunnelIp** | **string** | IP address. | 
+**TunnelIp** | Pointer to **string** | IP address. Parameter [tunnelIp] is required when [vpnType] is 4 (WireGuard). | [optional] 
 **VpnType** | **int32** | Vpn type should be a value as follows: 2: IPSec; 4: WireGuard. | 
-**Wans** | **[]string** | WAN list of the VPN, only for Manual IPSec type. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | 
+**Wans** | Pointer to **[]string** | WAN list of the VPN. Required when [vpnType] is 2 (IPSec). WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | [optional] 
 
 ## Methods
 
 ### NewVpnSiteToSiteManualConfigOpenApiVO
 
-`func NewVpnSiteToSiteManualConfigOpenApiVO(advancedSetting VpnAdvancedSettingOpenApiVO, mtu int32, name string, preSharedKey string, privateKey string, remoteIp string, remoteSubnet []string, servicePort int32, status bool, tunnelIp string, vpnType int32, wans []string, ) *VpnSiteToSiteManualConfigOpenApiVO`
+`func NewVpnSiteToSiteManualConfigOpenApiVO(name string, status bool, vpnType int32, ) *VpnSiteToSiteManualConfigOpenApiVO`
 
 NewVpnSiteToSiteManualConfigOpenApiVO instantiates a new VpnSiteToSiteManualConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -61,6 +61,11 @@ and a boolean to check if the value has been set.
 
 SetAdvancedSetting sets AdvancedSetting field to given value.
 
+### HasAdvancedSetting
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasAdvancedSetting() bool`
+
+HasAdvancedSetting returns a boolean if a field has been set.
 
 ### GetCustomNetwork
 
@@ -156,6 +161,11 @@ and a boolean to check if the value has been set.
 
 SetMtu sets Mtu field to given value.
 
+### HasMtu
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasMtu() bool`
+
+HasMtu returns a boolean if a field has been set.
 
 ### GetName
 
@@ -271,6 +281,11 @@ and a boolean to check if the value has been set.
 
 SetPreSharedKey sets PreSharedKey field to given value.
 
+### HasPreSharedKey
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasPreSharedKey() bool`
+
+HasPreSharedKey returns a boolean if a field has been set.
 
 ### GetPrivateKey
 
@@ -291,6 +306,11 @@ and a boolean to check if the value has been set.
 
 SetPrivateKey sets PrivateKey field to given value.
 
+### HasPrivateKey
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasPrivateKey() bool`
+
+HasPrivateKey returns a boolean if a field has been set.
 
 ### GetRemoteIp
 
@@ -311,6 +331,11 @@ and a boolean to check if the value has been set.
 
 SetRemoteIp sets RemoteIp field to given value.
 
+### HasRemoteIp
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasRemoteIp() bool`
+
+HasRemoteIp returns a boolean if a field has been set.
 
 ### GetRemoteSubnet
 
@@ -331,6 +356,11 @@ and a boolean to check if the value has been set.
 
 SetRemoteSubnet sets RemoteSubnet field to given value.
 
+### HasRemoteSubnet
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasRemoteSubnet() bool`
+
+HasRemoteSubnet returns a boolean if a field has been set.
 
 ### GetServicePort
 
@@ -351,6 +381,11 @@ and a boolean to check if the value has been set.
 
 SetServicePort sets ServicePort field to given value.
 
+### HasServicePort
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasServicePort() bool`
+
+HasServicePort returns a boolean if a field has been set.
 
 ### GetStatus
 
@@ -391,6 +426,11 @@ and a boolean to check if the value has been set.
 
 SetTunnelIp sets TunnelIp field to given value.
 
+### HasTunnelIp
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasTunnelIp() bool`
+
+HasTunnelIp returns a boolean if a field has been set.
 
 ### GetVpnType
 
@@ -431,6 +471,11 @@ and a boolean to check if the value has been set.
 
 SetWans sets Wans field to given value.
 
+### HasWans
+
+`func (o *VpnSiteToSiteManualConfigOpenApiVO) HasWans() bool`
+
+HasWans returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

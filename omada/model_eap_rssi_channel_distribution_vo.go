@@ -19,21 +19,37 @@ var _ MappedNullable = &EapRssiChannelDistributionVO{}
 
 // EapRssiChannelDistributionVO struct for EapRssiChannelDistributionVO
 type EapRssiChannelDistributionVO struct {
+	// Whether an AP exists in the current result.
 	ExistAp *bool `json:"existAp,omitempty"`
+	// Whether an AP client exists in the current result.
 	ExistApClient *bool `json:"existApClient,omitempty"`
+	// List of EAPs with RSSI from -35 dBm inclusive to -30 dBm exclusive.
 	From35To30 []EapRssiChannelVO `json:"from35To30,omitempty"`
+	// List of EAPs with RSSI from -40 dBm inclusive to -35 dBm exclusive.
 	From40To35 []EapRssiChannelVO `json:"from40To35,omitempty"`
+	// List of EAPs with RSSI from -45 dBm inclusive to -40 dBm exclusive.
 	From45To40 []EapRssiChannelVO `json:"from45To40,omitempty"`
+	// List of EAPs with RSSI from -50 dBm inclusive to -45 dBm exclusive.
 	From50To45 []EapRssiChannelVO `json:"from50To45,omitempty"`
+	// List of EAPs with RSSI from -55 dBm inclusive to -50 dBm exclusive.
 	From55To50 []EapRssiChannelVO `json:"from55To50,omitempty"`
+	// List of EAPs with RSSI from -60 dBm inclusive to -55 dBm exclusive.
 	From60To55 []EapRssiChannelVO `json:"from60To55,omitempty"`
+	// List of EAPs with RSSI from -65 dBm inclusive to -60 dBm exclusive.
 	From65To60 []EapRssiChannelVO `json:"from65To60,omitempty"`
+	// List of EAPs with RSSI from -70 dBm inclusive to -65 dBm exclusive.
 	From70To65 []EapRssiChannelVO `json:"from70To65,omitempty"`
+	// List of EAPs with RSSI from -75 dBm inclusive to -70 dBm exclusive.
 	From75To70 []EapRssiChannelVO `json:"from75To70,omitempty"`
+	// List of EAPs with RSSI from -80 dBm inclusive to -75 dBm exclusive.
 	From80To75 []EapRssiChannelVO `json:"from80To75,omitempty"`
+	// List of EAPs with RSSI from -85 dBm inclusive to -80 dBm exclusive.
 	From85To80 []EapRssiChannelVO `json:"from85To80,omitempty"`
+	// List of EAPs with RSSI from -90 dBm inclusive to -85 dBm exclusive.
 	From90To85 []EapRssiChannelVO `json:"from90To85,omitempty"`
+	// List of EAPs with RSSI below -90 dBm.
 	LessThan90 []EapRssiChannelVO `json:"lessThan90,omitempty"`
+	// List of EAPs with RSSI of -30 dBm or higher.
 	MoreThan30 []EapRssiChannelVO `json:"moreThan30,omitempty"`
 }
 

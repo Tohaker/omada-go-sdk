@@ -17,11 +17,11 @@ import (
 // checks if the OswSnmpVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswSnmpVO{}
 
-// OswSnmpVO Snmp setting
+// OswSnmpVO struct for OswSnmpVO
 type OswSnmpVO struct {
-	// Contact
+	// Contact, contact should contain 0 to 128 ASCII characters, spaces are not allowed. ? and \" are not allowed.
 	Contact *string `json:"contact,omitempty"`
-	// Location
+	// Location, location should contain 0 to 128 ASCII characters, spaces are allowed, and leading and trailing spaces are not allowed. ? and \" are not allowed.
 	Location *string `json:"location,omitempty"`
 	// SNMP config type, 0: use site setting, 1:custom
 	Type *int32 `json:"type,omitempty"`

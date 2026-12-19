@@ -17,7 +17,7 @@ import (
 // checks if the PowerRangeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PowerRangeVO{}
 
-// PowerRangeVO Power range. Parameter [powerRange] should not be null when parameter [powerMode] is 1.
+// PowerRangeVO struct for PowerRangeVO
 type PowerRangeVO struct {
 	// Maximum power in 2.4 GHz. Parameter [maxPower2g] should between 9 and 30
 	MaxPower2g *int32 `json:"maxPower2g,omitempty"`

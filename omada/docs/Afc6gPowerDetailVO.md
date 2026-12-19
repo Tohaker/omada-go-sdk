@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ChannelValue** | Pointer to **int32** |  | [optional] 
-**ChannelWidth** | Pointer to **int32** |  | [optional] 
-**MaxPow** | Pointer to **int32** |  | [optional] 
-**MinPow** | Pointer to **int32** |  | [optional] 
-**PowerMode** | Pointer to **bool** |  | [optional] 
-**Value** | Pointer to **int32** |  | [optional] 
+**ChannelValue** | Pointer to **int32** | Channel value used by the application. | [optional] 
+**ChannelWidth** | Pointer to **int32** | Channel bandwidth: 2: 20MHz; 3: 40MHz; 5: 80MHz; 7: 160MHz; 10: 320MHz. | [optional] 
+**MaxPow** | Pointer to **int32** | Maximum transmit power. | [optional] 
+**MinPow** | Pointer to **int32** | Minimum transmit power. | [optional] 
+**PowerMode** | Pointer to **bool** | Whether high-power mode is supported. | [optional] 
+**Value** | Pointer to **int32** | Channel number. | [optional] 
 
 ## Methods
 

@@ -23,8 +23,9 @@ type EasyManagedSwitchGeneralConfig struct {
 	JumboEnable *bool `json:"jumboEnable,omitempty"`
 	// LED setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings
 	LedSetting *int32 `json:"ledSetting,omitempty"`
+	// Device location. Longitude and latitude should be both set or both empty, with at most 13 decimal places.
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
-	// Device name should contain 1 to 32 characters.
+	// Device name should contain 1 to 32 characters. It cannot start with +, -, @ or =, cannot start or end with spaces, and cannot contain ? or \".
 	Name *string `json:"name,omitempty"`
 	// Power alert status.
 	PowerAlertEnable *bool `json:"powerAlertEnable,omitempty"`

@@ -19,8 +19,11 @@ var _ MappedNullable = &OsgPortGeneralConfigVO{}
 
 // OsgPortGeneralConfigVO struct for OsgPortGeneralConfigVO
 type OsgPortGeneralConfigVO struct {
+	// Port Id.
 	Port *int32 `json:"port,omitempty"`
+	// Port configuration source.
 	Resource *int32 `json:"resource,omitempty"`
+	// Port labels.
 	TagSet []string `json:"tagSet,omitempty"`
 }
 

@@ -21,7 +21,9 @@ var _ MappedNullable = &DeviceAccountSettingVO{}
 
 // DeviceAccountSettingVO struct for DeviceAccountSettingVO
 type DeviceAccountSettingVO struct {
+	// Device management account password. Visible ASCII, between 1 and 64 characters.
 	Password string `json:"password"`
+	// Device management account username. Visible ASCII, between 1 and 64 characters.
 	Username string `json:"username"`
 }
 

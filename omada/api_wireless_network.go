@@ -23,10 +23,10 @@ import (
 type WirelessNetworkAPI interface {
 
 	/*
-	CountApGroups Check if the number of AP Groups is out of limit
+	CountApGroups Check if the number of AP groups is out of limit
 
 	Check if the number of AP Groups is out of limit. The value of "ApGroupNum" indicates number of AP group and the value of "exceeded" indicates whether the number of AP Groups exceeds the limit. 
-The limit is the total number that a Controller can create, not the limit of a single Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+The limit is the total number that a Controller can create, not the limit of a single Site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -42,7 +42,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	CountWlans Check if the number of WLAN groups is out of limit
 
-	Check if the number of WLAN groups is out of limit. The value of "wlanGroupNum" indicates number of wlan group and the value of "exceeded" indicates whether the number of WLANs exceeds the limit. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Check if the number of AP Groups is out of limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Check if the number of WLAN groups is out of limit. The value of \"wlanGroupNum\" indicates number of WLAN group and the value of \"exceeded\" indicates whether the number of WLANs exceeds the limit. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Check if the number of AP Groups is out of limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -59,9 +59,25 @@ The limit is the total number that a Controller can create, not the limit of a s
 	CountWlansExecute(r WirelessNetworkAPICountWlansRequest) (*OperationResponseWlanGroupStatusOpenApiVO, *http.Response, error)
 
 	/*
-	CreateApGroup Create new AP Group
+	CountWlansV2ByVersionHeader Check if the number of AP groups is out of limit V2
 
-	Create new AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
+	Check if the number of AP groups is out of limit. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WirelessNetworkAPICountWlansV2ByVersionHeaderRequest
+	*/
+	CountWlansV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICountWlansV2ByVersionHeaderRequest
+
+	// CountWlansV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWlanGroupStatusOpenApiVO
+	CountWlansV2ByVersionHeaderExecute(r WirelessNetworkAPICountWlansV2ByVersionHeaderRequest) (*OperationResponseWlanGroupStatusOpenApiVO, *http.Response, error)
+
+	/*
+	CreateApGroup Create new AP group
+
+	Create new AP Group. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -77,7 +93,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	CreateSsid Create new SSID
 
-	Create new SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Create new SSID v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+	Create new SSID with basic parameters only. This is a lightweight, non-idempotent creation endpoint; configure WLAN Schedule, MAC Filter, DHCP Option, rate limit, rate control, load balance, band steering, Wi-Fi Calling, multicast, Hotspot 2.0, and screen display through the corresponding PATCH endpoints under /{ssidId}/, such as /update-basic-config, /update-wlan-schedule, /update-mac-filter, and /update-dhcp-option. Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Create new SSID V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -95,25 +111,44 @@ The limit is the total number that a Controller can create, not the limit of a s
 	CreateSsidExecute(r WirelessNetworkAPICreateSsidRequest) (*OperationResponse, *http.Response, error)
 
 	/*
+	CreateSsidOperationV2ByVersionHeader Create new SSID V2
+
+	Create new SSID. This operation is not idempotent. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest
+	*/
+	CreateSsidOperationV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest
+
+	// CreateSsidOperationV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseCreateSsidResultVO
+	CreateSsidOperationV2ByVersionHeaderExecute(r WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest) (*OperationResponseCreateSsidResultVO, *http.Response, error)
+
+	/*
 	CreateSsidV2 Create new SSID v2
 
-	Create new SSID v2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+	Create new SSID v2<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WirelessNetworkAPICreateSsidV2Request
+
+	Deprecated
 	*/
 	CreateSsidV2(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICreateSsidV2Request
 
 	// CreateSsidV2Execute executes the request
 	//  @return OperationResponseCreateSsidResultVO
+	// Deprecated
 	CreateSsidV2Execute(r WirelessNetworkAPICreateSsidV2Request) (*OperationResponseCreateSsidResultVO, *http.Response, error)
 
 	/*
 	CreateWlanGroup Create new WLAN Group
 
-	Create new WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
+	Create new WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -130,14 +165,14 @@ The limit is the total number that a Controller can create, not the limit of a s
 	CreateWlanGroupExecute(r WirelessNetworkAPICreateWlanGroupRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	DeleteApGroup Delete an existing AP Group
+	DeleteApGroup Delete an existing AP group
 
-	Delete an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
+	Delete an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param apGroupId AP GROUP ID
+	@param apGroupId AP group ID
 	@return WirelessNetworkAPIDeleteApGroupRequest
 	*/
 	DeleteApGroup(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIDeleteApGroupRequest
@@ -149,7 +184,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	DeleteSsid Delete an existing SSID
 
-	Delete an existing SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Delete an existing SSID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Delete an existing SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Delete an existing SSID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -170,7 +205,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	DeleteSsidBySite Delete an existing SSID
 
-	Delete an existing SSID<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Delete an existing SSID<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -187,7 +222,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	DeleteWlanGroup Delete an existing WLAN Group
 
-	Delete an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
+	Delete an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,9 +240,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	DeleteWlanGroupExecute(r WirelessNetworkAPIDeleteWlanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetAllApGroupListBySite Get All AP grouping by ap group
+	GetAllApGroupListBySite Get all AP grouping by AP group
 
-	Get All AP grouping by ap group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get All AP grouping by AP group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -221,14 +256,14 @@ The limit is the total number that a Controller can create, not the limit of a s
 	GetAllApGroupListBySiteExecute(r WirelessNetworkAPIGetAllApGroupListBySiteRequest) (*OperationResponseGridVOSsidDeviceOpenApiVO, *http.Response, error)
 
 	/*
-	GetApGroupInfo Get an existing AP Group info
+	GetApGroupInfo Get an existing AP group info
 
-	Get an existing AP Group info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get an existing AP Group info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param apGroupId AP GROUP ID
+	@param apGroupId AP group ID
 	@return WirelessNetworkAPIGetApGroupInfoRequest
 	*/
 	GetApGroupInfo(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIGetApGroupInfoRequest
@@ -238,9 +273,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	GetApGroupInfoExecute(r WirelessNetworkAPIGetApGroupInfoRequest) (*OperationResponseApGroupOpenApiVO, *http.Response, error)
 
 	/*
-	GetApGroupList Get AP Group list
+	GetApGroupList Get AP group list
 
-	Get AP Group list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get AP Group list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -256,7 +291,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	GetGridWlanGroup Get WLAN Group list paging query
 
-	Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -273,9 +308,28 @@ The limit is the total number that a Controller can create, not the limit of a s
 	GetGridWlanGroupExecute(r WirelessNetworkAPIGetGridWlanGroupRequest) (*OperationResponseWlanGroupGridOpenApiVO, *http.Response, error)
 
 	/*
-	GetSiteApExist6G Get the site exists 6G ap
+	GetGridWlanGroupByVersionHeader Get WLAN Group list paging query
 
-	Get the site exists 6G ap<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest
+
+	Deprecated
+	*/
+	GetGridWlanGroupByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest
+
+	// GetGridWlanGroupByVersionHeaderExecute executes the request
+	//  @return OperationResponseWlanGroupGridOpenApiVO
+	// Deprecated
+	GetGridWlanGroupByVersionHeaderExecute(r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) (*OperationResponseWlanGroupGridOpenApiVO, *http.Response, error)
+
+	/*
+	GetSiteApExist6G Get the site exists 6G AP
+
+	Get the site exists 6G AP<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -291,7 +345,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	GetSsidDetail Get SSID detail info
 
-	Get SSID detail info, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get SSID detail info, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -312,7 +366,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	GetSsidDetailV2 Get SSID detail info
 
-	Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -329,7 +383,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	GetSsidList Get SSID list
 
-	Get SSID list of Wlan group, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID list by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get a list of SSIDs and their basic information for the WLAN group. To get detailed information about a specific SSID, use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}. Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID list by site V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -349,39 +403,42 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	GetSsidListV2 Get SSID list by site
 
-	Get SSID list by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get a list of SSIDs and their basic information for the site.To get detailed information about a specific SSID, use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WirelessNetworkAPIGetSsidListV2Request
+
+	Deprecated
 	*/
 	GetSsidListV2(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidListV2Request
 
 	// GetSsidListV2Execute executes the request
 	//  @return OperationResponseGridVOSsidOpenApiVO
+	// Deprecated
 	GetSsidListV2Execute(r WirelessNetworkAPIGetSsidListV2Request) (*OperationResponseGridVOSsidOpenApiVO, *http.Response, error)
 
 	/*
-	GetSsidsBySite Get all ssids of the site
+	GetSsidListV2ByVersionHeader Get SSID list by site V2
 
-	Get all ssids of the site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get SSID list by site. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return WirelessNetworkAPIGetSsidsBySiteRequest
+	@return WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest
 	*/
-	GetSsidsBySite(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidsBySiteRequest
+	GetSsidListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest
 
-	// GetSsidsBySiteExecute executes the request
-	//  @return OperationResponseListWlanSimpleOpenApiVO
-	GetSsidsBySiteExecute(r WirelessNetworkAPIGetSsidsBySiteRequest) (*OperationResponseListWlanSimpleOpenApiVO, *http.Response, error)
+	// GetSsidListV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseGridVOSsidOpenApiVO
+	GetSsidListV2ByVersionHeaderExecute(r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) (*OperationResponseGridVOSsidOpenApiVO, *http.Response, error)
 
 	/*
 	GetWlanGroup Get WLAN Group by wlan id
 
-	Get WLAN Group by wlan id, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get an existing AP Group info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get WLAN Group by wlan id, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get an existing AP Group info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -399,28 +456,58 @@ The limit is the total number that a Controller can create, not the limit of a s
 	GetWlanGroupExecute(r WirelessNetworkAPIGetWlanGroupRequest) (*OperationResponseWlanGroupOpenApiVO, *http.Response, error)
 
 	/*
-	GetWlanGroupList Get WLAN Group list
+	GetWlanGroupByVersionHeader Get WLAN group by WLAN ID V2
 
-	Get WLAN Group list, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Get WLAN Group by WLAN id. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return WirelessNetworkAPIGetWlanGroupListRequest
-
-	Deprecated
+	@param wlanId WLAN ID
+	@return WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest
 	*/
-	GetWlanGroupList(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetWlanGroupListRequest
+	GetWlanGroupByVersionHeader(ctx context.Context, omadacId string, siteId string, wlanId string) WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest
 
-	// GetWlanGroupListExecute executes the request
-	//  @return OperationResponseListWlanGroupOpenApiVO
-	// Deprecated
-	GetWlanGroupListExecute(r WirelessNetworkAPIGetWlanGroupListRequest) (*OperationResponseListWlanGroupOpenApiVO, *http.Response, error)
+	// GetWlanGroupByVersionHeaderExecute executes the request
+	//  @return OperationResponseWlanGroupOpenApiVO
+	GetWlanGroupByVersionHeaderExecute(r WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest) (*OperationResponseWlanGroupOpenApiVO, *http.Response, error)
 
 	/*
-	QuerySsidBindApGroups Query AP Groups bound to the SSID
+	ListGatewaySsid Get gateway SSID list
 
-	Query AP Groups bound to the SSID<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get gateway SSID list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WirelessNetworkAPIListGatewaySsidRequest
+	*/
+	ListGatewaySsid(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIListGatewaySsidRequest
+
+	// ListGatewaySsidExecute executes the request
+	//  @return OperationResponseListGatewaySsidOpenApiVO
+	ListGatewaySsidExecute(r WirelessNetworkAPIListGatewaySsidRequest) (*OperationResponseListGatewaySsidOpenApiVO, *http.Response, error)
+
+	/*
+	ModifySiteWirelessFeaturePingPangEnable Enable the wireless feature of ping pang suppression
+
+	enable the wireless feature of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest
+	*/
+	ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest
+
+	// ModifySiteWirelessFeaturePingPangEnableExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySiteWirelessFeaturePingPangEnableExecute(r WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	QuerySsidBindApGroups Query AP groups bound to the SSID
+
+	Query AP Groups bound to the SSID<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -437,7 +524,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	QuerySsidDuplicateNameBySite1 Query SSIDs with the same name
 
-	Query SSIDs with the same name<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Query SSIDs with the same name<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -451,14 +538,14 @@ The limit is the total number that a Controller can create, not the limit of a s
 	QuerySsidDuplicateNameBySite1Execute(r WirelessNetworkAPIQuerySsidDuplicateNameBySite1Request) (*OperationResponseDuplicateSsidOpenApiVO, *http.Response, error)
 
 	/*
-	UpdateApGroup Modify an existing AP Group
+	UpdateApGroup Modify an existing AP group
 
-	Modify an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
+	Modify an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param apGroupId AP GROUP ID
+	@param apGroupId AP group ID
 	@return WirelessNetworkAPIUpdateApGroupRequest
 	*/
 	UpdateApGroup(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIUpdateApGroupRequest
@@ -470,7 +557,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidBandSteerConfig Update SSID band steer config
 
-	Update SSID band steer config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID band steer config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID band steer config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID band steer config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -491,7 +578,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidBandSteerConfigBySite Update SSID band steer config by site
 
-	Update SSID band steer config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID band steer config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -508,7 +595,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidBasicConfig Update SSID basic config
 
-	Update SSID basic config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID basic config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+	Update SSID basic config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID basic config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -529,7 +616,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidBasicConfigBySite Update SSID basic config by site
 
-	Update SSID basic config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+	Update SSID basic config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -544,9 +631,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	UpdateSsidBasicConfigBySiteExecute(r WirelessNetworkAPIUpdateSsidBasicConfigBySiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSsidBindApGroups Update SSID binding ap groups
+	UpdateSsidBindApGroups Update SSID binding AP groups
 
-	Update SSID binding ap groups<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID binding AP groups<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -563,7 +650,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidDhcpOptionConfig Update SSID DHCP option 82 config
 
-	Update SSID DHCP option 82 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID DHCP option 82 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID DHCP option 82 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID DHCP option 82 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -584,7 +671,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidDhcpOptionConfigBySite Update SSID DHCP option 82 config by site
 
-	Update SSID DHCP option 82 config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID DHCP option 82 config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -599,9 +686,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	UpdateSsidDhcpOptionConfigBySiteExecute(r WirelessNetworkAPIUpdateSsidDhcpOptionConfigBySiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSsidEnableStatusBySite1 Update SSID Enable Status by site
+	UpdateSsidEnableStatusBySite1 Update SSID enable status by site
 
-	Update SSID Enable Status by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID Enable Status by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -618,7 +705,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidHotspotV2Setting Update SSID Hotspot2.0 config
 
-	Update SSID Hotspot2.0 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Hotspot2.0 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
+	Update SSID Hotspot2.0 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Hotspot2.0 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -639,12 +726,12 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidHotspotV2SettingBySite Update SSID Hotspot2.0 config by site
 
-	Update SSID Hotspot2.0 config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
+	Update SSID Hotspot2.0 config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param ssidId ssidId
+	@param ssidId SSID ID
 	@return WirelessNetworkAPIUpdateSsidHotspotV2SettingBySiteRequest
 	*/
 	UpdateSsidHotspotV2SettingBySite(ctx context.Context, omadacId string, siteId string, ssidId string) WirelessNetworkAPIUpdateSsidHotspotV2SettingBySiteRequest
@@ -656,7 +743,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidLoadBalanceConfig Update SSID load balance config
 
-	Update SSID load balance config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID load balance config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID load balance config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID load balance config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -677,7 +764,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidLoadBalanceConfigBySite Update SSID load balance config by site
 
-	Update SSID load balance config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID load balance config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -694,7 +781,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidMacFilterConfig Update SSID mac filter config
 
-	Update SSID MAC filter config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID MAC filter config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -713,9 +800,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	UpdateSsidMacFilterConfigExecute(r WirelessNetworkAPIUpdateSsidMacFilterConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSsidMacFilterConfigBySite Update SSID mac filter config by site
+	UpdateSsidMacFilterConfigBySite Update SSID MAC filter config by site
 
-	Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -732,7 +819,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidMultiCastConfig Update SSID Multicast/Broadcast management config
 
-	Update SSID Multicast/Broadcast management config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Multicast/Broadcast management config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID Multicast/Broadcast management config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Multicast/Broadcast management config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -753,7 +840,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidMultiCastConfigBySite Update SSID Multicast/Broadcast management config by site
 
-	Update SSID Multicast/Broadcast management config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID Multicast/Broadcast management config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -770,7 +857,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidRateControlConfig Update SSID 802.11 rate control config
 
-	Update SSID 802.11 rate control config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID 802.11 rate control config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID 802.11 rate control config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID 802.11 rate control config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -791,7 +878,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidRateControlConfigBySite Update SSID 802.11 rate control config by site
 
-	Update SSID 802.11 rate control config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID 802.11 rate control config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -808,7 +895,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidRateLimitConfig Update SSID rate limit config
 
-	Update SSID rate limit config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID rate limit config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID rate limit config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID rate limit config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33732  -  The Rate Limit profile does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -829,7 +916,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidRateLimitConfigBySite Update SSID rate limit config by site
 
-	Update SSID rate limit config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID rate limit config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33732  -  The Rate Limit profile does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -846,7 +933,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidWifiCallingConfig Update SSID wifi calling config
 
-	Update SSID Wi-Fi Calling config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID wifi calling config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID Wi-Fi Calling config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID wifi calling config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -865,9 +952,9 @@ The limit is the total number that a Controller can create, not the limit of a s
 	UpdateSsidWifiCallingConfigExecute(r WirelessNetworkAPIUpdateSsidWifiCallingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSsidWifiCallingConfigBySite Update SSID wifi calling config by site
+	UpdateSsidWifiCallingConfigBySite Update SSID Wi-Fi calling config by site
 
-	Update SSID Wi-Fi Calling config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID Wi-Fi Calling config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -884,7 +971,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidWlanSchedule Update SSID WLAN schedule config
 
-	Update SSID WLAN schedule config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID WLAN schedule config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID WLAN schedule config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID WLAN schedule config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -905,7 +992,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateSsidWlanScheduleBySite Update SSID WLAN schedule config by site
 
-	Update SSID WLAN schedule config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID WLAN schedule config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -922,7 +1009,7 @@ The limit is the total number that a Controller can create, not the limit of a s
 	/*
 	UpdateWlanGroup Modify an existing WLAN Group
 
-	Modify an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
+	Modify an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -955,10 +1042,10 @@ func (r WirelessNetworkAPICountApGroupsRequest) Execute() (*OperationResponseApG
 }
 
 /*
-CountApGroups Check if the number of AP Groups is out of limit
+CountApGroups Check if the number of AP groups is out of limit
 
 Check if the number of AP Groups is out of limit. The value of "ApGroupNum" indicates number of AP group and the value of "exceeded" indicates whether the number of AP Groups exceeds the limit. 
-The limit is the total number that a Controller can create, not the limit of a single Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+The limit is the total number that a Controller can create, not the limit of a single Site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1079,7 +1166,7 @@ func (r WirelessNetworkAPICountWlansRequest) Execute() (*OperationResponseWlanGr
 /*
 CountWlans Check if the number of WLAN groups is out of limit
 
-Check if the number of WLAN groups is out of limit. The value of "wlanGroupNum" indicates number of wlan group and the value of "exceeded" indicates whether the number of WLANs exceeds the limit. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Check if the number of AP Groups is out of limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Check if the number of WLAN groups is out of limit. The value of \"wlanGroupNum\" indicates number of WLAN group and the value of \"exceeded\" indicates whether the number of WLANs exceeds the limit. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Check if the number of AP Groups is out of limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1189,6 +1276,138 @@ func (a *WirelessNetworkAPIService) CountWlansExecute(r WirelessNetworkAPICountW
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WirelessNetworkAPICountWlansV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WirelessNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WirelessNetworkAPICountWlansV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WirelessNetworkAPICountWlansV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WirelessNetworkAPICountWlansV2ByVersionHeaderRequest) Execute() (*OperationResponseWlanGroupStatusOpenApiVO, *http.Response, error) {
+	return r.ApiService.CountWlansV2ByVersionHeaderExecute(r)
+}
+
+/*
+CountWlansV2ByVersionHeader Check if the number of AP groups is out of limit V2
+
+Check if the number of AP groups is out of limit. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WirelessNetworkAPICountWlansV2ByVersionHeaderRequest
+*/
+func (a *WirelessNetworkAPIService) CountWlansV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICountWlansV2ByVersionHeaderRequest {
+	return WirelessNetworkAPICountWlansV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanGroupStatusOpenApiVO
+func (a *WirelessNetworkAPIService) CountWlansV2ByVersionHeaderExecute(r WirelessNetworkAPICountWlansV2ByVersionHeaderRequest) (*OperationResponseWlanGroupStatusOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanGroupStatusOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.CountWlansV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/cmd/count-wlans"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WirelessNetworkAPICreateApGroupRequest struct {
 	ctx context.Context
 	ApiService WirelessNetworkAPI
@@ -1207,9 +1426,9 @@ func (r WirelessNetworkAPICreateApGroupRequest) Execute() (*OperationResponseAdd
 }
 
 /*
-CreateApGroup Create new AP Group
+CreateApGroup Create new AP group
 
-Create new AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
+Create new AP Group. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1342,7 +1561,7 @@ func (r WirelessNetworkAPICreateSsidRequest) Execute() (*OperationResponse, *htt
 /*
 CreateSsid Create new SSID
 
-Create new SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Create new SSID v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+Create new SSID with basic parameters only. This is a lightweight, non-idempotent creation endpoint; configure WLAN Schedule, MAC Filter, DHCP Option, rate limit, rate control, load balance, band steering, Wi-Fi Calling, multicast, Hotspot 2.0, and screen display through the corresponding PATCH endpoints under /{ssidId}/, such as /update-basic-config, /update-wlan-schedule, /update-mac-filter, and /update-dhcp-option. Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Create new SSID V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1460,6 +1679,149 @@ func (a *WirelessNetworkAPIService) CreateSsidExecute(r WirelessNetworkAPICreate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WirelessNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	createSsidOpenApiVO *CreateSsidOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest) CreateSsidOpenApiVO(createSsidOpenApiVO CreateSsidOpenApiVO) WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest {
+	r.createSsidOpenApiVO = &createSsidOpenApiVO
+	return r
+}
+
+func (r WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest) Execute() (*OperationResponseCreateSsidResultVO, *http.Response, error) {
+	return r.ApiService.CreateSsidOperationV2ByVersionHeaderExecute(r)
+}
+
+/*
+CreateSsidOperationV2ByVersionHeader Create new SSID V2
+
+Create new SSID. This operation is not idempotent. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest
+*/
+func (a *WirelessNetworkAPIService) CreateSsidOperationV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest {
+	return WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseCreateSsidResultVO
+func (a *WirelessNetworkAPIService) CreateSsidOperationV2ByVersionHeaderExecute(r WirelessNetworkAPICreateSsidOperationV2ByVersionHeaderRequest) (*OperationResponseCreateSsidResultVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseCreateSsidResultVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.CreateSsidOperationV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.createSsidOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("createSsidOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.createSsidOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WirelessNetworkAPICreateSsidV2Request struct {
 	ctx context.Context
 	ApiService WirelessNetworkAPI
@@ -1480,12 +1842,14 @@ func (r WirelessNetworkAPICreateSsidV2Request) Execute() (*OperationResponseCrea
 /*
 CreateSsidV2 Create new SSID v2
 
-Create new SSID v2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+Create new SSID v2<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33788  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID is not enabled in OUI Based VLAN.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WirelessNetworkAPICreateSsidV2Request
+
+Deprecated
 */
 func (a *WirelessNetworkAPIService) CreateSsidV2(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPICreateSsidV2Request {
 	return WirelessNetworkAPICreateSsidV2Request{
@@ -1498,6 +1862,7 @@ func (a *WirelessNetworkAPIService) CreateSsidV2(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseCreateSsidResultVO
+// Deprecated
 func (a *WirelessNetworkAPIService) CreateSsidV2Execute(r WirelessNetworkAPICreateSsidV2Request) (*OperationResponseCreateSsidResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1612,7 +1977,7 @@ func (r WirelessNetworkAPICreateWlanGroupRequest) Execute() (*OperationResponse,
 /*
 CreateWlanGroup Create new WLAN Group
 
-Create new WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
+Create new WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Create new AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.<br/>-33201  -  The number of WLAN groups has reached the limit.<br/>-33202  -  This WLAN group is not in the same site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1740,14 +2105,14 @@ func (r WirelessNetworkAPIDeleteApGroupRequest) Execute() (*OperationResponseWit
 }
 
 /*
-DeleteApGroup Delete an existing AP Group
+DeleteApGroup Delete an existing AP group
 
-Delete an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
+Delete an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param apGroupId AP GROUP ID
+ @param apGroupId AP group ID
  @return WirelessNetworkAPIDeleteApGroupRequest
 */
 func (a *WirelessNetworkAPIService) DeleteApGroup(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIDeleteApGroupRequest {
@@ -1868,7 +2233,7 @@ func (r WirelessNetworkAPIDeleteSsidRequest) Execute() (*OperationResponseWithou
 /*
 DeleteSsid Delete an existing SSID
 
-Delete an existing SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Delete an existing SSID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Delete an existing SSID, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Delete an existing SSID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1999,7 +2364,7 @@ func (r WirelessNetworkAPIDeleteSsidBySiteRequest) Execute() (*OperationResponse
 /*
 DeleteSsidBySite Delete an existing SSID
 
-Delete an existing SSID<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Delete an existing SSID<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2124,7 +2489,7 @@ func (r WirelessNetworkAPIDeleteWlanGroupRequest) Execute() (*OperationResponseW
 /*
 DeleteWlanGroup Delete an existing WLAN Group
 
-Delete an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
+Delete an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Delete an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33203  -  The default WLAN group cannot be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2246,13 +2611,13 @@ type WirelessNetworkAPIGetAllApGroupListBySiteRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WirelessNetworkAPIGetAllApGroupListBySiteRequest) Page(page int32) WirelessNetworkAPIGetAllApGroupListBySiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r WirelessNetworkAPIGetAllApGroupListBySiteRequest) PageSize(pageSize int32) WirelessNetworkAPIGetAllApGroupListBySiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2263,9 +2628,9 @@ func (r WirelessNetworkAPIGetAllApGroupListBySiteRequest) Execute() (*OperationR
 }
 
 /*
-GetAllApGroupListBySite Get All AP grouping by ap group
+GetAllApGroupListBySite Get all AP grouping by AP group
 
-Get All AP grouping by ap group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get All AP grouping by AP group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2303,15 +2668,21 @@ func (a *WirelessNetworkAPIService) GetAllApGroupListBySiteExecute(r WirelessNet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2393,14 +2764,14 @@ func (r WirelessNetworkAPIGetApGroupInfoRequest) Execute() (*OperationResponseAp
 }
 
 /*
-GetApGroupInfo Get an existing AP Group info
+GetApGroupInfo Get an existing AP group info
 
-Get an existing AP Group info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get an existing AP Group info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param apGroupId AP GROUP ID
+ @param apGroupId AP group ID
  @return WirelessNetworkAPIGetApGroupInfoRequest
 */
 func (a *WirelessNetworkAPIService) GetApGroupInfo(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIGetApGroupInfoRequest {
@@ -2515,13 +2886,13 @@ type WirelessNetworkAPIGetApGroupListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WirelessNetworkAPIGetApGroupListRequest) Page(page int32) WirelessNetworkAPIGetApGroupListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r WirelessNetworkAPIGetApGroupListRequest) PageSize(pageSize int32) WirelessNetworkAPIGetApGroupListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2538,9 +2909,9 @@ func (r WirelessNetworkAPIGetApGroupListRequest) Execute() (*OperationResponseAp
 }
 
 /*
-GetApGroupList Get AP Group list
+GetApGroupList Get AP group list
 
-Get AP Group list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get AP Group list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2578,15 +2949,21 @@ func (a *WirelessNetworkAPIService) GetApGroupListExecute(r WirelessNetworkAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -2668,13 +3045,13 @@ type WirelessNetworkAPIGetGridWlanGroupRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WirelessNetworkAPIGetGridWlanGroupRequest) Page(page int32) WirelessNetworkAPIGetGridWlanGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WirelessNetworkAPIGetGridWlanGroupRequest) PageSize(pageSize int32) WirelessNetworkAPIGetGridWlanGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2693,7 +3070,7 @@ func (r WirelessNetworkAPIGetGridWlanGroupRequest) Execute() (*OperationResponse
 /*
 GetGridWlanGroup Get WLAN Group list paging query
 
-Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2734,15 +3111,21 @@ func (a *WirelessNetworkAPIService) GetGridWlanGroupExecute(r WirelessNetworkAPI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -2814,6 +3197,179 @@ func (a *WirelessNetworkAPIService) GetGridWlanGroupExecute(r WirelessNetworkAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WirelessNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) ApiVersion(apiVersion string) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) Page(page int32) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) PageSize(pageSize int32) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field name
+func (r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) SearchKey(searchKey string) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) Execute() (*OperationResponseWlanGroupGridOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetGridWlanGroupByVersionHeaderExecute(r)
+}
+
+/*
+GetGridWlanGroupByVersionHeader Get WLAN Group list paging query
+
+Get WLAN Group list paging query, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest
+
+Deprecated
+*/
+func (a *WirelessNetworkAPIService) GetGridWlanGroupByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest {
+	return WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanGroupGridOpenApiVO
+// Deprecated
+func (a *WirelessNetworkAPIService) GetGridWlanGroupByVersionHeaderExecute(r WirelessNetworkAPIGetGridWlanGroupByVersionHeaderRequest) (*OperationResponseWlanGroupGridOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanGroupGridOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.GetGridWlanGroupByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WirelessNetworkAPIGetSiteApExist6GRequest struct {
 	ctx context.Context
 	ApiService WirelessNetworkAPI
@@ -2826,9 +3382,9 @@ func (r WirelessNetworkAPIGetSiteApExist6GRequest) Execute() (*OperationResponse
 }
 
 /*
-GetSiteApExist6G Get the site exists 6G ap
+GetSiteApExist6G Get the site exists 6G AP
 
-Get the site exists 6G ap<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the site exists 6G AP<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2951,7 +3507,7 @@ func (r WirelessNetworkAPIGetSsidDetailRequest) Execute() (*OperationResponseSsi
 /*
 GetSsidDetail Get SSID detail info
 
-Get SSID detail info, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get SSID detail info, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3082,7 +3638,7 @@ func (r WirelessNetworkAPIGetSsidDetailV2Request) Execute() (*OperationResponseS
 /*
 GetSsidDetailV2 Get SSID detail info
 
-Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3202,13 +3758,13 @@ type WirelessNetworkAPIGetSsidListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WirelessNetworkAPIGetSsidListRequest) Page(page int32) WirelessNetworkAPIGetSsidListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WirelessNetworkAPIGetSsidListRequest) PageSize(pageSize int32) WirelessNetworkAPIGetSsidListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3221,7 +3777,7 @@ func (r WirelessNetworkAPIGetSsidListRequest) Execute() (*OperationResponseGridV
 /*
 GetSsidList Get SSID list
 
-Get SSID list of Wlan group, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID list by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get a list of SSIDs and their basic information for the WLAN group. To get detailed information about a specific SSID, use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}. Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Get SSID list by site V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3265,15 +3821,21 @@ func (a *WirelessNetworkAPIService) GetSsidListExecute(r WirelessNetworkAPIGetSs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3348,17 +3910,17 @@ type WirelessNetworkAPIGetSsidListV2Request struct {
 	omadacId string
 	siteId string
 	page *int32
-	pageSize *int32
+	pageSize *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WirelessNetworkAPIGetSsidListV2Request) Page(page int32) WirelessNetworkAPIGetSsidListV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WirelessNetworkAPIGetSsidListV2Request) PageSize(pageSize int32) WirelessNetworkAPIGetSsidListV2Request {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r WirelessNetworkAPIGetSsidListV2Request) PageSize(pageSize string) WirelessNetworkAPIGetSsidListV2Request {
 	r.pageSize = &pageSize
 	return r
 }
@@ -3370,12 +3932,14 @@ func (r WirelessNetworkAPIGetSsidListV2Request) Execute() (*OperationResponseGri
 /*
 GetSsidListV2 Get SSID list by site
 
-Get SSID list by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get a list of SSIDs and their basic information for the site.To get detailed information about a specific SSID, use Get SSID detail info: /openapi/v1/{omadacId}/sites/{siteId}/wireless-network/ssids/{ssidId}.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WirelessNetworkAPIGetSsidListV2Request
+
+Deprecated
 */
 func (a *WirelessNetworkAPIService) GetSsidListV2(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidListV2Request {
 	return WirelessNetworkAPIGetSsidListV2Request{
@@ -3388,6 +3952,7 @@ func (a *WirelessNetworkAPIService) GetSsidListV2(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseGridVOSsidOpenApiVO
+// Deprecated
 func (a *WirelessNetworkAPIService) GetSsidListV2Execute(r WirelessNetworkAPIGetSsidListV2Request) (*OperationResponseGridVOSsidOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3408,15 +3973,21 @@ func (a *WirelessNetworkAPIService) GetSsidListV2Execute(r WirelessNetworkAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue string = "20"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3485,36 +4056,50 @@ func (a *WirelessNetworkAPIService) GetSsidListV2Execute(r WirelessNetworkAPIGet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WirelessNetworkAPIGetSsidsBySiteRequest struct {
+type WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService WirelessNetworkAPI
 	omadacId string
 	siteId string
-	type_ *int32
+	apiVersion *string
+	page *int32
+	pageSize *int32
 }
 
-// Device Type. Supported type: ap and wireless router. 1: ap, 2: wireless router, 3: ap and wireless router
-func (r WirelessNetworkAPIGetSsidsBySiteRequest) Type_(type_ int32) WirelessNetworkAPIGetSsidsBySiteRequest {
-	r.type_ = &type_
+// API version. Must be set to v2 for this endpoint.
+func (r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r WirelessNetworkAPIGetSsidsBySiteRequest) Execute() (*OperationResponseListWlanSimpleOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetSsidsBySiteExecute(r)
+// Start page number. Start from 1. Defaults to 1.
+func (r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) Page(page int32) WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) PageSize(pageSize int32) WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) Execute() (*OperationResponseGridVOSsidOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetSsidListV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetSsidsBySite Get all ssids of the site
+GetSsidListV2ByVersionHeader Get SSID list by site V2
 
-Get all ssids of the site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get SSID list by site. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return WirelessNetworkAPIGetSsidsBySiteRequest
+ @return WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest
 */
-func (a *WirelessNetworkAPIService) GetSsidsBySite(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidsBySiteRequest {
-	return WirelessNetworkAPIGetSsidsBySiteRequest{
+func (a *WirelessNetworkAPIService) GetSsidListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest {
+	return WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3523,16 +4108,16 @@ func (a *WirelessNetworkAPIService) GetSsidsBySite(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponseListWlanSimpleOpenApiVO
-func (a *WirelessNetworkAPIService) GetSsidsBySiteExecute(r WirelessNetworkAPIGetSsidsBySiteRequest) (*OperationResponseListWlanSimpleOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOSsidOpenApiVO
+func (a *WirelessNetworkAPIService) GetSsidListV2ByVersionHeaderExecute(r WirelessNetworkAPIGetSsidListV2ByVersionHeaderRequest) (*OperationResponseGridVOSsidOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListWlanSimpleOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOSsidOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.GetSsidsBySite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.GetSsidListV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3544,11 +4129,24 @@ func (a *WirelessNetworkAPIService) GetSsidsBySiteExecute(r WirelessNetworkAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.type_ == nil {
-		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3566,6 +4164,7 @@ func (a *WirelessNetworkAPIService) GetSsidsBySiteExecute(r WirelessNetworkAPIGe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3632,7 +4231,7 @@ func (r WirelessNetworkAPIGetWlanGroupRequest) Execute() (*OperationResponseWlan
 /*
 GetWlanGroup Get WLAN Group by wlan id
 
-Get WLAN Group by wlan id, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get an existing AP Group info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get WLAN Group by wlan id, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get an existing AP Group info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3745,31 +4344,165 @@ func (a *WirelessNetworkAPIService) GetWlanGroupExecute(r WirelessNetworkAPIGetW
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WirelessNetworkAPIGetWlanGroupListRequest struct {
+type WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WirelessNetworkAPI
+	omadacId string
+	siteId string
+	wlanId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest) ApiVersion(apiVersion string) WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest) Execute() (*OperationResponseWlanGroupOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetWlanGroupByVersionHeaderExecute(r)
+}
+
+/*
+GetWlanGroupByVersionHeader Get WLAN group by WLAN ID V2
+
+Get WLAN Group by WLAN id. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param wlanId WLAN ID
+ @return WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest
+*/
+func (a *WirelessNetworkAPIService) GetWlanGroupByVersionHeader(ctx context.Context, omadacId string, siteId string, wlanId string) WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest {
+	return WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		wlanId: wlanId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWlanGroupOpenApiVO
+func (a *WirelessNetworkAPIService) GetWlanGroupByVersionHeaderExecute(r WirelessNetworkAPIGetWlanGroupByVersionHeaderRequest) (*OperationResponseWlanGroupOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWlanGroupOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.GetWlanGroupByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans/{wlanId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"wlanId"+"}", url.PathEscape(parameterValueToString(r.wlanId, "wlanId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WirelessNetworkAPIListGatewaySsidRequest struct {
 	ctx context.Context
 	ApiService WirelessNetworkAPI
 	omadacId string
 	siteId string
 }
 
-func (r WirelessNetworkAPIGetWlanGroupListRequest) Execute() (*OperationResponseListWlanGroupOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetWlanGroupListExecute(r)
+func (r WirelessNetworkAPIListGatewaySsidRequest) Execute() (*OperationResponseListGatewaySsidOpenApiVO, *http.Response, error) {
+	return r.ApiService.ListGatewaySsidExecute(r)
 }
 
 /*
-GetWlanGroupList Get WLAN Group list
+ListGatewaySsid Get gateway SSID list
 
-Get WLAN Group list, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Get AP Group list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Get gateway SSID list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return WirelessNetworkAPIGetWlanGroupListRequest
-
-Deprecated
+ @return WirelessNetworkAPIListGatewaySsidRequest
 */
-func (a *WirelessNetworkAPIService) GetWlanGroupList(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIGetWlanGroupListRequest {
-	return WirelessNetworkAPIGetWlanGroupListRequest{
+func (a *WirelessNetworkAPIService) ListGatewaySsid(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIListGatewaySsidRequest {
+	return WirelessNetworkAPIListGatewaySsidRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3778,22 +4511,142 @@ func (a *WirelessNetworkAPIService) GetWlanGroupList(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return OperationResponseListWlanGroupOpenApiVO
-// Deprecated
-func (a *WirelessNetworkAPIService) GetWlanGroupListExecute(r WirelessNetworkAPIGetWlanGroupListRequest) (*OperationResponseListWlanGroupOpenApiVO, *http.Response, error) {
+//  @return OperationResponseListGatewaySsidOpenApiVO
+func (a *WirelessNetworkAPIService) ListGatewaySsidExecute(r WirelessNetworkAPIListGatewaySsidRequest) (*OperationResponseListGatewaySsidOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListWlanGroupOpenApiVO
+		localVarReturnValue  *OperationResponseListGatewaySsidOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.GetWlanGroupList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.ListGatewaySsid")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/wlans"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wireless-network/gateway-ssid"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest struct {
+	ctx context.Context
+	ApiService WirelessNetworkAPI
+	omadacId string
+	siteId string
+}
+
+func (r WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySiteWirelessFeaturePingPangEnableExecute(r)
+}
+
+/*
+ModifySiteWirelessFeaturePingPangEnable Enable the wireless feature of ping pang suppression
+
+enable the wireless feature of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest
+*/
+func (a *WirelessNetworkAPIService) ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string) WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest {
+	return WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *WirelessNetworkAPIService) ModifySiteWirelessFeaturePingPangEnableExecute(r WirelessNetworkAPIModifySiteWirelessFeaturePingPangEnableRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WirelessNetworkAPIService.ModifySiteWirelessFeaturePingPangEnable")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -3882,9 +4735,9 @@ func (r WirelessNetworkAPIQuerySsidBindApGroupsRequest) Execute() (*OperationRes
 }
 
 /*
-QuerySsidBindApGroups Query AP Groups bound to the SSID
+QuerySsidBindApGroups Query AP groups bound to the SSID
 
-Query AP Groups bound to the SSID<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Query AP Groups bound to the SSID<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4008,7 +4861,7 @@ func (r WirelessNetworkAPIQuerySsidDuplicateNameBySite1Request) Execute() (*Oper
 /*
 QuerySsidDuplicateNameBySite1 Query SSIDs with the same name
 
-Query SSIDs with the same name<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Query SSIDs with the same name<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4134,14 +4987,14 @@ func (r WirelessNetworkAPIUpdateApGroupRequest) Execute() (*OperationResponseWit
 }
 
 /*
-UpdateApGroup Modify an existing AP Group
+UpdateApGroup Modify an existing AP group
 
-Modify an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
+Modify an existing AP Group<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param apGroupId AP GROUP ID
+ @param apGroupId AP group ID
  @return WirelessNetworkAPIUpdateApGroupRequest
 */
 func (a *WirelessNetworkAPIService) UpdateApGroup(ctx context.Context, omadacId string, siteId string, apGroupId string) WirelessNetworkAPIUpdateApGroupRequest {
@@ -4273,7 +5126,7 @@ func (r WirelessNetworkAPIUpdateSsidBandSteerConfigRequest) Execute() (*Operatio
 /*
 UpdateSsidBandSteerConfig Update SSID band steer config
 
-Update SSID band steer config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID band steer config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID band steer config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID band steer config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4415,7 +5268,7 @@ func (r WirelessNetworkAPIUpdateSsidBandSteerConfigBySiteRequest) Execute() (*Op
 /*
 UpdateSsidBandSteerConfigBySite Update SSID band steer config by site
 
-Update SSID band steer config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID band steer config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4552,7 +5405,7 @@ func (r WirelessNetworkAPIUpdateSsidBasicConfigRequest) Execute() (*OperationRes
 /*
 UpdateSsidBasicConfig Update SSID basic config
 
-Update SSID basic config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID basic config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+Update SSID basic config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID basic config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4694,7 +5547,7 @@ func (r WirelessNetworkAPIUpdateSsidBasicConfigBySiteRequest) Execute() (*Operat
 /*
 UpdateSsidBasicConfigBySite Update SSID basic config by site
 
-Update SSID basic config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
+Update SSID basic config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-34017  -  Only the EKMS authentication method in PPSK with RADIUS supports domain name.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4828,9 +5681,9 @@ func (r WirelessNetworkAPIUpdateSsidBindApGroupsRequest) Execute() (*OperationRe
 }
 
 /*
-UpdateSsidBindApGroups Update SSID binding ap groups
+UpdateSsidBindApGroups Update SSID binding AP groups
 
-Update SSID binding ap groups<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID binding AP groups<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4967,7 +5820,7 @@ func (r WirelessNetworkAPIUpdateSsidDhcpOptionConfigRequest) Execute() (*Operati
 /*
 UpdateSsidDhcpOptionConfig Update SSID DHCP option 82 config
 
-Update SSID DHCP option 82 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID DHCP option 82 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID DHCP option 82 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID DHCP option 82 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5109,7 +5962,7 @@ func (r WirelessNetworkAPIUpdateSsidDhcpOptionConfigBySiteRequest) Execute() (*O
 /*
 UpdateSsidDhcpOptionConfigBySite Update SSID DHCP option 82 config by site
 
-Update SSID DHCP option 82 config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID DHCP option 82 config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5243,9 +6096,9 @@ func (r WirelessNetworkAPIUpdateSsidEnableStatusBySite1Request) Execute() (*Oper
 }
 
 /*
-UpdateSsidEnableStatusBySite1 Update SSID Enable Status by site
+UpdateSsidEnableStatusBySite1 Update SSID enable status by site
 
-Update SSID Enable Status by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID Enable Status by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5382,7 +6235,7 @@ func (r WirelessNetworkAPIUpdateSsidHotspotV2SettingRequest) Execute() (*Operati
 /*
 UpdateSsidHotspotV2Setting Update SSID Hotspot2.0 config
 
-Update SSID Hotspot2.0 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Hotspot2.0 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
+Update SSID Hotspot2.0 config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Hotspot2.0 config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5524,12 +6377,12 @@ func (r WirelessNetworkAPIUpdateSsidHotspotV2SettingBySiteRequest) Execute() (*O
 /*
 UpdateSsidHotspotV2SettingBySite Update SSID Hotspot2.0 config by site
 
-Update SSID Hotspot2.0 config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
+Update SSID Hotspot2.0 config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33263  -  The current combination of Security and WPA Mode does not support Hotspot2.0.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param ssidId ssidId
+ @param ssidId SSID ID
  @return WirelessNetworkAPIUpdateSsidHotspotV2SettingBySiteRequest
 */
 func (a *WirelessNetworkAPIService) UpdateSsidHotspotV2SettingBySite(ctx context.Context, omadacId string, siteId string, ssidId string) WirelessNetworkAPIUpdateSsidHotspotV2SettingBySiteRequest {
@@ -5661,7 +6514,7 @@ func (r WirelessNetworkAPIUpdateSsidLoadBalanceConfigRequest) Execute() (*Operat
 /*
 UpdateSsidLoadBalanceConfig Update SSID load balance config
 
-Update SSID load balance config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID load balance config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID load balance config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID load balance config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5803,7 +6656,7 @@ func (r WirelessNetworkAPIUpdateSsidLoadBalanceConfigBySiteRequest) Execute() (*
 /*
 UpdateSsidLoadBalanceConfigBySite Update SSID load balance config by site
 
-Update SSID load balance config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID load balance config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5940,7 +6793,7 @@ func (r WirelessNetworkAPIUpdateSsidMacFilterConfigRequest) Execute() (*Operatio
 /*
 UpdateSsidMacFilterConfig Update SSID mac filter config
 
-Update SSID MAC filter config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID MAC filter config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID mac filter config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6080,9 +6933,9 @@ func (r WirelessNetworkAPIUpdateSsidMacFilterConfigBySiteRequest) Execute() (*Op
 }
 
 /*
-UpdateSsidMacFilterConfigBySite Update SSID mac filter config by site
+UpdateSsidMacFilterConfigBySite Update SSID MAC filter config by site
 
-Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6219,7 +7072,7 @@ func (r WirelessNetworkAPIUpdateSsidMultiCastConfigRequest) Execute() (*Operatio
 /*
 UpdateSsidMultiCastConfig Update SSID Multicast/Broadcast management config
 
-Update SSID Multicast/Broadcast management config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Multicast/Broadcast management config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID Multicast/Broadcast management config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID Multicast/Broadcast management config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6361,7 +7214,7 @@ func (r WirelessNetworkAPIUpdateSsidMultiCastConfigBySiteRequest) Execute() (*Op
 /*
 UpdateSsidMultiCastConfigBySite Update SSID Multicast/Broadcast management config by site
 
-Update SSID Multicast/Broadcast management config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID Multicast/Broadcast management config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6498,7 +7351,7 @@ func (r WirelessNetworkAPIUpdateSsidRateControlConfigRequest) Execute() (*Operat
 /*
 UpdateSsidRateControlConfig Update SSID 802.11 rate control config
 
-Update SSID 802.11 rate control config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID 802.11 rate control config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID 802.11 rate control config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID 802.11 rate control config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6640,7 +7493,7 @@ func (r WirelessNetworkAPIUpdateSsidRateControlConfigBySiteRequest) Execute() (*
 /*
 UpdateSsidRateControlConfigBySite Update SSID 802.11 rate control config by site
 
-Update SSID 802.11 rate control config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID 802.11 rate control config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6777,7 +7630,7 @@ func (r WirelessNetworkAPIUpdateSsidRateLimitConfigRequest) Execute() (*Operatio
 /*
 UpdateSsidRateLimitConfig Update SSID rate limit config
 
-Update SSID rate limit config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID rate limit config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID rate limit config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID rate limit config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33732  -  The Rate Limit profile does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6919,7 +7772,7 @@ func (r WirelessNetworkAPIUpdateSsidRateLimitConfigBySiteRequest) Execute() (*Op
 /*
 UpdateSsidRateLimitConfigBySite Update SSID rate limit config by site
 
-Update SSID rate limit config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID rate limit config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33732  -  The Rate Limit profile does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7056,7 +7909,7 @@ func (r WirelessNetworkAPIUpdateSsidWifiCallingConfigRequest) Execute() (*Operat
 /*
 UpdateSsidWifiCallingConfig Update SSID wifi calling config
 
-Update SSID Wi-Fi Calling config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID wifi calling config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID Wi-Fi Calling config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID wifi calling config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7196,9 +8049,9 @@ func (r WirelessNetworkAPIUpdateSsidWifiCallingConfigBySiteRequest) Execute() (*
 }
 
 /*
-UpdateSsidWifiCallingConfigBySite Update SSID wifi calling config by site
+UpdateSsidWifiCallingConfigBySite Update SSID Wi-Fi calling config by site
 
-Update SSID Wi-Fi Calling config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID Wi-Fi Calling config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7335,7 +8188,7 @@ func (r WirelessNetworkAPIUpdateSsidWlanScheduleRequest) Execute() (*OperationRe
 /*
 UpdateSsidWlanSchedule Update SSID WLAN schedule config
 
-Update SSID WLAN schedule config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID WLAN schedule config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID WLAN schedule config, Legacy note: “wlanId” is the legacy name of “apGroupId”. This endpoint will be deprecated in future releases. Please use Update SSID WLAN schedule config by site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7477,7 +8330,7 @@ func (r WirelessNetworkAPIUpdateSsidWlanScheduleBySiteRequest) Execute() (*Opera
 /*
 UpdateSsidWlanScheduleBySite Update SSID WLAN schedule config by site
 
-Update SSID WLAN schedule config by site<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID WLAN schedule config by site<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7613,7 +8466,7 @@ func (r WirelessNetworkAPIUpdateWlanGroupRequest) Execute() (*OperationResponseW
 /*
 UpdateWlanGroup Modify an existing WLAN Group
 
-Modify an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
+Modify an existing WLAN Group, Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group. Legacy note: “WLAN Group” is the legacy name of “AP Group”. This endpoint will be deprecated in future releases. Please use Modify an existing AP Group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33200  -  This WLAN group has been already created.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Icon** | Pointer to **string** |  | [optional] 
-**Key** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
+**Icon** | Pointer to **string** | Icon identifier or icon name of the client correction option. | [optional] 
+**Key** | Pointer to **string** | Unique key of the client correction option. | [optional] 
+**Name** | Pointer to **string** | Display name of the client correction option. | [optional] 
 
 ## Methods
 

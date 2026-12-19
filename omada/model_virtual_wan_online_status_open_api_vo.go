@@ -17,11 +17,15 @@ import (
 // checks if the VirtualWanOnlineStatusOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VirtualWanOnlineStatusOpenApiVO{}
 
-// VirtualWanOnlineStatusOpenApiVO Virtual WAN online status list
+// VirtualWanOnlineStatusOpenApiVO struct for VirtualWanOnlineStatusOpenApiVO
 type VirtualWanOnlineStatusOpenApiVO struct {
+	// ID of virtualWanId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Port Online Detection
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
-	// This field represents VirtualWan ID. VirtualWan ID can be obtained from 'Query available virtual WAN list' interface
+	// Port name
+	PortName *string `json:"portName,omitempty"`
+	// This field represents VirtualWan ID. VirtualWan ID can be obtained from 'Query available virtual WAN list' interface. This field will be removed in a future release; use id instead.
 	VirtualWanId *string `json:"virtualWanId,omitempty"`
 }
 
@@ -40,6 +44,38 @@ func NewVirtualWanOnlineStatusOpenApiVO() *VirtualWanOnlineStatusOpenApiVO {
 func NewVirtualWanOnlineStatusOpenApiVOWithDefaults() *VirtualWanOnlineStatusOpenApiVO {
 	this := VirtualWanOnlineStatusOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *VirtualWanOnlineStatusOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VirtualWanOnlineStatusOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *VirtualWanOnlineStatusOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *VirtualWanOnlineStatusOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetOnlineDetection returns the OnlineDetection field value if set, zero value otherwise.
@@ -72,6 +108,38 @@ func (o *VirtualWanOnlineStatusOpenApiVO) HasOnlineDetection() bool {
 // SetOnlineDetection gets a reference to the given int32 and assigns it to the OnlineDetection field.
 func (o *VirtualWanOnlineStatusOpenApiVO) SetOnlineDetection(v int32) {
 	o.OnlineDetection = &v
+}
+
+// GetPortName returns the PortName field value if set, zero value otherwise.
+func (o *VirtualWanOnlineStatusOpenApiVO) GetPortName() string {
+	if o == nil || IsNil(o.PortName) {
+		var ret string
+		return ret
+	}
+	return *o.PortName
+}
+
+// GetPortNameOk returns a tuple with the PortName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VirtualWanOnlineStatusOpenApiVO) GetPortNameOk() (*string, bool) {
+	if o == nil || IsNil(o.PortName) {
+		return nil, false
+	}
+	return o.PortName, true
+}
+
+// HasPortName returns a boolean if a field has been set.
+func (o *VirtualWanOnlineStatusOpenApiVO) HasPortName() bool {
+	if o != nil && !IsNil(o.PortName) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortName gets a reference to the given string and assigns it to the PortName field.
+func (o *VirtualWanOnlineStatusOpenApiVO) SetPortName(v string) {
+	o.PortName = &v
 }
 
 // GetVirtualWanId returns the VirtualWanId field value if set, zero value otherwise.
@@ -116,8 +184,14 @@ func (o VirtualWanOnlineStatusOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o VirtualWanOnlineStatusOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.OnlineDetection) {
 		toSerialize["onlineDetection"] = o.OnlineDetection
+	}
+	if !IsNil(o.PortName) {
+		toSerialize["portName"] = o.PortName
 	}
 	if !IsNil(o.VirtualWanId) {
 		toSerialize["virtualWanId"] = o.VirtualWanId

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BackupWan** | Pointer to **string** | Backup WAN of the IPSec failover. | [optional] 
 **Failback** | Pointer to **bool** | Failback of the IPSec failover. | [optional] 
-**FailbackTime** | Pointer to **int32** | Failback time should be within the range of 10–3600s. | [optional] 
+**FailbackTime** | Pointer to **int32** | Failback time should be within the range of 10–3600s. Unit: second. | [optional] 
 **Failover** | Pointer to **bool** | Indicates whether to use the IPSec failover. | [optional] 
 
 ## Methods

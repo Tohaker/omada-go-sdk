@@ -19,7 +19,7 @@ import (
 // checks if the AutoSelectWanPortReq type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AutoSelectWanPortReq{}
 
-// AutoSelectWanPortReq A list of the SD-WAN devices which use auto select.
+// AutoSelectWanPortReq struct for AutoSelectWanPortReq
 type AutoSelectWanPortReq struct {
 	// The MAC of a SD-WAN candidate device.
 	DeviceMac string `json:"deviceMac"`

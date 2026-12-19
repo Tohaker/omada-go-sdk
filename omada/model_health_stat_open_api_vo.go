@@ -17,15 +17,19 @@ import (
 // checks if the HealthStatOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HealthStatOpenApiVO{}
 
-// HealthStatOpenApiVO the health stat of gateway
+// HealthStatOpenApiVO struct for HealthStatOpenApiVO
 type HealthStatOpenApiVO struct {
-	// device health stat is fair
+	// The number of devices whose health status is being calculated
+	Calculating *int32 `json:"calculating,omitempty"`
+	// The number of disconnected devices
+	Disconnected *int32 `json:"disconnected,omitempty"`
+	// The number of devices whose health status is fair
 	Fair *int32 `json:"fair,omitempty"`
-	// device health stat is good
+	// The number of devices whose health status is good
 	Good *int32 `json:"good,omitempty"`
-	// no health stat data
+	// The number of devices whose health status is noData
 	NoData *int32 `json:"noData,omitempty"`
-	// device health stat is poor
+	// The number of devices whose health status is poor
 	Poor *int32 `json:"poor,omitempty"`
 }
 
@@ -44,6 +48,70 @@ func NewHealthStatOpenApiVO() *HealthStatOpenApiVO {
 func NewHealthStatOpenApiVOWithDefaults() *HealthStatOpenApiVO {
 	this := HealthStatOpenApiVO{}
 	return &this
+}
+
+// GetCalculating returns the Calculating field value if set, zero value otherwise.
+func (o *HealthStatOpenApiVO) GetCalculating() int32 {
+	if o == nil || IsNil(o.Calculating) {
+		var ret int32
+		return ret
+	}
+	return *o.Calculating
+}
+
+// GetCalculatingOk returns a tuple with the Calculating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HealthStatOpenApiVO) GetCalculatingOk() (*int32, bool) {
+	if o == nil || IsNil(o.Calculating) {
+		return nil, false
+	}
+	return o.Calculating, true
+}
+
+// HasCalculating returns a boolean if a field has been set.
+func (o *HealthStatOpenApiVO) HasCalculating() bool {
+	if o != nil && !IsNil(o.Calculating) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculating gets a reference to the given int32 and assigns it to the Calculating field.
+func (o *HealthStatOpenApiVO) SetCalculating(v int32) {
+	o.Calculating = &v
+}
+
+// GetDisconnected returns the Disconnected field value if set, zero value otherwise.
+func (o *HealthStatOpenApiVO) GetDisconnected() int32 {
+	if o == nil || IsNil(o.Disconnected) {
+		var ret int32
+		return ret
+	}
+	return *o.Disconnected
+}
+
+// GetDisconnectedOk returns a tuple with the Disconnected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HealthStatOpenApiVO) GetDisconnectedOk() (*int32, bool) {
+	if o == nil || IsNil(o.Disconnected) {
+		return nil, false
+	}
+	return o.Disconnected, true
+}
+
+// HasDisconnected returns a boolean if a field has been set.
+func (o *HealthStatOpenApiVO) HasDisconnected() bool {
+	if o != nil && !IsNil(o.Disconnected) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisconnected gets a reference to the given int32 and assigns it to the Disconnected field.
+func (o *HealthStatOpenApiVO) SetDisconnected(v int32) {
+	o.Disconnected = &v
 }
 
 // GetFair returns the Fair field value if set, zero value otherwise.
@@ -184,6 +252,12 @@ func (o HealthStatOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o HealthStatOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Calculating) {
+		toSerialize["calculating"] = o.Calculating
+	}
+	if !IsNil(o.Disconnected) {
+		toSerialize["disconnected"] = o.Disconnected
+	}
 	if !IsNil(o.Fair) {
 		toSerialize["fair"] = o.Fair
 	}

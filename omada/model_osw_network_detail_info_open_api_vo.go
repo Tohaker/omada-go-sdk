@@ -25,6 +25,7 @@ type OswNetworkDetailInfoOpenApiVO struct {
 	Isolation *bool `json:"isolation,omitempty"`
 	// Network's name
 	Name *string `json:"name,omitempty"`
+	// Current vlan associated port and lag info
 	PortLagNetworkInfo *OswPortAndLagNetworkVO `json:"portLagNetworkInfo,omitempty"`
 	// VLAN ID
 	Vlan *int32 `json:"vlan,omitempty"`

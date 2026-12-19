@@ -19,8 +19,11 @@ var _ MappedNullable = &OsgPvIdNameVO{}
 
 // OsgPvIdNameVO struct for OsgPvIdNameVO
 type OsgPvIdNameVO struct {
+	// VLAN identifier.
 	PvId *int32 `json:"pvId,omitempty"`
+	// VLAN name.
 	PvName *string `json:"pvName,omitempty"`
+	// QoS tag enabled status.
 	QosTagEnable *bool `json:"qosTagEnable,omitempty"`
 }
 

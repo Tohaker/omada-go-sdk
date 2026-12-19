@@ -1,19 +1,20 @@
 # RoutingAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreatePolicyRouting**](RoutingAPI.md#createpolicyrouting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings | Create new policy routing
-[**CreateStaticRouting1**](RoutingAPI.md#createstaticrouting1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings | Create new static routing
+[**CreateSiteStaticRouting**](RoutingAPI.md#createsitestaticrouting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings | Create new static routing
 [**DeletePolicyRouting**](RoutingAPI.md#deletepolicyrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings/{policyRoutingId} | Delete policy routing
-[**DeleteStaticRouting1**](RoutingAPI.md#deletestaticrouting1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings/{staticRoutingId} | Delete static routing
+[**DeleteSiteStaticRouting**](RoutingAPI.md#deletesitestaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings/{staticRoutingId} | Delete static routing
 [**GetGridPolicyRouting**](RoutingAPI.md#getgridpolicyrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings | Get policy routing list
-[**GetGridStaticRouting1**](RoutingAPI.md#getgridstaticrouting1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings | Get static routing list
+[**GetGridSiteStaticRouting**](RoutingAPI.md#getgridsitestaticrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings | Get static routing list
 [**GetStaticRoutingInterfaceList**](RoutingAPI.md#getstaticroutinginterfacelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings/interfaces | Get static routing interface list
 [**ModifyPolicyRouting**](RoutingAPI.md#modifypolicyrouting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings/{policyRoutingId} | Modify policy routing
 [**ModifyPolicyRoutingIndex**](RoutingAPI.md#modifypolicyroutingindex) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings/modifyIndex | Modify policy routing Index
-[**ModifyStaticRouting1**](RoutingAPI.md#modifystaticrouting1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings/{staticRoutingId} | Modify static routing
+[**ModifyPolicyRoutingOrder**](RoutingAPI.md#modifypolicyroutingorder) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings/index | Modify policy routing index
+[**ModifySiteStaticRouting**](RoutingAPI.md#modifysitestaticrouting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/routing/static-routings/{staticRoutingId} | Modify static routing
 
 
 
@@ -92,9 +93,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateStaticRouting1
+## CreateSiteStaticRouting
 
-> OperationResponseWithoutResult CreateStaticRouting1(ctx, omadacId, siteId).StaticRoutingConfig(staticRoutingConfig).Execute()
+> OperationResponseWithoutResult CreateSiteStaticRouting(ctx, omadacId, siteId).StaticRoutingConfig(staticRoutingConfig).Execute()
 
 Create new static routing
 
@@ -119,13 +120,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutingAPI.CreateStaticRouting1(context.Background(), omadacId, siteId).StaticRoutingConfig(staticRoutingConfig).Execute()
+	resp, r, err := apiClient.RoutingAPI.CreateSiteStaticRouting(context.Background(), omadacId, siteId).StaticRoutingConfig(staticRoutingConfig).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.CreateStaticRouting1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.CreateSiteStaticRouting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateStaticRouting1`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.CreateStaticRouting1`: %v\n", resp)
+	// response from `CreateSiteStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.CreateSiteStaticRouting`: %v\n", resp)
 }
 ```
 
@@ -140,7 +141,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateStaticRouting1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateSiteStaticRoutingRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -243,9 +244,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteStaticRouting1
+## DeleteSiteStaticRouting
 
-> OperationResponseWithoutResult DeleteStaticRouting1(ctx, omadacId, siteId, staticRoutingId).Execute()
+> OperationResponseWithoutResult DeleteSiteStaticRouting(ctx, omadacId, siteId, staticRoutingId).Execute()
 
 Delete static routing
 
@@ -270,13 +271,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutingAPI.DeleteStaticRouting1(context.Background(), omadacId, siteId, staticRoutingId).Execute()
+	resp, r, err := apiClient.RoutingAPI.DeleteSiteStaticRouting(context.Background(), omadacId, siteId, staticRoutingId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.DeleteStaticRouting1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.DeleteSiteStaticRouting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteStaticRouting1`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.DeleteStaticRouting1`: %v\n", resp)
+	// response from `DeleteSiteStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.DeleteSiteStaticRouting`: %v\n", resp)
 }
 ```
 
@@ -292,7 +293,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteStaticRouting1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteSiteStaticRoutingRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -340,10 +341,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -373,10 +374,10 @@ Other parameters are passed through a pointer to a apiGetGridPolicyRoutingReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -396,9 +397,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridStaticRouting1
+## GetGridSiteStaticRouting
 
-> OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo GetGridStaticRouting1(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo GetGridSiteStaticRouting(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get static routing list
 
@@ -417,20 +418,20 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutingAPI.GetGridStaticRouting1(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.RoutingAPI.GetGridSiteStaticRouting(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.GetGridStaticRouting1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.GetGridSiteStaticRouting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridStaticRouting1`: OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo
-	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.GetGridStaticRouting1`: %v\n", resp)
+	// response from `GetGridSiteStaticRouting`: OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo
+	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.GetGridSiteStaticRouting`: %v\n", resp)
 }
 ```
 
@@ -445,15 +446,15 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetGridStaticRouting1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGridSiteStaticRoutingRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -699,9 +700,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyStaticRouting1
+## ModifyPolicyRoutingOrder
 
-> OperationResponseWithoutResult ModifyStaticRouting1(ctx, omadacId, siteId, staticRoutingId).StaticRoutingConfig(staticRoutingConfig).Execute()
+> OperationResponseWithoutResult ModifyPolicyRoutingOrder(ctx, omadacId, siteId).PolicyRoutingDragSortIndexOpenApiVO(policyRoutingDragSortIndexOpenApiVO).Execute()
+
+Modify policy routing index
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	policyRoutingDragSortIndexOpenApiVO := *openapiclient.NewPolicyRoutingDragSortIndexOpenApiVO(map[string]int32{"key": int32(123)}) // PolicyRoutingDragSortIndexOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RoutingAPI.ModifyPolicyRoutingOrder(context.Background(), omadacId, siteId).PolicyRoutingDragSortIndexOpenApiVO(policyRoutingDragSortIndexOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.ModifyPolicyRoutingOrder``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyPolicyRoutingOrder`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.ModifyPolicyRoutingOrder`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyPolicyRoutingOrderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **policyRoutingDragSortIndexOpenApiVO** | [**PolicyRoutingDragSortIndexOpenApiVO**](PolicyRoutingDragSortIndexOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifySiteStaticRouting
+
+> OperationResponseWithoutResult ModifySiteStaticRouting(ctx, omadacId, siteId, staticRoutingId).StaticRoutingConfig(staticRoutingConfig).Execute()
 
 Modify static routing
 
@@ -727,13 +803,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RoutingAPI.ModifyStaticRouting1(context.Background(), omadacId, siteId, staticRoutingId).StaticRoutingConfig(staticRoutingConfig).Execute()
+	resp, r, err := apiClient.RoutingAPI.ModifySiteStaticRouting(context.Background(), omadacId, siteId, staticRoutingId).StaticRoutingConfig(staticRoutingConfig).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.ModifyStaticRouting1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RoutingAPI.ModifySiteStaticRouting``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyStaticRouting1`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.ModifyStaticRouting1`: %v\n", resp)
+	// response from `ModifySiteStaticRouting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `RoutingAPI.ModifySiteStaticRouting`: %v\n", resp)
 }
 ```
 
@@ -749,7 +825,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyStaticRouting1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifySiteStaticRoutingRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RuleId** | Pointer to **int32** | Rule ID | [optional] 
+**Id** | Pointer to **int32** | Rule ID, unified primary ID. | [optional] 
+**RuleId** | Pointer to **int32** | Rule ID, This field will be removed in a future release; use id instead. | [optional] 
 **RuleName** | Pointer to **string** | Rule name | [optional] 
 
 ## Methods
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewRuleEntityWithDefaults instantiates a new RuleEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *RuleEntity) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RuleEntity) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RuleEntity) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RuleEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetRuleId
 

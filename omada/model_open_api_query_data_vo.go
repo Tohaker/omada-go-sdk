@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the OpenApiQueryDataVO type satisfies the MappedNullable interface at compile time
@@ -21,27 +19,30 @@ var _ MappedNullable = &OpenApiQueryDataVO{}
 
 // OpenApiQueryDataVO struct for OpenApiQueryDataVO
 type OpenApiQueryDataVO struct {
+	// Filter conditions in key/value form. The map key is a filterable field name; the map value is the required filter condition.
 	Filters map[string]map[string]interface{} `json:"filters,omitempty"`
-	// Start from 1.
-	Page int32 `json:"page"`
-	// It should be within the range of 1–1000.
-	PageSize int32 `json:"pageSize"`
+	// Start from 1. Defaults to 1.
+	Page *int32 `json:"page,omitempty"`
+	// It should be within the range of 1–1000. Defaults to 20.
+	PageSize *int32 `json:"pageSize,omitempty"`
+	// The search fields separated by commas, for example \"clientMac,clientName\". When null, the default search fields are used.
 	SearchField *string `json:"searchField,omitempty"`
 	// Look for a specific piece of data.
 	SearchKey *string `json:"searchKey,omitempty"`
+	// Sort rules in key/value form. The map key is a sortable field name; the map value is asc or desc.
 	Sorts *map[string]string `json:"sorts,omitempty"`
 }
-
-type _OpenApiQueryDataVO OpenApiQueryDataVO
 
 // NewOpenApiQueryDataVO instantiates a new OpenApiQueryDataVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOpenApiQueryDataVO(page int32, pageSize int32) *OpenApiQueryDataVO {
+func NewOpenApiQueryDataVO() *OpenApiQueryDataVO {
 	this := OpenApiQueryDataVO{}
-	this.Page = page
-	this.PageSize = pageSize
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -50,6 +51,10 @@ func NewOpenApiQueryDataVO(page int32, pageSize int32) *OpenApiQueryDataVO {
 // but it doesn't guarantee that properties required by API are set
 func NewOpenApiQueryDataVOWithDefaults() *OpenApiQueryDataVO {
 	this := OpenApiQueryDataVO{}
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -85,52 +90,68 @@ func (o *OpenApiQueryDataVO) SetFilters(v map[string]map[string]interface{}) {
 	o.Filters = v
 }
 
-// GetPage returns the Page field value
+// GetPage returns the Page field value if set, zero value otherwise.
 func (o *OpenApiQueryDataVO) GetPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		var ret int32
 		return ret
 	}
-
-	return o.Page
+	return *o.Page
 }
 
-// GetPageOk returns a tuple with the Page field value
+// GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OpenApiQueryDataVO) GetPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
-	return &o.Page, true
+	return o.Page, true
 }
 
-// SetPage sets field value
+// HasPage returns a boolean if a field has been set.
+func (o *OpenApiQueryDataVO) HasPage() bool {
+	if o != nil && !IsNil(o.Page) {
+		return true
+	}
+
+	return false
+}
+
+// SetPage gets a reference to the given int32 and assigns it to the Page field.
 func (o *OpenApiQueryDataVO) SetPage(v int32) {
-	o.Page = v
+	o.Page = &v
 }
 
-// GetPageSize returns the PageSize field value
+// GetPageSize returns the PageSize field value if set, zero value otherwise.
 func (o *OpenApiQueryDataVO) GetPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.PageSize
+	return *o.PageSize
 }
 
-// GetPageSizeOk returns a tuple with the PageSize field value
+// GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *OpenApiQueryDataVO) GetPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
-	return &o.PageSize, true
+	return o.PageSize, true
 }
 
-// SetPageSize sets field value
+// HasPageSize returns a boolean if a field has been set.
+func (o *OpenApiQueryDataVO) HasPageSize() bool {
+	if o != nil && !IsNil(o.PageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
 func (o *OpenApiQueryDataVO) SetPageSize(v int32) {
-	o.PageSize = v
+	o.PageSize = &v
 }
 
 // GetSearchField returns the SearchField field value if set, zero value otherwise.
@@ -242,8 +263,12 @@ func (o OpenApiQueryDataVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}
-	toSerialize["page"] = o.Page
-	toSerialize["pageSize"] = o.PageSize
+	if !IsNil(o.Page) {
+		toSerialize["page"] = o.Page
+	}
+	if !IsNil(o.PageSize) {
+		toSerialize["pageSize"] = o.PageSize
+	}
 	if !IsNil(o.SearchField) {
 		toSerialize["searchField"] = o.SearchField
 	}
@@ -254,44 +279,6 @@ func (o OpenApiQueryDataVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["sorts"] = o.Sorts
 	}
 	return toSerialize, nil
-}
-
-func (o *OpenApiQueryDataVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"page",
-		"pageSize",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varOpenApiQueryDataVO := _OpenApiQueryDataVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOpenApiQueryDataVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = OpenApiQueryDataVO(varOpenApiQueryDataVO)
-
-	return err
 }
 
 type NullableOpenApiQueryDataVO struct {

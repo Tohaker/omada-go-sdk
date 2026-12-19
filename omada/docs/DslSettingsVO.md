@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Annex** | Pointer to **int32** |  | [optional] 
-**BitSwap** | Pointer to **int32** |  | [optional] 
-**Modulation** | Pointer to **int32** |  | [optional] 
-**Sra** | Pointer to **int32** |  | [optional] 
+**Annex** | Pointer to **int32** | The annex type of DSL settings. 0: Annex Auto, 1: Annex A, 2: Annex B, 3: Annex I, 4: Annex J, 5: Annex M, 6: Annex A/L, 7: Annex B/J, 8: Annex A/I/J/M | [optional] 
+**BitSwap** | Pointer to **int32** | The bit swap setting. 0: disabled, 1: enabled | [optional] 
+**Modulation** | Pointer to **int32** | The modulation type of DSL settings. 0: Auto Sync-up, 1: ADSL Auto Sync-up, 2: ADSL2, 3: ADSL2+, 4: G.dmt, 5: T1.423, 6: VDSL2, 7: G.Lite | [optional] 
+**Sra** | Pointer to **int32** | The SRA (Seamless Rate Adaptation) setting. 0: disabled, 1: enabled | [optional] 
 
 ## Methods
 

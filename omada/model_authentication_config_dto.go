@@ -17,19 +17,19 @@ import (
 // checks if the AuthenticationConfigDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuthenticationConfigDTO{}
 
-// AuthenticationConfigDTO Content
+// AuthenticationConfigDTO struct for AuthenticationConfigDTO
 type AuthenticationConfigDTO struct {
 	// Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and supporting services.INACTIVE: ONU is in an inactive state, which may be due to reasons such as unactivated configuration, being offline, configuration failure, or configuration mismatch.
 	ActiveStatus *string `json:"activeStatus,omitempty"`
-	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE
+	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE.
 	AdminStatus *string `json:"adminStatus,omitempty"`
-	// Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH
+	// Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH.
 	AuthenticationMethod *string `json:"authenticationMethod,omitempty"`
 	// Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU.
 	ConfigStatus *string `json:"configStatus,omitempty"`
 	// Description of ONU.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed.
 	Description *string `json:"description,omitempty"`
-	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON 
+	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON.
 	DiscoveryMode *string `json:"discoveryMode,omitempty"`
 	// Identifier of entry
 	Key *string `json:"key,omitempty"`
@@ -49,7 +49,7 @@ type AuthenticationConfigDTO struct {
 	OnuId *int32 `json:"onuId,omitempty"`
 	// Authentication password set by automatic discovery of the ONT, password should be ASCII characters from \\x21 to \\x7e and 1 to 20 hexadecimal digits
 	Password *string `json:"password,omitempty"`
-	// Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX
+	// Password type should be a value as follows: ASCII; HEX.
 	PasswordType *string `json:"passwordType,omitempty"`
 	// Pon port ID,e.g.,PON 1/0/1
 	PortId *string `json:"portId,omitempty"`

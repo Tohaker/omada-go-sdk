@@ -21,11 +21,11 @@ var _ MappedNullable = &ApGroupDetailVO{}
 type ApGroupDetailVO struct {
 	// Number of APs in this group
 	ApNum *int64 `json:"apNum,omitempty"`
-	// AP Group ID
+	// AP group ID
 	Id *string `json:"id,omitempty"`
 	// AP Group Name
 	Name *string `json:"name,omitempty"`
-	// Number of SSID remaining bindings for this group
+	// Number of remaining SSID bindings for each band in this group. The map key is the band (2.4GHz, 5GHz, 6GHz, or mlo), and the map value is the number of remaining bindings.
 	RemainingBinding *map[string]int32 `json:"remainingBinding,omitempty"`
 }
 

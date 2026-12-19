@@ -17,7 +17,7 @@ import (
 // checks if the OnuAutofindConfigDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OnuAutofindConfigDTO{}
 
-// OnuAutofindConfigDTO Content
+// OnuAutofindConfigDTO struct for OnuAutofindConfigDTO
 type OnuAutofindConfigDTO struct {
 	// ONT device ID should contain 1 to 20 characters in ASCII code from \\x21 to \\x7e.
 	EquipmentId *string `json:"equipmentId,omitempty"`
@@ -33,7 +33,7 @@ type OnuAutofindConfigDTO struct {
 	MacAddress *string `json:"macAddress,omitempty"`
 	// Authentication password set by automatic discovery of the ONT, password should contain ASCII characters from \\x21 to \\x7e and 1 to 20 hexadecimal digits
 	Password *string `json:"password,omitempty"`
-	// Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX
+	// Password type should be a value as follows: ASCII; HEX.
 	PasswordType *string `json:"passwordType,omitempty"`
 	// Automatic discovery of the PON port ID corresponding to the ONT
 	PortId *string `json:"portId,omitempty"`

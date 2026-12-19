@@ -7,18 +7,18 @@ Name | Type | Description | Notes
 **ClientDataTrendDaily** | Pointer to **int32** | Retention Configuration of client data trend records(only effective in local controller), clientStatDaily should be a value as follows: 1: 1day; 7: 7days; 31: 31days; 60: 60days, 90: 90days. | [optional] 
 **ClientDataTrendEnable** | Pointer to **bool** | Whether the client data trend records is recorded. | [optional] 
 **ClientHealthEnable** | Pointer to **bool** | Whether client health is enabled. When enabled, client health data will be recorded, which may consume a significant amount of storage space. | [optional] 
-**ClientHistory** | Pointer to **int32** | Retention configuration of client History(only effective in local controller), clientHistory should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
+**ClientHistory** | Pointer to **int32** | Client Log retention in days. Valid values: 0: All Time (Windows/Linux only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. -1 (Disabled) is no longer valid; Client Log is always recorded when individual event switches are enabled. | [optional] 
 **ClientHistoryAvailableRetentionDays** | Pointer to **[]int32** | Provide optional clientHistory data Retention Configuration list. | [optional] 
 **ClientRecognitionEnable** | Pointer to **bool** | Whether client recognition is enabled. With the feature enabled, network devices will report client information in real time to ensure the accuracy of client recognition. Cloud Access is required for client recognition. This feature is not supported in the MSP view. | [optional] 
 **ClientTrendAvailableRetentionDays** | Pointer to **[]int32** | Provide optional clientDataTrendDaily data Retention Configuration list. | [optional] 
-**ClientsDataEnable** | **bool** | Whether the clients&#39; history data is recorded. | 
+**ClientsDataEnable** | Pointer to **bool** | Deprecated since 6.4. Previously controlled whether client history data was recorded. No longer gates Client Log recording. Accepted for backward compatibility. | [optional] 
 **Daily** | Pointer to **int32** | Retention configuration of time series with daily granularity, daily should be a value as follows: 90: 90days; 180: 180days; 365: 365days(Fixed value in Cloud Based Controller as 365 days). | [optional] 
 **DailyAvailableRetentionDays** | Pointer to **[]int32** | Provide optional daily data Retention Configuration list. | [optional] 
 **FiveMin** | Pointer to **int32** | Retention configuration of Time Series with 5 Minutes Granularity. It is fixed to 2days and cannot be changed. | [optional] 
 **Hourly** | Pointer to **int32** | Retention configuration of time series with hourly granularity, hourly should be a value as follows: 7: 7days. | [optional] 
 **KnownClient** | Pointer to **int32** | Retention configuration of known client Data, knownClient should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 1: 1day; 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **KnownClientAvailableRetentionDays** | Pointer to **[]int32** | Provide optional knownClient data Retention Configuration list. | [optional] 
-**Log** | Pointer to **int32** | Retention Configuration of log data(only effective in local controller), log should be a value as follows: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
+**Log** | Pointer to **int32** | Retention configuration of Log data excluding Client Log (only effective in local controller). Values: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **LogAvailableRetentionDays** | Pointer to **[]int32** | Provide optional log data Retention Configuration list. | [optional] 
 **Override** | Pointer to **bool** | Whether the customer overrides the retention configuration of MSP. | [optional] 
 **PortalAuth** | Pointer to **int32** | Retention configuration of portal authentication records, portalAuth should be a value as follows: 0: All Time(Windows, Linux Only); 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
@@ -27,13 +27,13 @@ Name | Type | Description | Notes
 **TenMin** | Pointer to **int32** | Retention configuration of Time Series with 10 Minutes Granularity, only for Lite Cloud-Based Controller. It is fixed to 2days and cannot be changed. | [optional] 
 **Weekly** | Pointer to **int32** | Retention configuration of time series with weekly granularity, weekly should be a value as follows: 31: 31days; 90: 90days; 180: 180days; 365: 365days. | [optional] 
 **WeeklyAvailableRetentionDays** | Pointer to **[]int32** | Provide optional weekly data Retention Configuration list. | [optional] 
-**WidsData** | Pointer to **int32** | Retention Configuration of wids data(only effective in local pro controller), widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days. | [optional] 
+**WidsData** | Pointer to **int32** | Retention Configuration of wids data, widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days. | [optional] 
 
 ## Methods
 
 ### NewHistoryRetention
 
-`func NewHistoryRetention(clientsDataEnable bool, ) *HistoryRetention`
+`func NewHistoryRetention() *HistoryRetention`
 
 NewHistoryRetention instantiates a new HistoryRetention object
 This constructor will assign default values to properties that have it defined,
@@ -242,6 +242,11 @@ and a boolean to check if the value has been set.
 
 SetClientsDataEnable sets ClientsDataEnable field to given value.
 
+### HasClientsDataEnable
+
+`func (o *HistoryRetention) HasClientsDataEnable() bool`
+
+HasClientsDataEnable returns a boolean if a field has been set.
 
 ### GetDaily
 

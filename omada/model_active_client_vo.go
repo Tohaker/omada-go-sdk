@@ -19,11 +19,17 @@ var _ MappedNullable = &ActiveClientVO{}
 
 // ActiveClientVO struct for ActiveClientVO
 type ActiveClientVO struct {
+	// Client MAC address, returned in the MAC display format configured for the system.
 	Mac *string `json:"mac,omitempty"`
+	// Client device model.
 	Model *string `json:"model,omitempty"`
+	// Client name.
 	Name *string `json:"name,omitempty"`
+	// Total client upload and download traffic, in bytes.
 	TotalTraffic *int64 `json:"totalTraffic,omitempty"`
+	// Client device type.
 	Type *string `json:"type,omitempty"`
+	// Whether the client is wireless.
 	Wireless *bool `json:"wireless,omitempty"`
 }
 

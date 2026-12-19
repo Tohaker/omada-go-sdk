@@ -19,7 +19,7 @@ import (
 // checks if the StormCtrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StormCtrlVO{}
 
-// StormCtrlVO StormCtrl
+// StormCtrlVO struct for StormCtrlVO
 type StormCtrlVO struct {
 	// Action should be a value as follows: 0: drop(default), 1: shutdown
 	Action int32 `json:"action"`
@@ -33,7 +33,7 @@ type StormCtrlVO struct {
 	MulticastEnable bool `json:"multicastEnable"`
 	// RateMode should be a value as follows: 0: ratio; 1: kbps
 	RateMode *int32 `json:"rateMode,omitempty"`
-	// Recover Time should be within the range of 1-3600, default 3600
+	// Recover Time should be within the range of 0-3600, default 3600. Unit: second.
 	RecoverTime *int32 `json:"recoverTime,omitempty"`
 	// Unknown-Unicast
 	UnknownUnicast *int32 `json:"unknownUnicast,omitempty"`

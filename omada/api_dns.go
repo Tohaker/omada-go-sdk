@@ -25,7 +25,7 @@ type DNSAPI interface {
 	/*
 	ClearDnsCacheList Clear DNS cache list
 
-	Clear DNS cache list with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Clear DNS cache list with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type DNSAPI interface {
 	/*
 	CreateDdns Create a new Dynamic DNS entry
 
-	Create a new Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34563  -  Only one TP-Link Dynamic DNS is allowed for one site.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
+	Create a new Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34563  -  Only one TP-Link Dynamic DNS is allowed for one site.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +57,7 @@ type DNSAPI interface {
 	/*
 	DeleteDdns Delete an exist Dynamic DNS entry
 
-	Delete an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Delete an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type DNSAPI interface {
 	/*
 	GetDdnsGrid Get Dynamic DNS list
 
-	Get Dynamic DNS list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Dynamic DNS list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +90,7 @@ type DNSAPI interface {
 	/*
 	GetDnsCacheList Get DNS cache list
 
-	Get DNS cache list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get DNS cache list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,7 +106,7 @@ type DNSAPI interface {
 	/*
 	GetDnsCacheSetting Get DNS cache
 
-	Get DNS cache setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get DNS cache setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -122,7 +122,7 @@ type DNSAPI interface {
 	/*
 	GetDnsProxy Get DNS proxy setting
 
-	Get DNS proxy setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get DNS proxy setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +138,7 @@ type DNSAPI interface {
 	/*
 	ModifyDdns Modify an exist Dynamic DNS entry
 
-	Modify an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
+	Modify an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,7 +155,7 @@ type DNSAPI interface {
 	/*
 	ModifyDnsCacheSetting Modify DNS cache setting
 
-	Modify DNS cache setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Modify DNS cache setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -171,7 +171,7 @@ type DNSAPI interface {
 	/*
 	ModifyDnsProxy Modify DNS proxy setting
 
-	Modify DNS proxy setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34536  -  Please enable at least one DNS Sec server.<br/>-34538  -  The number of custom DNS servers has reached the limit.<br/>-34539  -  Please enable at least one DoH server.<br/>-34540  -  Please enable at least one DoT server.<br/>-34578  -  The Gateway dose not support the type Override<br/>-34579  -  The Gateway dose not support DNS proxy<br/>-34588  -  Please select a network.<br/>-34589  -  The selected network ID does not exist.<br/>-34590  -  Invalid IP address in DNS Server.
+	Modify DNS proxy setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34536  -  Please enable at least one DNS Sec server.<br/>-34538  -  The number of custom DNS servers has reached the limit.<br/>-34539  -  Please enable at least one DoH server.<br/>-34540  -  Please enable at least one DoT server.<br/>-34578  -  The Gateway does not support the type Override.<br/>-34579  -  The Gateway does not support DNS proxy.<br/>-34588  -  Please select a network.<br/>-34589  -  The selected network ID does not exist.<br/>-34590  -  DNS Server is not valid IP Address.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -202,7 +202,7 @@ func (r DNSAPIClearDnsCacheListRequest) Execute() (*OperationResponseWithoutResu
 /*
 ClearDnsCacheList Clear DNS cache list
 
-Clear DNS cache list with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Clear DNS cache list with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -329,7 +329,7 @@ func (r DNSAPICreateDdnsRequest) Execute() (*OperationResponseResIdOpenApiVO, *h
 /*
 CreateDdns Create a new Dynamic DNS entry
 
-Create a new Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34563  -  Only one TP-Link Dynamic DNS is allowed for one site.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
+Create a new Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34563  -  Only one TP-Link Dynamic DNS is allowed for one site.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -456,7 +456,7 @@ func (r DNSAPIDeleteDdnsRequest) Execute() (*OperationResponseWithoutResult, *ht
 /*
 DeleteDdns Delete an exist Dynamic DNS entry
 
-Delete an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Delete an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -578,13 +578,13 @@ type DNSAPIGetDdnsGridRequest struct {
 	sortsStatus *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DNSAPIGetDdnsGridRequest) Page(page int32) DNSAPIGetDdnsGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DNSAPIGetDdnsGridRequest) PageSize(pageSize int32) DNSAPIGetDdnsGridRequest {
 	r.pageSize = &pageSize
 	return r
@@ -615,7 +615,7 @@ func (r DNSAPIGetDdnsGridRequest) Execute() (*OperationResponseDdnsOpenApiGridVO
 /*
 GetDdnsGrid Get Dynamic DNS list
 
-Get Dynamic DNS list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Dynamic DNS list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -653,15 +653,21 @@ func (a *DNSAPIService) GetDdnsGridExecute(r DNSAPIGetDdnsGridRequest) (*Operati
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsService != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.service", r.sortsService, "form", "")
 	}
@@ -744,12 +750,6 @@ type DNSAPIGetDnsCacheListRequest struct {
 	ApiService DNSAPI
 	omadacId string
 	siteId string
-	dnsCacheQueryVO *DnsCacheQueryOpenApiV2VO
-}
-
-func (r DNSAPIGetDnsCacheListRequest) DnsCacheQueryVO(dnsCacheQueryVO DnsCacheQueryOpenApiV2VO) DNSAPIGetDnsCacheListRequest {
-	r.dnsCacheQueryVO = &dnsCacheQueryVO
-	return r
 }
 
 func (r DNSAPIGetDnsCacheListRequest) Execute() (*OperationResponseDnsCacheOpenApiVO, *http.Response, error) {
@@ -759,7 +759,7 @@ func (r DNSAPIGetDnsCacheListRequest) Execute() (*OperationResponseDnsCacheOpenA
 /*
 GetDnsCacheList Get DNS cache list
 
-Get DNS cache list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get DNS cache list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -797,11 +797,7 @@ func (a *DNSAPIService) GetDnsCacheListExecute(r DNSAPIGetDnsCacheListRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.dnsCacheQueryVO == nil {
-		return localVarReturnValue, nil, reportError("dnsCacheQueryVO is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "dnsCacheQueryVO", r.dnsCacheQueryVO, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -884,7 +880,7 @@ func (r DNSAPIGetDnsCacheSettingRequest) Execute() (*OperationResponseDnsCacheOp
 /*
 GetDnsCacheSetting Get DNS cache
 
-Get DNS cache setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get DNS cache setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1005,7 +1001,7 @@ func (r DNSAPIGetDnsProxyRequest) Execute() (*OperationResponseDnsProxySettingQu
 /*
 GetDnsProxy Get DNS proxy setting
 
-Get DNS proxy setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get DNS proxy setting of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1133,7 +1129,7 @@ func (r DNSAPIModifyDdnsRequest) Execute() (*OperationResponseWithoutResult, *ht
 /*
 ModifyDdns Modify an exist Dynamic DNS entry
 
-Modify an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
+Modify an exist Dynamic DNS entry with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34500  -  Dynamic DNS Entries can be created with only one service provider for one WAN port.<br/>-34510  -  The domain name and service provider of different Dynamic DNS Entries should be different.<br/>-34516  -  The username already exists under the selected service provider.<br/>-34564  -  The TP-Link Dynamic DNS domain name cannot contain sensitive fields such as email, tp-link, tplink, and www.<br/>-34565  -  The TP-Link Dynamic DNS domain name should end with ".tplinkdns.com".<br/>-34566  -  The TP-Link Dynamic DNS domain name is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1268,7 +1264,7 @@ func (r DNSAPIModifyDnsCacheSettingRequest) Execute() (*OperationResponseWithout
 /*
 ModifyDnsCacheSetting Modify DNS cache setting
 
-Modify DNS cache setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Modify DNS cache setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1400,7 +1396,7 @@ func (r DNSAPIModifyDnsProxyRequest) Execute() (*OperationResponseWithoutResult,
 /*
 ModifyDnsProxy Modify DNS proxy setting
 
-Modify DNS proxy setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34536  -  Please enable at least one DNS Sec server.<br/>-34538  -  The number of custom DNS servers has reached the limit.<br/>-34539  -  Please enable at least one DoH server.<br/>-34540  -  Please enable at least one DoT server.<br/>-34578  -  The Gateway dose not support the type Override<br/>-34579  -  The Gateway dose not support DNS proxy<br/>-34588  -  Please select a network.<br/>-34589  -  The selected network ID does not exist.<br/>-34590  -  Invalid IP address in DNS Server.
+Modify DNS proxy setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34536  -  Please enable at least one DNS Sec server.<br/>-34538  -  The number of custom DNS servers has reached the limit.<br/>-34539  -  Please enable at least one DoH server.<br/>-34540  -  Please enable at least one DoT server.<br/>-34578  -  The Gateway does not support the type Override.<br/>-34579  -  The Gateway does not support DNS proxy.<br/>-34588  -  Please select a network.<br/>-34589  -  The selected network ID does not exist.<br/>-34590  -  DNS Server is not valid IP Address.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

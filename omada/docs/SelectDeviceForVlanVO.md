@@ -6,13 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
 **Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
+**ContainedAffectedVlansForLags** | Pointer to **map[string][]int32** | LAGs affected by VLAN combinations. The map key is the affected VLAN combination on LAGs, and the map value is the LAGs corresponding to that combination. Only valid when the VLAN type is multiple. | [optional] 
+**ContainedAffectedVlansForPorts** | Pointer to **map[string][]int32** | Ports affected by VLAN combinations. The map key is the affected VLAN combination on ports, and the map value is the ports corresponding to that combination. Only valid when the VLAN type is multiple. | [optional] 
 **Es** | Pointer to **bool** | Whether the switch is Agile Series Switch | [optional] 
 **EsAllowAllPortExceed** | Pointer to **bool** | It indicates whether there exists allow all port of Agile Series Switch that can only use partly of currently creating vlans | [optional] 
 **Lags** | Pointer to [**[]SelectLagForVlanVO**](SelectLagForVlanVO.md) | Switch Lags, only valid when type is 2. | [optional] 
 **Mac** | Pointer to **string** | Device Mac. | [optional] 
 **ManuallySelect** | Pointer to **bool** | Whether the device is manually selected. | [optional] 
 **MlagPeerDeviceMac** | Pointer to **string** | Mlag peer device mac, only valid when the device is in a mlag group. | [optional] 
-**Mode** | Pointer to **string** | Device Model. | [optional] 
+**Model** | Pointer to **string** | Device Model. | [optional] 
 **ModelVersion** | Pointer to **string** | Device Model Version. | [optional] 
 **Name** | Pointer to **string** | Device Name. | [optional] 
 **Ports** | Pointer to [**[]SelectPortForVlanVO**](SelectPortForVlanVO.md) | Device Ports | [optional] 
@@ -89,6 +91,56 @@ SetCompatible sets Compatible field to given value.
 `func (o *SelectDeviceForVlanVO) HasCompatible() bool`
 
 HasCompatible returns a boolean if a field has been set.
+
+### GetContainedAffectedVlansForLags
+
+`func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForLags() map[string][]int32`
+
+GetContainedAffectedVlansForLags returns the ContainedAffectedVlansForLags field if non-nil, zero value otherwise.
+
+### GetContainedAffectedVlansForLagsOk
+
+`func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForLagsOk() (*map[string][]int32, bool)`
+
+GetContainedAffectedVlansForLagsOk returns a tuple with the ContainedAffectedVlansForLags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainedAffectedVlansForLags
+
+`func (o *SelectDeviceForVlanVO) SetContainedAffectedVlansForLags(v map[string][]int32)`
+
+SetContainedAffectedVlansForLags sets ContainedAffectedVlansForLags field to given value.
+
+### HasContainedAffectedVlansForLags
+
+`func (o *SelectDeviceForVlanVO) HasContainedAffectedVlansForLags() bool`
+
+HasContainedAffectedVlansForLags returns a boolean if a field has been set.
+
+### GetContainedAffectedVlansForPorts
+
+`func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForPorts() map[string][]int32`
+
+GetContainedAffectedVlansForPorts returns the ContainedAffectedVlansForPorts field if non-nil, zero value otherwise.
+
+### GetContainedAffectedVlansForPortsOk
+
+`func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForPortsOk() (*map[string][]int32, bool)`
+
+GetContainedAffectedVlansForPortsOk returns a tuple with the ContainedAffectedVlansForPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainedAffectedVlansForPorts
+
+`func (o *SelectDeviceForVlanVO) SetContainedAffectedVlansForPorts(v map[string][]int32)`
+
+SetContainedAffectedVlansForPorts sets ContainedAffectedVlansForPorts field to given value.
+
+### HasContainedAffectedVlansForPorts
+
+`func (o *SelectDeviceForVlanVO) HasContainedAffectedVlansForPorts() bool`
+
+HasContainedAffectedVlansForPorts returns a boolean if a field has been set.
 
 ### GetEs
 
@@ -240,30 +292,30 @@ SetMlagPeerDeviceMac sets MlagPeerDeviceMac field to given value.
 
 HasMlagPeerDeviceMac returns a boolean if a field has been set.
 
-### GetMode
+### GetModel
 
-`func (o *SelectDeviceForVlanVO) GetMode() string`
+`func (o *SelectDeviceForVlanVO) GetModel() string`
 
-GetMode returns the Mode field if non-nil, zero value otherwise.
+GetModel returns the Model field if non-nil, zero value otherwise.
 
-### GetModeOk
+### GetModelOk
 
-`func (o *SelectDeviceForVlanVO) GetModeOk() (*string, bool)`
+`func (o *SelectDeviceForVlanVO) GetModelOk() (*string, bool)`
 
-GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
+GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMode
+### SetModel
 
-`func (o *SelectDeviceForVlanVO) SetMode(v string)`
+`func (o *SelectDeviceForVlanVO) SetModel(v string)`
 
-SetMode sets Mode field to given value.
+SetModel sets Model field to given value.
 
-### HasMode
+### HasModel
 
-`func (o *SelectDeviceForVlanVO) HasMode() bool`
+`func (o *SelectDeviceForVlanVO) HasModel() bool`
 
-HasMode returns a boolean if a field has been set.
+HasModel returns a boolean if a field has been set.
 
 ### GetModelVersion
 

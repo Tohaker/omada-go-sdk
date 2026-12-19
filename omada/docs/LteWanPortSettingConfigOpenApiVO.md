@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **Bands5g2** | Pointer to **[]string** | Second SIM card&#39;s. Only for band mode manual | [optional] 
 **DataRoaming** | **bool** | First SIM card&#39;s data roaming | 
 **DataRoaming2** | Pointer to **bool** | Second SIM card&#39;s data roaming | [optional] 
-**DialupSetting** | [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) |  | 
-**DialupSetting2** | Pointer to [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) |  | [optional] 
+**DialupSetting** | [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) | First SIM card&#39;s dial-up setting | 
+**DialupSetting2** | Pointer to [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) | Second SIM card&#39;s dial-up setting | [optional] 
 **FailoverTimeout** | Pointer to **int32** | First SIM card&#39;s failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet. | [optional] 
 **FailoverTimeout2** | Pointer to **int32** | Second SIM card&#39;s failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet. | [optional] 
 **MobileData** | **bool** | mobile data | 

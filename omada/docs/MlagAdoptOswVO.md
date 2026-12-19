@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
 **Category** | Pointer to **string** | Category of license. | [optional] 
 **DeviceType** | Pointer to **int32** | Device type, 1: Gateway; 2: Switch; 3: Ap. | [optional] 
-**DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive). | [optional] 
+**DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive). Unit: millisecond. | [optional] 
 **DueTimeLeft** | Pointer to **int64** | Milliseconds from the current moment to the expiration time(cloud base exclusive) | [optional] 
 **Ip** | Pointer to **string** | IP | [optional] 
 **Ipv6List** | Pointer to **[]string** | Device IPv6 list. | [optional] 

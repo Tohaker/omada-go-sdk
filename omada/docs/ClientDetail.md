@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Blocked** | Pointer to **bool** | Whether the client is blocked. | [optional] 
 **Capabilities** | Pointer to **[]string** | One or more of the following values: Station、DOCSIS cable device、Telephone、Router、WLAN access point、Bridge、Repeater、other. | [optional] 
 **Channel** | Pointer to **int32** | (Wireless)  Actual channel. | [optional] 
-**ClientLockToApSetting** | Pointer to [**ClientLockToApDetailSetting**](ClientLockToApDetailSetting.md) |  | [optional] 
+**ClientLockToApSetting** | Pointer to [**ClientLockToApDetailSetting**](ClientLockToApDetailSetting.md) | Client lock to ap setting. | [optional] 
 **ClientSupportNatTraversal** | Pointer to **bool** | Whether client support NAT traversal | [optional] 
 **ConnectDevType** | Pointer to **string** | connect device type should be a value as follows: ap, switch, gateway. | [optional] 
 **ConnectType** | Pointer to **int32** | Connect type should be a value as follows: 0: wireless guest; 1: wireless user; 2: wired user. | [optional] 
@@ -26,16 +26,18 @@ Name | Type | Description | Notes
 **Dot1xIdentity** | Pointer to **string** | (Wired) 802.1x authentication identity. | [optional] 
 **Dot1xVlan** | Pointer to **int32** | (Wired) Network name corresponding to the VLAN obtained by 802.1x D-VLAN. | [optional] 
 **DownPacket** | Pointer to **int64** | Number of downstream packets. | [optional] 
+**Duplex** | Pointer to **int32** | (Wired) Duplex mode: 1:Half, 2:Full | [optional] 
 **GatewayMac** | Pointer to **string** | (Wired, connectDevType&#x3D;gateway)  Gateway MAC Address. | [optional] 
 **GatewayName** | Pointer to **string** | (Wired, connectDevType&#x3D;gateway)  Gateway name. | [optional] 
 **Guest** | Pointer to **bool** | (Wireless) Whether it is Guest (used to display the wireless Guest client icon). | [optional] 
 **HostName** | Pointer to **string** | Host name, device name. | [optional] 
 **Id** | Pointer to **string** | Client ID. | [optional] 
 **Ip** | Pointer to **string** | IP Address. | [optional] 
-**IpSetting** | Pointer to [**ClientIpSetting**](ClientIpSetting.md) |  | [optional] 
+**IpSetting** | Pointer to [**ClientIpSetting**](ClientIpSetting.md) | Client IP setting. | [optional] 
 **Ipv6List** | Pointer to **[]string** | IPv6 Address. | [optional] 
 **LagId** | Pointer to **int32** | (Wired) LAG ID. Exists only when the client is connected to the LAG. | [optional] 
 **LastSeen** | Pointer to **int64** | Last found time, timestamp (ms). | [optional] 
+**LinkSpeed** | Pointer to **int32** | (Wired) Negotiated link speed: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps | [optional] 
 **LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
 **Mac** | Pointer to **string** | Client MAC Address. | [optional] 
 **Manager** | Pointer to **bool** | Whether it is the client currently being managed. | [optional] 
@@ -47,7 +49,7 @@ Name | Type | Description | Notes
 **Port** | Pointer to **int32** | (Wired) Port ID. | [optional] 
 **PowerSave** | Pointer to **bool** | (Wireless)  true: Power save mode enabled. | [optional] 
 **RadioId** | Pointer to **int32** | (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz. | [optional] 
-**RateLimit** | Pointer to [**RateLimitSettingOfClient**](RateLimitSettingOfClient.md) |  | [optional] 
+**RateLimit** | Pointer to [**RateLimitSettingOfClient**](RateLimitSettingOfClient.md) | RateLimit setting. | [optional] 
 **Rssi** | Pointer to **int32** | (Wireless) Signal strength, unit: dBm. | [optional] 
 **RxRate** | Pointer to **int64** | (Wireless) Uplink negotiation rate (Kbit/s). | [optional] 
 **SignalLevel** | Pointer to **int32** | (Wireless) Signal strength percentage should be within the range of 0-100. | [optional] 
@@ -643,6 +645,31 @@ SetDownPacket sets DownPacket field to given value.
 
 HasDownPacket returns a boolean if a field has been set.
 
+### GetDuplex
+
+`func (o *ClientDetail) GetDuplex() int32`
+
+GetDuplex returns the Duplex field if non-nil, zero value otherwise.
+
+### GetDuplexOk
+
+`func (o *ClientDetail) GetDuplexOk() (*int32, bool)`
+
+GetDuplexOk returns a tuple with the Duplex field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDuplex
+
+`func (o *ClientDetail) SetDuplex(v int32)`
+
+SetDuplex sets Duplex field to given value.
+
+### HasDuplex
+
+`func (o *ClientDetail) HasDuplex() bool`
+
+HasDuplex returns a boolean if a field has been set.
+
 ### GetGatewayMac
 
 `func (o *ClientDetail) GetGatewayMac() string`
@@ -892,6 +919,31 @@ SetLastSeen sets LastSeen field to given value.
 `func (o *ClientDetail) HasLastSeen() bool`
 
 HasLastSeen returns a boolean if a field has been set.
+
+### GetLinkSpeed
+
+`func (o *ClientDetail) GetLinkSpeed() int32`
+
+GetLinkSpeed returns the LinkSpeed field if non-nil, zero value otherwise.
+
+### GetLinkSpeedOk
+
+`func (o *ClientDetail) GetLinkSpeedOk() (*int32, bool)`
+
+GetLinkSpeedOk returns a tuple with the LinkSpeed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLinkSpeed
+
+`func (o *ClientDetail) SetLinkSpeed(v int32)`
+
+SetLinkSpeed sets LinkSpeed field to given value.
+
+### HasLinkSpeed
+
+`func (o *ClientDetail) HasLinkSpeed() bool`
+
+HasLinkSpeed returns a boolean if a field has been set.
 
 ### GetLocateEnable
 

@@ -19,7 +19,7 @@ import (
 // checks if the Ipv4DsLiteOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4DsLiteOpenApiVO{}
 
-// Ipv4DsLiteOpenApiVO It is required when [protoType] is 5.
+// Ipv4DsLiteOpenApiVO struct for Ipv4DsLiteOpenApiVO
 type Ipv4DsLiteOpenApiVO struct {
 	// It is required when [dslite] is 1. Address Family Transition Router which should be a domain name or IPV6 address.
 	AftrName *string `json:"aftrName,omitempty"`

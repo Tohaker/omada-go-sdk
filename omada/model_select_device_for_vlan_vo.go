@@ -17,12 +17,16 @@ import (
 // checks if the SelectDeviceForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectDeviceForVlanVO{}
 
-// SelectDeviceForVlanVO Affected device list
+// SelectDeviceForVlanVO struct for SelectDeviceForVlanVO
 type SelectDeviceForVlanVO struct {
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
 	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
+	// LAGs affected by VLAN combinations. The map key is the affected VLAN combination on LAGs, and the map value is the LAGs corresponding to that combination. Only valid when the VLAN type is multiple.
+	ContainedAffectedVlansForLags *map[string][]int32 `json:"containedAffectedVlansForLags,omitempty"`
+	// Ports affected by VLAN combinations. The map key is the affected VLAN combination on ports, and the map value is the ports corresponding to that combination. Only valid when the VLAN type is multiple.
+	ContainedAffectedVlansForPorts *map[string][]int32 `json:"containedAffectedVlansForPorts,omitempty"`
 	// Whether the switch is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
 	// It indicates whether there exists allow all port of Agile Series Switch that can only use partly of currently creating vlans
@@ -36,7 +40,7 @@ type SelectDeviceForVlanVO struct {
 	// Mlag peer device mac, only valid when the device is in a mlag group.
 	MlagPeerDeviceMac *string `json:"mlagPeerDeviceMac,omitempty"`
 	// Device Model.
-	Mode *string `json:"mode,omitempty"`
+	Model *string `json:"model,omitempty"`
 	// Device Model Version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device Name.
@@ -132,6 +136,70 @@ func (o *SelectDeviceForVlanVO) HasCompatible() bool {
 // SetCompatible gets a reference to the given int32 and assigns it to the Compatible field.
 func (o *SelectDeviceForVlanVO) SetCompatible(v int32) {
 	o.Compatible = &v
+}
+
+// GetContainedAffectedVlansForLags returns the ContainedAffectedVlansForLags field value if set, zero value otherwise.
+func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForLags() map[string][]int32 {
+	if o == nil || IsNil(o.ContainedAffectedVlansForLags) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.ContainedAffectedVlansForLags
+}
+
+// GetContainedAffectedVlansForLagsOk returns a tuple with the ContainedAffectedVlansForLags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForLagsOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.ContainedAffectedVlansForLags) {
+		return nil, false
+	}
+	return o.ContainedAffectedVlansForLags, true
+}
+
+// HasContainedAffectedVlansForLags returns a boolean if a field has been set.
+func (o *SelectDeviceForVlanVO) HasContainedAffectedVlansForLags() bool {
+	if o != nil && !IsNil(o.ContainedAffectedVlansForLags) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainedAffectedVlansForLags gets a reference to the given map[string][]int32 and assigns it to the ContainedAffectedVlansForLags field.
+func (o *SelectDeviceForVlanVO) SetContainedAffectedVlansForLags(v map[string][]int32) {
+	o.ContainedAffectedVlansForLags = &v
+}
+
+// GetContainedAffectedVlansForPorts returns the ContainedAffectedVlansForPorts field value if set, zero value otherwise.
+func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForPorts() map[string][]int32 {
+	if o == nil || IsNil(o.ContainedAffectedVlansForPorts) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.ContainedAffectedVlansForPorts
+}
+
+// GetContainedAffectedVlansForPortsOk returns a tuple with the ContainedAffectedVlansForPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectDeviceForVlanVO) GetContainedAffectedVlansForPortsOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.ContainedAffectedVlansForPorts) {
+		return nil, false
+	}
+	return o.ContainedAffectedVlansForPorts, true
+}
+
+// HasContainedAffectedVlansForPorts returns a boolean if a field has been set.
+func (o *SelectDeviceForVlanVO) HasContainedAffectedVlansForPorts() bool {
+	if o != nil && !IsNil(o.ContainedAffectedVlansForPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainedAffectedVlansForPorts gets a reference to the given map[string][]int32 and assigns it to the ContainedAffectedVlansForPorts field.
+func (o *SelectDeviceForVlanVO) SetContainedAffectedVlansForPorts(v map[string][]int32) {
+	o.ContainedAffectedVlansForPorts = &v
 }
 
 // GetEs returns the Es field value if set, zero value otherwise.
@@ -326,36 +394,36 @@ func (o *SelectDeviceForVlanVO) SetMlagPeerDeviceMac(v string) {
 	o.MlagPeerDeviceMac = &v
 }
 
-// GetMode returns the Mode field value if set, zero value otherwise.
-func (o *SelectDeviceForVlanVO) GetMode() string {
-	if o == nil || IsNil(o.Mode) {
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *SelectDeviceForVlanVO) GetModel() string {
+	if o == nil || IsNil(o.Model) {
 		var ret string
 		return ret
 	}
-	return *o.Mode
+	return *o.Model
 }
 
-// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SelectDeviceForVlanVO) GetModeOk() (*string, bool) {
-	if o == nil || IsNil(o.Mode) {
+func (o *SelectDeviceForVlanVO) GetModelOk() (*string, bool) {
+	if o == nil || IsNil(o.Model) {
 		return nil, false
 	}
-	return o.Mode, true
+	return o.Model, true
 }
 
-// HasMode returns a boolean if a field has been set.
-func (o *SelectDeviceForVlanVO) HasMode() bool {
-	if o != nil && !IsNil(o.Mode) {
+// HasModel returns a boolean if a field has been set.
+func (o *SelectDeviceForVlanVO) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
 		return true
 	}
 
 	return false
 }
 
-// SetMode gets a reference to the given string and assigns it to the Mode field.
-func (o *SelectDeviceForVlanVO) SetMode(v string) {
-	o.Mode = &v
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *SelectDeviceForVlanVO) SetModel(v string) {
+	o.Model = &v
 }
 
 // GetModelVersion returns the ModelVersion field value if set, zero value otherwise.
@@ -598,6 +666,12 @@ func (o SelectDeviceForVlanVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Compatible) {
 		toSerialize["compatible"] = o.Compatible
 	}
+	if !IsNil(o.ContainedAffectedVlansForLags) {
+		toSerialize["containedAffectedVlansForLags"] = o.ContainedAffectedVlansForLags
+	}
+	if !IsNil(o.ContainedAffectedVlansForPorts) {
+		toSerialize["containedAffectedVlansForPorts"] = o.ContainedAffectedVlansForPorts
+	}
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
 	}
@@ -616,8 +690,8 @@ func (o SelectDeviceForVlanVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MlagPeerDeviceMac) {
 		toSerialize["mlagPeerDeviceMac"] = o.MlagPeerDeviceMac
 	}
-	if !IsNil(o.Mode) {
-		toSerialize["mode"] = o.Mode
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
 	}
 	if !IsNil(o.ModelVersion) {
 		toSerialize["modelVersion"] = o.ModelVersion

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **RadSecEnable** | Pointer to **bool** | Radius RadSec enable status | [optional] 
 **RadiusPort** | **int32** | Radius authentication server port, radiusPort should be within the range of 1-65535 | 
 **RadiusPwd** | **string** | Radius authentication server password, radiusPwd should contain 1 to 64 characters,The question mark (?), double quote (\&quot;), percent sign (%), and backslash (\\) may cause the RADIUS function to fail and are not recommended. | 
-**RadiusServerIp** | **string** | Radius authentication server IP. In Pro Site of the Omada Pro Controller, [radiusServerIp] should be a valid IP or domain address. In Omada Controller and Basic Site of the Omada Pro Controller, [radiusServerIp] should be a valid IP address. | 
+**RadiusServerIp** | **string** | Radius authentication server IP. [radiusServerIp] should be a valid IP or domain address. | 
 
 ## Methods
 

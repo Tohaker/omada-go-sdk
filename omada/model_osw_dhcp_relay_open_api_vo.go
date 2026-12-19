@@ -17,11 +17,11 @@ import (
 // checks if the OswDhcpRelayOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDhcpRelayOpenApiVO{}
 
-// OswDhcpRelayOpenApiVO Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2
+// OswDhcpRelayOpenApiVO struct for OswDhcpRelayOpenApiVO
 type OswDhcpRelayOpenApiVO struct {
 	// Address IP, like 192.168.0.1
 	Addr *string `json:"addr,omitempty"`
-	// Server Address IP List, like 192.168.0.1
+	// Server Address IP List, like 192.168.0.1. Required (at least one entry) when the network mode is 2 (DHCP Relay); entries should not be empty or duplicated.
 	ServerAddrs []string `json:"serverAddrs,omitempty"`
 	// VRF ID
 	VrfId *string `json:"vrfId,omitempty"`

@@ -23,9 +23,13 @@ type PortForwardingGridVOPortForwardingInfo struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []PortForwardingInfo `json:"data,omitempty"`
+	// Whether this feature is supported when the WAN port uses DS-Lite or MAP-E dial-up.
 	SupportByDsLiteAndMapE *bool `json:"supportByDsLiteAndMapE,omitempty"`
+	// Whether virtual WAN is supported.
 	SupportVirtualWan *bool `json:"supportVirtualWan,omitempty"`
+	// Whether WAN IP configuration is supported.
 	SupportWanIp *bool `json:"supportWanIp,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

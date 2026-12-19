@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuditLogNotifications** | [**[]AuditLogNotificationEditOpenApiVO**](AuditLogNotificationEditOpenApiVO.md) | Audit Log Notification List | 
-**WebhookConfig** | [**WebhookConfigEditOpenApiVO**](WebhookConfigEditOpenApiVO.md) |  | 
+**WebhookConfig** | [**WebhookConfigEditOpenApiVO**](WebhookConfigEditOpenApiVO.md) | Audit Log Notification Webhook Config | 
 
 ## Methods
 

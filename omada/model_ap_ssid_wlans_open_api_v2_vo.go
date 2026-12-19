@@ -25,7 +25,7 @@ type ApSsidWlansOpenApiV2VO struct {
 	ApGroupId *string `json:"apGroupId,omitempty"`
 	// AP Group Name
 	ApGroupName *string `json:"apGroupName,omitempty"`
-	// SsidOverride Config List
+	// SSID override config list
 	SsidOverrides []SsidOverrideConfigOpenApiV2VO `json:"ssidOverrides"`
 }
 

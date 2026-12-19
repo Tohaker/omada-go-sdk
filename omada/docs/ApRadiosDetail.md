@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RadioTraffic2g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic5g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic5g2** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**RadioTraffic6g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) |  | [optional] 
-**Wp2g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp5g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp5g2** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
-**Wp6g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) |  | [optional] 
+**RadioTraffic2g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | Radio traffic 2g | [optional] 
+**RadioTraffic5g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | Radio traffic 5g | [optional] 
+**RadioTraffic5g2** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | Radio traffic 5g2 | [optional] 
+**RadioTraffic6g** | Pointer to [**APRadioTrafficEntity**](APRadioTrafficEntity.md) | Radio traffic 6g | [optional] 
+**Wp2g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Radio channel 2g | [optional] 
+**Wp5g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Radio channel 5g | [optional] 
+**Wp5g2** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Radio channel 5g2 | [optional] 
+**Wp6g** | Pointer to [**ApRadioChannel**](ApRadioChannel.md) | Radio channel 6g | [optional] 
 
 ## Methods
 

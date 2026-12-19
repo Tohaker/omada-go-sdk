@@ -23,6 +23,7 @@ type OtoNatOpenApiGridVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OtoNatInfoOpenApiVO `json:"data,omitempty"`
 	// Whether to support Dynamic IP, Static IP, PPPoE, L2TP, PPTP dialing type wan port
 	SupportGeneralDialingTypeWan *bool `json:"supportGeneralDialingTypeWan,omitempty"`

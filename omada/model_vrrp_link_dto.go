@@ -17,15 +17,17 @@ import (
 // checks if the VrrpLinkDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VrrpLinkDTO{}
 
-// VrrpLinkDTO Vrrp members internal link
+// VrrpLinkDTO struct for VrrpLinkDTO
 type VrrpLinkDTO struct {
-	// Whether The Link Is Blocked By STP Or Not
+	// Whether the link is blocked by STP. The link is blocked when either endpoint port is blocked.
 	Blocked *bool `json:"blocked,omitempty"`
+	// Downlink port information.
 	DownLink *WiredPortV3DTO `json:"downLink,omitempty"`
-	// Duplex
+	// Duplex mode: 1 for half duplex and 2 for full duplex.
 	Duplex *int32 `json:"duplex,omitempty"`
-	// LinkSpeed
+	// Negotiated link speed: 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, and 4 for 10 Gbps.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Uplink port information.
 	UpLink *WiredPortV3DTO `json:"upLink,omitempty"`
 }
 

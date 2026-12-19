@@ -19,10 +19,11 @@ import (
 // checks if the AnomalyBriefQueryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AnomalyBriefQueryVO{}
 
-// AnomalyBriefQueryVO List of anomaly event objects to operate on, identified by anomaly code and MAC.
+// AnomalyBriefQueryVO struct for AnomalyBriefQueryVO
 type AnomalyBriefQueryVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode string `json:"anomalyCode"`
+	// Names of the objects involved in the incident, including devices or clients
 	Object []string `json:"object"`
 }
 

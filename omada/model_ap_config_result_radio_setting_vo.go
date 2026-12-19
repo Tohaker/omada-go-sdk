@@ -17,9 +17,10 @@ import (
 // checks if the ApConfigResultRadioSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApConfigResultRadioSettingVO{}
 
-// ApConfigResultRadioSettingVO radio 6g setting config result
+// ApConfigResultRadioSettingVO struct for ApConfigResultRadioSettingVO
 type ApConfigResultRadioSettingVO struct {
-	ApRadioConfigResultSetting *ApRadioConfigResultSettingsVO `json:"apRadioConfigResultSetting,omitempty"`
+	// ap radio config result detail setting.
+	ApRadioConfigResultSettings *ApRadioConfigResultSettingsVO `json:"apRadioConfigResultSettings,omitempty"`
 	// error code.
 	ErrorCode *int32 `json:"errorCode,omitempty"`
 	// error msg
@@ -43,36 +44,36 @@ func NewApConfigResultRadioSettingVOWithDefaults() *ApConfigResultRadioSettingVO
 	return &this
 }
 
-// GetApRadioConfigResultSetting returns the ApRadioConfigResultSetting field value if set, zero value otherwise.
-func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSetting() ApRadioConfigResultSettingsVO {
-	if o == nil || IsNil(o.ApRadioConfigResultSetting) {
+// GetApRadioConfigResultSettings returns the ApRadioConfigResultSettings field value if set, zero value otherwise.
+func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettings() ApRadioConfigResultSettingsVO {
+	if o == nil || IsNil(o.ApRadioConfigResultSettings) {
 		var ret ApRadioConfigResultSettingsVO
 		return ret
 	}
-	return *o.ApRadioConfigResultSetting
+	return *o.ApRadioConfigResultSettings
 }
 
-// GetApRadioConfigResultSettingOk returns a tuple with the ApRadioConfigResultSetting field value if set, nil otherwise
+// GetApRadioConfigResultSettingsOk returns a tuple with the ApRadioConfigResultSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettingOk() (*ApRadioConfigResultSettingsVO, bool) {
-	if o == nil || IsNil(o.ApRadioConfigResultSetting) {
+func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettingsOk() (*ApRadioConfigResultSettingsVO, bool) {
+	if o == nil || IsNil(o.ApRadioConfigResultSettings) {
 		return nil, false
 	}
-	return o.ApRadioConfigResultSetting, true
+	return o.ApRadioConfigResultSettings, true
 }
 
-// HasApRadioConfigResultSetting returns a boolean if a field has been set.
-func (o *ApConfigResultRadioSettingVO) HasApRadioConfigResultSetting() bool {
-	if o != nil && !IsNil(o.ApRadioConfigResultSetting) {
+// HasApRadioConfigResultSettings returns a boolean if a field has been set.
+func (o *ApConfigResultRadioSettingVO) HasApRadioConfigResultSettings() bool {
+	if o != nil && !IsNil(o.ApRadioConfigResultSettings) {
 		return true
 	}
 
 	return false
 }
 
-// SetApRadioConfigResultSetting gets a reference to the given ApRadioConfigResultSettingsVO and assigns it to the ApRadioConfigResultSetting field.
-func (o *ApConfigResultRadioSettingVO) SetApRadioConfigResultSetting(v ApRadioConfigResultSettingsVO) {
-	o.ApRadioConfigResultSetting = &v
+// SetApRadioConfigResultSettings gets a reference to the given ApRadioConfigResultSettingsVO and assigns it to the ApRadioConfigResultSettings field.
+func (o *ApConfigResultRadioSettingVO) SetApRadioConfigResultSettings(v ApRadioConfigResultSettingsVO) {
+	o.ApRadioConfigResultSettings = &v
 }
 
 // GetErrorCode returns the ErrorCode field value if set, zero value otherwise.
@@ -149,8 +150,8 @@ func (o ApConfigResultRadioSettingVO) MarshalJSON() ([]byte, error) {
 
 func (o ApConfigResultRadioSettingVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ApRadioConfigResultSetting) {
-		toSerialize["apRadioConfigResultSetting"] = o.ApRadioConfigResultSetting
+	if !IsNil(o.ApRadioConfigResultSettings) {
+		toSerialize["apRadioConfigResultSettings"] = o.ApRadioConfigResultSettings
 	}
 	if !IsNil(o.ErrorCode) {
 		toSerialize["errorCode"] = o.ErrorCode

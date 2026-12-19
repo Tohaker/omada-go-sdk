@@ -4,31 +4,35 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **ConfigMlagDad** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG dad Link | [optional] 
 **ConfigMlagPeerLink** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG peer Link | [optional] 
 **ConfigStack** | Pointer to **bool** | Indicates whether the current port is configured as a stack port (joined a stack aggregation group) | [optional] 
 **ConnectedStatus** | Pointer to **int32** | Port connected status should be a value as follows: 0: Connected; 1: Disconnected; 2: Disable | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable the port | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
-**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) |  | [optional] 
+**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) | Lag Setting | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G | [optional] 
 **MadUsed** | Pointer to **bool** | Mad Used | [optional] 
 **Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING | [optional] 
 **Poe** | Pointer to **int32** | PoE switch should be a value as follows: 0: Off; 1: 802.3at/af | [optional] 
+**PoeCurrent** | Pointer to **float64** | PoE Current. unit: mA | [optional] 
 **PoeDisplayType** | Pointer to **int32** | PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W). | [optional] 
+**PoePower** | Pointer to **float64** | PoE Power. unit: W | [optional] 
+**PoeVoltage** | Pointer to **float64** | PoE Voltage. unit: V | [optional] 
 **Port** | Pointer to **int32** | Port | [optional] 
 **PortName** | Pointer to **string** | Port Name | [optional] 
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
-**RxBroadcast** | Pointer to **int64** | Total RX Broadcast Packets | [optional] 
-**RxBytes** | Pointer to **int64** | Total Rx Bytes | [optional] 
-**RxErrors** | Pointer to **int64** | Total RX Errors | [optional] 
-**RxFrames** | Pointer to **int64** | Total RX Packets | [optional] 
-**RxMulticast** | Pointer to **int64** | Total RX Multicast Packets | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
+**RxBroadcast** | Pointer to **int64** | Total RX Broadcast Packets. unit: packets | [optional] 
+**RxBytes** | Pointer to **int64** | Total Rx Bytes. unit: byte | [optional] 
+**RxErrors** | Pointer to **int64** | Total RX Errors. unit: packets | [optional] 
+**RxFrames** | Pointer to **int64** | Total RX Packets. unit: packets | [optional] 
+**RxMulticast** | Pointer to **int64** | Total RX Multicast Packets. unit: packets | [optional] 
+**RxRate** | Pointer to **int64** | Rx Rate. unit: bps | [optional] 
+**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **StackId** | Pointer to **string** | Stack ID to which the port belongs | [optional] 
 **StackName** | Pointer to **string** | Stack Name to which the port belongs | [optional] 
 **StackPortsGroupIndex** | Pointer to **int32** | Number of the stacking port aggregation group to join | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 **SupportPoe** | Pointer to **bool** | Indicates whether PoE is supported | [optional] 
 **SwitchMac** | Pointer to **string** | Switch Mac to which the port belongs | [optional] 
 **SwitchName** | Pointer to **string** | Switch Name to which the port belongs | [optional] 
@@ -37,11 +41,12 @@ Name | Type | Description | Notes
 **SwitchType** | Pointer to **int32** | Switch Type to which the port belongs | [optional] 
 **TagIds** | Pointer to **[]string** | Port label ID List | [optional] 
 **TagName** | Pointer to **string** | Port label Name | [optional] 
-**TxBroadcast** | Pointer to **int64** | Total TX Broadcast Packets | [optional] 
-**TxBytes** | Pointer to **int64** | Total Tx Bytes | [optional] 
-**TxErrors** | Pointer to **int64** | Total TX Errors | [optional] 
-**TxFrames** | Pointer to **int64** | Total TX Packets | [optional] 
-**TxMulticast** | Pointer to **int64** | Total TX Multicast Packets | [optional] 
+**TxBroadcast** | Pointer to **int64** | Total TX Broadcast Packets. unit: packets | [optional] 
+**TxBytes** | Pointer to **int64** | Total Tx Bytes. unit: byte | [optional] 
+**TxErrors** | Pointer to **int64** | Total TX Errors. unit: packets | [optional] 
+**TxFrames** | Pointer to **int64** | Total TX Packets. unit: packets | [optional] 
+**TxMulticast** | Pointer to **int64** | Total TX Multicast Packets. unit: packets | [optional] 
+**TxRate** | Pointer to **int64** | Tx Rate. unit: bps | [optional] 
 **Type** | Pointer to **int32** | Type should be a value as follows: 1: Copper; 2: Combo; 3: SFP | [optional] 
 **Unit** | Pointer to **int32** | Stack Unit to which the port belongs | [optional] 
 
@@ -63,31 +68,6 @@ will change when the set of required properties is changed
 NewOswPortsSettingCountersVOWithDefaults instantiates a new OswPortsSettingCountersVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswPortsSettingCountersVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswPortsSettingCountersVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswPortsSettingCountersVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswPortsSettingCountersVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetConfigMlagDad
 
@@ -364,6 +344,31 @@ SetPoe sets Poe field to given value.
 
 HasPoe returns a boolean if a field has been set.
 
+### GetPoeCurrent
+
+`func (o *OswPortsSettingCountersVO) GetPoeCurrent() float64`
+
+GetPoeCurrent returns the PoeCurrent field if non-nil, zero value otherwise.
+
+### GetPoeCurrentOk
+
+`func (o *OswPortsSettingCountersVO) GetPoeCurrentOk() (*float64, bool)`
+
+GetPoeCurrentOk returns a tuple with the PoeCurrent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoeCurrent
+
+`func (o *OswPortsSettingCountersVO) SetPoeCurrent(v float64)`
+
+SetPoeCurrent sets PoeCurrent field to given value.
+
+### HasPoeCurrent
+
+`func (o *OswPortsSettingCountersVO) HasPoeCurrent() bool`
+
+HasPoeCurrent returns a boolean if a field has been set.
+
 ### GetPoeDisplayType
 
 `func (o *OswPortsSettingCountersVO) GetPoeDisplayType() int32`
@@ -388,6 +393,56 @@ SetPoeDisplayType sets PoeDisplayType field to given value.
 `func (o *OswPortsSettingCountersVO) HasPoeDisplayType() bool`
 
 HasPoeDisplayType returns a boolean if a field has been set.
+
+### GetPoePower
+
+`func (o *OswPortsSettingCountersVO) GetPoePower() float64`
+
+GetPoePower returns the PoePower field if non-nil, zero value otherwise.
+
+### GetPoePowerOk
+
+`func (o *OswPortsSettingCountersVO) GetPoePowerOk() (*float64, bool)`
+
+GetPoePowerOk returns a tuple with the PoePower field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoePower
+
+`func (o *OswPortsSettingCountersVO) SetPoePower(v float64)`
+
+SetPoePower sets PoePower field to given value.
+
+### HasPoePower
+
+`func (o *OswPortsSettingCountersVO) HasPoePower() bool`
+
+HasPoePower returns a boolean if a field has been set.
+
+### GetPoeVoltage
+
+`func (o *OswPortsSettingCountersVO) GetPoeVoltage() float64`
+
+GetPoeVoltage returns the PoeVoltage field if non-nil, zero value otherwise.
+
+### GetPoeVoltageOk
+
+`func (o *OswPortsSettingCountersVO) GetPoeVoltageOk() (*float64, bool)`
+
+GetPoeVoltageOk returns a tuple with the PoeVoltage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPoeVoltage
+
+`func (o *OswPortsSettingCountersVO) SetPoeVoltage(v float64)`
+
+SetPoeVoltage sets PoeVoltage field to given value.
+
+### HasPoeVoltage
+
+`func (o *OswPortsSettingCountersVO) HasPoeVoltage() bool`
+
+HasPoeVoltage returns a boolean if a field has been set.
 
 ### GetPort
 
@@ -588,6 +643,56 @@ SetRxMulticast sets RxMulticast field to given value.
 `func (o *OswPortsSettingCountersVO) HasRxMulticast() bool`
 
 HasRxMulticast returns a boolean if a field has been set.
+
+### GetRxRate
+
+`func (o *OswPortsSettingCountersVO) GetRxRate() int64`
+
+GetRxRate returns the RxRate field if non-nil, zero value otherwise.
+
+### GetRxRateOk
+
+`func (o *OswPortsSettingCountersVO) GetRxRateOk() (*int64, bool)`
+
+GetRxRateOk returns a tuple with the RxRate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRxRate
+
+`func (o *OswPortsSettingCountersVO) SetRxRate(v int64)`
+
+SetRxRate sets RxRate field to given value.
+
+### HasRxRate
+
+`func (o *OswPortsSettingCountersVO) HasRxRate() bool`
+
+HasRxRate returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswPortsSettingCountersVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswPortsSettingCountersVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswPortsSettingCountersVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswPortsSettingCountersVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStackId
 
@@ -1013,6 +1118,31 @@ SetTxMulticast sets TxMulticast field to given value.
 `func (o *OswPortsSettingCountersVO) HasTxMulticast() bool`
 
 HasTxMulticast returns a boolean if a field has been set.
+
+### GetTxRate
+
+`func (o *OswPortsSettingCountersVO) GetTxRate() int64`
+
+GetTxRate returns the TxRate field if non-nil, zero value otherwise.
+
+### GetTxRateOk
+
+`func (o *OswPortsSettingCountersVO) GetTxRateOk() (*int64, bool)`
+
+GetTxRateOk returns a tuple with the TxRate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTxRate
+
+`func (o *OswPortsSettingCountersVO) SetTxRate(v int64)`
+
+SetTxRate sets TxRate field to given value.
+
+### HasTxRate
+
+`func (o *OswPortsSettingCountersVO) HasTxRate() bool`
+
+HasTxRate returns a boolean if a field has been set.
 
 ### GetType
 

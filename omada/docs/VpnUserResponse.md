@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | ID of current Site. | [optional] 
 **ClientMode** | Pointer to **int32** | Client mode should be a value as follows: 0: Client-To-Site, 1: Site-To-Site. | [optional] 
 **ExistLocalIp** | Pointer to **bool** | Whether the Local IP is configured. | [optional] 
 **ExistProtocol** | Pointer to **bool** | Whether an OpenVPN user exists. | [optional] 
 **GroupId** | Pointer to **string** | Group ID of the SSL VPN user. User group can be created using &#39;Create SSL VPN user group&#39; interface, and User Group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN user. | [optional] 
 **LocalIp** | Pointer to **string** | Local IP of the VPN user. | [optional] 
-**MaxConnections** | Pointer to **int32** | Max connections should be within the range of 1–100. | [optional] 
+**MaxConnections** | Pointer to **int32** | Max connections of the VPN user. | [optional] 
 **OmadacId** | Pointer to **string** | ID of current Controller. | [optional] 
 **Password** | Pointer to **string** | Password of the VPN user. | [optional] 
 **Protocol** | Pointer to **int32** | Protocol should be a value as follows: 0: L2TP or PPTP; 1: openVPN. | [optional] 
 **ServerNames** | Pointer to **string** | Server names of the VPN user. | [optional] 
 **Servers** | Pointer to **[]string** | Servers of the VPN user. Server can be created using &#39;Create client-to-site VPN server&#39; interface, and server ID can be obtained from &#39;Get client-to-site VPN server list&#39; interface. | [optional] 
+**Site** | Pointer to **string** | ID of current Site. | [optional] 
 **Status** | Pointer to **bool** | Status of the SSL VPN user. | [optional] 
 **UserRemoteSubnets** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | User remote subnets of the VPN user. | [optional] 
 **Username** | Pointer to **string** | Username of the VPN user. | [optional] 
@@ -40,31 +40,6 @@ will change when the set of required properties is changed
 NewVpnUserResponseWithDefaults instantiates a new VpnUserResponse object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *VpnUserResponse) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *VpnUserResponse) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *VpnUserResponse) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *VpnUserResponse) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetClientMode
 
@@ -365,6 +340,31 @@ SetServers sets Servers field to given value.
 `func (o *VpnUserResponse) HasServers() bool`
 
 HasServers returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *VpnUserResponse) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *VpnUserResponse) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *VpnUserResponse) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *VpnUserResponse) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStatus
 

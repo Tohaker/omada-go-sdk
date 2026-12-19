@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ExternalPortal** | Pointer to **int32** |  | [optional] 
-**ExternalRadius** | Pointer to **int32** |  | [optional] 
-**Facebook** | Pointer to **int32** |  | [optional] 
-**Google** | Pointer to **int32** |  | [optional] 
-**Hotspot** | Pointer to **int32** |  | [optional] 
-**Ldap** | Pointer to **int32** |  | [optional] 
-**NoAuth** | Pointer to **int32** |  | [optional] 
-**SimplePassword** | Pointer to **int32** |  | [optional] 
+**ExternalPortal** | Pointer to **int32** | Number of external Portal authentications. | [optional] 
+**ExternalRadius** | Pointer to **int32** | Number of external RADIUS authentications. | [optional] 
+**Facebook** | Pointer to **int32** | Number of Facebook authentications. | [optional] 
+**Google** | Pointer to **int32** | Number of Google authentications. | [optional] 
+**Hotspot** | Pointer to **int32** | Number of Hotspot authentications. | [optional] 
+**Ldap** | Pointer to **int32** | Number of LDAP authentications. | [optional] 
+**NoAuth** | Pointer to **int32** | Number of authentications without an authentication method. | [optional] 
+**SimplePassword** | Pointer to **int32** | Number of simple-password authentications. | [optional] 
 
 ## Methods
 

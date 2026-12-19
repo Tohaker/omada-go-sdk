@@ -17,23 +17,23 @@ import (
 // checks if the TopologyFilterClientCountDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyFilterClientCountDTO{}
 
-// TopologyFilterClientCountDTO Each Connection Type Client Count
+// TopologyFilterClientCountDTO struct for TopologyFilterClientCountDTO
 type TopologyFilterClientCountDTO struct {
-	// 2g Client Count
+	// Number of clients connected only through the 2 GHz band.
 	Client2g *int32 `json:"client2g,omitempty"`
-	// 2g And 5g Client Count
+	// Number of clients connected through both the 2 GHz and 5 GHz bands.
 	Client2g5g *int32 `json:"client2g5g,omitempty"`
-	// 2g, 5g And 6g Client Count
+	// Number of clients connected through the 2 GHz, 5 GHz, and 6 GHz bands.
 	Client2g5g6g *int32 `json:"client2g5g6g,omitempty"`
-	// 2g And 6g Client Count
+	// Number of clients connected through both the 2 GHz and 6 GHz bands.
 	Client2g6g *int32 `json:"client2g6g,omitempty"`
-	// 5g Client Count
+	// Number of clients connected only through the 5 GHz band.
 	Client5g *int32 `json:"client5g,omitempty"`
-	// 5g And 6g Client Count
+	// Number of clients connected through both the 5 GHz and 6 GHz bands.
 	Client5g6g *int32 `json:"client5g6g,omitempty"`
-	// 6g Client Count
+	// Number of clients connected only through the 6 GHz band.
 	Client6g *int32 `json:"client6g,omitempty"`
-	// Wired Client Count
+	// Number of wired clients.
 	WiredClient *int32 `json:"wiredClient,omitempty"`
 }
 

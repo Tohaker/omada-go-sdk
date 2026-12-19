@@ -25,7 +25,7 @@ type ReportV2API interface {
 	/*
 	AddTabNetworkReport Add new tab 
 
-	Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
+	Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -35,110 +35,224 @@ type ReportV2API interface {
 	AddTabNetworkReport(ctx context.Context, omadacId string, siteId string) ReportV2APIAddTabNetworkReportRequest
 
 	// AddTabNetworkReportExecute executes the request
-	//  @return OperationResponse
-	AddTabNetworkReportExecute(r ReportV2APIAddTabNetworkReportRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	AddTabNetworkReportExecute(r ReportV2APIAddTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteTabNetworkReport Batch delete tabs
 
-	Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
+	Batch delete custom tabs by tab ID list. The path variable tabIds is a JSON array of tab ID strings, and it must be URL-encoded because characters such as [ ] " are not allowed in a URL path. Tab IDs can be obtained from the Get report all tabs API. Default tabs cannot be deleted. Example: to delete tabs 6712a0c1e4b0a1b2c3d4e5f6 and 6712a0c1e4b0a1b2c3d4e5f7, the raw value is ["6712a0c1e4b0a1b2c3d4e5f6","6712a0c1e4b0a1b2c3d4e5f7"], and the request is DELETE /openapi/v1/{omadacId}/sites/{siteId}/report/tab/%5B%226712a0c1e4b0a1b2c3d4e5f6%22%2C%226712a0c1e4b0a1b2c3d4e5f7%22%5D. A single tab must also be wrapped in an array, for example %5B%226712a0c1e4b0a1b2c3d4e5f6%22%5D.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param tabIds tab ID list
+	@param tabIds URL-encoded JSON array of tab IDs. Raw value example: [\"6712a0c1e4b0a1b2c3d4e5f6\",\"6712a0c1e4b0a1b2c3d4e5f7\"], encoded example: %5B%226712a0c1e4b0a1b2c3d4e5f6%22%2C%226712a0c1e4b0a1b2c3d4e5f7%22%5D. Comma-separated values without brackets and quotes are not supported.
 	@return ReportV2APIDeleteTabNetworkReportRequest
+
+	Deprecated
 	*/
 	DeleteTabNetworkReport(ctx context.Context, omadacId string, siteId string, tabIds string) ReportV2APIDeleteTabNetworkReportRequest
 
 	// DeleteTabNetworkReportExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteTabNetworkReportExecute(r ReportV2APIDeleteTabNetworkReportRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	DeleteTabNetworkReportV2 Batch delete tabs V2
+
+	Batch delete custom tabs by tab IDs in the request body. Tab IDs can be obtained from the Get report all tabs API. If any of the tabs is a default tab, no tab will be deleted and an error is returned. Tab IDs that do not exist are ignored. The result is the names of the deleted tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIDeleteTabNetworkReportV2Request
+	*/
+	DeleteTabNetworkReportV2(ctx context.Context, omadacId string, siteId string) ReportV2APIDeleteTabNetworkReportV2Request
+
+	// DeleteTabNetworkReportV2Execute executes the request
+	//  @return OperationResponse
+	DeleteTabNetworkReportV2Execute(r ReportV2APIDeleteTabNetworkReportV2Request) (*OperationResponse, *http.Response, error)
 
 	/*
 	EmailReportScheduleV2 Export report for scheduler
 
-	Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export report for scheduler.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIEmailReportScheduleV2Request
+
+	Deprecated
 	*/
 	EmailReportScheduleV2(ctx context.Context, omadacId string, siteId string) ReportV2APIEmailReportScheduleV2Request
 
 	// EmailReportScheduleV2Execute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	EmailReportScheduleV2Execute(r ReportV2APIEmailReportScheduleV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	EmailReportScheduleV2ByVersionHeader Export report for scheduler V2
+
+	Export report for scheduler. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest
+	*/
+	EmailReportScheduleV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest
+
+	// EmailReportScheduleV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	EmailReportScheduleV2ByVersionHeaderExecute(r ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportLaterEmailV2 Export report once later
 
-	Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export report once later.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIExportLaterEmailV2Request
+
+	Deprecated
 	*/
 	ExportLaterEmailV2(ctx context.Context, omadacId string, siteId string) ReportV2APIExportLaterEmailV2Request
 
 	// ExportLaterEmailV2Execute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportLaterEmailV2Execute(r ReportV2APIExportLaterEmailV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportLaterEmailV2ByVersionHeader Export report once later V2
+
+	Export report once later. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIExportLaterEmailV2ByVersionHeaderRequest
+	*/
+	ExportLaterEmailV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportLaterEmailV2ByVersionHeaderRequest
+
+	// ExportLaterEmailV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	ExportLaterEmailV2ByVersionHeaderExecute(r ReportV2APIExportLaterEmailV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportNowEmailV2 Export report now for email
 
-	Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export report now for email.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIExportNowEmailV2Request
+
+	Deprecated
 	*/
 	ExportNowEmailV2(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowEmailV2Request
 
 	// ExportNowEmailV2Execute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportNowEmailV2Execute(r ReportV2APIExportNowEmailV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportNowEmailV2ByVersionHeader Export report now for email V2
+
+	Export report now for email. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIExportNowEmailV2ByVersionHeaderRequest
+	*/
+	ExportNowEmailV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowEmailV2ByVersionHeaderRequest
+
+	// ExportNowEmailV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	ExportNowEmailV2ByVersionHeaderExecute(r ReportV2APIExportNowEmailV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	ExportNowLocal Export report now
 
-	Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export report. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIExportNowLocalRequest
+
+	Deprecated
 	*/
 	ExportNowLocal(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowLocalRequest
 
 	// ExportNowLocalExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	ExportNowLocalExecute(r ReportV2APIExportNowLocalRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ExportNowLocalByVersionHeader Export report now V2
+
+	Export report. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIExportNowLocalByVersionHeaderRequest
+	*/
+	ExportNowLocalByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowLocalByVersionHeaderRequest
+
+	// ExportNowLocalByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	ExportNowLocalByVersionHeaderExecute(r ReportV2APIExportNowLocalByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	GetAllTabs Get report all tabs
 
-	Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIGetAllTabsRequest
+
+	Deprecated
 	*/
 	GetAllTabs(ctx context.Context, omadacId string, siteId string) ReportV2APIGetAllTabsRequest
 
 	// GetAllTabsExecute executes the request
-	//  @return OperationResponseListReportTab
-	GetAllTabsExecute(r ReportV2APIGetAllTabsRequest) (*OperationResponseListReportTab, *http.Response, error)
+	//  @return OperationResponseReportTabRespVO
+	// Deprecated
+	GetAllTabsExecute(r ReportV2APIGetAllTabsRequest) (*OperationResponseReportTabRespVO, *http.Response, error)
 
 	/*
-	GetCardsInfo Get cards info 
+	GetAllTabsList Get report all tabs
 
-	Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIGetAllTabsListRequest
+	*/
+	GetAllTabsList(ctx context.Context, omadacId string, siteId string) ReportV2APIGetAllTabsListRequest
+
+	// GetAllTabsListExecute executes the request
+	//  @return OperationResponseReportTabRespVO
+	GetAllTabsListExecute(r ReportV2APIGetAllTabsListRequest) (*OperationResponseReportTabRespVO, *http.Response, error)
+
+	/*
+	GetCardsInfo Query cards info
+
+	Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -152,25 +266,60 @@ type ReportV2API interface {
 	GetCardsInfoExecute(r ReportV2APIGetCardsInfoRequest) (*OperationResponseCardInfoVO, *http.Response, error)
 
 	/*
+	GetReportMailServerStatus Get report email availability
+
+	Return true if reports can be sent by email through the global/customer SMTP server, the MSP SMTP server, or Cloud Access email.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIGetReportMailServerStatusRequest
+	*/
+	GetReportMailServerStatus(ctx context.Context, omadacId string, siteId string) ReportV2APIGetReportMailServerStatusRequest
+
+	// GetReportMailServerStatusExecute executes the request
+	//  @return OperationResponseBoolean
+	GetReportMailServerStatusExecute(r ReportV2APIGetReportMailServerStatusRequest) (*OperationResponseBoolean, *http.Response, error)
+
+	/*
 	GetScheduleTimeInfoV2 Get schedule time info
 
-	Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get schedule time info.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ReportV2APIGetScheduleTimeInfoV2Request
+
+	Deprecated
 	*/
 	GetScheduleTimeInfoV2(ctx context.Context, omadacId string, siteId string) ReportV2APIGetScheduleTimeInfoV2Request
 
 	// GetScheduleTimeInfoV2Execute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	GetScheduleTimeInfoV2Execute(r ReportV2APIGetScheduleTimeInfoV2Request) (*OperationResponse, *http.Response, error)
+
+	/*
+	GetScheduleTimeInfoV2ByVersionHeader Get schedule time info V2
+
+	Get schedule time info. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest
+	*/
+	GetScheduleTimeInfoV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest
+
+	// GetScheduleTimeInfoV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseNetworkReportScheduleVO
+	GetScheduleTimeInfoV2ByVersionHeaderExecute(r ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest) (*OperationResponseNetworkReportScheduleVO, *http.Response, error)
 
 	/*
 	GetTabById Get all cards in a tab
 
-	Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+	Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -181,13 +330,13 @@ type ReportV2API interface {
 	GetTabById(ctx context.Context, omadacId string, siteId string, tabId string) ReportV2APIGetTabByIdRequest
 
 	// GetTabByIdExecute executes the request
-	//  @return OperationResponse
-	GetTabByIdExecute(r ReportV2APIGetTabByIdRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseReportTab
+	GetTabByIdExecute(r ReportV2APIGetTabByIdRequest) (*OperationResponseReportTab, *http.Response, error)
 
 	/*
 	RecordTabNetworkReport Reorder the tab 
 
-	Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+	Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -197,13 +346,13 @@ type ReportV2API interface {
 	RecordTabNetworkReport(ctx context.Context, omadacId string, siteId string) ReportV2APIRecordTabNetworkReportRequest
 
 	// RecordTabNetworkReportExecute executes the request
-	//  @return OperationResponse
-	RecordTabNetworkReportExecute(r ReportV2APIRecordTabNetworkReportRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	RecordTabNetworkReportExecute(r ReportV2APIRecordTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	UpdateTabNetworkReport Update tab
 
-	Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+	Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -213,8 +362,8 @@ type ReportV2API interface {
 	UpdateTabNetworkReport(ctx context.Context, omadacId string, siteId string) ReportV2APIUpdateTabNetworkReportRequest
 
 	// UpdateTabNetworkReportExecute executes the request
-	//  @return OperationResponse
-	UpdateTabNetworkReportExecute(r ReportV2APIUpdateTabNetworkReportRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	UpdateTabNetworkReportExecute(r ReportV2APIUpdateTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // ReportV2APIService ReportV2API service
@@ -233,14 +382,14 @@ func (r ReportV2APIAddTabNetworkReportRequest) ReportTab(reportTab ReportTab) Re
 	return r
 }
 
-func (r ReportV2APIAddTabNetworkReportRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ReportV2APIAddTabNetworkReportRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.AddTabNetworkReportExecute(r)
 }
 
 /*
 AddTabNetworkReport Add new tab 
 
-Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
+Add a new tab by user<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30206  -  Adding failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -257,13 +406,13 @@ func (a *ReportV2APIService) AddTabNetworkReport(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ReportV2APIService) AddTabNetworkReportExecute(r ReportV2APIAddTabNetworkReportRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ReportV2APIService) AddTabNetworkReportExecute(r ReportV2APIAddTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.AddTabNetworkReport")
@@ -367,13 +516,15 @@ func (r ReportV2APIDeleteTabNetworkReportRequest) Execute() (*OperationResponse,
 /*
 DeleteTabNetworkReport Batch delete tabs
 
-Batch delete the tabs by id list<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
+Batch delete custom tabs by tab ID list. The path variable tabIds is a JSON array of tab ID strings, and it must be URL-encoded because characters such as [ ] " are not allowed in a URL path. Tab IDs can be obtained from the Get report all tabs API. Default tabs cannot be deleted. Example: to delete tabs 6712a0c1e4b0a1b2c3d4e5f6 and 6712a0c1e4b0a1b2c3d4e5f7, the raw value is ["6712a0c1e4b0a1b2c3d4e5f6","6712a0c1e4b0a1b2c3d4e5f7"], and the request is DELETE /openapi/v1/{omadacId}/sites/{siteId}/report/tab/%5B%226712a0c1e4b0a1b2c3d4e5f6%22%2C%226712a0c1e4b0a1b2c3d4e5f7%22%5D. A single tab must also be wrapped in an array, for example %5B%226712a0c1e4b0a1b2c3d4e5f6%22%5D.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param tabIds tab ID list
+ @param tabIds URL-encoded JSON array of tab IDs. Raw value example: [\"6712a0c1e4b0a1b2c3d4e5f6\",\"6712a0c1e4b0a1b2c3d4e5f7\"], encoded example: %5B%226712a0c1e4b0a1b2c3d4e5f6%22%2C%226712a0c1e4b0a1b2c3d4e5f7%22%5D. Comma-separated values without brackets and quotes are not supported.
  @return ReportV2APIDeleteTabNetworkReportRequest
+
+Deprecated
 */
 func (a *ReportV2APIService) DeleteTabNetworkReport(ctx context.Context, omadacId string, siteId string, tabIds string) ReportV2APIDeleteTabNetworkReportRequest {
 	return ReportV2APIDeleteTabNetworkReportRequest{
@@ -387,6 +538,7 @@ func (a *ReportV2APIService) DeleteTabNetworkReport(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) DeleteTabNetworkReportExecute(r ReportV2APIDeleteTabNetworkReportRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -477,6 +629,138 @@ func (a *ReportV2APIService) DeleteTabNetworkReportExecute(r ReportV2APIDeleteTa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIDeleteTabNetworkReportV2Request struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	batchDeleteReportTabs *BatchDeleteReportTabs
+}
+
+func (r ReportV2APIDeleteTabNetworkReportV2Request) BatchDeleteReportTabs(batchDeleteReportTabs BatchDeleteReportTabs) ReportV2APIDeleteTabNetworkReportV2Request {
+	r.batchDeleteReportTabs = &batchDeleteReportTabs
+	return r
+}
+
+func (r ReportV2APIDeleteTabNetworkReportV2Request) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DeleteTabNetworkReportV2Execute(r)
+}
+
+/*
+DeleteTabNetworkReportV2 Batch delete tabs V2
+
+Batch delete custom tabs by tab IDs in the request body. Tab IDs can be obtained from the Get report all tabs API. If any of the tabs is a default tab, no tab will be deleted and an error is returned. Tab IDs that do not exist are ignored. The result is the names of the deleted tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30211  -  Deleting failed. Please try again later.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIDeleteTabNetworkReportV2Request
+*/
+func (a *ReportV2APIService) DeleteTabNetworkReportV2(ctx context.Context, omadacId string, siteId string) ReportV2APIDeleteTabNetworkReportV2Request {
+	return ReportV2APIDeleteTabNetworkReportV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ReportV2APIService) DeleteTabNetworkReportV2Execute(r ReportV2APIDeleteTabNetworkReportV2Request) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.DeleteTabNetworkReportV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/tabs/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchDeleteReportTabs == nil {
+		return localVarReturnValue, nil, reportError("batchDeleteReportTabs is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchDeleteReportTabs
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIEmailReportScheduleV2Request struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -497,12 +781,14 @@ func (r ReportV2APIEmailReportScheduleV2Request) Execute() (*OperationResponse, 
 /*
 EmailReportScheduleV2 Export report for scheduler
 
-Export report for scheduler<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export report for scheduler.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIEmailReportScheduleV2Request
+
+Deprecated
 */
 func (a *ReportV2APIService) EmailReportScheduleV2(ctx context.Context, omadacId string, siteId string) ReportV2APIEmailReportScheduleV2Request {
 	return ReportV2APIEmailReportScheduleV2Request{
@@ -515,6 +801,7 @@ func (a *ReportV2APIService) EmailReportScheduleV2(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) EmailReportScheduleV2Execute(r ReportV2APIEmailReportScheduleV2Request) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -609,6 +896,149 @@ func (a *ReportV2APIService) EmailReportScheduleV2Execute(r ReportV2APIEmailRepo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	apiVersion *string
+	networkReportScheduleVO *NetworkReportScheduleVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest) ApiVersion(apiVersion string) ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest) NetworkReportScheduleVO(networkReportScheduleVO NetworkReportScheduleVO) ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest {
+	r.networkReportScheduleVO = &networkReportScheduleVO
+	return r
+}
+
+func (r ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.EmailReportScheduleV2ByVersionHeaderExecute(r)
+}
+
+/*
+EmailReportScheduleV2ByVersionHeader Export report for scheduler V2
+
+Export report for scheduler. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest
+*/
+func (a *ReportV2APIService) EmailReportScheduleV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest {
+	return ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ReportV2APIService) EmailReportScheduleV2ByVersionHeaderExecute(r ReportV2APIEmailReportScheduleV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.EmailReportScheduleV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/export-schedule-email"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.networkReportScheduleVO == nil {
+		return localVarReturnValue, nil, reportError("networkReportScheduleVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.networkReportScheduleVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIExportLaterEmailV2Request struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -629,12 +1059,14 @@ func (r ReportV2APIExportLaterEmailV2Request) Execute() (*OperationResponse, *ht
 /*
 ExportLaterEmailV2 Export report once later
 
-Export report once later<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export report once later.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIExportLaterEmailV2Request
+
+Deprecated
 */
 func (a *ReportV2APIService) ExportLaterEmailV2(ctx context.Context, omadacId string, siteId string) ReportV2APIExportLaterEmailV2Request {
 	return ReportV2APIExportLaterEmailV2Request{
@@ -647,6 +1079,7 @@ func (a *ReportV2APIService) ExportLaterEmailV2(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) ExportLaterEmailV2Execute(r ReportV2APIExportLaterEmailV2Request) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -741,6 +1174,149 @@ func (a *ReportV2APIService) ExportLaterEmailV2Execute(r ReportV2APIExportLaterE
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIExportLaterEmailV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	apiVersion *string
+	networkReportScheduleLaterVO *NetworkReportScheduleLaterVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ReportV2APIExportLaterEmailV2ByVersionHeaderRequest) ApiVersion(apiVersion string) ReportV2APIExportLaterEmailV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ReportV2APIExportLaterEmailV2ByVersionHeaderRequest) NetworkReportScheduleLaterVO(networkReportScheduleLaterVO NetworkReportScheduleLaterVO) ReportV2APIExportLaterEmailV2ByVersionHeaderRequest {
+	r.networkReportScheduleLaterVO = &networkReportScheduleLaterVO
+	return r
+}
+
+func (r ReportV2APIExportLaterEmailV2ByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportLaterEmailV2ByVersionHeaderExecute(r)
+}
+
+/*
+ExportLaterEmailV2ByVersionHeader Export report once later V2
+
+Export report once later. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIExportLaterEmailV2ByVersionHeaderRequest
+*/
+func (a *ReportV2APIService) ExportLaterEmailV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportLaterEmailV2ByVersionHeaderRequest {
+	return ReportV2APIExportLaterEmailV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ReportV2APIService) ExportLaterEmailV2ByVersionHeaderExecute(r ReportV2APIExportLaterEmailV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.ExportLaterEmailV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/export-later-email"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.networkReportScheduleLaterVO == nil {
+		return localVarReturnValue, nil, reportError("networkReportScheduleLaterVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.networkReportScheduleLaterVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIExportNowEmailV2Request struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -761,12 +1337,14 @@ func (r ReportV2APIExportNowEmailV2Request) Execute() (*OperationResponse, *http
 /*
 ExportNowEmailV2 Export report now for email
 
-Export report now for email<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export report now for email.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIExportNowEmailV2Request
+
+Deprecated
 */
 func (a *ReportV2APIService) ExportNowEmailV2(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowEmailV2Request {
 	return ReportV2APIExportNowEmailV2Request{
@@ -779,6 +1357,7 @@ func (a *ReportV2APIService) ExportNowEmailV2(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) ExportNowEmailV2Execute(r ReportV2APIExportNowEmailV2Request) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -873,6 +1452,149 @@ func (a *ReportV2APIService) ExportNowEmailV2Execute(r ReportV2APIExportNowEmail
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIExportNowEmailV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	apiVersion *string
+	reportExportV2 *ReportExportV2
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ReportV2APIExportNowEmailV2ByVersionHeaderRequest) ApiVersion(apiVersion string) ReportV2APIExportNowEmailV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ReportV2APIExportNowEmailV2ByVersionHeaderRequest) ReportExportV2(reportExportV2 ReportExportV2) ReportV2APIExportNowEmailV2ByVersionHeaderRequest {
+	r.reportExportV2 = &reportExportV2
+	return r
+}
+
+func (r ReportV2APIExportNowEmailV2ByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportNowEmailV2ByVersionHeaderExecute(r)
+}
+
+/*
+ExportNowEmailV2ByVersionHeader Export report now for email V2
+
+Export report now for email. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIExportNowEmailV2ByVersionHeaderRequest
+*/
+func (a *ReportV2APIService) ExportNowEmailV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowEmailV2ByVersionHeaderRequest {
+	return ReportV2APIExportNowEmailV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ReportV2APIService) ExportNowEmailV2ByVersionHeaderExecute(r ReportV2APIExportNowEmailV2ByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.ExportNowEmailV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/export-now-email"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.reportExportV2 == nil {
+		return localVarReturnValue, nil, reportError("reportExportV2 is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.reportExportV2
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIExportNowLocalRequest struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -893,12 +1615,14 @@ func (r ReportV2APIExportNowLocalRequest) Execute() (*OperationResponse, *http.R
 /*
 ExportNowLocal Export report now
 
-Export report<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export report. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIExportNowLocalRequest
+
+Deprecated
 */
 func (a *ReportV2APIService) ExportNowLocal(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowLocalRequest {
 	return ReportV2APIExportNowLocalRequest{
@@ -911,6 +1635,7 @@ func (a *ReportV2APIService) ExportNowLocal(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) ExportNowLocalExecute(r ReportV2APIExportNowLocalRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1002,6 +1727,146 @@ func (a *ReportV2APIService) ExportNowLocalExecute(r ReportV2APIExportNowLocalRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIExportNowLocalByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	apiVersion *string
+	reportExportV2 *ReportExportV2
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ReportV2APIExportNowLocalByVersionHeaderRequest) ApiVersion(apiVersion string) ReportV2APIExportNowLocalByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ReportV2APIExportNowLocalByVersionHeaderRequest) ReportExportV2(reportExportV2 ReportExportV2) ReportV2APIExportNowLocalByVersionHeaderRequest {
+	r.reportExportV2 = &reportExportV2
+	return r
+}
+
+func (r ReportV2APIExportNowLocalByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ExportNowLocalByVersionHeaderExecute(r)
+}
+
+/*
+ExportNowLocalByVersionHeader Export report now V2
+
+Export report. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIExportNowLocalByVersionHeaderRequest
+*/
+func (a *ReportV2APIService) ExportNowLocalByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIExportNowLocalByVersionHeaderRequest {
+	return ReportV2APIExportNowLocalByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ReportV2APIService) ExportNowLocalByVersionHeaderExecute(r ReportV2APIExportNowLocalByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.ExportNowLocalByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/report/export-now-local"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.reportExportV2
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIGetAllTabsRequest struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -1009,19 +1874,21 @@ type ReportV2APIGetAllTabsRequest struct {
 	siteId string
 }
 
-func (r ReportV2APIGetAllTabsRequest) Execute() (*OperationResponseListReportTab, *http.Response, error) {
+func (r ReportV2APIGetAllTabsRequest) Execute() (*OperationResponseReportTabRespVO, *http.Response, error) {
 	return r.ApiService.GetAllTabsExecute(r)
 }
 
 /*
 GetAllTabs Get report all tabs
 
-Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIGetAllTabsRequest
+
+Deprecated
 */
 func (a *ReportV2APIService) GetAllTabs(ctx context.Context, omadacId string, siteId string) ReportV2APIGetAllTabsRequest {
 	return ReportV2APIGetAllTabsRequest{
@@ -1033,13 +1900,14 @@ func (a *ReportV2APIService) GetAllTabs(ctx context.Context, omadacId string, si
 }
 
 // Execute executes the request
-//  @return OperationResponseListReportTab
-func (a *ReportV2APIService) GetAllTabsExecute(r ReportV2APIGetAllTabsRequest) (*OperationResponseListReportTab, *http.Response, error) {
+//  @return OperationResponseReportTabRespVO
+// Deprecated
+func (a *ReportV2APIService) GetAllTabsExecute(r ReportV2APIGetAllTabsRequest) (*OperationResponseReportTabRespVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListReportTab
+		localVarReturnValue  *OperationResponseReportTabRespVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.GetAllTabs")
@@ -1048,6 +1916,127 @@ func (a *ReportV2APIService) GetAllTabsExecute(r ReportV2APIGetAllTabsRequest) (
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/allTabs"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ReportV2APIGetAllTabsListRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+}
+
+func (r ReportV2APIGetAllTabsListRequest) Execute() (*OperationResponseReportTabRespVO, *http.Response, error) {
+	return r.ApiService.GetAllTabsListExecute(r)
+}
+
+/*
+GetAllTabsList Get report all tabs
+
+Get report all tabs<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIGetAllTabsListRequest
+*/
+func (a *ReportV2APIService) GetAllTabsList(ctx context.Context, omadacId string, siteId string) ReportV2APIGetAllTabsListRequest {
+	return ReportV2APIGetAllTabsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseReportTabRespVO
+func (a *ReportV2APIService) GetAllTabsListExecute(r ReportV2APIGetAllTabsListRequest) (*OperationResponseReportTabRespVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseReportTabRespVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.GetAllTabsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/all-tabs"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -1141,9 +2130,9 @@ func (r ReportV2APIGetCardsInfoRequest) Execute() (*OperationResponseCardInfoVO,
 }
 
 /*
-GetCardsInfo Get cards info 
+GetCardsInfo Query cards info
 
-Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+Get cards info by card names<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1255,6 +2244,127 @@ func (a *ReportV2APIService) GetCardsInfoExecute(r ReportV2APIGetCardsInfoReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIGetReportMailServerStatusRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+}
+
+func (r ReportV2APIGetReportMailServerStatusRequest) Execute() (*OperationResponseBoolean, *http.Response, error) {
+	return r.ApiService.GetReportMailServerStatusExecute(r)
+}
+
+/*
+GetReportMailServerStatus Get report email availability
+
+Return true if reports can be sent by email through the global/customer SMTP server, the MSP SMTP server, or Cloud Access email.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIGetReportMailServerStatusRequest
+*/
+func (a *ReportV2APIService) GetReportMailServerStatus(ctx context.Context, omadacId string, siteId string) ReportV2APIGetReportMailServerStatusRequest {
+	return ReportV2APIGetReportMailServerStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBoolean
+func (a *ReportV2APIService) GetReportMailServerStatusExecute(r ReportV2APIGetReportMailServerStatusRequest) (*OperationResponseBoolean, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBoolean
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.GetReportMailServerStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/mail-server-status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIGetScheduleTimeInfoV2Request struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -1269,12 +2379,14 @@ func (r ReportV2APIGetScheduleTimeInfoV2Request) Execute() (*OperationResponse, 
 /*
 GetScheduleTimeInfoV2 Get schedule time info
 
-Get schedule time info<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get schedule time info.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ReportV2APIGetScheduleTimeInfoV2Request
+
+Deprecated
 */
 func (a *ReportV2APIService) GetScheduleTimeInfoV2(ctx context.Context, omadacId string, siteId string) ReportV2APIGetScheduleTimeInfoV2Request {
 	return ReportV2APIGetScheduleTimeInfoV2Request{
@@ -1287,6 +2399,7 @@ func (a *ReportV2APIService) GetScheduleTimeInfoV2(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ReportV2APIService) GetScheduleTimeInfoV2Execute(r ReportV2APIGetScheduleTimeInfoV2Request) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1376,6 +2489,138 @@ func (a *ReportV2APIService) GetScheduleTimeInfoV2Execute(r ReportV2APIGetSchedu
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ReportV2API
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest) ApiVersion(apiVersion string) ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest) Execute() (*OperationResponseNetworkReportScheduleVO, *http.Response, error) {
+	return r.ApiService.GetScheduleTimeInfoV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetScheduleTimeInfoV2ByVersionHeader Get schedule time info V2
+
+Get schedule time info. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest
+*/
+func (a *ReportV2APIService) GetScheduleTimeInfoV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest {
+	return ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNetworkReportScheduleVO
+func (a *ReportV2APIService) GetScheduleTimeInfoV2ByVersionHeaderExecute(r ReportV2APIGetScheduleTimeInfoV2ByVersionHeaderRequest) (*OperationResponseNetworkReportScheduleVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNetworkReportScheduleVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.GetScheduleTimeInfoV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/report/export-schedule-email"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ReportV2APIGetTabByIdRequest struct {
 	ctx context.Context
 	ApiService ReportV2API
@@ -1384,14 +2629,14 @@ type ReportV2APIGetTabByIdRequest struct {
 	tabId string
 }
 
-func (r ReportV2APIGetTabByIdRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ReportV2APIGetTabByIdRequest) Execute() (*OperationResponseReportTab, *http.Response, error) {
 	return r.ApiService.GetTabByIdExecute(r)
 }
 
 /*
 GetTabById Get all cards in a tab
 
-Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
+Get all cards in a tab<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30212  -  Unable to get the tab module information. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1410,13 +2655,13 @@ func (a *ReportV2APIService) GetTabById(ctx context.Context, omadacId string, si
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ReportV2APIService) GetTabByIdExecute(r ReportV2APIGetTabByIdRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseReportTab
+func (a *ReportV2APIService) GetTabByIdExecute(r ReportV2APIGetTabByIdRequest) (*OperationResponseReportTab, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseReportTab
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.GetTabById")
@@ -1514,14 +2759,14 @@ func (r ReportV2APIRecordTabNetworkReportRequest) ReportTab(reportTab []ReportTa
 	return r
 }
 
-func (r ReportV2APIRecordTabNetworkReportRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ReportV2APIRecordTabNetworkReportRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.RecordTabNetworkReportExecute(r)
 }
 
 /*
 RecordTabNetworkReport Reorder the tab 
 
-Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+Reorder the tab <br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1538,13 +2783,13 @@ func (a *ReportV2APIService) RecordTabNetworkReport(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ReportV2APIService) RecordTabNetworkReportExecute(r ReportV2APIRecordTabNetworkReportRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ReportV2APIService) RecordTabNetworkReportExecute(r ReportV2APIRecordTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.RecordTabNetworkReport")
@@ -1646,14 +2891,14 @@ func (r ReportV2APIUpdateTabNetworkReportRequest) ReportTab(reportTab ReportTab)
 	return r
 }
 
-func (r ReportV2APIUpdateTabNetworkReportRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ReportV2APIUpdateTabNetworkReportRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.UpdateTabNetworkReportExecute(r)
 }
 
 /*
 UpdateTabNetworkReport Update tab
 
-Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Network Report Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
+Update the tab config<br/><br/>The interface requires one of the permissions: <br/>Site Insights-reports Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30207  -  Editing failed. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1670,13 +2915,13 @@ func (a *ReportV2APIService) UpdateTabNetworkReport(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ReportV2APIService) UpdateTabNetworkReportExecute(r ReportV2APIUpdateTabNetworkReportRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ReportV2APIService) UpdateTabNetworkReportExecute(r ReportV2APIUpdateTabNetworkReportRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReportV2APIService.UpdateTabNetworkReport")

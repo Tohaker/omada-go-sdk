@@ -4,11 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Length** | Pointer to **[]int32** | Cable length List. | [optional] 
+**Length** | Pointer to **int32** | Cable length. | [optional] 
+**LengthList** | Pointer to **[]int32** | Cable length List. | [optional] 
 **Port** | Pointer to **int32** | Port | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
-**State** | Pointer to **[]int32** | Cable state List. Each item should be a value as follows: 0:OK  1:OPEN  2:short 3:crosstalk 4:unknown-error 5:not-support 6:openshort | [optional] 
-**TimeStamp** | Pointer to **int64** | Timestamp of the test result | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard port | [optional] 
+**State** | Pointer to **int32** | Cable state. It should be a value as follows: 0:OK  1:OPEN  2:short 3:crosstalk 4:unknown-error 5:not-support 6:openshort | [optional] 
+**StateList** | Pointer to **[]int32** | Cable state List. Each item should be a value as follows: 0:OK  1:OPEN  2:short 3:crosstalk 4:unknown-error 5:not-support 6:openshort | [optional] 
+**Timestamp** | Pointer to **int64** | Timestamp of the test result | [optional] 
 
 ## Methods
 
@@ -31,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLength
 
-`func (o *OswCableTestResultVO) GetLength() []int32`
+`func (o *OswCableTestResultVO) GetLength() int32`
 
 GetLength returns the Length field if non-nil, zero value otherwise.
 
 ### GetLengthOk
 
-`func (o *OswCableTestResultVO) GetLengthOk() (*[]int32, bool)`
+`func (o *OswCableTestResultVO) GetLengthOk() (*int32, bool)`
 
 GetLengthOk returns a tuple with the Length field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLength
 
-`func (o *OswCableTestResultVO) SetLength(v []int32)`
+`func (o *OswCableTestResultVO) SetLength(v int32)`
 
 SetLength sets Length field to given value.
 
@@ -53,6 +55,31 @@ SetLength sets Length field to given value.
 `func (o *OswCableTestResultVO) HasLength() bool`
 
 HasLength returns a boolean if a field has been set.
+
+### GetLengthList
+
+`func (o *OswCableTestResultVO) GetLengthList() []int32`
+
+GetLengthList returns the LengthList field if non-nil, zero value otherwise.
+
+### GetLengthListOk
+
+`func (o *OswCableTestResultVO) GetLengthListOk() (*[]int32, bool)`
+
+GetLengthListOk returns a tuple with the LengthList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLengthList
+
+`func (o *OswCableTestResultVO) SetLengthList(v []int32)`
+
+SetLengthList sets LengthList field to given value.
+
+### HasLengthList
+
+`func (o *OswCableTestResultVO) HasLengthList() bool`
+
+HasLengthList returns a boolean if a field has been set.
 
 ### GetPort
 
@@ -106,20 +133,20 @@ HasStandardPort returns a boolean if a field has been set.
 
 ### GetState
 
-`func (o *OswCableTestResultVO) GetState() []int32`
+`func (o *OswCableTestResultVO) GetState() int32`
 
 GetState returns the State field if non-nil, zero value otherwise.
 
 ### GetStateOk
 
-`func (o *OswCableTestResultVO) GetStateOk() (*[]int32, bool)`
+`func (o *OswCableTestResultVO) GetStateOk() (*int32, bool)`
 
 GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetState
 
-`func (o *OswCableTestResultVO) SetState(v []int32)`
+`func (o *OswCableTestResultVO) SetState(v int32)`
 
 SetState sets State field to given value.
 
@@ -129,30 +156,55 @@ SetState sets State field to given value.
 
 HasState returns a boolean if a field has been set.
 
-### GetTimeStamp
+### GetStateList
 
-`func (o *OswCableTestResultVO) GetTimeStamp() int64`
+`func (o *OswCableTestResultVO) GetStateList() []int32`
 
-GetTimeStamp returns the TimeStamp field if non-nil, zero value otherwise.
+GetStateList returns the StateList field if non-nil, zero value otherwise.
 
-### GetTimeStampOk
+### GetStateListOk
 
-`func (o *OswCableTestResultVO) GetTimeStampOk() (*int64, bool)`
+`func (o *OswCableTestResultVO) GetStateListOk() (*[]int32, bool)`
 
-GetTimeStampOk returns a tuple with the TimeStamp field if it's non-nil, zero value otherwise
+GetStateListOk returns a tuple with the StateList field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTimeStamp
+### SetStateList
 
-`func (o *OswCableTestResultVO) SetTimeStamp(v int64)`
+`func (o *OswCableTestResultVO) SetStateList(v []int32)`
 
-SetTimeStamp sets TimeStamp field to given value.
+SetStateList sets StateList field to given value.
 
-### HasTimeStamp
+### HasStateList
 
-`func (o *OswCableTestResultVO) HasTimeStamp() bool`
+`func (o *OswCableTestResultVO) HasStateList() bool`
 
-HasTimeStamp returns a boolean if a field has been set.
+HasStateList returns a boolean if a field has been set.
+
+### GetTimestamp
+
+`func (o *OswCableTestResultVO) GetTimestamp() int64`
+
+GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
+
+### GetTimestampOk
+
+`func (o *OswCableTestResultVO) GetTimestampOk() (*int64, bool)`
+
+GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimestamp
+
+`func (o *OswCableTestResultVO) SetTimestamp(v int64)`
+
+SetTimestamp sets Timestamp field to given value.
+
+### HasTimestamp
+
+`func (o *OswCableTestResultVO) HasTimestamp() bool`
+
+HasTimestamp returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

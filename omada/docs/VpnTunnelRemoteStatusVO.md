@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DownBytes** | Pointer to **int64** |  | [optional] 
-**DownPkts** | Pointer to **int64** |  | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**LocalIp** | Pointer to **string** |  | [optional] 
-**LoginTime** | Pointer to **int64** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**RemoteIp** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
-**UpBytes** | Pointer to **int64** |  | [optional] 
-**UpPkts** | Pointer to **int64** |  | [optional] 
-**VpnId** | Pointer to **string** |  | [optional] 
+**DownBytes** | Pointer to **int64** | Downstream traffic in bytes | [optional] 
+**DownPkts** | Pointer to **int64** | Number of downstream packets | [optional] 
+**Id** | Pointer to **string** | VPN tunnel entry ID | [optional] 
+**LocalIp** | Pointer to **string** | Local peer IP address | [optional] 
+**LoginTime** | Pointer to **int64** | Login time of the VPN tunnel as a UNIX timestamp. Unit: millisecond. | [optional] 
+**Name** | Pointer to **string** | Remote VPN tunnel name | [optional] 
+**Port** | Pointer to **int32** | VPN listening port | [optional] 
+**RemoteIp** | Pointer to **string** | Remote peer IP address | [optional] 
+**Status** | Pointer to **int32** | Remote tunnel status: 0 disconnected, 1 connected | [optional] 
+**UpBytes** | Pointer to **int64** | Upstream traffic in bytes | [optional] 
+**UpPkts** | Pointer to **int64** | Number of upstream packets | [optional] 
+**VpnId** | Pointer to **string** | VPN configuration ID | [optional] 
 
 ## Methods
 

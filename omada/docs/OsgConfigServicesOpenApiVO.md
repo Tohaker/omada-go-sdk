@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Snmp** | Pointer to [**OsgSnmpOpenApiVO**](OsgSnmpOpenApiVO.md) |  | [optional] 
+**Snmp** | Pointer to [**OsgSnmpOpenApiVO**](OsgSnmpOpenApiVO.md) | Snmp setting | [optional] 
 
 ## Methods
 

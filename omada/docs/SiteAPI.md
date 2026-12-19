@@ -1,33 +1,31 @@
 # SiteAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddScenario**](SiteAPI.md#addscenario) | **Post** /openapi/v1/{omadacId}/scenarios | Create new scenario
-[**AddTag1**](SiteAPI.md#addtag1) | **Post** /openapi/v1/{omadacId}/sites/tags | Create new site tag
+[**AddSiteTag**](SiteAPI.md#addsitetag) | **Post** /openapi/v1/{omadacId}/sites/tags | Create new site tag
 [**BatchSiteCopy**](SiteAPI.md#batchsitecopy) | **Post** /openapi/v1/{omadacId}/sites/copy | Batch create sites by copying from existing site
 [**BatchSiteImport**](SiteAPI.md#batchsiteimport) | **Post** /openapi/v1/{omadacId}/sites/multi-import | Batch create sites by importing site backup files from file server
 [**CreateNewSite**](SiteAPI.md#createnewsite) | **Post** /openapi/v1/{omadacId}/sites | Create new site
-[**CreateNewSiteByTemplate**](SiteAPI.md#createnewsitebytemplate) | **Post** /openapi/v1/{omadacId}/sites/template | Create new site from site template
 [**DeleteScenario**](SiteAPI.md#deletescenario) | **Delete** /openapi/v1/{omadacId}/scenarios | Delete site scenario
+[**DeleteSingleScenario**](SiteAPI.md#deletesinglescenario) | **Delete** /openapi/v1/{omadacId}/scenarios/{scenarioName} | Delete site scenario
+[**DeleteSingleTag**](SiteAPI.md#deletesingletag) | **Delete** /openapi/v1/{omadacId}/sites/tags/{tagId} | Delete an existing site tag
 [**DeleteSite**](SiteAPI.md#deletesite) | **Delete** /openapi/v1/{omadacId}/sites/{siteId} | Delete an existing site
-[**DeleteTag1**](SiteAPI.md#deletetag1) | **Delete** /openapi/v1/{omadacId}/sites/tags | Delete an existing site tag
-[**GetAvailableSiteToBind**](SiteAPI.md#getavailablesitetobind) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-bind | Get available site to bind template
-[**GetNtpServerStatus**](SiteAPI.md#getntpserverstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/ntp | Get ntp server status
-[**GetNtpServerStatusTemplate**](SiteAPI.md#getntpserverstatustemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/ntp | Get template ntp server status
-[**GetPlacedSitePositions**](SiteAPI.md#getplacedsitepositions) | **Get** /openapi/v1/{omadacId}/placed-site-position | Obtain the geographic location information of Placed Sites
+[**DeleteSiteTag**](SiteAPI.md#deletesitetag) | **Delete** /openapi/v1/{omadacId}/sites/tags | Delete an existing site tag
+[**GetNtpServerStatus**](SiteAPI.md#getntpserverstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/ntp | Get NTP server status
+[**GetPlacedSitePositions**](SiteAPI.md#getplacedsitepositions) | **Get** /openapi/v1/{omadacId}/placed-site-position | Obtain the geographic location information of Placed sites
 [**GetScenarioList**](SiteAPI.md#getscenariolist) | **Get** /openapi/v1/{omadacId}/scenarios | Get scenario list
 [**GetScenarioListDifference**](SiteAPI.md#getscenariolistdifference) | **Get** /openapi/v1/{omadacId}/scenarios/difference | Get scenario list difference
 [**GetSiteDeviceAccountSetting**](SiteAPI.md#getsitedeviceaccountsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/device-account | Get site device account setting
 [**GetSiteEntity**](SiteAPI.md#getsiteentity) | **Get** /openapi/v1/{omadacId}/sites/{siteId} | Get site info
 [**GetSiteInfoForAbnormal**](SiteAPI.md#getsiteinfoforabnormal) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/global-dashboard/site-map/abnormal | Get the details of a site
 [**GetSiteList**](SiteAPI.md#getsitelist) | **Get** /openapi/v1/{omadacId}/sites | Get site list
-[**GetSiteSummaryStatisticByOpenApi**](SiteAPI.md#getsitesummarystatisticbyopenapi) | **Post** /openapi/v1/{omadacId}/sites/statistic | Get sites statistic
-[**GetSiteUrlByOpenApi**](SiteAPI.md#getsiteurlbyopenapi) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/url | Get site url
+[**GetSiteSummaryStatisticByOpenApi**](SiteAPI.md#getsitesummarystatisticbyopenapi) | **Post** /openapi/v1/{omadacId}/sites/statistic | Query sites statistic
+[**GetSiteUrlByOpenApi**](SiteAPI.md#getsiteurlbyopenapi) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/url | Get site URL
 [**GetTags1**](SiteAPI.md#gettags1) | **Get** /openapi/v1/{omadacId}/sites/tags | Get site tag list
-[**GetUnplacedSitePositions**](SiteAPI.md#getunplacedsitepositions) | **Get** /openapi/v1/{omadacId}/unplaced-site-position | Obtain the geographic location information of unplaced Sites
-[**ModifySiteWirelessFeaturePingPangEnable**](SiteAPI.md#modifysitewirelessfeaturepingpangenable) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable | enable the site setting of ping pang suppression
+[**GetUnplacedSitePositions**](SiteAPI.md#getunplacedsitepositions) | **Get** /openapi/v1/{omadacId}/unplaced-site-position | Obtain the geographic location information of unplaced sites
 [**ModifyTag1**](SiteAPI.md#modifytag1) | **Patch** /openapi/v1/{omadacId}/sites/tags | Modify an existing site tag
 [**UpdateSiteDeviceAccountSetting**](SiteAPI.md#updatesitedeviceaccountsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/device-account | Update site device account setting
 [**UpdateSiteEntity**](SiteAPI.md#updatesiteentity) | **Put** /openapi/v1/{omadacId}/sites/{siteId} | Modify an existing site
@@ -36,7 +34,7 @@ Method | HTTP request | Description
 
 ## AddScenario
 
-> OperationResponseListString AddScenario(ctx, omadacId).Scenario(scenario).Execute()
+> ScenarioListResponse AddScenario(ctx, omadacId).Scenario(scenario).Execute()
 
 Create new scenario
 
@@ -65,7 +63,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.AddScenario``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddScenario`: OperationResponseListString
+	// response from `AddScenario`: ScenarioListResponse
 	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.AddScenario`: %v\n", resp)
 }
 ```
@@ -90,7 +88,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseListString**](OperationResponseListString.md)
+[**ScenarioListResponse**](ScenarioListResponse.md)
 
 ### Authorization
 
@@ -106,9 +104,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## AddTag1
+## AddSiteTag
 
-> SiteTag AddTag1(ctx, omadacId).CreateSiteTagOpenApiVO(createSiteTagOpenApiVO).Execute()
+> OperationResponseCreateSiteTagResVO AddSiteTag(ctx, omadacId).CreateSiteTagOpenApiVO(createSiteTagOpenApiVO).Execute()
 
 Create new site tag
 
@@ -128,17 +126,17 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	createSiteTagOpenApiVO := *openapiclient.NewCreateSiteTagOpenApiVO() // CreateSiteTagOpenApiVO | 
+	createSiteTagOpenApiVO := *openapiclient.NewCreateSiteTagOpenApiVO("Name_example") // CreateSiteTagOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.AddTag1(context.Background(), omadacId).CreateSiteTagOpenApiVO(createSiteTagOpenApiVO).Execute()
+	resp, r, err := apiClient.SiteAPI.AddSiteTag(context.Background(), omadacId).CreateSiteTagOpenApiVO(createSiteTagOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.AddTag1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.AddSiteTag``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AddTag1`: SiteTag
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.AddTag1`: %v\n", resp)
+	// response from `AddSiteTag`: OperationResponseCreateSiteTagResVO
+	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.AddSiteTag`: %v\n", resp)
 }
 ```
 
@@ -152,7 +150,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiAddTag1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiAddSiteTagRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -162,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SiteTag**](SiteTag.md)
+[**OperationResponseCreateSiteTagResVO**](OperationResponseCreateSiteTagResVO.md)
 
 ### Authorization
 
@@ -394,78 +392,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateNewSiteByTemplate
-
-> OperationResponse CreateNewSiteByTemplate(ctx, omadacId).CreateSiteByTemplate(createSiteByTemplate).Execute()
-
-Create new site from site template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	createSiteByTemplate := *openapiclient.NewCreateSiteByTemplate(*openapiclient.NewDeviceAccountSettingOpenApiVO("Password_example", "Username_example"), "Name_example", "Region_example", "Scenario_example", "SiteTemplateId_example") // CreateSiteByTemplate | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.CreateNewSiteByTemplate(context.Background(), omadacId).CreateSiteByTemplate(createSiteByTemplate).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.CreateNewSiteByTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreateNewSiteByTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.CreateNewSiteByTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreateNewSiteByTemplateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **createSiteByTemplate** | [**CreateSiteByTemplate**](CreateSiteByTemplate.md) |  | 
-
-### Return type
-
-[**OperationResponse**](OperationResponse.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## DeleteScenario
 
 > OperationResponseWithoutResult DeleteScenario(ctx, omadacId).Scenario(scenario).Execute()
@@ -531,6 +457,152 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteSingleScenario
+
+> OperationResponseWithoutResult DeleteSingleScenario(ctx, omadacId, scenarioName).Execute()
+
+Delete site scenario
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	scenarioName := "scenarioName_example" // string | Scenario Name
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SiteAPI.DeleteSingleScenario(context.Background(), omadacId, scenarioName).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.DeleteSingleScenario``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSingleScenario`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.DeleteSingleScenario`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**scenarioName** | **string** | Scenario Name | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSingleScenarioRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteSingleTag
+
+> OperationResponseWithoutResult DeleteSingleTag(ctx, omadacId, tagId).Execute()
+
+Delete an existing site tag
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	tagId := "tagId_example" // string | Tag ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SiteAPI.DeleteSingleTag(context.Background(), omadacId, tagId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.DeleteSingleTag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSingleTag`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.DeleteSingleTag`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**tagId** | **string** | Tag ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSingleTagRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -611,9 +683,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteTag1
+## DeleteSiteTag
 
-> OperationResponseWithoutResult DeleteTag1(ctx, omadacId).DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO).Execute()
+> OperationResponseWithoutResult DeleteSiteTag(ctx, omadacId).DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO).Execute()
 
 Delete an existing site tag
 
@@ -637,13 +709,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.DeleteTag1(context.Background(), omadacId).DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO).Execute()
+	resp, r, err := apiClient.SiteAPI.DeleteSiteTag(context.Background(), omadacId).DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.DeleteTag1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.DeleteSiteTag``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteTag1`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.DeleteTag1`: %v\n", resp)
+	// response from `DeleteSiteTag`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.DeleteSiteTag`: %v\n", resp)
 }
 ```
 
@@ -657,7 +729,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteTag1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteSiteTagRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -683,90 +755,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAvailableSiteToBind
-
-> OperationResponseSitesSite GetAvailableSiteToBind(ctx, omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
-
-Get available site to bind template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.GetAvailableSiteToBind(context.Background(), omadacId, siteTemplateId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.GetAvailableSiteToBind``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetAvailableSiteToBind`: OperationResponseSitesSite
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.GetAvailableSiteToBind`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetAvailableSiteToBindRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **searchKey** | **string** | Fuzzy query parameters, support field name | 
-
-### Return type
-
-[**OperationResponseSitesSite**](OperationResponseSitesSite.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetNtpServerStatus
 
-> OperationResponse GetNtpServerStatus(ctx, omadacId, siteId).Execute()
+> OperationResponseNtpServerStatusVO GetNtpServerStatus(ctx, omadacId, siteId).Execute()
 
-Get ntp server status
+Get NTP server status
 
 
 
@@ -793,7 +786,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.GetNtpServerStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetNtpServerStatus`: OperationResponse
+	// response from `GetNtpServerStatus`: OperationResponseNtpServerStatusVO
 	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.GetNtpServerStatus`: %v\n", resp)
 }
 ```
@@ -819,80 +812,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetNtpServerStatusTemplate
-
-> OperationResponse GetNtpServerStatusTemplate(ctx, omadacId, siteTemplateId).Execute()
-
-Get template ntp server status
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site Template ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.GetNtpServerStatusTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.GetNtpServerStatusTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetNtpServerStatusTemplate`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.GetNtpServerStatusTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site Template ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetNtpServerStatusTemplateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseNtpServerStatusVO**](OperationResponseNtpServerStatusVO.md)
 
 ### Authorization
 
@@ -912,7 +832,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListPlacedSite GetPlacedSitePositions(ctx, omadacId).Execute()
 
-Obtain the geographic location information of Placed Sites
+Obtain the geographic location information of Placed sites
 
 
 
@@ -1266,7 +1186,7 @@ Name | Type | Description  | Notes
 
 ## GetSiteInfoForAbnormal
 
-> OperationResponse GetSiteInfoForAbnormal(ctx, omadacId, siteId).Execute()
+> OperationResponseSiteInfoForAbnormal GetSiteInfoForAbnormal(ctx, omadacId, siteId).Execute()
 
 Get the details of a site
 
@@ -1295,7 +1215,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.GetSiteInfoForAbnormal``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSiteInfoForAbnormal`: OperationResponse
+	// response from `GetSiteInfoForAbnormal`: OperationResponseSiteInfoForAbnormal
 	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.GetSiteInfoForAbnormal`: %v\n", resp)
 }
 ```
@@ -1321,7 +1241,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseSiteInfoForAbnormal**](OperationResponseSiteInfoForAbnormal.md)
 
 ### Authorization
 
@@ -1359,8 +1279,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 	filtersTag := "filtersTag_example" // string | Filter query parameters, support field tag ID (optional)
@@ -1394,8 +1314,8 @@ Other parameters are passed through a pointer to a apiGetSiteListRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
  **filtersTag** | **string** | Filter query parameters, support field tag ID | 
@@ -1423,7 +1343,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteSummaryStatistic GetSiteSummaryStatisticByOpenApi(ctx, omadacId).SiteStatisticList(siteStatisticList).Execute()
 
-Get sites statistic
+Query sites statistic
 
 
 
@@ -1495,7 +1415,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteUrlOpenApiVO GetSiteUrlByOpenApi(ctx, omadacId, siteId).Execute()
 
-Get site url
+Get site URL
 
 
 
@@ -1566,7 +1486,7 @@ Name | Type | Description  | Notes
 
 ## GetTags1
 
-> []SiteTag GetTags1(ctx, omadacId).Execute()
+> OperationResponseListSiteTag GetTags1(ctx, omadacId).Execute()
 
 Get site tag list
 
@@ -1594,7 +1514,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.GetTags1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetTags1`: []SiteTag
+	// response from `GetTags1`: OperationResponseListSiteTag
 	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.GetTags1`: %v\n", resp)
 }
 ```
@@ -1618,7 +1538,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]SiteTag**](SiteTag.md)
+[**OperationResponseListSiteTag**](OperationResponseListSiteTag.md)
 
 ### Authorization
 
@@ -1638,7 +1558,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseUnplacedSitesUnplacedSite GetUnplacedSitePositions(ctx, omadacId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
-Obtain the geographic location information of unplaced Sites
+Obtain the geographic location information of unplaced sites
 
 
 
@@ -1656,8 +1576,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1688,86 +1608,13 @@ Other parameters are passed through a pointer to a apiGetUnplacedSitePositionsRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
 
 ### Return type
 
 [**OperationResponseUnplacedSitesUnplacedSite**](OperationResponseUnplacedSitesUnplacedSite.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifySiteWirelessFeaturePingPangEnable
-
-> OperationResponseWithoutResult ModifySiteWirelessFeaturePingPangEnable(ctx, omadacId, siteId).Execute()
-
-enable the site setting of ping pang suppression
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | siteId
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SiteAPI.ModifySiteWirelessFeaturePingPangEnable(context.Background(), omadacId, siteId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SiteAPI.ModifySiteWirelessFeaturePingPangEnable``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifySiteWirelessFeaturePingPangEnable`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SiteAPI.ModifySiteWirelessFeaturePingPangEnable`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | siteId | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifySiteWirelessFeaturePingPangEnableRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1805,7 +1652,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteTag := *openapiclient.NewSiteTag() // SiteTag | 
+	siteTag := *openapiclient.NewSiteTag("Name_example", "TagId_example") // SiteTag | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

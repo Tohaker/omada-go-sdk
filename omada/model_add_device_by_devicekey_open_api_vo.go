@@ -17,7 +17,7 @@ import (
 // checks if the AddDeviceByDevicekeyOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AddDeviceByDevicekeyOpenApiVO{}
 
-// AddDeviceByDevicekeyOpenApiVO add devices list
+// AddDeviceByDevicekeyOpenApiVO struct for AddDeviceByDevicekeyOpenApiVO
 type AddDeviceByDevicekeyOpenApiVO struct {
 	// device key(QR code)
 	DeviceKey *string `json:"deviceKey,omitempty"`

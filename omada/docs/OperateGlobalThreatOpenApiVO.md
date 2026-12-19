@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BlockName** | Pointer to **string** | Block Name. | [optional] 
-**SignatureSuppression** | Pointer to [**SignatureSuppression**](SignatureSuppression.md) |  | [optional] 
+**SignatureSuppression** | Pointer to [**SignatureSuppression**](SignatureSuppression.md) | Signature Suppression. | [optional] 
 **ThreatId** | Pointer to [**[]SiteTimeIdOpenApiVO**](SiteTimeIdOpenApiVO.md) | The global view needs to pass in a siteId. | [optional] 
 **Type** | **int32** | type,0 - block, 1 - isolate device, 2 - allow from all ips, 3 - allow this ip. | 
 

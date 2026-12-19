@@ -31,6 +31,7 @@ type FileServerGlobalBackupVO struct {
 	RetainUser *bool `json:"retainUser,omitempty"`
 	// Backup data retention, values are as follows: 0 :no limit others:7，30，60，90，180，365.
 	Retention *int32 `json:"retention,omitempty"`
+	// File server configuration.
 	ServerConfig FileServerOpenApiVO `json:"serverConfig"`
 }
 

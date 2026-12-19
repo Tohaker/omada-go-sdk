@@ -21,7 +21,7 @@ var _ MappedNullable = &GlobalSearchResultOpenApiVO{}
 type GlobalSearchResultOpenApiVO struct {
 	// device list result
 	Devices []DeviceGlobalSearchSummary `json:"devices,omitempty"`
-	// site name
+	// Name of each matched site. The map key is the site ID, and the map value is the site name.
 	SiteNames *map[string]string `json:"siteNames,omitempty"`
 }
 

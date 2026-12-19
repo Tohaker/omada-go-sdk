@@ -21,9 +21,9 @@ var _ MappedNullable = &MultiOswPortSelectVO{}
 
 // MultiOswPortSelectVO struct for MultiOswPortSelectVO
 type MultiOswPortSelectVO struct {
-	// Filter conditions in the form of Map.It is effected when [selectAll] is 'true', filter key is the filter field and the value is the filter content.Filter fields include: [connectedStatus], [networkMode], [poeDisplayType], [linkSpeed], [duplex],[switchMac], [switchStatusCategory], [switchSupportPoe], [nativeNetworkId], [networkTagsSetting], [profileId], [operation], [tagIds].
+	// Filter conditions used when selectAll is true. The map key is the filter field (for example connectedStatus, networkMode, linkSpeed, or switchMac), and the map value is the filter content.
 	Filters map[string]map[string]interface{} `json:"filters,omitempty"`
-	// The keywords of the searchIt is effected when [selectAll] is 'true'.
+	// The keywords of the search, should contain at most 128 characters. It is effected when [selectAll] is 'true'.
 	SearchKey *string `json:"searchKey,omitempty"`
 	// Indicates whether select all switch ports.false: include selected switch ports and lags in Parameter [switchList], true: all switch ports and lags but exclude selected switch ports and lags in Parameter [switchList].
 	SelectAll bool `json:"selectAll"`

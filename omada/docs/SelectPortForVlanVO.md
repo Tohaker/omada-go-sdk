@@ -24,12 +24,13 @@ Name | Type | Description | Notes
 **NeedConfirmCascadePort** | Pointer to **bool** | Whether the port needs confirm for being cascade port. | [optional] 
 **NeedConfirmVoiceNetwork** | Pointer to **bool** | When creating single vlan and the port&#39;s voice network is enabled, needConfirmVoiceNetwork is true. | [optional] 
 **OswPortNetworkTagsSetting** | Pointer to **int32** | The port network tag setting. 0:allow all, 1:block all, 2:custom | [optional] 
+**PhysicalType** | Pointer to **int32** | physicalType. 0:普通电口，1:SFP类型端口，2:SFP+类型端口 | [optional] 
 **PortId** | Pointer to **string** | ID, for example: \&quot;1/0/1\&quot; (for switch port), \&quot;3_e3f176e1c95a49849477636c43a49d3f\&quot; (for gateway port). | [optional] 
 **Reasons** | Pointer to **[]int32** | Only valid when editEnable is false. It indicates the reason why the port is not selectable.Each Item should be a value as follows: -2: The port has been added to LAG. Lag member port can not be selected; -8: The port is wan port. Wan port can not be selected; -10: The AP’s LAN port cannot be configured; -12: The port&#39;s tags setting is not custom and therefore it can not be selected when creating multi vlan; -13: The port is stack port. Stack port can not be selected; -14: The number of VLANs has reached the limit of the Easy Managed Switch. | [optional] 
 **SelectByUser** | Pointer to **bool** | Whether the port is selected by user. | [optional] 
 **Type** | Pointer to **int32** | Type. 1: Copper, 2: Combo, 3: SFP | [optional] 
 **UnSelectByUser** | Pointer to **bool** | Whether the auto-select port is unselected by user. | [optional] 
-**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) |  | [optional] 
+**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) | The upper device of the port | [optional] 
 
 ## Methods
 
@@ -549,6 +550,31 @@ SetOswPortNetworkTagsSetting sets OswPortNetworkTagsSetting field to given value
 `func (o *SelectPortForVlanVO) HasOswPortNetworkTagsSetting() bool`
 
 HasOswPortNetworkTagsSetting returns a boolean if a field has been set.
+
+### GetPhysicalType
+
+`func (o *SelectPortForVlanVO) GetPhysicalType() int32`
+
+GetPhysicalType returns the PhysicalType field if non-nil, zero value otherwise.
+
+### GetPhysicalTypeOk
+
+`func (o *SelectPortForVlanVO) GetPhysicalTypeOk() (*int32, bool)`
+
+GetPhysicalTypeOk returns a tuple with the PhysicalType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPhysicalType
+
+`func (o *SelectPortForVlanVO) SetPhysicalType(v int32)`
+
+SetPhysicalType sets PhysicalType field to given value.
+
+### HasPhysicalType
+
+`func (o *SelectPortForVlanVO) HasPhysicalType() bool`
+
+HasPhysicalType returns a boolean if a field has been set.
 
 ### GetPortId
 

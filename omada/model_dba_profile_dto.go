@@ -19,13 +19,13 @@ import (
 // checks if the DBAProfileDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DBAProfileDTO{}
 
-// DBAProfileDTO Device configuration information.If the type of data is 'Object',ignore this field
+// DBAProfileDTO struct for DBAProfileDTO
 type DBAProfileDTO struct {
 	// The value for guaranteed bandwidth is required when the Type is set to ASSURE, ASSURE_MAX, or FIX_ASSURE_MAX. Assure should be within the range of 128 to 1200000, with the unit in kbit/s.
 	Assure *int32 `json:"assure,omitempty"`
 	// DBA ID should be within the range of 1 to 512 and should not be null
 	DbaId int32 `json:"dbaId"`
-	// The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX.Fix should be within the range of 128 to 720000, with the unit in kbit/s.
+	// The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX.Fix should be within the range of 128 to 920256, with the unit in kbit/s.
 	Fix *int32 `json:"fix,omitempty"`
 	// Whether the DBA profile is in use.DBA Profile cannot be deleted if it has already been used. A value of true indicates that it has been used, while false indicates that it has not been used. If this field is not provided, the default value is false.
 	IsInUse *bool `json:"isInUse,omitempty"`

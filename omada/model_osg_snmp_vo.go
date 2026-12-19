@@ -19,8 +19,11 @@ var _ MappedNullable = &OsgSnmpVO{}
 
 // OsgSnmpVO struct for OsgSnmpVO
 type OsgSnmpVO struct {
+	// SNMP contact.
 	Contact *string `json:"contact,omitempty"`
+	// SNMP location.
 	Location *string `json:"location,omitempty"`
+	// SNMP setting type, 0: use site setting, 1: custom.
 	Type *int32 `json:"type,omitempty"`
 }
 

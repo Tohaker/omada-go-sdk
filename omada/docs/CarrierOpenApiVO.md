@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CarrierName** | Pointer to **string** | Carrier Name. | [optional] 
-**Epdgs** | Pointer to [**[]EPDGOpenApiVO**](EPDGOpenApiVO.md) | epdgs | [optional] 
+**CarrierName** | **string** | Carrier Name. | 
+**Epdgs** | [**[]EPDGOpenApiVO**](EPDGOpenApiVO.md) | epdgs | 
 
 ## Methods
 
 ### NewCarrierOpenApiVO
 
-`func NewCarrierOpenApiVO() *CarrierOpenApiVO`
+`func NewCarrierOpenApiVO(carrierName string, epdgs []EPDGOpenApiVO, ) *CarrierOpenApiVO`
 
 NewCarrierOpenApiVO instantiates a new CarrierOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -45,11 +45,6 @@ and a boolean to check if the value has been set.
 
 SetCarrierName sets CarrierName field to given value.
 
-### HasCarrierName
-
-`func (o *CarrierOpenApiVO) HasCarrierName() bool`
-
-HasCarrierName returns a boolean if a field has been set.
 
 ### GetEpdgs
 
@@ -70,11 +65,6 @@ and a boolean to check if the value has been set.
 
 SetEpdgs sets Epdgs field to given value.
 
-### HasEpdgs
-
-`func (o *CarrierOpenApiVO) HasEpdgs() bool`
-
-HasEpdgs returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

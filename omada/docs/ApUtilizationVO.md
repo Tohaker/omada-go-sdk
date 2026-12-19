@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopApByCpuUtility** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopApByMemoryUtility** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
+**TopApByCpuUtility** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top APs by CPU utilization | [optional] 
+**TopApByMemoryUtility** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top APs by memory utilization | [optional] 
 
 ## Methods
 

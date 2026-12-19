@@ -19,7 +19,7 @@ var _ MappedNullable = &DdnsOpenApiVO{}
 
 // DdnsOpenApiVO struct for DdnsOpenApiVO
 type DdnsOpenApiVO struct {
-	// Dynamic DNS custom interval, valid when parameter [server] is 0, 1 or 4, unit: minute
+	// Dynamic DNS custom interval, valid when parameter [server] is 0, 1 or 4, unit: minute. Unit: millisecond.
 	CustomInterval *int32 `json:"customInterval,omitempty"`
 	// Dynamic DNS domainName
 	DomainName *string `json:"domainName,omitempty"`
@@ -39,7 +39,7 @@ type DdnsOpenApiVO struct {
 	Service *int32 `json:"service,omitempty"`
 	// Dynamic DNS enable status
 	Status *bool `json:"status,omitempty"`
-	// Dynamic DNS update interval, unit: hour
+	// Dynamic DNS update interval, unit: hour. Unit: millisecond.
 	UpdateInterval *int32 `json:"updateInterval,omitempty"`
 	// Dynamic DNS updateUrl, valid when parameter [server] is 4
 	UpdateUrl *string `json:"updateUrl,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the PartnerLinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PartnerLinkVO{}
 
-// PartnerLinkVO Mlo link Info
+// PartnerLinkVO struct for PartnerLinkVO
 type PartnerLinkVO struct {
 	// Uplink AP activity: (change of(downBytes+upBytes))/time
 	Activity *int64 `json:"activity,omitempty"`

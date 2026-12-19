@@ -21,6 +21,7 @@ var _ MappedNullable = &PPSKProfileVO{}
 
 // PPSKProfileVO struct for PPSKProfileVO
 type PPSKProfileVO struct {
+	// PPSK Profile expiration time config.
 	Expiration *PPSKExpirationVO `json:"expiration,omitempty"`
 	// PPSK Profile ID
 	Id *string `json:"id,omitempty"`
@@ -28,7 +29,9 @@ type PPSKProfileVO struct {
 	Ppsk []PSKVO `json:"ppsk"`
 	// PPSK Profile Name
 	ProfileName string `json:"profileName"`
+	// PPSK Profile Rate Limit config.
 	RateLimit *PPSKRateLimitSettingVO `json:"rateLimit,omitempty"`
+	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override.
 	Resource *int32 `json:"resource,omitempty"`
 	// Ssid List Bound With PPSK Profile
 	Ssid []string `json:"ssid,omitempty"`

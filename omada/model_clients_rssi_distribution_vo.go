@@ -19,10 +19,15 @@ var _ MappedNullable = &ClientsRssiDistributionVO{}
 
 // ClientsRssiDistributionVO struct for ClientsRssiDistributionVO
 type ClientsRssiDistributionVO struct {
+	// Number of clients with RSSI from -55 dBm inclusive to -45 dBm exclusive.
 	From55To45 *int32 `json:"from55To45,omitempty"`
+	// Number of clients with RSSI from -65 dBm inclusive to -55 dBm exclusive.
 	From65To55 *int32 `json:"from65To55,omitempty"`
+	// Number of clients with RSSI above -72 dBm and below -65 dBm.
 	From71To65 *int32 `json:"from71To65,omitempty"`
+	// Number of clients with RSSI of -72 dBm or lower.
 	LessThan72 *int32 `json:"lessThan72,omitempty"`
+	// Number of clients with RSSI of -45 dBm or higher.
 	MoreThan45 *int32 `json:"moreThan45,omitempty"`
 }
 

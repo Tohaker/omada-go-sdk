@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | Vlan Interface ID | [optional] 
 **VlanId** | Pointer to **int32** | Vlan ID | [optional] 
-**VlanInterfaceId** | Pointer to **string** | Vlan Interface ID | [optional] 
+**VlanInterfaceId** | Pointer to **string** | Vlan Interface ID. The field will be removed in a future release; use id instead. | [optional] 
 **VlanInterfaceName** | Pointer to **string** | Vlan Interface Name | [optional] 
 
 ## Methods
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewVlanInterfaceOpenApiVOWithDefaults instantiates a new VlanInterfaceOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *VlanInterfaceOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *VlanInterfaceOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *VlanInterfaceOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *VlanInterfaceOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetVlanId
 

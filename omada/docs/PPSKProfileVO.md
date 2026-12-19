@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) |  | [optional] 
+**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) | PPSK Profile expiration time config. | [optional] 
 **Id** | Pointer to **string** | PPSK Profile ID | [optional] 
 **Ppsk** | [**[]PSKVO**](PSKVO.md) | PSK List In the PPSK Profile | 
 **ProfileName** | **string** | PPSK Profile Name | 
-**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) |  | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
+**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) | PPSK Profile Rate Limit config. | [optional] 
+**Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override. | [optional] 
 **Ssid** | Pointer to **[]string** | Ssid List Bound With PPSK Profile | [optional] 
 **Type** | Pointer to **int32** | PPSK Profile type: 0：PPSK Without RADIUS; 1: PPSK With Built-In RADIUS. | [optional] 
 

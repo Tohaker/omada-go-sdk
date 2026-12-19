@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **LinkedSpokes** | Pointer to [**[]SdWanLinkedSpoke**](SdWanLinkedSpoke.md) | A list of linked-spokes of the SD-WAN group | [optional] 
 **MemberList** | Pointer to [**[]SdWanMemberInfo**](SdWanMemberInfo.md) | A list of members of the SD-WAN group | [optional] 
 **Name** | Pointer to **string** | The name of the SD-WAN group | [optional] 
-**NatInfo** | Pointer to [**SdWanNatInfo**](SdWanNatInfo.md) |  | [optional] 
+**NatInfo** | Pointer to [**SdWanNatInfo**](SdWanNatInfo.md) | The NAT info of the SD-WAN group | [optional] 
 
 ## Methods
 

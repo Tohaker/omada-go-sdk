@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomConfig** | Pointer to [**SsidVlanCustomSettingOpenApiVO**](SsidVlanCustomSettingOpenApiVO.md) |  | [optional] 
-**Mode** | **int32** | should be a value as follows: 0:Default; 1:Custom. | 
+**CustomConfig** | Pointer to [**SsidVlanCustomSettingOpenApiVO**](SsidVlanCustomSettingOpenApiVO.md) | If mode&#x3D;1, this field must be entered. | [optional] 
+**Mode** | **int32** | SSID VLAN Setting mode. It should be a value as follows: 0:Default; 1:Custom. | 
 
 ## Methods
 

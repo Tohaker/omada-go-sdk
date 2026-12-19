@@ -21,18 +21,27 @@ var _ MappedNullable = &PortalSetting{}
 
 // PortalSetting Portal Setting.
 type PortalSetting struct {
+	// Portal auth timeout setting.Not null when auth type is [No Authentication, Simple Password, RADIUS Server].
 	AuthTimeout AuthTimeoutSetting `json:"authTimeout"`
 	// Auth Type, should be a value as follows: <br/>0：No Authentication; 1：Simple Password;<br/>2: External RADIUS Server; 4：External Portal Server;<br/>11：Hotspot; 15: Ldap; 16: Social Login
 	AuthType int32 `json:"authType"`
+	// Email Portal setting, required when [authType] is 24.
+	Email *EmailSetting `json:"email,omitempty"`
 	// Portal Enable
 	Enable bool `json:"enable"`
+	// External Server Portal setting, required when [authType] is 4.
 	ExternalPortal *ExternalServerPortalSetting `json:"externalPortal,omitempty"`
+	// External RADIUS Portal setting, required when [authType] is 2.
 	ExternalRadius *ExternalRadiusSetting `json:"externalRadius,omitempty"`
+	// Google OAuth setting, required when [authType] is 16 and social auth [enabledTypes] contains 17.
 	Google *GoogleOAuthSettingOpenApiVO `json:"google,omitempty"`
+	// Hotspot enabled type setting, required when Parameter[authType] is 11.
 	Hotspot *HotspotSetting `json:"hotspot,omitempty"`
+	// Hotspot: RADIUS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 8.
 	HotspotRadius *HotspotRadiusSetting `json:"hotspotRadius,omitempty"`
 	// With this option enabled, unauthenticated clients will be redirected to the Portal page when they are trying to browse HTTPS websites.
 	HttpsRedirectEnable bool `json:"httpsRedirectEnable"`
+	// Imported portal page, required when parameter [pageType] is 2
 	ImportedPortalPage *ImportedPortalPageOpenApiVO `json:"importedPortalPage,omitempty"`
 	// LandingPage enum: 1: Redirect to the original URL, 2: Redirect to Promotional URL, 3: Redirect to Logout Page. <br/>With The Original URL selected, clients are directed to the URL they request for after they pass Portal authentication. <br/>With The Promotional URL selected, clients are directed to the specified URL here after they pass Portal authentication. <br/>With The Logout Page selected, clients are directed to the Portal Logout Page after they pass Portal authentication. 
 	LandingPage int32 `json:"landingPage"`
@@ -40,19 +49,25 @@ type PortalSetting struct {
 	LandingUrl *string `json:"landingUrl,omitempty"`
 	// If Parameter [landingPage] is 2(Redirect to Promotional URL),this Parameter is requested, content is http or https.
 	LandingUrlScheme *string `json:"landingUrlScheme,omitempty"`
+	// LDAP Portal setting, required when [authType] is 15.
 	Ldap *LdapSetting `json:"ldap,omitempty"`
 	// Portal Name, should contain 1 to 128 characters
 	Name string `json:"name"`
 	// Lan network ID list bound with this Portal. LAN Network can be created using 'Create LAN network' ('Create LAN network template') interface, and LAN Network ID can be obtained from 'Get LAN network list' ('Get LAN network template list') interface
 	NetworkList []string `json:"networkList,omitempty"`
+	// No Auth Portal setting, required when Parameter[authType] is 0.
 	NoAuth *NoAuthSetting `json:"noAuth,omitempty"`
 	// Page type, should be a value as follows: 1: Use default page, 2: use uploaded page. When [pageType] is null, it defaults to 1
 	PageType *int32 `json:"pageType,omitempty"`
+	// Portal Customize, required when parameter [pageType] is 1 or null
 	PortalCustomize *PortalCustomizeOpenApiVO `json:"portalCustomize,omitempty"`
 	// Portal form ID, required when [authType] is 11 and hotspot [enabledTypes] contains 12.
 	PortalFormId *string `json:"portalFormId,omitempty"`
+	// Simple Password Portal setting, required when Parameter[authType] is 1.
 	SimplePassword *SimplePasswordSetting `json:"simplePassword,omitempty"`
+	// Hotspot: SMS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 6.
 	Sms *SmsSetting `json:"sms,omitempty"`
+	// Social login setting, required when Parameter[authType] is 16. Should be a value as follows:<br/>17: Google
 	SocialLogin *SocialLoginSettingOpenApiVO `json:"socialLogin,omitempty"`
 	// SSID ID list bound with this Portal. SSID can be created using 'Create new SSID' ('Create new SSID template') interface, and SSID ID can be obtained from 'Get SSID list' ('Get SSID template list') interface
 	SsidList []string `json:"ssidList,omitempty"`
@@ -129,6 +144,38 @@ func (o *PortalSetting) GetAuthTypeOk() (*int32, bool) {
 // SetAuthType sets field value
 func (o *PortalSetting) SetAuthType(v int32) {
 	o.AuthType = v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise.
+func (o *PortalSetting) GetEmail() EmailSetting {
+	if o == nil || IsNil(o.Email) {
+		var ret EmailSetting
+		return ret
+	}
+	return *o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortalSetting) GetEmailOk() (*EmailSetting, bool) {
+	if o == nil || IsNil(o.Email) {
+		return nil, false
+	}
+	return o.Email, true
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *PortalSetting) HasEmail() bool {
+	if o != nil && !IsNil(o.Email) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given EmailSetting and assigns it to the Email field.
+func (o *PortalSetting) SetEmail(v EmailSetting) {
+	o.Email = &v
 }
 
 // GetEnable returns the Enable field value
@@ -815,6 +862,9 @@ func (o PortalSetting) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["authTimeout"] = o.AuthTimeout
 	toSerialize["authType"] = o.AuthType
+	if !IsNil(o.Email) {
+		toSerialize["email"] = o.Email
+	}
 	toSerialize["enable"] = o.Enable
 	if !IsNil(o.ExternalPortal) {
 		toSerialize["externalPortal"] = o.ExternalPortal

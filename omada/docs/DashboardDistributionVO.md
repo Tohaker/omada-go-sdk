@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EapDistribution** | Pointer to [**EapDistributionVO**](EapDistributionVO.md) |  | [optional] 
-**SwitchDistribution** | Pointer to [**SwitchDistributionVO**](SwitchDistributionVO.md) |  | [optional] 
+**EapDistribution** | Pointer to [**EapDistributionVO**](EapDistributionVO.md) | EAP client distribution statistics. | [optional] 
+**SwitchDistribution** | Pointer to [**SwitchDistributionVO**](SwitchDistributionVO.md) | Switch client distribution statistics. | [optional] 
 
 ## Methods
 

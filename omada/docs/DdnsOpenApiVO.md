@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomInterval** | Pointer to **int32** | Dynamic DNS custom interval, valid when parameter [server] is 0, 1 or 4, unit: minute | [optional] 
+**CustomInterval** | Pointer to **int32** | Dynamic DNS custom interval, valid when parameter [server] is 0, 1 or 4, unit: minute. Unit: millisecond. | [optional] 
 **DomainName** | Pointer to **string** | Dynamic DNS domainName | [optional] 
 **ExistCustomDdns** | Pointer to **bool** | Whether Custom Service Provider has been configured in the current Dynamic DNS. | [optional] 
 **ExistCustomInterval** | Pointer to **bool** | Whether Custom Update Interval has been configured in the current Dynamic DNS. | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Password** | Pointer to **string** | Dynamic DNS password | [optional] 
 **Service** | Pointer to **int32** | Dynamic DNS service type, 0: DynDNS, 1: NO-IP, 2: Peanuthull, 3: Comexe, 4: Custom, 5: TP-Link DDNS | [optional] 
 **Status** | Pointer to **bool** | Dynamic DNS enable status | [optional] 
-**UpdateInterval** | Pointer to **int32** | Dynamic DNS update interval, unit: hour | [optional] 
+**UpdateInterval** | Pointer to **int32** | Dynamic DNS update interval, unit: hour. Unit: millisecond. | [optional] 
 **UpdateUrl** | Pointer to **string** | Dynamic DNS updateUrl, valid when parameter [server] is 4 | [optional] 
 **Username** | Pointer to **string** | Dynamic DNS username | [optional] 
 

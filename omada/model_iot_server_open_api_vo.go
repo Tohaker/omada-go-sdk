@@ -21,38 +21,38 @@ var _ MappedNullable = &IotServerOpenApiVO{}
 
 // IotServerOpenApiVO struct for IotServerOpenApiVO
 type IotServerOpenApiVO struct {
-	// This parameter becomes mandatory when the authentication method is set to \"Use Token\".<br/>Note:The parameter [clientId] should be 1 ~ 128 characters.
-	AccessTokenIotServer *string `json:"accessToken_iotServer,omitempty"`
+	// This parameter becomes mandatory when the authentication method is set to \"Use Token\".<br/>Note:The parameter [accessToken] should be 1 ~ 128 characters.
+	AccessToken *string `json:"accessToken,omitempty"`
 	// The parameter [authentication] should be a value as follows:[0:Use Token].
-	AuthenticationIotServer int32 `json:"authentication_iotServer"`
+	Authentication int32 `json:"authentication"`
 	// Whether to enable the BLE Periodic Telemetry. When disabled no periodic packets will be uploaded.
-	BlePeriodicTelemetryIotServer bool `json:"blePeriodicTelemetry_iotServer"`
+	BlePeriodicTelemetry bool `json:"blePeriodicTelemetry"`
 	// This parameter becomes mandatory when the authentication method is set to \"Use Token\".<br />Note:The parameter [clientId] should be 1 ~ 128 characters.
-	ClientIdIotServer *string `json:"clientId_iotServer,omitempty"`
+	ClientId *string `json:"clientId,omitempty"`
 	// A switch that controls whether the AP device exclusively reports the count of IoT devices.
-	CountOnlyIotServer *bool `json:"countOnly_iotServer,omitempty"`
+	CountOnly *bool `json:"countOnly,omitempty"`
 	// Supports protocol-based filtering during IoT data reporting processes.<br />The device class list should contain the value as follows: [0:minew; 1:iBeacon; 2:Eddystone].
-	DeviceClassesIotServer []int32 `json:"deviceClasses_iotServer"`
+	DeviceClasses []int32 `json:"deviceClasses"`
 	// Whether to enable the IoT Transport Stream setting.
-	EnableIotServer bool `json:"enable_iotServer"`
+	Enable bool `json:"enable"`
+	// IoT server filter conditions. The map key is the filter type (0: company identifier; 1: vendor; 2: local name; 3: service UUID; 4: MAC OUI; 5: iBeacon UUID; 6: UID; 7: URL), and the map value is the filter value.
+	Filters *map[string][]string `json:"filters,omitempty"`
 	// User-defined settings to manage AP device filtering rules for IoT devices.<br />The parameter [filtersType] should contain the value as follows:[0:Company Identifier; 1:Vendor; 2:Local Name; 3:Service UUID; 4:Mac Oui; 5:iBeacon UUID; 6:UID; 7:URL].
-	FiltersTypeIotServer []int32 `json:"filtersType_iotServer,omitempty"`
-	// The keys in the [filters] map represent the filter types, while the values correspond to the specific filtering criteria or values associated with each filter type.<br />Note:<br />Filter type = 0, The Company Identifier must conform to a 4-digit or 6-digit hexadecimal encoding. It is only applicable to ibeacon devices<br />Filter type = 1, The Vendor should not exceed 255 bytes in length.<br />Filter type = 2, The Local Name should not exceed 120 bytes in length. It is only applicable to minew devices.<br />Filter type = 3, The Service UUID must conform to a 4-digit hexadecimal encoding. It is only applicable to minew and eddystone devices.<br />Filter type = 4, The Mac Oui must conform to a 6-digit hexadecimal encoding.<br />Filter type = 5, The iBeacon UUID must conform to a 32-digit hexadecimal encoding. It is only applicable to iBeacon devices.<br />Filter type = 6, The UID must conform to a 20-digit or 32-digit hexadecimal encoding. It is only applicable to eddystone devices.<br />Filter type = 7, The URL should not include a scheme. It is only applicable to eddystone devices.<br />
-	FiltersIotServer *map[string][]string `json:"filters_iotServer,omitempty"`
+	FiltersType []int32 `json:"filtersType,omitempty"`
 	// The IoT Transport Stream entry ID.
 	Id *string `json:"id,omitempty"`
 	// IoT Transport Stream setting name.
-	NameIotServer string `json:"name_iotServer"`
+	Name string `json:"name"`
 	// Whether to enable the BLE Data Forwarding. When enabled, the AP directly reports the Bluetooth packet rawData to the server.
-	RawDataIotServer bool `json:"rawData_iotServer"`
+	RawData bool `json:"rawData"`
 	// Data reporting interval configuration for AP devices in IoT systems.
-	ReportIntervalIotServer *int32 `json:"reportInterval_iotServer,omitempty"`
+	ReportInterval *int32 `json:"reportInterval,omitempty"`
 	// The signal strength reporting format currently supports five types: [0:Average; 1:Max; 2:Last; 3:Smooth; 4:Bulk].
-	RssiFormatIotServer int32 `json:"rssiFormat_iotServer"`
+	RssiFormat int32 `json:"rssiFormat"`
 	// The server type should be a value as follows: [0: http].
-	ServerTypeIotServer int32 `json:"serverType_iotServer"`
+	ServerType int32 `json:"serverType"`
 	// If the service type is http, the server URL must start with http://.
-	ServerUrlIotServer string `json:"serverUrl_iotServer"`
+	ServerUrl string `json:"serverUrl"`
 }
 
 type _IotServerOpenApiVO IotServerOpenApiVO
@@ -61,17 +61,17 @@ type _IotServerOpenApiVO IotServerOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIotServerOpenApiVO(authenticationIotServer int32, blePeriodicTelemetryIotServer bool, deviceClassesIotServer []int32, enableIotServer bool, nameIotServer string, rawDataIotServer bool, rssiFormatIotServer int32, serverTypeIotServer int32, serverUrlIotServer string) *IotServerOpenApiVO {
+func NewIotServerOpenApiVO(authentication int32, blePeriodicTelemetry bool, deviceClasses []int32, enable bool, name string, rawData bool, rssiFormat int32, serverType int32, serverUrl string) *IotServerOpenApiVO {
 	this := IotServerOpenApiVO{}
-	this.AuthenticationIotServer = authenticationIotServer
-	this.BlePeriodicTelemetryIotServer = blePeriodicTelemetryIotServer
-	this.DeviceClassesIotServer = deviceClassesIotServer
-	this.EnableIotServer = enableIotServer
-	this.NameIotServer = nameIotServer
-	this.RawDataIotServer = rawDataIotServer
-	this.RssiFormatIotServer = rssiFormatIotServer
-	this.ServerTypeIotServer = serverTypeIotServer
-	this.ServerUrlIotServer = serverUrlIotServer
+	this.Authentication = authentication
+	this.BlePeriodicTelemetry = blePeriodicTelemetry
+	this.DeviceClasses = deviceClasses
+	this.Enable = enable
+	this.Name = name
+	this.RawData = rawData
+	this.RssiFormat = rssiFormat
+	this.ServerType = serverType
+	this.ServerUrl = serverUrl
 	return &this
 }
 
@@ -83,260 +83,260 @@ func NewIotServerOpenApiVOWithDefaults() *IotServerOpenApiVO {
 	return &this
 }
 
-// GetAccessTokenIotServer returns the AccessTokenIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetAccessTokenIotServer() string {
-	if o == nil || IsNil(o.AccessTokenIotServer) {
+// GetAccessToken returns the AccessToken field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetAccessToken() string {
+	if o == nil || IsNil(o.AccessToken) {
 		var ret string
 		return ret
 	}
-	return *o.AccessTokenIotServer
+	return *o.AccessToken
 }
 
-// GetAccessTokenIotServerOk returns a tuple with the AccessTokenIotServer field value if set, nil otherwise
+// GetAccessTokenOk returns a tuple with the AccessToken field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetAccessTokenIotServerOk() (*string, bool) {
-	if o == nil || IsNil(o.AccessTokenIotServer) {
+func (o *IotServerOpenApiVO) GetAccessTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.AccessToken) {
 		return nil, false
 	}
-	return o.AccessTokenIotServer, true
+	return o.AccessToken, true
 }
 
-// HasAccessTokenIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasAccessTokenIotServer() bool {
-	if o != nil && !IsNil(o.AccessTokenIotServer) {
+// HasAccessToken returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasAccessToken() bool {
+	if o != nil && !IsNil(o.AccessToken) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessTokenIotServer gets a reference to the given string and assigns it to the AccessTokenIotServer field.
-func (o *IotServerOpenApiVO) SetAccessTokenIotServer(v string) {
-	o.AccessTokenIotServer = &v
+// SetAccessToken gets a reference to the given string and assigns it to the AccessToken field.
+func (o *IotServerOpenApiVO) SetAccessToken(v string) {
+	o.AccessToken = &v
 }
 
-// GetAuthenticationIotServer returns the AuthenticationIotServer field value
-func (o *IotServerOpenApiVO) GetAuthenticationIotServer() int32 {
+// GetAuthentication returns the Authentication field value
+func (o *IotServerOpenApiVO) GetAuthentication() int32 {
 	if o == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.AuthenticationIotServer
+	return o.Authentication
 }
 
-// GetAuthenticationIotServerOk returns a tuple with the AuthenticationIotServer field value
+// GetAuthenticationOk returns a tuple with the Authentication field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetAuthenticationIotServerOk() (*int32, bool) {
+func (o *IotServerOpenApiVO) GetAuthenticationOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.AuthenticationIotServer, true
+	return &o.Authentication, true
 }
 
-// SetAuthenticationIotServer sets field value
-func (o *IotServerOpenApiVO) SetAuthenticationIotServer(v int32) {
-	o.AuthenticationIotServer = v
+// SetAuthentication sets field value
+func (o *IotServerOpenApiVO) SetAuthentication(v int32) {
+	o.Authentication = v
 }
 
-// GetBlePeriodicTelemetryIotServer returns the BlePeriodicTelemetryIotServer field value
-func (o *IotServerOpenApiVO) GetBlePeriodicTelemetryIotServer() bool {
+// GetBlePeriodicTelemetry returns the BlePeriodicTelemetry field value
+func (o *IotServerOpenApiVO) GetBlePeriodicTelemetry() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.BlePeriodicTelemetryIotServer
+	return o.BlePeriodicTelemetry
 }
 
-// GetBlePeriodicTelemetryIotServerOk returns a tuple with the BlePeriodicTelemetryIotServer field value
+// GetBlePeriodicTelemetryOk returns a tuple with the BlePeriodicTelemetry field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetBlePeriodicTelemetryIotServerOk() (*bool, bool) {
+func (o *IotServerOpenApiVO) GetBlePeriodicTelemetryOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.BlePeriodicTelemetryIotServer, true
+	return &o.BlePeriodicTelemetry, true
 }
 
-// SetBlePeriodicTelemetryIotServer sets field value
-func (o *IotServerOpenApiVO) SetBlePeriodicTelemetryIotServer(v bool) {
-	o.BlePeriodicTelemetryIotServer = v
+// SetBlePeriodicTelemetry sets field value
+func (o *IotServerOpenApiVO) SetBlePeriodicTelemetry(v bool) {
+	o.BlePeriodicTelemetry = v
 }
 
-// GetClientIdIotServer returns the ClientIdIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetClientIdIotServer() string {
-	if o == nil || IsNil(o.ClientIdIotServer) {
+// GetClientId returns the ClientId field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetClientId() string {
+	if o == nil || IsNil(o.ClientId) {
 		var ret string
 		return ret
 	}
-	return *o.ClientIdIotServer
+	return *o.ClientId
 }
 
-// GetClientIdIotServerOk returns a tuple with the ClientIdIotServer field value if set, nil otherwise
+// GetClientIdOk returns a tuple with the ClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetClientIdIotServerOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientIdIotServer) {
+func (o *IotServerOpenApiVO) GetClientIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientId) {
 		return nil, false
 	}
-	return o.ClientIdIotServer, true
+	return o.ClientId, true
 }
 
-// HasClientIdIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasClientIdIotServer() bool {
-	if o != nil && !IsNil(o.ClientIdIotServer) {
+// HasClientId returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasClientId() bool {
+	if o != nil && !IsNil(o.ClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetClientIdIotServer gets a reference to the given string and assigns it to the ClientIdIotServer field.
-func (o *IotServerOpenApiVO) SetClientIdIotServer(v string) {
-	o.ClientIdIotServer = &v
+// SetClientId gets a reference to the given string and assigns it to the ClientId field.
+func (o *IotServerOpenApiVO) SetClientId(v string) {
+	o.ClientId = &v
 }
 
-// GetCountOnlyIotServer returns the CountOnlyIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetCountOnlyIotServer() bool {
-	if o == nil || IsNil(o.CountOnlyIotServer) {
+// GetCountOnly returns the CountOnly field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetCountOnly() bool {
+	if o == nil || IsNil(o.CountOnly) {
 		var ret bool
 		return ret
 	}
-	return *o.CountOnlyIotServer
+	return *o.CountOnly
 }
 
-// GetCountOnlyIotServerOk returns a tuple with the CountOnlyIotServer field value if set, nil otherwise
+// GetCountOnlyOk returns a tuple with the CountOnly field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetCountOnlyIotServerOk() (*bool, bool) {
-	if o == nil || IsNil(o.CountOnlyIotServer) {
+func (o *IotServerOpenApiVO) GetCountOnlyOk() (*bool, bool) {
+	if o == nil || IsNil(o.CountOnly) {
 		return nil, false
 	}
-	return o.CountOnlyIotServer, true
+	return o.CountOnly, true
 }
 
-// HasCountOnlyIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasCountOnlyIotServer() bool {
-	if o != nil && !IsNil(o.CountOnlyIotServer) {
+// HasCountOnly returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasCountOnly() bool {
+	if o != nil && !IsNil(o.CountOnly) {
 		return true
 	}
 
 	return false
 }
 
-// SetCountOnlyIotServer gets a reference to the given bool and assigns it to the CountOnlyIotServer field.
-func (o *IotServerOpenApiVO) SetCountOnlyIotServer(v bool) {
-	o.CountOnlyIotServer = &v
+// SetCountOnly gets a reference to the given bool and assigns it to the CountOnly field.
+func (o *IotServerOpenApiVO) SetCountOnly(v bool) {
+	o.CountOnly = &v
 }
 
-// GetDeviceClassesIotServer returns the DeviceClassesIotServer field value
-func (o *IotServerOpenApiVO) GetDeviceClassesIotServer() []int32 {
+// GetDeviceClasses returns the DeviceClasses field value
+func (o *IotServerOpenApiVO) GetDeviceClasses() []int32 {
 	if o == nil {
 		var ret []int32
 		return ret
 	}
 
-	return o.DeviceClassesIotServer
+	return o.DeviceClasses
 }
 
-// GetDeviceClassesIotServerOk returns a tuple with the DeviceClassesIotServer field value
+// GetDeviceClassesOk returns a tuple with the DeviceClasses field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetDeviceClassesIotServerOk() ([]int32, bool) {
+func (o *IotServerOpenApiVO) GetDeviceClassesOk() ([]int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.DeviceClassesIotServer, true
+	return o.DeviceClasses, true
 }
 
-// SetDeviceClassesIotServer sets field value
-func (o *IotServerOpenApiVO) SetDeviceClassesIotServer(v []int32) {
-	o.DeviceClassesIotServer = v
+// SetDeviceClasses sets field value
+func (o *IotServerOpenApiVO) SetDeviceClasses(v []int32) {
+	o.DeviceClasses = v
 }
 
-// GetEnableIotServer returns the EnableIotServer field value
-func (o *IotServerOpenApiVO) GetEnableIotServer() bool {
+// GetEnable returns the Enable field value
+func (o *IotServerOpenApiVO) GetEnable() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.EnableIotServer
+	return o.Enable
 }
 
-// GetEnableIotServerOk returns a tuple with the EnableIotServer field value
+// GetEnableOk returns a tuple with the Enable field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetEnableIotServerOk() (*bool, bool) {
+func (o *IotServerOpenApiVO) GetEnableOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.EnableIotServer, true
+	return &o.Enable, true
 }
 
-// SetEnableIotServer sets field value
-func (o *IotServerOpenApiVO) SetEnableIotServer(v bool) {
-	o.EnableIotServer = v
+// SetEnable sets field value
+func (o *IotServerOpenApiVO) SetEnable(v bool) {
+	o.Enable = v
 }
 
-// GetFiltersTypeIotServer returns the FiltersTypeIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetFiltersTypeIotServer() []int32 {
-	if o == nil || IsNil(o.FiltersTypeIotServer) {
-		var ret []int32
-		return ret
-	}
-	return o.FiltersTypeIotServer
-}
-
-// GetFiltersTypeIotServerOk returns a tuple with the FiltersTypeIotServer field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetFiltersTypeIotServerOk() ([]int32, bool) {
-	if o == nil || IsNil(o.FiltersTypeIotServer) {
-		return nil, false
-	}
-	return o.FiltersTypeIotServer, true
-}
-
-// HasFiltersTypeIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasFiltersTypeIotServer() bool {
-	if o != nil && !IsNil(o.FiltersTypeIotServer) {
-		return true
-	}
-
-	return false
-}
-
-// SetFiltersTypeIotServer gets a reference to the given []int32 and assigns it to the FiltersTypeIotServer field.
-func (o *IotServerOpenApiVO) SetFiltersTypeIotServer(v []int32) {
-	o.FiltersTypeIotServer = v
-}
-
-// GetFiltersIotServer returns the FiltersIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetFiltersIotServer() map[string][]string {
-	if o == nil || IsNil(o.FiltersIotServer) {
+// GetFilters returns the Filters field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetFilters() map[string][]string {
+	if o == nil || IsNil(o.Filters) {
 		var ret map[string][]string
 		return ret
 	}
-	return *o.FiltersIotServer
+	return *o.Filters
 }
 
-// GetFiltersIotServerOk returns a tuple with the FiltersIotServer field value if set, nil otherwise
+// GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetFiltersIotServerOk() (*map[string][]string, bool) {
-	if o == nil || IsNil(o.FiltersIotServer) {
+func (o *IotServerOpenApiVO) GetFiltersOk() (*map[string][]string, bool) {
+	if o == nil || IsNil(o.Filters) {
 		return nil, false
 	}
-	return o.FiltersIotServer, true
+	return o.Filters, true
 }
 
-// HasFiltersIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasFiltersIotServer() bool {
-	if o != nil && !IsNil(o.FiltersIotServer) {
+// HasFilters returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasFilters() bool {
+	if o != nil && !IsNil(o.Filters) {
 		return true
 	}
 
 	return false
 }
 
-// SetFiltersIotServer gets a reference to the given map[string][]string and assigns it to the FiltersIotServer field.
-func (o *IotServerOpenApiVO) SetFiltersIotServer(v map[string][]string) {
-	o.FiltersIotServer = &v
+// SetFilters gets a reference to the given map[string][]string and assigns it to the Filters field.
+func (o *IotServerOpenApiVO) SetFilters(v map[string][]string) {
+	o.Filters = &v
+}
+
+// GetFiltersType returns the FiltersType field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetFiltersType() []int32 {
+	if o == nil || IsNil(o.FiltersType) {
+		var ret []int32
+		return ret
+	}
+	return o.FiltersType
+}
+
+// GetFiltersTypeOk returns a tuple with the FiltersType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IotServerOpenApiVO) GetFiltersTypeOk() ([]int32, bool) {
+	if o == nil || IsNil(o.FiltersType) {
+		return nil, false
+	}
+	return o.FiltersType, true
+}
+
+// HasFiltersType returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasFiltersType() bool {
+	if o != nil && !IsNil(o.FiltersType) {
+		return true
+	}
+
+	return false
+}
+
+// SetFiltersType gets a reference to the given []int32 and assigns it to the FiltersType field.
+func (o *IotServerOpenApiVO) SetFiltersType(v []int32) {
+	o.FiltersType = v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -371,156 +371,156 @@ func (o *IotServerOpenApiVO) SetId(v string) {
 	o.Id = &v
 }
 
-// GetNameIotServer returns the NameIotServer field value
-func (o *IotServerOpenApiVO) GetNameIotServer() string {
+// GetName returns the Name field value
+func (o *IotServerOpenApiVO) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.NameIotServer
+	return o.Name
 }
 
-// GetNameIotServerOk returns a tuple with the NameIotServer field value
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetNameIotServerOk() (*string, bool) {
+func (o *IotServerOpenApiVO) GetNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.NameIotServer, true
+	return &o.Name, true
 }
 
-// SetNameIotServer sets field value
-func (o *IotServerOpenApiVO) SetNameIotServer(v string) {
-	o.NameIotServer = v
+// SetName sets field value
+func (o *IotServerOpenApiVO) SetName(v string) {
+	o.Name = v
 }
 
-// GetRawDataIotServer returns the RawDataIotServer field value
-func (o *IotServerOpenApiVO) GetRawDataIotServer() bool {
+// GetRawData returns the RawData field value
+func (o *IotServerOpenApiVO) GetRawData() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.RawDataIotServer
+	return o.RawData
 }
 
-// GetRawDataIotServerOk returns a tuple with the RawDataIotServer field value
+// GetRawDataOk returns a tuple with the RawData field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetRawDataIotServerOk() (*bool, bool) {
+func (o *IotServerOpenApiVO) GetRawDataOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.RawDataIotServer, true
+	return &o.RawData, true
 }
 
-// SetRawDataIotServer sets field value
-func (o *IotServerOpenApiVO) SetRawDataIotServer(v bool) {
-	o.RawDataIotServer = v
+// SetRawData sets field value
+func (o *IotServerOpenApiVO) SetRawData(v bool) {
+	o.RawData = v
 }
 
-// GetReportIntervalIotServer returns the ReportIntervalIotServer field value if set, zero value otherwise.
-func (o *IotServerOpenApiVO) GetReportIntervalIotServer() int32 {
-	if o == nil || IsNil(o.ReportIntervalIotServer) {
+// GetReportInterval returns the ReportInterval field value if set, zero value otherwise.
+func (o *IotServerOpenApiVO) GetReportInterval() int32 {
+	if o == nil || IsNil(o.ReportInterval) {
 		var ret int32
 		return ret
 	}
-	return *o.ReportIntervalIotServer
+	return *o.ReportInterval
 }
 
-// GetReportIntervalIotServerOk returns a tuple with the ReportIntervalIotServer field value if set, nil otherwise
+// GetReportIntervalOk returns a tuple with the ReportInterval field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetReportIntervalIotServerOk() (*int32, bool) {
-	if o == nil || IsNil(o.ReportIntervalIotServer) {
+func (o *IotServerOpenApiVO) GetReportIntervalOk() (*int32, bool) {
+	if o == nil || IsNil(o.ReportInterval) {
 		return nil, false
 	}
-	return o.ReportIntervalIotServer, true
+	return o.ReportInterval, true
 }
 
-// HasReportIntervalIotServer returns a boolean if a field has been set.
-func (o *IotServerOpenApiVO) HasReportIntervalIotServer() bool {
-	if o != nil && !IsNil(o.ReportIntervalIotServer) {
+// HasReportInterval returns a boolean if a field has been set.
+func (o *IotServerOpenApiVO) HasReportInterval() bool {
+	if o != nil && !IsNil(o.ReportInterval) {
 		return true
 	}
 
 	return false
 }
 
-// SetReportIntervalIotServer gets a reference to the given int32 and assigns it to the ReportIntervalIotServer field.
-func (o *IotServerOpenApiVO) SetReportIntervalIotServer(v int32) {
-	o.ReportIntervalIotServer = &v
+// SetReportInterval gets a reference to the given int32 and assigns it to the ReportInterval field.
+func (o *IotServerOpenApiVO) SetReportInterval(v int32) {
+	o.ReportInterval = &v
 }
 
-// GetRssiFormatIotServer returns the RssiFormatIotServer field value
-func (o *IotServerOpenApiVO) GetRssiFormatIotServer() int32 {
+// GetRssiFormat returns the RssiFormat field value
+func (o *IotServerOpenApiVO) GetRssiFormat() int32 {
 	if o == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.RssiFormatIotServer
+	return o.RssiFormat
 }
 
-// GetRssiFormatIotServerOk returns a tuple with the RssiFormatIotServer field value
+// GetRssiFormatOk returns a tuple with the RssiFormat field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetRssiFormatIotServerOk() (*int32, bool) {
+func (o *IotServerOpenApiVO) GetRssiFormatOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.RssiFormatIotServer, true
+	return &o.RssiFormat, true
 }
 
-// SetRssiFormatIotServer sets field value
-func (o *IotServerOpenApiVO) SetRssiFormatIotServer(v int32) {
-	o.RssiFormatIotServer = v
+// SetRssiFormat sets field value
+func (o *IotServerOpenApiVO) SetRssiFormat(v int32) {
+	o.RssiFormat = v
 }
 
-// GetServerTypeIotServer returns the ServerTypeIotServer field value
-func (o *IotServerOpenApiVO) GetServerTypeIotServer() int32 {
+// GetServerType returns the ServerType field value
+func (o *IotServerOpenApiVO) GetServerType() int32 {
 	if o == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.ServerTypeIotServer
+	return o.ServerType
 }
 
-// GetServerTypeIotServerOk returns a tuple with the ServerTypeIotServer field value
+// GetServerTypeOk returns a tuple with the ServerType field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetServerTypeIotServerOk() (*int32, bool) {
+func (o *IotServerOpenApiVO) GetServerTypeOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ServerTypeIotServer, true
+	return &o.ServerType, true
 }
 
-// SetServerTypeIotServer sets field value
-func (o *IotServerOpenApiVO) SetServerTypeIotServer(v int32) {
-	o.ServerTypeIotServer = v
+// SetServerType sets field value
+func (o *IotServerOpenApiVO) SetServerType(v int32) {
+	o.ServerType = v
 }
 
-// GetServerUrlIotServer returns the ServerUrlIotServer field value
-func (o *IotServerOpenApiVO) GetServerUrlIotServer() string {
+// GetServerUrl returns the ServerUrl field value
+func (o *IotServerOpenApiVO) GetServerUrl() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ServerUrlIotServer
+	return o.ServerUrl
 }
 
-// GetServerUrlIotServerOk returns a tuple with the ServerUrlIotServer field value
+// GetServerUrlOk returns a tuple with the ServerUrl field value
 // and a boolean to check if the value has been set.
-func (o *IotServerOpenApiVO) GetServerUrlIotServerOk() (*string, bool) {
+func (o *IotServerOpenApiVO) GetServerUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ServerUrlIotServer, true
+	return &o.ServerUrl, true
 }
 
-// SetServerUrlIotServer sets field value
-func (o *IotServerOpenApiVO) SetServerUrlIotServer(v string) {
-	o.ServerUrlIotServer = v
+// SetServerUrl sets field value
+func (o *IotServerOpenApiVO) SetServerUrl(v string) {
+	o.ServerUrl = v
 }
 
 func (o IotServerOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -533,36 +533,36 @@ func (o IotServerOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o IotServerOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AccessTokenIotServer) {
-		toSerialize["accessToken_iotServer"] = o.AccessTokenIotServer
+	if !IsNil(o.AccessToken) {
+		toSerialize["accessToken"] = o.AccessToken
 	}
-	toSerialize["authentication_iotServer"] = o.AuthenticationIotServer
-	toSerialize["blePeriodicTelemetry_iotServer"] = o.BlePeriodicTelemetryIotServer
-	if !IsNil(o.ClientIdIotServer) {
-		toSerialize["clientId_iotServer"] = o.ClientIdIotServer
+	toSerialize["authentication"] = o.Authentication
+	toSerialize["blePeriodicTelemetry"] = o.BlePeriodicTelemetry
+	if !IsNil(o.ClientId) {
+		toSerialize["clientId"] = o.ClientId
 	}
-	if !IsNil(o.CountOnlyIotServer) {
-		toSerialize["countOnly_iotServer"] = o.CountOnlyIotServer
+	if !IsNil(o.CountOnly) {
+		toSerialize["countOnly"] = o.CountOnly
 	}
-	toSerialize["deviceClasses_iotServer"] = o.DeviceClassesIotServer
-	toSerialize["enable_iotServer"] = o.EnableIotServer
-	if !IsNil(o.FiltersTypeIotServer) {
-		toSerialize["filtersType_iotServer"] = o.FiltersTypeIotServer
+	toSerialize["deviceClasses"] = o.DeviceClasses
+	toSerialize["enable"] = o.Enable
+	if !IsNil(o.Filters) {
+		toSerialize["filters"] = o.Filters
 	}
-	if !IsNil(o.FiltersIotServer) {
-		toSerialize["filters_iotServer"] = o.FiltersIotServer
+	if !IsNil(o.FiltersType) {
+		toSerialize["filtersType"] = o.FiltersType
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	toSerialize["name_iotServer"] = o.NameIotServer
-	toSerialize["rawData_iotServer"] = o.RawDataIotServer
-	if !IsNil(o.ReportIntervalIotServer) {
-		toSerialize["reportInterval_iotServer"] = o.ReportIntervalIotServer
+	toSerialize["name"] = o.Name
+	toSerialize["rawData"] = o.RawData
+	if !IsNil(o.ReportInterval) {
+		toSerialize["reportInterval"] = o.ReportInterval
 	}
-	toSerialize["rssiFormat_iotServer"] = o.RssiFormatIotServer
-	toSerialize["serverType_iotServer"] = o.ServerTypeIotServer
-	toSerialize["serverUrl_iotServer"] = o.ServerUrlIotServer
+	toSerialize["rssiFormat"] = o.RssiFormat
+	toSerialize["serverType"] = o.ServerType
+	toSerialize["serverUrl"] = o.ServerUrl
 	return toSerialize, nil
 }
 
@@ -571,15 +571,15 @@ func (o *IotServerOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"authentication_iotServer",
-		"blePeriodicTelemetry_iotServer",
-		"deviceClasses_iotServer",
-		"enable_iotServer",
-		"name_iotServer",
-		"rawData_iotServer",
-		"rssiFormat_iotServer",
-		"serverType_iotServer",
-		"serverUrl_iotServer",
+		"authentication",
+		"blePeriodicTelemetry",
+		"deviceClasses",
+		"enable",
+		"name",
+		"rawData",
+		"rssiFormat",
+		"serverType",
+		"serverUrl",
 	}
 
 	allProperties := make(map[string]interface{})

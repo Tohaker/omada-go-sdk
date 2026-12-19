@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DnsType** | **int32** | DNS Address Type, 0: dynamic, 1: static. | 
 **GetIpv6Type** | **int32** | It should be a value as follows: 0: SLAAC; 1: DHCPv6; 2: specified; 3: auto; 4:non-address. | 
-**PrefixEnable** | **bool** |  | 
+**PrefixEnable** | **bool** | Prefix Delegation: 0&#x3D;Disable, 1&#x3D;Enable (Default) | 
 **PrefixSize** | Pointer to **int32** | It is required when [prefixEnable] is true, which ranges from 48 ~ 64. | [optional] 
 **PrimaryDns** | Pointer to **string** | It is required when [dnsType] is 1. | [optional] 
 **SecondaryDns** | Pointer to **string** | It takes effect when [dnsType] is 1 | [optional] 

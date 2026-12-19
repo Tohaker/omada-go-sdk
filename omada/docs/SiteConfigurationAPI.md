@@ -1,6 +1,6 @@
 # SiteConfigurationAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -10,33 +10,34 @@ Method | HTTP request | Description
 [**GetDisasterModeStatus**](SiteConfigurationAPI.md#getdisastermodestatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster | Get the status of disaster modes in Japan
 [**GetExistSiteSettingByOpenApi**](SiteConfigurationAPI.md#getexistsitesettingbyopenapi) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/exist | Query site setting exist or not
 [**GetJumboSetting**](SiteConfigurationAPI.md#getjumbosetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/jumbo | Get site jumbo setting
-[**GetLagHashAlgSetting**](SiteConfigurationAPI.md#getlaghashalgsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg | Get site lag hash algorithm setting
-[**GetLldpSetting**](SiteConfigurationAPI.md#getlldpsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lldp | Get site lldp setting
+[**GetLagHashAlgSetting**](SiteConfigurationAPI.md#getlaghashalgsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg | Get site LAG hash algorithm setting
+[**GetLldpSetting**](SiteConfigurationAPI.md#getlldpsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lldp | Get site LLDP setting
 [**GetMeshSetting**](SiteConfigurationAPI.md#getmeshsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mesh | Get site mesh setting
 [**GetMulticastRateLimitByOpenApi**](SiteConfigurationAPI.md#getmulticastratelimitbyopenapi) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit | Get site multicast rate limit setting
 [**GetOmadacDstInfo**](SiteConfigurationAPI.md#getomadacdstinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/dst-info | Get site DST
 [**GetPortalLogoutDomainSetting**](SiteConfigurationAPI.md#getportallogoutdomainsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/portal-logout | Get portal logout domain setting
 [**GetRemoteLoggingSetting**](SiteConfigurationAPI.md#getremoteloggingsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/remote-logging | Get site remote logging setting
 [**GetRoamingSetting**](SiteConfigurationAPI.md#getroamingsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/roaming | Get site roaming setting
-[**GetSiteLedSetting**](SiteConfigurationAPI.md#getsiteledsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/led | Get site led setting
+[**GetSiteLedSetting**](SiteConfigurationAPI.md#getsiteledsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/led | Get site LED setting
 [**GetSiteRememberSettingByOpenApi**](SiteConfigurationAPI.md#getsiteremembersettingbyopenapi) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/remember-device | Get site remember device setting
-[**GetSiteSettingCap**](SiteConfigurationAPI.md#getsitesettingcap) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capacity | Get site capabilities.
+[**GetSiteSettingCap**](SiteConfigurationAPI.md#getsitesettingcap) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capacity | Get site capabilities
 [**GetSiteSpecification**](SiteConfigurationAPI.md#getsitespecification) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/specification | Get site functional specifications
 [**GetSiteSupportSwitchInfo**](SiteConfigurationAPI.md#getsitesupportswitchinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-support | Get supported switch types information for the site
 [**ModifyDisasterModeStatus**](SiteConfigurationAPI.md#modifydisastermodestatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/disaster | Modify the status of disaster modes in Japan
 [**ModifySiteRememberSettingByOpenApi**](SiteConfigurationAPI.md#modifysiteremembersettingbyopenapi) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/remember-device | Modify site remember device setting
+[**QuerySiteConfigVer1**](SiteConfigurationAPI.md#querysiteconfigver1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/gateway-feature-version | Query site config version
 [**UpdateBandSteeringSetting**](SiteConfigurationAPI.md#updatebandsteeringsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/band-steering | Modify site band steering setting
 [**UpdateBeaconControlSetting**](SiteConfigurationAPI.md#updatebeaconcontrolsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/beacon-control | Modify site beacon control setting
 [**UpdateChannelLimitSetting**](SiteConfigurationAPI.md#updatechannellimitsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/channel-limit | Modify site channel limit setting
-[**UpdateLldpSetting**](SiteConfigurationAPI.md#updatelldpsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lldp | Modify site lldp setting
+[**UpdateLldpSetting**](SiteConfigurationAPI.md#updatelldpsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lldp | Modify site LLDP setting
 [**UpdateMcastRateLimitSettingByOpenApi**](SiteConfigurationAPI.md#updatemcastratelimitsettingbyopenapi) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/multicast-rate-limit | Modify site multicast rate limit setting
 [**UpdateMeshSetting**](SiteConfigurationAPI.md#updatemeshsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/mesh | Modify site mesh setting
 [**UpdatePortalLogoutDomainSetting**](SiteConfigurationAPI.md#updateportallogoutdomainsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/portal-logout | Modify portal logout domain setting
 [**UpdateRemoteLoggingSetting**](SiteConfigurationAPI.md#updateremoteloggingsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/remote-logging | Modify site remote logging setting
 [**UpdateRoamingSetting**](SiteConfigurationAPI.md#updateroamingsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/roaming | Modify site roaming setting
 [**UpdateSiteJumboSetting**](SiteConfigurationAPI.md#updatesitejumbosetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/jumbo | Modify site jumbo setting
-[**UpdateSiteLagHashAlgSetting**](SiteConfigurationAPI.md#updatesitelaghashalgsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg | Modify site lag hash algorithm setting
-[**UpdateSiteLedSetting**](SiteConfigurationAPI.md#updatesiteledsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/led | Modify site led setting
+[**UpdateSiteLagHashAlgSetting**](SiteConfigurationAPI.md#updatesitelaghashalgsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/lag-hash-alg | Modify site LAG hash algorithm setting
+[**UpdateSiteLedSetting**](SiteConfigurationAPI.md#updatesiteledsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/led | Modify site LED setting
 
 
 
@@ -62,7 +63,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -83,7 +84,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -135,7 +136,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -156,7 +157,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -208,7 +209,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -229,7 +230,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -427,7 +428,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -448,7 +449,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -482,7 +483,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteLagHashAlgOpenApiVO GetLagHashAlgSetting(ctx, omadacId, siteId).Execute()
 
-Get site lag hash algorithm setting
+Get site LAG hash algorithm setting
 
 
 
@@ -500,7 +501,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -521,7 +522,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -555,7 +556,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteLldpSetting GetLldpSetting(ctx, omadacId, siteId).Execute()
 
-Get site lldp setting
+Get site LLDP setting
 
 
 
@@ -573,7 +574,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -594,7 +595,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -646,7 +647,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -667,7 +668,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -719,7 +720,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -740,7 +741,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -938,7 +939,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -959,7 +960,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1011,7 +1012,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1032,7 +1033,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1066,7 +1067,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteLedSetting GetSiteLedSetting(ctx, omadacId, siteId).Execute()
 
-Get site led setting
+Get site LED setting
 
 
 
@@ -1084,7 +1085,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1105,7 +1106,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1212,7 +1213,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSiteSettingCapOpenApiVO GetSiteSettingCap(ctx, omadacId, siteId).Execute()
 
-Get site capabilities.
+Get site capabilities
 
 
 
@@ -1577,6 +1578,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## QuerySiteConfigVer1
+
+> OperationResponseSiteConfigVersionVO QuerySiteConfigVer1(ctx, omadacId, siteId).Execute()
+
+Query site config version
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SiteConfigurationAPI.QuerySiteConfigVer1(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SiteConfigurationAPI.QuerySiteConfigVer1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `QuerySiteConfigVer1`: OperationResponseSiteConfigVersionVO
+	fmt.Fprintf(os.Stdout, "Response from `SiteConfigurationAPI.QuerySiteConfigVer1`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiQuerySiteConfigVer1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseSiteConfigVersionVO**](OperationResponseSiteConfigVersionVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## UpdateBandSteeringSetting
 
 > OperationResponseWithoutResult UpdateBandSteeringSetting(ctx, omadacId, siteId).SiteBandSteeringSetting(siteBandSteeringSetting).Execute()
@@ -1749,7 +1823,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteChannelLimitSetting := *openapiclient.NewSiteChannelLimitSetting() // SiteChannelLimitSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1771,7 +1845,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1806,7 +1880,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateLldpSetting(ctx, omadacId, siteId).SiteLldpSetting(siteLldpSetting).Execute()
 
-Modify site lldp setting
+Modify site LLDP setting
 
 
 
@@ -1824,7 +1898,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteLldpSetting := *openapiclient.NewSiteLldpSetting() // SiteLldpSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1846,7 +1920,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -1974,7 +2048,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteMeshSetting := *openapiclient.NewSiteMeshSetting() // SiteMeshSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1996,7 +2070,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -2274,7 +2348,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteJumboOpenApiVO := *openapiclient.NewSiteJumboOpenApiVO() // SiteJumboOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2296,7 +2370,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -2331,7 +2405,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSiteLagHashAlgSetting(ctx, omadacId, siteId).SiteLagHashAlgOpenApiVO(siteLagHashAlgOpenApiVO).Execute()
 
-Modify site lag hash algorithm setting
+Modify site LAG hash algorithm setting
 
 
 
@@ -2349,7 +2423,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteLagHashAlgOpenApiVO := *openapiclient.NewSiteLagHashAlgOpenApiVO(int32(123)) // SiteLagHashAlgOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2371,7 +2445,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 
@@ -2406,7 +2480,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateSiteLedSetting(ctx, omadacId, siteId).SiteLedSetting(siteLedSetting).Execute()
 
-Modify site led setting
+Modify site LED setting
 
 
 
@@ -2424,7 +2498,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | site_id
+	siteId := "siteId_example" // string | Site ID
 	siteLedSetting := *openapiclient.NewSiteLedSetting(false) // SiteLedSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2446,7 +2520,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**siteId** | **string** | site_id | 
+**siteId** | **string** | Site ID | 
 
 ### Other Parameters
 

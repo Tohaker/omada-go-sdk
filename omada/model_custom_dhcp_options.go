@@ -17,7 +17,7 @@ import (
 // checks if the CustomDHCPOptions type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomDHCPOptions{}
 
-// CustomDHCPOptions User custom DHCP options
+// CustomDHCPOptions struct for CustomDHCPOptions
 type CustomDHCPOptions struct {
 	// Custom DHCP option code
 	Code *int32 `json:"code,omitempty"`

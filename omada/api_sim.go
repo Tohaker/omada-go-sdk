@@ -25,7 +25,7 @@ type SIMAPI interface {
 	/*
 	CorrectSimQuota Correct SIM data
 
-	Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,12 +41,12 @@ type SIMAPI interface {
 	/*
 	CorrectSimQuotaByMac Correct SIM data
 
-	Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPICorrectSimQuotaByMacRequest
 	*/
 	CorrectSimQuotaByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPICorrectSimQuotaByMacRequest
@@ -58,7 +58,7 @@ type SIMAPI interface {
 	/*
 	CreateMailServer Create mail server
 
-	Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+	Create mail server. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,14 +72,14 @@ type SIMAPI interface {
 	CreateMailServerExecute(r SIMAPICreateMailServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateMailServerByMac Create mail server by mac
+	CreateMailServerByMac Create mail server by MAC
 
-	Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+	Create mail server by mac. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPICreateMailServerByMacRequest
 	*/
 	CreateMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPICreateMailServerByMacRequest
@@ -91,7 +91,7 @@ type SIMAPI interface {
 	/*
 	ExportSmsMessage Export SMS message
 
-	Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+	Export SMS message. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,14 +105,31 @@ type SIMAPI interface {
 	ExportSmsMessageExecute(r SIMAPIExportSmsMessageRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ExportSmsMessageBymac Export SMS message by mac
+	ExportSmsMessageByMacByVersionHeader Export SMS message by MAC V2
 
-	Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+	Export SMS message by mac. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return SIMAPIExportSmsMessageByMacByVersionHeaderRequest
+	*/
+	ExportSmsMessageByMacByVersionHeader(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIExportSmsMessageByMacByVersionHeaderRequest
+
+	// ExportSmsMessageByMacByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportSmsMessageByMacByVersionHeaderExecute(r SIMAPIExportSmsMessageByMacByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportSmsMessageBymac Export SMS message by mac
+
+	Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIExportSmsMessageBymacRequest
 
 	Deprecated
@@ -127,24 +144,27 @@ type SIMAPI interface {
 	/*
 	ExportSmsMessageBymacV2 Export SMS message by mac V2
 
-	Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+	Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIExportSmsMessageBymacV2Request
+
+	Deprecated
 	*/
 	ExportSmsMessageBymacV2(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIExportSmsMessageBymacV2Request
 
 	// ExportSmsMessageBymacV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ExportSmsMessageBymacV2Execute(r SIMAPIExportSmsMessageBymacV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetGridSimCardSmsInboxMessage Get one of Dual-SIM card's SMS inbox message
 
-	Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+	Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -159,14 +179,14 @@ type SIMAPI interface {
 	GetGridSimCardSmsInboxMessageExecute(r SIMAPIGetGridSimCardSmsInboxMessageRequest) (*OperationResponseGridVOMessage, *http.Response, error)
 
 	/*
-	GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by mac
+	GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by MAC
 
-	Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+	Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@param simCard SIM card. 1: SIM1; 2: SIM2.
 	@return SIMAPIGetGridSimCardSmsInboxMessageByMacRequest
 	*/
@@ -179,7 +199,7 @@ type SIMAPI interface {
 	/*
 	GetGridSimCardSmsOutboxMessage Get one of Dual-SIM card's SMS outbox message
 
-	Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -194,14 +214,14 @@ type SIMAPI interface {
 	GetGridSimCardSmsOutboxMessageExecute(r SIMAPIGetGridSimCardSmsOutboxMessageRequest) (*OperationResponseGridVOMessage, *http.Response, error)
 
 	/*
-	GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by mac
+	GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by MAC
 
-	Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@param simCard SIM card. 1: SIM1; 2: SIM2.
 	@return SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest
 	*/
@@ -214,7 +234,7 @@ type SIMAPI interface {
 	/*
 	GetGridSmsInboxMessage Get SMS inbox message
 
-	Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -228,14 +248,14 @@ type SIMAPI interface {
 	GetGridSmsInboxMessageExecute(r SIMAPIGetGridSmsInboxMessageRequest) (*OperationResponseGridVOMessage, *http.Response, error)
 
 	/*
-	GetGridSmsInboxMessageByMac Get SMS inbox message by mac
+	GetGridSmsInboxMessageByMac Get SMS inbox message by MAC
 
-	Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIGetGridSmsInboxMessageByMacRequest
 	*/
 	GetGridSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetGridSmsInboxMessageByMacRequest
@@ -247,7 +267,7 @@ type SIMAPI interface {
 	/*
 	GetGridSmsOutboxMessage Get SMS outbox message
 
-	Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -261,14 +281,14 @@ type SIMAPI interface {
 	GetGridSmsOutboxMessageExecute(r SIMAPIGetGridSmsOutboxMessageRequest) (*OperationResponseGridVOMessage, *http.Response, error)
 
 	/*
-	GetGridSmsOutboxMessageByMac Get SMS outbox message by mac
+	GetGridSmsOutboxMessageByMac Get SMS outbox message by MAC
 
-	Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIGetGridSmsOutboxMessageByMacRequest
 	*/
 	GetGridSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetGridSmsOutboxMessageByMacRequest
@@ -280,7 +300,7 @@ type SIMAPI interface {
 	/*
 	GetMailServer Get mail server
 
-	Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
+	Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -294,14 +314,14 @@ type SIMAPI interface {
 	GetMailServerExecute(r SIMAPIGetMailServerRequest) (*OperationResponseMailServerOpenApiVO, *http.Response, error)
 
 	/*
-	GetMailServerByMac Get mail server by mac
+	GetMailServerByMac Get mail server by MAC
 
-	Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
+	Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIGetMailServerByMacRequest
 	*/
 	GetMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetMailServerByMacRequest
@@ -313,7 +333,7 @@ type SIMAPI interface {
 	/*
 	GetSupportSms Get support SMS
 
-	Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -329,12 +349,12 @@ type SIMAPI interface {
 	/*
 	GetSupportSmsByMac Get support SMS
 
-	Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIGetSupportSmsByMacRequest
 	*/
 	GetSupportSmsByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetSupportSmsByMacRequest
@@ -346,7 +366,7 @@ type SIMAPI interface {
 	/*
 	ModifyMailServer Modify mail server
 
-	Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
+	Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -363,7 +383,7 @@ type SIMAPI interface {
 	/*
 	ModifySimQuotaSetting Modify SIM data setting
 
-	Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -377,14 +397,14 @@ type SIMAPI interface {
 	ModifySimQuotaSettingExecute(r SIMAPIModifySimQuotaSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySimQuotaSettingByMac Modify SIM data setting by mac
+	ModifySimQuotaSettingByMac Modify SIM data setting by MAC
 
-	Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIModifySimQuotaSettingByMacRequest
 	*/
 	ModifySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySimQuotaSettingByMacRequest
@@ -396,7 +416,7 @@ type SIMAPI interface {
 	/*
 	ModifySmsPolicySetting Modify SMS policy setting
 
-	Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
+	Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -412,12 +432,12 @@ type SIMAPI interface {
 	/*
 	ModifySmsPolicySettingByMac Modify SMS policy setting
 
-	Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
+	Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIModifySmsPolicySettingByMacRequest
 	*/
 	ModifySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySmsPolicySettingByMacRequest
@@ -429,7 +449,7 @@ type SIMAPI interface {
 	/*
 	ModifySmsRouterCommand Modify SMS router command
 
-	Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
+	Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -443,14 +463,14 @@ type SIMAPI interface {
 	ModifySmsRouterCommandExecute(r SIMAPIModifySmsRouterCommandRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySmsRouterCommandByMac Modify SMS router command by mac
+	ModifySmsRouterCommandByMac Modify SMS router command by MAC
 
-	Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
+	Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIModifySmsRouterCommandByMacRequest
 	*/
 	ModifySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySmsRouterCommandByMacRequest
@@ -462,7 +482,7 @@ type SIMAPI interface {
 	/*
 	OperateSmsMessage Operate SMS message
 
-	Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+	Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -476,14 +496,14 @@ type SIMAPI interface {
 	OperateSmsMessageExecute(r SIMAPIOperateSmsMessageRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	OperateSmsMessageByMac Operate SMS message by mac
+	OperateSmsMessageByMac Operate SMS message by MAC
 
-	Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+	Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIOperateSmsMessageByMacRequest
 	*/
 	OperateSmsMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIOperateSmsMessageByMacRequest
@@ -495,7 +515,7 @@ type SIMAPI interface {
 	/*
 	QuerySimCardQuotaSetting Get one of Dual-SIM card's SIM data setting
 
-	Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -510,14 +530,14 @@ type SIMAPI interface {
 	QuerySimCardQuotaSettingExecute(r SIMAPIQuerySimCardQuotaSettingRequest) (*OperationResponseSimQuotaSetting, *http.Response, error)
 
 	/*
-	QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by mac
+	QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by MAC
 
-	Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@param simCard SIM card. 1: SIM1; 2: SIM2.
 	@return SIMAPIQuerySimCardQuotaSettingByMacRequest
 	*/
@@ -530,7 +550,7 @@ type SIMAPI interface {
 	/*
 	QuerySimQuotaSetting Get SIM data setting
 
-	Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -544,14 +564,14 @@ type SIMAPI interface {
 	QuerySimQuotaSettingExecute(r SIMAPIQuerySimQuotaSettingRequest) (*OperationResponseSimQuotaSetting, *http.Response, error)
 
 	/*
-	QuerySimQuotaSettingByMac Get SIM data setting by mac
+	QuerySimQuotaSettingByMac Get SIM data setting by MAC
 
-	Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIQuerySimQuotaSettingByMacRequest
 	*/
 	QuerySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySimQuotaSettingByMacRequest
@@ -563,7 +583,7 @@ type SIMAPI interface {
 	/*
 	QuerySmsPolicySetting Query SMS policy setting
 
-	Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -577,14 +597,14 @@ type SIMAPI interface {
 	QuerySmsPolicySettingExecute(r SIMAPIQuerySmsPolicySettingRequest) (*OperationResponseSmaPolicySetting, *http.Response, error)
 
 	/*
-	QuerySmsPolicySettingByMac Query SMS policy setting by mac
+	QuerySmsPolicySettingByMac Query SMS policy setting by MAC
 
-	Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIQuerySmsPolicySettingByMacRequest
 	*/
 	QuerySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySmsPolicySettingByMacRequest
@@ -596,7 +616,7 @@ type SIMAPI interface {
 	/*
 	QuerySmsRouterCommand Query SMS router command
 
-	Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -610,14 +630,14 @@ type SIMAPI interface {
 	QuerySmsRouterCommandExecute(r SIMAPIQuerySmsRouterCommandRequest) (*OperationResponseSmsRouterCommand, *http.Response, error)
 
 	/*
-	QuerySmsRouterCommandByMac Query SMS router command by mac
+	QuerySmsRouterCommandByMac Query SMS router command by MAC
 
-	Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+	Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPIQuerySmsRouterCommandByMacRequest
 	*/
 	QuerySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySmsRouterCommandByMacRequest
@@ -629,7 +649,7 @@ type SIMAPI interface {
 	/*
 	SendSmsMessage Send SMS message
 
-	Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+	Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -645,12 +665,12 @@ type SIMAPI interface {
 	/*
 	SendSmsMessageByMac Send SMS message
 
-	Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+	Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return SIMAPISendSmsMessageByMacRequest
 	*/
 	SendSmsMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPISendSmsMessageByMacRequest
@@ -683,7 +703,7 @@ func (r SIMAPICorrectSimQuotaRequest) Execute() (*OperationResponseWithoutResult
 /*
 CorrectSimQuota Correct SIM data
 
-Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -816,12 +836,12 @@ func (r SIMAPICorrectSimQuotaByMacRequest) Execute() (*OperationResponseWithoutR
 /*
 CorrectSimQuotaByMac Correct SIM data
 
-Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Correct SIM data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPICorrectSimQuotaByMacRequest
 */
 func (a *SIMAPIService) CorrectSimQuotaByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPICorrectSimQuotaByMacRequest {
@@ -951,7 +971,7 @@ func (r SIMAPICreateMailServerRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateMailServer Create mail server
 
-Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+Create mail server. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1082,14 +1102,14 @@ func (r SIMAPICreateMailServerByMacRequest) Execute() (*OperationResponseWithout
 }
 
 /*
-CreateMailServerByMac Create mail server by mac
+CreateMailServerByMac Create mail server by MAC
 
-Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+Create mail server by mac. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPICreateMailServerByMacRequest
 */
 func (a *SIMAPIService) CreateMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPICreateMailServerByMacRequest {
@@ -1219,7 +1239,7 @@ func (r SIMAPIExportSmsMessageRequest) Execute() (*OperationResponseWithoutResul
 /*
 ExportSmsMessage Export SMS message
 
-Export SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+Export SMS message. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1331,6 +1351,153 @@ func (a *SIMAPIService) ExportSmsMessageExecute(r SIMAPIExportSmsMessageRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SIMAPIExportSmsMessageByMacByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService SIMAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	apiVersion *string
+	exportMessage *ExportMessage
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r SIMAPIExportSmsMessageByMacByVersionHeaderRequest) ApiVersion(apiVersion string) SIMAPIExportSmsMessageByMacByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SIMAPIExportSmsMessageByMacByVersionHeaderRequest) ExportMessage(exportMessage ExportMessage) SIMAPIExportSmsMessageByMacByVersionHeaderRequest {
+	r.exportMessage = &exportMessage
+	return r
+}
+
+func (r SIMAPIExportSmsMessageByMacByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportSmsMessageByMacByVersionHeaderExecute(r)
+}
+
+/*
+ExportSmsMessageByMacByVersionHeader Export SMS message by MAC V2
+
+Export SMS message by mac. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return SIMAPIExportSmsMessageByMacByVersionHeaderRequest
+*/
+func (a *SIMAPIService) ExportSmsMessageByMacByVersionHeader(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIExportSmsMessageByMacByVersionHeaderRequest {
+	return SIMAPIExportSmsMessageByMacByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SIMAPIService) ExportSmsMessageByMacByVersionHeaderExecute(r SIMAPIExportSmsMessageByMacByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SIMAPIService.ExportSmsMessageByMacByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/sim/sms/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.exportMessage == nil {
+		return localVarReturnValue, nil, reportError("exportMessage is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.exportMessage
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SIMAPIExportSmsMessageBymacRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
@@ -1352,12 +1519,12 @@ func (r SIMAPIExportSmsMessageBymacRequest) Execute() (*OperationResponseWithout
 /*
 ExportSmsMessageBymac Export SMS message by mac
 
-Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+Export SMS message by mac.This interface has been deprecated. Please use the following interfaces instead: Export SMS message by mac V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIExportSmsMessageBymacRequest
 
 Deprecated
@@ -1491,13 +1658,15 @@ func (r SIMAPIExportSmsMessageBymacV2Request) Execute() (*OperationResponseWitho
 /*
 ExportSmsMessageBymacV2 Export SMS message by mac V2
 
-Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+Export SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35404  -  Device does not exist, cannot export message.<br/>-35406  -  No SMS, cannot export.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIExportSmsMessageBymacV2Request
+
+Deprecated
 */
 func (a *SIMAPIService) ExportSmsMessageBymacV2(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIExportSmsMessageBymacV2Request {
 	return SIMAPIExportSmsMessageBymacV2Request{
@@ -1511,6 +1680,7 @@ func (a *SIMAPIService) ExportSmsMessageBymacV2(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SIMAPIService) ExportSmsMessageBymacV2Execute(r SIMAPIExportSmsMessageBymacV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1609,20 +1779,20 @@ func (a *SIMAPIService) ExportSmsMessageBymacV2Execute(r SIMAPIExportSmsMessageB
 type SIMAPIGetGridSimCardSmsInboxMessageRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	simCard string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSimCardSmsInboxMessageRequest) Page(page int32) SIMAPIGetGridSimCardSmsInboxMessageRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSimCardSmsInboxMessageRequest) PageSize(pageSize int32) SIMAPIGetGridSimCardSmsInboxMessageRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1635,7 +1805,7 @@ func (r SIMAPIGetGridSimCardSmsInboxMessageRequest) Execute() (*OperationRespons
 /*
 GetGridSimCardSmsInboxMessage Get one of Dual-SIM card's SMS inbox message
 
-Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1676,15 +1846,21 @@ func (a *SIMAPIService) GetGridSimCardSmsInboxMessageExecute(r SIMAPIGetGridSimC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1756,21 +1932,21 @@ func (a *SIMAPIService) GetGridSimCardSmsInboxMessageExecute(r SIMAPIGetGridSimC
 type SIMAPIGetGridSimCardSmsInboxMessageByMacRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	gatewayMac string
 	simCard string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSimCardSmsInboxMessageByMacRequest) Page(page int32) SIMAPIGetGridSimCardSmsInboxMessageByMacRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSimCardSmsInboxMessageByMacRequest) PageSize(pageSize int32) SIMAPIGetGridSimCardSmsInboxMessageByMacRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1781,14 +1957,14 @@ func (r SIMAPIGetGridSimCardSmsInboxMessageByMacRequest) Execute() (*OperationRe
 }
 
 /*
-GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by mac
+GetGridSimCardSmsInboxMessageByMac Get one of Dual-SIM card's SMS inbox message by MAC
 
-Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
+Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35411  -  The gateway does not support Dual-SIM standby.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @param simCard SIM card. 1: SIM1; 2: SIM2.
  @return SIMAPIGetGridSimCardSmsInboxMessageByMacRequest
 */
@@ -1827,15 +2003,21 @@ func (a *SIMAPIService) GetGridSimCardSmsInboxMessageByMacExecute(r SIMAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1907,20 +2089,20 @@ func (a *SIMAPIService) GetGridSimCardSmsInboxMessageByMacExecute(r SIMAPIGetGri
 type SIMAPIGetGridSimCardSmsOutboxMessageRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	simCard string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSimCardSmsOutboxMessageRequest) Page(page int32) SIMAPIGetGridSimCardSmsOutboxMessageRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSimCardSmsOutboxMessageRequest) PageSize(pageSize int32) SIMAPIGetGridSimCardSmsOutboxMessageRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1933,7 +2115,7 @@ func (r SIMAPIGetGridSimCardSmsOutboxMessageRequest) Execute() (*OperationRespon
 /*
 GetGridSimCardSmsOutboxMessage Get one of Dual-SIM card's SMS outbox message
 
-Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1974,15 +2156,21 @@ func (a *SIMAPIService) GetGridSimCardSmsOutboxMessageExecute(r SIMAPIGetGridSim
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2054,21 +2242,21 @@ func (a *SIMAPIService) GetGridSimCardSmsOutboxMessageExecute(r SIMAPIGetGridSim
 type SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	gatewayMac string
 	simCard string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest) Page(page int32) SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest) PageSize(pageSize int32) SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2079,14 +2267,14 @@ func (r SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest) Execute() (*OperationR
 }
 
 /*
-GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by mac
+GetGridSimCardSmsOutboxMessageByMac Get one of Dual-SIM card's SMS outbox message by MAC
 
-Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @param simCard SIM card. 1: SIM1; 2: SIM2.
  @return SIMAPIGetGridSimCardSmsOutboxMessageByMacRequest
 */
@@ -2125,15 +2313,21 @@ func (a *SIMAPIService) GetGridSimCardSmsOutboxMessageByMacExecute(r SIMAPIGetGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2205,19 +2399,19 @@ func (a *SIMAPIService) GetGridSimCardSmsOutboxMessageByMacExecute(r SIMAPIGetGr
 type SIMAPIGetGridSmsInboxMessageRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSmsInboxMessageRequest) Page(page int32) SIMAPIGetGridSmsInboxMessageRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSmsInboxMessageRequest) PageSize(pageSize int32) SIMAPIGetGridSmsInboxMessageRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2230,7 +2424,7 @@ func (r SIMAPIGetGridSmsInboxMessageRequest) Execute() (*OperationResponseGridVO
 /*
 GetGridSmsInboxMessage Get SMS inbox message
 
-Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS inbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2268,15 +2462,21 @@ func (a *SIMAPIService) GetGridSmsInboxMessageExecute(r SIMAPIGetGridSmsInboxMes
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2348,20 +2548,20 @@ func (a *SIMAPIService) GetGridSmsInboxMessageExecute(r SIMAPIGetGridSmsInboxMes
 type SIMAPIGetGridSmsInboxMessageByMacRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	gatewayMac string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSmsInboxMessageByMacRequest) Page(page int32) SIMAPIGetGridSmsInboxMessageByMacRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSmsInboxMessageByMacRequest) PageSize(pageSize int32) SIMAPIGetGridSmsInboxMessageByMacRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2372,14 +2572,14 @@ func (r SIMAPIGetGridSmsInboxMessageByMacRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetGridSmsInboxMessageByMac Get SMS inbox message by mac
+GetGridSmsInboxMessageByMac Get SMS inbox message by MAC
 
-Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS inbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIGetGridSmsInboxMessageByMacRequest
 */
 func (a *SIMAPIService) GetGridSmsInboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetGridSmsInboxMessageByMacRequest {
@@ -2415,15 +2615,21 @@ func (a *SIMAPIService) GetGridSmsInboxMessageByMacExecute(r SIMAPIGetGridSmsInb
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2495,19 +2701,19 @@ func (a *SIMAPIService) GetGridSmsInboxMessageByMacExecute(r SIMAPIGetGridSmsInb
 type SIMAPIGetGridSmsOutboxMessageRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSmsOutboxMessageRequest) Page(page int32) SIMAPIGetGridSmsOutboxMessageRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSmsOutboxMessageRequest) PageSize(pageSize int32) SIMAPIGetGridSmsOutboxMessageRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2520,7 +2726,7 @@ func (r SIMAPIGetGridSmsOutboxMessageRequest) Execute() (*OperationResponseGridV
 /*
 GetGridSmsOutboxMessage Get SMS outbox message
 
-Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS outbox message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2558,15 +2764,21 @@ func (a *SIMAPIService) GetGridSmsOutboxMessageExecute(r SIMAPIGetGridSmsOutboxM
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2638,20 +2850,20 @@ func (a *SIMAPIService) GetGridSmsOutboxMessageExecute(r SIMAPIGetGridSmsOutboxM
 type SIMAPIGetGridSmsOutboxMessageByMacRequest struct {
 	ctx context.Context
 	ApiService SIMAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	gatewayMac string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SIMAPIGetGridSmsOutboxMessageByMacRequest) Page(page int32) SIMAPIGetGridSmsOutboxMessageByMacRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SIMAPIGetGridSmsOutboxMessageByMacRequest) PageSize(pageSize int32) SIMAPIGetGridSmsOutboxMessageByMacRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2662,14 +2874,14 @@ func (r SIMAPIGetGridSmsOutboxMessageByMacRequest) Execute() (*OperationResponse
 }
 
 /*
-GetGridSmsOutboxMessageByMac Get SMS outbox message by mac
+GetGridSmsOutboxMessageByMac Get SMS outbox message by MAC
 
-Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SMS outbox message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIGetGridSmsOutboxMessageByMacRequest
 */
 func (a *SIMAPIService) GetGridSmsOutboxMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetGridSmsOutboxMessageByMacRequest {
@@ -2705,15 +2917,21 @@ func (a *SIMAPIService) GetGridSmsOutboxMessageByMacExecute(r SIMAPIGetGridSmsOu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2796,7 +3014,7 @@ func (r SIMAPIGetMailServerRequest) Execute() (*OperationResponseMailServerOpenA
 /*
 GetMailServer Get mail server
 
-Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
+Get mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2916,14 +3134,14 @@ func (r SIMAPIGetMailServerByMacRequest) Execute() (*OperationResponseMailServer
 }
 
 /*
-GetMailServerByMac Get mail server by mac
+GetMailServerByMac Get mail server by MAC
 
-Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
+Get mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIGetMailServerByMacRequest
 */
 func (a *SIMAPIService) GetMailServerByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetMailServerByMacRequest {
@@ -3042,7 +3260,7 @@ func (r SIMAPIGetSupportSmsRequest) Execute() (*OperationResponseSupportSmsOpenA
 /*
 GetSupportSms Get support SMS
 
-Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3164,12 +3382,12 @@ func (r SIMAPIGetSupportSmsByMacRequest) Execute() (*OperationResponseSupportSms
 /*
 GetSupportSmsByMac Get support SMS
 
-Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get SIM card whether supports SMS.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIGetSupportSmsByMacRequest
 */
 func (a *SIMAPIService) GetSupportSmsByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIGetSupportSmsByMacRequest {
@@ -3295,7 +3513,7 @@ func (r SIMAPIModifyMailServerRequest) Execute() (*OperationResponseWithoutResul
 /*
 ModifyMailServer Modify mail server
 
-Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
+Modify mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35501  -  The mail server does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3430,7 +3648,7 @@ func (r SIMAPIModifySimQuotaSettingRequest) Execute() (*OperationResponseWithout
 /*
 ModifySimQuotaSetting Modify SIM data setting
 
-Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Modify SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3561,14 +3779,14 @@ func (r SIMAPIModifySimQuotaSettingByMacRequest) Execute() (*OperationResponseWi
 }
 
 /*
-ModifySimQuotaSettingByMac Modify SIM data setting by mac
+ModifySimQuotaSettingByMac Modify SIM data setting by MAC
 
-Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Modify SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIModifySimQuotaSettingByMacRequest
 */
 func (a *SIMAPIService) ModifySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySimQuotaSettingByMacRequest {
@@ -3698,7 +3916,7 @@ func (r SIMAPIModifySmsPolicySettingRequest) Execute() (*OperationResponseWithou
 /*
 ModifySmsPolicySetting Modify SMS policy setting
 
-Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
+Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3831,12 +4049,12 @@ func (r SIMAPIModifySmsPolicySettingByMacRequest) Execute() (*OperationResponseW
 /*
 ModifySmsPolicySettingByMac Modify SMS policy setting
 
-Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
+Modify SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35503  -  The mail server does not config.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIModifySmsPolicySettingByMacRequest
 */
 func (a *SIMAPIService) ModifySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySmsPolicySettingByMacRequest {
@@ -3966,7 +4184,7 @@ func (r SIMAPIModifySmsRouterCommandRequest) Execute() (*OperationResponseWithou
 /*
 ModifySmsRouterCommand Modify SMS router command
 
-Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
+Modify SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4097,14 +4315,14 @@ func (r SIMAPIModifySmsRouterCommandByMacRequest) Execute() (*OperationResponseW
 }
 
 /*
-ModifySmsRouterCommandByMac Modify SMS router command by mac
+ModifySmsRouterCommandByMac Modify SMS router command by MAC
 
-Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
+Modify SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIModifySmsRouterCommandByMacRequest
 */
 func (a *SIMAPIService) ModifySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIModifySmsRouterCommandByMacRequest {
@@ -4234,7 +4452,7 @@ func (r SIMAPIOperateSmsMessageRequest) Execute() (*OperationResponseWithoutResu
 /*
 OperateSmsMessage Operate SMS message
 
-Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+Operate SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4365,14 +4583,14 @@ func (r SIMAPIOperateSmsMessageByMacRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-OperateSmsMessageByMac Operate SMS message by mac
+OperateSmsMessageByMac Operate SMS message by MAC
 
-Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+Operate SMS message by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIOperateSmsMessageByMacRequest
 */
 func (a *SIMAPIService) OperateSmsMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIOperateSmsMessageByMacRequest {
@@ -4497,7 +4715,7 @@ func (r SIMAPIQuerySimCardQuotaSettingRequest) Execute() (*OperationResponseSimQ
 /*
 QuerySimCardQuotaSetting Get one of Dual-SIM card's SIM data setting
 
-Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4621,14 +4839,14 @@ func (r SIMAPIQuerySimCardQuotaSettingByMacRequest) Execute() (*OperationRespons
 }
 
 /*
-QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by mac
+QuerySimCardQuotaSettingByMac Get one of Dual-SIM card's SIM data setting by MAC
 
-Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @param simCard SIM card. 1: SIM1; 2: SIM2.
  @return SIMAPIQuerySimCardQuotaSettingByMacRequest
 */
@@ -4750,7 +4968,7 @@ func (r SIMAPIQuerySimQuotaSettingRequest) Execute() (*OperationResponseSimQuota
 /*
 QuerySimQuotaSetting Get SIM data setting
 
-Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SIM data setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4870,14 +5088,14 @@ func (r SIMAPIQuerySimQuotaSettingByMacRequest) Execute() (*OperationResponseSim
 }
 
 /*
-QuerySimQuotaSettingByMac Get SIM data setting by mac
+QuerySimQuotaSettingByMac Get SIM data setting by MAC
 
-Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Get SIM data setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIQuerySimQuotaSettingByMacRequest
 */
 func (a *SIMAPIService) QuerySimQuotaSettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySimQuotaSettingByMacRequest {
@@ -4996,7 +5214,7 @@ func (r SIMAPIQuerySmsPolicySettingRequest) Execute() (*OperationResponseSmaPoli
 /*
 QuerySmsPolicySetting Query SMS policy setting
 
-Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Query SMS policy setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5116,14 +5334,14 @@ func (r SIMAPIQuerySmsPolicySettingByMacRequest) Execute() (*OperationResponseSm
 }
 
 /*
-QuerySmsPolicySettingByMac Query SMS policy setting by mac
+QuerySmsPolicySettingByMac Query SMS policy setting by MAC
 
-Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Query SMS policy setting by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIQuerySmsPolicySettingByMacRequest
 */
 func (a *SIMAPIService) QuerySmsPolicySettingByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySmsPolicySettingByMacRequest {
@@ -5242,7 +5460,7 @@ func (r SIMAPIQuerySmsRouterCommandRequest) Execute() (*OperationResponseSmsRout
 /*
 QuerySmsRouterCommand Query SMS router command
 
-Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Query SMS router command.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5362,14 +5580,14 @@ func (r SIMAPIQuerySmsRouterCommandByMacRequest) Execute() (*OperationResponseSm
 }
 
 /*
-QuerySmsRouterCommandByMac Query SMS router command by mac
+QuerySmsRouterCommandByMac Query SMS router command by MAC
 
-Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
+Query SMS router command by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35400  -  The adopted gateway does not support SIM configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPIQuerySmsRouterCommandByMacRequest
 */
 func (a *SIMAPIService) QuerySmsRouterCommandByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPIQuerySmsRouterCommandByMacRequest {
@@ -5494,7 +5712,7 @@ func (r SIMAPISendSmsMessageRequest) Execute() (*OperationResponseWithoutResult,
 /*
 SendSmsMessage Send SMS message
 
-Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5627,12 +5845,12 @@ func (r SIMAPISendSmsMessageByMacRequest) Execute() (*OperationResponseWithoutRe
 /*
 SendSmsMessageByMac Send SMS message
 
-Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
+Send SMS message.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-35400  -  The adopted gateway does not support SIM configurations.<br/>-35402  -  Device does not exist, cannot send message.<br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return SIMAPISendSmsMessageByMacRequest
 */
 func (a *SIMAPIService) SendSmsMessageByMac(ctx context.Context, omadacId string, siteId string, gatewayMac string) SIMAPISendSmsMessageByMacRequest {

@@ -19,20 +19,20 @@ var _ MappedNullable = &WlanGroupOpenApiVO{}
 
 // WlanGroupOpenApiVO struct for WlanGroupOpenApiVO
 type WlanGroupOpenApiVO struct {
-	// site Id
-	Site *string `json:"Site,omitempty"`
-	// Whether it is cloned
+	// Whether it is cloned. true: cloned; false: not cloned.
 	Clone *bool `json:"clone,omitempty"`
-	// cloneWlanId
-	CloneWlanId *string `json:"cloneWlanId,omitempty"`
+	// Cloned WLAN Group ID
+	ClonedWlanId *string `json:"clonedWlanId,omitempty"`
 	// WLAN group ID
 	Id *string `json:"id,omitempty"`
 	// WLAN group name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`
-	// Whether it is the default WLAN group
+	// Whether it is the default WLAN group. true: default WLAN group; false: non-default WLAN group.
 	Primary *bool `json:"primary,omitempty"`
-	// resource. 0 is new created, 1 is from template, 2 is override template.
+	// Resource. 0 is new created, 1 is from template, 2 is override template.
 	Resource *int32 `json:"resource,omitempty"`
+	// Site ID
+	Site *string `json:"site,omitempty"`
 	// WLAN group ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	// Deprecated
 	WlanId *string `json:"wlanId,omitempty"`
@@ -53,38 +53,6 @@ func NewWlanGroupOpenApiVO() *WlanGroupOpenApiVO {
 func NewWlanGroupOpenApiVOWithDefaults() *WlanGroupOpenApiVO {
 	this := WlanGroupOpenApiVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *WlanGroupOpenApiVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *WlanGroupOpenApiVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *WlanGroupOpenApiVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *WlanGroupOpenApiVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetClone returns the Clone field value if set, zero value otherwise.
@@ -119,36 +87,36 @@ func (o *WlanGroupOpenApiVO) SetClone(v bool) {
 	o.Clone = &v
 }
 
-// GetCloneWlanId returns the CloneWlanId field value if set, zero value otherwise.
-func (o *WlanGroupOpenApiVO) GetCloneWlanId() string {
-	if o == nil || IsNil(o.CloneWlanId) {
+// GetClonedWlanId returns the ClonedWlanId field value if set, zero value otherwise.
+func (o *WlanGroupOpenApiVO) GetClonedWlanId() string {
+	if o == nil || IsNil(o.ClonedWlanId) {
 		var ret string
 		return ret
 	}
-	return *o.CloneWlanId
+	return *o.ClonedWlanId
 }
 
-// GetCloneWlanIdOk returns a tuple with the CloneWlanId field value if set, nil otherwise
+// GetClonedWlanIdOk returns a tuple with the ClonedWlanId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WlanGroupOpenApiVO) GetCloneWlanIdOk() (*string, bool) {
-	if o == nil || IsNil(o.CloneWlanId) {
+func (o *WlanGroupOpenApiVO) GetClonedWlanIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ClonedWlanId) {
 		return nil, false
 	}
-	return o.CloneWlanId, true
+	return o.ClonedWlanId, true
 }
 
-// HasCloneWlanId returns a boolean if a field has been set.
-func (o *WlanGroupOpenApiVO) HasCloneWlanId() bool {
-	if o != nil && !IsNil(o.CloneWlanId) {
+// HasClonedWlanId returns a boolean if a field has been set.
+func (o *WlanGroupOpenApiVO) HasClonedWlanId() bool {
+	if o != nil && !IsNil(o.ClonedWlanId) {
 		return true
 	}
 
 	return false
 }
 
-// SetCloneWlanId gets a reference to the given string and assigns it to the CloneWlanId field.
-func (o *WlanGroupOpenApiVO) SetCloneWlanId(v string) {
-	o.CloneWlanId = &v
+// SetClonedWlanId gets a reference to the given string and assigns it to the ClonedWlanId field.
+func (o *WlanGroupOpenApiVO) SetClonedWlanId(v string) {
+	o.ClonedWlanId = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -279,6 +247,38 @@ func (o *WlanGroupOpenApiVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *WlanGroupOpenApiVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WlanGroupOpenApiVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *WlanGroupOpenApiVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *WlanGroupOpenApiVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetWlanId returns the WlanId field value if set, zero value otherwise.
 // Deprecated
 func (o *WlanGroupOpenApiVO) GetWlanId() string {
@@ -324,14 +324,11 @@ func (o WlanGroupOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o WlanGroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Clone) {
 		toSerialize["clone"] = o.Clone
 	}
-	if !IsNil(o.CloneWlanId) {
-		toSerialize["cloneWlanId"] = o.CloneWlanId
+	if !IsNil(o.ClonedWlanId) {
+		toSerialize["clonedWlanId"] = o.ClonedWlanId
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
@@ -344,6 +341,9 @@ func (o WlanGroupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.WlanId) {
 		toSerialize["wlanId"] = o.WlanId

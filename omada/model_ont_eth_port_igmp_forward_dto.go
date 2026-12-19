@@ -19,9 +19,9 @@ import (
 // checks if the OntEthPortIGMPForwardDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OntEthPortIGMPForwardDTO{}
 
-// OntEthPortIGMPForwardDTO IgmpForward
+// OntEthPortIGMPForwardDTO struct for OntEthPortIGMPForwardDTO
 type OntEthPortIGMPForwardDTO struct {
-	// IgmpForwardMode should not be null,igmpForwardMode should be a value as follows:UNCONCERN,TRANSLATION,DEFAULT,TRANSPARENT
+	// IGMP forward mode should be a value as follows: UNCONCERN; TRANSLATION; DEFAULT; TRANSPARENT.
 	IgmpForwardMode string `json:"igmpForwardMode"`
 	// Priority should be within the range of -1 to 7
 	Priority *int32 `json:"priority,omitempty"`

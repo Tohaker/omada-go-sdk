@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WifiCallingEnable** | **bool** | SSID Wi-Fi Calling global config status. True: enable, false: disable. | 
+**WifiCallingEnable** | **bool** | SSID Wi-Fi Calling global config status. true: enabled; false: disabled. Required. | 
 **WifiCallingId** | Pointer to **string** | This field represents Wi-Fi Calling Profile ID. Wi-Fi Calling Profile can be created using Create a new wifi calling profile. | [optional] 
 
 ## Methods

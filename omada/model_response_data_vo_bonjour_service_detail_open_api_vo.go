@@ -19,6 +19,7 @@ var _ MappedNullable = &ResponseDataVOBonjourServiceDetailOpenApiVO{}
 
 // ResponseDataVOBonjourServiceDetailOpenApiVO struct for ResponseDataVOBonjourServiceDetailOpenApiVO
 type ResponseDataVOBonjourServiceDetailOpenApiVO struct {
+	// List of data objects returned by this operation.
 	Data []BonjourServiceDetailOpenApiVO `json:"data,omitempty"`
 }
 

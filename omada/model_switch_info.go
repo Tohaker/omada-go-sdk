@@ -17,7 +17,7 @@ import (
 // checks if the SwitchInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchInfo{}
 
-// SwitchInfo Switch info, exists when deviceType is 1.
+// SwitchInfo struct for SwitchInfo
 type SwitchInfo struct {
 	// Duplex: 1:Half, 2:Full.
 	Duplex *int32 `json:"duplex,omitempty"`
@@ -31,7 +31,9 @@ type SwitchInfo struct {
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
 	// Tx Error Packets
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// The downstream port of this switch's upstream device
 	UpLinkPort *WiredPortV3DTO `json:"upLinkPort,omitempty"`
+	// This switch's downstream device
 	UpPort *WiredPortV3DTO `json:"upPort,omitempty"`
 }
 

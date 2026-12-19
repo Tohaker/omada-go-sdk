@@ -17,9 +17,11 @@ import (
 // checks if the PortLabelDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortLabelDTO{}
 
-// PortLabelDTO Other Device Port Labels
+// PortLabelDTO Port label reported by a third-party device.
 type PortLabelDTO struct {
+	// Port label category, such as an LLDP or third-party label type.
 	Label *string `json:"label,omitempty"`
+	// Port label value corresponding to the label category.
 	Value *string `json:"value,omitempty"`
 }
 

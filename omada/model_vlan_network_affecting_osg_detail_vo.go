@@ -17,10 +17,13 @@ import (
 // checks if the VlanNetworkAffectingOsgDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanNetworkAffectingOsgDetailVO{}
 
-// VlanNetworkAffectingOsgDetailVO Gateway Info, only valid when type is gateway.
+// VlanNetworkAffectingOsgDetailVO struct for VlanNetworkAffectingOsgDetailVO
 type VlanNetworkAffectingOsgDetailVO struct {
 	// Affected gateway port list.
+	AffectedGatewayPorts *OsgPortNetworkVO `json:"affectedGatewayPorts,omitempty"`
+	// Affected gateway port list.
 	AffectedPorts []int32 `json:"affectedPorts,omitempty"`
+	// Gateway detail.
 	GatewayDetail *OsgDetailVO `json:"gatewayDetail,omitempty"`
 	// Ports using this VLAN as the Native Network.
 	NativeVlanPorts []int32 `json:"nativeVlanPorts,omitempty"`
@@ -41,6 +44,38 @@ func NewVlanNetworkAffectingOsgDetailVO() *VlanNetworkAffectingOsgDetailVO {
 func NewVlanNetworkAffectingOsgDetailVOWithDefaults() *VlanNetworkAffectingOsgDetailVO {
 	this := VlanNetworkAffectingOsgDetailVO{}
 	return &this
+}
+
+// GetAffectedGatewayPorts returns the AffectedGatewayPorts field value if set, zero value otherwise.
+func (o *VlanNetworkAffectingOsgDetailVO) GetAffectedGatewayPorts() OsgPortNetworkVO {
+	if o == nil || IsNil(o.AffectedGatewayPorts) {
+		var ret OsgPortNetworkVO
+		return ret
+	}
+	return *o.AffectedGatewayPorts
+}
+
+// GetAffectedGatewayPortsOk returns a tuple with the AffectedGatewayPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VlanNetworkAffectingOsgDetailVO) GetAffectedGatewayPortsOk() (*OsgPortNetworkVO, bool) {
+	if o == nil || IsNil(o.AffectedGatewayPorts) {
+		return nil, false
+	}
+	return o.AffectedGatewayPorts, true
+}
+
+// HasAffectedGatewayPorts returns a boolean if a field has been set.
+func (o *VlanNetworkAffectingOsgDetailVO) HasAffectedGatewayPorts() bool {
+	if o != nil && !IsNil(o.AffectedGatewayPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetAffectedGatewayPorts gets a reference to the given OsgPortNetworkVO and assigns it to the AffectedGatewayPorts field.
+func (o *VlanNetworkAffectingOsgDetailVO) SetAffectedGatewayPorts(v OsgPortNetworkVO) {
+	o.AffectedGatewayPorts = &v
 }
 
 // GetAffectedPorts returns the AffectedPorts field value if set, zero value otherwise.
@@ -149,6 +184,9 @@ func (o VlanNetworkAffectingOsgDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o VlanNetworkAffectingOsgDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AffectedGatewayPorts) {
+		toSerialize["affectedGatewayPorts"] = o.AffectedGatewayPorts
+	}
 	if !IsNil(o.AffectedPorts) {
 		toSerialize["affectedPorts"] = o.AffectedPorts
 	}

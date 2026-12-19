@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AffectedGatewayPorts** | Pointer to [**OsgPortNetworkVO**](OsgPortNetworkVO.md) | Affected gateway port list. | [optional] 
 **AffectedPorts** | Pointer to **[]int32** | Affected gateway port list. | [optional] 
-**GatewayDetail** | Pointer to [**OsgDetailVO**](OsgDetailVO.md) |  | [optional] 
+**GatewayDetail** | Pointer to [**OsgDetailVO**](OsgDetailVO.md) | Gateway detail. | [optional] 
 **NativeVlanPorts** | Pointer to **[]int32** | Ports using this VLAN as the Native Network. | [optional] 
 
 ## Methods
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewVlanNetworkAffectingOsgDetailVOWithDefaults instantiates a new VlanNetworkAffectingOsgDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingOsgDetailVO) GetAffectedGatewayPorts() OsgPortNetworkVO`
+
+GetAffectedGatewayPorts returns the AffectedGatewayPorts field if non-nil, zero value otherwise.
+
+### GetAffectedGatewayPortsOk
+
+`func (o *VlanNetworkAffectingOsgDetailVO) GetAffectedGatewayPortsOk() (*OsgPortNetworkVO, bool)`
+
+GetAffectedGatewayPortsOk returns a tuple with the AffectedGatewayPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingOsgDetailVO) SetAffectedGatewayPorts(v OsgPortNetworkVO)`
+
+SetAffectedGatewayPorts sets AffectedGatewayPorts field to given value.
+
+### HasAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingOsgDetailVO) HasAffectedGatewayPorts() bool`
+
+HasAffectedGatewayPorts returns a boolean if a field has been set.
 
 ### GetAffectedPorts
 

@@ -17,7 +17,7 @@ import (
 // checks if the TrafficSummaryListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TrafficSummaryListVO{}
 
-// TrafficSummaryListVO traffic data point
+// TrafficSummaryListVO struct for TrafficSummaryListVO
 type TrafficSummaryListVO struct {
 	// rx traffic
 	RxData *int64 `json:"rxData,omitempty"`

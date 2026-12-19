@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Closable** | Pointer to **bool** | can this port be closed or not, true: support | [optional] 
 **LanNetworkNames** | Pointer to **[]string** | names of lan networks | [optional] 
-**Mode** | Pointer to **int32** | 0: WAN, 1: LAN | [optional] 
+**Mode** | Pointer to **int32** | Mode should be a value as follows: 0: WAN; 1: LAN. | [optional] 
 **PortName** | Pointer to **string** | port name | [optional] 
 **PortUuid** | Pointer to **string** | port uuid | [optional] 
 **Status** | Pointer to **int32** | whether to open this port | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **SupportIptv** | Pointer to **bool** | support iptv or not, true: support | [optional] 
 **SupportQosTagEnable** | Pointer to **bool** | does this port support qos tage enable | [optional] 
 **SupportVpn** | Pointer to **bool** | support vpn or not, true: support | [optional] 
-**Type** | Pointer to **int32** | 0: WAN, 1: WAN/LAN, 2: LAN | [optional] 
+**Type** | Pointer to **int32** | Type should be a value as follows: 0: WAN; 1: WAN/LAN; 2: LAN. | [optional] 
 **WanIpv6Component** | Pointer to **int32** | component version of gateway wan ipv6 | [optional] 
 
 ## Methods

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]OtoNatInfoOpenApiVO**](OtoNatInfoOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]OtoNatInfoOpenApiVO**](OtoNatInfoOpenApiVO.md) | Items on the current page. | [optional] 
 **SupportGeneralDialingTypeWan** | Pointer to **bool** | Whether to support Dynamic IP, Static IP, PPPoE, L2TP, PPTP dialing type wan port | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 

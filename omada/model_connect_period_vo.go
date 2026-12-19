@@ -17,7 +17,7 @@ import (
 // checks if the ConnectPeriodVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ConnectPeriodVO{}
 
-// ConnectPeriodVO The collection of device online intervals.
+// ConnectPeriodVO struct for ConnectPeriodVO
 type ConnectPeriodVO struct {
 	// Duration of a connect interval. unit: millisecond.
 	Duration *int64 `json:"duration,omitempty"`

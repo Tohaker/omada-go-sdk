@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RxData** | Pointer to **float64** | Downlink traffic in MB | [optional] 
+**DxData** | Pointer to **float64** | Downlink traffic in MB | [optional] 
 **Time** | Pointer to **int64** | The timestamp of this data sample, in seconds, such as 1682000000 | [optional] 
 **TxData** | Pointer to **float64** | Uplink traffic in MB | [optional] 
 
@@ -27,30 +27,30 @@ NewDeviceTrafficActivityWithDefaults instantiates a new DeviceTrafficActivity ob
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetRxData
+### GetDxData
 
-`func (o *DeviceTrafficActivity) GetRxData() float64`
+`func (o *DeviceTrafficActivity) GetDxData() float64`
 
-GetRxData returns the RxData field if non-nil, zero value otherwise.
+GetDxData returns the DxData field if non-nil, zero value otherwise.
 
-### GetRxDataOk
+### GetDxDataOk
 
-`func (o *DeviceTrafficActivity) GetRxDataOk() (*float64, bool)`
+`func (o *DeviceTrafficActivity) GetDxDataOk() (*float64, bool)`
 
-GetRxDataOk returns a tuple with the RxData field if it's non-nil, zero value otherwise
+GetDxDataOk returns a tuple with the DxData field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRxData
+### SetDxData
 
-`func (o *DeviceTrafficActivity) SetRxData(v float64)`
+`func (o *DeviceTrafficActivity) SetDxData(v float64)`
 
-SetRxData sets RxData field to given value.
+SetDxData sets DxData field to given value.
 
-### HasRxData
+### HasDxData
 
-`func (o *DeviceTrafficActivity) HasRxData() bool`
+`func (o *DeviceTrafficActivity) HasDxData() bool`
 
-HasRxData returns a boolean if a field has been set.
+HasDxData returns a boolean if a field has been set.
 
 ### GetTime
 

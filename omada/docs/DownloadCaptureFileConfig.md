@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RequestId** | **string** | A GUID based on the timestamp. | 
-**Stack** | Pointer to **bool** | Parameter [stack] indicates whether the device supports stacking. | [optional] 
+**RequestId** | **string** | A GUID based on the timestamp. Required. | 
+**Stack** | Pointer to **bool** | true: The device supports stacking; false: The device does not support stacking; null: The information is unavailable. | [optional] 
 
 ## Methods
 

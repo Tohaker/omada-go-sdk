@@ -19,10 +19,15 @@ var _ MappedNullable = &WirelessTrafficVO{}
 
 // WirelessTrafficVO struct for WirelessTrafficVO
 type WirelessTrafficVO struct {
+	// Total wireless traffic
 	TotalTraffic []WirelessTrafficTrendVO `json:"totalTraffic,omitempty"`
+	// 2G wireless traffic
 	Wireless2gTraffic []WirelessTrafficTrendVO `json:"wireless2gTraffic,omitempty"`
+	// 5G wireless traffic
 	Wireless5gTraffic []WirelessTrafficTrendVO `json:"wireless5gTraffic,omitempty"`
+	// 6G wireless traffic
 	Wireless6gTraffic []WirelessTrafficTrendVO `json:"wireless6gTraffic,omitempty"`
+	// Wireless traffic summary
 	WirelessSummary *WirelessSummaryVO `json:"wirelessSummary,omitempty"`
 }
 

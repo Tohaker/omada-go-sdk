@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Block** | Pointer to **bool** |  | [optional] 
-**BlockDisable** | Pointer to **bool** |  | [optional] 
-**Download** | Pointer to **int64** |  | [optional] 
-**Duration** | Pointer to **int64** |  | [optional] 
-**Guest** | Pointer to **bool** |  | [optional] 
-**LastSeen** | Pointer to **int64** |  | [optional] 
-**LockToAp** | Pointer to **bool** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Manager** | Pointer to **bool** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Upload** | Pointer to **int64** |  | [optional] 
-**Vid** | Pointer to **int32** |  | [optional] 
-**Wireless** | Pointer to **bool** |  | [optional] 
+**Block** | Pointer to **bool** | Whether the client is blocked. | [optional] 
+**BlockDisable** | Pointer to **bool** | Whether the client does not support the blocking feature. | [optional] 
+**Download** | Pointer to **int64** | Cumulative client download traffic, in bytes. | [optional] 
+**Duration** | Pointer to **int64** | Client online duration, in seconds. | [optional] 
+**Guest** | Pointer to **bool** | Whether the client is a guest client. | [optional] 
+**LastSeen** | Pointer to **int64** | Timestamp when the client was last online. | [optional] 
+**LockToAp** | Pointer to **bool** | Whether the client has the lock-to-AP configuration enabled. | [optional] 
+**Mac** | Pointer to **string** | Known client MAC address, returned in the MAC display format configured for the system. | [optional] 
+**Manager** | Pointer to **bool** | Whether this is the current management client. | [optional] 
+**Name** | Pointer to **string** | Known client name. | [optional] 
+**Upload** | Pointer to **int64** | Cumulative client upload traffic, in bytes. | [optional] 
+**Vid** | Pointer to **int32** | Client VLAN ID. | [optional] 
+**Wireless** | Pointer to **bool** | Whether the client is wireless. | [optional] 
 
 ## Methods
 

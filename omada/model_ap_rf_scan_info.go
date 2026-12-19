@@ -45,7 +45,7 @@ type ApRFScanInfo struct {
 	CurrentChanW6g *int32 `json:"currentChanW6g,omitempty"`
 	// Status should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning
 	Status *int32 `json:"status,omitempty"`
-	// The scan time(13 bits), Unit: ms
+	// The scan timestamp, unit: millisecond.
 	Time *int64 `json:"time,omitempty"`
 }
 

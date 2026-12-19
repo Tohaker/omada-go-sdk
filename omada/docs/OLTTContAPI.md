@@ -1,10 +1,12 @@
 # OLTTContAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddTcont**](OLTTContAPI.md#addtcont) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/add | Create new t-cont
+[**BatchDeleteTconts**](OLTTContAPI.md#batchdeletetconts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/batch-delete | Batch delete existing T-CONTs
+[**CreateTConts**](OLTTContAPI.md#createtconts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts | Create new t-cont
 [**DeleteTcont**](OLTTContAPI.md#deletetcont) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/delete | Delete an existing t-cont
 [**EditTcont**](OLTTContAPI.md#edittcont) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/edit | Modify an existing t-cont
 [**GetTcontList**](OLTTContAPI.md#gettcontlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/{lineProfileId}/t-conts/list | Get t-cont list
@@ -93,11 +95,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteTcont
+## BatchDeleteTconts
 
-> OperationResponseDeviceResponseBodyTcontDeleteResultDTO DeleteTcont(ctx, omadacId, siteId, deviceMac, lineProfileId).TcontDeleteDTO(tcontDeleteDTO).Execute()
+> OperationResponseDeviceResponseBodyTcontDeleteResultDTO BatchDeleteTconts(ctx, omadacId, siteId, deviceMac, lineProfileId).TcontDeleteDTO(tcontDeleteDTO).Execute()
 
-Delete an existing t-cont
+Batch delete existing T-CONTs
 
 
 
@@ -122,6 +124,168 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTTContAPI.BatchDeleteTconts(context.Background(), omadacId, siteId, deviceMac, lineProfileId).TcontDeleteDTO(tcontDeleteDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTTContAPI.BatchDeleteTconts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteTconts`: OperationResponseDeviceResponseBodyTcontDeleteResultDTO
+	fmt.Fprintf(os.Stdout, "Response from `OLTTContAPI.BatchDeleteTconts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**lineProfileId** | **string** | Line Profile ID should be a number between 0-512 | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteTcontsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **tcontDeleteDTO** | [**TcontDeleteDTO**](TcontDeleteDTO.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyTcontDeleteResultDTO**](OperationResponseDeviceResponseBodyTcontDeleteResultDTO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateTConts
+
+> OperationResponseDeviceResponseBodyVoid CreateTConts(ctx, omadacId, siteId, deviceMac, lineProfileId).TcontDTO(tcontDTO).Execute()
+
+Create new t-cont
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	lineProfileId := "lineProfileId_example" // string | Line Profile ID should be a number between 0-512
+	tcontDTO := *openapiclient.NewTcontDTO(int32(123), int32(123)) // TcontDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OLTTContAPI.CreateTConts(context.Background(), omadacId, siteId, deviceMac, lineProfileId).TcontDTO(tcontDTO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OLTTContAPI.CreateTConts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateTConts`: OperationResponseDeviceResponseBodyVoid
+	fmt.Fprintf(os.Stdout, "Response from `OLTTContAPI.CreateTConts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**lineProfileId** | **string** | Line Profile ID should be a number between 0-512 | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateTContsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **tcontDTO** | [**TcontDTO**](TcontDTO.md) |  | 
+
+### Return type
+
+[**OperationResponseDeviceResponseBodyVoid**](OperationResponseDeviceResponseBodyVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteTcont
+
+> OperationResponseDeviceResponseBodyTcontDeleteResultDTO DeleteTcont(ctx, omadacId, siteId, deviceMac, lineProfileId).TcontDeleteDTO(tcontDeleteDTO).Execute()
+
+Delete an existing t-cont
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | 
+	siteId := "siteId_example" // string | 
+	deviceMac := "deviceMac_example" // string | 
+	lineProfileId := "lineProfileId_example" // string | 
+	tcontDeleteDTO := *openapiclient.NewTcontDeleteDTO([]int32{int32(123)}) // TcontDeleteDTO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
 	resp, r, err := apiClient.OLTTContAPI.DeleteTcont(context.Background(), omadacId, siteId, deviceMac, lineProfileId).TcontDeleteDTO(tcontDeleteDTO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTTContAPI.DeleteTcont``: %v\n", err)
@@ -138,10 +302,10 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
-**lineProfileId** | **string** | Line Profile ID should be a number between 0-512 | 
+**omadacId** | **string** |  | 
+**siteId** | **string** |  | 
+**deviceMac** | **string** |  | 
+**lineProfileId** | **string** |  | 
 
 ### Other Parameters
 
@@ -257,7 +421,7 @@ Name | Type | Description  | Notes
 
 ## GetTcontList
 
-> OperationResponseListTcontVO GetTcontList(ctx, omadacId, siteId, deviceMac, lineProfileId).QueryParam(queryParam).Execute()
+> OperationResponseListTcontVO GetTcontList(ctx, omadacId, siteId, deviceMac, lineProfileId).Execute()
 
 Get t-cont list
 
@@ -280,11 +444,10 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
 	lineProfileId := "lineProfileId_example" // string | Line Profile ID should be a number between 0-512
-	queryParam := *openapiclient.NewTcontListQueryDTO() // TcontListQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTTContAPI.GetTcontList(context.Background(), omadacId, siteId, deviceMac, lineProfileId).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTTContAPI.GetTcontList(context.Background(), omadacId, siteId, deviceMac, lineProfileId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTTContAPI.GetTcontList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -316,7 +479,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**TcontListQueryDTO**](TcontListQueryDTO.md) |  | 
 
 ### Return type
 
@@ -338,7 +500,7 @@ Name | Type | Description  | Notes
 
 ## GetTcontPage
 
-> OperationResponsePageResponseTcontVO GetTcontPage(ctx, omadacId, siteId, deviceMac, lineProfileId).QueryParam(queryParam).Execute()
+> OperationResponsePageResponseTcontVO GetTcontPage(ctx, omadacId, siteId, deviceMac, lineProfileId).Execute()
 
 Get t-cont page
 
@@ -361,11 +523,10 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
 	lineProfileId := "lineProfileId_example" // string | Line Profile ID should be a number between 0-512
-	queryParam := *openapiclient.NewTcontPageQueryDTO() // TcontPageQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTTContAPI.GetTcontPage(context.Background(), omadacId, siteId, deviceMac, lineProfileId).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTTContAPI.GetTcontPage(context.Background(), omadacId, siteId, deviceMac, lineProfileId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTTContAPI.GetTcontPage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -397,7 +558,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**TcontPageQueryDTO**](TcontPageQueryDTO.md) |  | 
 
 ### Return type
 

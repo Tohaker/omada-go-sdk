@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Compatible** | Pointer to **int32** | device compatible | [optional] 
+**Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device type: 0: advanced 1: pro | [optional] 
-**Es** | Pointer to **bool** | Whether it is an ES device or not | [optional] 
+**Es** | Pointer to **bool** | Whether it is an ES device or not. true: The device is an ES device; false: The device is not an ES device. | [optional] 
 **HwVersion** | Pointer to **string** | device hardware version | [optional] 
-**InWhitelist** | Pointer to **bool** | device inWhitelist | [optional] 
-**LicenseStatus** | Pointer to **int32** | license status. 0 means unactive; 1 means unbind; 2 means expired; 3 means active; 4 means incompatible | [optional] 
+**InWhitelist** | Pointer to **bool** | device inWhitelist. true: The device is in the whitelist; false: The device is not in the whitelist. | [optional] 
+**LicenseStatus** | Pointer to **int32** | license status(Only for CBC). 0 means unactive; 1 means unbind; 2 means expired; 3 means active; 4 means incompatible | [optional] 
 **Mac** | Pointer to **string** | device mac | [optional] 
 **Model** | Pointer to **string** | device model | [optional] 
 **ModelVersion** | Pointer to **string** | device model version | [optional] 
 **Name** | Pointer to **string** | device name | [optional] 
 **OmadacId** | Pointer to **string** | the omadacId of device | [optional] 
-**Status** | Pointer to **int32** | device status subcategory: connected， pending， wireless pending | [optional] 
-**StatusCategory** | Pointer to **int32** | device status: connected, pending, and disconnected | [optional] 
-**Type** | Pointer to **string** | device type | [optional] 
-**Wireless** | Pointer to **bool** | Whether the device is wireless | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
+**StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
+**Type** | Pointer to **string** | device type, such as AP, Switch, Gateway | [optional] 
+**Wireless** | Pointer to **bool** | Whether the device is wireless. true: The device is wireless; false: The device is wired. | [optional] 
 
 ## Methods
 

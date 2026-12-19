@@ -17,9 +17,9 @@ import (
 // checks if the PoeRecoverDeviceOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PoeRecoverDeviceOpenApiVO{}
 
-// PoeRecoverDeviceOpenApiVO PoE recovery result returned by devices.
+// PoeRecoverDeviceOpenApiVO struct for PoeRecoverDeviceOpenApiVO
 type PoeRecoverDeviceOpenApiVO struct {
-	// List of ports that PoE recovery failed.
+	// Ports that failed PoE recovery. The map key is the failed port, and the map value is the failure description.
 	FailPorts *map[string]string `json:"failPorts,omitempty"`
 	// Device MAC address.
 	Mac *string `json:"mac,omitempty"`

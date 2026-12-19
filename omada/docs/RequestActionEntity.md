@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Body** | Pointer to **string** | OpenAPI request body, same as regular OpenAPI. Should be a JSON object but not a string. | [optional] 
+**Body** | Pointer to **map[string]interface{}** | OpenAPI request body, same as regular OpenAPI. Should be a JSON object but not a string. | [optional] 
 **Method** | **string** | OpenAPI request method. Same as regular OpenAPI, it should be a value as follows: POST, PATCH, PUT, DELETE. | 
 **Path** | **string** | OpenAPI request path. Same as regular OpenAPI, file upload and download are not supported. | 
 **Query** | Pointer to **string** | OpenAPI request query of the path, same as regular OpenAPI. | [optional] 
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetBody
 
-`func (o *RequestActionEntity) GetBody() string`
+`func (o *RequestActionEntity) GetBody() map[string]interface{}`
 
 GetBody returns the Body field if non-nil, zero value otherwise.
 
 ### GetBodyOk
 
-`func (o *RequestActionEntity) GetBodyOk() (*string, bool)`
+`func (o *RequestActionEntity) GetBodyOk() (*map[string]interface{}, bool)`
 
 GetBodyOk returns a tuple with the Body field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBody
 
-`func (o *RequestActionEntity) SetBody(v string)`
+`func (o *RequestActionEntity) SetBody(v map[string]interface{})`
 
 SetBody sets Body field to given value.
 

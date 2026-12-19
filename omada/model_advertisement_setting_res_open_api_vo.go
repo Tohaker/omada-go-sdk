@@ -17,11 +17,11 @@ import (
 // checks if the AdvertisementSettingResOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AdvertisementSettingResOpenApiVO{}
 
-// AdvertisementSettingResOpenApiVO Advertisement setting
+// AdvertisementSettingResOpenApiVO struct for AdvertisementSettingResOpenApiVO
 type AdvertisementSettingResOpenApiVO struct {
 	// Whether to enable Advertisement setting
 	Enable *bool `json:"enable,omitempty"`
-	// Advertisement picture interval, should be within the range of 1–10 seconds
+	// Advertisement picture interval, should be within the range of 1–10 seconds. unit: second
 	PictureInterval *int32 `json:"pictureInterval,omitempty"`
 	// Advertisement picture list. Up to 5 entries are allowed for the pictures list
 	Pictures []PortalPictureInfo `json:"pictures,omitempty"`
@@ -29,7 +29,7 @@ type AdvertisementSettingResOpenApiVO struct {
 	SkipDelay *int32 `json:"skipDelay,omitempty"`
 	// Whether to allow users to skip the advertisement
 	SkipEnable *bool `json:"skipEnable,omitempty"`
-	// Total duration of advertisement, should be within the range of 1–30 seconds
+	// Total duration of advertisement, should be within the range of 1–30 seconds. unit: second
 	TotalDuration *int32 `json:"totalDuration,omitempty"`
 }
 

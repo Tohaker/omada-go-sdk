@@ -19,17 +19,19 @@ var _ MappedNullable = &MdnsRuleOpenApiVO{}
 
 // MdnsRuleOpenApiVO struct for MdnsRuleOpenApiVO
 type MdnsRuleOpenApiVO struct {
+	// MDNS rule by VLAN ID config, valid when parameter [type] is 0
 	Ap *ApMdnsRuleOpenApiVO `json:"ap,omitempty"`
 	// MDNS rule ID
 	Id *string `json:"id,omitempty"`
 	// MDNS rule name
 	Name *string `json:"name,omitempty"`
+	// MDNS rule by network config, valid when parameter [type] is 1
 	Osg *OsgMdnsRuleOpenApiVO `json:"osg,omitempty"`
 	// ID list of selected Bonjour Service Profile
 	ProfileIds []string `json:"profileIds,omitempty"`
 	// MDNS rule enable status
 	Status *bool `json:"status,omitempty"`
-	// MDNS rule band VLAN type. Type should be a value as follows: 0: By VLAN ID, 1: By Network
+	// Type should be a value as follows: 0: By VLAN ID; 1: By network.
 	Type *int32 `json:"type,omitempty"`
 }
 

@@ -23,7 +23,7 @@ var _ MappedNullable = &ExternalUserGroupOpenApiVO{}
 type ExternalUserGroupOpenApiVO struct {
 	// Whether having all site permissions.
 	AllSite bool `json:"allSite"`
-	// The end time of the user's validity period. time range: end timestamp (Millisecond).
+	// The end time of the user's validity period. time range: end timestamp (Millisecond). Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// External user group name should contain 1 to 128 characters.
 	Name string `json:"name"`
@@ -31,7 +31,7 @@ type ExternalUserGroupOpenApiVO struct {
 	RoleId string `json:"roleId"`
 	// The site IDs that can be accessed. Effective when allSite is false.
 	Sites []string `json:"sites,omitempty"`
-	// The start time of the user's validity period. time range: start timestamp (Millisecond).
+	// The start time of the user's validity period. time range: start timestamp (Millisecond). Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 	// Whether the user wants to enable the temporary worker permission
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`

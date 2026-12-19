@@ -25,7 +25,7 @@ type WireguardVPNAPI interface {
 	/*
 	CreatePeer Create new wireguard peer
 
-	Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
+	Create new wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -44,7 +44,7 @@ type WireguardVPNAPI interface {
 	/*
 	CreateWireguard Create new wireguard
 
-	Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
+	Create new wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -63,17 +63,17 @@ type WireguardVPNAPI interface {
 	/*
 	DeletePeer Delete an existing wireguard peer
 
-	Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete an existing wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Peer ID
+	@param peerId Peer ID
 	@return WireguardVPNAPIDeletePeerRequest
 
 	Deprecated
 	*/
-	DeletePeer(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIDeletePeerRequest
+	DeletePeer(ctx context.Context, omadacId string, siteId string, peerId string) WireguardVPNAPIDeletePeerRequest
 
 	// DeletePeerExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -83,17 +83,17 @@ type WireguardVPNAPI interface {
 	/*
 	DeleteWireguard Delete an existing wireguard
 
-	Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete an existing wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id WireGuard VPN ID
+	@param wireguardId WireGuard VPN ID
 	@return WireguardVPNAPIDeleteWireguardRequest
 
 	Deprecated
 	*/
-	DeleteWireguard(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIDeleteWireguardRequest
+	DeleteWireguard(ctx context.Context, omadacId string, siteId string, wireguardId string) WireguardVPNAPIDeleteWireguardRequest
 
 	// DeleteWireguardExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -103,7 +103,7 @@ type WireguardVPNAPI interface {
 	/*
 	GetWireguardKey Get new private key and public key
 
-	Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -119,7 +119,7 @@ type WireguardVPNAPI interface {
 	/*
 	GetWireguardSummary Get all wireguard's id and name info
 
-	Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +138,7 @@ type WireguardVPNAPI interface {
 	/*
 	ListPeer Get wireguard peer list
 
-	Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get wireguard peer list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -157,7 +157,7 @@ type WireguardVPNAPI interface {
 	/*
 	ListWireguard Get wireguard list
 
-	Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get wireguard list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -176,17 +176,17 @@ type WireguardVPNAPI interface {
 	/*
 	ModifyPeer Modify an existing wireguard peer
 
-	Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
+	Modify an existing wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Peer ID
+	@param peerId Peer ID
 	@return WireguardVPNAPIModifyPeerRequest
 
 	Deprecated
 	*/
-	ModifyPeer(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIModifyPeerRequest
+	ModifyPeer(ctx context.Context, omadacId string, siteId string, peerId string) WireguardVPNAPIModifyPeerRequest
 
 	// ModifyPeerExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -196,17 +196,17 @@ type WireguardVPNAPI interface {
 	/*
 	ModifyWireguard Modify an existing wireguard
 
-	Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
+	Modify an existing wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Wireguard ID
+	@param wireguardId WireGuard VPN ID
 	@return WireguardVPNAPIModifyWireguardRequest
 
 	Deprecated
 	*/
-	ModifyWireguard(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIModifyWireguardRequest
+	ModifyWireguard(ctx context.Context, omadacId string, siteId string, wireguardId string) WireguardVPNAPIModifyWireguardRequest
 
 	// ModifyWireguardExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -237,7 +237,7 @@ func (r WireguardVPNAPICreatePeerRequest) Execute() (*OperationResponseResponseI
 /*
 CreatePeer Create new wireguard peer
 
-Create new wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
+Create new wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -372,7 +372,7 @@ func (r WireguardVPNAPICreateWireguardRequest) Execute() (*OperationResponseResp
 /*
 CreateWireguard Create new wireguard
 
-Create new wireguard. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
+Create new wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43200  -  The number of WireGuard entries has reached the limit.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -492,7 +492,7 @@ type WireguardVPNAPIDeletePeerRequest struct {
 	ApiService WireguardVPNAPI
 	omadacId string
 	siteId string
-	id string
+	peerId string
 }
 
 func (r WireguardVPNAPIDeletePeerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -502,23 +502,23 @@ func (r WireguardVPNAPIDeletePeerRequest) Execute() (*OperationResponseWithoutRe
 /*
 DeletePeer Delete an existing wireguard peer
 
-Delete an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete an existing wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Peer ID
+ @param peerId Peer ID
  @return WireguardVPNAPIDeletePeerRequest
 
 Deprecated
 */
-func (a *WireguardVPNAPIService) DeletePeer(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIDeletePeerRequest {
+func (a *WireguardVPNAPIService) DeletePeer(ctx context.Context, omadacId string, siteId string, peerId string) WireguardVPNAPIDeletePeerRequest {
 	return WireguardVPNAPIDeletePeerRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		peerId: peerId,
 	}
 }
 
@@ -538,10 +538,10 @@ func (a *WireguardVPNAPIService) DeletePeerExecute(r WireguardVPNAPIDeletePeerRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{peerId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"peerId"+"}", url.PathEscape(parameterValueToString(r.peerId, "peerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -620,7 +620,7 @@ type WireguardVPNAPIDeleteWireguardRequest struct {
 	ApiService WireguardVPNAPI
 	omadacId string
 	siteId string
-	id string
+	wireguardId string
 }
 
 func (r WireguardVPNAPIDeleteWireguardRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -630,23 +630,23 @@ func (r WireguardVPNAPIDeleteWireguardRequest) Execute() (*OperationResponseWith
 /*
 DeleteWireguard Delete an existing wireguard
 
-Delete an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete an existing wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id WireGuard VPN ID
+ @param wireguardId WireGuard VPN ID
  @return WireguardVPNAPIDeleteWireguardRequest
 
 Deprecated
 */
-func (a *WireguardVPNAPIService) DeleteWireguard(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIDeleteWireguardRequest {
+func (a *WireguardVPNAPIService) DeleteWireguard(ctx context.Context, omadacId string, siteId string, wireguardId string) WireguardVPNAPIDeleteWireguardRequest {
 	return WireguardVPNAPIDeleteWireguardRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		wireguardId: wireguardId,
 	}
 }
 
@@ -666,10 +666,10 @@ func (a *WireguardVPNAPIService) DeleteWireguardExecute(r WireguardVPNAPIDeleteW
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{wireguardId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"wireguardId"+"}", url.PathEscape(parameterValueToString(r.wireguardId, "wireguardId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -748,6 +748,13 @@ type WireguardVPNAPIGetWireguardKeyRequest struct {
 	ApiService WireguardVPNAPI
 	omadacId string
 	siteId string
+	privateKey *string
+}
+
+// Get the public key corresponding to the privateKey
+func (r WireguardVPNAPIGetWireguardKeyRequest) PrivateKey(privateKey string) WireguardVPNAPIGetWireguardKeyRequest {
+	r.privateKey = &privateKey
+	return r
 }
 
 func (r WireguardVPNAPIGetWireguardKeyRequest) Execute() (*OperationResponseWireguardKeyOpenApiVO, *http.Response, error) {
@@ -757,7 +764,7 @@ func (r WireguardVPNAPIGetWireguardKeyRequest) Execute() (*OperationResponseWire
 /*
 GetWireguardKey Get new private key and public key
 
-Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get new private key and public key.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -796,6 +803,9 @@ func (a *WireguardVPNAPIService) GetWireguardKeyExecute(r WireguardVPNAPIGetWire
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.privateKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "privateKey", r.privateKey, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -878,7 +888,7 @@ func (r WireguardVPNAPIGetWireguardSummaryRequest) Execute() (*OperationResponse
 /*
 GetWireguardSummary Get all wireguard's id and name info
 
-Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get all wireguard's id and name info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -998,13 +1008,13 @@ type WireguardVPNAPIListPeerRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WireguardVPNAPIListPeerRequest) Page(page int32) WireguardVPNAPIListPeerRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WireguardVPNAPIListPeerRequest) PageSize(pageSize int32) WireguardVPNAPIListPeerRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1023,7 +1033,7 @@ func (r WireguardVPNAPIListPeerRequest) Execute() (*OperationResponseWireguardPe
 /*
 ListPeer Get wireguard peer list
 
-Get wireguard peer list. This interface has been deprecated. Please use the following interfaces instead: Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get wireguard peer list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1064,15 +1074,21 @@ func (a *WireguardVPNAPIService) ListPeerExecute(r WireguardVPNAPIListPeerReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -1154,13 +1170,13 @@ type WireguardVPNAPIListWireguardRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WireguardVPNAPIListWireguardRequest) Page(page int32) WireguardVPNAPIListWireguardRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WireguardVPNAPIListWireguardRequest) PageSize(pageSize int32) WireguardVPNAPIListWireguardRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1179,7 +1195,7 @@ func (r WireguardVPNAPIListWireguardRequest) Execute() (*OperationResponseGridVO
 /*
 ListWireguard Get wireguard list
 
-Get wireguard list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get wireguard list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1220,15 +1236,21 @@ func (a *WireguardVPNAPIService) ListWireguardExecute(r WireguardVPNAPIListWireg
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -1305,7 +1327,7 @@ type WireguardVPNAPIModifyPeerRequest struct {
 	ApiService WireguardVPNAPI
 	omadacId string
 	siteId string
-	id string
+	peerId string
 	wireguardPeerOpenApiVO *WireguardPeerOpenApiVO
 }
 
@@ -1321,23 +1343,23 @@ func (r WireguardVPNAPIModifyPeerRequest) Execute() (*OperationResponseWithoutRe
 /*
 ModifyPeer Modify an existing wireguard peer
 
-Modify an existing wireguard peer. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
+Modify an existing wireguard peer.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43202  -  The number of WireGuard peers has reached the limit.<br/>-43203  -  The WireGuard peer does not exist.<br/>-43205  -  The public key of the WireGuard peer for the same interface already exists.<br/>-43206  -  The device does not support configuring domain for WireGuard peer.<br/>-43207  -  Endpoint and Endpoint Port need to be filled in at the same time or both left blank.<br/>-43208  -  The device does not support WireGuard VPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Peer ID
+ @param peerId Peer ID
  @return WireguardVPNAPIModifyPeerRequest
 
 Deprecated
 */
-func (a *WireguardVPNAPIService) ModifyPeer(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIModifyPeerRequest {
+func (a *WireguardVPNAPIService) ModifyPeer(ctx context.Context, omadacId string, siteId string, peerId string) WireguardVPNAPIModifyPeerRequest {
 	return WireguardVPNAPIModifyPeerRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		peerId: peerId,
 	}
 }
 
@@ -1357,10 +1379,10 @@ func (a *WireguardVPNAPIService) ModifyPeerExecute(r WireguardVPNAPIModifyPeerRe
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{peerId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"peerId"+"}", url.PathEscape(parameterValueToString(r.peerId, "peerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1444,7 +1466,7 @@ type WireguardVPNAPIModifyWireguardRequest struct {
 	ApiService WireguardVPNAPI
 	omadacId string
 	siteId string
-	id string
+	wireguardId string
 	wireguardOpenApiVO *WireguardOpenApiVO
 }
 
@@ -1460,23 +1482,23 @@ func (r WireguardVPNAPIModifyWireguardRequest) Execute() (*OperationResponseWith
 /*
 ModifyWireguard Modify an existing wireguard
 
-Modify an existing wireguard. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
+Modify an existing wireguard.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43201  -  The WireGuard entry does not exist.<br/>-43204  -  The port has been used.<br/>-43208  -  The device does not support WireGuard VPN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Wireguard ID
+ @param wireguardId WireGuard VPN ID
  @return WireguardVPNAPIModifyWireguardRequest
 
 Deprecated
 */
-func (a *WireguardVPNAPIService) ModifyWireguard(ctx context.Context, omadacId string, siteId string, id string) WireguardVPNAPIModifyWireguardRequest {
+func (a *WireguardVPNAPIService) ModifyWireguard(ctx context.Context, omadacId string, siteId string, wireguardId string) WireguardVPNAPIModifyWireguardRequest {
 	return WireguardVPNAPIModifyWireguardRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		wireguardId: wireguardId,
 	}
 }
 
@@ -1496,10 +1518,10 @@ func (a *WireguardVPNAPIService) ModifyWireguardExecute(r WireguardVPNAPIModifyW
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{wireguardId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"wireguardId"+"}", url.PathEscape(parameterValueToString(r.wireguardId, "wireguardId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

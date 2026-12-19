@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CurrencyList** | Pointer to **[]string** | All currency Short Code list. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide. | [optional] 
+**CurrencyList** | Pointer to **[]string** | All currency Short Code list. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **SelectedCurrency** | Pointer to **string** | The currency selected for the site | [optional] 
 
 ## Methods

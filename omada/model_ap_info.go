@@ -17,9 +17,11 @@ import (
 // checks if the APInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &APInfo{}
 
-// APInfo AP info, exists when deviceType is 0.
+// APInfo struct for APInfo
 type APInfo struct {
+	// Exists when connected to upper level device via wired connection
 	WiredUpLink *WiredUpLinkInfo `json:"wiredUpLink,omitempty"`
+	// Exists when connected to upper level device via wireless connection
 	WirelessUpLink *WirelessUpLinkInfo `json:"wirelessUpLink,omitempty"`
 }
 

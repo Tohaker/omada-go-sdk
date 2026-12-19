@@ -17,7 +17,7 @@ import (
 // checks if the IncomingCallsBlockingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncomingCallsBlockingVO{}
 
-// IncomingCallsBlockingVO Incoming calls blocking rules. Rules are valid if and only if parameter [incomingCallsBlockingEnable] equals true.
+// IncomingCallsBlockingVO struct for IncomingCallsBlockingVO
 type IncomingCallsBlockingVO struct {
 	// Field [numberList] is required when the value of field [types] contains 0.
 	NumberList []string `json:"numberList,omitempty"`

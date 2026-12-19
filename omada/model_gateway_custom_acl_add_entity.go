@@ -19,7 +19,7 @@ import (
 // checks if the GatewayCustomACLAddEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewayCustomACLAddEntity{}
 
-// GatewayCustomACLAddEntity Added Custom ACLs.
+// GatewayCustomACLAddEntity struct for GatewayCustomACLAddEntity
 type GatewayCustomACLAddEntity struct {
 	// Custom ACL description should contain 1 to 512 characters.
 	Description string `json:"description"`
@@ -35,7 +35,7 @@ type GatewayCustomACLAddEntity struct {
 	LogStatus bool `json:"logStatus"`
 	// Custom ACL policy should be a value as follows: 0: Drop; 1:Allow
 	Policy int32 `json:"policy"`
-	// Custom ACL protocol. For the values of protocol, refer to section 5.5 of the Open API Access Guide.
+	// Custom ACL protocol. For the values of protocol, refer to section 7.5 of the OpenAPI Access Guide.
 	Protocol int32 `json:"protocol"`
 	// Custom ACL source list.
 	SourceList []string `json:"sourceList"`

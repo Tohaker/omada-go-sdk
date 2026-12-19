@@ -19,23 +19,23 @@ import (
 // checks if the SsidOverrideOpenApiV2VO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidOverrideOpenApiV2VO{}
 
-// SsidOverrideOpenApiV2VO SsidOverride Config List
+// SsidOverrideOpenApiV2VO struct for SsidOverrideOpenApiV2VO
 type SsidOverrideOpenApiV2VO struct {
-	// Enable/disable SSID override
+	// Enable/disable SSID override. When true, 'overrideSsidName' is applied, and 'overrideSsidPassword' / 'overrideVlanEnable' related parameters are validated.
 	OverrideSsidEnable bool `json:"overrideSsidEnable"`
-	// Override SSID name. It should contain 1 to 32 UTF-8 characters.
-	OverrideSsidName *string `json:"overrideSsidName,omitempty"`
-	// Override SSID password(when security is WPA-Personal need fill).It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.
+	// Override SSID name. It should contain 1 to 32 UTF-8 characters. Required in the request; it takes effect only when 'overrideSsidEnable' is true.
+	OverrideSsidName string `json:"overrideSsidName"`
+	// Override SSID password. Optional. It takes effect only when 'overrideSsidEnable' is true and the security of the SSID is WPA-Personal; passing it for other security modes is rejected. It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.
 	OverrideSsidPassword *string `json:"overrideSsidPassword,omitempty"`
-	// Enable/disable VLAN override
+	// Enable/disable VLAN override. When true (and 'overrideSsidEnable' is true), 'vlanId' or 'vlanPoolIds' must be provided.
 	OverrideVlanEnable bool `json:"overrideVlanEnable"`
-	// Enable/disable SSID
-	SsidEnable *bool `json:"ssidEnable,omitempty"`
-	// This field represents SSID Entry ID.SSID Entry ID can be obtained from 'Get ap WLANs override config' interface.
+	// Enable/disable SSID on this AP
+	SsidEnable bool `json:"ssidEnable"`
+	// This field represents SSID Entry ID.SSID Entry ID can be obtained from 'Get AP WLANs override config V2' interface.
 	SsidEntryId int32 `json:"ssidEntryId"`
-	// VLAN ID
+	// VLAN ID. Required when 'overrideVlanEnable' is true and 'vlanPoolIds' is not provided.
 	VlanId *int32 `json:"vlanId,omitempty"`
-	// VLAN POOL IDS
+	// VLAN Pool IDs. Required when 'overrideVlanEnable' is true and 'vlanId' is not provided.
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 
@@ -45,10 +45,12 @@ type _SsidOverrideOpenApiV2VO SsidOverrideOpenApiV2VO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSsidOverrideOpenApiV2VO(overrideSsidEnable bool, overrideVlanEnable bool, ssidEntryId int32) *SsidOverrideOpenApiV2VO {
+func NewSsidOverrideOpenApiV2VO(overrideSsidEnable bool, overrideSsidName string, overrideVlanEnable bool, ssidEnable bool, ssidEntryId int32) *SsidOverrideOpenApiV2VO {
 	this := SsidOverrideOpenApiV2VO{}
 	this.OverrideSsidEnable = overrideSsidEnable
+	this.OverrideSsidName = overrideSsidName
 	this.OverrideVlanEnable = overrideVlanEnable
+	this.SsidEnable = ssidEnable
 	this.SsidEntryId = ssidEntryId
 	return &this
 }
@@ -85,36 +87,28 @@ func (o *SsidOverrideOpenApiV2VO) SetOverrideSsidEnable(v bool) {
 	o.OverrideSsidEnable = v
 }
 
-// GetOverrideSsidName returns the OverrideSsidName field value if set, zero value otherwise.
+// GetOverrideSsidName returns the OverrideSsidName field value
 func (o *SsidOverrideOpenApiV2VO) GetOverrideSsidName() string {
-	if o == nil || IsNil(o.OverrideSsidName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.OverrideSsidName
+
+	return o.OverrideSsidName
 }
 
-// GetOverrideSsidNameOk returns a tuple with the OverrideSsidName field value if set, nil otherwise
+// GetOverrideSsidNameOk returns a tuple with the OverrideSsidName field value
 // and a boolean to check if the value has been set.
 func (o *SsidOverrideOpenApiV2VO) GetOverrideSsidNameOk() (*string, bool) {
-	if o == nil || IsNil(o.OverrideSsidName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OverrideSsidName, true
+	return &o.OverrideSsidName, true
 }
 
-// HasOverrideSsidName returns a boolean if a field has been set.
-func (o *SsidOverrideOpenApiV2VO) HasOverrideSsidName() bool {
-	if o != nil && !IsNil(o.OverrideSsidName) {
-		return true
-	}
-
-	return false
-}
-
-// SetOverrideSsidName gets a reference to the given string and assigns it to the OverrideSsidName field.
+// SetOverrideSsidName sets field value
 func (o *SsidOverrideOpenApiV2VO) SetOverrideSsidName(v string) {
-	o.OverrideSsidName = &v
+	o.OverrideSsidName = v
 }
 
 // GetOverrideSsidPassword returns the OverrideSsidPassword field value if set, zero value otherwise.
@@ -173,36 +167,28 @@ func (o *SsidOverrideOpenApiV2VO) SetOverrideVlanEnable(v bool) {
 	o.OverrideVlanEnable = v
 }
 
-// GetSsidEnable returns the SsidEnable field value if set, zero value otherwise.
+// GetSsidEnable returns the SsidEnable field value
 func (o *SsidOverrideOpenApiV2VO) GetSsidEnable() bool {
-	if o == nil || IsNil(o.SsidEnable) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.SsidEnable
+
+	return o.SsidEnable
 }
 
-// GetSsidEnableOk returns a tuple with the SsidEnable field value if set, nil otherwise
+// GetSsidEnableOk returns a tuple with the SsidEnable field value
 // and a boolean to check if the value has been set.
 func (o *SsidOverrideOpenApiV2VO) GetSsidEnableOk() (*bool, bool) {
-	if o == nil || IsNil(o.SsidEnable) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SsidEnable, true
+	return &o.SsidEnable, true
 }
 
-// HasSsidEnable returns a boolean if a field has been set.
-func (o *SsidOverrideOpenApiV2VO) HasSsidEnable() bool {
-	if o != nil && !IsNil(o.SsidEnable) {
-		return true
-	}
-
-	return false
-}
-
-// SetSsidEnable gets a reference to the given bool and assigns it to the SsidEnable field.
+// SetSsidEnable sets field value
 func (o *SsidOverrideOpenApiV2VO) SetSsidEnable(v bool) {
-	o.SsidEnable = &v
+	o.SsidEnable = v
 }
 
 // GetSsidEntryId returns the SsidEntryId field value
@@ -304,16 +290,12 @@ func (o SsidOverrideOpenApiV2VO) MarshalJSON() ([]byte, error) {
 func (o SsidOverrideOpenApiV2VO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["overrideSsidEnable"] = o.OverrideSsidEnable
-	if !IsNil(o.OverrideSsidName) {
-		toSerialize["overrideSsidName"] = o.OverrideSsidName
-	}
+	toSerialize["overrideSsidName"] = o.OverrideSsidName
 	if !IsNil(o.OverrideSsidPassword) {
 		toSerialize["overrideSsidPassword"] = o.OverrideSsidPassword
 	}
 	toSerialize["overrideVlanEnable"] = o.OverrideVlanEnable
-	if !IsNil(o.SsidEnable) {
-		toSerialize["ssidEnable"] = o.SsidEnable
-	}
+	toSerialize["ssidEnable"] = o.SsidEnable
 	toSerialize["ssidEntryId"] = o.SsidEntryId
 	if !IsNil(o.VlanId) {
 		toSerialize["vlanId"] = o.VlanId
@@ -330,7 +312,9 @@ func (o *SsidOverrideOpenApiV2VO) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"overrideSsidEnable",
+		"overrideSsidName",
 		"overrideVlanEnable",
+		"ssidEnable",
 		"ssidEntryId",
 	}
 

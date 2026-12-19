@@ -19,15 +19,20 @@ var _ MappedNullable = &CallBlockingProfileEntity{}
 
 // CallBlockingProfileEntity struct for CallBlockingProfileEntity
 type CallBlockingProfileEntity struct {
+	// Call blocking profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
+	// Incoming calls blocking rules.
 	IncomingCallsBlocking *IncomingCallsBlockingVO `json:"incomingCallsBlocking,omitempty"`
 	// Enable incoming calls blocking or not.
 	IncomingCallsBlockingEnable *bool `json:"incomingCallsBlockingEnable,omitempty"`
 	// Omadac ID
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Outgoing calls blocking rules.
 	OutgoingCallsBlocking *OutgoingCallsBlockingVO `json:"outgoingCallsBlocking,omitempty"`
 	// Enable outgoing calls blocking or not.
 	OutgoingCallsBlockingEnable *bool `json:"outgoingCallsBlockingEnable,omitempty"`
-	// Call blocking profile ID
+	// Call blocking profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ProfileId *string `json:"profileId,omitempty"`
 	// Call blocking profile name
 	ProfileName *string `json:"profileName,omitempty"`
@@ -50,6 +55,38 @@ func NewCallBlockingProfileEntity() *CallBlockingProfileEntity {
 func NewCallBlockingProfileEntityWithDefaults() *CallBlockingProfileEntity {
 	this := CallBlockingProfileEntity{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CallBlockingProfileEntity) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CallBlockingProfileEntity) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CallBlockingProfileEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CallBlockingProfileEntity) SetId(v string) {
+	o.Id = &v
 }
 
 // GetIncomingCallsBlocking returns the IncomingCallsBlocking field value if set, zero value otherwise.
@@ -213,6 +250,7 @@ func (o *CallBlockingProfileEntity) SetOutgoingCallsBlockingEnable(v bool) {
 }
 
 // GetProfileId returns the ProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *CallBlockingProfileEntity) GetProfileId() string {
 	if o == nil || IsNil(o.ProfileId) {
 		var ret string
@@ -223,6 +261,7 @@ func (o *CallBlockingProfileEntity) GetProfileId() string {
 
 // GetProfileIdOk returns a tuple with the ProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CallBlockingProfileEntity) GetProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.ProfileId) {
 		return nil, false
@@ -240,6 +279,7 @@ func (o *CallBlockingProfileEntity) HasProfileId() bool {
 }
 
 // SetProfileId gets a reference to the given string and assigns it to the ProfileId field.
+// Deprecated
 func (o *CallBlockingProfileEntity) SetProfileId(v string) {
 	o.ProfileId = &v
 }
@@ -318,6 +358,9 @@ func (o CallBlockingProfileEntity) MarshalJSON() ([]byte, error) {
 
 func (o CallBlockingProfileEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.IncomingCallsBlocking) {
 		toSerialize["incomingCallsBlocking"] = o.IncomingCallsBlocking
 	}

@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **DefaultWan** | Pointer to **bool** | Whether it is the default WAN port | [optional] 
 **PortId** | Pointer to **int32** | Port ID | [optional] 
 **PortName** | Pointer to **string** | Port Name | [optional] 
+**TotalDownload** | Pointer to **int64** | Port total rx traffic | [optional] 
+**TotalTraffic** | Pointer to **int64** | Port total traffic | [optional] 
+**TotalUpload** | Pointer to **int64** | Port total tx traffic | [optional] 
 
 ## Methods
 
@@ -127,6 +130,81 @@ SetPortName sets PortName field to given value.
 `func (o *IspLoadVO) HasPortName() bool`
 
 HasPortName returns a boolean if a field has been set.
+
+### GetTotalDownload
+
+`func (o *IspLoadVO) GetTotalDownload() int64`
+
+GetTotalDownload returns the TotalDownload field if non-nil, zero value otherwise.
+
+### GetTotalDownloadOk
+
+`func (o *IspLoadVO) GetTotalDownloadOk() (*int64, bool)`
+
+GetTotalDownloadOk returns a tuple with the TotalDownload field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalDownload
+
+`func (o *IspLoadVO) SetTotalDownload(v int64)`
+
+SetTotalDownload sets TotalDownload field to given value.
+
+### HasTotalDownload
+
+`func (o *IspLoadVO) HasTotalDownload() bool`
+
+HasTotalDownload returns a boolean if a field has been set.
+
+### GetTotalTraffic
+
+`func (o *IspLoadVO) GetTotalTraffic() int64`
+
+GetTotalTraffic returns the TotalTraffic field if non-nil, zero value otherwise.
+
+### GetTotalTrafficOk
+
+`func (o *IspLoadVO) GetTotalTrafficOk() (*int64, bool)`
+
+GetTotalTrafficOk returns a tuple with the TotalTraffic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalTraffic
+
+`func (o *IspLoadVO) SetTotalTraffic(v int64)`
+
+SetTotalTraffic sets TotalTraffic field to given value.
+
+### HasTotalTraffic
+
+`func (o *IspLoadVO) HasTotalTraffic() bool`
+
+HasTotalTraffic returns a boolean if a field has been set.
+
+### GetTotalUpload
+
+`func (o *IspLoadVO) GetTotalUpload() int64`
+
+GetTotalUpload returns the TotalUpload field if non-nil, zero value otherwise.
+
+### GetTotalUploadOk
+
+`func (o *IspLoadVO) GetTotalUploadOk() (*int64, bool)`
+
+GetTotalUploadOk returns a tuple with the TotalUpload field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalUpload
+
+`func (o *IspLoadVO) SetTotalUpload(v int64)`
+
+SetTotalUpload sets TotalUpload field to given value.
+
+### HasTotalUpload
+
+`func (o *IspLoadVO) HasTotalUpload() bool`
+
+HasTotalUpload returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

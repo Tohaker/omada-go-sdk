@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Calculating** | Pointer to **int32** | Calculating Devices Count | [optional] 
 **Disconnected** | Pointer to **int32** | Disconnected Devices Count | [optional] 
 **Fair** | Pointer to **int32** | Devices Count In Fair/Average Health Status | [optional] 
 **Good** | Pointer to **int32** | Devices Count In Good Health Status | [optional] 
@@ -29,6 +30,31 @@ will change when the set of required properties is changed
 NewTopologyOpenApiHealthStatusVOWithDefaults instantiates a new TopologyOpenApiHealthStatusVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCalculating
+
+`func (o *TopologyOpenApiHealthStatusVO) GetCalculating() int32`
+
+GetCalculating returns the Calculating field if non-nil, zero value otherwise.
+
+### GetCalculatingOk
+
+`func (o *TopologyOpenApiHealthStatusVO) GetCalculatingOk() (*int32, bool)`
+
+GetCalculatingOk returns a tuple with the Calculating field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculating
+
+`func (o *TopologyOpenApiHealthStatusVO) SetCalculating(v int32)`
+
+SetCalculating sets Calculating field to given value.
+
+### HasCalculating
+
+`func (o *TopologyOpenApiHealthStatusVO) HasCalculating() bool`
+
+HasCalculating returns a boolean if a field has been set.
 
 ### GetDisconnected
 

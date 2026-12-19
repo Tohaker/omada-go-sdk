@@ -17,7 +17,7 @@ import (
 // checks if the WireUpLink type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WireUpLink{}
 
-// WireUpLink Wired UpLink Info
+// WireUpLink struct for WireUpLink
 type WireUpLink struct {
 	// Duplex
 	Duplex *int32 `json:"duplex,omitempty"`
@@ -25,7 +25,9 @@ type WireUpLink struct {
 	IsFiberOptic *bool `json:"isFiberOptic,omitempty"`
 	// LinkSpeed
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Upper Port of Device
 	Port *WiredPortDTO `json:"port,omitempty"`
+	// Port of UpLink Device
 	UpLinkPort *WiredPortDTO `json:"upLinkPort,omitempty"`
 }
 

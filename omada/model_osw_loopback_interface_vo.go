@@ -21,11 +21,13 @@ var _ MappedNullable = &OswLoopbackInterfaceVO{}
 
 // OswLoopbackInterfaceVO struct for OswLoopbackInterfaceVO
 type OswLoopbackInterfaceVO struct {
+	// Interface information.
+	InterfaceInfo *OswInterfaceInfoVO `json:"interfaceInfo,omitempty"`
 	// IP address.
 	Ip string `json:"ip"`
 	// Loopback ID.
 	LoopbackId int32 `json:"loopbackId"`
-	// Loopback Interface name.
+	// Loopback Interface name. It may contain 1 to 128 characters, cannot start with space, +, -, @ or =, cannot end with space, and cannot contain ? or \".
 	Name string `json:"name"`
 	// Interface status.0: disable, 1: enable.
 	Status int32 `json:"status"`
@@ -54,6 +56,38 @@ func NewOswLoopbackInterfaceVO(ip string, loopbackId int32, name string, status 
 func NewOswLoopbackInterfaceVOWithDefaults() *OswLoopbackInterfaceVO {
 	this := OswLoopbackInterfaceVO{}
 	return &this
+}
+
+// GetInterfaceInfo returns the InterfaceInfo field value if set, zero value otherwise.
+func (o *OswLoopbackInterfaceVO) GetInterfaceInfo() OswInterfaceInfoVO {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		var ret OswInterfaceInfoVO
+		return ret
+	}
+	return *o.InterfaceInfo
+}
+
+// GetInterfaceInfoOk returns a tuple with the InterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLoopbackInterfaceVO) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool) {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		return nil, false
+	}
+	return o.InterfaceInfo, true
+}
+
+// HasInterfaceInfo returns a boolean if a field has been set.
+func (o *OswLoopbackInterfaceVO) HasInterfaceInfo() bool {
+	if o != nil && !IsNil(o.InterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetInterfaceInfo gets a reference to the given OswInterfaceInfoVO and assigns it to the InterfaceInfo field.
+func (o *OswLoopbackInterfaceVO) SetInterfaceInfo(v OswInterfaceInfoVO) {
+	o.InterfaceInfo = &v
 }
 
 // GetIp returns the Ip field value
@@ -194,6 +228,9 @@ func (o OswLoopbackInterfaceVO) MarshalJSON() ([]byte, error) {
 
 func (o OswLoopbackInterfaceVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.InterfaceInfo) {
+		toSerialize["interfaceInfo"] = o.InterfaceInfo
+	}
 	toSerialize["ip"] = o.Ip
 	toSerialize["loopbackId"] = o.LoopbackId
 	toSerialize["name"] = o.Name

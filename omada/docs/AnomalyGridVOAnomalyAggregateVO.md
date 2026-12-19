@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Statistic** | Pointer to [**InsightAnomalyStatVO**](InsightAnomalyStatVO.md) |  | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]AnomalyAggregateVO**](AnomalyAggregateVO.md) |  | [optional] 
-**Statistic** | Pointer to [**InsightAnomalyStatVO**](InsightAnomalyStatVO.md) |  | [optional] 
+**Data** | Pointer to [**[]AnomalyAggregateVO**](AnomalyAggregateVO.md) | Items on the current page. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods
@@ -28,6 +28,31 @@ will change when the set of required properties is changed
 NewAnomalyGridVOAnomalyAggregateVOWithDefaults instantiates a new AnomalyGridVOAnomalyAggregateVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetStatistic
+
+`func (o *AnomalyGridVOAnomalyAggregateVO) GetStatistic() InsightAnomalyStatVO`
+
+GetStatistic returns the Statistic field if non-nil, zero value otherwise.
+
+### GetStatisticOk
+
+`func (o *AnomalyGridVOAnomalyAggregateVO) GetStatisticOk() (*InsightAnomalyStatVO, bool)`
+
+GetStatisticOk returns a tuple with the Statistic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatistic
+
+`func (o *AnomalyGridVOAnomalyAggregateVO) SetStatistic(v InsightAnomalyStatVO)`
+
+SetStatistic sets Statistic field to given value.
+
+### HasStatistic
+
+`func (o *AnomalyGridVOAnomalyAggregateVO) HasStatistic() bool`
+
+HasStatistic returns a boolean if a field has been set.
 
 ### GetCurrentPage
 
@@ -103,31 +128,6 @@ SetData sets Data field to given value.
 `func (o *AnomalyGridVOAnomalyAggregateVO) HasData() bool`
 
 HasData returns a boolean if a field has been set.
-
-### GetStatistic
-
-`func (o *AnomalyGridVOAnomalyAggregateVO) GetStatistic() InsightAnomalyStatVO`
-
-GetStatistic returns the Statistic field if non-nil, zero value otherwise.
-
-### GetStatisticOk
-
-`func (o *AnomalyGridVOAnomalyAggregateVO) GetStatisticOk() (*InsightAnomalyStatVO, bool)`
-
-GetStatisticOk returns a tuple with the Statistic field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetStatistic
-
-`func (o *AnomalyGridVOAnomalyAggregateVO) SetStatistic(v InsightAnomalyStatVO)`
-
-SetStatistic sets Statistic field to given value.
-
-### HasStatistic
-
-`func (o *AnomalyGridVOAnomalyAggregateVO) HasStatistic() bool`
-
-HasStatistic returns a boolean if a field has been set.
 
 ### GetTotalRows
 

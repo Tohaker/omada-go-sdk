@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Finished** | Pointer to **bool** | Whether the task is complete | [optional] 
-**Success** | Pointer to **bool** | Whether the task is successful | [optional] 
+**Finished** | Pointer to **bool** | Whether the task is complete. true: The task is complete; false: The task is not complete. | [optional] 
+**Success** | Pointer to **bool** | Whether the task is successful. true: The task is successful; false: The task is not successful. | [optional] 
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MlagMsg** | Pointer to [**MlagMsgVO**](MlagMsgVO.md) |  | [optional] 
+**MlagMsg** | Pointer to [**MlagMsgVO**](MlagMsgVO.md) | MLAG message of the device. Only present when the device is an MLAG member. | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
 **PortNum** | Pointer to **int32** | Port number | [optional] 
 **Ports** | Pointer to [**[]OswStatPortVO**](OswStatPortVO.md) | Ports information | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **SupportPoe** | Pointer to **bool** | Whether the device supports POE function | [optional] 
 **SupportSTP** | Pointer to **bool** | Whether device supports stp function | [optional] 
 **SupportStack** | Pointer to **bool** | Whether device supports stack function | [optional] 
-**Uplink** | Pointer to [**OswStatUplinkVO**](OswStatUplinkVO.md) |  | [optional] 
+**Uplink** | Pointer to [**OswStatUplinkVO**](OswStatUplinkVO.md) | Uplink device information | [optional] 
 
 ## Methods
 

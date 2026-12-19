@@ -21,32 +21,42 @@ var _ MappedNullable = &LanNetworkVO{}
 
 // LanNetworkVO LANNetworkVO
 type LanNetworkVO struct {
-	// Site ID
-	Site *string `json:"Site,omitempty"`
 	// Show AccessControlRule is enabled or not
 	AccessControlRule *bool `json:"accessControlRule,omitempty"`
 	// When Internet pre-config is closed or Internet pre-config is Universal, allLAN is \"true\"; after adopting gateway, allLAN is \"false\".
 	AllLan *bool `json:"allLan,omitempty"`
+	// Whether the devices in this network are allowed to access the Internet.
+	AllowInternetAccess *bool `json:"allowInternetAccess,omitempty"`
 	// Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch
 	Application *int32 `json:"application,omitempty"`
 	// Enable arp detection. Only valid when deviceType is 1 and gateway supports this feature.
 	ArpDetectionEnable *bool `json:"arpDetectionEnable,omitempty"`
+	// DHCP server conflict with default LAN status
+	ConflictWithDefaultLan *bool `json:"conflictWithDefaultLan,omitempty"`
 	// DHCP Server Device mac. Only valid when deviceType is 1 or 2. When deviceType is 1, deviceMac can be empty when there is no gateway in the site.
 	DeviceMac *string `json:"deviceMac,omitempty"`
 	// DHCP Server Device type. It should be a value as follows: 0:External Device 1:gateway 2:switch 3:none
 	DeviceType *int32 `json:"deviceType,omitempty"`
-	DhcpGuard *DhcpServersSetting `json:"dhcpGuard,omitempty"`
+	// Legal DHCP Server
+	DhcpGuard *DhcpGuardVO `json:"dhcpGuard,omitempty"`
+	// The dhcp ip and mask info obtained from device.
 	DhcpIp *DhcpIpVO `json:"dhcpIp,omitempty"`
 	// The switch of DHCP L2 relay
 	DhcpL2RelayEnable *bool `json:"dhcpL2RelayEnable,omitempty"`
+	// Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2
 	DhcpRelay *OswDhcpRelayVO `json:"dhcpRelay,omitempty"`
+	// Network DHCP server settings. Only valid when deviceType is 2 and mode is 1.
 	DhcpServer *OswDhcpServerVO `json:"dhcpServer,omitempty"`
 	// The number of dhcp server devices in effect, Only valid when vlanType is 0.
 	DhcpServerNum *int32 `json:"dhcpServerNum,omitempty"`
-	DhcpSettings *DhcpSettingInfo `json:"dhcpSettings,omitempty"`
-	Dhcpv6Guard *Dhcpv6ServersSetting `json:"dhcpv6Guard,omitempty"`
+	// Configure DHCP settings
+	DhcpSettings *DhcpSettingsVO `json:"dhcpSettings,omitempty"`
+	// Legal DHCPv6 Server
+	Dhcpv6Guard *Dhcpv6GuardVO `json:"dhcpv6Guard,omitempty"`
 	// The domain of this network
 	Domain *string `json:"domain,omitempty"`
+	// Whether Allow Internet Access is configured.
+	ExistAllowInternetAccess *bool `json:"existAllowInternetAccess,omitempty"`
 	// Whether Arp Detection is configured.
 	ExistArpDetection *bool `json:"existArpDetection,omitempty"`
 	// Whether custom DHCP Options has been configured.
@@ -67,19 +77,22 @@ type LanNetworkVO struct {
 	Id *string `json:"id,omitempty"`
 	// Enable IGMP snooping
 	IgmpSnoopEnable bool `json:"igmpSnoopEnable"`
-	Interface *bool `json:"interface,omitempty"`
 	// Gateway LAN port IDs (acquired from \"Check WAN/LAN status\")
 	InterfaceIds []string `json:"interfaceIds,omitempty"`
+	// Network IP setting. Only valid when deviceType is 2.
 	Ip *OswIpSettingVO `json:"ip,omitempty"`
 	// Whether network isolated.
 	Isolation *bool `json:"isolation,omitempty"`
-	LanNeworkIpv6Config *LanNetworkIPV6Config `json:"lanNeworkIpv6Config,omitempty"`
+	// LAN network IPv6 config
+	LanNetworkIpv6Config *LanNetworkIpv6ConfigVO `json:"lanNetworkIpv6Config,omitempty"`
 	// Enable MLD snooping
 	MldSnoopEnable *bool `json:"mldSnoopEnable,omitempty"`
 	// DHCP mode. 0: None 1: DHCP Server 2: DHCP Relay. Only valid when deviceType is 2.
 	Mode *int32 `json:"mode,omitempty"`
 	// LAN network name should contain 1 to 128 characters.
 	Name string `json:"name"`
+	// Order of the network created
+	Order *int32 `json:"order,omitempty"`
 	// Original name
 	OrigName *string `json:"origName,omitempty"`
 	// Show portal is enabled or not
@@ -100,6 +113,8 @@ type LanNetworkVO struct {
 	RateLimit *bool `json:"rateLimit,omitempty"`
 	// Resource is a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
+	// Site ID
+	Site *string `json:"site,omitempty"`
 	// DHCP Server Device stackId. Only valid when deviceType is 2 and the selected device is stack
 	StackId *string `json:"stackId,omitempty"`
 	// Network delivering state. It should be a value as follows: 0: not in delivering 1:delivering 2. deliver done
@@ -140,38 +155,6 @@ func NewLanNetworkVO(igmpSnoopEnable bool, name string, purpose string) *LanNetw
 func NewLanNetworkVOWithDefaults() *LanNetworkVO {
 	this := LanNetworkVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *LanNetworkVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *LanNetworkVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetAccessControlRule returns the AccessControlRule field value if set, zero value otherwise.
@@ -238,6 +221,38 @@ func (o *LanNetworkVO) SetAllLan(v bool) {
 	o.AllLan = &v
 }
 
+// GetAllowInternetAccess returns the AllowInternetAccess field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetAllowInternetAccess() bool {
+	if o == nil || IsNil(o.AllowInternetAccess) {
+		var ret bool
+		return ret
+	}
+	return *o.AllowInternetAccess
+}
+
+// GetAllowInternetAccessOk returns a tuple with the AllowInternetAccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVO) GetAllowInternetAccessOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowInternetAccess) {
+		return nil, false
+	}
+	return o.AllowInternetAccess, true
+}
+
+// HasAllowInternetAccess returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasAllowInternetAccess() bool {
+	if o != nil && !IsNil(o.AllowInternetAccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowInternetAccess gets a reference to the given bool and assigns it to the AllowInternetAccess field.
+func (o *LanNetworkVO) SetAllowInternetAccess(v bool) {
+	o.AllowInternetAccess = &v
+}
+
 // GetApplication returns the Application field value if set, zero value otherwise.
 func (o *LanNetworkVO) GetApplication() int32 {
 	if o == nil || IsNil(o.Application) {
@@ -300,6 +315,38 @@ func (o *LanNetworkVO) HasArpDetectionEnable() bool {
 // SetArpDetectionEnable gets a reference to the given bool and assigns it to the ArpDetectionEnable field.
 func (o *LanNetworkVO) SetArpDetectionEnable(v bool) {
 	o.ArpDetectionEnable = &v
+}
+
+// GetConflictWithDefaultLan returns the ConflictWithDefaultLan field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetConflictWithDefaultLan() bool {
+	if o == nil || IsNil(o.ConflictWithDefaultLan) {
+		var ret bool
+		return ret
+	}
+	return *o.ConflictWithDefaultLan
+}
+
+// GetConflictWithDefaultLanOk returns a tuple with the ConflictWithDefaultLan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVO) GetConflictWithDefaultLanOk() (*bool, bool) {
+	if o == nil || IsNil(o.ConflictWithDefaultLan) {
+		return nil, false
+	}
+	return o.ConflictWithDefaultLan, true
+}
+
+// HasConflictWithDefaultLan returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasConflictWithDefaultLan() bool {
+	if o != nil && !IsNil(o.ConflictWithDefaultLan) {
+		return true
+	}
+
+	return false
+}
+
+// SetConflictWithDefaultLan gets a reference to the given bool and assigns it to the ConflictWithDefaultLan field.
+func (o *LanNetworkVO) SetConflictWithDefaultLan(v bool) {
+	o.ConflictWithDefaultLan = &v
 }
 
 // GetDeviceMac returns the DeviceMac field value if set, zero value otherwise.
@@ -367,9 +414,9 @@ func (o *LanNetworkVO) SetDeviceType(v int32) {
 }
 
 // GetDhcpGuard returns the DhcpGuard field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetDhcpGuard() DhcpServersSetting {
+func (o *LanNetworkVO) GetDhcpGuard() DhcpGuardVO {
 	if o == nil || IsNil(o.DhcpGuard) {
-		var ret DhcpServersSetting
+		var ret DhcpGuardVO
 		return ret
 	}
 	return *o.DhcpGuard
@@ -377,7 +424,7 @@ func (o *LanNetworkVO) GetDhcpGuard() DhcpServersSetting {
 
 // GetDhcpGuardOk returns a tuple with the DhcpGuard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetDhcpGuardOk() (*DhcpServersSetting, bool) {
+func (o *LanNetworkVO) GetDhcpGuardOk() (*DhcpGuardVO, bool) {
 	if o == nil || IsNil(o.DhcpGuard) {
 		return nil, false
 	}
@@ -393,8 +440,8 @@ func (o *LanNetworkVO) HasDhcpGuard() bool {
 	return false
 }
 
-// SetDhcpGuard gets a reference to the given DhcpServersSetting and assigns it to the DhcpGuard field.
-func (o *LanNetworkVO) SetDhcpGuard(v DhcpServersSetting) {
+// SetDhcpGuard gets a reference to the given DhcpGuardVO and assigns it to the DhcpGuard field.
+func (o *LanNetworkVO) SetDhcpGuard(v DhcpGuardVO) {
 	o.DhcpGuard = &v
 }
 
@@ -559,9 +606,9 @@ func (o *LanNetworkVO) SetDhcpServerNum(v int32) {
 }
 
 // GetDhcpSettings returns the DhcpSettings field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetDhcpSettings() DhcpSettingInfo {
+func (o *LanNetworkVO) GetDhcpSettings() DhcpSettingsVO {
 	if o == nil || IsNil(o.DhcpSettings) {
-		var ret DhcpSettingInfo
+		var ret DhcpSettingsVO
 		return ret
 	}
 	return *o.DhcpSettings
@@ -569,7 +616,7 @@ func (o *LanNetworkVO) GetDhcpSettings() DhcpSettingInfo {
 
 // GetDhcpSettingsOk returns a tuple with the DhcpSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetDhcpSettingsOk() (*DhcpSettingInfo, bool) {
+func (o *LanNetworkVO) GetDhcpSettingsOk() (*DhcpSettingsVO, bool) {
 	if o == nil || IsNil(o.DhcpSettings) {
 		return nil, false
 	}
@@ -585,15 +632,15 @@ func (o *LanNetworkVO) HasDhcpSettings() bool {
 	return false
 }
 
-// SetDhcpSettings gets a reference to the given DhcpSettingInfo and assigns it to the DhcpSettings field.
-func (o *LanNetworkVO) SetDhcpSettings(v DhcpSettingInfo) {
+// SetDhcpSettings gets a reference to the given DhcpSettingsVO and assigns it to the DhcpSettings field.
+func (o *LanNetworkVO) SetDhcpSettings(v DhcpSettingsVO) {
 	o.DhcpSettings = &v
 }
 
 // GetDhcpv6Guard returns the Dhcpv6Guard field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetDhcpv6Guard() Dhcpv6ServersSetting {
+func (o *LanNetworkVO) GetDhcpv6Guard() Dhcpv6GuardVO {
 	if o == nil || IsNil(o.Dhcpv6Guard) {
-		var ret Dhcpv6ServersSetting
+		var ret Dhcpv6GuardVO
 		return ret
 	}
 	return *o.Dhcpv6Guard
@@ -601,7 +648,7 @@ func (o *LanNetworkVO) GetDhcpv6Guard() Dhcpv6ServersSetting {
 
 // GetDhcpv6GuardOk returns a tuple with the Dhcpv6Guard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetDhcpv6GuardOk() (*Dhcpv6ServersSetting, bool) {
+func (o *LanNetworkVO) GetDhcpv6GuardOk() (*Dhcpv6GuardVO, bool) {
 	if o == nil || IsNil(o.Dhcpv6Guard) {
 		return nil, false
 	}
@@ -617,8 +664,8 @@ func (o *LanNetworkVO) HasDhcpv6Guard() bool {
 	return false
 }
 
-// SetDhcpv6Guard gets a reference to the given Dhcpv6ServersSetting and assigns it to the Dhcpv6Guard field.
-func (o *LanNetworkVO) SetDhcpv6Guard(v Dhcpv6ServersSetting) {
+// SetDhcpv6Guard gets a reference to the given Dhcpv6GuardVO and assigns it to the Dhcpv6Guard field.
+func (o *LanNetworkVO) SetDhcpv6Guard(v Dhcpv6GuardVO) {
 	o.Dhcpv6Guard = &v
 }
 
@@ -652,6 +699,38 @@ func (o *LanNetworkVO) HasDomain() bool {
 // SetDomain gets a reference to the given string and assigns it to the Domain field.
 func (o *LanNetworkVO) SetDomain(v string) {
 	o.Domain = &v
+}
+
+// GetExistAllowInternetAccess returns the ExistAllowInternetAccess field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetExistAllowInternetAccess() bool {
+	if o == nil || IsNil(o.ExistAllowInternetAccess) {
+		var ret bool
+		return ret
+	}
+	return *o.ExistAllowInternetAccess
+}
+
+// GetExistAllowInternetAccessOk returns a tuple with the ExistAllowInternetAccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVO) GetExistAllowInternetAccessOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExistAllowInternetAccess) {
+		return nil, false
+	}
+	return o.ExistAllowInternetAccess, true
+}
+
+// HasExistAllowInternetAccess returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasExistAllowInternetAccess() bool {
+	if o != nil && !IsNil(o.ExistAllowInternetAccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetExistAllowInternetAccess gets a reference to the given bool and assigns it to the ExistAllowInternetAccess field.
+func (o *LanNetworkVO) SetExistAllowInternetAccess(v bool) {
+	o.ExistAllowInternetAccess = &v
 }
 
 // GetExistArpDetection returns the ExistArpDetection field value if set, zero value otherwise.
@@ -966,38 +1045,6 @@ func (o *LanNetworkVO) SetIgmpSnoopEnable(v bool) {
 	o.IgmpSnoopEnable = v
 }
 
-// GetInterface returns the Interface field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetInterface() bool {
-	if o == nil || IsNil(o.Interface) {
-		var ret bool
-		return ret
-	}
-	return *o.Interface
-}
-
-// GetInterfaceOk returns a tuple with the Interface field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetInterfaceOk() (*bool, bool) {
-	if o == nil || IsNil(o.Interface) {
-		return nil, false
-	}
-	return o.Interface, true
-}
-
-// HasInterface returns a boolean if a field has been set.
-func (o *LanNetworkVO) HasInterface() bool {
-	if o != nil && !IsNil(o.Interface) {
-		return true
-	}
-
-	return false
-}
-
-// SetInterface gets a reference to the given bool and assigns it to the Interface field.
-func (o *LanNetworkVO) SetInterface(v bool) {
-	o.Interface = &v
-}
-
 // GetInterfaceIds returns the InterfaceIds field value if set, zero value otherwise.
 func (o *LanNetworkVO) GetInterfaceIds() []string {
 	if o == nil || IsNil(o.InterfaceIds) {
@@ -1094,36 +1141,36 @@ func (o *LanNetworkVO) SetIsolation(v bool) {
 	o.Isolation = &v
 }
 
-// GetLanNeworkIpv6Config returns the LanNeworkIpv6Config field value if set, zero value otherwise.
-func (o *LanNetworkVO) GetLanNeworkIpv6Config() LanNetworkIPV6Config {
-	if o == nil || IsNil(o.LanNeworkIpv6Config) {
-		var ret LanNetworkIPV6Config
+// GetLanNetworkIpv6Config returns the LanNetworkIpv6Config field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetLanNetworkIpv6Config() LanNetworkIpv6ConfigVO {
+	if o == nil || IsNil(o.LanNetworkIpv6Config) {
+		var ret LanNetworkIpv6ConfigVO
 		return ret
 	}
-	return *o.LanNeworkIpv6Config
+	return *o.LanNetworkIpv6Config
 }
 
-// GetLanNeworkIpv6ConfigOk returns a tuple with the LanNeworkIpv6Config field value if set, nil otherwise
+// GetLanNetworkIpv6ConfigOk returns a tuple with the LanNetworkIpv6Config field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanNetworkVO) GetLanNeworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool) {
-	if o == nil || IsNil(o.LanNeworkIpv6Config) {
+func (o *LanNetworkVO) GetLanNetworkIpv6ConfigOk() (*LanNetworkIpv6ConfigVO, bool) {
+	if o == nil || IsNil(o.LanNetworkIpv6Config) {
 		return nil, false
 	}
-	return o.LanNeworkIpv6Config, true
+	return o.LanNetworkIpv6Config, true
 }
 
-// HasLanNeworkIpv6Config returns a boolean if a field has been set.
-func (o *LanNetworkVO) HasLanNeworkIpv6Config() bool {
-	if o != nil && !IsNil(o.LanNeworkIpv6Config) {
+// HasLanNetworkIpv6Config returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasLanNetworkIpv6Config() bool {
+	if o != nil && !IsNil(o.LanNetworkIpv6Config) {
 		return true
 	}
 
 	return false
 }
 
-// SetLanNeworkIpv6Config gets a reference to the given LanNetworkIPV6Config and assigns it to the LanNeworkIpv6Config field.
-func (o *LanNetworkVO) SetLanNeworkIpv6Config(v LanNetworkIPV6Config) {
-	o.LanNeworkIpv6Config = &v
+// SetLanNetworkIpv6Config gets a reference to the given LanNetworkIpv6ConfigVO and assigns it to the LanNetworkIpv6Config field.
+func (o *LanNetworkVO) SetLanNetworkIpv6Config(v LanNetworkIpv6ConfigVO) {
+	o.LanNetworkIpv6Config = &v
 }
 
 // GetMldSnoopEnable returns the MldSnoopEnable field value if set, zero value otherwise.
@@ -1212,6 +1259,38 @@ func (o *LanNetworkVO) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *LanNetworkVO) SetName(v string) {
 	o.Name = v
+}
+
+// GetOrder returns the Order field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetOrder() int32 {
+	if o == nil || IsNil(o.Order) {
+		var ret int32
+		return ret
+	}
+	return *o.Order
+}
+
+// GetOrderOk returns a tuple with the Order field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVO) GetOrderOk() (*int32, bool) {
+	if o == nil || IsNil(o.Order) {
+		return nil, false
+	}
+	return o.Order, true
+}
+
+// HasOrder returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasOrder() bool {
+	if o != nil && !IsNil(o.Order) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrder gets a reference to the given int32 and assigns it to the Order field.
+func (o *LanNetworkVO) SetOrder(v int32) {
+	o.Order = &v
 }
 
 // GetOrigName returns the OrigName field value if set, zero value otherwise.
@@ -1526,6 +1605,38 @@ func (o *LanNetworkVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *LanNetworkVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *LanNetworkVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *LanNetworkVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStackId returns the StackId field value if set, zero value otherwise.
 func (o *LanNetworkVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
@@ -1824,20 +1935,23 @@ func (o LanNetworkVO) MarshalJSON() ([]byte, error) {
 
 func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.AccessControlRule) {
 		toSerialize["accessControlRule"] = o.AccessControlRule
 	}
 	if !IsNil(o.AllLan) {
 		toSerialize["allLan"] = o.AllLan
 	}
+	if !IsNil(o.AllowInternetAccess) {
+		toSerialize["allowInternetAccess"] = o.AllowInternetAccess
+	}
 	if !IsNil(o.Application) {
 		toSerialize["application"] = o.Application
 	}
 	if !IsNil(o.ArpDetectionEnable) {
 		toSerialize["arpDetectionEnable"] = o.ArpDetectionEnable
+	}
+	if !IsNil(o.ConflictWithDefaultLan) {
+		toSerialize["conflictWithDefaultLan"] = o.ConflictWithDefaultLan
 	}
 	if !IsNil(o.DeviceMac) {
 		toSerialize["deviceMac"] = o.DeviceMac
@@ -1872,6 +1986,9 @@ func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Domain) {
 		toSerialize["domain"] = o.Domain
 	}
+	if !IsNil(o.ExistAllowInternetAccess) {
+		toSerialize["existAllowInternetAccess"] = o.ExistAllowInternetAccess
+	}
 	if !IsNil(o.ExistArpDetection) {
 		toSerialize["existArpDetection"] = o.ExistArpDetection
 	}
@@ -1900,9 +2017,6 @@ func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["id"] = o.Id
 	}
 	toSerialize["igmpSnoopEnable"] = o.IgmpSnoopEnable
-	if !IsNil(o.Interface) {
-		toSerialize["interface"] = o.Interface
-	}
 	if !IsNil(o.InterfaceIds) {
 		toSerialize["interfaceIds"] = o.InterfaceIds
 	}
@@ -1912,8 +2026,8 @@ func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Isolation) {
 		toSerialize["isolation"] = o.Isolation
 	}
-	if !IsNil(o.LanNeworkIpv6Config) {
-		toSerialize["lanNeworkIpv6Config"] = o.LanNeworkIpv6Config
+	if !IsNil(o.LanNetworkIpv6Config) {
+		toSerialize["lanNetworkIpv6Config"] = o.LanNetworkIpv6Config
 	}
 	if !IsNil(o.MldSnoopEnable) {
 		toSerialize["mldSnoopEnable"] = o.MldSnoopEnable
@@ -1922,6 +2036,9 @@ func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["mode"] = o.Mode
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.Order) {
+		toSerialize["order"] = o.Order
+	}
 	if !IsNil(o.OrigName) {
 		toSerialize["origName"] = o.OrigName
 	}
@@ -1949,6 +2066,9 @@ func (o LanNetworkVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.StackId) {
 		toSerialize["stackId"] = o.StackId

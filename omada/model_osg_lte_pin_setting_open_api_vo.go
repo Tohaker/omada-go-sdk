@@ -17,7 +17,7 @@ import (
 // checks if the OsgLtePinSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgLtePinSettingOpenApiVO{}
 
-// OsgLtePinSettingOpenApiVO PIN settings.
+// OsgLtePinSettingOpenApiVO struct for OsgLtePinSettingOpenApiVO
 type OsgLtePinSettingOpenApiVO struct {
 	// Whether or not PIN is automatically unlocked.
 	AutoUnLock *bool `json:"autoUnLock,omitempty"`

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Channel** | Pointer to **int32** | The Channel of the AP that detects the event. | [optional] 
 **DetectMac** | Pointer to **string** | The Mac address of the AP that detects the event. | [optional] 
 **Level** | Pointer to **int32** | Detection event level (0:Alert,1:Major,2:Normal). | [optional] 
-**StartTime** | Pointer to **int64** | Detection time. | [optional] 
+**StartTime** | Pointer to **int64** | Detection time. Unit: millisecond. | [optional] 
 **StationMac** | Pointer to **string** | MAC address of the device that triggered the event. | [optional] 
 **StationMacList** | Pointer to **[]string** | List of MAC addresses of the device that triggered the event. | [optional] 
 **Type** | Pointer to **int32** | Detected event type. | [optional] 

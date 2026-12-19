@@ -52,6 +52,36 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService BatchDeleteVpnUserV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.BatchDeleteVpnUserV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService BatchDeleteVpnV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.BatchDeleteVpnV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService CheckUsedInVpns", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -98,14 +128,15 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService CreateClientToSiteVpnClient", func(t *testing.T) {
+	t.Run("Test VPNAPIService CheckVpnUsed", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
+		var vpnId string
 
-		resp, httpRes, err := apiClient.VPNAPI.CreateClientToSiteVpnClient(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.CheckVpnUsed(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -113,14 +144,29 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService CreateClientToSiteVpnServer", func(t *testing.T) {
+	t.Run("Test VPNAPIService CheckVpnValueAvailable", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VPNAPI.CreateClientToSiteVpnServer(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.CheckVpnValueAvailable(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService CheckVpnsUsed", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.CheckVpnsUsed(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -158,6 +204,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService CreateS2SAutoVpnByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.CreateS2SAutoVpnByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService CreateS2SManualVpn", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -173,14 +234,14 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService CreateSiteToSiteVpn", func(t *testing.T) {
+	t.Run("Test VPNAPIService CreateS2SManualVpnByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VPNAPI.CreateSiteToSiteVpn(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.CreateS2SManualVpnByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -203,6 +264,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService CreateVpnClientByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.CreateVpnClientByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService CreateVpnServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -218,14 +294,14 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService CreateVpnUser", func(t *testing.T) {
+	t.Run("Test VPNAPIService CreateVpnServerByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VPNAPI.CreateVpnUser(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.CreateVpnServerByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -241,6 +317,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VPNAPI.CreateVpnUserV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService CreateVpnUserV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.CreateVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -327,22 +418,6 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService DeleteVpn", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var vpnId string
-
-		resp, httpRes, err := apiClient.VPNAPI.DeleteVpn(context.Background(), omadacId, siteId, vpnId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test VPNAPIService DeleteVpnUser", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -368,6 +443,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var vpnId string
 
 		resp, httpRes, err := apiClient.VPNAPI.DeleteVpnV2(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService DeleteVpnV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.DeleteVpnV2ByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -407,6 +498,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService DownloadVpnCertificateV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.DownloadVpnCertificateV2(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService GetAllVpnList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -438,45 +545,15 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService GetClientToSiteVpnClientList", func(t *testing.T) {
+	t.Run("Test VPNAPIService GetBriefVpnUsersByServerId", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
+		var serverId string
 
-		resp, httpRes, err := apiClient.VPNAPI.GetClientToSiteVpnClientList(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VPNAPIService GetClientToSiteVpnServerInfo", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var vpnId string
-
-		resp, httpRes, err := apiClient.VPNAPI.GetClientToSiteVpnServerInfo(context.Background(), omadacId, siteId, vpnId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VPNAPIService GetClientToSiteVpnServerList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.VPNAPI.GetClientToSiteVpnServerList(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.GetBriefVpnUsersByServerId(context.Background(), omadacId, siteId, serverId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -493,6 +570,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var vpnId string
 
 		resp, httpRes, err := apiClient.VPNAPI.GetClientToSiteVpnServerUserList(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService GetDefaultVpnValue", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetDefaultVpnValue(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -530,6 +622,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService GetGridVpnClientV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnClientV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService GetGridVpnS2SV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -538,6 +645,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnS2SV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService GetGridVpnS2SV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnS2SV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -560,14 +682,14 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService GetGridVpnUser", func(t *testing.T) {
+	t.Run("Test VPNAPIService GetGridVpnServerV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnUser(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnServerV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -590,30 +712,14 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService GetSiteToSiteVpnInfo", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var vpnId string
-
-		resp, httpRes, err := apiClient.VPNAPI.GetSiteToSiteVpnInfo(context.Background(), omadacId, siteId, vpnId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VPNAPIService GetSiteToSiteVpnList", func(t *testing.T) {
+	t.Run("Test VPNAPIService GetGridVpnUserV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.VPNAPI.GetSiteToSiteVpnList(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.GetGridVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -667,7 +773,7 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService GetVpnClientToSiteClientInfo", func(t *testing.T) {
+	t.Run("Test VPNAPIService GetVpnClientDetailInfoByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -675,7 +781,7 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 		var vpnId string
 
-		resp, httpRes, err := apiClient.VPNAPI.GetVpnClientToSiteClientInfo(context.Background(), omadacId, siteId, vpnId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.GetVpnClientDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -729,6 +835,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService GetVpnS2SDetailInfoByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetVpnS2SDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService GetVpnServerDetailInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -745,6 +867,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService GetVpnServerDetailInfoByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetVpnServerDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService GetVpnServerUserListV3", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -754,6 +892,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var vpnId string
 
 		resp, httpRes, err := apiClient.VPNAPI.GetVpnServerUserListV3(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService GetVpnServerUserListV3ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetVpnServerUserListV3ByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -792,6 +946,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService GetVpnUserServers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.GetVpnUserServers(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService ListRemoteSite", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -800,6 +969,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VPNAPI.ListRemoteSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService ListRemoteSites", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.ListRemoteSites(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -839,38 +1023,6 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService ModifyClientToSiteVpnClient", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var vpnId string
-
-		resp, httpRes, err := apiClient.VPNAPI.ModifyClientToSiteVpnClient(context.Background(), omadacId, siteId, vpnId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VPNAPIService ModifyClientToSiteVpnServer", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-		var vpnId string
-
-		resp, httpRes, err := apiClient.VPNAPI.ModifyClientToSiteVpnServer(context.Background(), omadacId, siteId, vpnId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test VPNAPIService ModifyIpsecFailover", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -903,6 +1055,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService ModifyS2SAutoVpnByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.ModifyS2SAutoVpnByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService ModifyS2SManualVpn", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -919,7 +1087,7 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService ModifySiteToSiteVpn", func(t *testing.T) {
+	t.Run("Test VPNAPIService ModifyS2SManualVpnByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -927,7 +1095,7 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 		var vpnId string
 
-		resp, httpRes, err := apiClient.VPNAPI.ModifySiteToSiteVpn(context.Background(), omadacId, siteId, vpnId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.ModifyS2SManualVpnByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -951,6 +1119,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test VPNAPIService ModifyVpnClientByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.VPNAPI.ModifyVpnClientByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VPNAPIService ModifyVpnServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -967,15 +1151,15 @@ func Test_omada_VPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VPNAPIService ModifyVpnUser", func(t *testing.T) {
+	t.Run("Test VPNAPIService ModifyVpnServerByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var userId string
+		var vpnId string
 
-		resp, httpRes, err := apiClient.VPNAPI.ModifyVpnUser(context.Background(), omadacId, siteId, userId).Execute()
+		resp, httpRes, err := apiClient.VPNAPI.ModifyVpnServerByVersionHeader(context.Background(), omadacId, siteId, vpnId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -992,6 +1176,22 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var userId string
 
 		resp, httpRes, err := apiClient.VPNAPI.ModifyVpnUserV2(context.Background(), omadacId, siteId, userId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService ModifyVpnUserV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var userId string
+
+		resp, httpRes, err := apiClient.VPNAPI.ModifyVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId, userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1023,6 +1223,21 @@ func Test_omada_VPNAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.VPNAPI.UploadVpnCertificateFile(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VPNAPIService UploadVpnCertificateFileKebabV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VPNAPI.UploadVpnCertificateFileKebabV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

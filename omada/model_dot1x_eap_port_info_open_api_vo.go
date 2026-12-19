@@ -17,7 +17,7 @@ import (
 // checks if the Dot1xEapPortInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dot1xEapPortInfoOpenApiVO{}
 
-// Dot1xEapPortInfoOpenApiVO EAP port information
+// Dot1xEapPortInfoOpenApiVO struct for Dot1xEapPortInfoOpenApiVO
 type Dot1xEapPortInfoOpenApiVO struct {
 	// 802.1x enable status
 	Dot1xEnable *bool `json:"dot1xEnable,omitempty"`

@@ -21,9 +21,11 @@ var _ MappedNullable = &LanProfileConfigOpenApiVO{}
 
 // LanProfileConfigOpenApiVO struct for LanProfileConfigOpenApiVO
 type LanProfileConfigOpenApiVO struct {
+	// BandCtrl
 	BandCtrl *BandCtrlVO `json:"bandCtrl,omitempty"`
 	// BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control
 	BandWidthCtrlType int32 `json:"bandWidthCtrlType"`
+	// DHCPL2RelaySettings
 	DhcpL2RelaySettings *DhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// 802.1p Priority
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
@@ -55,7 +57,9 @@ type LanProfileConfigOpenApiVO struct {
 	PortIsolationEnable bool `json:"portIsolationEnable"`
 	// SpanningTree enable status
 	SpanningTreeEnable bool `json:"spanningTreeEnable"`
+	// SpanningTree Settings
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// StormCtrl
 	StormCtrl *StormCtrlVO `json:"stormCtrl,omitempty"`
 	// Tag network IDs
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`

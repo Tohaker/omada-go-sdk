@@ -17,7 +17,7 @@ import (
 // checks if the BatchConfigIotBtIbeaconOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BatchConfigIotBtIbeaconOpenApiVO{}
 
-// BatchConfigIotBtIbeaconOpenApiVO Ibeacon config.
+// BatchConfigIotBtIbeaconOpenApiVO struct for BatchConfigIotBtIbeaconOpenApiVO
 type BatchConfigIotBtIbeaconOpenApiVO struct {
 	// Advertising interval in milliseconds.(500 by default)
 	AdvInterval *int32 `json:"advInterval,omitempty"`

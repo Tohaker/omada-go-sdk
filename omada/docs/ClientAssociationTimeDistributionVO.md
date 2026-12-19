@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Fails** | Pointer to **int32** |  | [optional] 
-**From2To4sNum** | Pointer to **int32** |  | [optional] 
-**From4To6sNum** | Pointer to **int32** |  | [optional] 
-**From6To8sNum** | Pointer to **int32** |  | [optional] 
-**From8To10sNum** | Pointer to **int32** |  | [optional] 
-**LessThan10sPercent** | Pointer to **int32** |  | [optional] 
-**LessThan2sNum** | Pointer to **int32** |  | [optional] 
-**MoreThan10sNum** | Pointer to **int32** |  | [optional] 
+**Fails** | Pointer to **int32** | Number of clients whose association failed. | [optional] 
+**From2To4sNum** | Pointer to **int32** | Number of clients with an association duration from 2 seconds inclusive to 4 seconds exclusive. | [optional] 
+**From4To6sNum** | Pointer to **int32** | Number of clients with an association duration from 4 seconds inclusive to 6 seconds exclusive. | [optional] 
+**From6To8sNum** | Pointer to **int32** | Number of clients with an association duration from 6 seconds inclusive to 8 seconds exclusive. | [optional] 
+**From8To10sNum** | Pointer to **int32** | Number of clients with an association duration from 8 seconds inclusive to 10 seconds exclusive. | [optional] 
+**LessThan10sPercent** | Pointer to **int32** | Percentage of clients with an association duration below 10 seconds. | [optional] 
+**LessThan2sNum** | Pointer to **int32** | Number of clients with an association duration below 2 seconds. | [optional] 
+**MoreThan10sNum** | Pointer to **int32** | Number of clients with an association duration of 10 seconds or longer. | [optional] 
 
 ## Methods
 

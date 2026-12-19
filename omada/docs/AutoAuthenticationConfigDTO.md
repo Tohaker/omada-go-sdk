@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoAuthenticationStatus** | **string** | Auto authentication status should be a value as follows:ENABLE,DISABLE | 
+**AutoAuthenticationStatus** | **string** | Auto authentication status should be a value as follows:ENABLE,DISABLE. | 
 
 ## Methods
 

@@ -27,11 +27,11 @@ type ApAfcInfoOpenApiVO struct {
 	ErrDetail *int32 `json:"errDetail,omitempty"`
 	// The error main reason
 	ErrMain *int32 `json:"errMain,omitempty"`
-	// The expiration timestamp of the current AFC information of the AP
+	// The expiration timestamp of the current AFC information of the AP, unit: second.
 	ExpirationTimeSec *int64 `json:"expirationTimeSec,omitempty"`
 	// The status of the last AFC information obtained by the AP
 	LastResponse *bool `json:"lastResponse,omitempty"`
-	// The timestamp of the last AFC information obtained by the AP
+	// The timestamp when the last AFC information was obtained by the AP, unit: second.
 	LastResponseTimeSec *int64 `json:"lastResponseTimeSec,omitempty"`
 	// Whether the afc status is being retrieved
 	Processing *bool `json:"processing,omitempty"`

@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | [optional] 
+**AnomalyCode** | Pointer to **string** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | [optional] 
 **Counts** | Pointer to **int32** | Total count of unresolved and ongoing events | [optional] 
 **CurrentStatusCounts** | Pointer to **int32** | Count of events in the current status | [optional] 
 **InfluencingClients** | Pointer to **int32** | Number of influenced clients | [optional] 
 **InfluencingDevices** | Pointer to **int32** | Number of influenced devices | [optional] 
-**Level** | Pointer to **int32** | Level of this incident | [optional] 
+**Level** | Pointer to **int32** | Event severity level. 0: Critical, 1: Error, 2: Warning, 3: Info. | [optional] 
 **TotalCounts** | Pointer to **int32** | Total count of events in all status | [optional] 
 
 ## Methods

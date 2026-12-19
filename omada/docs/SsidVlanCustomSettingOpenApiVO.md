@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **BridgeVlan** | Pointer to **int32** | bridgeVlan. If support vlan pool, use lanNetworkVlanIds instead.  If customMode&#x3D;1, this filed must be null. | [optional] 
 **CustomMode** | **int32** | If mode&#x3D;1, this field must be entered.If a device does not support multiple VLANs, the smallest VLAN you configured will be applied to the SSID. customMode should be a value as follows: 0:by Network; 1:by Vlan. | 
 **LanNetworkId** | Pointer to **string** | lanNetworkId. If support vlan pool, use lanNetworkVlanIds instead. If customMode&#x3D;1, this filed must be null. If both lanNetwork and lanNetworkVlanIds parameters exist, the vlanId will actually take effect with the lanNetwork with the smallest vlanId in the lanNetworkVlanIds parameter. | [optional] 
-**LanNetworkVlanIds** | Pointer to **map[string][]int32** | Indicates the mapping between the lanNetworkId and the vlanId, and if the lanNetwork corresponds to a bridgeVlan, multiple vlanIds may correspond.  If customMode&#x3D;1, this filed must be null. Cbc Pro does not support this filed. | [optional] 
+**LanNetworkVlanIds** | Pointer to **map[string][]int32** | The map key is the LAN network ID, and the map value is the list of VLAN IDs of that network. More than one VLAN ID is returned when the LAN network corresponds to a bridge VLAN. If customMode&#x3D;1, this field must be null. Cbc Pro does not support this field. | [optional] 
 **VlanId** | Pointer to **int32** | vlanId. If support vlanPool, use vlanPoolIds instead. If customMode&#x3D;0, this filed must be null. If both the vlanId and vlanPoolIds parameters exist, the vlanId will actually take effect at the minimum value in the vlanPoolIds parameter. | [optional] 
-**VlanPoolIds** | Pointer to **string** | When customMode&#x3D;1 needs to have a value.  If customMode&#x3D;0, this filed must be null. Cbc Pro does not support this filed. | [optional] 
+**VlanPoolIds** | Pointer to **string** | When customMode&#x3D;1 needs to have a value.  If customMode&#x3D;0, this filed must be null. Cbc Pro does not support this field. | [optional] 
 
 ## Methods
 

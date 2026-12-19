@@ -1,13 +1,13 @@
 # MlagAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateMlagGroup**](MlagAPI.md#createmlaggroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/mlag | Create M-LAG group
 [**DeleteMlagGroup**](MlagAPI.md#deletemlaggroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId} | Delete M-LAG group
 [**GetGridMlagGroup**](MlagAPI.md#getgridmlaggroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mlag | Get M-LAG group list
-[**GetMlagCccResult**](MlagAPI.md#getmlagcccresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId}/mlag-ccc/{type} | Get the configuration consistency check result of the M-LAG Group
+[**GetMlagCccResult**](MlagAPI.md#getmlagcccresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId}/mlag-ccc/{type} | Get the configuration consistency check result of the M-LAG group
 [**ListSupportMlagGroupOsws**](MlagAPI.md#listsupportmlaggrouposws) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/mlag/switches | Get support M-LAG group switch list
 [**LocateMlag**](MlagAPI.md#locatemlag) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/mlag/{mlagId}/locate | Locate M-LAG group
 [**ModifyMlagGroup**](MlagAPI.md#modifymlaggroup) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/mlag/{mlagId} | Modify M-LAG group
@@ -38,7 +38,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	mlagConfigOpenApiVO := *openapiclient.NewMlagConfigOpenApiVO("Name_example") // MlagConfigOpenApiVO | 
+	mlagConfigOpenApiVO := *openapiclient.NewMlagConfigOpenApiVO([]openapiclient.MlagMemberConfigVO{*openapiclient.NewMlagMemberConfigVO(false, "Mac_example", []string{"PeerLinkPorts_example"}, int32(123))}, "Name_example") // MlagConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -189,8 +189,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -222,8 +222,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -245,9 +245,9 @@ Name | Type | Description  | Notes
 
 ## GetMlagCccResult
 
-> OperationResponseMapStringOswMlagCccVO GetMlagCccResult(ctx, omadacId, siteId, mlagId, type_).Execute()
+> OperationResponseMlagCccResultMap GetMlagCccResult(ctx, omadacId, siteId, mlagId, type_).Execute()
 
-Get the configuration consistency check result of the M-LAG Group
+Get the configuration consistency check result of the M-LAG group
 
 
 
@@ -276,7 +276,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `MlagAPI.GetMlagCccResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMlagCccResult`: OperationResponseMapStringOswMlagCccVO
+	// response from `GetMlagCccResult`: OperationResponseMlagCccResultMap
 	fmt.Fprintf(os.Stdout, "Response from `MlagAPI.GetMlagCccResult`: %v\n", resp)
 }
 ```
@@ -306,7 +306,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseMapStringOswMlagCccVO**](OperationResponseMapStringOswMlagCccVO.md)
+[**OperationResponseMlagCccResultMap**](OperationResponseMlagCccResultMap.md)
 
 ### Authorization
 
@@ -497,7 +497,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	mlagId := "mlagId_example" // string | M-LAG ID
-	mlagConfigOpenApiVO := *openapiclient.NewMlagConfigOpenApiVO("Name_example") // MlagConfigOpenApiVO | 
+	mlagConfigOpenApiVO := *openapiclient.NewMlagConfigOpenApiVO([]openapiclient.MlagMemberConfigVO{*openapiclient.NewMlagMemberConfigVO(false, "Mac_example", []string{"PeerLinkPorts_example"}, int32(123))}, "Name_example") // MlagConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

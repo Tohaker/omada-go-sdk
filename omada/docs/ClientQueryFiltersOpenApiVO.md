@@ -6,17 +6,23 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthStatus** | Pointer to **[]int32** | Filter by authStatus, 0: CONNECTED, 1: PENDING, 2: AUTHED, 3: AUTH_FREE | [optional] 
 **AuthType** | Pointer to **string** | Filter by authentication type | [optional] 
+**Category** | Pointer to **[]string** | Filter by client category. | [optional] 
 **Device** | Pointer to **[]string** | Filter by the name of connected device. | [optional] 
 **DeviceMac** | Pointer to **[]string** | Filter by the mac of connected device. | [optional] 
 **DeviceType** | Pointer to **[]string** | Filter by the type of client. | [optional] 
 **Guest** | Pointer to **[]bool** | Filter by guest, effective only when wireless is true. | [optional] 
-**Health** | Pointer to **int32** | Filter by health score, 0:No Data, 1 : poor 2 : fair 3 : good | [optional] 
+**Health** | Pointer to **int32** | Filter by health score, -3:Disconnected, 0:No Data, 1:poor, 2:fair, 3:good | [optional] 
 **IpExist** | Pointer to **bool** | Filter by ipExist. true : Filter clients with existing IP addresses, false or null: unfiltered client. | [optional] 
 **IpcNvr** | Pointer to **bool** | Filter by ipcNvr, This filter will not affect clientStat result. true : filter by client type IPC or NVR, false or null: NOT filter by client type. | [optional] 
+**IsManager** | Pointer to **bool** | Filter by isManager. false: exclude manager clients from result; true or null: no filter applied. | [optional] 
+**LockAp** | Pointer to **bool** | Filter by Lock to AP, true: filter by locked clients, false: filter by clients not locked to the selected AP, null: no Lock to AP filtering when lockDeviceMacs is empty | [optional] 
+**LockDeviceMacs** | Pointer to **[]string** | Filter by the AP MACs to which clients are locked. When provided without lockAp, only clients locked to the selected APs are returned. | [optional] 
 **Model** | Pointer to **string** | Filter by the model. | [optional] 
 **Network** | Pointer to **[]string** | Filter by lan network name. | [optional] 
+**PpskProfile** | Pointer to **[]string** | Filter by PPSK profile name. Currently applies to the ONLINE scope only. | [optional] 
 **RadioId** | Pointer to **[]int32** | Filter by radio Id. 0 : 2.4G, 1 : 5G-1, 2 : 5G-2, 3 : 6G | [optional] 
-**SourceTime** | Pointer to **int64** | Filter by history health data. | [optional] 
+**RateLimit** | Pointer to **bool** | Filter by client rate limit: true for enabled, false for disabled (including clients without rate limit settings), null or omitted for no filtering. | [optional] 
+**SourceTime** | Pointer to **int64** | Filter by history health data. unit: millisecond | [optional] 
 **Ssid** | Pointer to **[]string** | Filter by ssid. | [optional] 
 **TimeEnd** | Pointer to **int64** | Filter by lastSeen. | [optional] 
 **TimeStart** | Pointer to **int64** | Filter by lastSeen. | [optional] 
@@ -92,6 +98,31 @@ SetAuthType sets AuthType field to given value.
 `func (o *ClientQueryFiltersOpenApiVO) HasAuthType() bool`
 
 HasAuthType returns a boolean if a field has been set.
+
+### GetCategory
+
+`func (o *ClientQueryFiltersOpenApiVO) GetCategory() []string`
+
+GetCategory returns the Category field if non-nil, zero value otherwise.
+
+### GetCategoryOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetCategoryOk() (*[]string, bool)`
+
+GetCategoryOk returns a tuple with the Category field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCategory
+
+`func (o *ClientQueryFiltersOpenApiVO) SetCategory(v []string)`
+
+SetCategory sets Category field to given value.
+
+### HasCategory
+
+`func (o *ClientQueryFiltersOpenApiVO) HasCategory() bool`
+
+HasCategory returns a boolean if a field has been set.
 
 ### GetDevice
 
@@ -268,6 +299,81 @@ SetIpcNvr sets IpcNvr field to given value.
 
 HasIpcNvr returns a boolean if a field has been set.
 
+### GetIsManager
+
+`func (o *ClientQueryFiltersOpenApiVO) GetIsManager() bool`
+
+GetIsManager returns the IsManager field if non-nil, zero value otherwise.
+
+### GetIsManagerOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetIsManagerOk() (*bool, bool)`
+
+GetIsManagerOk returns a tuple with the IsManager field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsManager
+
+`func (o *ClientQueryFiltersOpenApiVO) SetIsManager(v bool)`
+
+SetIsManager sets IsManager field to given value.
+
+### HasIsManager
+
+`func (o *ClientQueryFiltersOpenApiVO) HasIsManager() bool`
+
+HasIsManager returns a boolean if a field has been set.
+
+### GetLockAp
+
+`func (o *ClientQueryFiltersOpenApiVO) GetLockAp() bool`
+
+GetLockAp returns the LockAp field if non-nil, zero value otherwise.
+
+### GetLockApOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetLockApOk() (*bool, bool)`
+
+GetLockApOk returns a tuple with the LockAp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLockAp
+
+`func (o *ClientQueryFiltersOpenApiVO) SetLockAp(v bool)`
+
+SetLockAp sets LockAp field to given value.
+
+### HasLockAp
+
+`func (o *ClientQueryFiltersOpenApiVO) HasLockAp() bool`
+
+HasLockAp returns a boolean if a field has been set.
+
+### GetLockDeviceMacs
+
+`func (o *ClientQueryFiltersOpenApiVO) GetLockDeviceMacs() []string`
+
+GetLockDeviceMacs returns the LockDeviceMacs field if non-nil, zero value otherwise.
+
+### GetLockDeviceMacsOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetLockDeviceMacsOk() (*[]string, bool)`
+
+GetLockDeviceMacsOk returns a tuple with the LockDeviceMacs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLockDeviceMacs
+
+`func (o *ClientQueryFiltersOpenApiVO) SetLockDeviceMacs(v []string)`
+
+SetLockDeviceMacs sets LockDeviceMacs field to given value.
+
+### HasLockDeviceMacs
+
+`func (o *ClientQueryFiltersOpenApiVO) HasLockDeviceMacs() bool`
+
+HasLockDeviceMacs returns a boolean if a field has been set.
+
 ### GetModel
 
 `func (o *ClientQueryFiltersOpenApiVO) GetModel() string`
@@ -318,6 +424,31 @@ SetNetwork sets Network field to given value.
 
 HasNetwork returns a boolean if a field has been set.
 
+### GetPpskProfile
+
+`func (o *ClientQueryFiltersOpenApiVO) GetPpskProfile() []string`
+
+GetPpskProfile returns the PpskProfile field if non-nil, zero value otherwise.
+
+### GetPpskProfileOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetPpskProfileOk() (*[]string, bool)`
+
+GetPpskProfileOk returns a tuple with the PpskProfile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPpskProfile
+
+`func (o *ClientQueryFiltersOpenApiVO) SetPpskProfile(v []string)`
+
+SetPpskProfile sets PpskProfile field to given value.
+
+### HasPpskProfile
+
+`func (o *ClientQueryFiltersOpenApiVO) HasPpskProfile() bool`
+
+HasPpskProfile returns a boolean if a field has been set.
+
 ### GetRadioId
 
 `func (o *ClientQueryFiltersOpenApiVO) GetRadioId() []int32`
@@ -342,6 +473,31 @@ SetRadioId sets RadioId field to given value.
 `func (o *ClientQueryFiltersOpenApiVO) HasRadioId() bool`
 
 HasRadioId returns a boolean if a field has been set.
+
+### GetRateLimit
+
+`func (o *ClientQueryFiltersOpenApiVO) GetRateLimit() bool`
+
+GetRateLimit returns the RateLimit field if non-nil, zero value otherwise.
+
+### GetRateLimitOk
+
+`func (o *ClientQueryFiltersOpenApiVO) GetRateLimitOk() (*bool, bool)`
+
+GetRateLimitOk returns a tuple with the RateLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRateLimit
+
+`func (o *ClientQueryFiltersOpenApiVO) SetRateLimit(v bool)`
+
+SetRateLimit sets RateLimit field to given value.
+
+### HasRateLimit
+
+`func (o *ClientQueryFiltersOpenApiVO) HasRateLimit() bool`
+
+HasRateLimit returns a boolean if a field has been set.
 
 ### GetSourceTime
 

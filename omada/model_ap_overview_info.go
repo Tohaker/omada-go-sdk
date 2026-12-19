@@ -30,24 +30,29 @@ type ApOverviewInfo struct {
 	// Device MAC, e.g. 00-00-FF-FF-0C-E9
 	Mac *string `json:"mac,omitempty"`
 	// Device memory util(like 50 means 50% memory util)
-	MemoryUtil *int32 `json:"memoryUtil,omitempty"`
-	// Device model
-	Model *string `json:"model,omitempty"`
+	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Device name
 	Name *string `json:"name,omitempty"`
+	// Device rx rate(unit:bps)
+	RxRate *int32 `json:"rxRate,omitempty"`
+	// Device model
+	ShowModel *string `json:"showModel,omitempty"`
 	// Status of device,status should be a value as follows: 0:Disconnected; 1:Disconnected(Migrating); 10:Provisioning; 11:Configuring; 12:Upgrading; 13:Rebooting; 14:Connected; 15:Connected(Wireless); 16:Connected(Migrating); 17:Connected(Wireless,Migrating); 20:Pending; 21:Pending(Wireless); 22:Adopting; 23:Adopting(Wireless); 24:Adopt Failed; 25:Adopt Failed(Wireless); 26:Managed By Others; 27:Managed By Others(Wireless); 30:Heartbeat Missed; 31:Heartbeat Missed(Wireless); 32:Heartbeat Missed(Migrating); 33:Heartbeat Missed(Wireless,Migrating); 40:Isolated; 41:Isolated(Migrating); 50:Slice Configuring
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status, statusCategory should be a value as follows: 0:Disconnected; 1:Connected; 2:Pending; 3:Heartbeat Missed; 4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Device tx rate(unit:bps)
+	TxRate *int32 `json:"txRate,omitempty"`
 	// Device type
 	Type *string `json:"type,omitempty"`
-	// Device uptime(unit:second)
+	// Device uptime duration, unit: second.
 	UptimeLong *int64 `json:"uptimeLong,omitempty"`
-	WirelessUplinkInfo *ApWirelessUplink `json:"wireless uplink info,omitempty"`
 	// Whether AP is wireless linked
 	WirelessLinked *bool `json:"wirelessLinked,omitempty"`
+	// Wireless uplink info
+	WirelessUplink *ApWirelessUplink `json:"wirelessUplink,omitempty"`
 	// WLAN group ID
-	WlanGroupId *string `json:"wlan group id,omitempty"`
+	WlanId *string `json:"wlanId,omitempty"`
 }
 
 // NewApOverviewInfo instantiates a new ApOverviewInfo object
@@ -227,68 +232,36 @@ func (o *ApOverviewInfo) SetMac(v string) {
 	o.Mac = &v
 }
 
-// GetMemoryUtil returns the MemoryUtil field value if set, zero value otherwise.
-func (o *ApOverviewInfo) GetMemoryUtil() int32 {
-	if o == nil || IsNil(o.MemoryUtil) {
+// GetMemUtil returns the MemUtil field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetMemUtil() int32 {
+	if o == nil || IsNil(o.MemUtil) {
 		var ret int32
 		return ret
 	}
-	return *o.MemoryUtil
+	return *o.MemUtil
 }
 
-// GetMemoryUtilOk returns a tuple with the MemoryUtil field value if set, nil otherwise
+// GetMemUtilOk returns a tuple with the MemUtil field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApOverviewInfo) GetMemoryUtilOk() (*int32, bool) {
-	if o == nil || IsNil(o.MemoryUtil) {
+func (o *ApOverviewInfo) GetMemUtilOk() (*int32, bool) {
+	if o == nil || IsNil(o.MemUtil) {
 		return nil, false
 	}
-	return o.MemoryUtil, true
+	return o.MemUtil, true
 }
 
-// HasMemoryUtil returns a boolean if a field has been set.
-func (o *ApOverviewInfo) HasMemoryUtil() bool {
-	if o != nil && !IsNil(o.MemoryUtil) {
+// HasMemUtil returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasMemUtil() bool {
+	if o != nil && !IsNil(o.MemUtil) {
 		return true
 	}
 
 	return false
 }
 
-// SetMemoryUtil gets a reference to the given int32 and assigns it to the MemoryUtil field.
-func (o *ApOverviewInfo) SetMemoryUtil(v int32) {
-	o.MemoryUtil = &v
-}
-
-// GetModel returns the Model field value if set, zero value otherwise.
-func (o *ApOverviewInfo) GetModel() string {
-	if o == nil || IsNil(o.Model) {
-		var ret string
-		return ret
-	}
-	return *o.Model
-}
-
-// GetModelOk returns a tuple with the Model field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApOverviewInfo) GetModelOk() (*string, bool) {
-	if o == nil || IsNil(o.Model) {
-		return nil, false
-	}
-	return o.Model, true
-}
-
-// HasModel returns a boolean if a field has been set.
-func (o *ApOverviewInfo) HasModel() bool {
-	if o != nil && !IsNil(o.Model) {
-		return true
-	}
-
-	return false
-}
-
-// SetModel gets a reference to the given string and assigns it to the Model field.
-func (o *ApOverviewInfo) SetModel(v string) {
-	o.Model = &v
+// SetMemUtil gets a reference to the given int32 and assigns it to the MemUtil field.
+func (o *ApOverviewInfo) SetMemUtil(v int32) {
+	o.MemUtil = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -321,6 +294,70 @@ func (o *ApOverviewInfo) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *ApOverviewInfo) SetName(v string) {
 	o.Name = &v
+}
+
+// GetRxRate returns the RxRate field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetRxRate() int32 {
+	if o == nil || IsNil(o.RxRate) {
+		var ret int32
+		return ret
+	}
+	return *o.RxRate
+}
+
+// GetRxRateOk returns a tuple with the RxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApOverviewInfo) GetRxRateOk() (*int32, bool) {
+	if o == nil || IsNil(o.RxRate) {
+		return nil, false
+	}
+	return o.RxRate, true
+}
+
+// HasRxRate returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasRxRate() bool {
+	if o != nil && !IsNil(o.RxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxRate gets a reference to the given int32 and assigns it to the RxRate field.
+func (o *ApOverviewInfo) SetRxRate(v int32) {
+	o.RxRate = &v
+}
+
+// GetShowModel returns the ShowModel field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetShowModel() string {
+	if o == nil || IsNil(o.ShowModel) {
+		var ret string
+		return ret
+	}
+	return *o.ShowModel
+}
+
+// GetShowModelOk returns a tuple with the ShowModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApOverviewInfo) GetShowModelOk() (*string, bool) {
+	if o == nil || IsNil(o.ShowModel) {
+		return nil, false
+	}
+	return o.ShowModel, true
+}
+
+// HasShowModel returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasShowModel() bool {
+	if o != nil && !IsNil(o.ShowModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
+func (o *ApOverviewInfo) SetShowModel(v string) {
+	o.ShowModel = &v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -387,6 +424,38 @@ func (o *ApOverviewInfo) SetStatusCategory(v int32) {
 	o.StatusCategory = &v
 }
 
+// GetTxRate returns the TxRate field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetTxRate() int32 {
+	if o == nil || IsNil(o.TxRate) {
+		var ret int32
+		return ret
+	}
+	return *o.TxRate
+}
+
+// GetTxRateOk returns a tuple with the TxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApOverviewInfo) GetTxRateOk() (*int32, bool) {
+	if o == nil || IsNil(o.TxRate) {
+		return nil, false
+	}
+	return o.TxRate, true
+}
+
+// HasTxRate returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasTxRate() bool {
+	if o != nil && !IsNil(o.TxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRate gets a reference to the given int32 and assigns it to the TxRate field.
+func (o *ApOverviewInfo) SetTxRate(v int32) {
+	o.TxRate = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *ApOverviewInfo) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -451,38 +520,6 @@ func (o *ApOverviewInfo) SetUptimeLong(v int64) {
 	o.UptimeLong = &v
 }
 
-// GetWirelessUplinkInfo returns the WirelessUplinkInfo field value if set, zero value otherwise.
-func (o *ApOverviewInfo) GetWirelessUplinkInfo() ApWirelessUplink {
-	if o == nil || IsNil(o.WirelessUplinkInfo) {
-		var ret ApWirelessUplink
-		return ret
-	}
-	return *o.WirelessUplinkInfo
-}
-
-// GetWirelessUplinkInfoOk returns a tuple with the WirelessUplinkInfo field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApOverviewInfo) GetWirelessUplinkInfoOk() (*ApWirelessUplink, bool) {
-	if o == nil || IsNil(o.WirelessUplinkInfo) {
-		return nil, false
-	}
-	return o.WirelessUplinkInfo, true
-}
-
-// HasWirelessUplinkInfo returns a boolean if a field has been set.
-func (o *ApOverviewInfo) HasWirelessUplinkInfo() bool {
-	if o != nil && !IsNil(o.WirelessUplinkInfo) {
-		return true
-	}
-
-	return false
-}
-
-// SetWirelessUplinkInfo gets a reference to the given ApWirelessUplink and assigns it to the WirelessUplinkInfo field.
-func (o *ApOverviewInfo) SetWirelessUplinkInfo(v ApWirelessUplink) {
-	o.WirelessUplinkInfo = &v
-}
-
 // GetWirelessLinked returns the WirelessLinked field value if set, zero value otherwise.
 func (o *ApOverviewInfo) GetWirelessLinked() bool {
 	if o == nil || IsNil(o.WirelessLinked) {
@@ -515,36 +552,68 @@ func (o *ApOverviewInfo) SetWirelessLinked(v bool) {
 	o.WirelessLinked = &v
 }
 
-// GetWlanGroupId returns the WlanGroupId field value if set, zero value otherwise.
-func (o *ApOverviewInfo) GetWlanGroupId() string {
-	if o == nil || IsNil(o.WlanGroupId) {
-		var ret string
+// GetWirelessUplink returns the WirelessUplink field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetWirelessUplink() ApWirelessUplink {
+	if o == nil || IsNil(o.WirelessUplink) {
+		var ret ApWirelessUplink
 		return ret
 	}
-	return *o.WlanGroupId
+	return *o.WirelessUplink
 }
 
-// GetWlanGroupIdOk returns a tuple with the WlanGroupId field value if set, nil otherwise
+// GetWirelessUplinkOk returns a tuple with the WirelessUplink field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApOverviewInfo) GetWlanGroupIdOk() (*string, bool) {
-	if o == nil || IsNil(o.WlanGroupId) {
+func (o *ApOverviewInfo) GetWirelessUplinkOk() (*ApWirelessUplink, bool) {
+	if o == nil || IsNil(o.WirelessUplink) {
 		return nil, false
 	}
-	return o.WlanGroupId, true
+	return o.WirelessUplink, true
 }
 
-// HasWlanGroupId returns a boolean if a field has been set.
-func (o *ApOverviewInfo) HasWlanGroupId() bool {
-	if o != nil && !IsNil(o.WlanGroupId) {
+// HasWirelessUplink returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasWirelessUplink() bool {
+	if o != nil && !IsNil(o.WirelessUplink) {
 		return true
 	}
 
 	return false
 }
 
-// SetWlanGroupId gets a reference to the given string and assigns it to the WlanGroupId field.
-func (o *ApOverviewInfo) SetWlanGroupId(v string) {
-	o.WlanGroupId = &v
+// SetWirelessUplink gets a reference to the given ApWirelessUplink and assigns it to the WirelessUplink field.
+func (o *ApOverviewInfo) SetWirelessUplink(v ApWirelessUplink) {
+	o.WirelessUplink = &v
+}
+
+// GetWlanId returns the WlanId field value if set, zero value otherwise.
+func (o *ApOverviewInfo) GetWlanId() string {
+	if o == nil || IsNil(o.WlanId) {
+		var ret string
+		return ret
+	}
+	return *o.WlanId
+}
+
+// GetWlanIdOk returns a tuple with the WlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApOverviewInfo) GetWlanIdOk() (*string, bool) {
+	if o == nil || IsNil(o.WlanId) {
+		return nil, false
+	}
+	return o.WlanId, true
+}
+
+// HasWlanId returns a boolean if a field has been set.
+func (o *ApOverviewInfo) HasWlanId() bool {
+	if o != nil && !IsNil(o.WlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetWlanId gets a reference to the given string and assigns it to the WlanId field.
+func (o *ApOverviewInfo) SetWlanId(v string) {
+	o.WlanId = &v
 }
 
 func (o ApOverviewInfo) MarshalJSON() ([]byte, error) {
@@ -572,14 +641,17 @@ func (o ApOverviewInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}
-	if !IsNil(o.MemoryUtil) {
-		toSerialize["memoryUtil"] = o.MemoryUtil
-	}
-	if !IsNil(o.Model) {
-		toSerialize["model"] = o.Model
+	if !IsNil(o.MemUtil) {
+		toSerialize["memUtil"] = o.MemUtil
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.RxRate) {
+		toSerialize["rxRate"] = o.RxRate
+	}
+	if !IsNil(o.ShowModel) {
+		toSerialize["showModel"] = o.ShowModel
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
@@ -587,20 +659,23 @@ func (o ApOverviewInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StatusCategory) {
 		toSerialize["statusCategory"] = o.StatusCategory
 	}
+	if !IsNil(o.TxRate) {
+		toSerialize["txRate"] = o.TxRate
+	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
 	if !IsNil(o.UptimeLong) {
 		toSerialize["uptimeLong"] = o.UptimeLong
 	}
-	if !IsNil(o.WirelessUplinkInfo) {
-		toSerialize["wireless uplink info"] = o.WirelessUplinkInfo
-	}
 	if !IsNil(o.WirelessLinked) {
 		toSerialize["wirelessLinked"] = o.WirelessLinked
 	}
-	if !IsNil(o.WlanGroupId) {
-		toSerialize["wlan group id"] = o.WlanGroupId
+	if !IsNil(o.WirelessUplink) {
+		toSerialize["wirelessUplink"] = o.WirelessUplink
+	}
+	if !IsNil(o.WlanId) {
+		toSerialize["wlanId"] = o.WlanId
 	}
 	return toSerialize, nil
 }

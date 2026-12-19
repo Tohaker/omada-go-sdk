@@ -22,6 +22,81 @@ func Test_omada_ClientAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test ClientAPIService BatchAuthorizeClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchAuthorizeClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchBlockClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchBlockClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchDeleteClients", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchDeleteClients(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchForgetClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchForgetClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchGetClients", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchGetClients(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService BatchModifyClientSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -30,6 +105,66 @@ func Test_omada_ClientAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ClientAPI.BatchModifyClientSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchModifyClientSettingAsync", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchModifyClientSettingAsync(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchReconnectClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchReconnectClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchUnauthorizeClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchUnauthorizeClient(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService BatchUnblockClient", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.BatchUnblockClient(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -46,6 +181,21 @@ func Test_omada_ClientAPIService(t *testing.T) {
 		var clientMac string
 
 		resp, httpRes, err := apiClient.ClientAPI.BlockClient(context.Background(), omadacId, siteId, clientMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService CheckBatchClientCapability", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.CheckBatchClientCapability(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -207,6 +357,21 @@ func Test_omada_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService GetClientEventLogsV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetClientEventLogsV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService GetClientFilteringOptions", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -267,6 +432,21 @@ func Test_omada_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService GetClientPortSummary", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetClientPortSummary(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService GetClientTimeline", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -299,6 +479,21 @@ func Test_omada_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService GetEventClientCountForSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetEventClientCountForSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService GetGridActiveClients", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -322,6 +517,21 @@ func Test_omada_ClientAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ClientAPI.GetGridAllClients(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService GetGridAllClientsByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.GetGridAllClientsByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -485,6 +695,37 @@ func Test_omada_ClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClientAPIService ListBatchOperations", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ClientAPI.ListBatchOperations(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService ListSsidClients", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var ssidId string
+
+		resp, httpRes, err := apiClient.ClientAPI.ListSsidClients(context.Background(), omadacId, siteId, ssidId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClientAPIService ModifyClientIpSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -494,20 +735,6 @@ func Test_omada_ClientAPIService(t *testing.T) {
 		var clientMac string
 
 		resp, httpRes, err := apiClient.ClientAPI.ModifyClientIpSetting(context.Background(), omadacId, siteId, clientMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClientAPIService MspClientStatByDevice", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.ClientAPI.MspClientStatByDevice(context.Background(), mspId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -540,6 +767,22 @@ func Test_omada_ClientAPIService(t *testing.T) {
 		var clientMac string
 
 		resp, httpRes, err := apiClient.ClientAPI.ReconnectClient(context.Background(), omadacId, siteId, clientMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientAPIService SetClientIpSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var clientMac string
+
+		resp, httpRes, err := apiClient.ClientAPI.SetClientIpSetting(context.Background(), omadacId, siteId, clientMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

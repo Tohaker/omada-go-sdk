@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Applications** | **[]int32** | Application ID list can be obtained from &#39;Get application list&#39; interface. | 
+**Applications** | Pointer to **[]int32** | Application ID list can be obtained from &#39;Get application list&#39; interface. Required when selectType is &#39;include&#39;; it can be empty when selectType is &#39;all&#39; or &#39;exclude&#39;. | [optional] 
 **Qos** | **bool** | Enable qos. true:enable / false:disable | 
 **QosClass** | Pointer to **int32** | The Class value selected in the Qos Class configuration, required when qos is enable. Valid values is 0: Others, 1: Class 1, 2: Class 2, 3: Class 3. | [optional] 
-**RuleName** | **string** | Rule name. It should be 1 - 128 characters | 
+**RuleName** | **string** | Rule name. It should be 1 - 512 characters | 
 **Schedule** | **string** | Schedule profile ID, which can be queried by request： Get time range profile list. | 
 **SelectType** | **string** | Select type of applications. include: include selected applications, exclude: all but exclude selected applications, all: include all applications. | 
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAddRuleEntity
 
-`func NewAddRuleEntity(applications []int32, qos bool, ruleName string, schedule string, selectType string, ) *AddRuleEntity`
+`func NewAddRuleEntity(qos bool, ruleName string, schedule string, selectType string, ) *AddRuleEntity`
 
 NewAddRuleEntity instantiates a new AddRuleEntity object
 This constructor will assign default values to properties that have it defined,
@@ -49,6 +49,11 @@ and a boolean to check if the value has been set.
 
 SetApplications sets Applications field to given value.
 
+### HasApplications
+
+`func (o *AddRuleEntity) HasApplications() bool`
+
+HasApplications returns a boolean if a field has been set.
 
 ### GetQos
 

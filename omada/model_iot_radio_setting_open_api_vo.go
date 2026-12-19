@@ -21,16 +21,17 @@ var _ MappedNullable = &IotRadioSettingOpenApiVO{}
 
 // IotRadioSettingOpenApiVO struct for IotRadioSettingOpenApiVO
 type IotRadioSettingOpenApiVO struct {
-	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/>When format = 0, The parameter aging time should be within the range of 30-86400.<br/>When format = 1, The parameter aging time should be within the range of 1-1440.<br/>When format = 2, The parameter aging time should be within the range of 1-24.<br/>
+	// The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/>. Unit: second.When format = 0, The parameter aging time should be within the range of 30-86400.<br/>When format = 1, The parameter aging time should be within the range of 1-1440.<br/>When format = 2, The parameter aging time should be within the range of 1-24.<br/>
 	AgingTime *int32 `json:"agingTime,omitempty"`
-	// Bluetooth consle mode should be a value as follow:[0:auto, 1:on, 2:off].
+	// Bluetooth console mode should be a value as follows:[0:auto, 1:on, 2:off].
 	ConsoleMode *int32 `json:"consoleMode,omitempty"`
 	// Bluetooth enable.
 	Enable bool `json:"enable"`
 	// The parameter [format] should be a value as follows: [0:second 1:minute; 2:hour]
 	Format *int32 `json:"format,omitempty"`
-	// Bluetooth consle passcode.
+	// Bluetooth console passcode.
 	Passcode *string `json:"passcode,omitempty"`
+	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
 	// Broadcast transmission power.<br />The parameter [transmitPower] should be a value as follows:[-20, -18, -15, -12, -10, -9, -6, -5, -3, 0, 1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20].(0 by default)
 	TransmitPower *int32 `json:"transmitPower,omitempty"`

@@ -21,7 +21,7 @@ var _ MappedNullable = &EditUploadFirmwareInfo{}
 type EditUploadFirmwareInfo struct {
 	// Description of firmware
 	Description *string `json:"description,omitempty"`
-	// Do the sites set up specified firmware, it should be a value as follows: true, false
+	// Do the sites set up specified firmware. true: target sites use the specified firmware; false: no target sites are specified.
 	TargetEnable *bool `json:"targetEnable,omitempty"`
 	// Target sites ID, it exists when \"targetEnable\" is true
 	TargetSites []string `json:"targetSites,omitempty"`

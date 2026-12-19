@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duplex** | Pointer to **int32** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Latency** | Pointer to **int32** |  | [optional] 
-**Loss** | Pointer to **float64** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Proto** | Pointer to **int32** |  | [optional] 
-**Rx** | Pointer to **int64** |  | [optional] 
-**RxRate** | Pointer to **int64** |  | [optional] 
-**Speed** | Pointer to **int32** |  | [optional] 
-**Tx** | Pointer to **int64** |  | [optional] 
-**TxRate** | Pointer to **int64** |  | [optional] 
+**Duplex** | Pointer to **int32** | Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full. | [optional] 
+**Ip** | Pointer to **string** | WAN IP address. | [optional] 
+**Latency** | Pointer to **int32** | Average WAN latency, in ms. | [optional] 
+**Loss** | Pointer to **float64** | WAN packet loss rate, in percent. | [optional] 
+**Name** | Pointer to **string** | WAN port name. | [optional] 
+**Port** | Pointer to **int32** | WAN port Id. | [optional] 
+**Proto** | Pointer to **int32** | WAN connection method. | [optional] 
+**Rx** | Pointer to **int64** | WAN upstream total data, in bytes. | [optional] 
+**RxRate** | Pointer to **int64** | WAN upstream real-time rate, in Kbps. | [optional] 
+**Speed** | Pointer to **int32** | Port speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5Gbps; 5: 10Gbps. | [optional] 
+**Tx** | Pointer to **int64** | WAN downstream total data, in bytes. | [optional] 
+**TxRate** | Pointer to **int64** | WAN downstream real-time rate, in Kbps. | [optional] 
 
 ## Methods
 

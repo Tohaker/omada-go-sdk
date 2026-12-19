@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Advertisement** | Pointer to [**AdvertisementSettingResOpenApiVO**](AdvertisementSettingResOpenApiVO.md) |  | [optional] 
+**Advertisement** | Pointer to [**AdvertisementSettingResOpenApiVO**](AdvertisementSettingResOpenApiVO.md) | Advertisement setting | [optional] 
 **Background** | Pointer to **int32** | Background type, should be a value as follows: 0:library, 1: solid color, 2: picture | [optional] 
 **BackgroundColor** | Pointer to **string** | Portal background picture color. Hex color code such as: #ffffff | [optional] 
 **BackgroundMaskColor** | Pointer to **string** | Background mask color. Hex color code such as: #ffffff. | [optional] 
-**BackgroundMaskEnable** | Pointer to **bool** | Whether to enable multiple language. | [optional] 
+**BackgroundMaskEnable** | Pointer to **bool** | Whether to enable background mask. | [optional] 
 **BackgroundMaskOpacity** | Pointer to **int32** | Background mask opacity, should be within the range of 0–100. | [optional] 
 **BackgroundOpacity** | Pointer to **int32** | Portal background picture transparency percentage, should be within the range of 0–100 | [optional] 
-**BackgroundPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) |  | [optional] 
+**BackgroundPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) | Portal background picture information | [optional] 
 **BackgroundPictureIndex** | Pointer to **int32** | Index of library background picture, should be within the range of 0-5. | [optional] 
-**BgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) |  | [optional] 
+**BgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) | Library background picture coordinates. | [optional] 
 **BodyContainerBgBlur** | Pointer to **int32** | Body container background blurriness, should be within the range of 0–10. | [optional] 
 **BodyContainerBgBlurEnable** | Pointer to **bool** | Whether to enable body container background blur. | [optional] 
 **BodyContainerColor** | Pointer to **string** | Body container color. Hex color code such as: #ffffff. | [optional] 
@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **CopyrightTextFontSize** | Pointer to **int32** | Copyright text font size, should be within the range of 12–18 | [optional] 
 **CopyrightTextOpacity** | Pointer to **int32** | Copyright text opacity, should be within the range of 0–100 | [optional] 
 **DefaultLanguage** | Pointer to **int32** | The controller automatically adjusts the language displayed on the Portal page according to the system language of the clients. If the language is not supported, the controller will use the default language specified here. DefaultLanguage should be a value as follows:&lt;br/&gt;1: en_US (English); 3: cs_CZ (Český); 4: de_DE (Deutsch); 5: da_DK (Dansk); 6: el_GR (ελληνικά);&lt;br/&gt;7: fr_FR (Français); 8: es_ES (Español); 9: nl_NL (Nederlands); 10: it_IT (Italiano); 11: pl_PL (Polski);&lt;br/&gt;12: pt_PT (Português); 13: ru_RU (Русский); 14: sv_SE (Svenska); 15: tr_TR (Türkçe);&lt;br/&gt;16: ar_SA (لغة عربية); &lt;br/&gt;17: ja_JP (日本語); 18: zh_TW (中文(繁體)); 19: th_TH (ไทย); 20: vi_VN (Tiếng Việt); 21: ko_KR (한국어) | [optional] 
+**DescriptionEnable** | Pointer to **bool** | Whether to show description. | [optional] 
 **DescriptionText** | Pointer to **string** | Description text, should contain 0 to 256 characters. | [optional] 
 **DescriptionTextColor** | Pointer to **string** | Description text color. Hex color code such as: #ffffff. | [optional] 
 **DescriptionTextFontSize** | Pointer to **int32** | Description text font size, should be within the range of 12–18. | [optional] 
@@ -52,13 +53,14 @@ Name | Type | Description | Notes
 **LanguageSelectorTextOpacity** | Pointer to **int32** | Language Selector text opacity, should be within the range of 0–100. | [optional] 
 **LogoDisplay** | Pointer to **bool** | Whether to display the default logo | [optional] 
 **LogoHorizontalPosition** | Pointer to **int32** | Position of logo horizontal, 0: left; 1: medium; 2: right | [optional] 
-**LogoPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) |  | [optional] 
+**LogoPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) | Portal logo picture information | [optional] 
 **LogoPosition** | Pointer to **int32** | Logo position, should be a value as follow: 1: up; 2: middle; 3: lower | [optional] 
 **LogoPositionRatio** | Pointer to **float32** | Logo position ratio, should be within the range of 1-100, represents from high to low. | [optional] 
 **LogoSize** | Pointer to **int32** | Logo size, should be within the range of 1-300 | [optional] 
 **LogoTranslate** | Pointer to **int32** | Distance of the logo from the top of the container, range: above 0 | [optional] 
-**MobileBackgroundPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) |  | [optional] 
-**MobileBgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) |  | [optional] 
+**MobileBackgroundPicture** | Pointer to [**PortalPictureInfo**](PortalPictureInfo.md) | Portal mobile phone background picture information | [optional] 
+**MobileBgPicCoordinatesOfLibrary** | Pointer to [**BgPicCoordinatesOfLibraryOpenApiVO**](BgPicCoordinatesOfLibraryOpenApiVO.md) | Library mobile background picture coordinates. | [optional] 
+**MultipleLanguage** | Pointer to **bool** | Whether to enable multiple language. | [optional] 
 **PcAlign** | Pointer to **int32** | Position of pc align, 0: left; 1: medium; 2: right | [optional] 
 **RedirectionCountDownEnable** | Pointer to **bool** | Whether to show redirection countdown after authorized | [optional] 
 **TermsOfService** | Pointer to **string** | Service Terms Content | [optional] 
@@ -868,6 +870,31 @@ SetDefaultLanguage sets DefaultLanguage field to given value.
 
 HasDefaultLanguage returns a boolean if a field has been set.
 
+### GetDescriptionEnable
+
+`func (o *PortalCustomizeResOpenApiVO) GetDescriptionEnable() bool`
+
+GetDescriptionEnable returns the DescriptionEnable field if non-nil, zero value otherwise.
+
+### GetDescriptionEnableOk
+
+`func (o *PortalCustomizeResOpenApiVO) GetDescriptionEnableOk() (*bool, bool)`
+
+GetDescriptionEnableOk returns a tuple with the DescriptionEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDescriptionEnable
+
+`func (o *PortalCustomizeResOpenApiVO) SetDescriptionEnable(v bool)`
+
+SetDescriptionEnable sets DescriptionEnable field to given value.
+
+### HasDescriptionEnable
+
+`func (o *PortalCustomizeResOpenApiVO) HasDescriptionEnable() bool`
+
+HasDescriptionEnable returns a boolean if a field has been set.
+
 ### GetDescriptionText
 
 `func (o *PortalCustomizeResOpenApiVO) GetDescriptionText() string`
@@ -1467,6 +1494,31 @@ SetMobileBgPicCoordinatesOfLibrary sets MobileBgPicCoordinatesOfLibrary field to
 `func (o *PortalCustomizeResOpenApiVO) HasMobileBgPicCoordinatesOfLibrary() bool`
 
 HasMobileBgPicCoordinatesOfLibrary returns a boolean if a field has been set.
+
+### GetMultipleLanguage
+
+`func (o *PortalCustomizeResOpenApiVO) GetMultipleLanguage() bool`
+
+GetMultipleLanguage returns the MultipleLanguage field if non-nil, zero value otherwise.
+
+### GetMultipleLanguageOk
+
+`func (o *PortalCustomizeResOpenApiVO) GetMultipleLanguageOk() (*bool, bool)`
+
+GetMultipleLanguageOk returns a tuple with the MultipleLanguage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMultipleLanguage
+
+`func (o *PortalCustomizeResOpenApiVO) SetMultipleLanguage(v bool)`
+
+SetMultipleLanguage sets MultipleLanguage field to given value.
+
+### HasMultipleLanguage
+
+`func (o *PortalCustomizeResOpenApiVO) HasMultipleLanguage() bool`
+
+HasMultipleLanguage returns a boolean if a field has been set.
 
 ### GetPcAlign
 

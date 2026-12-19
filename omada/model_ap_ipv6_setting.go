@@ -21,11 +21,13 @@ var _ MappedNullable = &ApIPv6Setting{}
 
 // ApIPv6Setting struct for ApIPv6Setting
 type ApIPv6Setting struct {
+	// Dynamic Ipv6 Setting(SLAAC/DHCPv6)
 	DynamicIpv6Setting *DynamicIpv6SettingEntity `json:"dynamicIpv6Setting,omitempty"`
 	// ipv6 enable
 	Ipv6Enable bool `json:"ipv6Enable"`
 	// Mode should be a value as follows: static; dynamic
 	Mode *string `json:"mode,omitempty"`
+	// Static Ipv6 Setting
 	StaticIpv6Setting *StaticIpv6SettingEntity `json:"staticIpv6Setting,omitempty"`
 }
 

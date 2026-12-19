@@ -17,19 +17,31 @@ import (
 // checks if the DeviceGlobalSearchSummary type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceGlobalSearchSummary{}
 
-// DeviceGlobalSearchSummary device list result
+// DeviceGlobalSearchSummary struct for DeviceGlobalSearchSummary
 type DeviceGlobalSearchSummary struct {
-	Site *string `json:"Site,omitempty"`
+	// Whether the device license is activated.
 	Active *bool `json:"active,omitempty"`
+	// Whether the device is added in advance (offline). If true, it shows the pre-configured status.
 	AddedInAdvance *bool `json:"addedInAdvance,omitempty"`
+	// Whether the device firmware is currently being downloaded.
 	FwDownload *bool `json:"fwDownload,omitempty"`
+	// Device MAC address.
 	Mac *string `json:"mac,omitempty"`
+	// Device model.
 	Model *string `json:"model,omitempty"`
+	// Device model version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Whether the device needs a firmware upgrade.
 	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
+	// Identity of the site that the device belongs to.
+	Site *string `json:"site,omitempty"`
+	// Device status code.
 	Status *int32 `json:"status,omitempty"`
+	// Device status category.
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Device type, should be a value as follows: ap, switch, gateway.
 	Type *string `json:"type,omitempty"`
 }
 
@@ -48,38 +60,6 @@ func NewDeviceGlobalSearchSummary() *DeviceGlobalSearchSummary {
 func NewDeviceGlobalSearchSummaryWithDefaults() *DeviceGlobalSearchSummary {
 	this := DeviceGlobalSearchSummary{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *DeviceGlobalSearchSummary) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DeviceGlobalSearchSummary) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *DeviceGlobalSearchSummary) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *DeviceGlobalSearchSummary) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -338,6 +318,38 @@ func (o *DeviceGlobalSearchSummary) SetNeedUpgrade(v bool) {
 	o.NeedUpgrade = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *DeviceGlobalSearchSummary) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceGlobalSearchSummary) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *DeviceGlobalSearchSummary) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *DeviceGlobalSearchSummary) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *DeviceGlobalSearchSummary) GetStatus() int32 {
 	if o == nil || IsNil(o.Status) {
@@ -444,9 +456,6 @@ func (o DeviceGlobalSearchSummary) MarshalJSON() ([]byte, error) {
 
 func (o DeviceGlobalSearchSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
@@ -470,6 +479,9 @@ func (o DeviceGlobalSearchSummary) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.NeedUpgrade) {
 		toSerialize["needUpgrade"] = o.NeedUpgrade
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status

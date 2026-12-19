@@ -17,9 +17,11 @@ import (
 // checks if the ResErrorCodeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ResErrorCodeVO{}
 
-// ResErrorCodeVO Error code
+// ResErrorCodeVO struct for ResErrorCodeVO
 type ResErrorCodeVO struct {
+	// Error code.
 	ErrorCode *int32 `json:"errorCode,omitempty"`
+	// Error message.
 	Msg *string `json:"msg,omitempty"`
 }
 

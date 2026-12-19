@@ -19,8 +19,9 @@ import (
 // checks if the ApMgtSsidVlanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApMgtSsidVlanSettingOpenApiVO{}
 
-// ApMgtSsidVlanSettingOpenApiVO SSID VLAN configuration.
+// ApMgtSsidVlanSettingOpenApiVO struct for ApMgtSsidVlanSettingOpenApiVO
 type ApMgtSsidVlanSettingOpenApiVO struct {
+	// If mode=1, this field must be entered.
 	CustomConfig *ApMgtSsidVlanCustomSettingOpenApiVO `json:"customConfig,omitempty"`
 	// should be a value as follows: 0:Default; 1:Custom.
 	Mode int32 `json:"mode"`

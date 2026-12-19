@@ -17,7 +17,7 @@ import (
 // checks if the VoipDeviceOsgConfigurationOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoipDeviceOsgConfigurationOpenApiVO{}
 
-// VoipDeviceOsgConfigurationOpenApiVO Telephony settings.
+// VoipDeviceOsgConfigurationOpenApiVO struct for VoipDeviceOsgConfigurationOpenApiVO
 type VoipDeviceOsgConfigurationOpenApiVO struct {
 	// Whether to enable callBlocking.
 	CallBlockingEnable *bool `json:"callBlockingEnable,omitempty"`

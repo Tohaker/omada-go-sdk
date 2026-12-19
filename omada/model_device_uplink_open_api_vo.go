@@ -19,12 +19,12 @@ var _ MappedNullable = &DeviceUplinkOpenApiVO{}
 
 // DeviceUplinkOpenApiVO struct for DeviceUplinkOpenApiVO
 type DeviceUplinkOpenApiVO struct {
+	// Current Device MAC
+	DeviceMac *string `json:"deviceMac,omitempty"`
 	// Device uplink port duplex mode, duplex should be a value as follows: 0: Auto; 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
 	// Device uplink port linkSpeed, linkSpeed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G; 7: 25G, 8: 100G.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
-	// Current Device MAC
-	Mac *string `json:"mac,omitempty"`
 	// Uplink device mac
 	UplinkDeviceMac *string `json:"uplinkDeviceMac,omitempty"`
 	// Uplink device name
@@ -48,6 +48,38 @@ func NewDeviceUplinkOpenApiVO() *DeviceUplinkOpenApiVO {
 func NewDeviceUplinkOpenApiVOWithDefaults() *DeviceUplinkOpenApiVO {
 	this := DeviceUplinkOpenApiVO{}
 	return &this
+}
+
+// GetDeviceMac returns the DeviceMac field value if set, zero value otherwise.
+func (o *DeviceUplinkOpenApiVO) GetDeviceMac() string {
+	if o == nil || IsNil(o.DeviceMac) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceMac
+}
+
+// GetDeviceMacOk returns a tuple with the DeviceMac field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceUplinkOpenApiVO) GetDeviceMacOk() (*string, bool) {
+	if o == nil || IsNil(o.DeviceMac) {
+		return nil, false
+	}
+	return o.DeviceMac, true
+}
+
+// HasDeviceMac returns a boolean if a field has been set.
+func (o *DeviceUplinkOpenApiVO) HasDeviceMac() bool {
+	if o != nil && !IsNil(o.DeviceMac) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceMac gets a reference to the given string and assigns it to the DeviceMac field.
+func (o *DeviceUplinkOpenApiVO) SetDeviceMac(v string) {
+	o.DeviceMac = &v
 }
 
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
@@ -112,38 +144,6 @@ func (o *DeviceUplinkOpenApiVO) HasLinkSpeed() bool {
 // SetLinkSpeed gets a reference to the given int32 and assigns it to the LinkSpeed field.
 func (o *DeviceUplinkOpenApiVO) SetLinkSpeed(v int32) {
 	o.LinkSpeed = &v
-}
-
-// GetMac returns the Mac field value if set, zero value otherwise.
-func (o *DeviceUplinkOpenApiVO) GetMac() string {
-	if o == nil || IsNil(o.Mac) {
-		var ret string
-		return ret
-	}
-	return *o.Mac
-}
-
-// GetMacOk returns a tuple with the Mac field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DeviceUplinkOpenApiVO) GetMacOk() (*string, bool) {
-	if o == nil || IsNil(o.Mac) {
-		return nil, false
-	}
-	return o.Mac, true
-}
-
-// HasMac returns a boolean if a field has been set.
-func (o *DeviceUplinkOpenApiVO) HasMac() bool {
-	if o != nil && !IsNil(o.Mac) {
-		return true
-	}
-
-	return false
-}
-
-// SetMac gets a reference to the given string and assigns it to the Mac field.
-func (o *DeviceUplinkOpenApiVO) SetMac(v string) {
-	o.Mac = &v
 }
 
 // GetUplinkDeviceMac returns the UplinkDeviceMac field value if set, zero value otherwise.
@@ -252,14 +252,14 @@ func (o DeviceUplinkOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o DeviceUplinkOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DeviceMac) {
+		toSerialize["deviceMac"] = o.DeviceMac
+	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
 	if !IsNil(o.LinkSpeed) {
 		toSerialize["linkSpeed"] = o.LinkSpeed
-	}
-	if !IsNil(o.Mac) {
-		toSerialize["mac"] = o.Mac
 	}
 	if !IsNil(o.UplinkDeviceMac) {
 		toSerialize["uplinkDeviceMac"] = o.UplinkDeviceMac

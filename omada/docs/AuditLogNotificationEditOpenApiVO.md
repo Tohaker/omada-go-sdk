@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **string** | For the values of Audit Log Notification Category Key, refer to section 5.2.1 of the Open API Access | 
+**Key** | **string** | For the values of Audit Log Notification Category Key, refer to section 7.2.1 of the OpenAPI Access Guide | 
 **Webhook** | **bool** | Audit Log Notification Category Enable or Disable Webhook | 
 
 ## Methods

@@ -4,36 +4,56 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AvailablePvidNames** | Pointer to [**[]OsgPvIdNameVO**](OsgPvIdNameVO.md) |  | [optional] 
-**AvailablePvids** | Pointer to **[]int32** |  | [optional] 
-**BandCtrl** | Pointer to [**OsgPortBandCtrlVO**](OsgPortBandCtrlVO.md) |  | [optional] 
-**BandWidthCtrlType** | Pointer to **int32** |  | [optional] 
-**DslSettings** | Pointer to [**DslSettingsVO**](DslSettingsVO.md) |  | [optional] 
-**Duplex** | Pointer to **int32** |  | [optional] 
-**FlowControl** | Pointer to **bool** |  | [optional] 
-**LinkSpeed** | Pointer to **int32** |  | [optional] 
-**LoopbackControl** | Pointer to **int32** |  | [optional] 
-**MirrorEnable** | Pointer to **bool** |  | [optional] 
-**MirrorMode** | Pointer to **int32** |  | [optional] 
-**MirroredPorts** | Pointer to **[]int32** |  | [optional] 
-**PoeMode** | Pointer to **int32** |  | [optional] 
-**Port** | **int32** |  | 
-**PortCap** | Pointer to [**[]OsgLinkVO**](OsgLinkVO.md) |  | [optional] 
-**PortIsolationEnable** | Pointer to **bool** |  | [optional] 
-**PortList** | Pointer to **[]int32** |  | [optional] 
-**PortStat** | Pointer to [**OsgPortStatVO**](OsgPortStatVO.md) |  | [optional] 
-**PortSupportPoe** | Pointer to **bool** |  | [optional] 
-**Pvid** | Pointer to **int32** |  | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
-**StormCtrl** | Pointer to [**OsgPortStormCtrlVO**](OsgPortStormCtrlVO.md) |  | [optional] 
-**SupportBandWidthCtrl** | Pointer to **bool** |  | [optional] 
-**SupportFlowControl** | Pointer to **bool** |  | [optional] 
-**SupportLoopbackControl** | Pointer to **bool** |  | [optional] 
-**SupportMirror** | Pointer to **bool** |  | [optional] 
-**SupportPortControl** | Pointer to **bool** |  | [optional] 
-**SupportPortIsolation** | Pointer to **bool** |  | [optional] 
-**TagSet** | Pointer to **[]string** |  | [optional] 
+**AvailablePvidNames** | Pointer to [**[]OsgPvIdNameVO**](OsgPvIdNameVO.md) | Available PVID name options. | [optional] 
+**AvailablePvids** | Pointer to **[]int32** | Available PVID options. | [optional] 
+**BandCtrl** | Pointer to [**OsgPortBandCtrlVO**](OsgPortBandCtrlVO.md) | Rate limit configuration. | [optional] 
+**BandWidthCtrlType** | Pointer to **int32** | Bandwidth control type, 0: off, 1: rate limit, 2: storm control. | [optional] 
+**DslSettings** | Pointer to [**DslSettingsVO**](DslSettingsVO.md) | DSL port settings. | [optional] 
+**Duplex** | Pointer to **int32** | Port duplex mode, 0: auto, 1: half, 2: full. | [optional] 
+**ExtendModeEnable** | Pointer to **bool** | Extend mode enabled status. | [optional] 
+**ExtendModeSupport** | Pointer to **bool** | Whether extend mode is supported. | [optional] 
+**FlowControl** | Pointer to **bool** | Flow control enabled status. | [optional] 
+**InPoeSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled POE Schedule rule | [optional] 
+**InPortEnableSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled Port Enable Schedule rule | [optional] 
+**IptvMode** | Pointer to **int32** | Port IPTV mode, 1 : Internet Mode, 2: IPTV mode, 3: IP Phone mode. Only available when mode is LAN. | [optional] 
+**LinkSpeed** | Pointer to **int32** | Port link speed, 0: auto, 1: 10M, 2: 100M, 3: 1000M, 4: 2.5G, 5: 10G, 6: 5G. | [optional] 
+**LoopbackControl** | Pointer to **int32** | Loopback control mode, 0: disabled, 1: port based, 3: VLAN based. | [optional] 
+**MaxBandwidth** | Pointer to **int64** | Maximum port bandwidth. | [optional] 
+**MirrorEnable** | Pointer to **bool** | Port mirroring enabled status. | [optional] 
+**MirrorMode** | Pointer to **int32** | Port mirroring mode, 0: ingress, 1: egress, 2: ingress and egress. | [optional] 
+**MirroredPorts** | Pointer to **[]int32** | Mirrored port numbers. | [optional] 
+**NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
+**NativeNetworkId** | Pointer to **string** | Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. | [optional] 
+**NetworkAssociatedFields** | Pointer to [**OsgPortConfigVO**](OsgPortConfigVO.md) |  | [optional] 
+**NetworkMode** | Pointer to **int32** | Network Mode, 0: Access 1: Trunk | [optional] 
+**NetworkTagsSetting** | Pointer to **int32** | Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom | [optional] 
+**PoeMode** | Pointer to **int32** | Port PoE enabled status, 0: off, 1: on. | [optional] 
+**Port** | **int32** | Port serial number. | 
+**PortCap** | Pointer to [**[]OsgLinkVO**](OsgLinkVO.md) | Supported port link capabilities. | [optional] 
+**PortIsolationEnable** | Pointer to **bool** | Port isolation enabled status. | [optional] 
+**PortList** | Pointer to **[]int32** | Port numbers for batch editing. | [optional] 
+**PortStat** | Pointer to [**OsgPortStatVO**](OsgPortStatVO.md) | Port statistics. | [optional] 
+**PortSupportPoe** | Pointer to **bool** | Whether the port supports PoE. | [optional] 
+**Pvid** | Pointer to **int32** | Selected PVID. | [optional] 
+**Resource** | Pointer to **int32** | Port configuration source. | [optional] 
+**Status** | Pointer to **int32** | Port enabled status, 0: off, 1: on. | [optional] 
+**StormCtrl** | Pointer to [**OsgPortStormCtrlVO**](OsgPortStormCtrlVO.md) | Storm control configuration. | [optional] 
+**SupportBandWidthCtrl** | Pointer to **bool** | Whether bandwidth control is supported. | [optional] 
+**SupportFlowControl** | Pointer to **bool** | Whether flow control configuration is supported. | [optional] 
+**SupportLoopbackControl** | Pointer to **bool** | Whether loopback control is supported. | [optional] 
+**SupportLoopbackControlPortBased** | Pointer to **bool** | Whether port-based loopback control is supported. | [optional] 
+**SupportLoopbackControlSpanningTree** | Pointer to **bool** | Whether spanning-tree loopback control is supported. | [optional] 
+**SupportLoopbackControlVlanBased** | Pointer to **bool** | Whether VLAN-based loopback control is supported. | [optional] 
+**SupportMirror** | Pointer to **bool** | Whether port mirroring is supported. | [optional] 
+**SupportPortControl** | Pointer to **bool** | Whether port status configuration is supported. | [optional] 
+**SupportPortIsolation** | Pointer to **bool** | Whether port isolation is supported. | [optional] 
+**SupportRateLimit** | Pointer to **bool** | Whether rate limiting is supported. | [optional] 
+**SupportStormCtrl** | Pointer to **bool** | Whether storm control is supported. | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
+**TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
+**TagSet** | Pointer to **[]string** | Port labels. | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
+**UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
 
 ## Methods
 
@@ -204,6 +224,56 @@ SetDuplex sets Duplex field to given value.
 
 HasDuplex returns a boolean if a field has been set.
 
+### GetExtendModeEnable
+
+`func (o *OsgPortConfigVO) GetExtendModeEnable() bool`
+
+GetExtendModeEnable returns the ExtendModeEnable field if non-nil, zero value otherwise.
+
+### GetExtendModeEnableOk
+
+`func (o *OsgPortConfigVO) GetExtendModeEnableOk() (*bool, bool)`
+
+GetExtendModeEnableOk returns a tuple with the ExtendModeEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExtendModeEnable
+
+`func (o *OsgPortConfigVO) SetExtendModeEnable(v bool)`
+
+SetExtendModeEnable sets ExtendModeEnable field to given value.
+
+### HasExtendModeEnable
+
+`func (o *OsgPortConfigVO) HasExtendModeEnable() bool`
+
+HasExtendModeEnable returns a boolean if a field has been set.
+
+### GetExtendModeSupport
+
+`func (o *OsgPortConfigVO) GetExtendModeSupport() bool`
+
+GetExtendModeSupport returns the ExtendModeSupport field if non-nil, zero value otherwise.
+
+### GetExtendModeSupportOk
+
+`func (o *OsgPortConfigVO) GetExtendModeSupportOk() (*bool, bool)`
+
+GetExtendModeSupportOk returns a tuple with the ExtendModeSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExtendModeSupport
+
+`func (o *OsgPortConfigVO) SetExtendModeSupport(v bool)`
+
+SetExtendModeSupport sets ExtendModeSupport field to given value.
+
+### HasExtendModeSupport
+
+`func (o *OsgPortConfigVO) HasExtendModeSupport() bool`
+
+HasExtendModeSupport returns a boolean if a field has been set.
+
 ### GetFlowControl
 
 `func (o *OsgPortConfigVO) GetFlowControl() bool`
@@ -228,6 +298,81 @@ SetFlowControl sets FlowControl field to given value.
 `func (o *OsgPortConfigVO) HasFlowControl() bool`
 
 HasFlowControl returns a boolean if a field has been set.
+
+### GetInPoeSchedule
+
+`func (o *OsgPortConfigVO) GetInPoeSchedule() bool`
+
+GetInPoeSchedule returns the InPoeSchedule field if non-nil, zero value otherwise.
+
+### GetInPoeScheduleOk
+
+`func (o *OsgPortConfigVO) GetInPoeScheduleOk() (*bool, bool)`
+
+GetInPoeScheduleOk returns a tuple with the InPoeSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPoeSchedule
+
+`func (o *OsgPortConfigVO) SetInPoeSchedule(v bool)`
+
+SetInPoeSchedule sets InPoeSchedule field to given value.
+
+### HasInPoeSchedule
+
+`func (o *OsgPortConfigVO) HasInPoeSchedule() bool`
+
+HasInPoeSchedule returns a boolean if a field has been set.
+
+### GetInPortEnableSchedule
+
+`func (o *OsgPortConfigVO) GetInPortEnableSchedule() bool`
+
+GetInPortEnableSchedule returns the InPortEnableSchedule field if non-nil, zero value otherwise.
+
+### GetInPortEnableScheduleOk
+
+`func (o *OsgPortConfigVO) GetInPortEnableScheduleOk() (*bool, bool)`
+
+GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPortEnableSchedule
+
+`func (o *OsgPortConfigVO) SetInPortEnableSchedule(v bool)`
+
+SetInPortEnableSchedule sets InPortEnableSchedule field to given value.
+
+### HasInPortEnableSchedule
+
+`func (o *OsgPortConfigVO) HasInPortEnableSchedule() bool`
+
+HasInPortEnableSchedule returns a boolean if a field has been set.
+
+### GetIptvMode
+
+`func (o *OsgPortConfigVO) GetIptvMode() int32`
+
+GetIptvMode returns the IptvMode field if non-nil, zero value otherwise.
+
+### GetIptvModeOk
+
+`func (o *OsgPortConfigVO) GetIptvModeOk() (*int32, bool)`
+
+GetIptvModeOk returns a tuple with the IptvMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIptvMode
+
+`func (o *OsgPortConfigVO) SetIptvMode(v int32)`
+
+SetIptvMode sets IptvMode field to given value.
+
+### HasIptvMode
+
+`func (o *OsgPortConfigVO) HasIptvMode() bool`
+
+HasIptvMode returns a boolean if a field has been set.
 
 ### GetLinkSpeed
 
@@ -278,6 +423,31 @@ SetLoopbackControl sets LoopbackControl field to given value.
 `func (o *OsgPortConfigVO) HasLoopbackControl() bool`
 
 HasLoopbackControl returns a boolean if a field has been set.
+
+### GetMaxBandwidth
+
+`func (o *OsgPortConfigVO) GetMaxBandwidth() int64`
+
+GetMaxBandwidth returns the MaxBandwidth field if non-nil, zero value otherwise.
+
+### GetMaxBandwidthOk
+
+`func (o *OsgPortConfigVO) GetMaxBandwidthOk() (*int64, bool)`
+
+GetMaxBandwidthOk returns a tuple with the MaxBandwidth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxBandwidth
+
+`func (o *OsgPortConfigVO) SetMaxBandwidth(v int64)`
+
+SetMaxBandwidth sets MaxBandwidth field to given value.
+
+### HasMaxBandwidth
+
+`func (o *OsgPortConfigVO) HasMaxBandwidth() bool`
+
+HasMaxBandwidth returns a boolean if a field has been set.
 
 ### GetMirrorEnable
 
@@ -353,6 +523,131 @@ SetMirroredPorts sets MirroredPorts field to given value.
 `func (o *OsgPortConfigVO) HasMirroredPorts() bool`
 
 HasMirroredPorts returns a boolean if a field has been set.
+
+### GetNativeBridgeVlan
+
+`func (o *OsgPortConfigVO) GetNativeBridgeVlan() int32`
+
+GetNativeBridgeVlan returns the NativeBridgeVlan field if non-nil, zero value otherwise.
+
+### GetNativeBridgeVlanOk
+
+`func (o *OsgPortConfigVO) GetNativeBridgeVlanOk() (*int32, bool)`
+
+GetNativeBridgeVlanOk returns a tuple with the NativeBridgeVlan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeBridgeVlan
+
+`func (o *OsgPortConfigVO) SetNativeBridgeVlan(v int32)`
+
+SetNativeBridgeVlan sets NativeBridgeVlan field to given value.
+
+### HasNativeBridgeVlan
+
+`func (o *OsgPortConfigVO) HasNativeBridgeVlan() bool`
+
+HasNativeBridgeVlan returns a boolean if a field has been set.
+
+### GetNativeNetworkId
+
+`func (o *OsgPortConfigVO) GetNativeNetworkId() string`
+
+GetNativeNetworkId returns the NativeNetworkId field if non-nil, zero value otherwise.
+
+### GetNativeNetworkIdOk
+
+`func (o *OsgPortConfigVO) GetNativeNetworkIdOk() (*string, bool)`
+
+GetNativeNetworkIdOk returns a tuple with the NativeNetworkId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeNetworkId
+
+`func (o *OsgPortConfigVO) SetNativeNetworkId(v string)`
+
+SetNativeNetworkId sets NativeNetworkId field to given value.
+
+### HasNativeNetworkId
+
+`func (o *OsgPortConfigVO) HasNativeNetworkId() bool`
+
+HasNativeNetworkId returns a boolean if a field has been set.
+
+### GetNetworkAssociatedFields
+
+`func (o *OsgPortConfigVO) GetNetworkAssociatedFields() OsgPortConfigVO`
+
+GetNetworkAssociatedFields returns the NetworkAssociatedFields field if non-nil, zero value otherwise.
+
+### GetNetworkAssociatedFieldsOk
+
+`func (o *OsgPortConfigVO) GetNetworkAssociatedFieldsOk() (*OsgPortConfigVO, bool)`
+
+GetNetworkAssociatedFieldsOk returns a tuple with the NetworkAssociatedFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkAssociatedFields
+
+`func (o *OsgPortConfigVO) SetNetworkAssociatedFields(v OsgPortConfigVO)`
+
+SetNetworkAssociatedFields sets NetworkAssociatedFields field to given value.
+
+### HasNetworkAssociatedFields
+
+`func (o *OsgPortConfigVO) HasNetworkAssociatedFields() bool`
+
+HasNetworkAssociatedFields returns a boolean if a field has been set.
+
+### GetNetworkMode
+
+`func (o *OsgPortConfigVO) GetNetworkMode() int32`
+
+GetNetworkMode returns the NetworkMode field if non-nil, zero value otherwise.
+
+### GetNetworkModeOk
+
+`func (o *OsgPortConfigVO) GetNetworkModeOk() (*int32, bool)`
+
+GetNetworkModeOk returns a tuple with the NetworkMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkMode
+
+`func (o *OsgPortConfigVO) SetNetworkMode(v int32)`
+
+SetNetworkMode sets NetworkMode field to given value.
+
+### HasNetworkMode
+
+`func (o *OsgPortConfigVO) HasNetworkMode() bool`
+
+HasNetworkMode returns a boolean if a field has been set.
+
+### GetNetworkTagsSetting
+
+`func (o *OsgPortConfigVO) GetNetworkTagsSetting() int32`
+
+GetNetworkTagsSetting returns the NetworkTagsSetting field if non-nil, zero value otherwise.
+
+### GetNetworkTagsSettingOk
+
+`func (o *OsgPortConfigVO) GetNetworkTagsSettingOk() (*int32, bool)`
+
+GetNetworkTagsSettingOk returns a tuple with the NetworkTagsSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkTagsSetting
+
+`func (o *OsgPortConfigVO) SetNetworkTagsSetting(v int32)`
+
+SetNetworkTagsSetting sets NetworkTagsSetting field to given value.
+
+### HasNetworkTagsSetting
+
+`func (o *OsgPortConfigVO) HasNetworkTagsSetting() bool`
+
+HasNetworkTagsSetting returns a boolean if a field has been set.
 
 ### GetPoeMode
 
@@ -699,6 +994,81 @@ SetSupportLoopbackControl sets SupportLoopbackControl field to given value.
 
 HasSupportLoopbackControl returns a boolean if a field has been set.
 
+### GetSupportLoopbackControlPortBased
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlPortBased() bool`
+
+GetSupportLoopbackControlPortBased returns the SupportLoopbackControlPortBased field if non-nil, zero value otherwise.
+
+### GetSupportLoopbackControlPortBasedOk
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlPortBasedOk() (*bool, bool)`
+
+GetSupportLoopbackControlPortBasedOk returns a tuple with the SupportLoopbackControlPortBased field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportLoopbackControlPortBased
+
+`func (o *OsgPortConfigVO) SetSupportLoopbackControlPortBased(v bool)`
+
+SetSupportLoopbackControlPortBased sets SupportLoopbackControlPortBased field to given value.
+
+### HasSupportLoopbackControlPortBased
+
+`func (o *OsgPortConfigVO) HasSupportLoopbackControlPortBased() bool`
+
+HasSupportLoopbackControlPortBased returns a boolean if a field has been set.
+
+### GetSupportLoopbackControlSpanningTree
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlSpanningTree() bool`
+
+GetSupportLoopbackControlSpanningTree returns the SupportLoopbackControlSpanningTree field if non-nil, zero value otherwise.
+
+### GetSupportLoopbackControlSpanningTreeOk
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlSpanningTreeOk() (*bool, bool)`
+
+GetSupportLoopbackControlSpanningTreeOk returns a tuple with the SupportLoopbackControlSpanningTree field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportLoopbackControlSpanningTree
+
+`func (o *OsgPortConfigVO) SetSupportLoopbackControlSpanningTree(v bool)`
+
+SetSupportLoopbackControlSpanningTree sets SupportLoopbackControlSpanningTree field to given value.
+
+### HasSupportLoopbackControlSpanningTree
+
+`func (o *OsgPortConfigVO) HasSupportLoopbackControlSpanningTree() bool`
+
+HasSupportLoopbackControlSpanningTree returns a boolean if a field has been set.
+
+### GetSupportLoopbackControlVlanBased
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlVlanBased() bool`
+
+GetSupportLoopbackControlVlanBased returns the SupportLoopbackControlVlanBased field if non-nil, zero value otherwise.
+
+### GetSupportLoopbackControlVlanBasedOk
+
+`func (o *OsgPortConfigVO) GetSupportLoopbackControlVlanBasedOk() (*bool, bool)`
+
+GetSupportLoopbackControlVlanBasedOk returns a tuple with the SupportLoopbackControlVlanBased field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportLoopbackControlVlanBased
+
+`func (o *OsgPortConfigVO) SetSupportLoopbackControlVlanBased(v bool)`
+
+SetSupportLoopbackControlVlanBased sets SupportLoopbackControlVlanBased field to given value.
+
+### HasSupportLoopbackControlVlanBased
+
+`func (o *OsgPortConfigVO) HasSupportLoopbackControlVlanBased() bool`
+
+HasSupportLoopbackControlVlanBased returns a boolean if a field has been set.
+
 ### GetSupportMirror
 
 `func (o *OsgPortConfigVO) GetSupportMirror() bool`
@@ -774,6 +1144,106 @@ SetSupportPortIsolation sets SupportPortIsolation field to given value.
 
 HasSupportPortIsolation returns a boolean if a field has been set.
 
+### GetSupportRateLimit
+
+`func (o *OsgPortConfigVO) GetSupportRateLimit() bool`
+
+GetSupportRateLimit returns the SupportRateLimit field if non-nil, zero value otherwise.
+
+### GetSupportRateLimitOk
+
+`func (o *OsgPortConfigVO) GetSupportRateLimitOk() (*bool, bool)`
+
+GetSupportRateLimitOk returns a tuple with the SupportRateLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportRateLimit
+
+`func (o *OsgPortConfigVO) SetSupportRateLimit(v bool)`
+
+SetSupportRateLimit sets SupportRateLimit field to given value.
+
+### HasSupportRateLimit
+
+`func (o *OsgPortConfigVO) HasSupportRateLimit() bool`
+
+HasSupportRateLimit returns a boolean if a field has been set.
+
+### GetSupportStormCtrl
+
+`func (o *OsgPortConfigVO) GetSupportStormCtrl() bool`
+
+GetSupportStormCtrl returns the SupportStormCtrl field if non-nil, zero value otherwise.
+
+### GetSupportStormCtrlOk
+
+`func (o *OsgPortConfigVO) GetSupportStormCtrlOk() (*bool, bool)`
+
+GetSupportStormCtrlOk returns a tuple with the SupportStormCtrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportStormCtrl
+
+`func (o *OsgPortConfigVO) SetSupportStormCtrl(v bool)`
+
+SetSupportStormCtrl sets SupportStormCtrl field to given value.
+
+### HasSupportStormCtrl
+
+`func (o *OsgPortConfigVO) HasSupportStormCtrl() bool`
+
+HasSupportStormCtrl returns a boolean if a field has been set.
+
+### GetTagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) GetTagBridgeVlanMap() map[string][]int32`
+
+GetTagBridgeVlanMap returns the TagBridgeVlanMap field if non-nil, zero value otherwise.
+
+### GetTagBridgeVlanMapOk
+
+`func (o *OsgPortConfigVO) GetTagBridgeVlanMapOk() (*map[string][]int32, bool)`
+
+GetTagBridgeVlanMapOk returns a tuple with the TagBridgeVlanMap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) SetTagBridgeVlanMap(v map[string][]int32)`
+
+SetTagBridgeVlanMap sets TagBridgeVlanMap field to given value.
+
+### HasTagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) HasTagBridgeVlanMap() bool`
+
+HasTagBridgeVlanMap returns a boolean if a field has been set.
+
+### GetTagNetworkIds
+
+`func (o *OsgPortConfigVO) GetTagNetworkIds() []string`
+
+GetTagNetworkIds returns the TagNetworkIds field if non-nil, zero value otherwise.
+
+### GetTagNetworkIdsOk
+
+`func (o *OsgPortConfigVO) GetTagNetworkIdsOk() (*[]string, bool)`
+
+GetTagNetworkIdsOk returns a tuple with the TagNetworkIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTagNetworkIds
+
+`func (o *OsgPortConfigVO) SetTagNetworkIds(v []string)`
+
+SetTagNetworkIds sets TagNetworkIds field to given value.
+
+### HasTagNetworkIds
+
+`func (o *OsgPortConfigVO) HasTagNetworkIds() bool`
+
+HasTagNetworkIds returns a boolean if a field has been set.
+
 ### GetTagSet
 
 `func (o *OsgPortConfigVO) GetTagSet() []string`
@@ -798,6 +1268,56 @@ SetTagSet sets TagSet field to given value.
 `func (o *OsgPortConfigVO) HasTagSet() bool`
 
 HasTagSet returns a boolean if a field has been set.
+
+### GetUntagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) GetUntagBridgeVlanMap() map[string][]int32`
+
+GetUntagBridgeVlanMap returns the UntagBridgeVlanMap field if non-nil, zero value otherwise.
+
+### GetUntagBridgeVlanMapOk
+
+`func (o *OsgPortConfigVO) GetUntagBridgeVlanMapOk() (*map[string][]int32, bool)`
+
+GetUntagBridgeVlanMapOk returns a tuple with the UntagBridgeVlanMap field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUntagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) SetUntagBridgeVlanMap(v map[string][]int32)`
+
+SetUntagBridgeVlanMap sets UntagBridgeVlanMap field to given value.
+
+### HasUntagBridgeVlanMap
+
+`func (o *OsgPortConfigVO) HasUntagBridgeVlanMap() bool`
+
+HasUntagBridgeVlanMap returns a boolean if a field has been set.
+
+### GetUntagNetworkIds
+
+`func (o *OsgPortConfigVO) GetUntagNetworkIds() []string`
+
+GetUntagNetworkIds returns the UntagNetworkIds field if non-nil, zero value otherwise.
+
+### GetUntagNetworkIdsOk
+
+`func (o *OsgPortConfigVO) GetUntagNetworkIdsOk() (*[]string, bool)`
+
+GetUntagNetworkIdsOk returns a tuple with the UntagNetworkIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUntagNetworkIds
+
+`func (o *OsgPortConfigVO) SetUntagNetworkIds(v []string)`
+
+SetUntagNetworkIds sets UntagNetworkIds field to given value.
+
+### HasUntagNetworkIds
+
+`func (o *OsgPortConfigVO) HasUntagNetworkIds() bool`
+
+HasUntagNetworkIds returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

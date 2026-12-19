@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DadEnable** | **bool** | Whether the DAD enable. | 
-**DadLinkPorts** | Pointer to **[]string** | DAD Link Ports(This parameter is required when DAD is enabled.) | [optional] 
+**DadLinkPorts** | Pointer to **[]string** | DAD Link Ports(This parameter is required when DAD is enabled. Only 1 port can be selected.) | [optional] 
 **DadLocalIp** | Pointer to **string** | DAD Local IP | [optional] 
 **DadLocalIpv6** | Pointer to **string** | DAD Local IPv6 | [optional] 
 **DadPeerIp** | Pointer to **string** | DAD Peer IP | [optional] 

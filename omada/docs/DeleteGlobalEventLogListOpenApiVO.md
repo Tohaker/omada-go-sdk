@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTime** | **int64** | The end timeStamp of the delete global event log, unit: MS. | 
-**FilterModule** | Pointer to **string** | The module of the delete global log; It is required when [selectType] is &#39;all&#39;, filterModule should be a value as follows: &#39;System&#39; or &#39;Device&#39;. | [optional] 
-**Logs** | Pointer to **[]string** | Select the logs to delete; Log ID list can be obtained from &#39;Get global event log list&#39; interface. | [optional] 
+**EndTime** | **int64** | The end timeStamp of the delete global event log, unit: millisecond | 
+**FilterModule** | Pointer to **string** | The module of the delete global log; filterModule should be a value as follows: &#39;System&#39; or &#39;Device&#39;. | [optional] 
+**Logs** | Pointer to **[]string** | Select the logs to delete(When selectType is exclude or include, the input logs cannot be empty); Log ID list can be obtained from &#39;Get global event log list&#39; interface. | [optional] 
 **SelectType** | **string** | Select type of logs. include: include selected logs, exclude: all but exclude selected logs, all: include all logs(Parameter [logs] need input &#39;[]&#39;). | 
-**StartTime** | **int64** | The start timeStamp of the delete global event log, unit: MS. | 
+**StartTime** | **int64** | The start timeStamp of the delete global event log, unit: millisecond | 
 
 ## Methods
 

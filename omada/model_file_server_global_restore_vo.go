@@ -23,6 +23,7 @@ var _ MappedNullable = &FileServerGlobalRestoreVO{}
 type FileServerGlobalRestoreVO struct {
 	// Saving directory path for backup file. Parameter [filePath] should be 1 - 128 ASCII characters.
 	FilePath string `json:"filePath"`
+	// File server configuration.
 	ServerConfig FileServerOpenApiVO `json:"serverConfig"`
 	// Whether skip import devices.
 	SkipDevice bool `json:"skipDevice"`

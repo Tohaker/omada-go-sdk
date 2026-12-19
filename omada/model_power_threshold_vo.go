@@ -17,7 +17,7 @@ import (
 // checks if the PowerThresholdVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PowerThresholdVO{}
 
-// PowerThresholdVO Power threshold.
+// PowerThresholdVO struct for PowerThresholdVO
 type PowerThresholdVO struct {
 	// Parameter [mode] should be 0 or 1. 0: Auto. 1: Custom.
 	Mode *int32 `json:"mode,omitempty"`

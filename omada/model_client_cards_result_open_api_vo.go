@@ -19,7 +19,9 @@ var _ MappedNullable = &ClientCardsResultOpenApiVO{}
 
 // ClientCardsResultOpenApiVO struct for ClientCardsResultOpenApiVO
 type ClientCardsResultOpenApiVO struct {
+	// RSSI distribution card data. Only present when 'rssi' is requested.
 	Rssi *ClientCardDataVO `json:"rssi,omitempty"`
+	// SNR distribution card data. Only present when 'snr' is requested.
 	Snr *ClientCardDataVO `json:"snr,omitempty"`
 }
 

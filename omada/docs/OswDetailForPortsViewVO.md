@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site of the device | [optional] 
 **Active** | Pointer to **bool** | whether to active the device(cloud base exclusive) | [optional] 
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
+**AdoptFailType** | Pointer to **int32** | Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error | [optional] 
+**BluetoothEnable** | Pointer to **bool** | Whether to enable Bluetooth | [optional] 
 **BoundDeviceTemplate** | Pointer to **bool** | Whether the device is bound to device template | [optional] 
 **BoundSiteTemplate** | Pointer to **bool** | Whether the site where the device is located is bound to a site template | [optional] 
 **Category** | Pointer to **string** | Category of license | [optional] 
@@ -26,6 +27,7 @@ Name | Type | Description | Notes
 **Eos** | Pointer to **int64** | End of support time of device(CBC exclusive) | [optional] 
 **Eost** | Pointer to **int64** | End of service time of device(CBC exclusive) | [optional] 
 **Es** | Pointer to **bool** | Whether the device is Agile Series Switch | [optional] 
+**Factory** | Pointer to **bool** | Whether the device is factory | [optional] 
 **FirmwareVersion** | Pointer to **string** | Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821 | [optional] 
 **ForgetId** | Pointer to **string** | Forget ID of device | [optional] 
 **HwVersion** | Pointer to **string** | Version of hardware,for example 1.0 | [optional] 
@@ -35,27 +37,30 @@ Name | Type | Description | Notes
 **LicenseId** | Pointer to **string** | License key on detail page of device(cloud base exclusive) | [optional] 
 **LicenseStatus** | Pointer to **int32** | License status(cloud base exclusive).LicenseStatus should be a value as follows: 0:unActive 1:Unbind 2:Expired 3:active | [optional] 
 **LicenseUnbindingLimit** | Pointer to **int32** | Remaining unbind count for license on detail Page of device(cloud base exclusive) | [optional] 
+**LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
 **LocatingPorts** | Pointer to **[]int32** | Locating switch ports, effective when parameter[locateEnable] is true and device is not a member of stack | [optional] 
 **LocatingStandardPorts** | Pointer to **[]string** | Locating switch standard ports, effective when parameter[locateEnable] is true and device is a member of stack | [optional] 
-**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) |  | [optional] 
+**Location** | Pointer to [**DeviceLocationDetailVO**](DeviceLocationDetailVO.md) | Device location | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **MoveSiteId** | Pointer to **string** | Record that the device is in a moveSite operation; if it is null, then it is not in the moveSite operation. | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
 **OmadacId** | Pointer to **string** | OmadacId of the device | [optional] 
+**OutOfSync** | Pointer to **int32** | Whether the device is out of sync. 1: out of sync | [optional] 
 **Remember** | Pointer to **bool** | Whether to remember the device(deprecated) | [optional] 
 **RememberDevice** | Pointer to **int32** | Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site | [optional] 
-**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) |  | [optional] 
+**ReplaceDeviceInfo** | Pointer to [**DeviceReplaceSettingVO**](DeviceReplaceSettingVO.md) | Details of Replace Device. | [optional] 
 **Resource** | Pointer to **int32** | Data source.Resource should be a value as follows: 0:new created;1:from template;2:override | [optional] 
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
+**Site** | Pointer to **string** | Site of the device | [optional] 
 **SiteName** | Pointer to **string** | Site name of the device | [optional] 
 **SiteTemplateId** | Pointer to **string** | Template ID bound to the site | [optional] 
 **SiteTemplateName** | Pointer to **string** | Template name bound to the site | [optional] 
 **Sn** | Pointer to **string** | SN code of device | [optional] 
 **SpecialModel** | Pointer to **string** | Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8 | [optional] 
-**StackMsg** | Pointer to [**StackMsgVO**](StackMsgVO.md) |  | [optional] 
-**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
+**StackMsg** | Pointer to [**StackMsgVO**](StackMsgVO.md) | Stack Message | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
 **StpLinkList** | Pointer to [**[]OswDownlinkVO**](OswDownlinkVO.md) | STP Blocked Link Omada device list | [optional] 
 **SupportAnomaly** | Pointer to **bool** | Whether the device firmware support intelligent anomaly detection | [optional] 
@@ -64,7 +69,7 @@ Name | Type | Description | Notes
 **TemplateId** | Pointer to **string** | ID of the template bound to the device | [optional] 
 **TemplateName** | Pointer to **string** | Name of the template bound to the device | [optional] 
 **Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
-**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) |  | [optional] 
+**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) | Uplink Omada device | [optional] 
 **Version** | Pointer to **string** | Simplified version of firmware,for example:2.5.0 | [optional] 
 
 ## Methods
@@ -85,31 +90,6 @@ will change when the set of required properties is changed
 NewOswDetailForPortsViewVOWithDefaults instantiates a new OswDetailForPortsViewVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswDetailForPortsViewVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswDetailForPortsViewVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswDetailForPortsViewVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswDetailForPortsViewVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetActive
 
@@ -160,6 +140,56 @@ SetAddedInAdvanced sets AddedInAdvanced field to given value.
 `func (o *OswDetailForPortsViewVO) HasAddedInAdvanced() bool`
 
 HasAddedInAdvanced returns a boolean if a field has been set.
+
+### GetAdoptFailType
+
+`func (o *OswDetailForPortsViewVO) GetAdoptFailType() int32`
+
+GetAdoptFailType returns the AdoptFailType field if non-nil, zero value otherwise.
+
+### GetAdoptFailTypeOk
+
+`func (o *OswDetailForPortsViewVO) GetAdoptFailTypeOk() (*int32, bool)`
+
+GetAdoptFailTypeOk returns a tuple with the AdoptFailType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdoptFailType
+
+`func (o *OswDetailForPortsViewVO) SetAdoptFailType(v int32)`
+
+SetAdoptFailType sets AdoptFailType field to given value.
+
+### HasAdoptFailType
+
+`func (o *OswDetailForPortsViewVO) HasAdoptFailType() bool`
+
+HasAdoptFailType returns a boolean if a field has been set.
+
+### GetBluetoothEnable
+
+`func (o *OswDetailForPortsViewVO) GetBluetoothEnable() bool`
+
+GetBluetoothEnable returns the BluetoothEnable field if non-nil, zero value otherwise.
+
+### GetBluetoothEnableOk
+
+`func (o *OswDetailForPortsViewVO) GetBluetoothEnableOk() (*bool, bool)`
+
+GetBluetoothEnableOk returns a tuple with the BluetoothEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBluetoothEnable
+
+`func (o *OswDetailForPortsViewVO) SetBluetoothEnable(v bool)`
+
+SetBluetoothEnable sets BluetoothEnable field to given value.
+
+### HasBluetoothEnable
+
+`func (o *OswDetailForPortsViewVO) HasBluetoothEnable() bool`
+
+HasBluetoothEnable returns a boolean if a field has been set.
 
 ### GetBoundDeviceTemplate
 
@@ -636,6 +666,31 @@ SetEs sets Es field to given value.
 
 HasEs returns a boolean if a field has been set.
 
+### GetFactory
+
+`func (o *OswDetailForPortsViewVO) GetFactory() bool`
+
+GetFactory returns the Factory field if non-nil, zero value otherwise.
+
+### GetFactoryOk
+
+`func (o *OswDetailForPortsViewVO) GetFactoryOk() (*bool, bool)`
+
+GetFactoryOk returns a tuple with the Factory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactory
+
+`func (o *OswDetailForPortsViewVO) SetFactory(v bool)`
+
+SetFactory sets Factory field to given value.
+
+### HasFactory
+
+`func (o *OswDetailForPortsViewVO) HasFactory() bool`
+
+HasFactory returns a boolean if a field has been set.
+
 ### GetFirmwareVersion
 
 `func (o *OswDetailForPortsViewVO) GetFirmwareVersion() string`
@@ -860,6 +915,31 @@ SetLicenseUnbindingLimit sets LicenseUnbindingLimit field to given value.
 `func (o *OswDetailForPortsViewVO) HasLicenseUnbindingLimit() bool`
 
 HasLicenseUnbindingLimit returns a boolean if a field has been set.
+
+### GetLocateEnable
+
+`func (o *OswDetailForPortsViewVO) GetLocateEnable() bool`
+
+GetLocateEnable returns the LocateEnable field if non-nil, zero value otherwise.
+
+### GetLocateEnableOk
+
+`func (o *OswDetailForPortsViewVO) GetLocateEnableOk() (*bool, bool)`
+
+GetLocateEnableOk returns a tuple with the LocateEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocateEnable
+
+`func (o *OswDetailForPortsViewVO) SetLocateEnable(v bool)`
+
+SetLocateEnable sets LocateEnable field to given value.
+
+### HasLocateEnable
+
+`func (o *OswDetailForPortsViewVO) HasLocateEnable() bool`
+
+HasLocateEnable returns a boolean if a field has been set.
 
 ### GetLocatingPorts
 
@@ -1086,6 +1166,31 @@ SetOmadacId sets OmadacId field to given value.
 
 HasOmadacId returns a boolean if a field has been set.
 
+### GetOutOfSync
+
+`func (o *OswDetailForPortsViewVO) GetOutOfSync() int32`
+
+GetOutOfSync returns the OutOfSync field if non-nil, zero value otherwise.
+
+### GetOutOfSyncOk
+
+`func (o *OswDetailForPortsViewVO) GetOutOfSyncOk() (*int32, bool)`
+
+GetOutOfSyncOk returns a tuple with the OutOfSync field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutOfSync
+
+`func (o *OswDetailForPortsViewVO) SetOutOfSync(v int32)`
+
+SetOutOfSync sets OutOfSync field to given value.
+
+### HasOutOfSync
+
+`func (o *OswDetailForPortsViewVO) HasOutOfSync() bool`
+
+HasOutOfSync returns a boolean if a field has been set.
+
 ### GetRemember
 
 `func (o *OswDetailForPortsViewVO) GetRemember() bool`
@@ -1210,6 +1315,31 @@ SetShowModel sets ShowModel field to given value.
 `func (o *OswDetailForPortsViewVO) HasShowModel() bool`
 
 HasShowModel returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswDetailForPortsViewVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswDetailForPortsViewVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswDetailForPortsViewVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswDetailForPortsViewVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetSiteName
 

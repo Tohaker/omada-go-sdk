@@ -19,11 +19,11 @@ import (
 // checks if the ModelTypeInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModelTypeInfoOpenApiVO{}
 
-// ModelTypeInfoOpenApiVO Model type information.
+// ModelTypeInfoOpenApiVO struct for ModelTypeInfoOpenApiVO
 type ModelTypeInfoOpenApiVO struct {
-	// Model complex used on the backend, you can also get this field throw: \"Get the model of the specified site\"
+	// Model complex used on the backend, you can also get this field throw: \"Get the model of the specified site\". Required.
 	CompoundModel string `json:"compoundModel"`
-	// Model complex displayed on the front end, you can also get this field throw: \"Get the model of the specified site\"
+	// Model complex displayed on the front end, you can also get this field throw: \"Get the model of the specified site\". Required.
 	ShowModel string `json:"showModel"`
 }
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Applications** | **[]int32** | Application ID list can be obtained from &#39;Get application list&#39; interface. | 
 **Qos** | **bool** | Enable qos. true:enable / false:disable | 
 **QosClass** | Pointer to **int32** | The Class value selected in the Qos Class configuration, required when qos is enable. Valid values is 0: Others, 1: Class 1, 2: Class 2, 3: Class 3. | [optional] 
-**RuleName** | **string** | Rule name. It should be 1 - 128 characters | 
+**RuleName** | **string** | Rule name. It should be 1 - 512 characters | 
 **Schedule** | **string** | Schedule profile ID, which can be queried by request： Get time range profile list. | 
 
 ## Methods

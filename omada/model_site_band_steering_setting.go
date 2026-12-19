@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteBandSteeringSetting{}
 
 // SiteBandSteeringSetting Site band steering setting.
 type SiteBandSteeringSetting struct {
+	// Site band steering.
 	BandSteeringForMultiBand *BandSteeringMultiBandVO `json:"bandSteeringForMultiBand,omitempty"`
 }
 

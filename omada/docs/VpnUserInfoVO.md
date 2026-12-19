@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Available** | Pointer to **bool** |  | [optional] 
+**Available** | Pointer to **bool** | Availability of the SSL VPN user. true: available; false: expired or unavailable. | [optional] 
 **ClientMode** | Pointer to **int32** | Client mode should be a value as follows: 0: Client-To-Site, 1: Site-To-Site. | [optional] 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **GroupId** | Pointer to **string** | Group ID of the SSL VPN user. User group can be created using &#39;Create SSL VPN user group&#39; interface, and User Group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | [optional] 
-**GroupName** | Pointer to **string** |  | [optional] 
+**GroupName** | Pointer to **string** | Group name of the SSL VPN user. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN user. | [optional] 
 **LocalIp** | Pointer to **string** | Local IP of the VPN user. | [optional] 
-**MaxConnections** | Pointer to **int32** | Max connections should be within the range of 1–100. | [optional] 
+**MaxConnections** | Pointer to **int32** | Max connections of the VPN user. | [optional] 
 **Password** | Pointer to **string** | Password of the VPN user. | [optional] 
 **Protocol** | Pointer to **int32** | Protocol should be a value as follows: 0: L2TP or PPTP; 1: openVPN; 2: SSL VPN. | [optional] 
 **ServerNames** | Pointer to **string** | Server names of the VPN user. | [optional] 
 **Servers** | Pointer to **[]string** | Servers of the VPN user. Server can be created using &#39;Create client-to-site VPN server&#39; interface, and server ID can be obtained from &#39;Get client-to-site VPN server list&#39; interface. | [optional] 
-**Status** | Pointer to **bool** | Status of the SSL VPN user. | [optional] 
+**Status** | Pointer to **bool** | Status of the SSL VPN user. true: enabled; false: disabled. | [optional] 
 **UserRemoteSubnets** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | User remote subnets of the VPN user. | [optional] 
 **Username** | Pointer to **string** | Username of the VPN user. | [optional] 
 **Validity** | Pointer to **string** | Validity of the SSL VPN user. The format is Month/Day/Year, for example 08/20/2022. | [optional] 

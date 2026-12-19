@@ -5,19 +5,20 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Address** | Pointer to **string** | Address of the site | [optional] 
-**Dst** | Pointer to [**DstDTO**](DstDTO.md) |  | [optional] 
+**Dst** | Pointer to [**DstDTO**](DstDTO.md) | Daylight Saving Time config of the site | [optional] 
+**Id** | Pointer to **string** | Site ID. | [optional] 
 **Latitude** | Pointer to **float64** | Latitude of the site should be within the range of -90 - 90. | [optional] 
 **Longitude** | Pointer to **float64** | Longitude of the site should be within the range of -180 - 180. | [optional] 
 **Name** | Pointer to **string** | Name of the site should contain 1 to 64 characters. | [optional] 
-**NtpEnable** | Pointer to **bool** | NTP server status of the site | [optional] 
+**NtpEnable** | Pointer to **bool** | NTP server status of the site. true: enabled; false: disabled. | [optional] 
 **NtpServers** | Pointer to **[]string** | NTP server address; Up to 5 entries are allowed for the NTP server address list. | [optional] 
 **Region** | Pointer to **string** | Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \&quot;United States\&quot; for the United States of America. | [optional] 
 **Scenario** | Pointer to **string** | For the values of the scenario of the site, refer to result of the interface for Get scenario list. | [optional] 
-**SiteId** | Pointer to **string** | Site ID | [optional] 
-**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches | [optional] 
-**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches | [optional] 
+**SiteId** | Pointer to **string** | Site ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
+**SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches. true: supported; false: not supported. | [optional] 
+**SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches. true: supported; false: not supported. | [optional] 
 **TagIds** | Pointer to **[]string** | Site tag ID | [optional] 
-**TimeZone** | Pointer to **string** | For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide. | [optional] 
+**TimeZone** | Pointer to **string** | For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide. | [optional] 
 **Type** | Pointer to **int32** | Type of the site should be 0 or 1, and 0 means basic site, 1 means pro site. | [optional] 
 
 ## Methods
@@ -88,6 +89,31 @@ SetDst sets Dst field to given value.
 `func (o *SiteEntity) HasDst() bool`
 
 HasDst returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *SiteEntity) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *SiteEntity) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *SiteEntity) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *SiteEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLatitude
 

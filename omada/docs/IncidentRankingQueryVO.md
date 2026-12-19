@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnomalyCode** | **int32** | For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access | 
-**EndTime** | **int64** | End time in milliseconds | 
-**StartTime** | **int64** | Start time in milliseconds | 
+**AnomalyCode** | **int32** | For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide | 
+**EndTime** | **int64** | End time in milliseconds. unit: millisecond | 
+**StartTime** | **int64** | Start time in milliseconds. unit: millisecond | 
 **TopK** | Pointer to **int32** | Number of top items to return. Defaults to 5 if not provided, maximum to 20. | [optional] 
 
 ## Methods

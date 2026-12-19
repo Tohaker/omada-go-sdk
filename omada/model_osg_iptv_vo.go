@@ -19,7 +19,9 @@ var _ MappedNullable = &OsgIptvVO{}
 
 // OsgIptvVO struct for OsgIptvVO
 type OsgIptvVO struct {
+	// IGMP enabled status.
 	IgmpEnable *bool `json:"igmpEnable,omitempty"`
+	// IGMP version, allowed values: 2, 3.
 	IgmpVersion *string `json:"igmpVersion,omitempty"`
 }
 

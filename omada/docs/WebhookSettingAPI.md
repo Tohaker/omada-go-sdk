@@ -1,12 +1,12 @@
 # WebhookSettingAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateWebhookForGlobal**](WebhookSettingAPI.md#createwebhookforglobal) | **Post** /openapi/v1/{omadacId}/webhook/settings | Create global webhook setting
 [**DeleteWebhookForGlobal**](WebhookSettingAPI.md#deletewebhookforglobal) | **Delete** /openapi/v1/{omadacId}/webhook/settings/{webhookId} | Delete global webhook setting
-[**GetWebhookForGlobal**](WebhookSettingAPI.md#getwebhookforglobal) | **Get** /openapi/v1/{omadacId}/webhook/settings | Get global webhook setting list.
+[**GetWebhookForGlobal**](WebhookSettingAPI.md#getwebhookforglobal) | **Get** /openapi/v1/{omadacId}/webhook/settings | Get global webhook setting list
 [**GetWebhookLogsForGlobal**](WebhookSettingAPI.md#getwebhooklogsforglobal) | **Get** /openapi/v1/{omadacId}/webhook/settings/dispatch-logs | Get global webhook dispatch log list
 [**ModifyWebhookForGlobal**](WebhookSettingAPI.md#modifywebhookforglobal) | **Patch** /openapi/v1/{omadacId}/webhook/settings/{webhookId} | Modify global webhook setting
 [**TestWebhookForGlobal**](WebhookSettingAPI.md#testwebhookforglobal) | **Post** /openapi/v1/{omadacId}/webhook/settings/{webhookId} | Test global webhook setting
@@ -107,7 +107,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	webhookId := "webhookId_example" // string | webhook ID
+	webhookId := "webhookId_example" // string | Webhook ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -128,7 +128,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**webhookId** | **string** | webhook ID | 
+**webhookId** | **string** | Webhook ID | 
 
 ### Other Parameters
 
@@ -162,7 +162,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListWebhookSetting GetWebhookForGlobal(ctx, omadacId).Execute()
 
-Get global webhook setting list.
+Get global webhook setting list
 
 
 
@@ -250,11 +250,11 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	filtersWebhookId := "filtersWebhookId_example" // string | Filter query parameters, support field d66aed17ea7238154ba610710d9a2890
-	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field 1679297710438
-	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field 1681889710438
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	filtersWebhookId := "filtersWebhookId_example" // string | Filter query parameters, support field webhookId, example: d66aed17ea7238154ba610710d9a2890 (optional)
+	filtersTimeStart := int64(789) // int64 | Filter query parameters, support field time range: start timestamp (ms). (optional)
+	filtersTimeEnd := int64(789) // int64 | Filter query parameters, support field time range: end timestamp (ms). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -284,11 +284,11 @@ Other parameters are passed through a pointer to a apiGetWebhookLogsForGlobalReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **filtersWebhookId** | **string** | Filter query parameters, support field d66aed17ea7238154ba610710d9a2890 | 
- **filtersTimeStart** | **int64** | Filter query parameters, support field 1679297710438 | 
- **filtersTimeEnd** | **int64** | Filter query parameters, support field 1681889710438 | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+ **filtersWebhookId** | **string** | Filter query parameters, support field webhookId, example: d66aed17ea7238154ba610710d9a2890 | 
+ **filtersTimeStart** | **int64** | Filter query parameters, support field time range: start timestamp (ms). | 
+ **filtersTimeEnd** | **int64** | Filter query parameters, support field time range: end timestamp (ms). | 
 
 ### Return type
 
@@ -330,7 +330,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	webhookId := "webhookId_example" // string | webhook ID
+	webhookId := "webhookId_example" // string | Webhook ID
 	openApiWebhookSettingEditVO := *openapiclient.NewOpenApiWebhookSettingEditVO(int32(123), int32(123), []string{"[http(s)://webhook.site/4a566f9e-0b77-42e2-9a34-a78]"}) // OpenApiWebhookSettingEditVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -352,7 +352,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**webhookId** | **string** | webhook ID | 
+**webhookId** | **string** | Webhook ID | 
 
 ### Other Parameters
 
@@ -405,7 +405,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	webhookId := "webhookId_example" // string | webhook ID
+	webhookId := "webhookId_example" // string | Webhook ID
 	openApiWebhookSettingTestVO := *openapiclient.NewOpenApiWebhookSettingTestVO("Name_example", int32(123), []string{"[http(s)://webhook.site/4a566f9e-0b77-42e2-9a34-a78]"}) // OpenApiWebhookSettingTestVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -427,7 +427,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**webhookId** | **string** | webhook ID | 
+**webhookId** | **string** | Webhook ID | 
 
 ### Other Parameters
 

@@ -86,23 +86,6 @@ func Test_omada_OLTPonPortAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTPonPortAPIService GetPonPortListMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var deviceMac string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTPonPortAPI.GetPonPortListMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTPonPortAPIService GetPonPortPage", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

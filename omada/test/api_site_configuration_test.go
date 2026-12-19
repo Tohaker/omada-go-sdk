@@ -337,6 +337,21 @@ func Test_omada_SiteConfigurationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SiteConfigurationAPIService QuerySiteConfigVer1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.SiteConfigurationAPI.QuerySiteConfigVer1(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SiteConfigurationAPIService UpdateBandSteeringSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

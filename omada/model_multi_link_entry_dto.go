@@ -17,11 +17,11 @@ import (
 // checks if the MultiLinkEntryDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MultiLinkEntryDTO{}
 
-// MultiLinkEntryDTO Vigi MultiLink In MLO Mode
+// MultiLinkEntryDTO struct for MultiLinkEntryDTO
 type MultiLinkEntryDTO struct {
-	// MLO Channel
+	// MLO channel.
 	Channel *int32 `json:"channel,omitempty"`
-	// MLO Radio
+	// MLO radio band.
 	Radio *int32 `json:"radio,omitempty"`
 }
 

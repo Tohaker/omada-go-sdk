@@ -19,7 +19,7 @@ import (
 // checks if the Ipv4PppoeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4PppoeOpenApiVO{}
 
-// Ipv4PppoeOpenApiVO It is required when [protoType] is 2.
+// Ipv4PppoeOpenApiVO struct for Ipv4PppoeOpenApiVO
 type Ipv4PppoeOpenApiVO struct {
 	// 0: Connect Automatically; 1: Connect Manually; 2: Time-based.
 	ConnectionMode int32 `json:"connectionMode"`
@@ -27,19 +27,21 @@ type Ipv4PppoeOpenApiVO struct {
 	EndTime *string `json:"endTime,omitempty"`
 	// Get IP address from ISP
 	IpFromIsp bool `json:"ipFromIsp"`
+	// The IPv4 connection 2 settings for PPPoE.
 	Ipv4Connection2 Ipv4Connection2OpenApiVO `json:"ipv4Connection2"`
-	// 576-1500, default:1492
+	// 576-1540, default:1492. Values greater than 1492 require the device to support extendedFrame.
 	Mru int32 `json:"mru"`
 	// It should be a value as follows: 0: Disable, 1: Auto, 2: Custom
 	MssClampingType int32 `json:"mssClampingType"`
-	// (Optional) It is required when [mssClampingType] is 2, which ranges from 532 ~ 1452.
+	// (Optional) It is required when [mssClampingType] is 2, which ranges from 532 ~ 1500. Values greater than 1452 require the device to support extendedFrame.
 	MssClampingValue *int32 `json:"mssClampingValue,omitempty"`
-	// 576-1500, default:1492
+	// 576-1540, default:1492. Values greater than 1492 require the device to support extendedFrame.
 	Mtu int32 `json:"mtu"`
+	// The password for PPPoE connection.
 	Password string `json:"password"`
 	// Primary DNS
 	PrimaryDns *string `json:"primaryDns,omitempty"`
-	// It is required when [linkType] is 0. Unit: Second.
+	// It is required when [linkType] is 0. Unit: second.
 	RedialInterval *int32 `json:"redialInterval,omitempty"`
 	// Secondary DNS
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
@@ -47,6 +49,7 @@ type Ipv4PppoeOpenApiVO struct {
 	ServiceName *string `json:"serviceName,omitempty"`
 	// It is required when [linkType] is 2. For example, 12:30.
 	StartTime *string `json:"startTime,omitempty"`
+	// The username for PPPoE connection.
 	UserName string `json:"userName"`
 }
 

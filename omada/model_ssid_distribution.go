@@ -17,13 +17,19 @@ import (
 // checks if the SsidDistribution type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidDistribution{}
 
-// SsidDistribution Distribution of the number of clients on SSID.
+// SsidDistribution struct for SsidDistribution
 type SsidDistribution struct {
+	// The SSID with the fifth highest number of connected clients.
 	FifthSsid *SSIDStat `json:"fifthSsid,omitempty"`
+	// The SSID with the highest number of connected clients.
 	FirstSsid *SSIDStat `json:"firstSsid,omitempty"`
+	// The SSID with the fourth highest number of connected clients.
 	FourthSsid *SSIDStat `json:"fourthSsid,omitempty"`
+	// The total client number of other SSIDs.
 	OtherSsid *SSIDStat `json:"otherSsid,omitempty"`
+	// The SSID with the second highest number of connected clients.
 	SecondSsid *SSIDStat `json:"secondSsid,omitempty"`
+	// The SSID with the third highest number of connected clients.
 	ThirdSsid *SSIDStat `json:"thirdSsid,omitempty"`
 }
 

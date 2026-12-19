@@ -17,13 +17,16 @@ import (
 // checks if the OuiBasedVlanNetworkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OuiBasedVlanNetworkVO{}
 
-// OuiBasedVlanNetworkVO The network configured in the osw port.
+// OuiBasedVlanNetworkVO struct for OuiBasedVlanNetworkVO
 type OuiBasedVlanNetworkVO struct {
+	// The id of the oui based vlan rule, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// The id for the network.
 	NetworkId *string `json:"networkId,omitempty"`
 	// The name of the network.
 	NetworkName *string `json:"networkName,omitempty"`
-	// The id of the oui based vlan rule.
+	// The id of the oui based vlan rule. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	OuiBasedVlanId *string `json:"ouiBasedVlanId,omitempty"`
 	// The name of the oui based vlan rule.
 	OuiBasedVlanName *string `json:"ouiBasedVlanName,omitempty"`
@@ -50,6 +53,38 @@ func NewOuiBasedVlanNetworkVO() *OuiBasedVlanNetworkVO {
 func NewOuiBasedVlanNetworkVOWithDefaults() *OuiBasedVlanNetworkVO {
 	this := OuiBasedVlanNetworkVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OuiBasedVlanNetworkVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OuiBasedVlanNetworkVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OuiBasedVlanNetworkVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *OuiBasedVlanNetworkVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetNetworkId returns the NetworkId field value if set, zero value otherwise.
@@ -117,6 +152,7 @@ func (o *OuiBasedVlanNetworkVO) SetNetworkName(v string) {
 }
 
 // GetOuiBasedVlanId returns the OuiBasedVlanId field value if set, zero value otherwise.
+// Deprecated
 func (o *OuiBasedVlanNetworkVO) GetOuiBasedVlanId() string {
 	if o == nil || IsNil(o.OuiBasedVlanId) {
 		var ret string
@@ -127,6 +163,7 @@ func (o *OuiBasedVlanNetworkVO) GetOuiBasedVlanId() string {
 
 // GetOuiBasedVlanIdOk returns a tuple with the OuiBasedVlanId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OuiBasedVlanNetworkVO) GetOuiBasedVlanIdOk() (*string, bool) {
 	if o == nil || IsNil(o.OuiBasedVlanId) {
 		return nil, false
@@ -144,6 +181,7 @@ func (o *OuiBasedVlanNetworkVO) HasOuiBasedVlanId() bool {
 }
 
 // SetOuiBasedVlanId gets a reference to the given string and assigns it to the OuiBasedVlanId field.
+// Deprecated
 func (o *OuiBasedVlanNetworkVO) SetOuiBasedVlanId(v string) {
 	o.OuiBasedVlanId = &v
 }
@@ -286,6 +324,9 @@ func (o OuiBasedVlanNetworkVO) MarshalJSON() ([]byte, error) {
 
 func (o OuiBasedVlanNetworkVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.NetworkId) {
 		toSerialize["networkId"] = o.NetworkId
 	}

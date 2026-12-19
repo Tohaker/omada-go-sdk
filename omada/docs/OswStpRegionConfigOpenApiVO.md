@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Name | [optional] 
+**Name** | Pointer to **string** | Region name, should contain 0 to 32 characters. Only letters, digits, spaces and _ - @ : / . are allowed. | [optional] 
 **Revision** | **int32** | Revision | 
 
 ## Methods

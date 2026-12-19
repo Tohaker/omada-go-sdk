@@ -21,19 +21,19 @@ var _ MappedNullable = &UpdateSsidMultiCastOpenApiVO{}
 
 // UpdateSsidMultiCastOpenApiVO struct for UpdateSsidMultiCastOpenApiVO
 type UpdateSsidMultiCastOpenApiVO struct {
-	// Whether to enable ARP cast to unicast, which is disabled by default; true: enable, false: disable
+	// Whether to enable ARP cast to unicast, which is disabled by default; true: enabled, false: disabled. Required.
 	ArpCastEnable bool `json:"arpCastEnable"`
-	// This item indicates that when the channel utilization reaches the threshold, multicast will no longer be converted to unicast, the default threshold is 100, and the value should be within the range of 0-100.
+	// This item indicates that when the channel utilization reaches the threshold, multicast will no longer be converted to unicast, the default threshold is 100, and the value should be within the range of 0-100. Required.
 	ChannelUtil int32 `json:"channelUtil"`
-	// Whether to enable the multicast filter switch, which is disabled by default; true: enable, false: disable
+	// Whether to enable the multicast filter switch, which is disabled by default; true: enabled, false: disabled. Required.
 	FilterEnable bool `json:"filterEnable"`
-	// This item indicates the status of the filtering protocol, the lowest low bit indicates whether IGMP is enabled, the second low bit indicates whether MDNS is enabled, and the third low bit indicates whether Others is enabled; 1 means enable while 0 means disable. For example, 7(111) means that all are enabled, 1(001) means that only IGMP is enabled. 
+	// This item indicates the status of the filtering protocol, the lowest low bit indicates whether IGMP is enabled, the second low bit indicates whether MDNS is enabled, the third low bit indicates whether Others is enabled, and the fourth low bit indicates whether ND is enabled; 1 means enable while 0 means disable. For example, 15(1111) means that all are enabled, 1(0001) means that only IGMP is enabled. 
 	FilterMode *int32 `json:"filterMode,omitempty"`
-	// Whether to enable IPv6 multicast to unicast, which is enabled by default; true: enable, false: disable
+	// Whether to enable IPv6 multicast to unicast, which is enabled by default; true: enabled, false: disabled. Required.
 	Ipv6CastEnable bool `json:"ipv6CastEnable"`
 	// This field represents MAC Group Profile ID. MAC Group Profile can be created using Create a new group profile interface, and MAC Group Profile ID can be obtained from Get group profile list by type interface.
 	MacGroupId *string `json:"macGroupId,omitempty"`
-	// Whether to enable multicast to unicast, which is disabled by default; true: enable, false: disable
+	// Whether to enable multicast to unicast, which is disabled by default; true: enabled, false: disabled. Required.
 	MultiCastEnable bool `json:"multiCastEnable"`
 }
 

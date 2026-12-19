@@ -17,7 +17,7 @@ import (
 // checks if the RFScanRadio2g type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RFScanRadio2g{}
 
-// RFScanRadio2g Channel 2g
+// RFScanRadio2g struct for RFScanRadio2g
 type RFScanRadio2g struct {
 	// Channel number
 	Chan *int32 `json:"chan,omitempty"`

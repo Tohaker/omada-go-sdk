@@ -23,9 +23,9 @@ import (
 type VRRPAPI interface {
 
 	/*
-	CreateOswVrrp Create Switch Vrrp
+	CreateOswVrrp Create switch VRRP
 
-	Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
+	Create Switch Vrrp. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist.<br/>-40100  -  This OSW VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  OSW VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists.<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,14 +39,14 @@ type VRRPAPI interface {
 	CreateOswVrrpExecute(r VRRPAPICreateOswVrrpRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	DeleteOswVrrp Delete Switch Vrrp
+	DeleteOswVrrp Delete switch VRRP
 
-	Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param oswVrrpId Osw Vrrp ID
+	@param oswVrrpId OSW Vrrp ID
 	@return VRRPAPIDeleteOswVrrpRequest
 	*/
 	DeleteOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string) VRRPAPIDeleteOswVrrpRequest
@@ -56,9 +56,9 @@ type VRRPAPI interface {
 	DeleteOswVrrpExecute(r VRRPAPIDeleteOswVrrpRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGridOswVrrp Get Switch Vrrp list
+	GetGridOswVrrp Get switch VRRP list
 
-	Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,14 +72,14 @@ type VRRPAPI interface {
 	GetGridOswVrrpExecute(r VRRPAPIGetGridOswVrrpRequest) (*OperationResponseGridVOOswVrrpOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyOswVrrp Modify Switch Vrrp
+	ModifyOswVrrp Modify switch VRRP
 
-	Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
+	Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This OSW VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists.<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param oswVrrpId Osw Vrrp ID
+	@param oswVrrpId OSW Vrrp ID
 	@return VRRPAPIModifyOswVrrpRequest
 	*/
 	ModifyOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string) VRRPAPIModifyOswVrrpRequest
@@ -110,9 +110,9 @@ func (r VRRPAPICreateOswVrrpRequest) Execute() (*OperationResponseResIdOpenApiVO
 }
 
 /*
-CreateOswVrrp Create Switch Vrrp
+CreateOswVrrp Create switch VRRP
 
-Create Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist<br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  Switch VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
+Create Switch Vrrp. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-39700  -  Switch does not exist.<br/>-40100  -  This OSW VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40103  -  OSW VLAN interface is disabled.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40105  -  VLAN interface and tracked interface cannot be the same.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists.<br/>-40110  -  The tracked interface should not be empty when Reduced Priority is specified.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40114  -  The number of VRRP entries has reached the limit.<br/>-40115  -  The number of VRRP groups that a device can join has reached the limit.<br/>-40116  -  The IPv6 link-local address is invalid.<br/>-40117  -  The value of reduced priority must be smaller than the value of priority.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -237,14 +237,14 @@ func (r VRRPAPIDeleteOswVrrpRequest) Execute() (*OperationResponseWithoutResult,
 }
 
 /*
-DeleteOswVrrp Delete Switch Vrrp
+DeleteOswVrrp Delete switch VRRP
 
-Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param oswVrrpId Osw Vrrp ID
+ @param oswVrrpId OSW Vrrp ID
  @return VRRPAPIDeleteOswVrrpRequest
 */
 func (a *VRRPAPIService) DeleteOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string) VRRPAPIDeleteOswVrrpRequest {
@@ -358,13 +358,13 @@ type VRRPAPIGetGridOswVrrpRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VRRPAPIGetGridOswVrrpRequest) Page(page int32) VRRPAPIGetGridOswVrrpRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VRRPAPIGetGridOswVrrpRequest) PageSize(pageSize int32) VRRPAPIGetGridOswVrrpRequest {
 	r.pageSize = &pageSize
 	return r
@@ -375,9 +375,9 @@ func (r VRRPAPIGetGridOswVrrpRequest) Execute() (*OperationResponseGridVOOswVrrp
 }
 
 /*
-GetGridOswVrrp Get Switch Vrrp list
+GetGridOswVrrp Get switch VRRP list
 
-Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get Switch Vrrp list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -415,15 +415,21 @@ func (a *VRRPAPIService) GetGridOswVrrpExecute(r VRRPAPIGetGridOswVrrpRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -511,14 +517,14 @@ func (r VRRPAPIModifyOswVrrpRequest) Execute() (*OperationResponseWithoutResult,
 }
 
 /*
-ModifyOswVrrp Modify Switch Vrrp
+ModifyOswVrrp Modify switch VRRP
 
-Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This switch VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
+Modify Switch Vrrp.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40100  -  This OSW VRRP Name already exists.<br/>-40101  -  Virtual IP cannot be duplicated.<br/>-40102  -  Invalid Virtual IP address.<br/>-40104  -  Virtual IP cannot be empty.<br/>-40107  -  The combination of VRID and VLAN interface for switch already exists.<br/>-40109  -  The target VRRP does not exist.<br/>-40112  -  VRRP key cannot be empty when authentication type is MD5 or simple.<br/>-40113  -  VRRP key should be empty when authentication type is none.<br/>-40116  -  The IPv6 link-local address is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param oswVrrpId Osw Vrrp ID
+ @param oswVrrpId OSW Vrrp ID
  @return VRRPAPIModifyOswVrrpRequest
 */
 func (a *VRRPAPIService) ModifyOswVrrp(ctx context.Context, omadacId string, siteId string, oswVrrpId string) VRRPAPIModifyOswVrrpRequest {

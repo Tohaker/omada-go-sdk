@@ -19,7 +19,9 @@ var _ MappedNullable = &ClientCorrectionOptionListVO{}
 
 // ClientCorrectionOptionListVO struct for ClientCorrectionOptionListVO
 type ClientCorrectionOptionListVO struct {
+	// List of correction options by client type.
 	TypeList []ClientCorrectionOptionVO `json:"typeList,omitempty"`
+	// List of correction options by client vendor.
 	VendorList []ClientCorrectionOptionVO `json:"vendorList,omitempty"`
 }
 

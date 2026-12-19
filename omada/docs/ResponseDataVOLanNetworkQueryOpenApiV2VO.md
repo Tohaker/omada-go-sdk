@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**[]LanNetworkQueryOpenApiV2VO**](LanNetworkQueryOpenApiV2VO.md) |  | [optional] 
+**Data** | Pointer to [**[]LanNetworkQueryOpenApiV2VO**](LanNetworkQueryOpenApiV2VO.md) | List of data objects returned by this operation. | [optional] 
 
 ## Methods
 

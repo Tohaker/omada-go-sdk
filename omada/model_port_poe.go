@@ -17,7 +17,7 @@ import (
 // checks if the PortPoe type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortPoe{}
 
-// PortPoe Device PoE Ports
+// PortPoe struct for PortPoe
 type PortPoe struct {
 	// Switch port enable
 	PoeEnabled *bool `json:"poeEnabled,omitempty"`

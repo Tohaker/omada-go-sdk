@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description of firmware | [optional] 
 **Id** | Pointer to **string** | ID | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information. | [optional] 
 **Name** | Pointer to **string** | File name | [optional] 
-**UploadTime** | Pointer to **int64** | Uploaded timestamp (ms) | [optional] 
+**UploadTime** | Pointer to **int64** | Uploaded timestamp (ms). Unit: millisecond. | [optional] 
 
 ## Methods
 

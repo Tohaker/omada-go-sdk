@@ -19,7 +19,7 @@ import (
 // checks if the SdWanMemberConfig type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanMemberConfig{}
 
-// SdWanMemberConfig A list of members of the SD-WAN group
+// SdWanMemberConfig struct for SdWanMemberConfig
 type SdWanMemberConfig struct {
 	// The device MAC of the sdWan member.
 	DeviceMac string `json:"deviceMac"`

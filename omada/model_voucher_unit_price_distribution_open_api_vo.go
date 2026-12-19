@@ -19,7 +19,7 @@ var _ MappedNullable = &VoucherUnitPriceDistributionOpenApiVO{}
 
 // VoucherUnitPriceDistributionOpenApiVO struct for VoucherUnitPriceDistributionOpenApiVO
 type VoucherUnitPriceDistributionOpenApiVO struct {
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Total amount of vouchers
 	TotalAmount *string `json:"totalAmount,omitempty"`

@@ -6,16 +6,21 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Band** | Pointer to **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) | [optional] 
 **Broadcast** | Pointer to **bool** | SSID broadcast config status. True: enable, false: disable. | [optional] 
-**ChooseDevices** | Pointer to **int32** |  | [optional] 
-**Description** | Pointer to **bool** | SSID Enable status. | [optional] 
+**ChooseDevices** | Pointer to **int32** | Choose devices should be a value as follows: 0: Select all devices; 1: Select devices individually. | [optional] 
+**DeviceType** | Pointer to **int32** | SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled. | [optional] 
+**Enable11r** | Pointer to **bool** | SSID 802.11r config status. true: enabled; false: disabled. | [optional] 
 **GuestNetEnable** | Pointer to **bool** | SSID guest network config status. True: enable, false: disable. | [optional] 
+**HidePwd** | Pointer to **bool** | SSID password visibility. true: hidden; false: visible. | [optional] 
 **Id** | Pointer to **string** | SSID ID | [optional] 
+**MloEnable** | Pointer to **bool** | SSID MLO config status. true: enabled; false: disabled. | [optional] 
 **Name** | Pointer to **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | [optional] 
+**PmfMode** | Pointer to **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. | [optional] 
 **Security** | Pointer to **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. | [optional] 
+**SsidEnable** | Pointer to **bool** | SSID enable status. true: enabled; false: disabled. | [optional] 
 **SsidId** | Pointer to **string** | SSID ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **VlanEnable** | Pointer to **bool** | SSID VLAN config status. True: enable, false: disable. | [optional] 
 **VlanId** | Pointer to **int32** | SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094. | [optional] 
-**VlanPoolIds** | Pointer to **string** | SSID VLAN POOL IDs. This field is required when Parameter [vlanEnable] is true; The numbers contain in it should be within the range of 1–4094. | [optional] 
+**VlanPoolIds** | Pointer to **string** | SSID VLAN pool IDs. This field is required when Parameter [vlanEnable] is true; The numbers contain in it should be within the range of 1–4094. | [optional] 
 
 ## Methods
 
@@ -111,30 +116,55 @@ SetChooseDevices sets ChooseDevices field to given value.
 
 HasChooseDevices returns a boolean if a field has been set.
 
-### GetDescription
+### GetDeviceType
 
-`func (o *SsidOpenApiVO) GetDescription() bool`
+`func (o *SsidOpenApiVO) GetDeviceType() int32`
 
-GetDescription returns the Description field if non-nil, zero value otherwise.
+GetDeviceType returns the DeviceType field if non-nil, zero value otherwise.
 
-### GetDescriptionOk
+### GetDeviceTypeOk
 
-`func (o *SsidOpenApiVO) GetDescriptionOk() (*bool, bool)`
+`func (o *SsidOpenApiVO) GetDeviceTypeOk() (*int32, bool)`
 
-GetDescriptionOk returns a tuple with the Description field if it's non-nil, zero value otherwise
+GetDeviceTypeOk returns a tuple with the DeviceType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDescription
+### SetDeviceType
 
-`func (o *SsidOpenApiVO) SetDescription(v bool)`
+`func (o *SsidOpenApiVO) SetDeviceType(v int32)`
 
-SetDescription sets Description field to given value.
+SetDeviceType sets DeviceType field to given value.
 
-### HasDescription
+### HasDeviceType
 
-`func (o *SsidOpenApiVO) HasDescription() bool`
+`func (o *SsidOpenApiVO) HasDeviceType() bool`
 
-HasDescription returns a boolean if a field has been set.
+HasDeviceType returns a boolean if a field has been set.
+
+### GetEnable11r
+
+`func (o *SsidOpenApiVO) GetEnable11r() bool`
+
+GetEnable11r returns the Enable11r field if non-nil, zero value otherwise.
+
+### GetEnable11rOk
+
+`func (o *SsidOpenApiVO) GetEnable11rOk() (*bool, bool)`
+
+GetEnable11rOk returns a tuple with the Enable11r field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnable11r
+
+`func (o *SsidOpenApiVO) SetEnable11r(v bool)`
+
+SetEnable11r sets Enable11r field to given value.
+
+### HasEnable11r
+
+`func (o *SsidOpenApiVO) HasEnable11r() bool`
+
+HasEnable11r returns a boolean if a field has been set.
 
 ### GetGuestNetEnable
 
@@ -161,6 +191,31 @@ SetGuestNetEnable sets GuestNetEnable field to given value.
 
 HasGuestNetEnable returns a boolean if a field has been set.
 
+### GetHidePwd
+
+`func (o *SsidOpenApiVO) GetHidePwd() bool`
+
+GetHidePwd returns the HidePwd field if non-nil, zero value otherwise.
+
+### GetHidePwdOk
+
+`func (o *SsidOpenApiVO) GetHidePwdOk() (*bool, bool)`
+
+GetHidePwdOk returns a tuple with the HidePwd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHidePwd
+
+`func (o *SsidOpenApiVO) SetHidePwd(v bool)`
+
+SetHidePwd sets HidePwd field to given value.
+
+### HasHidePwd
+
+`func (o *SsidOpenApiVO) HasHidePwd() bool`
+
+HasHidePwd returns a boolean if a field has been set.
+
 ### GetId
 
 `func (o *SsidOpenApiVO) GetId() string`
@@ -185,6 +240,31 @@ SetId sets Id field to given value.
 `func (o *SsidOpenApiVO) HasId() bool`
 
 HasId returns a boolean if a field has been set.
+
+### GetMloEnable
+
+`func (o *SsidOpenApiVO) GetMloEnable() bool`
+
+GetMloEnable returns the MloEnable field if non-nil, zero value otherwise.
+
+### GetMloEnableOk
+
+`func (o *SsidOpenApiVO) GetMloEnableOk() (*bool, bool)`
+
+GetMloEnableOk returns a tuple with the MloEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMloEnable
+
+`func (o *SsidOpenApiVO) SetMloEnable(v bool)`
+
+SetMloEnable sets MloEnable field to given value.
+
+### HasMloEnable
+
+`func (o *SsidOpenApiVO) HasMloEnable() bool`
+
+HasMloEnable returns a boolean if a field has been set.
 
 ### GetName
 
@@ -211,6 +291,31 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### GetPmfMode
+
+`func (o *SsidOpenApiVO) GetPmfMode() int32`
+
+GetPmfMode returns the PmfMode field if non-nil, zero value otherwise.
+
+### GetPmfModeOk
+
+`func (o *SsidOpenApiVO) GetPmfModeOk() (*int32, bool)`
+
+GetPmfModeOk returns a tuple with the PmfMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPmfMode
+
+`func (o *SsidOpenApiVO) SetPmfMode(v int32)`
+
+SetPmfMode sets PmfMode field to given value.
+
+### HasPmfMode
+
+`func (o *SsidOpenApiVO) HasPmfMode() bool`
+
+HasPmfMode returns a boolean if a field has been set.
+
 ### GetSecurity
 
 `func (o *SsidOpenApiVO) GetSecurity() int32`
@@ -235,6 +340,31 @@ SetSecurity sets Security field to given value.
 `func (o *SsidOpenApiVO) HasSecurity() bool`
 
 HasSecurity returns a boolean if a field has been set.
+
+### GetSsidEnable
+
+`func (o *SsidOpenApiVO) GetSsidEnable() bool`
+
+GetSsidEnable returns the SsidEnable field if non-nil, zero value otherwise.
+
+### GetSsidEnableOk
+
+`func (o *SsidOpenApiVO) GetSsidEnableOk() (*bool, bool)`
+
+GetSsidEnableOk returns a tuple with the SsidEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSsidEnable
+
+`func (o *SsidOpenApiVO) SetSsidEnable(v bool)`
+
+SetSsidEnable sets SsidEnable field to given value.
+
+### HasSsidEnable
+
+`func (o *SsidOpenApiVO) HasSsidEnable() bool`
+
+HasSsidEnable returns a boolean if a field has been set.
 
 ### GetSsidId
 

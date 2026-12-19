@@ -12,31 +12,29 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the ClientRateLimitSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientRateLimitSetting{}
 
-// ClientRateLimitSetting Setting of rate limit.
+// ClientRateLimitSetting struct for ClientRateLimitSetting
 type ClientRateLimitSetting struct {
+	// Custom configuration rate limit.
 	CustomRateLimit *CustomRateLimitEntity `json:"customRateLimit,omitempty"`
-	// Rate limit mode should be a value as follows: <br/>0: Custom mode. Apply the given rate limit value to the client; <br/>1: Rate limit profile mode. Find the corresponding rate limit file with rate limit ID and apply it to the client.
-	Mode int32 `json:"mode"`
+	// Whether rate limiting is enabled. A false value disables rate limiting and takes precedence over mode, rateLimitProfileId, and customRateLimit.
+	Enable *bool `json:"enable,omitempty"`
+	// Rate limit mode should be a value as follows: <br/>0: Custom mode. Apply the given rate limit value to the client; <br/>1: Rate limit profile mode. Find the corresponding rate limit file with rate limit ID and apply it to the client. Required unless enable is false.
+	Mode *int32 `json:"mode,omitempty"`
 	// Rate limit profile ID. Required when ratelimit mode is 1
 	RateLimitProfileId *string `json:"rateLimitProfileId,omitempty"`
 }
-
-type _ClientRateLimitSetting ClientRateLimitSetting
 
 // NewClientRateLimitSetting instantiates a new ClientRateLimitSetting object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientRateLimitSetting(mode int32) *ClientRateLimitSetting {
+func NewClientRateLimitSetting() *ClientRateLimitSetting {
 	this := ClientRateLimitSetting{}
-	this.Mode = mode
 	return &this
 }
 
@@ -80,28 +78,68 @@ func (o *ClientRateLimitSetting) SetCustomRateLimit(v CustomRateLimitEntity) {
 	o.CustomRateLimit = &v
 }
 
-// GetMode returns the Mode field value
+// GetEnable returns the Enable field value if set, zero value otherwise.
+func (o *ClientRateLimitSetting) GetEnable() bool {
+	if o == nil || IsNil(o.Enable) {
+		var ret bool
+		return ret
+	}
+	return *o.Enable
+}
+
+// GetEnableOk returns a tuple with the Enable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientRateLimitSetting) GetEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enable) {
+		return nil, false
+	}
+	return o.Enable, true
+}
+
+// HasEnable returns a boolean if a field has been set.
+func (o *ClientRateLimitSetting) HasEnable() bool {
+	if o != nil && !IsNil(o.Enable) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnable gets a reference to the given bool and assigns it to the Enable field.
+func (o *ClientRateLimitSetting) SetEnable(v bool) {
+	o.Enable = &v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
 func (o *ClientRateLimitSetting) GetMode() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Mode) {
 		var ret int32
 		return ret
 	}
-
-	return o.Mode
+	return *o.Mode
 }
 
-// GetModeOk returns a tuple with the Mode field value
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientRateLimitSetting) GetModeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Mode) {
 		return nil, false
 	}
-	return &o.Mode, true
+	return o.Mode, true
 }
 
-// SetMode sets field value
+// HasMode returns a boolean if a field has been set.
+func (o *ClientRateLimitSetting) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given int32 and assigns it to the Mode field.
 func (o *ClientRateLimitSetting) SetMode(v int32) {
-	o.Mode = v
+	o.Mode = &v
 }
 
 // GetRateLimitProfileId returns the RateLimitProfileId field value if set, zero value otherwise.
@@ -149,48 +187,16 @@ func (o ClientRateLimitSetting) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CustomRateLimit) {
 		toSerialize["customRateLimit"] = o.CustomRateLimit
 	}
-	toSerialize["mode"] = o.Mode
+	if !IsNil(o.Enable) {
+		toSerialize["enable"] = o.Enable
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
 	if !IsNil(o.RateLimitProfileId) {
 		toSerialize["rateLimitProfileId"] = o.RateLimitProfileId
 	}
 	return toSerialize, nil
-}
-
-func (o *ClientRateLimitSetting) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"mode",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varClientRateLimitSetting := _ClientRateLimitSetting{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varClientRateLimitSetting)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ClientRateLimitSetting(varClientRateLimitSetting)
-
-	return err
 }
 
 type NullableClientRateLimitSetting struct {

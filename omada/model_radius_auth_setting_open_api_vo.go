@@ -19,7 +19,7 @@ import (
 // checks if the RadiusAuthSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadiusAuthSettingOpenApiVO{}
 
-// RadiusAuthSettingOpenApiVO It is required for SSL VPN when parameter [authType] is 2.
+// RadiusAuthSettingOpenApiVO struct for RadiusAuthSettingOpenApiVO
 type RadiusAuthSettingOpenApiVO struct {
 	// Authtype should be a value as follows: 0：PAP; 1:CHAP.
 	AuthType int32 `json:"authType"`
@@ -27,11 +27,11 @@ type RadiusAuthSettingOpenApiVO struct {
 	DefaultGroup string `json:"defaultGroup"`
 	// NAS IP
 	NasIp *string `json:"nasIp,omitempty"`
-	// Request Timeout, 1~60(s).
+	// Request Timeout, 1~60(s). Unit: second.
 	OverTime int32 `json:"overTime"`
 	// Profile ID. LDAP profile can be created using 'Create a new LDAP profile' interface, and LDAP profile ID can be obtained from 'Get LDAP profile list' interface. Radius profile can be created using 'Create a new RADIUS profile' interface, and RADIUS profile ID can be obtained from 'Get RADIUS profile list' interface.
 	ProfileId string `json:"profileId"`
-	// Repeat time should be within the range of 1–10.
+	// Repeat time should be within the range of 1–10. Unit: second.
 	RepeatTime int32 `json:"repeatTime"`
 }
 

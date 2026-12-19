@@ -23,7 +23,7 @@ var _ MappedNullable = &PortScheduleOpenApiVO{}
 type PortScheduleOpenApiVO struct {
 	// Port Schedule Name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Key:MAC(\"String\"), Value:Set of Ports(\"Integer\")
+	// Ports configured in this port schedule. The map key is the switch MAC address, and the map value is the set of port IDs.
 	PortsMap map[string][]int32 `json:"portsMap"`
 	// Port Schedule Status.
 	Status bool `json:"status"`

@@ -19,19 +19,19 @@ import (
 // checks if the SsidPskSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidPskSettingOpenApiVO{}
 
-// SsidPskSettingOpenApiVO WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS).
+// SsidPskSettingOpenApiVO struct for SsidPskSettingOpenApiVO
 type SsidPskSettingOpenApiVO struct {
-	// WPA-Personal encryption. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: Auto; 3: AES; When versionPsk is WPA3-SAE, Parameter [encryptionPsk] must be AES.
+	// WPA-Personal encryption. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: Auto; 3: AES; When versionPsk is WPA3-SAE, Parameter [encryptionPsk] must be AES. Required.
 	EncryptionPsk int32 `json:"encryptionPsk"`
-	// WPA-Personal SSID group key update period config status. True: enable, false: disable.
+	// WPA-Personal SSID group key update period config status. true: enabled; false: disabled. Required.
 	GikRekeyPskEnable bool `json:"gikRekeyPskEnable"`
 	// WPA-Personal SSID group key update period interval unit config. It should be a value as follows: 0: Seconds; 1: Minutes; 2: Hours.
 	IntervalPskType *int32 `json:"intervalPskType,omitempty"`
-	// WPA-Personal SSID group key update period interval config. When the value of Parameter [intervalPskType] is 0 (Seconds), it should be within the range of 30-86400; when the value of Parameter [intervalPskType] is 1 (Minutes), it should be within the range of 1-1440; when the value of Parameter [intervalPskType] is 2 (Hours), it should be within the range of 1-24.
+	// WPA-Personal SSID group key update period interval config. Unit: second.When the value of Parameter [intervalPskType] is 0 (Seconds), it should be within the range of 30-86400; when the value of Parameter [intervalPskType] is 1 (Minutes), it should be within the range of 1-1440; when the value of Parameter [intervalPskType] is 2 (Hours), it should be within the range of 1-24. The unit is determined by the value of [intervalPskType].
 	RekeyPskInterval *int32 `json:"rekeyPskInterval,omitempty"`
 	// WPA-Personal SSID password. This is necessary when the value of security is 3(WPA-Personal);It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.
 	SecurityKey *string `json:"securityKey,omitempty"`
-	// WPA-Personal version. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: WPA-PSK; 2: WPA2-PSK; 3: WPA/WPA2-PSK; 4: WPA2-PSK/WPA3-SAE (or WPA3-SAE for 6 GHz-only SSIDs). The value must be 4 for 6 GHz-enabled SSIDs.
+	// WPA-Personal version. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: WPA-PSK; 2: WPA2-PSK; 3: WPA/WPA2-PSK; 4: WPA2-PSK/WPA3-SAE (or WPA3-SAE for 6 GHz-only SSIDs). The value must be 4 for 6 GHz-enabled SSIDs. Required.
 	VersionPsk int32 `json:"versionPsk"`
 }
 

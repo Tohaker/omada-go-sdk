@@ -27,12 +27,13 @@ type DhcpUserFilterVO struct {
 	SearchKey *string `json:"searchKey,omitempty"`
 	// Selected Ips
 	SelectIps []string `json:"selectIps"`
+	// Selected Macs
 	SelectMacs BatchSelectMacsVO `json:"selectMacs"`
 	// Dhcp Server Macs
 	ServerMac *string `json:"serverMac,omitempty"`
 	// Dhcp Server StackIds
 	ServerStackId *string `json:"serverStackId,omitempty"`
-	// Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc.
+	// Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc).
 	Sorts *map[string]string `json:"sorts,omitempty"`
 	// Filter Type of Dhcp User: \"device\", \"client\" or \"device, client\"
 	Type *string `json:"type,omitempty"`

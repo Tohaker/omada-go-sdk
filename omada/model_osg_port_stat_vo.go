@@ -19,11 +19,19 @@ var _ MappedNullable = &OsgPortStatVO{}
 
 // OsgPortStatVO struct for OsgPortStatVO
 type OsgPortStatVO struct {
+	// DSL annex type.
 	AnnexType *int32 `json:"annexType,omitempty"`
+	// Network band.
 	Band *string `json:"band,omitempty"`
+	// SIM card status, 0: no SIM, 1: unknown, 2: PIN locked, 3: PIN verified, 4: ready, 5: PUK locked, 6: blocked.
 	CardStatus *int32 `json:"cardStatus,omitempty"`
+	// Lte and Cellular billing mode, 0: total, 1: monthly.
 	ChargeMode *int32 `json:"chargeMode,omitempty"`
+	// Data roaming status for LTE port: true=enabled, false=disabled.
+	DataRoaming *bool `json:"dataRoaming,omitempty"`
+	// Data usage.
 	DataUsage *float32 `json:"dataUsage,omitempty"`
+	// DSL modulation type.
 	DslModulationType *int32 `json:"dslModulationType,omitempty"`
 	// Port duplex, 1-”Half”，2-“Full”
 	Duplex *int32 `json:"duplex,omitempty"`
@@ -31,22 +39,31 @@ type OsgPortStatVO struct {
 	HealthLevel *int32 `json:"healthLevel,omitempty"`
 	// Wan internet state, 0-disconnected; 1-connected;
 	InternetState *int32 `json:"internetState,omitempty"`
+	// Internet connection status.
 	InternetStatus *int32 `json:"internetStatus,omitempty"`
 	// Ip
 	Ip *string `json:"ip,omitempty"`
 	// Ip2
 	Ip2 *string `json:"ip2,omitempty"`
+	// Internet service provider.
 	Isp *string `json:"isp,omitempty"`
+	// Internet service provider version.
 	IspVersion *string `json:"ispVersion,omitempty"`
+	// WAN jitter.
+	Jitter *int32 `json:"jitter,omitempty"`
 	// Wan latency, when mode is wan and device is connected, Unit: ms
 	Latency *int32 `json:"latency,omitempty"`
+	// DSL line status, 0: up, 1: down, 2: initializing, 3: establishing.
 	LineStatus *int32 `json:"lineStatus,omitempty"`
 	// Wan packet loss rate, Unit : %
 	Loss *float64 `json:"loss,omitempty"`
 	// Port mac
 	Mac *string `json:"mac,omitempty"`
+	// Maximum bandwidth for the speed-test range.
 	MaxBandwidth *int64 `json:"maxBandwidth,omitempty"`
+	// Maximum upstream rate in Kbps.
 	MaxRxRate *int64 `json:"maxRxRate,omitempty"`
+	// Maximum downstream rate in Kbps.
 	MaxTxRate *int64 `json:"maxTxRate,omitempty"`
 	// Mirrored ports
 	MirroredPorts []MirroredPort `json:"mirroredPorts,omitempty"`
@@ -54,8 +71,11 @@ type OsgPortStatVO struct {
 	Mode *int32 `json:"mode,omitempty"`
 	// Port name
 	Name *string `json:"name,omitempty"`
+	// Network type, 0: none, 1: GSM, 2: WCDMA, 3: LTE, 7: LTE+, 8: NR, 9: NR.
 	NetType *int32 `json:"netType,omitempty"`
+	// WAN online detection status, 0: offline, 1: online.
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
+	// SFP port type, 0:normal,1:SFP,2:SFP+;
 	PhysicalType *int32 `json:"physicalType,omitempty"`
 	// Port poe power supply, 1 for active, 0 or null for not
 	Poe *bool `json:"poe,omitempty"`
@@ -65,15 +85,21 @@ type OsgPortStatVO struct {
 	Port *int32 `json:"port,omitempty"`
 	// Port description
 	PortDesc *string `json:"portDesc,omitempty"`
+	// Port UUID.
 	PortUuid *string `json:"portUuid,omitempty"`
 	// WAN IPv4 connection type, it supports Static IP, DHCP, PPPoE, L2TP, PPTP, DS-Lite, and MAP-E.
 	Proto *string `json:"proto,omitempty"`
+	// Roaming status.
 	RoamingStatus *int32 `json:"roamingStatus,omitempty"`
+	// Reference signal received power.
 	Rsrp *int32 `json:"rsrp,omitempty"`
+	// Reference signal received quality.
 	Rsrq *int32 `json:"rsrq,omitempty"`
 	// Port total rx bytes
 	Rx *int64 `json:"rx,omitempty"`
+	// Upstream error packets.
 	RxErrorPkts *int64 `json:"rxErrorPkts,omitempty"`
+	// Upstream line attenuation in dB.
 	RxLineAttenuation *int64 `json:"rxLineAttenuation,omitempty"`
 	// Port total rx packets
 	RxPkt *int64 `json:"rxPkt,omitempty"`
@@ -81,22 +107,33 @@ type OsgPortStatVO struct {
 	RxPktRate *int64 `json:"rxPktRate,omitempty"`
 	// Port rx rate, Unit: KB/s;
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Upstream SNR margin in dB.
 	RxSnrMargin *int64 `json:"rxSnrMargin,omitempty"`
+	// Upstream DSL training rate.
 	RxTrainingRate *int64 `json:"rxTrainingRate,omitempty"`
+	// Signal strength.
 	Signal *int32 `json:"signal,omitempty"`
+	// Active SIM card.
 	SimCardUsed *int32 `json:"simCardUsed,omitempty"`
+	// SMS operator.
 	SmsOperator *string `json:"smsOperator,omitempty"`
+	// Signal-to-noise ratio.
 	Snr *int32 `json:"snr,omitempty"`
 	// Port speed, 1-“10M”，2-“100M”，3-“1000M”
 	Speed *int32 `json:"speed,omitempty"`
 	// Port status, 0-disconnected; 1-connected;
 	Status *int32 `json:"status,omitempty"`
+	// Whether SMS is supported.
 	SupportSms *bool `json:"supportSms,omitempty"`
+	// Total data allowance.
 	TotalData *float32 `json:"totalData,omitempty"`
+	// Traffic status.
 	TrafficStatus *int32 `json:"trafficStatus,omitempty"`
 	// Port total tx bytes
 	Tx *int64 `json:"tx,omitempty"`
+	// Downstream error packets.
 	TxErrorPkts *int64 `json:"txErrorPkts,omitempty"`
+	// Downstream line attenuation in dB.
 	TxLineAttenuation *int64 `json:"txLineAttenuation,omitempty"`
 	// Port total tx packets
 	TxPkt *int64 `json:"txPkt,omitempty"`
@@ -104,13 +141,17 @@ type OsgPortStatVO struct {
 	TxPktRate *int64 `json:"txPktRate,omitempty"`
 	// Port tx rate, Unit: KB/s;
 	TxRate *int64 `json:"txRate,omitempty"`
+	// Downstream SNR margin in dB.
 	TxSnrMargin *int64 `json:"txSnrMargin,omitempty"`
+	// Downstream DSL training rate.
 	TxTrainingRate *int64 `json:"txTrainingRate,omitempty"`
 	// Port type, 0:WAN,1:WAN/LAN,2:LAN;
 	Type *int32 `json:"type,omitempty"`
 	// Gateway wan ipv6 component version
 	WanIpv6Comptent *int32 `json:"wanIpv6Comptent,omitempty"`
+	// Wan ipv4 config
 	WanPortIpv4Config *OsgWanPortIpv4ConfigVO `json:"wanPortIpv4Config,omitempty"`
+	// Wan ipv6 config
 	WanPortIpv6Config *OsgWanPortIpv6ConfigVO `json:"wanPortIpv6Config,omitempty"`
 }
 
@@ -257,6 +298,38 @@ func (o *OsgPortStatVO) HasChargeMode() bool {
 // SetChargeMode gets a reference to the given int32 and assigns it to the ChargeMode field.
 func (o *OsgPortStatVO) SetChargeMode(v int32) {
 	o.ChargeMode = &v
+}
+
+// GetDataRoaming returns the DataRoaming field value if set, zero value otherwise.
+func (o *OsgPortStatVO) GetDataRoaming() bool {
+	if o == nil || IsNil(o.DataRoaming) {
+		var ret bool
+		return ret
+	}
+	return *o.DataRoaming
+}
+
+// GetDataRoamingOk returns a tuple with the DataRoaming field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortStatVO) GetDataRoamingOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataRoaming) {
+		return nil, false
+	}
+	return o.DataRoaming, true
+}
+
+// HasDataRoaming returns a boolean if a field has been set.
+func (o *OsgPortStatVO) HasDataRoaming() bool {
+	if o != nil && !IsNil(o.DataRoaming) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataRoaming gets a reference to the given bool and assigns it to the DataRoaming field.
+func (o *OsgPortStatVO) SetDataRoaming(v bool) {
+	o.DataRoaming = &v
 }
 
 // GetDataUsage returns the DataUsage field value if set, zero value otherwise.
@@ -577,6 +650,38 @@ func (o *OsgPortStatVO) HasIspVersion() bool {
 // SetIspVersion gets a reference to the given string and assigns it to the IspVersion field.
 func (o *OsgPortStatVO) SetIspVersion(v string) {
 	o.IspVersion = &v
+}
+
+// GetJitter returns the Jitter field value if set, zero value otherwise.
+func (o *OsgPortStatVO) GetJitter() int32 {
+	if o == nil || IsNil(o.Jitter) {
+		var ret int32
+		return ret
+	}
+	return *o.Jitter
+}
+
+// GetJitterOk returns a tuple with the Jitter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortStatVO) GetJitterOk() (*int32, bool) {
+	if o == nil || IsNil(o.Jitter) {
+		return nil, false
+	}
+	return o.Jitter, true
+}
+
+// HasJitter returns a boolean if a field has been set.
+func (o *OsgPortStatVO) HasJitter() bool {
+	if o != nil && !IsNil(o.Jitter) {
+		return true
+	}
+
+	return false
+}
+
+// SetJitter gets a reference to the given int32 and assigns it to the Jitter field.
+func (o *OsgPortStatVO) SetJitter(v int32) {
+	o.Jitter = &v
 }
 
 // GetLatency returns the Latency field value if set, zero value otherwise.
@@ -2233,6 +2338,9 @@ func (o OsgPortStatVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ChargeMode) {
 		toSerialize["chargeMode"] = o.ChargeMode
 	}
+	if !IsNil(o.DataRoaming) {
+		toSerialize["dataRoaming"] = o.DataRoaming
+	}
 	if !IsNil(o.DataUsage) {
 		toSerialize["dataUsage"] = o.DataUsage
 	}
@@ -2262,6 +2370,9 @@ func (o OsgPortStatVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IspVersion) {
 		toSerialize["ispVersion"] = o.IspVersion
+	}
+	if !IsNil(o.Jitter) {
+		toSerialize["jitter"] = o.Jitter
 	}
 	if !IsNil(o.Latency) {
 		toSerialize["latency"] = o.Latency

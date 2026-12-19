@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DownstreamBandwidth** | **int32** | Downstream bandwidth should be within the range of 1–9999999. | 
+**DownstreamBandwidth** | **int32** | Downstream bandwidth should be less than or equal to the port’s actual downstream bandwidth. The port’s actual bandwidth can be obtained from &#39;Get WAN ports max speed&#39; interface. If downstreamBandwidthUnit is Mbps, convert the returned Kbps value before setting this field. | 
 **DownstreamBandwidthUnit** | **int32** | Downstream bandwidth unit should be a value as follows: 1: Kbps, 2: Mbps. | 
 **Id** | Pointer to **string** | ID of the bandwidth control rule. | [optional] 
 **Index** | Pointer to **int32** | Index of the bandwidth control rule. | [optional] 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **SourceIds** | **[]string** | Source IDs of the bandwidth control rule. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. IP group can be created using &#39;Create a new group profile&#39; interface, and IP group ID can be obtained from &#39;Get group profile list&#39; interface. | 
 **SourceType** | Pointer to **int32** | Source type should be a value as follows: 0: network; 1: IP group. | [optional] 
 **Status** | **bool** | Status of the bandwidth control rule. | 
-**UpstreamBandwidth** | **int32** | Upstream bandwidth should be within the range of 1–9999999. | 
+**UpstreamBandwidth** | **int32** | Upstream bandwidth should be less than or equal to the port’s actual upstream bandwidth. The port’s actual bandwidth can be obtained from &#39;Get WAN ports max speed&#39; interface. If upstreamBandwidthUnit is Mbps, convert the returned Kbps value before setting this field. | 
 **UpstreamBandwidthUnit** | **int32** | Upstream bandwidth unit should be a value as follows: 1: Kbps, 2: Mbps. | 
 **WanPortIds** | **[]string** | WAN port IDs of the bandwidth control rule.WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | 
 

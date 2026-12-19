@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccountingServerIp** | **string** | Radius Accounting Server IP.In Pro Site of the Omada Pro Controller, [accountingServerIp] should be a valid IP or domain address. In Omada Controller and Basic Site of the Omada Pro Controller, [accountingServerIp] should be a valid IP address. | 
+**AccountingServerIp** | **string** | Radius Accounting Server IP. [accountingServerIp] should be a valid IP or domain address. | 
 **AccountingServerPort** | **int32** | Radius Accounting port. AccountingServerPort should be within the range of 1-65535 | 
 **AccountingServerPwd** | **string** | Radius Accounting password,The question mark (?), double quote (\&quot;), percent sign (%), and backslash (\\) may cause the RADIUS function to fail and are not recommended. | 
 **CaCert** | Pointer to **string** | CA certification profile id | [optional] 

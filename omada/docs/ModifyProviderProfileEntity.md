@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProfileName** | Pointer to **string** | Provider profile name | [optional] 
-**ProviderSettings** | Pointer to [**ModifyProviderSettingOpenApiVO**](ModifyProviderSettingOpenApiVO.md) |  | [optional] 
+**ProviderSettings** | Pointer to [**ModifyProviderSettingOpenApiVO**](ModifyProviderSettingOpenApiVO.md) | Telephony provider settings | [optional] 
 
 ## Methods
 

@@ -17,7 +17,7 @@ import (
 // checks if the WiredPortDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WiredPortDTO{}
 
-// WiredPortDTO UpLink Device's Port
+// WiredPortDTO struct for WiredPortDTO
 type WiredPortDTO struct {
 	// Lag Id
 	LagId *int32 `json:"lagId,omitempty"`

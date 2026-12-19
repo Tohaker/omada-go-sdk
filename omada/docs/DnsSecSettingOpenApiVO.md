@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReplyPolicy** | **int32** | Bogus DNS reply policy type. ReplyPolicy should be a value as follows: 0: Pass, 1: Drop | 
+**ReplyPolicy** | **int32** | Bogus DNS reply policy type. replyPolicy should be a value as follows: 0: Pass; 1: Drop. | 
 **Servers** | **[]string** | DNS Server IP list, Up to 2 entries are allowed for the server list | 
 
 ## Methods

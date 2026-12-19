@@ -17,12 +17,13 @@ import (
 // checks if the OpenApiWebhookLogMessageVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OpenApiWebhookLogMessageVO{}
 
-// OpenApiWebhookLogMessageVO Dispatch Log Message
+// OpenApiWebhookLogMessageVO struct for OpenApiWebhookLogMessageVO
 type OpenApiWebhookLogMessageVO struct {
-	// Webhook Dispatch Log Time, Unit (ms)
+	// Webhook Dispatch Log Time. unit: millisecond
 	DispatchTime *int64 `json:"dispatchTime,omitempty"`
 	// Webhook URL
 	Url *string `json:"url,omitempty"`
+	// Webhook Message
 	WebhookMessage *OpenApiWebhookMessageVO `json:"webhookMessage,omitempty"`
 }
 

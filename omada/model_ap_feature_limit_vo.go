@@ -17,7 +17,7 @@ import (
 // checks if the ApFeatureLimitVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApFeatureLimitVO{}
 
-// ApFeatureLimitVO Functions that need to be restricted under the current power supply mode.
+// ApFeatureLimitVO struct for ApFeatureLimitVO
 type ApFeatureLimitVO struct {
 	// Poe out
 	PoeOut *bool `json:"poeOut,omitempty"`

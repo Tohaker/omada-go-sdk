@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccessCapacityList** | Pointer to [**[]AccessCapacityInfoVO**](AccessCapacityInfoVO.md) |  | [optional] 
-**AccessTimeList** | Pointer to [**[]ClientAccessTimeInfoVO**](ClientAccessTimeInfoVO.md) |  | [optional] 
-**ChannelInterfList** | Pointer to [**[]ChannelInterInfoVO**](ChannelInterInfoVO.md) |  | [optional] 
-**ChannelUtilList** | Pointer to [**[]ChannelUtilInfoVO**](ChannelUtilInfoVO.md) |  | [optional] 
-**RssiList** | Pointer to [**[]RssiInfoVO**](RssiInfoVO.md) |  | [optional] 
+**AccessCapacityList** | Pointer to [**[]AccessCapacityInfoVO**](AccessCapacityInfoVO.md) | Wireless access capacity information list | [optional] 
+**AccessTimeList** | Pointer to [**[]ClientAccessTimeInfoVO**](ClientAccessTimeInfoVO.md) | Client access time information list | [optional] 
+**ChannelInterfList** | Pointer to [**[]ChannelInterInfoVO**](ChannelInterInfoVO.md) | Channel interference information list | [optional] 
+**ChannelUtilList** | Pointer to [**[]ChannelUtilInfoVO**](ChannelUtilInfoVO.md) | Channel utilization information list | [optional] 
+**RssiList** | Pointer to [**[]RssiInfoVO**](RssiInfoVO.md) | RSSI information list | [optional] 
 
 ## Methods
 

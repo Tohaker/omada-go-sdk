@@ -17,8 +17,9 @@ import (
 // checks if the SmsSettingResOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SmsSettingResOpenApiVO{}
 
-// SmsSettingResOpenApiVO Hotspot: SMS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 6.
+// SmsSettingResOpenApiVO struct for SmsSettingResOpenApiVO
 type SmsSettingResOpenApiVO struct {
+	// Portal auth timeout setting.
 	AuthTimeout *AuthTimeOpenApiVO `json:"authTimeout,omitempty"`
 	// Twilio auth token
 	AuthToken *string `json:"authToken,omitempty"`

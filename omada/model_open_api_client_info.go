@@ -39,12 +39,13 @@ type OpenApiClientInfo struct {
 	Capabilities []string `json:"capabilities,omitempty"`
 	// (Wireless)  Actual channel.
 	Channel *int32 `json:"channel,omitempty"`
+	// Client lock to ap setting.
 	ClientLockToApSetting *ClientLockToApDetailSetting `json:"clientLockToApSetting,omitempty"`
-	// connect device type should be a value as follows: ap, switch, gateway.
+	// Connect device type should be a value as follows: ap, switch, gateway.
 	ConnectDevType *string `json:"connectDevType,omitempty"`
 	// Connect type should be a value as follows: 0: wireless guest; 1: wireless user; 2: wired user.
 	ConnectType *int32 `json:"connectType,omitempty"`
-	// true: Client is connecting to a wireless router.
+	// True: Client is connecting to a wireless router.
 	ConnectedToWirelessRouter *bool `json:"connectedToWirelessRouter,omitempty"`
 	// Device description.
 	Description *string `json:"description,omitempty"`
@@ -73,9 +74,10 @@ type OpenApiClientInfo struct {
 	// Client ID.
 	Id *string `json:"id,omitempty"`
 	// Number of anomaly incidents in the last 10 minutes.
-	IncidentNum *int32 `json:"incidentNum,omitempty"`
+	Incidents *int32 `json:"incidents,omitempty"`
 	// IP Address.
 	Ip *string `json:"ip,omitempty"`
+	// Client IP setting.
 	IpSetting *ClientIpSetting `json:"ipSetting,omitempty"`
 	// IPv6 Address.
 	Ipv6List []string `json:"ipv6List,omitempty"`
@@ -85,6 +87,10 @@ type OpenApiClientInfo struct {
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Whether locate function is enabled
 	LocateEnable *bool `json:"locateEnable,omitempty"`
+	// Whether the client is locked to AP, true: locked to AP, false: not locked to AP.
+	LockAp *bool `json:"lockAp,omitempty"`
+	// List of APs to which the client is locked.
+	LockApList []LockDeviceInfoOpenApiVO `json:"lockApList,omitempty"`
 	// Client MAC Address.
 	Mac *string `json:"mac,omitempty"`
 	// Whether it is the client currently being managed.
@@ -109,6 +115,7 @@ type OpenApiClientInfo struct {
 	PpskProfileName *string `json:"ppskProfileName,omitempty"`
 	// (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz.
 	RadioId *int32 `json:"radioId,omitempty"`
+	// RateLimit setting.
 	RateLimit *RateLimitSettingOfClient `json:"rateLimit,omitempty"`
 	// (Wireless) Signal strength, unit: dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
@@ -164,7 +171,7 @@ type OpenApiClientInfo struct {
 	Vid *int32 `json:"vid,omitempty"`
 	// (Wireless) Wifi mode should be a value as follows: 0: 11a; 1: 11b; 2: 11g; 3: 11na; 4: 11ng; 5: 11ac; 6: 11axa; 7: 11axg; 8: 11beg; 9: 11bea.
 	WifiMode *int32 `json:"wifiMode,omitempty"`
-	// true: Wireless device (connectDevType=ap);  false: Not wireless device(connectDevType=switch or gateway).
+	// True: Wireless device (connectDevType=ap);  false: Not wireless device(connectDevType=switch or gateway).
 	Wireless *bool `json:"wireless,omitempty"`
 }
 
@@ -1049,36 +1056,36 @@ func (o *OpenApiClientInfo) SetId(v string) {
 	o.Id = &v
 }
 
-// GetIncidentNum returns the IncidentNum field value if set, zero value otherwise.
-func (o *OpenApiClientInfo) GetIncidentNum() int32 {
-	if o == nil || IsNil(o.IncidentNum) {
+// GetIncidents returns the Incidents field value if set, zero value otherwise.
+func (o *OpenApiClientInfo) GetIncidents() int32 {
+	if o == nil || IsNil(o.Incidents) {
 		var ret int32
 		return ret
 	}
-	return *o.IncidentNum
+	return *o.Incidents
 }
 
-// GetIncidentNumOk returns a tuple with the IncidentNum field value if set, nil otherwise
+// GetIncidentsOk returns a tuple with the Incidents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OpenApiClientInfo) GetIncidentNumOk() (*int32, bool) {
-	if o == nil || IsNil(o.IncidentNum) {
+func (o *OpenApiClientInfo) GetIncidentsOk() (*int32, bool) {
+	if o == nil || IsNil(o.Incidents) {
 		return nil, false
 	}
-	return o.IncidentNum, true
+	return o.Incidents, true
 }
 
-// HasIncidentNum returns a boolean if a field has been set.
-func (o *OpenApiClientInfo) HasIncidentNum() bool {
-	if o != nil && !IsNil(o.IncidentNum) {
+// HasIncidents returns a boolean if a field has been set.
+func (o *OpenApiClientInfo) HasIncidents() bool {
+	if o != nil && !IsNil(o.Incidents) {
 		return true
 	}
 
 	return false
 }
 
-// SetIncidentNum gets a reference to the given int32 and assigns it to the IncidentNum field.
-func (o *OpenApiClientInfo) SetIncidentNum(v int32) {
-	o.IncidentNum = &v
+// SetIncidents gets a reference to the given int32 and assigns it to the Incidents field.
+func (o *OpenApiClientInfo) SetIncidents(v int32) {
+	o.Incidents = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -1271,6 +1278,70 @@ func (o *OpenApiClientInfo) HasLocateEnable() bool {
 // SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
 func (o *OpenApiClientInfo) SetLocateEnable(v bool) {
 	o.LocateEnable = &v
+}
+
+// GetLockAp returns the LockAp field value if set, zero value otherwise.
+func (o *OpenApiClientInfo) GetLockAp() bool {
+	if o == nil || IsNil(o.LockAp) {
+		var ret bool
+		return ret
+	}
+	return *o.LockAp
+}
+
+// GetLockApOk returns a tuple with the LockAp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OpenApiClientInfo) GetLockApOk() (*bool, bool) {
+	if o == nil || IsNil(o.LockAp) {
+		return nil, false
+	}
+	return o.LockAp, true
+}
+
+// HasLockAp returns a boolean if a field has been set.
+func (o *OpenApiClientInfo) HasLockAp() bool {
+	if o != nil && !IsNil(o.LockAp) {
+		return true
+	}
+
+	return false
+}
+
+// SetLockAp gets a reference to the given bool and assigns it to the LockAp field.
+func (o *OpenApiClientInfo) SetLockAp(v bool) {
+	o.LockAp = &v
+}
+
+// GetLockApList returns the LockApList field value if set, zero value otherwise.
+func (o *OpenApiClientInfo) GetLockApList() []LockDeviceInfoOpenApiVO {
+	if o == nil || IsNil(o.LockApList) {
+		var ret []LockDeviceInfoOpenApiVO
+		return ret
+	}
+	return o.LockApList
+}
+
+// GetLockApListOk returns a tuple with the LockApList field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OpenApiClientInfo) GetLockApListOk() ([]LockDeviceInfoOpenApiVO, bool) {
+	if o == nil || IsNil(o.LockApList) {
+		return nil, false
+	}
+	return o.LockApList, true
+}
+
+// HasLockApList returns a boolean if a field has been set.
+func (o *OpenApiClientInfo) HasLockApList() bool {
+	if o != nil && !IsNil(o.LockApList) {
+		return true
+	}
+
+	return false
+}
+
+// SetLockApList gets a reference to the given []LockDeviceInfoOpenApiVO and assigns it to the LockApList field.
+func (o *OpenApiClientInfo) SetLockApList(v []LockDeviceInfoOpenApiVO) {
+	o.LockApList = v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -2676,8 +2747,8 @@ func (o OpenApiClientInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.IncidentNum) {
-		toSerialize["incidentNum"] = o.IncidentNum
+	if !IsNil(o.Incidents) {
+		toSerialize["incidents"] = o.Incidents
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
@@ -2696,6 +2767,12 @@ func (o OpenApiClientInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LocateEnable) {
 		toSerialize["locateEnable"] = o.LocateEnable
+	}
+	if !IsNil(o.LockAp) {
+		toSerialize["lockAp"] = o.LockAp
+	}
+	if !IsNil(o.LockApList) {
+		toSerialize["lockApList"] = o.LockApList
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac

@@ -17,7 +17,7 @@ import (
 // checks if the OswPortStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortStatusVO{}
 
-// OswPortStatusVO Port Status
+// OswPortStatusVO struct for OswPortStatusVO
 type OswPortStatusVO struct {
 	// Blocked Type
 	BlockedType *int32 `json:"blockedType,omitempty"`
@@ -27,12 +27,18 @@ type OswPortStatusVO struct {
 	ChassisId *string `json:"chassisId,omitempty"`
 	// Chassis ID Subtype
 	ChassisIdSubtype *string `json:"chassisIdSubtype,omitempty"`
+	// List of modules that caused the port down. Values: 0: Link Down, 1: Admin Down, 2: LBD, 3: Storm Control (Broadcast), 4: Storm Control (Multicast), 5: DDM, 6: DLDP, 7: MFD, 8: MAD, 9: MLAG, 10: NETSEC (ARP Protection).
+	DownCauseModules []int32 `json:"downCauseModules,omitempty"`
 	// Duplex should be a value as follows: 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`
 	// The configured FEC Mode
 	FecMode *int32 `json:"fecMode,omitempty"`
 	// The actual effective FEC Mode
 	FecRealMode *int32 `json:"fecRealMode,omitempty"`
+	// Global blocked ID list. Reported only when the block module is LBD, MSTP, or ERPS. For LBD, the list contains VLAN IDs; for MSTP, Instance IDs; for ERPS, Ring IDs.
+	GlobalBlockedIds []string `json:"globalBlockedIds,omitempty"`
+	// Port ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// LinkSpeed should be a value as follows: 1: 10Mbps; 2: 100Mbps; 3: 1000Mbps; 4: 10Gbps
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 	// LinkStatus should be a value as follows: 0: link down; 1: link up
@@ -43,10 +49,13 @@ type OswPortStatusVO struct {
 	PoePower *float64 `json:"poePower,omitempty"`
 	// Port Number
 	Port *int32 `json:"port,omitempty"`
-	// Port ID
+	// Port ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	PortId *string `json:"portId,omitempty"`
 	// Port ID Subtype
 	PortIdSubtype *string `json:"portIdSubtype,omitempty"`
+	// RJ45 Module Status
+	Rj45ModuleStatus *int32 `json:"rj45ModuleStatus,omitempty"`
 	// Rx, in bytes
 	Rx *int64 `json:"rx,omitempty"`
 	// Rx rate, in bit/s
@@ -210,6 +219,38 @@ func (o *OswPortStatusVO) SetChassisIdSubtype(v string) {
 	o.ChassisIdSubtype = &v
 }
 
+// GetDownCauseModules returns the DownCauseModules field value if set, zero value otherwise.
+func (o *OswPortStatusVO) GetDownCauseModules() []int32 {
+	if o == nil || IsNil(o.DownCauseModules) {
+		var ret []int32
+		return ret
+	}
+	return o.DownCauseModules
+}
+
+// GetDownCauseModulesOk returns a tuple with the DownCauseModules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortStatusVO) GetDownCauseModulesOk() ([]int32, bool) {
+	if o == nil || IsNil(o.DownCauseModules) {
+		return nil, false
+	}
+	return o.DownCauseModules, true
+}
+
+// HasDownCauseModules returns a boolean if a field has been set.
+func (o *OswPortStatusVO) HasDownCauseModules() bool {
+	if o != nil && !IsNil(o.DownCauseModules) {
+		return true
+	}
+
+	return false
+}
+
+// SetDownCauseModules gets a reference to the given []int32 and assigns it to the DownCauseModules field.
+func (o *OswPortStatusVO) SetDownCauseModules(v []int32) {
+	o.DownCauseModules = v
+}
+
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
 func (o *OswPortStatusVO) GetDuplex() int32 {
 	if o == nil || IsNil(o.Duplex) {
@@ -304,6 +345,70 @@ func (o *OswPortStatusVO) HasFecRealMode() bool {
 // SetFecRealMode gets a reference to the given int32 and assigns it to the FecRealMode field.
 func (o *OswPortStatusVO) SetFecRealMode(v int32) {
 	o.FecRealMode = &v
+}
+
+// GetGlobalBlockedIds returns the GlobalBlockedIds field value if set, zero value otherwise.
+func (o *OswPortStatusVO) GetGlobalBlockedIds() []string {
+	if o == nil || IsNil(o.GlobalBlockedIds) {
+		var ret []string
+		return ret
+	}
+	return o.GlobalBlockedIds
+}
+
+// GetGlobalBlockedIdsOk returns a tuple with the GlobalBlockedIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortStatusVO) GetGlobalBlockedIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.GlobalBlockedIds) {
+		return nil, false
+	}
+	return o.GlobalBlockedIds, true
+}
+
+// HasGlobalBlockedIds returns a boolean if a field has been set.
+func (o *OswPortStatusVO) HasGlobalBlockedIds() bool {
+	if o != nil && !IsNil(o.GlobalBlockedIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetGlobalBlockedIds gets a reference to the given []string and assigns it to the GlobalBlockedIds field.
+func (o *OswPortStatusVO) SetGlobalBlockedIds(v []string) {
+	o.GlobalBlockedIds = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswPortStatusVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortStatusVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswPortStatusVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *OswPortStatusVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
@@ -467,6 +572,7 @@ func (o *OswPortStatusVO) SetPort(v int32) {
 }
 
 // GetPortId returns the PortId field value if set, zero value otherwise.
+// Deprecated
 func (o *OswPortStatusVO) GetPortId() string {
 	if o == nil || IsNil(o.PortId) {
 		var ret string
@@ -477,6 +583,7 @@ func (o *OswPortStatusVO) GetPortId() string {
 
 // GetPortIdOk returns a tuple with the PortId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswPortStatusVO) GetPortIdOk() (*string, bool) {
 	if o == nil || IsNil(o.PortId) {
 		return nil, false
@@ -494,6 +601,7 @@ func (o *OswPortStatusVO) HasPortId() bool {
 }
 
 // SetPortId gets a reference to the given string and assigns it to the PortId field.
+// Deprecated
 func (o *OswPortStatusVO) SetPortId(v string) {
 	o.PortId = &v
 }
@@ -528,6 +636,38 @@ func (o *OswPortStatusVO) HasPortIdSubtype() bool {
 // SetPortIdSubtype gets a reference to the given string and assigns it to the PortIdSubtype field.
 func (o *OswPortStatusVO) SetPortIdSubtype(v string) {
 	o.PortIdSubtype = &v
+}
+
+// GetRj45ModuleStatus returns the Rj45ModuleStatus field value if set, zero value otherwise.
+func (o *OswPortStatusVO) GetRj45ModuleStatus() int32 {
+	if o == nil || IsNil(o.Rj45ModuleStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.Rj45ModuleStatus
+}
+
+// GetRj45ModuleStatusOk returns a tuple with the Rj45ModuleStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortStatusVO) GetRj45ModuleStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.Rj45ModuleStatus) {
+		return nil, false
+	}
+	return o.Rj45ModuleStatus, true
+}
+
+// HasRj45ModuleStatus returns a boolean if a field has been set.
+func (o *OswPortStatusVO) HasRj45ModuleStatus() bool {
+	if o != nil && !IsNil(o.Rj45ModuleStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetRj45ModuleStatus gets a reference to the given int32 and assigns it to the Rj45ModuleStatus field.
+func (o *OswPortStatusVO) SetRj45ModuleStatus(v int32) {
+	o.Rj45ModuleStatus = &v
 }
 
 // GetRx returns the Rx field value if set, zero value otherwise.
@@ -808,6 +948,9 @@ func (o OswPortStatusVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ChassisIdSubtype) {
 		toSerialize["chassisIdSubtype"] = o.ChassisIdSubtype
 	}
+	if !IsNil(o.DownCauseModules) {
+		toSerialize["downCauseModules"] = o.DownCauseModules
+	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
@@ -816,6 +959,12 @@ func (o OswPortStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FecRealMode) {
 		toSerialize["fecRealMode"] = o.FecRealMode
+	}
+	if !IsNil(o.GlobalBlockedIds) {
+		toSerialize["globalBlockedIds"] = o.GlobalBlockedIds
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LinkSpeed) {
 		toSerialize["linkSpeed"] = o.LinkSpeed
@@ -837,6 +986,9 @@ func (o OswPortStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PortIdSubtype) {
 		toSerialize["portIdSubtype"] = o.PortIdSubtype
+	}
+	if !IsNil(o.Rj45ModuleStatus) {
+		toSerialize["rj45ModuleStatus"] = o.Rj45ModuleStatus
 	}
 	if !IsNil(o.Rx) {
 		toSerialize["rx"] = o.Rx

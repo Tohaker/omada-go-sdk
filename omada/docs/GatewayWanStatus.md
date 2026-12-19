@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Mode** | Pointer to **int32** | Port mode, 0:WAN,1:LAN; | [optional] 
 **Name** | Pointer to **string** | Port name | [optional] 
 **OnlineDetection** | Pointer to **int32** | online status, 0-offline, 1-online | [optional] 
-**PhysicalType** | Pointer to **int32** | SFP port type, 0:normal,1:SFP,2:SFP+; | [optional] 
+**PhysicalType** | Pointer to **int32** | SFP port type, 0:normal,1:SFP,2:SFP+,-1:UNTYPED; | [optional] 
 **Port** | Pointer to **int32** | Port serial number | [optional] 
 **Proto** | Pointer to **string** | Wan ipv4 proto type, use static，dhcp，pppoe，l2tp，pptp. | [optional] 
 **Rx** | Pointer to **int64** | Port total rx bytes | [optional] 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **TxPkt** | Pointer to **int64** | Port total tx packets | [optional] 
 **TxPktRate** | Pointer to **int64** | Port tx packet rate, Unit: Pkt/s; | [optional] 
 **TxRate** | Pointer to **int64** | Port tx rate, Unit: KB/s; | [optional] 
-**Type** | Pointer to **int32** | Port type, 0:WAN,1:WAN/LAN,2:LAN,3:SFP WAN; | [optional] 
+**Type** | Pointer to **int32** | Port type, 0:WAN,1:WAN/LAN,2:LAN,3:SFP WAN,6:DSL WAN; | [optional] 
 
 ## Methods
 

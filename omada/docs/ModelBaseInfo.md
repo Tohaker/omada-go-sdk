@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentVersion** | Pointer to **[]string** | Model version list, software version, such as \&quot;2.5.0 Build 20190118 Rel. 64821\&quot;. | [optional] 
-**ModelTypeInfo** | [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | 
+**ModelTypeInfo** | [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information. Required. | 
 
 ## Methods
 

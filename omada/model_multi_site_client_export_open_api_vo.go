@@ -23,7 +23,7 @@ var _ MappedNullable = &MultiSiteClientExportOpenApiVO{}
 type MultiSiteClientExportOpenApiVO struct {
 	// The information of client list for export.
 	ClientsDisplay []string `json:"clientsDisplay,omitempty"`
-	// Override the export columns for given siteIds.
+	// Export columns to override for specific sites. The map key is the site ID, and the map value is the list of export column names for that site.
 	ClientsDisplayOverride *map[string][]string `json:"clientsDisplayOverride,omitempty"`
 	// Format should be a value as follows: 0: csv; 1: xlsx.
 	Format int32 `json:"format"`

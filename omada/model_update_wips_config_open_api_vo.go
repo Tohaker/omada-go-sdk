@@ -21,13 +21,13 @@ var _ MappedNullable = &UpdateWipsConfigOpenApiVO{}
 
 // UpdateWipsConfigOpenApiVO struct for UpdateWipsConfigOpenApiVO
 type UpdateWipsConfigOpenApiVO struct {
-	// Wireless IPS deauthenticate config status; true:enable, false:disable.
+	// Wireless IPS deauthenticate config status; true:enable, false:disable. Required.
 	DeauthEn bool `json:"deauthEn"`
-	// Wireless IPS dynamic block list config status; true:enable, false:disable.
+	// Wireless IPS dynamic block list config status; true:enable, false:disable. Required.
 	DynamicEn bool `json:"dynamicEn"`
-	// Wireless IPS device locking duration config status; It should be within the range of 300–36000; this field is required when parameter [dynamicEn] is true.
+	// Wireless IPS device locking duration config status; It should be within the range of 300–36000 seconds. Required when parameter [dynamicEn] is true. Unit: second.
 	LockTime *int32 `json:"lockTime,omitempty"`
-	// Wireless IPS config status; true:enable, false:disable.
+	// Wireless IPS config status; true:enable, false:disable. Required.
 	Status bool `json:"status"`
 }
 

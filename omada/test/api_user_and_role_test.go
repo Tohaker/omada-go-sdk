@@ -22,6 +22,21 @@ func Test_omada_UserAndRoleAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test UserAndRoleAPIService BatchDeleteUsers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var userID string
+
+		resp, httpRes, err := apiClient.UserAndRoleAPI.BatchDeleteUsers(context.Background(), omadacId, userID).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test UserAndRoleAPIService CreateNewRole", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -115,20 +130,6 @@ func Test_omada_UserAndRoleAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.UserAndRoleAPI.GetAllRoles(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UserAndRoleAPIService GetAppGridUsers", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-
-		resp, httpRes, err := apiClient.UserAndRoleAPI.GetAppGridUsers(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -274,20 +275,6 @@ func Test_omada_UserAndRoleAPIService(t *testing.T) {
 		var userID string
 
 		resp, httpRes, err := apiClient.UserAndRoleAPI.Reinvite(context.Background(), omadacId, userID).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test UserAndRoleAPIService TransferMspRoot", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.UserAndRoleAPI.TransferMspRoot(context.Background(), mspId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -19,41 +19,41 @@ var _ MappedNullable = &ExistSiteSettingOpenApiVO{}
 
 // ExistSiteSettingOpenApiVO struct for ExistSiteSettingOpenApiVO
 type ExistSiteSettingOpenApiVO struct {
-	// Whether the current site has Disable NAT configured.
+	// Whether the current site has Disable NAT configured. true: configured; false: not configured.
 	DisableNat *bool `json:"disableNat,omitempty"`
-	// Whether the current site has DNS Cache configured.
+	// Whether the current site has DNS Cache configured. true: configured; false: not configured.
 	DnsCache *bool `json:"dnsCache,omitempty"`
-	// Whether the current site has DNS proxy configured.
+	// Whether the current site has DNS proxy configured. true: configured; false: not configured.
 	DnsProxy *bool `json:"dnsProxy,omitempty"`
-	// Whether the current site has Google LDAP configured.
+	// Whether the current site has Google LDAP configured. true: configured; false: not configured.
 	GoogleLdap *bool `json:"googleLdap,omitempty"`
-	// Whether the current site has IP-MAC Binding configured.
+	// Whether the current site has IP-MAC Binding configured. true: configured; false: not configured.
 	IpMacBinding *bool `json:"ipMacBinding,omitempty"`
-	// Whether the current site has IDS/IPS configured.
+	// Whether the current site has IDS/IPS configured. true: configured; false: not configured.
 	IpsIds *bool `json:"ipsIds,omitempty"`
-	// Whether the current site has IPsec failover configured.
+	// Whether the current site has IPsec failover configured. true: configured; false: not configured.
 	IpsecFailover *bool `json:"ipsecFailover,omitempty"`
-	// Whether the current site has LAN DNS configured.
+	// Whether the current site has LAN DNS configured. true: configured; false: not configured.
 	LanDns *bool `json:"lanDns,omitempty"`
-	// Whether the current site has MAC Filtering configured.
+	// Whether the current site has MAC Filtering configured. true: configured; false: not configured.
 	MacFilter *bool `json:"macFilter,omitempty"`
-	// Whether the current site has One-to-One NAT configured.
+	// Whether the current site has One-to-One NAT configured. true: configured; false: not configured.
 	OneToOneNat *bool `json:"oneToOneNat,omitempty"`
-	// Whether the current site has Policy Routing configured.
+	// Whether the current site has Policy Routing configured. true: configured; false: not configured.
 	PolicyRouting *bool `json:"policyRouting,omitempty"`
-	// Whether the current site has QoS configured.
+	// Whether the current site has QoS configured. true: configured; false: not configured.
 	Qos *bool `json:"qos,omitempty"`
-	// Whether the current site has Gateway QoS service configured.
+	// Whether the current site has Gateway QoS service configured. true: configured; false: not configured.
 	ServiceType *bool `json:"serviceType,omitempty"`
-	// Whether the current site has SSL VPN configured.
+	// Whether the current site has SSL VPN configured. true: configured; false: not configured.
 	SslVpn *bool `json:"sslVpn,omitempty"`
-	// Whether the General Config of URL Filtering has been configured.
+	// Whether the General Config of Content Filtering has been configured. true: configured; false: not configured.
 	UrlCategory *bool `json:"urlCategory,omitempty"`
-	// Whether the current site has Virtual WAN configured.
+	// Whether the current site has Virtual WAN configured. true: configured; false: not configured.
 	VirtualWan *bool `json:"virtualWan,omitempty"`
-	// Whether the current site has VPN User configured.
+	// Whether the current site has VPN User configured. true: configured; false: not configured.
 	VpnUser *bool `json:"vpnUser,omitempty"`
-	// Whether the current site has WireGuard VPN configured.
+	// Whether the current site has WireGuard VPN configured. true: configured; false: not configured.
 	Wireguard *bool `json:"wireguard,omitempty"`
 }
 

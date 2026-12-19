@@ -17,7 +17,7 @@ import (
 // checks if the OswStatDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatDTO{}
 
-// OswStatDTO Detailed traffic information of ports
+// OswStatDTO struct for OswStatDTO
 type OswStatDTO struct {
 	// Utilization of cpu
 	Cpu *int32 `json:"cpu,omitempty"`
@@ -25,8 +25,11 @@ type OswStatDTO struct {
 	Mac *string `json:"mac,omitempty"`
 	// Utilization of memory
 	Mem *int32 `json:"mem,omitempty"`
+	// PoE power consumption of the switch.
 	PoePower *int32 `json:"poePower,omitempty"`
+	// PoE utilization of the switch.
 	PoeUtil *int32 `json:"poeUtil,omitempty"`
+	// Statistics of each port.
 	Ports []OswPortStatDTO `json:"ports,omitempty"`
 	// reboot times
 	RebootTimes *int32 `json:"rebootTimes,omitempty"`

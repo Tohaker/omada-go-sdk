@@ -4,11 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DhcpRelay** | Pointer to [**OswDhcpRelayVO**](OswDhcpRelayVO.md) |  | [optional] 
-**DhcpServer** | Pointer to [**OswDhcpServerVO**](OswDhcpServerVO.md) |  | [optional] 
+**DhcpRelay** | Pointer to [**OswDhcpRelayVO**](OswDhcpRelayVO.md) | Network DHCP relay settings. | [optional] 
+**DhcpServer** | Pointer to [**OswDhcpServerVO**](OswDhcpServerVO.md) | Network DHCP server settings. | [optional] 
 **Id** | Pointer to **string** | Network ID | [optional] 
-**Ip** | Pointer to [**OswIpSettingVO**](OswIpSettingVO.md) |  | [optional] 
-**Ipv6** | Pointer to [**OswIpv6SettingVO**](OswIpv6SettingVO.md) |  | [optional] 
+**InterfaceInfo** | Pointer to [**OswInterfaceInfoVO**](OswInterfaceInfoVO.md) | Interface runtime information, including IPv4/IPv6, OSPF and VRRP. | [optional] 
+**Ip** | Pointer to [**OswIpSettingVO**](OswIpSettingVO.md) | Network IP setting. | [optional] 
+**Ipv6** | Pointer to [**OswIpv6SettingVO**](OswIpv6SettingVO.md) | Network IPV6 setting. | [optional] 
 **Ipv6Enable** | Pointer to **bool** | Enable IPV6 or not. | [optional] 
 **Mode** | **int32** | DHCP mode. 0: None, mode 1: DHCP Server, mode 2: DHCP Relay. | 
 **Mtu** | Pointer to **int32** | MTU, MTU value should be less than or equal to the jumbo value. | [optional] 
@@ -111,6 +112,31 @@ SetId sets Id field to given value.
 `func (o *OswNetworkVO) HasId() bool`
 
 HasId returns a boolean if a field has been set.
+
+### GetInterfaceInfo
+
+`func (o *OswNetworkVO) GetInterfaceInfo() OswInterfaceInfoVO`
+
+GetInterfaceInfo returns the InterfaceInfo field if non-nil, zero value otherwise.
+
+### GetInterfaceInfoOk
+
+`func (o *OswNetworkVO) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool)`
+
+GetInterfaceInfoOk returns a tuple with the InterfaceInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInterfaceInfo
+
+`func (o *OswNetworkVO) SetInterfaceInfo(v OswInterfaceInfoVO)`
+
+SetInterfaceInfo sets InterfaceInfo field to given value.
+
+### HasInterfaceInfo
+
+`func (o *OswNetworkVO) HasInterfaceInfo() bool`
+
+HasInterfaceInfo returns a boolean if a field has been set.
 
 ### GetIp
 

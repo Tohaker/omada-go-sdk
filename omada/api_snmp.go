@@ -25,7 +25,7 @@ type SNMPAPI interface {
 	/*
 	GetSnmpIncompatibleDevices Get the list of site devices that do not support SNMP v3 enhanced configuration
 
-	Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -35,13 +35,13 @@ type SNMPAPI interface {
 	GetSnmpIncompatibleDevices(ctx context.Context, omadacId string, siteId string) SNMPAPIGetSnmpIncompatibleDevicesRequest
 
 	// GetSnmpIncompatibleDevicesExecute executes the request
-	//  @return OperationResponseGridVODeviceVO
-	GetSnmpIncompatibleDevicesExecute(r SNMPAPIGetSnmpIncompatibleDevicesRequest) (*OperationResponseGridVODeviceVO, *http.Response, error)
+	//  @return OperationResponseAdoptedDeviceGridVODeviceVO
+	GetSnmpIncompatibleDevicesExecute(r SNMPAPIGetSnmpIncompatibleDevicesRequest) (*OperationResponseAdoptedDeviceGridVODeviceVO, *http.Response, error)
 
 	/*
 	GetSnmpSetting Get SNMP setting
 
-	Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +57,7 @@ type SNMPAPI interface {
 	/*
 	ModifySnmpSetting Modify SNMP setting
 
-	Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
+	Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -83,26 +83,26 @@ type SNMPAPIGetSnmpIncompatibleDevicesRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SNMPAPIGetSnmpIncompatibleDevicesRequest) Page(page int32) SNMPAPIGetSnmpIncompatibleDevicesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r SNMPAPIGetSnmpIncompatibleDevicesRequest) PageSize(pageSize int32) SNMPAPIGetSnmpIncompatibleDevicesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r SNMPAPIGetSnmpIncompatibleDevicesRequest) Execute() (*OperationResponseGridVODeviceVO, *http.Response, error) {
+func (r SNMPAPIGetSnmpIncompatibleDevicesRequest) Execute() (*OperationResponseAdoptedDeviceGridVODeviceVO, *http.Response, error) {
 	return r.ApiService.GetSnmpIncompatibleDevicesExecute(r)
 }
 
 /*
 GetSnmpIncompatibleDevices Get the list of site devices that do not support SNMP v3 enhanced configuration
 
-Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the list of site devices that do not support SNMP v3 enhanced configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -119,13 +119,13 @@ func (a *SNMPAPIService) GetSnmpIncompatibleDevices(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponseGridVODeviceVO
-func (a *SNMPAPIService) GetSnmpIncompatibleDevicesExecute(r SNMPAPIGetSnmpIncompatibleDevicesRequest) (*OperationResponseGridVODeviceVO, *http.Response, error) {
+//  @return OperationResponseAdoptedDeviceGridVODeviceVO
+func (a *SNMPAPIService) GetSnmpIncompatibleDevicesExecute(r SNMPAPIGetSnmpIncompatibleDevicesRequest) (*OperationResponseAdoptedDeviceGridVODeviceVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVODeviceVO
+		localVarReturnValue  *OperationResponseAdoptedDeviceGridVODeviceVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SNMPAPIService.GetSnmpIncompatibleDevices")
@@ -140,15 +140,21 @@ func (a *SNMPAPIService) GetSnmpIncompatibleDevicesExecute(r SNMPAPIGetSnmpIncom
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -231,7 +237,7 @@ func (r SNMPAPIGetSnmpSettingRequest) Execute() (*OperationResponseSnmpSettingOp
 /*
 GetSnmpSetting Get SNMP setting
 
-Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get SNMP setting info of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -358,7 +364,7 @@ func (r SNMPAPIModifySnmpSettingRequest) Execute() (*OperationResponseWithoutRes
 /*
 ModifySnmpSetting Modify SNMP setting
 
-Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
+Modify SNMP setting info of the site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34503  -  Community String cannot be the same as the username.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

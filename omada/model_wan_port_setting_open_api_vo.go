@@ -19,17 +19,23 @@ import (
 // checks if the WanPortSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanPortSettingOpenApiVO{}
 
-// WanPortSettingOpenApiVO WAN ports config
+// WanPortSettingOpenApiVO struct for WanPortSettingOpenApiVO
 type WanPortSettingOpenApiVO struct {
+	// DSL settings. Only for DSL WAN.
 	DslSetting *WanPortDslSettingOpenApiVO `json:"dslSetting,omitempty"`
+	// ID of portId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Port description should contain 1 to 32 characters.
 	PortDescription *string `json:"portDescription,omitempty"`
-	// Port ID
+	// Port ID. This field will be removed in a future release; use id instead.
 	PortId string `json:"portId"`
 	// Port name
 	PortName *string `json:"portName,omitempty"`
+	// Port IPv4 setting
 	WanPortIpv4Setting WanPortIpv4SettingOpenApiVO `json:"wanPortIpv4Setting"`
+	// Port IPv6 setting
 	WanPortIpv6Setting WanPortIpv6SettingOpenApiVO `json:"wanPortIpv6Setting"`
+	// Port MAC setting
 	WanPortMacSetting WanPortMacSettingOpenApiVO `json:"wanPortMacSetting"`
 }
 
@@ -86,6 +92,38 @@ func (o *WanPortSettingOpenApiVO) HasDslSetting() bool {
 // SetDslSetting gets a reference to the given WanPortDslSettingOpenApiVO and assigns it to the DslSetting field.
 func (o *WanPortSettingOpenApiVO) SetDslSetting(v WanPortDslSettingOpenApiVO) {
 	o.DslSetting = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *WanPortSettingOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WanPortSettingOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *WanPortSettingOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *WanPortSettingOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetPortDescription returns the PortDescription field value if set, zero value otherwise.
@@ -260,6 +298,9 @@ func (o WanPortSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DslSetting) {
 		toSerialize["dslSetting"] = o.DslSetting
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.PortDescription) {
 		toSerialize["portDescription"] = o.PortDescription

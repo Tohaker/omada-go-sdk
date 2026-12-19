@@ -17,19 +17,26 @@ import (
 // checks if the StackMsgVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StackMsgVO{}
 
-// StackMsgVO The stack info if it belongs to a stack.
+// StackMsgVO struct for StackMsgVO
 type StackMsgVO struct {
 	// Causes of abnormal
 	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
 	// The VRF ID for account traffic
 	AccountVrfId *string `json:"accountVrfId,omitempty"`
+	// The source VLAN ID for account traffic
+	AcctSourceVlanId *int32 `json:"acctSourceVlanId,omitempty"`
+	// The source VLAN ID for auth traffic
+	AuthSourceVlanId *int32 `json:"authSourceVlanId,omitempty"`
 	// The VRF ID for auth traffic
 	AuthVrfId *string `json:"authVrfId,omitempty"`
+	// Stack ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Stack masterMac
 	MasterMac *string `json:"masterMac,omitempty"`
 	// Stack priority
 	Priority *int32 `json:"priority,omitempty"`
-	// Stack ID
+	// Stack ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	StackId *string `json:"stackId,omitempty"`
 	// Stack name
 	StackName *string `json:"stackName,omitempty"`
@@ -122,6 +129,70 @@ func (o *StackMsgVO) SetAccountVrfId(v string) {
 	o.AccountVrfId = &v
 }
 
+// GetAcctSourceVlanId returns the AcctSourceVlanId field value if set, zero value otherwise.
+func (o *StackMsgVO) GetAcctSourceVlanId() int32 {
+	if o == nil || IsNil(o.AcctSourceVlanId) {
+		var ret int32
+		return ret
+	}
+	return *o.AcctSourceVlanId
+}
+
+// GetAcctSourceVlanIdOk returns a tuple with the AcctSourceVlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackMsgVO) GetAcctSourceVlanIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.AcctSourceVlanId) {
+		return nil, false
+	}
+	return o.AcctSourceVlanId, true
+}
+
+// HasAcctSourceVlanId returns a boolean if a field has been set.
+func (o *StackMsgVO) HasAcctSourceVlanId() bool {
+	if o != nil && !IsNil(o.AcctSourceVlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAcctSourceVlanId gets a reference to the given int32 and assigns it to the AcctSourceVlanId field.
+func (o *StackMsgVO) SetAcctSourceVlanId(v int32) {
+	o.AcctSourceVlanId = &v
+}
+
+// GetAuthSourceVlanId returns the AuthSourceVlanId field value if set, zero value otherwise.
+func (o *StackMsgVO) GetAuthSourceVlanId() int32 {
+	if o == nil || IsNil(o.AuthSourceVlanId) {
+		var ret int32
+		return ret
+	}
+	return *o.AuthSourceVlanId
+}
+
+// GetAuthSourceVlanIdOk returns a tuple with the AuthSourceVlanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackMsgVO) GetAuthSourceVlanIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.AuthSourceVlanId) {
+		return nil, false
+	}
+	return o.AuthSourceVlanId, true
+}
+
+// HasAuthSourceVlanId returns a boolean if a field has been set.
+func (o *StackMsgVO) HasAuthSourceVlanId() bool {
+	if o != nil && !IsNil(o.AuthSourceVlanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthSourceVlanId gets a reference to the given int32 and assigns it to the AuthSourceVlanId field.
+func (o *StackMsgVO) SetAuthSourceVlanId(v int32) {
+	o.AuthSourceVlanId = &v
+}
+
 // GetAuthVrfId returns the AuthVrfId field value if set, zero value otherwise.
 func (o *StackMsgVO) GetAuthVrfId() string {
 	if o == nil || IsNil(o.AuthVrfId) {
@@ -152,6 +223,38 @@ func (o *StackMsgVO) HasAuthVrfId() bool {
 // SetAuthVrfId gets a reference to the given string and assigns it to the AuthVrfId field.
 func (o *StackMsgVO) SetAuthVrfId(v string) {
 	o.AuthVrfId = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *StackMsgVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StackMsgVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *StackMsgVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *StackMsgVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetMasterMac returns the MasterMac field value if set, zero value otherwise.
@@ -219,6 +322,7 @@ func (o *StackMsgVO) SetPriority(v int32) {
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
+// Deprecated
 func (o *StackMsgVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
 		var ret string
@@ -229,6 +333,7 @@ func (o *StackMsgVO) GetStackId() string {
 
 // GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *StackMsgVO) GetStackIdOk() (*string, bool) {
 	if o == nil || IsNil(o.StackId) {
 		return nil, false
@@ -246,6 +351,7 @@ func (o *StackMsgVO) HasStackId() bool {
 }
 
 // SetStackId gets a reference to the given string and assigns it to the StackId field.
+// Deprecated
 func (o *StackMsgVO) SetStackId(v string) {
 	o.StackId = &v
 }
@@ -394,8 +500,17 @@ func (o StackMsgVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccountVrfId) {
 		toSerialize["accountVrfId"] = o.AccountVrfId
 	}
+	if !IsNil(o.AcctSourceVlanId) {
+		toSerialize["acctSourceVlanId"] = o.AcctSourceVlanId
+	}
+	if !IsNil(o.AuthSourceVlanId) {
+		toSerialize["authSourceVlanId"] = o.AuthSourceVlanId
+	}
 	if !IsNil(o.AuthVrfId) {
 		toSerialize["authVrfId"] = o.AuthVrfId
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.MasterMac) {
 		toSerialize["masterMac"] = o.MasterMac

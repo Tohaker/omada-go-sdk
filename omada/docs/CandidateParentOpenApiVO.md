@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Childsnum** | Pointer to **int32** | The number of child aps already connected to the candidate parent ap | [optional] 
+**ChildsNum** | Pointer to **int32** | The number of child aps already connected to the candidate parent ap | [optional] 
 **Hop** | Pointer to **int32** | The number of hops to mesh with the candidate parent AP | [optional] 
 **LinkStatus** | Pointer to **int32** | 0-init; 1-linking; 2-linked; 3-link fail; 4-offline | [optional] 
 **Mac** | Pointer to **string** | candidate parent ap mac | [optional] 
@@ -34,30 +34,30 @@ NewCandidateParentOpenApiVOWithDefaults instantiates a new CandidateParentOpenAp
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetChildsnum
+### GetChildsNum
 
-`func (o *CandidateParentOpenApiVO) GetChildsnum() int32`
+`func (o *CandidateParentOpenApiVO) GetChildsNum() int32`
 
-GetChildsnum returns the Childsnum field if non-nil, zero value otherwise.
+GetChildsNum returns the ChildsNum field if non-nil, zero value otherwise.
 
-### GetChildsnumOk
+### GetChildsNumOk
 
-`func (o *CandidateParentOpenApiVO) GetChildsnumOk() (*int32, bool)`
+`func (o *CandidateParentOpenApiVO) GetChildsNumOk() (*int32, bool)`
 
-GetChildsnumOk returns a tuple with the Childsnum field if it's non-nil, zero value otherwise
+GetChildsNumOk returns a tuple with the ChildsNum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetChildsnum
+### SetChildsNum
 
-`func (o *CandidateParentOpenApiVO) SetChildsnum(v int32)`
+`func (o *CandidateParentOpenApiVO) SetChildsNum(v int32)`
 
-SetChildsnum sets Childsnum field to given value.
+SetChildsNum sets ChildsNum field to given value.
 
-### HasChildsnum
+### HasChildsNum
 
-`func (o *CandidateParentOpenApiVO) HasChildsnum() bool`
+`func (o *CandidateParentOpenApiVO) HasChildsNum() bool`
 
-HasChildsnum returns a boolean if a field has been set.
+HasChildsNum returns a boolean if a field has been set.
 
 ### GetHop
 

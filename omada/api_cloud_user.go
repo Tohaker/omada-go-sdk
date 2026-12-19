@@ -23,21 +23,6 @@ import (
 type CloudUserAPI interface {
 
 	/*
-	BindMspOwner Bind the MSP owner account
-
-	Bind the MSP owner account.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-20003  -  The controller does not exist.<br/>-30103  -  Invalid email address.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return CloudUserAPIBindMspOwnerRequest
-	*/
-	BindMspOwner(ctx context.Context, mspId string) CloudUserAPIBindMspOwnerRequest
-
-	// BindMspOwnerExecute executes the request
-	//  @return OperationResponseWithoutResult
-	BindMspOwnerExecute(r CloudUserAPIBindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	BindOwner Bind the owner account
 
 	Bind the owner account.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-30103  -  Invalid email address.
@@ -53,24 +38,9 @@ type CloudUserAPI interface {
 	BindOwnerExecute(r CloudUserAPIBindOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CloudOwnerUnbindMspOwner Unbind the MSP owner account for cloud owner
-
-	Unbind the MSP owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7101  -  Cloud access is not enabled.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return CloudUserAPICloudOwnerUnbindMspOwnerRequest
-	*/
-	CloudOwnerUnbindMspOwner(ctx context.Context, mspId string) CloudUserAPICloudOwnerUnbindMspOwnerRequest
-
-	// CloudOwnerUnbindMspOwnerExecute executes the request
-	//  @return OperationResponseWithoutResult
-	CloudOwnerUnbindMspOwnerExecute(r CloudUserAPICloudOwnerUnbindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	CloudOwnerUnbindOwner Unbind the owner account for cloud owner
 
-	Unbind the owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-7101  -  Cloud access is not enabled.
+	Unbind the owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-7101  -  Cloud Access is not enabled on the controller.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -85,7 +55,7 @@ type CloudUserAPI interface {
 	/*
 	GetCloudAccessStatus Get cloud access status
 
-	Get cloud access status.
+	Get cloud access status.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -100,37 +70,40 @@ type CloudUserAPI interface {
 	/*
 	GetCloudUserInfo Get cloud user information
 
-	Get cloud user information, only for remote access.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
+	Get cloud user information, only for remote access.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return CloudUserAPIGetCloudUserInfoRequest
+
+	Deprecated
 	*/
 	GetCloudUserInfo(ctx context.Context, omadacId string) CloudUserAPIGetCloudUserInfoRequest
 
 	// GetCloudUserInfoExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	GetCloudUserInfoExecute(r CloudUserAPIGetCloudUserInfoRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	GetMspCloudAccessStatus Get MSP cloud access status
+	GetCloudUserInfoV2 Get cloud user information
 
-	Get MSP cloud access status.
+	Get cloud user information, only for remote access. The result is a map where the key is the information field name (accountName, roleType, or roleDetail), and the map value is the corresponding value.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return CloudUserAPIGetMspCloudAccessStatusRequest
+	@param omadacId Omada ID
+	@return CloudUserAPIGetCloudUserInfoV2Request
 	*/
-	GetMspCloudAccessStatus(ctx context.Context, mspId string) CloudUserAPIGetMspCloudAccessStatusRequest
+	GetCloudUserInfoV2(ctx context.Context, omadacId string) CloudUserAPIGetCloudUserInfoV2Request
 
-	// GetMspCloudAccessStatusExecute executes the request
-	//  @return OperationResponseCloudAccessOpenApiVO
-	GetMspCloudAccessStatusExecute(r CloudUserAPIGetMspCloudAccessStatusRequest) (*OperationResponseCloudAccessOpenApiVO, *http.Response, error)
+	// GetCloudUserInfoV2Execute executes the request
+	//  @return OperationResponseCloudUserInfoMap
+	GetCloudUserInfoV2Execute(r CloudUserAPIGetCloudUserInfoV2Request) (*OperationResponseCloudUserInfoMap, *http.Response, error)
 
 	/*
 	GetRemoteBindingStatus Get remote bind status
 
-	Get remote bind status.only for combined gateway controller
+	Get remote bind status.only for combined gateway controller<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -143,24 +116,9 @@ type CloudUserAPI interface {
 	GetRemoteBindingStatusExecute(r CloudUserAPIGetRemoteBindingStatusRequest) (*OperationResponseRemoteBindingOpenApiVO, *http.Response, error)
 
 	/*
-	UnbindMspOwner Unbind the MSP owner account
-
-	Unbind the MSP owner account.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7101  -  Cloud access is not enabled.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return CloudUserAPIUnbindMspOwnerRequest
-	*/
-	UnbindMspOwner(ctx context.Context, mspId string) CloudUserAPIUnbindMspOwnerRequest
-
-	// UnbindMspOwnerExecute executes the request
-	//  @return OperationResponseWithoutResult
-	UnbindMspOwnerExecute(r CloudUserAPIUnbindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	UnbindOwner Unbind the owner account
 
-	Unbind the owner account.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-7101  -  Cloud access is not enabled.
+	Unbind the owner account.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-7101  -  Cloud Access is not enabled on the controller.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -175,134 +133,6 @@ type CloudUserAPI interface {
 
 // CloudUserAPIService CloudUserAPI service
 type CloudUserAPIService service
-
-type CloudUserAPIBindMspOwnerRequest struct {
-	ctx context.Context
-	ApiService CloudUserAPI
-	mspId string
-	bindOwnerOpenApiVO *BindOwnerOpenApiVO
-}
-
-func (r CloudUserAPIBindMspOwnerRequest) BindOwnerOpenApiVO(bindOwnerOpenApiVO BindOwnerOpenApiVO) CloudUserAPIBindMspOwnerRequest {
-	r.bindOwnerOpenApiVO = &bindOwnerOpenApiVO
-	return r
-}
-
-func (r CloudUserAPIBindMspOwnerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.BindMspOwnerExecute(r)
-}
-
-/*
-BindMspOwner Bind the MSP owner account
-
-Bind the MSP owner account.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-20003  -  The controller does not exist.<br/>-30103  -  Invalid email address.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return CloudUserAPIBindMspOwnerRequest
-*/
-func (a *CloudUserAPIService) BindMspOwner(ctx context.Context, mspId string) CloudUserAPIBindMspOwnerRequest {
-	return CloudUserAPIBindMspOwnerRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *CloudUserAPIService) BindMspOwnerExecute(r CloudUserAPIBindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudUserAPIService.BindMspOwner")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/cmd/cloud/bind"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.bindOwnerOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("bindOwnerOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.bindOwnerOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
 
 type CloudUserAPIBindOwnerRequest struct {
 	ctx context.Context
@@ -432,134 +262,6 @@ func (a *CloudUserAPIService) BindOwnerExecute(r CloudUserAPIBindOwnerRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type CloudUserAPICloudOwnerUnbindMspOwnerRequest struct {
-	ctx context.Context
-	ApiService CloudUserAPI
-	mspId string
-	localOwnerConfirmVO *LocalOwnerConfirmVO
-}
-
-func (r CloudUserAPICloudOwnerUnbindMspOwnerRequest) LocalOwnerConfirmVO(localOwnerConfirmVO LocalOwnerConfirmVO) CloudUserAPICloudOwnerUnbindMspOwnerRequest {
-	r.localOwnerConfirmVO = &localOwnerConfirmVO
-	return r
-}
-
-func (r CloudUserAPICloudOwnerUnbindMspOwnerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CloudOwnerUnbindMspOwnerExecute(r)
-}
-
-/*
-CloudOwnerUnbindMspOwner Unbind the MSP owner account for cloud owner
-
-Unbind the MSP owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7101  -  Cloud access is not enabled.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return CloudUserAPICloudOwnerUnbindMspOwnerRequest
-*/
-func (a *CloudUserAPIService) CloudOwnerUnbindMspOwner(ctx context.Context, mspId string) CloudUserAPICloudOwnerUnbindMspOwnerRequest {
-	return CloudUserAPICloudOwnerUnbindMspOwnerRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *CloudUserAPIService) CloudOwnerUnbindMspOwnerExecute(r CloudUserAPICloudOwnerUnbindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudUserAPIService.CloudOwnerUnbindMspOwner")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/unbind/cloudowner"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.localOwnerConfirmVO == nil {
-		return localVarReturnValue, nil, reportError("localOwnerConfirmVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.localOwnerConfirmVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type CloudUserAPICloudOwnerUnbindOwnerRequest struct {
 	ctx context.Context
 	ApiService CloudUserAPI
@@ -579,7 +281,7 @@ func (r CloudUserAPICloudOwnerUnbindOwnerRequest) Execute() (*OperationResponseW
 /*
 CloudOwnerUnbindOwner Unbind the owner account for cloud owner
 
-Unbind the owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-7101  -  Cloud access is not enabled.
+Unbind the owner account for cloud owner.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-7101  -  Cloud Access is not enabled on the controller.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -701,7 +403,7 @@ func (r CloudUserAPIGetCloudAccessStatusRequest) Execute() (*OperationResponseCl
 /*
 GetCloudAccessStatus Get cloud access status
 
-Get cloud access status.
+Get cloud access status.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -818,11 +520,13 @@ func (r CloudUserAPIGetCloudUserInfoRequest) Execute() (*OperationResponse, *htt
 /*
 GetCloudUserInfo Get cloud user information
 
-Get cloud user information, only for remote access.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
+Get cloud user information, only for remote access.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return CloudUserAPIGetCloudUserInfoRequest
+
+Deprecated
 */
 func (a *CloudUserAPIService) GetCloudUserInfo(ctx context.Context, omadacId string) CloudUserAPIGetCloudUserInfoRequest {
 	return CloudUserAPIGetCloudUserInfoRequest{
@@ -834,6 +538,7 @@ func (a *CloudUserAPIService) GetCloudUserInfo(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *CloudUserAPIService) GetCloudUserInfoExecute(r CloudUserAPIGetCloudUserInfoRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -922,50 +627,50 @@ func (a *CloudUserAPIService) GetCloudUserInfoExecute(r CloudUserAPIGetCloudUser
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type CloudUserAPIGetMspCloudAccessStatusRequest struct {
+type CloudUserAPIGetCloudUserInfoV2Request struct {
 	ctx context.Context
 	ApiService CloudUserAPI
-	mspId string
+	omadacId string
 }
 
-func (r CloudUserAPIGetMspCloudAccessStatusRequest) Execute() (*OperationResponseCloudAccessOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetMspCloudAccessStatusExecute(r)
+func (r CloudUserAPIGetCloudUserInfoV2Request) Execute() (*OperationResponseCloudUserInfoMap, *http.Response, error) {
+	return r.ApiService.GetCloudUserInfoV2Execute(r)
 }
 
 /*
-GetMspCloudAccessStatus Get MSP cloud access status
+GetCloudUserInfoV2 Get cloud user information
 
-Get MSP cloud access status.
+Get cloud user information, only for remote access. The result is a map where the key is the information field name (accountName, roleType, or roleDetail), and the map value is the corresponding value.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-20010  -  This account does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return CloudUserAPIGetMspCloudAccessStatusRequest
+ @param omadacId Omada ID
+ @return CloudUserAPIGetCloudUserInfoV2Request
 */
-func (a *CloudUserAPIService) GetMspCloudAccessStatus(ctx context.Context, mspId string) CloudUserAPIGetMspCloudAccessStatusRequest {
-	return CloudUserAPIGetMspCloudAccessStatusRequest{
+func (a *CloudUserAPIService) GetCloudUserInfoV2(ctx context.Context, omadacId string) CloudUserAPIGetCloudUserInfoV2Request {
+	return CloudUserAPIGetCloudUserInfoV2Request{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
+		omadacId: omadacId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseCloudAccessOpenApiVO
-func (a *CloudUserAPIService) GetMspCloudAccessStatusExecute(r CloudUserAPIGetMspCloudAccessStatusRequest) (*OperationResponseCloudAccessOpenApiVO, *http.Response, error) {
+//  @return OperationResponseCloudUserInfoMap
+func (a *CloudUserAPIService) GetCloudUserInfoV2Execute(r CloudUserAPIGetCloudUserInfoV2Request) (*OperationResponseCloudUserInfoMap, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseCloudAccessOpenApiVO
+		localVarReturnValue  *OperationResponseCloudUserInfoMap
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudUserAPIService.GetMspCloudAccessStatus")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudUserAPIService.GetCloudUserInfoV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/cloud/status"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/cloud/users"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1052,7 +757,7 @@ func (r CloudUserAPIGetRemoteBindingStatusRequest) Execute() (*OperationResponse
 /*
 GetRemoteBindingStatus Get remote bind status
 
-Get remote bind status.only for combined gateway controller
+Get remote bind status.only for combined gateway controller<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1156,123 +861,6 @@ func (a *CloudUserAPIService) GetRemoteBindingStatusExecute(r CloudUserAPIGetRem
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type CloudUserAPIUnbindMspOwnerRequest struct {
-	ctx context.Context
-	ApiService CloudUserAPI
-	mspId string
-}
-
-func (r CloudUserAPIUnbindMspOwnerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.UnbindMspOwnerExecute(r)
-}
-
-/*
-UnbindMspOwner Unbind the MSP owner account
-
-Unbind the MSP owner account.<br/><br/>The interface requires one of the permissions: <br/>MSP Other Settings Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7101  -  Cloud access is not enabled.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return CloudUserAPIUnbindMspOwnerRequest
-*/
-func (a *CloudUserAPIService) UnbindMspOwner(ctx context.Context, mspId string) CloudUserAPIUnbindMspOwnerRequest {
-	return CloudUserAPIUnbindMspOwnerRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *CloudUserAPIService) UnbindMspOwnerExecute(r CloudUserAPIUnbindMspOwnerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudUserAPIService.UnbindMspOwner")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/cmd/cloud/unbind"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type CloudUserAPIUnbindOwnerRequest struct {
 	ctx context.Context
 	ApiService CloudUserAPI
@@ -1286,7 +874,7 @@ func (r CloudUserAPIUnbindOwnerRequest) Execute() (*OperationResponseWithoutResu
 /*
 UnbindOwner Unbind the owner account
 
-Unbind the owner account.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-7101  -  Cloud access is not enabled.
+Unbind the owner account.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-7101  -  Cloud Access is not enabled on the controller.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

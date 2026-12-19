@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | SSID Load Balance global config status. True: enable, false: disable. | 
+**Enable** | **bool** | SSID Load Balance global config status. true: enabled; false: disabled. Required. | 
 
 ## Methods
 

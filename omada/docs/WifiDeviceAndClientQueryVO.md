@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SearchKey** | Pointer to **string** | Fuzzy query parameters, support field name,mac | [optional] 
-**Sorts** | Pointer to **map[string]string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction: asc or desc. Optional; if it is not carried, the result is not sorted by that field. | [optional] 
 **Time** | **int64** | Time(unit:ms) | 
 **TopK** | Pointer to **int32** | The topK elements, which must be less than 100 | [optional] 
 

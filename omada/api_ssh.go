@@ -25,7 +25,7 @@ type SSHAPI interface {
 	/*
 	GetSshSetting Get SSH setting
 
-	Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type SSHAPI interface {
 	/*
 	UpdateSshSetting Modify SSH setting
 
-	Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,7 +72,7 @@ func (r SSHAPIGetSshSettingRequest) Execute() (*OperationResponseSSHSetting, *ht
 /*
 GetSshSetting Get SSH setting
 
-Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -199,7 +199,7 @@ func (r SSHAPIUpdateSshSettingRequest) Execute() (*OperationResponseWithoutResul
 /*
 UpdateSshSetting Modify SSH setting
 
-Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify SSH setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

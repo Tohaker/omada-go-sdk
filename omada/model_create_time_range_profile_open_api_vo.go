@@ -21,6 +21,7 @@ var _ MappedNullable = &CreateTimeRangeProfileOpenApiVO{}
 
 // CreateTimeRangeProfileOpenApiVO struct for CreateTimeRangeProfileOpenApiVO
 type CreateTimeRangeProfileOpenApiVO struct {
+	// Time range profile custom day mode, this field is required when parameter [dayMode] is 3.
 	CustomDayMode *CustomDayModeOpenApiVO `json:"customDayMode,omitempty"`
 	// Time range profile day mode; It should be a value as follows: 0: Every Day, 1: Weekday, 2: Weekend, 3: Customized
 	DayMode int32 `json:"dayMode"`

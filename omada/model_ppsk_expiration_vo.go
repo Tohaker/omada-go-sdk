@@ -17,7 +17,7 @@ import (
 // checks if the PPSKExpirationVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PPSKExpirationVO{}
 
-// PPSKExpirationVO PPSK Profile expiration time config.
+// PPSKExpirationVO struct for PPSKExpirationVO
 type PPSKExpirationVO struct {
 	// The hour of end time, should be within the range of 0-23 When parameter [type] is 3, parameter [dayEndHour] is required
 	DayEndHour *int32 `json:"dayEndHour,omitempty"`

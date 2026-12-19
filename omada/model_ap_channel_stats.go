@@ -20,11 +20,11 @@ var _ MappedNullable = &ApChannelStats{}
 // ApChannelStats struct for ApChannelStats
 type ApChannelStats struct {
 	// 2g channel stat
-	Var2gChannelStat []ApChannelStat `json:"2g channel stat,omitempty"`
+	Channels2g []ApChannelStat `json:"channels2g,omitempty"`
 	// 5g channel stat
-	Var5gChannelStat []ApChannelStat `json:"5g channel stat,omitempty"`
+	Channels5g []ApChannelStat `json:"channels5g,omitempty"`
 	// 6g channel stat
-	Var6gChannelStat []ApChannelStat `json:"6g channel stat,omitempty"`
+	Channels6g []ApChannelStat `json:"channels6g,omitempty"`
 }
 
 // NewApChannelStats instantiates a new ApChannelStats object
@@ -44,100 +44,100 @@ func NewApChannelStatsWithDefaults() *ApChannelStats {
 	return &this
 }
 
-// GetVar2gChannelStat returns the Var2gChannelStat field value if set, zero value otherwise.
-func (o *ApChannelStats) GetVar2gChannelStat() []ApChannelStat {
-	if o == nil || IsNil(o.Var2gChannelStat) {
+// GetChannels2g returns the Channels2g field value if set, zero value otherwise.
+func (o *ApChannelStats) GetChannels2g() []ApChannelStat {
+	if o == nil || IsNil(o.Channels2g) {
 		var ret []ApChannelStat
 		return ret
 	}
-	return o.Var2gChannelStat
+	return o.Channels2g
 }
 
-// GetVar2gChannelStatOk returns a tuple with the Var2gChannelStat field value if set, nil otherwise
+// GetChannels2gOk returns a tuple with the Channels2g field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApChannelStats) GetVar2gChannelStatOk() ([]ApChannelStat, bool) {
-	if o == nil || IsNil(o.Var2gChannelStat) {
+func (o *ApChannelStats) GetChannels2gOk() ([]ApChannelStat, bool) {
+	if o == nil || IsNil(o.Channels2g) {
 		return nil, false
 	}
-	return o.Var2gChannelStat, true
+	return o.Channels2g, true
 }
 
-// HasVar2gChannelStat returns a boolean if a field has been set.
-func (o *ApChannelStats) HasVar2gChannelStat() bool {
-	if o != nil && !IsNil(o.Var2gChannelStat) {
+// HasChannels2g returns a boolean if a field has been set.
+func (o *ApChannelStats) HasChannels2g() bool {
+	if o != nil && !IsNil(o.Channels2g) {
 		return true
 	}
 
 	return false
 }
 
-// SetVar2gChannelStat gets a reference to the given []ApChannelStat and assigns it to the Var2gChannelStat field.
-func (o *ApChannelStats) SetVar2gChannelStat(v []ApChannelStat) {
-	o.Var2gChannelStat = v
+// SetChannels2g gets a reference to the given []ApChannelStat and assigns it to the Channels2g field.
+func (o *ApChannelStats) SetChannels2g(v []ApChannelStat) {
+	o.Channels2g = v
 }
 
-// GetVar5gChannelStat returns the Var5gChannelStat field value if set, zero value otherwise.
-func (o *ApChannelStats) GetVar5gChannelStat() []ApChannelStat {
-	if o == nil || IsNil(o.Var5gChannelStat) {
+// GetChannels5g returns the Channels5g field value if set, zero value otherwise.
+func (o *ApChannelStats) GetChannels5g() []ApChannelStat {
+	if o == nil || IsNil(o.Channels5g) {
 		var ret []ApChannelStat
 		return ret
 	}
-	return o.Var5gChannelStat
+	return o.Channels5g
 }
 
-// GetVar5gChannelStatOk returns a tuple with the Var5gChannelStat field value if set, nil otherwise
+// GetChannels5gOk returns a tuple with the Channels5g field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApChannelStats) GetVar5gChannelStatOk() ([]ApChannelStat, bool) {
-	if o == nil || IsNil(o.Var5gChannelStat) {
+func (o *ApChannelStats) GetChannels5gOk() ([]ApChannelStat, bool) {
+	if o == nil || IsNil(o.Channels5g) {
 		return nil, false
 	}
-	return o.Var5gChannelStat, true
+	return o.Channels5g, true
 }
 
-// HasVar5gChannelStat returns a boolean if a field has been set.
-func (o *ApChannelStats) HasVar5gChannelStat() bool {
-	if o != nil && !IsNil(o.Var5gChannelStat) {
+// HasChannels5g returns a boolean if a field has been set.
+func (o *ApChannelStats) HasChannels5g() bool {
+	if o != nil && !IsNil(o.Channels5g) {
 		return true
 	}
 
 	return false
 }
 
-// SetVar5gChannelStat gets a reference to the given []ApChannelStat and assigns it to the Var5gChannelStat field.
-func (o *ApChannelStats) SetVar5gChannelStat(v []ApChannelStat) {
-	o.Var5gChannelStat = v
+// SetChannels5g gets a reference to the given []ApChannelStat and assigns it to the Channels5g field.
+func (o *ApChannelStats) SetChannels5g(v []ApChannelStat) {
+	o.Channels5g = v
 }
 
-// GetVar6gChannelStat returns the Var6gChannelStat field value if set, zero value otherwise.
-func (o *ApChannelStats) GetVar6gChannelStat() []ApChannelStat {
-	if o == nil || IsNil(o.Var6gChannelStat) {
+// GetChannels6g returns the Channels6g field value if set, zero value otherwise.
+func (o *ApChannelStats) GetChannels6g() []ApChannelStat {
+	if o == nil || IsNil(o.Channels6g) {
 		var ret []ApChannelStat
 		return ret
 	}
-	return o.Var6gChannelStat
+	return o.Channels6g
 }
 
-// GetVar6gChannelStatOk returns a tuple with the Var6gChannelStat field value if set, nil otherwise
+// GetChannels6gOk returns a tuple with the Channels6g field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApChannelStats) GetVar6gChannelStatOk() ([]ApChannelStat, bool) {
-	if o == nil || IsNil(o.Var6gChannelStat) {
+func (o *ApChannelStats) GetChannels6gOk() ([]ApChannelStat, bool) {
+	if o == nil || IsNil(o.Channels6g) {
 		return nil, false
 	}
-	return o.Var6gChannelStat, true
+	return o.Channels6g, true
 }
 
-// HasVar6gChannelStat returns a boolean if a field has been set.
-func (o *ApChannelStats) HasVar6gChannelStat() bool {
-	if o != nil && !IsNil(o.Var6gChannelStat) {
+// HasChannels6g returns a boolean if a field has been set.
+func (o *ApChannelStats) HasChannels6g() bool {
+	if o != nil && !IsNil(o.Channels6g) {
 		return true
 	}
 
 	return false
 }
 
-// SetVar6gChannelStat gets a reference to the given []ApChannelStat and assigns it to the Var6gChannelStat field.
-func (o *ApChannelStats) SetVar6gChannelStat(v []ApChannelStat) {
-	o.Var6gChannelStat = v
+// SetChannels6g gets a reference to the given []ApChannelStat and assigns it to the Channels6g field.
+func (o *ApChannelStats) SetChannels6g(v []ApChannelStat) {
+	o.Channels6g = v
 }
 
 func (o ApChannelStats) MarshalJSON() ([]byte, error) {
@@ -150,14 +150,14 @@ func (o ApChannelStats) MarshalJSON() ([]byte, error) {
 
 func (o ApChannelStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Var2gChannelStat) {
-		toSerialize["2g channel stat"] = o.Var2gChannelStat
+	if !IsNil(o.Channels2g) {
+		toSerialize["channels2g"] = o.Channels2g
 	}
-	if !IsNil(o.Var5gChannelStat) {
-		toSerialize["5g channel stat"] = o.Var5gChannelStat
+	if !IsNil(o.Channels5g) {
+		toSerialize["channels5g"] = o.Channels5g
 	}
-	if !IsNil(o.Var6gChannelStat) {
-		toSerialize["6g channel stat"] = o.Var6gChannelStat
+	if !IsNil(o.Channels6g) {
+		toSerialize["channels6g"] = o.Channels6g
 	}
 	return toSerialize, nil
 }

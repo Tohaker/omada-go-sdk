@@ -19,20 +19,27 @@ var _ MappedNullable = &SwitchGeneralConfig{}
 
 // SwitchGeneralConfig After the device is added to the stack group, the interface can only modify the device name.
 type SwitchGeneralConfig struct {
+	// Whether to enable Bluetooth. Default is true.
+	BluetoothEnable *bool `json:"bluetoothEnable,omitempty"`
+	// Whether to disable the hardware reset button. Default is false.
+	DisableHwReset *bool `json:"disableHwReset,omitempty"`
 	// Required only when jumboFollowSite = false. Range: 1518–9216.
 	Jumbo *int32 `json:"jumbo,omitempty"`
-	// Whether jumbo setting follows site setting.
+	// Whether jumbo setting follows site setting. When false, jumbo is required.
 	JumboFollowSite *bool `json:"jumboFollowSite,omitempty"`
 	// Required only when lagHashAlgFollowSite = false. It should be a value as follows: 0: SRC MAC; 1: DST MAC; 2: SRC MAC + DST MAC; 3: SRC IP; 4: DST IP; 5: SRC IP + DST IP
 	LagHashAlg *int32 `json:"lagHashAlg,omitempty"`
-	// Whether lag hash algorithm setting follows site setting.
+	// Whether lag hash algorithm setting follows site setting. When false, lagHashAlg is required.
 	LagHashAlgFollowSite *bool `json:"lagHashAlgFollowSite,omitempty"`
 	// Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings
 	LedSetting *int32 `json:"ledSetting,omitempty"`
+	// Device location. Longitude and latitude should be both set or both empty, with at most 13 decimal places.
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
-	// Device name should contain 1 to 128 characters.
+	// Device name should contain 1 to 128 characters. It cannot start with +, -, @ or =, cannot start or end with spaces, and cannot contain ? or \".
 	Name *string `json:"name,omitempty"`
+	// Sdm template
 	Sdm *OswSdmTemplateVO `json:"sdm,omitempty"`
+	// SNMP setting
 	Snmp *OswSnmpOpenApiVO `json:"snmp,omitempty"`
 	// Tag IDs
 	TagIds []string `json:"tagIds,omitempty"`
@@ -53,6 +60,70 @@ func NewSwitchGeneralConfig() *SwitchGeneralConfig {
 func NewSwitchGeneralConfigWithDefaults() *SwitchGeneralConfig {
 	this := SwitchGeneralConfig{}
 	return &this
+}
+
+// GetBluetoothEnable returns the BluetoothEnable field value if set, zero value otherwise.
+func (o *SwitchGeneralConfig) GetBluetoothEnable() bool {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.BluetoothEnable
+}
+
+// GetBluetoothEnableOk returns a tuple with the BluetoothEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SwitchGeneralConfig) GetBluetoothEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		return nil, false
+	}
+	return o.BluetoothEnable, true
+}
+
+// HasBluetoothEnable returns a boolean if a field has been set.
+func (o *SwitchGeneralConfig) HasBluetoothEnable() bool {
+	if o != nil && !IsNil(o.BluetoothEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBluetoothEnable gets a reference to the given bool and assigns it to the BluetoothEnable field.
+func (o *SwitchGeneralConfig) SetBluetoothEnable(v bool) {
+	o.BluetoothEnable = &v
+}
+
+// GetDisableHwReset returns the DisableHwReset field value if set, zero value otherwise.
+func (o *SwitchGeneralConfig) GetDisableHwReset() bool {
+	if o == nil || IsNil(o.DisableHwReset) {
+		var ret bool
+		return ret
+	}
+	return *o.DisableHwReset
+}
+
+// GetDisableHwResetOk returns a tuple with the DisableHwReset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SwitchGeneralConfig) GetDisableHwResetOk() (*bool, bool) {
+	if o == nil || IsNil(o.DisableHwReset) {
+		return nil, false
+	}
+	return o.DisableHwReset, true
+}
+
+// HasDisableHwReset returns a boolean if a field has been set.
+func (o *SwitchGeneralConfig) HasDisableHwReset() bool {
+	if o != nil && !IsNil(o.DisableHwReset) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisableHwReset gets a reference to the given bool and assigns it to the DisableHwReset field.
+func (o *SwitchGeneralConfig) SetDisableHwReset(v bool) {
+	o.DisableHwReset = &v
 }
 
 // GetJumbo returns the Jumbo field value if set, zero value otherwise.
@@ -385,6 +456,12 @@ func (o SwitchGeneralConfig) MarshalJSON() ([]byte, error) {
 
 func (o SwitchGeneralConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BluetoothEnable) {
+		toSerialize["bluetoothEnable"] = o.BluetoothEnable
+	}
+	if !IsNil(o.DisableHwReset) {
+		toSerialize["disableHwReset"] = o.DisableHwReset
+	}
 	if !IsNil(o.Jumbo) {
 		toSerialize["jumbo"] = o.Jumbo
 	}

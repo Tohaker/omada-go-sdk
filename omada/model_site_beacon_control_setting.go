@@ -19,7 +19,9 @@ var _ MappedNullable = &SiteBeaconControlSetting{}
 
 // SiteBeaconControlSetting Site beacon control setting.
 type SiteBeaconControlSetting struct {
+	// Site airtimeFairness.
 	AirtimeFairness *AirtimeFairnessSettingVO `json:"airtimeFairness,omitempty"`
+	// Site beacon control.
 	BeaconControl *BeaconControlVO `json:"beaconControl,omitempty"`
 }
 

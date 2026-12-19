@@ -17,17 +17,17 @@ import (
 // checks if the SwitchCustomDHCPOptions type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchCustomDHCPOptions{}
 
-// SwitchCustomDHCPOptions Custom DHCP options.
+// SwitchCustomDHCPOptions struct for SwitchCustomDHCPOptions
 type SwitchCustomDHCPOptions struct {
-	// Custom DHCP option code
+	// Custom DHCP option code, which should be within the range of 1-254.
 	Code *int32 `json:"code,omitempty"`
 	// Whether is custom by user.
 	Custom *bool `json:"custom,omitempty"`
-	// Custom DHCP option name.
+	// Custom DHCP option name. Required when custom is true.
 	Name *string `json:"name,omitempty"`
 	// Type should be a value as follows: 0: \"Hex Array\"; 1: \"String\"; 2: \"IP Address\"
 	Type *int32 `json:"type,omitempty"`
-	// Value
+	// Value. Unless custom is false, it is required and its format depends on type: type 0 (Hex Array): pairs of hex characters, optionally separated by ':', like 0a1b or 0a:1b, at most 128 hex characters; type 1 (String): visible ASCII characters without spaces; type 2 (IP Address): a valid IPv4 address, like 192.168.0.1.
 	Value *string `json:"value,omitempty"`
 }
 

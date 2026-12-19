@@ -21,7 +21,7 @@ var _ MappedNullable = &ReplaceConfigRespVO{}
 type ReplaceConfigRespVO struct {
 	// List of incompatible features.
 	FeatureList []string `json:"featureList,omitempty"`
-	// Whether to show a prompt.
+	// Whether to show a prompt. true: A prompt should be shown; false: No prompt should be shown.
 	NeedPrompt *bool `json:"needPrompt,omitempty"`
 	// New model.
 	NewModel *string `json:"newModel,omitempty"`

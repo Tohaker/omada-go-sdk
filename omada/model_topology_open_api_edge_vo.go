@@ -17,7 +17,7 @@ import (
 // checks if the TopologyOpenApiEdgeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyOpenApiEdgeVO{}
 
-// TopologyOpenApiEdgeVO Stp Loops
+// TopologyOpenApiEdgeVO struct for TopologyOpenApiEdgeVO
 type TopologyOpenApiEdgeVO struct {
 	// Blocked Or Not
 	Blocked *bool `json:"blocked,omitempty"`
@@ -27,6 +27,7 @@ type TopologyOpenApiEdgeVO struct {
 	BlockedVlans *string `json:"blockedVlans,omitempty"`
 	// DownLink Mac
 	DownLinkMac *string `json:"downLinkMac,omitempty"`
+	// Downlink Port
 	Port *WiredPortV3DTO `json:"port,omitempty"`
 	// Remain Block Num
 	RemainBlockNum *int32 `json:"remainBlockNum,omitempty"`
@@ -34,6 +35,7 @@ type TopologyOpenApiEdgeVO struct {
 	RemainBlockedPortList []TopologyOpenApiEdgeVO `json:"remainBlockedPortList,omitempty"`
 	// UpLink Mac
 	UpLinkMac *string `json:"upLinkMac,omitempty"`
+	// Uplink Port
 	UpLinkPort *WiredPortV3DTO `json:"upLinkPort,omitempty"`
 }
 

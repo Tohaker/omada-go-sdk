@@ -25,7 +25,7 @@ type MACFilteringAPI interface {
 	/*
 	CreateMacFiltering Create MAC filtering
 
-	Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
+	Create MAC filtering. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type MACFilteringAPI interface {
 	/*
 	DeleteMacFiltering Delete MAC filtering
 
-	Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,7 +58,7 @@ type MACFilteringAPI interface {
 	/*
 	GetGridAllowMacFiltering Get allow MAC filtering list
 
-	Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type MACFilteringAPI interface {
 	/*
 	GetGridDenyMacFiltering Get deny MAC filtering list
 
-	Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +90,7 @@ type MACFilteringAPI interface {
 	/*
 	GetMacFilteringGeneralSetting Get MAC filtering general setting
 
-	Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,7 +106,7 @@ type MACFilteringAPI interface {
 	/*
 	ModifyMacFiltering Modify MAC filtering
 
-	Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
+	Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -123,7 +123,7 @@ type MACFilteringAPI interface {
 	/*
 	ModifyMacFilteringGeneralSetting Modify MAC filtering general setting
 
-	Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
+	Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -160,7 +160,7 @@ func (r MACFilteringAPICreateMacFilteringRequest) Execute() (*OperationResponseW
 /*
 CreateMacFiltering Create MAC filtering
 
-Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit (%macSize%).<br/>-33777  -  This MAC Filtering name already exists.
+Create MAC filtering. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -287,7 +287,7 @@ func (r MACFilteringAPIDeleteMacFilteringRequest) Execute() (*OperationResponseW
 /*
 DeleteMacFiltering Delete MAC filtering
 
-Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Delete MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -406,13 +406,13 @@ type MACFilteringAPIGetGridAllowMacFilteringRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r MACFilteringAPIGetGridAllowMacFilteringRequest) Page(page int32) MACFilteringAPIGetGridAllowMacFilteringRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r MACFilteringAPIGetGridAllowMacFilteringRequest) PageSize(pageSize int32) MACFilteringAPIGetGridAllowMacFilteringRequest {
 	r.pageSize = &pageSize
 	return r
@@ -425,7 +425,7 @@ func (r MACFilteringAPIGetGridAllowMacFilteringRequest) Execute() (*OperationRes
 /*
 GetGridAllowMacFiltering Get allow MAC filtering list
 
-Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get allow MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -463,15 +463,21 @@ func (a *MACFilteringAPIService) GetGridAllowMacFilteringExecute(r MACFilteringA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -549,13 +555,13 @@ type MACFilteringAPIGetGridDenyMacFilteringRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r MACFilteringAPIGetGridDenyMacFilteringRequest) Page(page int32) MACFilteringAPIGetGridDenyMacFilteringRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r MACFilteringAPIGetGridDenyMacFilteringRequest) PageSize(pageSize int32) MACFilteringAPIGetGridDenyMacFilteringRequest {
 	r.pageSize = &pageSize
 	return r
@@ -568,7 +574,7 @@ func (r MACFilteringAPIGetGridDenyMacFilteringRequest) Execute() (*OperationResp
 /*
 GetGridDenyMacFiltering Get deny MAC filtering list
 
-Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get deny MAC filtering list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -606,15 +612,21 @@ func (a *MACFilteringAPIService) GetGridDenyMacFilteringExecute(r MACFilteringAP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -697,7 +709,7 @@ func (r MACFilteringAPIGetMacFilteringGeneralSettingRequest) Execute() (*Operati
 /*
 GetMacFilteringGeneralSetting Get MAC filtering general setting
 
-Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -825,7 +837,7 @@ func (r MACFilteringAPIModifyMacFilteringRequest) Execute() (*OperationResponseW
 /*
 ModifyMacFiltering Modify MAC filtering
 
-Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
+Modify MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33777  -  This MAC Filtering name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -960,7 +972,7 @@ func (r MACFilteringAPIModifyMacFilteringGeneralSettingRequest) Execute() (*Oper
 /*
 ModifyMacFilteringGeneralSetting Modify MAC filtering general setting
 
-Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please upgrade the gateway to the latest firmware version.
+Modify MAC filtering general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

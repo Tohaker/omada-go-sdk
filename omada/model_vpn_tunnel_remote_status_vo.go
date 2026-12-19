@@ -19,17 +19,29 @@ var _ MappedNullable = &VpnTunnelRemoteStatusVO{}
 
 // VpnTunnelRemoteStatusVO struct for VpnTunnelRemoteStatusVO
 type VpnTunnelRemoteStatusVO struct {
+	// Downstream traffic in bytes
 	DownBytes *int64 `json:"downBytes,omitempty"`
+	// Number of downstream packets
 	DownPkts *int64 `json:"downPkts,omitempty"`
+	// VPN tunnel entry ID
 	Id *string `json:"id,omitempty"`
+	// Local peer IP address
 	LocalIp *string `json:"localIp,omitempty"`
+	// Login time of the VPN tunnel as a UNIX timestamp. Unit: millisecond.
 	LoginTime *int64 `json:"loginTime,omitempty"`
+	// Remote VPN tunnel name
 	Name *string `json:"name,omitempty"`
+	// VPN listening port
 	Port *int32 `json:"port,omitempty"`
+	// Remote peer IP address
 	RemoteIp *string `json:"remoteIp,omitempty"`
+	// Remote tunnel status: 0 disconnected, 1 connected
 	Status *int32 `json:"status,omitempty"`
+	// Upstream traffic in bytes
 	UpBytes *int64 `json:"upBytes,omitempty"`
+	// Number of upstream packets
 	UpPkts *int64 `json:"upPkts,omitempty"`
+	// VPN configuration ID
 	VpnId *string `json:"vpnId,omitempty"`
 }
 

@@ -38,6 +38,38 @@ func Test_omada_OLTServiceProfileAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTServiceProfileAPIService BatchDeleteServiceProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServiceProfileAPI.BatchDeleteServiceProfiles(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTServiceProfileAPIService CreateServiceProfile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServiceProfileAPI.CreateServiceProfile(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTServiceProfileAPIService DeleteServiceProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

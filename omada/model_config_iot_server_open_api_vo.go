@@ -21,7 +21,7 @@ var _ MappedNullable = &ConfigIotServerOpenApiVO{}
 
 // ConfigIotServerOpenApiVO struct for ConfigIotServerOpenApiVO
 type ConfigIotServerOpenApiVO struct {
-	// This parameter becomes mandatory when the authentication method is set to \"Use Token\".<br/>Note:The parameter [clientId] should be 1 ~ 128 characters.
+	// This parameter becomes mandatory when the authentication method is set to \"Use Token\".<br/>Note:The parameter [accessToken] should be 1 ~ 128 characters.
 	AccessToken string `json:"accessToken"`
 	// The parameter [authentication] should be a value as follows:[0:Use Token].
 	Authentication int32 `json:"authentication"`
@@ -35,7 +35,7 @@ type ConfigIotServerOpenApiVO struct {
 	DeviceClasses []int32 `json:"deviceClasses"`
 	// Whether to enable the IoT Transport Stream setting.
 	Enable bool `json:"enable"`
-	// The keys in the [filters] map represent the filter types, while the values correspond to the specific filtering criteria or values associated with each filter type.<br />Note:<br />Filter type = 0, The Company Identifier must conform to a 4-digit or 6-digit hexadecimal encoding. It is only applicable to ibeacon devices<br />Filter type = 1, The Vendor should not exceed 255 bytes in length.<br />Filter type = 2, The Local Name should not exceed 120 bytes in length. It is only applicable to minew devices.<br />Filter type = 3, The Service UUID must conform to a 4-digit hexadecimal encoding. It is only applicable to minew and eddystone devices.<br />Filter type = 4, The Mac Oui must conform to a 6-digit hexadecimal encoding.<br />Filter type = 5, The iBeacon UUID must conform to a 32-digit hexadecimal encoding. It is only applicable to iBeacon devices.<br />Filter type = 6, The UID must conform to a 20-digit or 32-digit hexadecimal encoding. It is only applicable to eddystone devices.<br />Filter type = 7, The URL should not include a scheme. It is only applicable to eddystone devices.<br />
+	// IoT server filter conditions. The map key is the filter type (0: company identifier; 1: vendor; 2: local name; 3: service UUID; 4: MAC OUI; 5: iBeacon UUID; 6: UID; 7: URL), and the map value is the filter value.
 	Filters *map[string][]string `json:"filters,omitempty"`
 	// User-defined settings to manage AP device filtering rules for IoT devices.<br />The parameter [filtersType] should contain the value as follows:[0:Company Identifier; 1:Vendor; 2:Local Name; 3:Service UUID; 4:Mac Oui; 5:iBeacon UUID; 6:UID; 7:URL].
 	FiltersType []int32 `json:"filtersType,omitempty"`
@@ -43,7 +43,7 @@ type ConfigIotServerOpenApiVO struct {
 	Name string `json:"name"`
 	// Whether to enable the BLE Data Forwarding. When enabled, the AP directly reports the Bluetooth packet rawData to the server.
 	RawData bool `json:"rawData"`
-	// Data reporting interval configuration for AP devices in IoT systems.The parameter [reportInterval] should be within the range of 1–3600 in seconds, and it cannot be null when blePeriodicTelemetry is enabled.
+	// Data reporting interval configuration for AP devices in IoT systems.The parameter [reportInterval] should be within the range of 1–3600 in seconds, and it cannot be null when blePeriodicTelemetry is enabled. Unit: second.
 	ReportInterval *int32 `json:"reportInterval,omitempty"`
 	// The signal strength reporting format currently supports five types: [0:Average; 1:Max; 2:Last; 3:Smooth; 4:Bulk].
 	RssiFormat int32 `json:"rssiFormat"`

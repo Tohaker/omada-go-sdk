@@ -25,10 +25,11 @@ type CreateDdnsOpenApiVO struct {
 	DomainName *string `json:"domainName,omitempty"`
 	// This field represents interface Port ID
 	InterfacePortId string `json:"interfacePortId"`
+	// Dynamic DNS interval configuration. Required when [service] is not 5. When [service] is 2 or 3, only [updateInterval] is allowed. When [service] is 0, 1 or 4, configure either [updateInterval] or [customInterval].
 	Interval *DdnsIntervalOpenApiVO `json:"interval,omitempty"`
 	// Dynamic DNS password. Password should contain 1 to 128 characters
 	Password string `json:"password"`
-	// Dynamic DNS service type. Service should be a value as follows: 0: DynDNS, 1: NO-IP, 2: Peanuthull, 3: Comexe, 4: Custom, 5: TP-Link DDNS
+	// Dynamic DNS service type. service should be a value as follows: 0: DynDNS; 1: NO-IP; 2: Peanuthull; 3: Comexe; 4: Custom; 5: TP-Link DDNS. Required.
 	Service int32 `json:"service"`
 	// Dynamic DNS enable status
 	Status bool `json:"status"`

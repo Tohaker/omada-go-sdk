@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RetryPolicy** | **int32** | Webhook retry policy. It should be a value as follows: 0:None, 1:Important (Up to 5 retries over 60 minutes), 2:Critical (Up to 5 retries over 24 hours) | 
+**RetryPolicy** | **int32** | Webhook retry policy. It should be a value as follows: 0:None, 1:Important (Up to 5 retries over 60 minutes), 2:Critical (Up to 5 retries over 24 hours). Required. | 
 **ShardedSecret** | Pointer to **string** | Webhook Sharded Secret. It should contain 0 to 128 characters. | [optional] 
-**Template** | **int32** | Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0.  | 
+**Template** | **int32** | Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. Required. | 
 **UrlList** | **[]string** | Webhook URL List. Up to 3 entries are allowed for the URL list  | 
 
 ## Methods

@@ -17,11 +17,11 @@ import (
 // checks if the DdnsIntervalOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DdnsIntervalOpenApiVO{}
 
-// DdnsIntervalOpenApiVO Dynamic DNS interval configuration. You can configure one of two intervals, when parameter [service] is 2 or 3, you can only choose [updateInterval] to configure, when parameter [service] is 5, you don’t need to configure interval.
+// DdnsIntervalOpenApiVO struct for DdnsIntervalOpenApiVO
 type DdnsIntervalOpenApiVO struct {
-	// Dynamic DNS custom interval, valid when parameter [server] is 0, 1 or 4, unit: minute. CustomInterval should be within the range of 1-60
+	// Dynamic DNS custom interval. Valid when [service] is 0, 1 or 4 and [updateInterval] is null,. Unit: second.unit: minute. customInterval should be within the range of 1-60.
 	CustomInterval *int32 `json:"customInterval,omitempty"`
-	// Dynamic DNS update interval, unit: hour. UpdateInterval should be a value as follows: 0, 1, 6, 12, 24, 48 or 72
+	// Dynamic DNS update interval, unit: hour. updateInterval should be a value as follows: . Unit: millisecond.0: custom interval; 1: 1 hour; 6: 6 hours; 12: 12 hours; 24: 24 hours; 48: 48 hours; 72: 72 hours.
 	UpdateInterval *int32 `json:"updateInterval,omitempty"`
 }
 

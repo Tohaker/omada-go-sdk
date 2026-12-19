@@ -17,12 +17,12 @@ import (
 // checks if the NumberOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NumberOpenApiVO{}
 
-// NumberOpenApiVO Telephone numbers.
+// NumberOpenApiVO struct for NumberOpenApiVO
 type NumberOpenApiVO struct {
-	// telephone number
-	TelephoneNumber *string `json:"telephone number,omitempty"`
 	// telephone number id
-	TelephoneNumberId *string `json:"telephone number id,omitempty"`
+	Id *string `json:"id,omitempty"`
+	// telephone number
+	Number *string `json:"number,omitempty"`
 }
 
 // NewNumberOpenApiVO instantiates a new NumberOpenApiVO object
@@ -42,68 +42,68 @@ func NewNumberOpenApiVOWithDefaults() *NumberOpenApiVO {
 	return &this
 }
 
-// GetTelephoneNumber returns the TelephoneNumber field value if set, zero value otherwise.
-func (o *NumberOpenApiVO) GetTelephoneNumber() string {
-	if o == nil || IsNil(o.TelephoneNumber) {
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *NumberOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
 	}
-	return *o.TelephoneNumber
+	return *o.Id
 }
 
-// GetTelephoneNumberOk returns a tuple with the TelephoneNumber field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *NumberOpenApiVO) GetTelephoneNumberOk() (*string, bool) {
-	if o == nil || IsNil(o.TelephoneNumber) {
+func (o *NumberOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.TelephoneNumber, true
+	return o.Id, true
 }
 
-// HasTelephoneNumber returns a boolean if a field has been set.
-func (o *NumberOpenApiVO) HasTelephoneNumber() bool {
-	if o != nil && !IsNil(o.TelephoneNumber) {
+// HasId returns a boolean if a field has been set.
+func (o *NumberOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetTelephoneNumber gets a reference to the given string and assigns it to the TelephoneNumber field.
-func (o *NumberOpenApiVO) SetTelephoneNumber(v string) {
-	o.TelephoneNumber = &v
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *NumberOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
-// GetTelephoneNumberId returns the TelephoneNumberId field value if set, zero value otherwise.
-func (o *NumberOpenApiVO) GetTelephoneNumberId() string {
-	if o == nil || IsNil(o.TelephoneNumberId) {
+// GetNumber returns the Number field value if set, zero value otherwise.
+func (o *NumberOpenApiVO) GetNumber() string {
+	if o == nil || IsNil(o.Number) {
 		var ret string
 		return ret
 	}
-	return *o.TelephoneNumberId
+	return *o.Number
 }
 
-// GetTelephoneNumberIdOk returns a tuple with the TelephoneNumberId field value if set, nil otherwise
+// GetNumberOk returns a tuple with the Number field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *NumberOpenApiVO) GetTelephoneNumberIdOk() (*string, bool) {
-	if o == nil || IsNil(o.TelephoneNumberId) {
+func (o *NumberOpenApiVO) GetNumberOk() (*string, bool) {
+	if o == nil || IsNil(o.Number) {
 		return nil, false
 	}
-	return o.TelephoneNumberId, true
+	return o.Number, true
 }
 
-// HasTelephoneNumberId returns a boolean if a field has been set.
-func (o *NumberOpenApiVO) HasTelephoneNumberId() bool {
-	if o != nil && !IsNil(o.TelephoneNumberId) {
+// HasNumber returns a boolean if a field has been set.
+func (o *NumberOpenApiVO) HasNumber() bool {
+	if o != nil && !IsNil(o.Number) {
 		return true
 	}
 
 	return false
 }
 
-// SetTelephoneNumberId gets a reference to the given string and assigns it to the TelephoneNumberId field.
-func (o *NumberOpenApiVO) SetTelephoneNumberId(v string) {
-	o.TelephoneNumberId = &v
+// SetNumber gets a reference to the given string and assigns it to the Number field.
+func (o *NumberOpenApiVO) SetNumber(v string) {
+	o.Number = &v
 }
 
 func (o NumberOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -116,11 +116,11 @@ func (o NumberOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o NumberOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TelephoneNumber) {
-		toSerialize["telephone number"] = o.TelephoneNumber
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.TelephoneNumberId) {
-		toSerialize["telephone number id"] = o.TelephoneNumberId
+	if !IsNil(o.Number) {
+		toSerialize["number"] = o.Number
 	}
 	return toSerialize, nil
 }

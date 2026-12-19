@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **Mac** | Pointer to **string** | Client MAC address, like AA-BB-CC-DD-EE-FF. | [optional] 
 **Name** | Pointer to **string** | Client name. | [optional] 
 **Type** | Pointer to **string** | Client Type. | [optional] 
-**UplinkApInfo** | Pointer to [**TopologyClientUplinkApInfo**](TopologyClientUplinkApInfo.md) |  | [optional] 
-**UplinkGatewayInfo** | Pointer to [**TopologyClientUplinkGatewayInfo**](TopologyClientUplinkGatewayInfo.md) |  | [optional] 
-**UplinkSwitchInfo** | Pointer to [**TopologyClientUplinkSwitchInfo**](TopologyClientUplinkSwitchInfo.md) |  | [optional] 
+**UpApInfo** | Pointer to [**TopologyClientUplinkApInfo**](TopologyClientUplinkApInfo.md) | Uplink Information while Uplink Device is Ap. | [optional] 
+**UpGatewayInfo** | Pointer to [**TopologyClientUplinkGatewayInfo**](TopologyClientUplinkGatewayInfo.md) | Uplink Information while Uplink Device is Gateway. | [optional] 
+**UpSwitchInfo** | Pointer to [**TopologyClientUplinkSwitchInfo**](TopologyClientUplinkSwitchInfo.md) | Uplink Information while Uplink Device is Switch. | [optional] 
 **Wireless** | Pointer to **bool** | Whether the client is wireless. | [optional] 
 
 ## Methods
@@ -132,80 +132,80 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
-### GetUplinkApInfo
+### GetUpApInfo
 
-`func (o *TopologyClient) GetUplinkApInfo() TopologyClientUplinkApInfo`
+`func (o *TopologyClient) GetUpApInfo() TopologyClientUplinkApInfo`
 
-GetUplinkApInfo returns the UplinkApInfo field if non-nil, zero value otherwise.
+GetUpApInfo returns the UpApInfo field if non-nil, zero value otherwise.
 
-### GetUplinkApInfoOk
+### GetUpApInfoOk
 
-`func (o *TopologyClient) GetUplinkApInfoOk() (*TopologyClientUplinkApInfo, bool)`
+`func (o *TopologyClient) GetUpApInfoOk() (*TopologyClientUplinkApInfo, bool)`
 
-GetUplinkApInfoOk returns a tuple with the UplinkApInfo field if it's non-nil, zero value otherwise
+GetUpApInfoOk returns a tuple with the UpApInfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUplinkApInfo
+### SetUpApInfo
 
-`func (o *TopologyClient) SetUplinkApInfo(v TopologyClientUplinkApInfo)`
+`func (o *TopologyClient) SetUpApInfo(v TopologyClientUplinkApInfo)`
 
-SetUplinkApInfo sets UplinkApInfo field to given value.
+SetUpApInfo sets UpApInfo field to given value.
 
-### HasUplinkApInfo
+### HasUpApInfo
 
-`func (o *TopologyClient) HasUplinkApInfo() bool`
+`func (o *TopologyClient) HasUpApInfo() bool`
 
-HasUplinkApInfo returns a boolean if a field has been set.
+HasUpApInfo returns a boolean if a field has been set.
 
-### GetUplinkGatewayInfo
+### GetUpGatewayInfo
 
-`func (o *TopologyClient) GetUplinkGatewayInfo() TopologyClientUplinkGatewayInfo`
+`func (o *TopologyClient) GetUpGatewayInfo() TopologyClientUplinkGatewayInfo`
 
-GetUplinkGatewayInfo returns the UplinkGatewayInfo field if non-nil, zero value otherwise.
+GetUpGatewayInfo returns the UpGatewayInfo field if non-nil, zero value otherwise.
 
-### GetUplinkGatewayInfoOk
+### GetUpGatewayInfoOk
 
-`func (o *TopologyClient) GetUplinkGatewayInfoOk() (*TopologyClientUplinkGatewayInfo, bool)`
+`func (o *TopologyClient) GetUpGatewayInfoOk() (*TopologyClientUplinkGatewayInfo, bool)`
 
-GetUplinkGatewayInfoOk returns a tuple with the UplinkGatewayInfo field if it's non-nil, zero value otherwise
+GetUpGatewayInfoOk returns a tuple with the UpGatewayInfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUplinkGatewayInfo
+### SetUpGatewayInfo
 
-`func (o *TopologyClient) SetUplinkGatewayInfo(v TopologyClientUplinkGatewayInfo)`
+`func (o *TopologyClient) SetUpGatewayInfo(v TopologyClientUplinkGatewayInfo)`
 
-SetUplinkGatewayInfo sets UplinkGatewayInfo field to given value.
+SetUpGatewayInfo sets UpGatewayInfo field to given value.
 
-### HasUplinkGatewayInfo
+### HasUpGatewayInfo
 
-`func (o *TopologyClient) HasUplinkGatewayInfo() bool`
+`func (o *TopologyClient) HasUpGatewayInfo() bool`
 
-HasUplinkGatewayInfo returns a boolean if a field has been set.
+HasUpGatewayInfo returns a boolean if a field has been set.
 
-### GetUplinkSwitchInfo
+### GetUpSwitchInfo
 
-`func (o *TopologyClient) GetUplinkSwitchInfo() TopologyClientUplinkSwitchInfo`
+`func (o *TopologyClient) GetUpSwitchInfo() TopologyClientUplinkSwitchInfo`
 
-GetUplinkSwitchInfo returns the UplinkSwitchInfo field if non-nil, zero value otherwise.
+GetUpSwitchInfo returns the UpSwitchInfo field if non-nil, zero value otherwise.
 
-### GetUplinkSwitchInfoOk
+### GetUpSwitchInfoOk
 
-`func (o *TopologyClient) GetUplinkSwitchInfoOk() (*TopologyClientUplinkSwitchInfo, bool)`
+`func (o *TopologyClient) GetUpSwitchInfoOk() (*TopologyClientUplinkSwitchInfo, bool)`
 
-GetUplinkSwitchInfoOk returns a tuple with the UplinkSwitchInfo field if it's non-nil, zero value otherwise
+GetUpSwitchInfoOk returns a tuple with the UpSwitchInfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUplinkSwitchInfo
+### SetUpSwitchInfo
 
-`func (o *TopologyClient) SetUplinkSwitchInfo(v TopologyClientUplinkSwitchInfo)`
+`func (o *TopologyClient) SetUpSwitchInfo(v TopologyClientUplinkSwitchInfo)`
 
-SetUplinkSwitchInfo sets UplinkSwitchInfo field to given value.
+SetUpSwitchInfo sets UpSwitchInfo field to given value.
 
-### HasUplinkSwitchInfo
+### HasUpSwitchInfo
 
-`func (o *TopologyClient) HasUplinkSwitchInfo() bool`
+`func (o *TopologyClient) HasUpSwitchInfo() bool`
 
-HasUplinkSwitchInfo returns a boolean if a field has been set.
+HasUpSwitchInfo returns a boolean if a field has been set.
 
 ### GetWireless
 

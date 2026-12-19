@@ -27,8 +27,9 @@ type UpgradeScheduleQueryOpenApiVO struct {
 	Id *string `json:"id,omitempty"`
 	// Reboot Schedule name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Execution timeStamp(ms). Required when type is 0.
+	// Execution timeStamp(ms). Required when type is 0. Unit: millisecond.
 	NextExecuteTime *int64 `json:"nextExecuteTime,omitempty"`
+	// Execution occurrence setting. Required when type is 1.
 	OccurrenceTime *BaseScheduleTimeOpenApiVO `json:"occurrenceTime,omitempty"`
 	// Reboot Schedule status.
 	Status bool `json:"status"`

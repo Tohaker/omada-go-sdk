@@ -19,7 +19,9 @@ var _ MappedNullable = &TopApByRtDropVO{}
 
 // TopApByRtDropVO struct for TopApByRtDropVO
 type TopApByRtDropVO struct {
+	// Top APs by drop rate
 	TopApByDrop []TopModelBaseVO `json:"topApByDrop,omitempty"`
+	// Top APs by retry rate
 	TopApByRt []TopModelBaseVO `json:"topApByRt,omitempty"`
 }
 

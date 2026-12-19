@@ -19,9 +19,11 @@ var _ MappedNullable = &VpnSiteToSiteDetailOpenApiVO{}
 
 // VpnSiteToSiteDetailOpenApiVO struct for VpnSiteToSiteDetailOpenApiVO
 type VpnSiteToSiteDetailOpenApiVO struct {
+	// Advanced setting list of the VPN, only for IPSec type.
 	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Custom networks of the VPN.
 	CustomNetwork []IPSubnetsVO `json:"customNetwork,omitempty"`
+	// Setting of the IPSec failover.
 	FailoverSetting *IPsecFailoverSettingOpenApiVO `json:"failoverSetting,omitempty"`
 	// Gateway Feature Description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`

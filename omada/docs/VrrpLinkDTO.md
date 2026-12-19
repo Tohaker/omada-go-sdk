@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Blocked** | Pointer to **bool** | Whether The Link Is Blocked By STP Or Not | [optional] 
-**DownLink** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
-**Duplex** | Pointer to **int32** | Duplex | [optional] 
-**LinkSpeed** | Pointer to **int32** | LinkSpeed | [optional] 
-**UpLink** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**Blocked** | Pointer to **bool** | Whether the link is blocked by STP. The link is blocked when either endpoint port is blocked. | [optional] 
+**DownLink** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Downlink port information. | [optional] 
+**Duplex** | Pointer to **int32** | Duplex mode: 1 for half duplex and 2 for full duplex. | [optional] 
+**LinkSpeed** | Pointer to **int32** | Negotiated link speed: 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, and 4 for 10 Gbps. | [optional] 
+**UpLink** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Uplink port information. | [optional] 
 
 ## Methods
 

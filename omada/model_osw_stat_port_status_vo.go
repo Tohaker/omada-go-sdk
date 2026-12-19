@@ -17,7 +17,7 @@ import (
 // checks if the OswStatPortStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatPortStatusVO{}
 
-// OswStatPortStatusVO Port Status
+// OswStatPortStatusVO struct for OswStatPortStatusVO
 type OswStatPortStatusVO struct {
 	// LinkSpeed should be a value as follows: 1:10Mbps; 2:100Mbps; 3:1000Mbps; 4:10Gbps
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`

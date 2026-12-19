@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ipv4Dhcp** | Pointer to [**VirtualWanIpv4DhcpOpenApiVO**](VirtualWanIpv4DhcpOpenApiVO.md) |  | [optional] 
-**Ipv4Ipoa** | Pointer to [**VirtualWanIpv4IpoaOpenApiVO**](VirtualWanIpv4IpoaOpenApiVO.md) |  | [optional] 
-**Ipv4Pppoa** | Pointer to [**VirtualWanIpv4PppoaOpenApiVO**](VirtualWanIpv4PppoaOpenApiVO.md) |  | [optional] 
-**Ipv4Pppoe** | Pointer to [**VirtualWanIpv4PppoeOpenApiVO**](VirtualWanIpv4PppoeOpenApiVO.md) |  | [optional] 
-**Ipv4Static** | Pointer to [**VirtualWanIpv4StaticOpenApiVO**](VirtualWanIpv4StaticOpenApiVO.md) |  | [optional] 
+**Ipv4Dhcp** | Pointer to [**VirtualWanIpv4DhcpOpenApiVO**](VirtualWanIpv4DhcpOpenApiVO.md) | When the proto of IPv4 is dhcp, ipv4Dhcp cannot be empty. | [optional] 
+**Ipv4Ipoa** | Pointer to [**VirtualWanIpv4IpoaOpenApiVO**](VirtualWanIpv4IpoaOpenApiVO.md) | When the proto of IPv4 is ipoa, ipv4Ipoa cannot be empty. | [optional] 
+**Ipv4Pppoa** | Pointer to [**VirtualWanIpv4PppoaOpenApiVO**](VirtualWanIpv4PppoaOpenApiVO.md) | When the proto of IPv4 is pppoa, ipv4Pppoa cannot be empty. | [optional] 
+**Ipv4Pppoe** | Pointer to [**VirtualWanIpv4PppoeOpenApiVO**](VirtualWanIpv4PppoeOpenApiVO.md) | When the proto of IPv4 is pppoe, ipv4Pppoe cannot be empty. | [optional] 
+**Ipv4Static** | Pointer to [**VirtualWanIpv4StaticOpenApiVO**](VirtualWanIpv4StaticOpenApiVO.md) | When the proto of IPv4 is static, ipv4Static cannot be empty. | [optional] 
 **Proto** | **string** | Virtual WAN IPv4 protocol type: static, dhcp, pppoe for all connections; pppoa and ipoa options are only available for ADSL modulation connections. The configuration for the selected protocol type is required and must not be empty (e.g., ipv4Static for static). | 
 **QosTag** | Pointer to **int32** | Qos Tag. Parameter [qosTag] should between 0 and 7. | [optional] 
 **QosTagEnable** | **bool** | Whether to enable 802.1Q Tag. | 

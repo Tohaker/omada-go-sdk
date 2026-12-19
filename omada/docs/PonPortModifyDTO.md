@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoDetectInterval** | **int32** | Set the interval time for port traffic ONU detection, unit: minutes.AutoDetectInternal should be within the range of 1 to 100.Default value:15 | 
+**AutoDetectInterval** | **int32** | Set the interval time for port traffic ONU detection, unit: minutes. Unit: millisecond.AutoDetectInternal should be within the range of 1 to 100.Default value:15 | 
 **DbaCalculateMode** | Pointer to **string** | Configure the DBA calculation cycle mode. DbaCalculateMode should be a value as follows: MIN_DELAY:In minimum delay mode, the DBA calculation cycle is related to the number of T-CONTs. The more T-CONTs there are, the longer the calculation cycle. Under the premise that the bandwidth can complete the calculation, it is advisable to use as few calculation cycles as possible. When dealing with TDM services, the minimum delay mode must be selected; MAX_BW:In maximum bandwidth utilization mode, the DBA calculation cycle is allocated over multiple frames, with each frame lasting 125 µs. This method is suitable when the service does not have high delay requirements. | [optional] 
 **DownstreamFEC** | Pointer to **string** | Whether to start downstream FEC function of the port.DownstreamFEC should be a value as follows:DISABLE,ENABLE. | [optional] 
 **KeyExchangePeriod** | **int32** | Configure the downstream encryption ONT key update time. KeyExchangePeriod should be within the range of 0 to 60 minutes, where 0 means key update is disabled. | 
-**LongLaserOnuAutoDetect** | Pointer to **string** | Whether to enable port rogue ONU automatic detection function.LongLaserOnuAutoDetect should be a value as follows:DISABLE,ENABLE.Default value:DISABLE | [optional] 
-**LongLaserOnuAutoIsolate** | Pointer to **string** | Whether to enable port rogue ONU automatic isolation function.LongLaserOnuAutoIsolate should be a value as follows:DISABLE,ENABLE.Default value:DISABLE | [optional] 
+**LongLaserOnuAutoDetect** | Pointer to **string** | Long laser ONU auto detect should be a value as follows: DISABLE; ENABLE. Default value: DISABLE. | [optional] 
+**LongLaserOnuAutoIsolate** | Pointer to **string** | Long laser ONU auto isolate should be a value as follows: DISABLE; ENABLE. Default value: DISABLE. | [optional] 
 **MaxDistance** | **int32** | The maximum logical distance of the ONT.MaxDistance should be within the range of 1 to 60 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km. | 
 **MinDistance** | **int32** | The minimum logical distance of the ONT.MinDistance should be within the range of 1 to 40 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km. | 
 **PortId** | **string** | Port ID | 

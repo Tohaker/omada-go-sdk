@@ -21,12 +21,14 @@ var _ MappedNullable = &VoucherBriefOpenApiVO{}
 type VoucherBriefOpenApiVO struct {
 	// Voucher code
 	Code *string `json:"code,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Duration of one use, unit: minute. It should be within the range of 1–14400000.
 	Duration *int64 `json:"duration,omitempty"`
 	// The duration type of the voucher. It should be a value as follows: 0: Client duration, each client expires after the duration is used. 1: Voucher duration, after reaching the voucher duration, clients using the voucher will expire
 	DurationType *int32 `json:"durationType,omitempty"`
+	// ID of the voucher.
+	Id *string `json:"id,omitempty"`
 	// The number of limitations. It should be within the range of 1–999. If Parameter [limitType] is 0 or 1, [limitNum] should not be null.When Parameter [limitType] is 0, [limitNum] represents the maximum number of times this voucher can be used.When Parameter [limitType] is 1, [limitNum] represents the maximum number of users this voucher can be used at the same time.
 	LimitNum *int32 `json:"limitNum,omitempty"`
 	// The limitations of the voucher. It should be a value as follows: 0: Limited Usage Counts, 1: Limited Online Users, 2: Unlimited
@@ -198,6 +200,38 @@ func (o *VoucherBriefOpenApiVO) HasDurationType() bool {
 // SetDurationType gets a reference to the given int32 and assigns it to the DurationType field.
 func (o *VoucherBriefOpenApiVO) SetDurationType(v int32) {
 	o.DurationType = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *VoucherBriefOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoucherBriefOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *VoucherBriefOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *VoucherBriefOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLimitNum returns the LimitNum field value if set, zero value otherwise.
@@ -637,6 +671,9 @@ func (o VoucherBriefOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DurationType) {
 		toSerialize["durationType"] = o.DurationType
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LimitNum) {
 		toSerialize["limitNum"] = o.LimitNum

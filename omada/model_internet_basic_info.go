@@ -17,7 +17,7 @@ import (
 // checks if the InternetBasicInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &InternetBasicInfo{}
 
-// InternetBasicInfo Port info list
+// InternetBasicInfo struct for InternetBasicInfo
 type InternetBasicInfo struct {
 	// Port ID
 	PortId *string `json:"portId,omitempty"`

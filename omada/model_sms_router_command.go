@@ -21,14 +21,17 @@ var _ MappedNullable = &SmsRouterCommand{}
 
 // SmsRouterCommand struct for SmsRouterCommand
 type SmsRouterCommand struct {
+	// SMS command access control configuration.
 	Access *Access `json:"access,omitempty"`
 	// Whether to enable the allow list of the above functions, and only allow users in the list to interact with the device.
 	AccessEnable bool `json:"accessEnable"`
+	// SMS reboot command configuration.
 	Reboot *Reboot `json:"reboot,omitempty"`
 	// Whether to enable the control of device restart via SMS.
 	RebootEnable bool `json:"rebootEnable"`
-	// The SMS router command setting creation resource, such as: 0: new created, 1: from template, 2: override.
+	// The SMS router command setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override.
 	Resource *int32 `json:"resource,omitempty"`
+	// SMS status query command configuration.
 	Status *Status `json:"status,omitempty"`
 	// Whether to enable Viewing device-related information and WAN port-related information via SMS.
 	StatusEnable bool `json:"statusEnable"`

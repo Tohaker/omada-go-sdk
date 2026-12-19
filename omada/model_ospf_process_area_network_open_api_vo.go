@@ -19,7 +19,7 @@ import (
 // checks if the OspfProcessAreaNetworkOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OspfProcessAreaNetworkOpenApiVO{}
 
-// OspfProcessAreaNetworkOpenApiVO Up to 16 entries are allowed for the networkList.
+// OspfProcessAreaNetworkOpenApiVO struct for OspfProcessAreaNetworkOpenApiVO
 type OspfProcessAreaNetworkOpenApiVO struct {
 	// The IP address of the network.
 	Ip string `json:"ip"`

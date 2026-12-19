@@ -25,7 +25,7 @@ type InsightAPI interface {
 	/*
 	DeleteALLBatchFullChannelDetectHistory Delete all interference detection history
 
-	Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type InsightAPI interface {
 	/*
 	DeleteBatchFullChannelDetectHistory Delete the interference detection history
 
-	Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,12 +58,12 @@ type InsightAPI interface {
 	/*
 	ExportBatchFullChannelDetectResultData1 Export batch interference detection results
 
-	Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Export batch interference detection results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param historyId Customer ID
+	@param historyId The ID List of full channel detect
 	@return InsightAPIExportBatchFullChannelDetectResultData1Request
 	*/
 	ExportBatchFullChannelDetectResultData1(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIExportBatchFullChannelDetectResultData1Request
@@ -75,7 +75,7 @@ type InsightAPI interface {
 	/*
 	ExportFullChannelDetectResult Export interference detection results
 
-	Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Export interference detection results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,7 +92,7 @@ type InsightAPI interface {
 	/*
 	ExportRogueApsGlobal Export global Rogue AP scan results
 
-	Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Export global Rogue AP scan results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -107,12 +107,12 @@ type InsightAPI interface {
 	/*
 	GetBatchChannelLoadsResult Get channel utilization results of batch interference detection
 
-	Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param historyId Customer ID
+	@param historyId The ID List of full channel detect
 	@return InsightAPIGetBatchChannelLoadsResultRequest
 	*/
 	GetBatchChannelLoadsResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchChannelLoadsResultRequest
@@ -124,12 +124,12 @@ type InsightAPI interface {
 	/*
 	GetBatchFullChannelDetectApList Get the AP list of batch interference detection
 
-	Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param historyId AP MAC address, like AA-BB-CC-DD-EE-FF
+	@param historyId The ID List of full channel detect
 	@return InsightAPIGetBatchFullChannelDetectApListRequest
 	*/
 	GetBatchFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchFullChannelDetectApListRequest
@@ -139,9 +139,9 @@ type InsightAPI interface {
 	GetBatchFullChannelDetectApListExecute(r InsightAPIGetBatchFullChannelDetectApListRequest) (*OperationResponseBatchFullChannelDetectApListOpenApiVO, *http.Response, error)
 
 	/*
-	GetBatchFullChannelDetectStatus Get the interference detection status
+	GetBatchFullChannelDetectStatus Query the interference detection status
 
-	Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,31 +155,31 @@ type InsightAPI interface {
 	GetBatchFullChannelDetectStatusExecute(r InsightAPIGetBatchFullChannelDetectStatusRequest) (*OperationResponseListBatchFullChannelDetectStatusOpenApiVO, *http.Response, error)
 
 	/*
-	GetBatchInterferencesResult Get Batch Interferences Result
+	GetBatchInterferencesResult Get batch Interferences result
 
-	Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param historyId Customer ID
+	@param historyId The ID List of full channel detect
 	@return InsightAPIGetBatchInterferencesResultRequest
 	*/
 	GetBatchInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchInterferencesResultRequest
 
 	// GetBatchInterferencesResultExecute executes the request
-	//  @return OperationResponseListApInterference
-	GetBatchInterferencesResultExecute(r InsightAPIGetBatchInterferencesResultRequest) (*OperationResponseListApInterference, *http.Response, error)
+	//  @return OperationResponseGridVOApInterference
+	GetBatchInterferencesResultExecute(r InsightAPIGetBatchInterferencesResultRequest) (*OperationResponseGridVOApInterference, *http.Response, error)
 
 	/*
-	GetBatchWifiInterferencesResult Get WiFi interference results of batch interference detection
+	GetBatchWifiInterferencesResult Get Wi-Fi interference results of batch interference detection
 
-	Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get Wi-Fi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param historyId Customer ID
+	@param historyId The ID List of full channel detect
 	@return InsightAPIGetBatchWifiInterferencesResultRequest
 	*/
 	GetBatchWifiInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchWifiInterferencesResultRequest
@@ -191,7 +191,7 @@ type InsightAPI interface {
 	/*
 	GetChannelLoadResult Get channel utilization results of interference detection
 
-	Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -208,7 +208,7 @@ type InsightAPI interface {
 	/*
 	GetDisableFullChannelDetectApMacList Get the MAC list of APs that cannot perform interference detection
 
-	Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
+	Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support full channel detection.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -224,7 +224,7 @@ type InsightAPI interface {
 	/*
 	GetFullChannelDetectStatus Get the interference detection status of APs
 
-	Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -239,9 +239,26 @@ type InsightAPI interface {
 	GetFullChannelDetectStatusExecute(r InsightAPIGetFullChannelDetectStatusRequest) (*OperationResponseApFullChannelScanStatus, *http.Response, error)
 
 	/*
+	GetFullChannelDetectStatusForWirelessRouter Get the interference detection status of gateway
+
+	Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39381  -  Failed to query the scan status information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest
+	*/
+	GetFullChannelDetectStatusForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest
+
+	// GetFullChannelDetectStatusForWirelessRouterExecute executes the request
+	//  @return OperationResponseWirelessRouterFullChannelScanStatus
+	GetFullChannelDetectStatusForWirelessRouterExecute(r InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest) (*OperationResponseWirelessRouterFullChannelScanStatus, *http.Response, error)
+
+	/*
 	GetGridEnableFullChannelDetectApList Get the list of devices that can perform interference detection by page
 
-	Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -251,13 +268,13 @@ type InsightAPI interface {
 	GetGridEnableFullChannelDetectApList(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridEnableFullChannelDetectApListRequest
 
 	// GetGridEnableFullChannelDetectApListExecute executes the request
-	//  @return OperationResponseListEnableFullChannelDetectApInfoOpenApiVO
-	GetGridEnableFullChannelDetectApListExecute(r InsightAPIGetGridEnableFullChannelDetectApListRequest) (*OperationResponseListEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO
+	GetGridEnableFullChannelDetectApListExecute(r InsightAPIGetGridEnableFullChannelDetectApListRequest) (*OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridFullChannelDetectHistory Get the interference detection history by page
 
-	Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -273,24 +290,27 @@ type InsightAPI interface {
 	/*
 	GetGridOswRoutingTable Get switch routing table
 
-	Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@return InsightAPIGetGridOswRoutingTableRequest
+
+	Deprecated
 	*/
 	GetGridOswRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string) InsightAPIGetGridOswRoutingTableRequest
 
 	// GetGridOswRoutingTableExecute executes the request
 	//  @return OperationResponseGridVOOswRoutingOpenApiVO
+	// Deprecated
 	GetGridOswRoutingTableExecute(r InsightAPIGetGridOswRoutingTableRequest) (*OperationResponseGridVOOswRoutingOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridRogueAps Query the Rogue AP scan results
 
-	Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -306,7 +326,7 @@ type InsightAPI interface {
 	/*
 	GetGridRouting Get the routing table data interface
 
-	Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -323,40 +343,62 @@ type InsightAPI interface {
 	/*
 	GetGridStackRoutingTable Get stack routing table
 
-	Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return InsightAPIGetGridStackRoutingTableRequest
+
+	Deprecated
 	*/
 	GetGridStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string) InsightAPIGetGridStackRoutingTableRequest
 
 	// GetGridStackRoutingTableExecute executes the request
 	//  @return OperationResponseGridVOStackRoutingOpenApiVO
+	// Deprecated
 	GetGridStackRoutingTableExecute(r InsightAPIGetGridStackRoutingTableRequest) (*OperationResponseGridVOStackRoutingOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridVpnClientStatus Get VPN Client status list
 
-	Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return InsightAPIGetGridVpnClientStatusRequest
+
+	Deprecated
 	*/
 	GetGridVpnClientStatus(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnClientStatusRequest
 
 	// GetGridVpnClientStatusExecute executes the request
 	//  @return OperationResponseGridVOVpnTunnelStatusVO
+	// Deprecated
 	GetGridVpnClientStatusExecute(r InsightAPIGetGridVpnClientStatusRequest) (*OperationResponseGridVOVpnTunnelStatusVO, *http.Response, error)
 
 	/*
-	GetGridVpnIpSec Query the vpnStats ipsec list
+	GetGridVpnClientStatusV2 Get VPN client status list
 
-	Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return InsightAPIGetGridVpnClientStatusV2Request
+	*/
+	GetGridVpnClientStatusV2(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnClientStatusV2Request
+
+	// GetGridVpnClientStatusV2Execute executes the request
+	//  @return OperationResponseGridVOVpnTunnelStatusVO
+	GetGridVpnClientStatusV2Execute(r InsightAPIGetGridVpnClientStatusV2Request) (*OperationResponseGridVOVpnTunnelStatusVO, *http.Response, error)
+
+	/*
+	GetGridVpnIpSec Query the vpnStats IPSEC list
+
+	Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -372,7 +414,7 @@ type InsightAPI interface {
 	/*
 	GetGridVpnS2SPeersStatus Get VPN Site-to-Site's peers status list
 
-	Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -387,9 +429,9 @@ type InsightAPI interface {
 	GetGridVpnS2SPeersStatusExecute(r InsightAPIGetGridVpnS2SPeersStatusRequest) (*OperationResponseGetVpnResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error)
 
 	/*
-	GetGridVpnS2SStatus Get VPN Site-to-Site status list
+	GetGridVpnS2SStatus Get VPN site-to-site status list
 
-	Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -405,40 +447,79 @@ type InsightAPI interface {
 	/*
 	GetGridVpnServerClientsStatus Get VPN Server's clients status list
 
-	Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return InsightAPIGetGridVpnServerClientsStatusRequest
+
+	Deprecated
 	*/
 	GetGridVpnServerClientsStatus(ctx context.Context, omadacId string, siteId string, vpnId string) InsightAPIGetGridVpnServerClientsStatusRequest
 
 	// GetGridVpnServerClientsStatusExecute executes the request
 	//  @return OperationResponseGridVOVpnTunnelRemoteStatusVO
+	// Deprecated
 	GetGridVpnServerClientsStatusExecute(r InsightAPIGetGridVpnServerClientsStatusRequest) (*OperationResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error)
+
+	/*
+	GetGridVpnServerClientsStatusV2 Get VPN Server's clients status list
+
+	Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return InsightAPIGetGridVpnServerClientsStatusV2Request
+	*/
+	GetGridVpnServerClientsStatusV2(ctx context.Context, omadacId string, siteId string, vpnId string) InsightAPIGetGridVpnServerClientsStatusV2Request
+
+	// GetGridVpnServerClientsStatusV2Execute executes the request
+	//  @return OperationResponseGridVOVpnTunnelRemoteStatusVO
+	GetGridVpnServerClientsStatusV2Execute(r InsightAPIGetGridVpnServerClientsStatusV2Request) (*OperationResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error)
 
 	/*
 	GetGridVpnServerStatus Get VPN Server status list
 
-	Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return InsightAPIGetGridVpnServerStatusRequest
+
+	Deprecated
 	*/
 	GetGridVpnServerStatus(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnServerStatusRequest
 
 	// GetGridVpnServerStatusExecute executes the request
 	//  @return OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+	// Deprecated
 	GetGridVpnServerStatusExecute(r InsightAPIGetGridVpnServerStatusRequest) (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error)
+
+	/*
+	GetGridVpnServerStatusV2 Get VPN server status list
+
+	Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return InsightAPIGetGridVpnServerStatusV2Request
+	*/
+	GetGridVpnServerStatusV2(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnServerStatusV2Request
+
+	// GetGridVpnServerStatusV2Execute executes the request
+	//  @return OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+	GetGridVpnServerStatusV2Execute(r InsightAPIGetGridVpnServerStatusV2Request) (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error)
 
 	/*
 	GetGridVpnTunnel Query the vpnStats tunnel list
 
-	Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -452,9 +533,9 @@ type InsightAPI interface {
 	GetGridVpnTunnelExecute(r InsightAPIGetGridVpnTunnelRequest) (*OperationResponseGridVOOsgVpnTunnelOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridWidsData Query the Wireless IDS entry list
+	GetGridWidsData Query the wireless IDS entry list
 
-	Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Query the Wireless IDS entry list<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -468,9 +549,9 @@ type InsightAPI interface {
 	GetGridWidsDataExecute(r InsightAPIGetGridWidsDataRequest) (*OperationResponseGridVOWidsDataOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridWifiInterfResult  Get WiFi interference results of interference detection
+	GetGridWifiInterfResult  Get Wi-Fi interference results of interference detection
 
-	 Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	 Get Wi-Fi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -485,9 +566,26 @@ type InsightAPI interface {
 	GetGridWifiInterfResultExecute(r InsightAPIGetGridWifiInterfResultRequest) (*OperationResponseGridVOApWifiInterferenceResult, *http.Response, error)
 
 	/*
-	GetGridWipsBlackList Get the dynamic blacklist entry data of Wireless IDS
+	GetGridWifiInterfResultForWirelessRouter  Get Wi-Fi interference results of interference detection
 
-	Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	 Get Wi-Fi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39378  -  No history data of full channel detection.<br/>-39379  -  Full channel detect scanning failed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return InsightAPIGetGridWifiInterfResultForWirelessRouterRequest
+	*/
+	GetGridWifiInterfResultForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPIGetGridWifiInterfResultForWirelessRouterRequest
+
+	// GetGridWifiInterfResultForWirelessRouterExecute executes the request
+	//  @return OperationResponseGridVOWirelessRouterWifiInterferenceResult
+	GetGridWifiInterfResultForWirelessRouterExecute(r InsightAPIGetGridWifiInterfResultForWirelessRouterRequest) (*OperationResponseGridVOWirelessRouterWifiInterferenceResult, *http.Response, error)
+
+	/*
+	GetGridWipsBlackList Get the dynamic blacklist entry data of wireless IDS
+
+	Get the dynamic blacklist entry data of Wireless IDS<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -501,9 +599,9 @@ type InsightAPI interface {
 	GetGridWipsBlackListExecute(r InsightAPIGetGridWipsBlackListRequest) (*OperationResponseGridVOWipsBlackListOpenApiVO, *http.Response, error)
 
 	/*
-	GetInterfResult Get Interference result
+	GetInterfResult Get interference result
 
-	Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -514,13 +612,13 @@ type InsightAPI interface {
 	GetInterfResult(ctx context.Context, omadacId string, siteId string, apMac string) InsightAPIGetInterfResultRequest
 
 	// GetInterfResultExecute executes the request
-	//  @return OperationResponseApInterference
-	GetInterfResultExecute(r InsightAPIGetInterfResultRequest) (*OperationResponseApInterference, *http.Response, error)
+	//  @return OperationResponseGridVOApInterference
+	GetInterfResultExecute(r InsightAPIGetInterfResultRequest) (*OperationResponseGridVOApInterference, *http.Response, error)
 
 	/*
-	GetPortForwardStatus Get Port Forwarding Status
+	GetPortForwardStatus Get port forwarding status
 
-	Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -537,7 +635,7 @@ type InsightAPI interface {
 	/*
 	GetSpectralScanHistoryResult Get history results of environment scanning
 
-	Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -548,13 +646,13 @@ type InsightAPI interface {
 	GetSpectralScanHistoryResult(ctx context.Context, omadacId string, siteId string, apMac string) InsightAPIGetSpectralScanHistoryResultRequest
 
 	// GetSpectralScanHistoryResultExecute executes the request
-	//  @return OperationResponse
-	GetSpectralScanHistoryResultExecute(r InsightAPIGetSpectralScanHistoryResultRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseString
+	GetSpectralScanHistoryResultExecute(r InsightAPIGetSpectralScanHistoryResultRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
 	GetSpectralScanResult Get current results of environment scanning
 
-	Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -565,18 +663,52 @@ type InsightAPI interface {
 	GetSpectralScanResult(ctx context.Context, omadacId string, siteId string, apMac string) InsightAPIGetSpectralScanResultRequest
 
 	// GetSpectralScanResultExecute executes the request
-	//  @return OperationResponse
-	GetSpectralScanResultExecute(r InsightAPIGetSpectralScanResultRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseSpectralScanVO
+	GetSpectralScanResultExecute(r InsightAPIGetSpectralScanResultRequest) (*OperationResponseSpectralScanVO, *http.Response, error)
 
 	/*
-	RemoveWipsBlackList Remove the specified Device MAC from the blacklist of the reported device
+	GetStackRoutingTable Get stack routing table
 
-	Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param mac Mac Address
+	@param stackId Stack ID
+	@return InsightAPIGetStackRoutingTableRequest
+	*/
+	GetStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string) InsightAPIGetStackRoutingTableRequest
+
+	// GetStackRoutingTableExecute executes the request
+	//  @return OperationResponseGridVOStackRoutingOpenApiVO
+	GetStackRoutingTableExecute(r InsightAPIGetStackRoutingTableRequest) (*OperationResponseGridVOStackRoutingOpenApiVO, *http.Response, error)
+
+	/*
+	GetSwitchRoutingTable Get switch routing table
+
+	Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@return InsightAPIGetSwitchRoutingTableRequest
+	*/
+	GetSwitchRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string) InsightAPIGetSwitchRoutingTableRequest
+
+	// GetSwitchRoutingTableExecute executes the request
+	//  @return OperationResponseGridVOOswRoutingOpenApiVO
+	GetSwitchRoutingTableExecute(r InsightAPIGetSwitchRoutingTableRequest) (*OperationResponseGridVOOswRoutingOpenApiVO, *http.Response, error)
+
+	/*
+	RemoveWipsBlackList Remove the specified device MAC from the blacklist of the reported device
+
+	Remove the specified Device MAC from the blacklist of the reported device<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param mac MAC address, like AA-BB-CC-DD-EE-FF
 	@return InsightAPIRemoveWipsBlackListRequest
 	*/
 	RemoveWipsBlackList(ctx context.Context, omadacId string, siteId string, mac string) InsightAPIRemoveWipsBlackListRequest
@@ -588,7 +720,7 @@ type InsightAPI interface {
 	/*
 	ScanRogueAps Scan Rogue APs
 
-	Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page Modify<br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -604,7 +736,7 @@ type InsightAPI interface {
 	/*
 	StartBatchFullChannelDetect Enable batch interference detection
 
-	Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -620,7 +752,7 @@ type InsightAPI interface {
 	/*
 	StopSpectralScan Stop environment scanning
 
-	Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Stop environment scanning<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -635,9 +767,9 @@ type InsightAPI interface {
 	StopSpectralScanExecute(r InsightAPIStopSpectralScanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	TerminateVpnTunnel Terminating vpn tunnel
+	TerminateVpnTunnel Terminating VPN tunnel
 
-	Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Terminating VPN tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -653,7 +785,7 @@ type InsightAPI interface {
 	/*
 	TriggerFullChannelDetect Enable interference detection
 
-	Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -668,9 +800,26 @@ type InsightAPI interface {
 	TriggerFullChannelDetectExecute(r InsightAPITriggerFullChannelDetectRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	TriggerFullChannelDetectForWirelessRouter Enable interference detection
+
+	Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return InsightAPITriggerFullChannelDetectForWirelessRouterRequest
+	*/
+	TriggerFullChannelDetectForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPITriggerFullChannelDetectForWirelessRouterRequest
+
+	// TriggerFullChannelDetectForWirelessRouterExecute executes the request
+	//  @return OperationResponseWithoutResult
+	TriggerFullChannelDetectForWirelessRouterExecute(r InsightAPITriggerFullChannelDetectForWirelessRouterRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	TriggerSpectralScan Enable environment scanning
 
-	Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Enable environment scanning<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -702,7 +851,7 @@ func (r InsightAPIDeleteALLBatchFullChannelDetectHistoryRequest) Execute() (*Ope
 /*
 DeleteALLBatchFullChannelDetectHistory Delete all interference detection history
 
-Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Delete all interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -824,7 +973,7 @@ func (r InsightAPIDeleteBatchFullChannelDetectHistoryRequest) Execute() (*Operat
 /*
 DeleteBatchFullChannelDetectHistory Delete the interference detection history
 
-Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Delete the interference detection history<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -943,7 +1092,7 @@ type InsightAPIExportBatchFullChannelDetectResultData1Request struct {
 	format *int32
 }
 
-// export data format
+// File format. 0: CSV, 1: XLSX
 func (r InsightAPIExportBatchFullChannelDetectResultData1Request) Format(format int32) InsightAPIExportBatchFullChannelDetectResultData1Request {
 	r.format = &format
 	return r
@@ -956,12 +1105,12 @@ func (r InsightAPIExportBatchFullChannelDetectResultData1Request) Execute() (*Op
 /*
 ExportBatchFullChannelDetectResultData1 Export batch interference detection results
 
-Export batch interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Export batch interference detection results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param historyId Customer ID
+ @param historyId The ID List of full channel detect
  @return InsightAPIExportBatchFullChannelDetectResultData1Request
 */
 func (a *InsightAPIService) ExportBatchFullChannelDetectResultData1(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIExportBatchFullChannelDetectResultData1Request {
@@ -1079,7 +1228,7 @@ type InsightAPIExportFullChannelDetectResultRequest struct {
 	format *int32
 }
 
-// export data format
+// File format. 0: CSV, 1: XLSX
 func (r InsightAPIExportFullChannelDetectResultRequest) Format(format int32) InsightAPIExportFullChannelDetectResultRequest {
 	r.format = &format
 	return r
@@ -1092,7 +1241,7 @@ func (r InsightAPIExportFullChannelDetectResultRequest) Execute() (*OperationRes
 /*
 ExportFullChannelDetectResult Export interference detection results
 
-Export interference detection results<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Export interference detection results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1225,7 +1374,7 @@ func (r InsightAPIExportRogueApsGlobalRequest) Execute() (*OperationResponseWith
 /*
 ExportRogueApsGlobal Export global Rogue AP scan results
 
-Export global Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Export global Rogue AP scan results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1343,7 +1492,7 @@ type InsightAPIGetBatchChannelLoadsResultRequest struct {
 	mac *string
 }
 
-// Mac Address, like AA-BB-CC-DD-EE-FF
+// MAC address, like AA-BB-CC-DD-EE-FF
 func (r InsightAPIGetBatchChannelLoadsResultRequest) Mac(mac string) InsightAPIGetBatchChannelLoadsResultRequest {
 	r.mac = &mac
 	return r
@@ -1356,12 +1505,12 @@ func (r InsightAPIGetBatchChannelLoadsResultRequest) Execute() (*OperationRespon
 /*
 GetBatchChannelLoadsResult Get channel utilization results of batch interference detection
 
-Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get channel utilization results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param historyId Customer ID
+ @param historyId The ID List of full channel detect
  @return InsightAPIGetBatchChannelLoadsResultRequest
 */
 func (a *InsightAPIService) GetBatchChannelLoadsResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchChannelLoadsResultRequest {
@@ -1485,12 +1634,12 @@ func (r InsightAPIGetBatchFullChannelDetectApListRequest) Execute() (*OperationR
 /*
 GetBatchFullChannelDetectApList Get the AP list of batch interference detection
 
-Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get the AP list of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param historyId AP MAC address, like AA-BB-CC-DD-EE-FF
+ @param historyId The ID List of full channel detect
  @return InsightAPIGetBatchFullChannelDetectApListRequest
 */
 func (a *InsightAPIService) GetBatchFullChannelDetectApList(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchFullChannelDetectApListRequest {
@@ -1613,9 +1762,9 @@ func (r InsightAPIGetBatchFullChannelDetectStatusRequest) Execute() (*OperationR
 }
 
 /*
-GetBatchFullChannelDetectStatus Get the interference detection status
+GetBatchFullChannelDetectStatus Query the interference detection status
 
-Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get the interference detection status<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1737,31 +1886,31 @@ type InsightAPIGetBatchInterferencesResultRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetBatchInterferencesResultRequest) Page(page int32) InsightAPIGetBatchInterferencesResultRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetBatchInterferencesResultRequest) PageSize(pageSize int32) InsightAPIGetBatchInterferencesResultRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r InsightAPIGetBatchInterferencesResultRequest) Execute() (*OperationResponseListApInterference, *http.Response, error) {
+func (r InsightAPIGetBatchInterferencesResultRequest) Execute() (*OperationResponseGridVOApInterference, *http.Response, error) {
 	return r.ApiService.GetBatchInterferencesResultExecute(r)
 }
 
 /*
-GetBatchInterferencesResult Get Batch Interferences Result
+GetBatchInterferencesResult Get batch Interferences result
 
-Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get Batch Interferences Result<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param historyId Customer ID
+ @param historyId The ID List of full channel detect
  @return InsightAPIGetBatchInterferencesResultRequest
 */
 func (a *InsightAPIService) GetBatchInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchInterferencesResultRequest {
@@ -1775,13 +1924,13 @@ func (a *InsightAPIService) GetBatchInterferencesResult(ctx context.Context, oma
 }
 
 // Execute executes the request
-//  @return OperationResponseListApInterference
-func (a *InsightAPIService) GetBatchInterferencesResultExecute(r InsightAPIGetBatchInterferencesResultRequest) (*OperationResponseListApInterference, *http.Response, error) {
+//  @return OperationResponseGridVOApInterference
+func (a *InsightAPIService) GetBatchInterferencesResultExecute(r InsightAPIGetBatchInterferencesResultRequest) (*OperationResponseGridVOApInterference, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListApInterference
+		localVarReturnValue  *OperationResponseGridVOApInterference
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetBatchInterferencesResult")
@@ -1797,15 +1946,21 @@ func (a *InsightAPIService) GetBatchInterferencesResultExecute(r InsightAPIGetBa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1880,28 +2035,28 @@ type InsightAPIGetBatchWifiInterferencesResultRequest struct {
 	omadacId string
 	siteId string
 	historyId string
+	filtersType *string
 	page *int32
 	pageSize *int32
-	filtersType *string
 	filtersRadioId *string
 	filtersMac *string
-}
-
-// Start page number. Start from 1.
-func (r InsightAPIGetBatchWifiInterferencesResultRequest) Page(page int32) InsightAPIGetBatchWifiInterferencesResultRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r InsightAPIGetBatchWifiInterferencesResultRequest) PageSize(pageSize int32) InsightAPIGetBatchWifiInterferencesResultRequest {
-	r.pageSize = &pageSize
-	return r
 }
 
 // Filter query parameters, support field wifi-interference result type. 0: all device; 1: one device.
 func (r InsightAPIGetBatchWifiInterferencesResultRequest) FiltersType(filtersType string) InsightAPIGetBatchWifiInterferencesResultRequest {
 	r.filtersType = &filtersType
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetBatchWifiInterferencesResultRequest) Page(page int32) InsightAPIGetBatchWifiInterferencesResultRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetBatchWifiInterferencesResultRequest) PageSize(pageSize int32) InsightAPIGetBatchWifiInterferencesResultRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1922,14 +2077,14 @@ func (r InsightAPIGetBatchWifiInterferencesResultRequest) Execute() (*OperationR
 }
 
 /*
-GetBatchWifiInterferencesResult Get WiFi interference results of batch interference detection
+GetBatchWifiInterferencesResult Get Wi-Fi interference results of batch interference detection
 
-Get WiFi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get Wi-Fi interference results of batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param historyId Customer ID
+ @param historyId The ID List of full channel detect
  @return InsightAPIGetBatchWifiInterferencesResultRequest
 */
 func (a *InsightAPIService) GetBatchWifiInterferencesResult(ctx context.Context, omadacId string, siteId string, historyId string) InsightAPIGetBatchWifiInterferencesResultRequest {
@@ -1965,18 +2120,24 @@ func (a *InsightAPIService) GetBatchWifiInterferencesResultExecute(r InsightAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersType == nil {
 		return localVarReturnValue, nil, reportError("filtersType is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.type", r.filtersType, "form", "")
 	if r.filtersRadioId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.radioId", r.filtersRadioId, "form", "")
@@ -2067,7 +2228,7 @@ func (r InsightAPIGetChannelLoadResultRequest) Execute() (*OperationResponseApCh
 /*
 GetChannelLoadResult Get channel utilization results of interference detection
 
-Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get channel utilization results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2191,7 +2352,7 @@ func (r InsightAPIGetDisableFullChannelDetectApMacListRequest) Execute() (*Opera
 /*
 GetDisableFullChannelDetectApMacList Get the MAC list of APs that cannot perform interference detection
 
-Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support interference detection.
+Get the MAC list of APs that cannot perform interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39377  -  Failed to obtain the list of APs that support full channel detection.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2313,7 +2474,7 @@ func (r InsightAPIGetFullChannelDetectStatusRequest) Execute() (*OperationRespon
 /*
 GetFullChannelDetectStatus Get the interference detection status of APs
 
-Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2423,6 +2584,131 @@ func (a *InsightAPIService) GetFullChannelDetectStatusExecute(r InsightAPIGetFul
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+}
+
+func (r InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest) Execute() (*OperationResponseWirelessRouterFullChannelScanStatus, *http.Response, error) {
+	return r.ApiService.GetFullChannelDetectStatusForWirelessRouterExecute(r)
+}
+
+/*
+GetFullChannelDetectStatusForWirelessRouter Get the interference detection status of gateway
+
+Get Full Channel Detect Status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39381  -  Failed to query the scan status information.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest
+*/
+func (a *InsightAPIService) GetFullChannelDetectStatusForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest {
+	return InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWirelessRouterFullChannelScanStatus
+func (a *InsightAPIService) GetFullChannelDetectStatusForWirelessRouterExecute(r InsightAPIGetFullChannelDetectStatusForWirelessRouterRequest) (*OperationResponseWirelessRouterFullChannelScanStatus, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWirelessRouterFullChannelScanStatus
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetFullChannelDetectStatusForWirelessRouter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type InsightAPIGetGridEnableFullChannelDetectApListRequest struct {
 	ctx context.Context
 	ApiService InsightAPI
@@ -2432,26 +2718,26 @@ type InsightAPIGetGridEnableFullChannelDetectApListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridEnableFullChannelDetectApListRequest) Page(page int32) InsightAPIGetGridEnableFullChannelDetectApListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridEnableFullChannelDetectApListRequest) PageSize(pageSize int32) InsightAPIGetGridEnableFullChannelDetectApListRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r InsightAPIGetGridEnableFullChannelDetectApListRequest) Execute() (*OperationResponseListEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error) {
+func (r InsightAPIGetGridEnableFullChannelDetectApListRequest) Execute() (*OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridEnableFullChannelDetectApListExecute(r)
 }
 
 /*
 GetGridEnableFullChannelDetectApList Get the list of devices that can perform interference detection by page
 
-Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get the list of devices that can perform interference detection by page<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2468,13 +2754,13 @@ func (a *InsightAPIService) GetGridEnableFullChannelDetectApList(ctx context.Con
 }
 
 // Execute executes the request
-//  @return OperationResponseListEnableFullChannelDetectApInfoOpenApiVO
-func (a *InsightAPIService) GetGridEnableFullChannelDetectApListExecute(r InsightAPIGetGridEnableFullChannelDetectApListRequest) (*OperationResponseListEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO
+func (a *InsightAPIService) GetGridEnableFullChannelDetectApListExecute(r InsightAPIGetGridEnableFullChannelDetectApListRequest) (*OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListEnableFullChannelDetectApInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetGridEnableFullChannelDetectApList")
@@ -2489,15 +2775,21 @@ func (a *InsightAPIService) GetGridEnableFullChannelDetectApListExecute(r Insigh
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2575,13 +2867,13 @@ type InsightAPIGetGridFullChannelDetectHistoryRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridFullChannelDetectHistoryRequest) Page(page int32) InsightAPIGetGridFullChannelDetectHistoryRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridFullChannelDetectHistoryRequest) PageSize(pageSize int32) InsightAPIGetGridFullChannelDetectHistoryRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2594,7 +2886,7 @@ func (r InsightAPIGetGridFullChannelDetectHistoryRequest) Execute() (*OperationR
 /*
 GetGridFullChannelDetectHistory Get the interference detection history by page
 
-Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get the interference detection history by page<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2632,15 +2924,21 @@ func (a *InsightAPIService) GetGridFullChannelDetectHistoryExecute(r InsightAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2722,13 +3020,13 @@ type InsightAPIGetGridOswRoutingTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridOswRoutingTableRequest) Page(page int32) InsightAPIGetGridOswRoutingTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 10.
 func (r InsightAPIGetGridOswRoutingTableRequest) PageSize(pageSize int32) InsightAPIGetGridOswRoutingTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2759,13 +3057,15 @@ func (r InsightAPIGetGridOswRoutingTableRequest) Execute() (*OperationResponseGr
 /*
 GetGridOswRoutingTable Get switch routing table
 
-Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @return InsightAPIGetGridOswRoutingTableRequest
+
+Deprecated
 */
 func (a *InsightAPIService) GetGridOswRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string) InsightAPIGetGridOswRoutingTableRequest {
 	return InsightAPIGetGridOswRoutingTableRequest{
@@ -2779,6 +3079,7 @@ func (a *InsightAPIService) GetGridOswRoutingTable(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseGridVOOswRoutingOpenApiVO
+// Deprecated
 func (a *InsightAPIService) GetGridOswRoutingTableExecute(r InsightAPIGetGridOswRoutingTableRequest) (*OperationResponseGridVOOswRoutingOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2800,15 +3101,21 @@ func (a *InsightAPIService) GetGridOswRoutingTableExecute(r InsightAPIGetGridOsw
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsDestinationIp != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.destinationIp", r.sortsDestinationIp, "form", "")
 	}
@@ -2895,13 +3202,13 @@ type InsightAPIGetGridRogueApsRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridRogueApsRequest) Page(page int32) InsightAPIGetGridRogueApsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridRogueApsRequest) PageSize(pageSize int32) InsightAPIGetGridRogueApsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2914,7 +3221,7 @@ func (r InsightAPIGetGridRogueApsRequest) Execute() (*OperationResponseGridVORog
 /*
 GetGridRogueAps Query the Rogue AP scan results
 
-Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Query the Rogue AP scan results<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2952,15 +3259,21 @@ func (a *InsightAPIService) GetGridRogueApsExecute(r InsightAPIGetGridRogueApsRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3039,13 +3352,13 @@ type InsightAPIGetGridRoutingRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridRoutingRequest) Page(page int32) InsightAPIGetGridRoutingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridRoutingRequest) PageSize(pageSize int32) InsightAPIGetGridRoutingRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3058,7 +3371,7 @@ func (r InsightAPIGetGridRoutingRequest) Execute() (*OperationResponseGridVOOswR
 /*
 GetGridRouting Get the routing table data interface
 
-Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get the routing table data interface<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3099,15 +3412,21 @@ func (a *InsightAPIService) GetGridRoutingExecute(r InsightAPIGetGridRoutingRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3189,13 +3508,13 @@ type InsightAPIGetGridStackRoutingTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridStackRoutingTableRequest) Page(page int32) InsightAPIGetGridStackRoutingTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridStackRoutingTableRequest) PageSize(pageSize int32) InsightAPIGetGridStackRoutingTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3226,13 +3545,15 @@ func (r InsightAPIGetGridStackRoutingTableRequest) Execute() (*OperationResponse
 /*
 GetGridStackRoutingTable Get stack routing table
 
-Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return InsightAPIGetGridStackRoutingTableRequest
+
+Deprecated
 */
 func (a *InsightAPIService) GetGridStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string) InsightAPIGetGridStackRoutingTableRequest {
 	return InsightAPIGetGridStackRoutingTableRequest{
@@ -3246,6 +3567,7 @@ func (a *InsightAPIService) GetGridStackRoutingTable(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseGridVOStackRoutingOpenApiVO
+// Deprecated
 func (a *InsightAPIService) GetGridStackRoutingTableExecute(r InsightAPIGetGridStackRoutingTableRequest) (*OperationResponseGridVOStackRoutingOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3267,15 +3589,21 @@ func (a *InsightAPIService) GetGridStackRoutingTableExecute(r InsightAPIGetGridS
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsDestinationIp != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.destinationIp", r.sortsDestinationIp, "form", "")
 	}
@@ -3369,13 +3697,13 @@ func (r InsightAPIGetGridVpnClientStatusRequest) FiltersVpnType(filtersVpnType s
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridVpnClientStatusRequest) Page(page int32) InsightAPIGetGridVpnClientStatusRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridVpnClientStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnClientStatusRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3388,12 +3716,14 @@ func (r InsightAPIGetGridVpnClientStatusRequest) Execute() (*OperationResponseGr
 /*
 GetGridVpnClientStatus Get VPN Client status list
 
-Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return InsightAPIGetGridVpnClientStatusRequest
+
+Deprecated
 */
 func (a *InsightAPIService) GetGridVpnClientStatus(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnClientStatusRequest {
 	return InsightAPIGetGridVpnClientStatusRequest{
@@ -3406,6 +3736,7 @@ func (a *InsightAPIService) GetGridVpnClientStatus(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseGridVOVpnTunnelStatusVO
+// Deprecated
 func (a *InsightAPIService) GetGridVpnClientStatusExecute(r InsightAPIGetGridVpnClientStatusRequest) (*OperationResponseGridVOVpnTunnelStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3429,16 +3760,182 @@ func (a *InsightAPIService) GetGridVpnClientStatusExecute(r InsightAPIGetGridVpn
 	if r.filtersVpnType == nil {
 		return localVarReturnValue, nil, reportError("filtersVpnType is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InsightAPIGetGridVpnClientStatusV2Request struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	filtersVpnType *string
+	page *int32
+	pageSize *int32
+}
+
+// Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard.
+func (r InsightAPIGetGridVpnClientStatusV2Request) FiltersVpnType(filtersVpnType string) InsightAPIGetGridVpnClientStatusV2Request {
+	r.filtersVpnType = &filtersVpnType
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnClientStatusV2Request) Page(page int32) InsightAPIGetGridVpnClientStatusV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnClientStatusV2Request) PageSize(pageSize int32) InsightAPIGetGridVpnClientStatusV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r InsightAPIGetGridVpnClientStatusV2Request) Execute() (*OperationResponseGridVOVpnTunnelStatusVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnClientStatusV2Execute(r)
+}
+
+/*
+GetGridVpnClientStatusV2 Get VPN client status list
+
+Get VPN Client status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return InsightAPIGetGridVpnClientStatusV2Request
+*/
+func (a *InsightAPIService) GetGridVpnClientStatusV2(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnClientStatusV2Request {
+	return InsightAPIGetGridVpnClientStatusV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOVpnTunnelStatusVO
+func (a *InsightAPIService) GetGridVpnClientStatusV2Execute(r InsightAPIGetGridVpnClientStatusV2Request) (*OperationResponseGridVOVpnTunnelStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOVpnTunnelStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetGridVpnClientStatusV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersVpnType == nil {
+		return localVarReturnValue, nil, reportError("filtersVpnType is required and must be specified")
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3516,13 +4013,13 @@ type InsightAPIGetGridVpnIpSecRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridVpnIpSecRequest) Page(page int32) InsightAPIGetGridVpnIpSecRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridVpnIpSecRequest) PageSize(pageSize int32) InsightAPIGetGridVpnIpSecRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3533,9 +4030,9 @@ func (r InsightAPIGetGridVpnIpSecRequest) Execute() (*OperationResponseGridVOOsg
 }
 
 /*
-GetGridVpnIpSec Query the vpnStats ipsec list
+GetGridVpnIpSec Query the vpnStats IPSEC list
 
-Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Query the vpnStats ipsec list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3573,15 +4070,21 @@ func (a *InsightAPIService) GetGridVpnIpSecExecute(r InsightAPIGetGridVpnIpSecRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3656,22 +4159,10 @@ type InsightAPIGetGridVpnS2SPeersStatusRequest struct {
 	omadacId string
 	siteId string
 	vpnId string
-	page *int32
-	pageSize *int32
 	filtersStatus *string
 	searchKey *string
-}
-
-// Start page number. Start from 1.
-func (r InsightAPIGetGridVpnS2SPeersStatusRequest) Page(page int32) InsightAPIGetGridVpnS2SPeersStatusRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r InsightAPIGetGridVpnS2SPeersStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnS2SPeersStatusRequest {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field status. 0: disconnected; 1: connected.
@@ -3680,9 +4171,21 @@ func (r InsightAPIGetGridVpnS2SPeersStatusRequest) FiltersStatus(filtersStatus s
 	return r
 }
 
-// searchKey
+// Fuzzy query parameters, support field name,remoteIp.
 func (r InsightAPIGetGridVpnS2SPeersStatusRequest) SearchKey(searchKey string) InsightAPIGetGridVpnS2SPeersStatusRequest {
 	r.searchKey = &searchKey
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnS2SPeersStatusRequest) Page(page int32) InsightAPIGetGridVpnS2SPeersStatusRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnS2SPeersStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnS2SPeersStatusRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -3693,7 +4196,7 @@ func (r InsightAPIGetGridVpnS2SPeersStatusRequest) Execute() (*OperationResponse
 /*
 GetGridVpnS2SPeersStatus Get VPN Site-to-Site's peers status list
 
-Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Site-to-Site's peers status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3734,12 +4237,6 @@ func (a *InsightAPIService) GetGridVpnS2SPeersStatusExecute(r InsightAPIGetGridV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.filtersStatus != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
@@ -3747,8 +4244,20 @@ func (a *InsightAPIService) GetGridVpnS2SPeersStatusExecute(r InsightAPIGetGridV
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3833,13 +4342,13 @@ func (r InsightAPIGetGridVpnS2SStatusRequest) FiltersVpnType(filtersVpnType stri
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridVpnS2SStatusRequest) Page(page int32) InsightAPIGetGridVpnS2SStatusRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridVpnS2SStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnS2SStatusRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3850,9 +4359,9 @@ func (r InsightAPIGetGridVpnS2SStatusRequest) Execute() (*OperationResponseGetVp
 }
 
 /*
-GetGridVpnS2SStatus Get VPN Site-to-Site status list
+GetGridVpnS2SStatus Get VPN site-to-site status list
 
-Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Site-to-Site status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3893,16 +4402,22 @@ func (a *InsightAPIService) GetGridVpnS2SStatusExecute(r InsightAPIGetGridVpnS2S
 	if r.filtersVpnType == nil {
 		return localVarReturnValue, nil, reportError("filtersVpnType is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3977,22 +4492,10 @@ type InsightAPIGetGridVpnServerClientsStatusRequest struct {
 	omadacId string
 	siteId string
 	vpnId string
-	page *int32
-	pageSize *int32
 	filtersStatus *string
 	searchKey *string
-}
-
-// Start page number. Start from 1.
-func (r InsightAPIGetGridVpnServerClientsStatusRequest) Page(page int32) InsightAPIGetGridVpnServerClientsStatusRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r InsightAPIGetGridVpnServerClientsStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnServerClientsStatusRequest {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field status. 0: disconnected; 1: connected.
@@ -4001,9 +4504,21 @@ func (r InsightAPIGetGridVpnServerClientsStatusRequest) FiltersStatus(filtersSta
 	return r
 }
 
-// searchKey
+// Fuzzy query parameters, support field name,remoteIp.
 func (r InsightAPIGetGridVpnServerClientsStatusRequest) SearchKey(searchKey string) InsightAPIGetGridVpnServerClientsStatusRequest {
 	r.searchKey = &searchKey
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnServerClientsStatusRequest) Page(page int32) InsightAPIGetGridVpnServerClientsStatusRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnServerClientsStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnServerClientsStatusRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -4014,13 +4529,15 @@ func (r InsightAPIGetGridVpnServerClientsStatusRequest) Execute() (*OperationRes
 /*
 GetGridVpnServerClientsStatus Get VPN Server's clients status list
 
-Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return InsightAPIGetGridVpnServerClientsStatusRequest
+
+Deprecated
 */
 func (a *InsightAPIService) GetGridVpnServerClientsStatus(ctx context.Context, omadacId string, siteId string, vpnId string) InsightAPIGetGridVpnServerClientsStatusRequest {
 	return InsightAPIGetGridVpnServerClientsStatusRequest{
@@ -4034,6 +4551,7 @@ func (a *InsightAPIService) GetGridVpnServerClientsStatus(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseGridVOVpnTunnelRemoteStatusVO
+// Deprecated
 func (a *InsightAPIService) GetGridVpnServerClientsStatusExecute(r InsightAPIGetGridVpnServerClientsStatusRequest) (*OperationResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4055,12 +4573,6 @@ func (a *InsightAPIService) GetGridVpnServerClientsStatusExecute(r InsightAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.filtersStatus != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
@@ -4068,8 +4580,193 @@ func (a *InsightAPIService) GetGridVpnServerClientsStatusExecute(r InsightAPIGet
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InsightAPIGetGridVpnServerClientsStatusV2Request struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	vpnId string
+	filtersStatus *string
+	searchKey *string
+	page *int32
+	pageSize *int32
+}
+
+// Filter query parameters, support field status. 0: disconnected; 1: connected.
+func (r InsightAPIGetGridVpnServerClientsStatusV2Request) FiltersStatus(filtersStatus string) InsightAPIGetGridVpnServerClientsStatusV2Request {
+	r.filtersStatus = &filtersStatus
+	return r
+}
+
+// searchKey
+func (r InsightAPIGetGridVpnServerClientsStatusV2Request) SearchKey(searchKey string) InsightAPIGetGridVpnServerClientsStatusV2Request {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnServerClientsStatusV2Request) Page(page int32) InsightAPIGetGridVpnServerClientsStatusV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnServerClientsStatusV2Request) PageSize(pageSize int32) InsightAPIGetGridVpnServerClientsStatusV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r InsightAPIGetGridVpnServerClientsStatusV2Request) Execute() (*OperationResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnServerClientsStatusV2Execute(r)
+}
+
+/*
+GetGridVpnServerClientsStatusV2 Get VPN Server's clients status list
+
+Get VPN Server's clients status list by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return InsightAPIGetGridVpnServerClientsStatusV2Request
+*/
+func (a *InsightAPIService) GetGridVpnServerClientsStatusV2(ctx context.Context, omadacId string, siteId string, vpnId string) InsightAPIGetGridVpnServerClientsStatusV2Request {
+	return InsightAPIGetGridVpnServerClientsStatusV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOVpnTunnelRemoteStatusVO
+func (a *InsightAPIService) GetGridVpnServerClientsStatusV2Execute(r InsightAPIGetGridVpnServerClientsStatusV2Request) (*OperationResponseGridVOVpnTunnelRemoteStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOVpnTunnelRemoteStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetGridVpnServerClientsStatusV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/servers/{vpnId}/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.filtersStatus != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4144,28 +4841,16 @@ type InsightAPIGetGridVpnServerStatusRequest struct {
 	omadacId string
 	siteId string
 	filtersVpnType *string
-	page *int32
-	pageSize *int32
 	filtersClientMode *string
 	sortsActiveClients *string
 	sortsClients *string
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
 func (r InsightAPIGetGridVpnServerStatusRequest) FiltersVpnType(filtersVpnType string) InsightAPIGetGridVpnServerStatusRequest {
 	r.filtersVpnType = &filtersVpnType
-	return r
-}
-
-// Start page number. Start from 1.
-func (r InsightAPIGetGridVpnServerStatusRequest) Page(page int32) InsightAPIGetGridVpnServerStatusRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r InsightAPIGetGridVpnServerStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnServerStatusRequest {
-	r.pageSize = &pageSize
 	return r
 }
 
@@ -4187,6 +4872,18 @@ func (r InsightAPIGetGridVpnServerStatusRequest) SortsClients(sortsClients strin
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnServerStatusRequest) Page(page int32) InsightAPIGetGridVpnServerStatusRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnServerStatusRequest) PageSize(pageSize int32) InsightAPIGetGridVpnServerStatusRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r InsightAPIGetGridVpnServerStatusRequest) Execute() (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error) {
 	return r.ApiService.GetGridVpnServerStatusExecute(r)
 }
@@ -4194,12 +4891,14 @@ func (r InsightAPIGetGridVpnServerStatusRequest) Execute() (*OperationResponseVp
 /*
 GetGridVpnServerStatus Get VPN Server status list
 
-Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return InsightAPIGetGridVpnServerStatusRequest
+
+Deprecated
 */
 func (a *InsightAPIService) GetGridVpnServerStatus(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnServerStatusRequest {
 	return InsightAPIGetGridVpnServerStatusRequest{
@@ -4212,6 +4911,7 @@ func (a *InsightAPIService) GetGridVpnServerStatus(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+// Deprecated
 func (a *InsightAPIService) GetGridVpnServerStatusExecute(r InsightAPIGetGridVpnServerStatusRequest) (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4235,11 +4935,195 @@ func (a *InsightAPIService) GetGridVpnServerStatusExecute(r InsightAPIGetGridVpn
 	if r.filtersVpnType == nil {
 		return localVarReturnValue, nil, reportError("filtersVpnType is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
+	if r.filtersClientMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.clientMode", r.filtersClientMode, "form", "")
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.sortsActiveClients != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.activeClients", r.sortsActiveClients, "form", "")
+	}
+	if r.sortsClients != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.clients", r.sortsClients, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InsightAPIGetGridVpnServerStatusV2Request struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	filtersVpnType *string
+	filtersClientMode *string
+	sortsActiveClients *string
+	sortsClients *string
+	page *int32
+	pageSize *int32
+}
+
+// Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
+func (r InsightAPIGetGridVpnServerStatusV2Request) FiltersVpnType(filtersVpnType string) InsightAPIGetGridVpnServerStatusV2Request {
+	r.filtersVpnType = &filtersVpnType
+	return r
+}
+
+// Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client.
+func (r InsightAPIGetGridVpnServerStatusV2Request) FiltersClientMode(filtersClientMode string) InsightAPIGetGridVpnServerStatusV2Request {
+	r.filtersClientMode = &filtersClientMode
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r InsightAPIGetGridVpnServerStatusV2Request) SortsActiveClients(sortsActiveClients string) InsightAPIGetGridVpnServerStatusV2Request {
+	r.sortsActiveClients = &sortsActiveClients
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r InsightAPIGetGridVpnServerStatusV2Request) SortsClients(sortsClients string) InsightAPIGetGridVpnServerStatusV2Request {
+	r.sortsClients = &sortsClients
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridVpnServerStatusV2Request) Page(page int32) InsightAPIGetGridVpnServerStatusV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridVpnServerStatusV2Request) PageSize(pageSize int32) InsightAPIGetGridVpnServerStatusV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r InsightAPIGetGridVpnServerStatusV2Request) Execute() (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnServerStatusV2Execute(r)
+}
+
+/*
+GetGridVpnServerStatusV2 Get VPN server status list
+
+Get VPN Server status list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return InsightAPIGetGridVpnServerStatusV2Request
+*/
+func (a *InsightAPIService) GetGridVpnServerStatusV2(ctx context.Context, omadacId string, siteId string) InsightAPIGetGridVpnServerStatusV2Request {
+	return InsightAPIGetGridVpnServerStatusV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+func (a *InsightAPIService) GetGridVpnServerStatusV2Execute(r InsightAPIGetGridVpnServerStatusV2Request) (*OperationResponseVpnTunnelGridVOVpnTunnelStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetGridVpnServerStatusV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/servers"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersVpnType == nil {
+		return localVarReturnValue, nil, reportError("filtersVpnType is required and must be specified")
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
@@ -4252,8 +5136,20 @@ func (a *InsightAPIService) GetGridVpnServerStatusExecute(r InsightAPIGetGridVpn
 	if r.sortsClients != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.clients", r.sortsClients, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4331,13 +5227,13 @@ type InsightAPIGetGridVpnTunnelRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridVpnTunnelRequest) Page(page int32) InsightAPIGetGridVpnTunnelRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridVpnTunnelRequest) PageSize(pageSize int32) InsightAPIGetGridVpnTunnelRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4350,7 +5246,7 @@ func (r InsightAPIGetGridVpnTunnelRequest) Execute() (*OperationResponseGridVOOs
 /*
 GetGridVpnTunnel Query the vpnStats tunnel list
 
-Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Device Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Query the vpnStats tunnel list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Devices Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4388,15 +5284,21 @@ func (a *InsightAPIService) GetGridVpnTunnelExecute(r InsightAPIGetGridVpnTunnel
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4474,13 +5376,13 @@ type InsightAPIGetGridWidsDataRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridWidsDataRequest) Page(page int32) InsightAPIGetGridWidsDataRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridWidsDataRequest) PageSize(pageSize int32) InsightAPIGetGridWidsDataRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4491,9 +5393,9 @@ func (r InsightAPIGetGridWidsDataRequest) Execute() (*OperationResponseGridVOWid
 }
 
 /*
-GetGridWidsData Query the Wireless IDS entry list
+GetGridWidsData Query the wireless IDS entry list
 
-Query the Wireless IDS entry list<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Query the Wireless IDS entry list<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4531,15 +5433,21 @@ func (a *InsightAPIService) GetGridWidsDataExecute(r InsightAPIGetGridWidsDataRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4618,13 +5526,13 @@ type InsightAPIGetGridWifiInterfResultRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridWifiInterfResultRequest) Page(page int32) InsightAPIGetGridWifiInterfResultRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridWifiInterfResultRequest) PageSize(pageSize int32) InsightAPIGetGridWifiInterfResultRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4635,9 +5543,9 @@ func (r InsightAPIGetGridWifiInterfResultRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetGridWifiInterfResult  Get WiFi interference results of interference detection
+GetGridWifiInterfResult  Get Wi-Fi interference results of interference detection
 
- Get WiFi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+ Get Wi-Fi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4678,15 +5586,174 @@ func (a *InsightAPIService) GetGridWifiInterfResultExecute(r InsightAPIGetGridWi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InsightAPIGetGridWifiInterfResultForWirelessRouterRequest struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetGridWifiInterfResultForWirelessRouterRequest) Page(page int32) InsightAPIGetGridWifiInterfResultForWirelessRouterRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetGridWifiInterfResultForWirelessRouterRequest) PageSize(pageSize int32) InsightAPIGetGridWifiInterfResultForWirelessRouterRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r InsightAPIGetGridWifiInterfResultForWirelessRouterRequest) Execute() (*OperationResponseGridVOWirelessRouterWifiInterferenceResult, *http.Response, error) {
+	return r.ApiService.GetGridWifiInterfResultForWirelessRouterExecute(r)
+}
+
+/*
+GetGridWifiInterfResultForWirelessRouter  Get Wi-Fi interference results of interference detection
+
+ Get Wi-Fi interference results of interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39378  -  No history data of full channel detection.<br/>-39379  -  Full channel detect scanning failed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return InsightAPIGetGridWifiInterfResultForWirelessRouterRequest
+*/
+func (a *InsightAPIService) GetGridWifiInterfResultForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPIGetGridWifiInterfResultForWirelessRouterRequest {
+	return InsightAPIGetGridWifiInterfResultForWirelessRouterRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOWirelessRouterWifiInterferenceResult
+func (a *InsightAPIService) GetGridWifiInterfResultForWirelessRouterExecute(r InsightAPIGetGridWifiInterfResultForWirelessRouterRequest) (*OperationResponseGridVOWirelessRouterWifiInterferenceResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOWirelessRouterWifiInterferenceResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetGridWifiInterfResultForWirelessRouter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect/wlan-interference"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4764,13 +5831,13 @@ type InsightAPIGetGridWipsBlackListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetGridWipsBlackListRequest) Page(page int32) InsightAPIGetGridWipsBlackListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetGridWipsBlackListRequest) PageSize(pageSize int32) InsightAPIGetGridWipsBlackListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4781,9 +5848,9 @@ func (r InsightAPIGetGridWipsBlackListRequest) Execute() (*OperationResponseGrid
 }
 
 /*
-GetGridWipsBlackList Get the dynamic blacklist entry data of Wireless IDS
+GetGridWipsBlackList Get the dynamic blacklist entry data of wireless IDS
 
-Get the dynamic blacklist entry data of Wireless IDS<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get the dynamic blacklist entry data of Wireless IDS<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4821,15 +5888,21 @@ func (a *InsightAPIService) GetGridWipsBlackListExecute(r InsightAPIGetGridWipsB
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4908,26 +5981,26 @@ type InsightAPIGetInterfResultRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetInterfResultRequest) Page(page int32) InsightAPIGetInterfResultRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetInterfResultRequest) PageSize(pageSize int32) InsightAPIGetInterfResultRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r InsightAPIGetInterfResultRequest) Execute() (*OperationResponseApInterference, *http.Response, error) {
+func (r InsightAPIGetInterfResultRequest) Execute() (*OperationResponseGridVOApInterference, *http.Response, error) {
 	return r.ApiService.GetInterfResultExecute(r)
 }
 
 /*
-GetInterfResult Get Interference result
+GetInterfResult Get interference result
 
-Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get Interference result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4946,13 +6019,13 @@ func (a *InsightAPIService) GetInterfResult(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return OperationResponseApInterference
-func (a *InsightAPIService) GetInterfResultExecute(r InsightAPIGetInterfResultRequest) (*OperationResponseApInterference, *http.Response, error) {
+//  @return OperationResponseGridVOApInterference
+func (a *InsightAPIService) GetInterfResultExecute(r InsightAPIGetInterfResultRequest) (*OperationResponseGridVOApInterference, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseApInterference
+		localVarReturnValue  *OperationResponseGridVOApInterference
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetInterfResult")
@@ -4968,15 +6041,21 @@ func (a *InsightAPIService) GetInterfResultExecute(r InsightAPIGetInterfResultRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5055,13 +6134,13 @@ type InsightAPIGetPortForwardStatusRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r InsightAPIGetPortForwardStatusRequest) Page(page int32) InsightAPIGetPortForwardStatusRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r InsightAPIGetPortForwardStatusRequest) PageSize(pageSize int32) InsightAPIGetPortForwardStatusRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5072,9 +6151,9 @@ func (r InsightAPIGetPortForwardStatusRequest) Execute() (*OperationResponseGrid
 }
 
 /*
-GetPortForwardStatus Get Port Forwarding Status
+GetPortForwardStatus Get port forwarding status
 
-Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get Port Forwarding Status<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5115,15 +6194,21 @@ func (a *InsightAPIService) GetPortForwardStatusExecute(r InsightAPIGetPortForwa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5200,14 +6285,14 @@ type InsightAPIGetSpectralScanHistoryResultRequest struct {
 	apMac string
 }
 
-func (r InsightAPIGetSpectralScanHistoryResultRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r InsightAPIGetSpectralScanHistoryResultRequest) Execute() (*OperationResponseString, *http.Response, error) {
 	return r.ApiService.GetSpectralScanHistoryResultExecute(r)
 }
 
 /*
 GetSpectralScanHistoryResult Get history results of environment scanning
 
-Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get history results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5226,13 +6311,13 @@ func (a *InsightAPIService) GetSpectralScanHistoryResult(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *InsightAPIService) GetSpectralScanHistoryResultExecute(r InsightAPIGetSpectralScanHistoryResultRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseString
+func (a *InsightAPIService) GetSpectralScanHistoryResultExecute(r InsightAPIGetSpectralScanHistoryResultRequest) (*OperationResponseString, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseString
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetSpectralScanHistoryResult")
@@ -5332,14 +6417,14 @@ func (r InsightAPIGetSpectralScanResultRequest) Times(times int32) InsightAPIGet
 	return r
 }
 
-func (r InsightAPIGetSpectralScanResultRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r InsightAPIGetSpectralScanResultRequest) Execute() (*OperationResponseSpectralScanVO, *http.Response, error) {
 	return r.ApiService.GetSpectralScanResultExecute(r)
 }
 
 /*
 GetSpectralScanResult Get current results of environment scanning
 
-Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get current results of environment scanning. The results of the environment scan are compressed by the Deflate algorithm and then base64 encoded.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5358,13 +6443,13 @@ func (a *InsightAPIService) GetSpectralScanResult(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *InsightAPIService) GetSpectralScanResultExecute(r InsightAPIGetSpectralScanResultRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseSpectralScanVO
+func (a *InsightAPIService) GetSpectralScanResultExecute(r InsightAPIGetSpectralScanResultRequest) (*OperationResponseSpectralScanVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseSpectralScanVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetSpectralScanResult")
@@ -5453,6 +6538,372 @@ func (a *InsightAPIService) GetSpectralScanResultExecute(r InsightAPIGetSpectral
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type InsightAPIGetStackRoutingTableRequest struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	stackId string
+	page *int32
+	pageSize *int32
+	sortsDestinationIp *string
+	filtersType *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetStackRoutingTableRequest) Page(page int32) InsightAPIGetStackRoutingTableRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetStackRoutingTableRequest) PageSize(pageSize int32) InsightAPIGetStackRoutingTableRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r InsightAPIGetStackRoutingTableRequest) SortsDestinationIp(sortsDestinationIp string) InsightAPIGetStackRoutingTableRequest {
+	r.sortsDestinationIp = &sortsDestinationIp
+	return r
+}
+
+// Filter query parameters, support field type
+func (r InsightAPIGetStackRoutingTableRequest) FiltersType(filtersType string) InsightAPIGetStackRoutingTableRequest {
+	r.filtersType = &filtersType
+	return r
+}
+
+// Fuzzy query parameters, support field destinationIp
+func (r InsightAPIGetStackRoutingTableRequest) SearchKey(searchKey string) InsightAPIGetStackRoutingTableRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r InsightAPIGetStackRoutingTableRequest) Execute() (*OperationResponseGridVOStackRoutingOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetStackRoutingTableExecute(r)
+}
+
+/*
+GetStackRoutingTable Get stack routing table
+
+Get stack routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return InsightAPIGetStackRoutingTableRequest
+*/
+func (a *InsightAPIService) GetStackRoutingTable(ctx context.Context, omadacId string, siteId string, stackId string) InsightAPIGetStackRoutingTableRequest {
+	return InsightAPIGetStackRoutingTableRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOStackRoutingOpenApiVO
+func (a *InsightAPIService) GetStackRoutingTableExecute(r InsightAPIGetStackRoutingTableRequest) (*OperationResponseGridVOStackRoutingOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOStackRoutingOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetStackRoutingTable")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/routing-table"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsDestinationIp != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.destinationIp", r.sortsDestinationIp, "form", "")
+	}
+	if r.filtersType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.type", r.filtersType, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type InsightAPIGetSwitchRoutingTableRequest struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	switchMac string
+	page *int32
+	pageSize *int32
+	sortsDestinationIp *string
+	filtersType *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r InsightAPIGetSwitchRoutingTableRequest) Page(page int32) InsightAPIGetSwitchRoutingTableRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r InsightAPIGetSwitchRoutingTableRequest) PageSize(pageSize int32) InsightAPIGetSwitchRoutingTableRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r InsightAPIGetSwitchRoutingTableRequest) SortsDestinationIp(sortsDestinationIp string) InsightAPIGetSwitchRoutingTableRequest {
+	r.sortsDestinationIp = &sortsDestinationIp
+	return r
+}
+
+// Filter query parameters, support field type
+func (r InsightAPIGetSwitchRoutingTableRequest) FiltersType(filtersType string) InsightAPIGetSwitchRoutingTableRequest {
+	r.filtersType = &filtersType
+	return r
+}
+
+// Fuzzy query parameters, support field destinationIp
+func (r InsightAPIGetSwitchRoutingTableRequest) SearchKey(searchKey string) InsightAPIGetSwitchRoutingTableRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r InsightAPIGetSwitchRoutingTableRequest) Execute() (*OperationResponseGridVOOswRoutingOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetSwitchRoutingTableExecute(r)
+}
+
+/*
+GetSwitchRoutingTable Get switch routing table
+
+Get switch routing table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @return InsightAPIGetSwitchRoutingTableRequest
+*/
+func (a *InsightAPIService) GetSwitchRoutingTable(ctx context.Context, omadacId string, siteId string, switchMac string) InsightAPIGetSwitchRoutingTableRequest {
+	return InsightAPIGetSwitchRoutingTableRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOOswRoutingOpenApiVO
+func (a *InsightAPIService) GetSwitchRoutingTableExecute(r InsightAPIGetSwitchRoutingTableRequest) (*OperationResponseGridVOOswRoutingOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOOswRoutingOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.GetSwitchRoutingTable")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/routing-table"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsDestinationIp != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.destinationIp", r.sortsDestinationIp, "form", "")
+	}
+	if r.filtersType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.type", r.filtersType, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type InsightAPIRemoveWipsBlackListRequest struct {
 	ctx context.Context
 	ApiService InsightAPI
@@ -5472,14 +6923,14 @@ func (r InsightAPIRemoveWipsBlackListRequest) Execute() (*OperationResponseWitho
 }
 
 /*
-RemoveWipsBlackList Remove the specified Device MAC from the blacklist of the reported device
+RemoveWipsBlackList Remove the specified device MAC from the blacklist of the reported device
 
-Remove the specified Device MAC from the blacklist of the reported device<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Remove the specified Device MAC from the blacklist of the reported device<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Insight Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param mac Mac Address
+ @param mac MAC address, like AA-BB-CC-DD-EE-FF
  @return InsightAPIRemoveWipsBlackListRequest
 */
 func (a *InsightAPIService) RemoveWipsBlackList(ctx context.Context, omadacId string, siteId string, mac string) InsightAPIRemoveWipsBlackListRequest {
@@ -5603,7 +7054,7 @@ func (r InsightAPIScanRogueApsRequest) Execute() (*OperationResponseWithoutResul
 /*
 ScanRogueAps Scan Rogue APs
 
-Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Scan Rogue APs<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page Modify<br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5730,7 +7181,7 @@ func (r InsightAPIStartBatchFullChannelDetectRequest) Execute() (*OperationRespo
 /*
 StartBatchFullChannelDetect Enable batch interference detection
 
-Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Enable batch interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5857,7 +7308,7 @@ func (r InsightAPIStopSpectralScanRequest) Execute() (*OperationResponseWithoutR
 /*
 StopSpectralScan Stop environment scanning
 
-Stop environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Stop environment scanning<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5985,9 +7436,9 @@ func (r InsightAPITerminateVpnTunnelRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-TerminateVpnTunnel Terminating vpn tunnel
+TerminateVpnTunnel Terminating VPN tunnel
 
-Terminating vpn tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Terminating VPN tunnel<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6120,7 +7571,7 @@ func (r InsightAPITriggerFullChannelDetectRequest) Execute() (*OperationResponse
 /*
 TriggerFullChannelDetect Enable interference detection
 
-Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6235,6 +7686,142 @@ func (a *InsightAPIService) TriggerFullChannelDetectExecute(r InsightAPITriggerF
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type InsightAPITriggerFullChannelDetectForWirelessRouterRequest struct {
+	ctx context.Context
+	ApiService InsightAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	fullChanScanCommandOpenApiVO *FullChanScanCommandOpenApiVO
+}
+
+func (r InsightAPITriggerFullChannelDetectForWirelessRouterRequest) FullChanScanCommandOpenApiVO(fullChanScanCommandOpenApiVO FullChanScanCommandOpenApiVO) InsightAPITriggerFullChannelDetectForWirelessRouterRequest {
+	r.fullChanScanCommandOpenApiVO = &fullChanScanCommandOpenApiVO
+	return r
+}
+
+func (r InsightAPITriggerFullChannelDetectForWirelessRouterRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.TriggerFullChannelDetectForWirelessRouterExecute(r)
+}
+
+/*
+TriggerFullChannelDetectForWirelessRouter Enable interference detection
+
+Enable interference detection<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return InsightAPITriggerFullChannelDetectForWirelessRouterRequest
+*/
+func (a *InsightAPIService) TriggerFullChannelDetectForWirelessRouter(ctx context.Context, omadacId string, siteId string, gatewayMac string) InsightAPITriggerFullChannelDetectForWirelessRouterRequest {
+	return InsightAPITriggerFullChannelDetectForWirelessRouterRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *InsightAPIService) TriggerFullChannelDetectForWirelessRouterExecute(r InsightAPITriggerFullChannelDetectForWirelessRouterRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "InsightAPIService.TriggerFullChannelDetectForWirelessRouter")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect-start"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.fullChanScanCommandOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("fullChanScanCommandOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.fullChanScanCommandOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type InsightAPITriggerSpectralScanRequest struct {
 	ctx context.Context
 	ApiService InsightAPI
@@ -6250,7 +7837,7 @@ func (r InsightAPITriggerSpectralScanRequest) Execute() (*OperationResponseWitho
 /*
 TriggerSpectralScan Enable environment scanning
 
-Enable environment scanning<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Enable environment scanning<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

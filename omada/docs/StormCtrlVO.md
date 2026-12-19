@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Multicast** | Pointer to **int32** | Multicast | [optional] 
 **MulticastEnable** | **bool** | Multicast enable status | 
 **RateMode** | Pointer to **int32** | RateMode should be a value as follows: 0: ratio; 1: kbps | [optional] 
-**RecoverTime** | Pointer to **int32** | Recover Time should be within the range of 1-3600, default 3600 | [optional] 
+**RecoverTime** | Pointer to **int32** | Recover Time should be within the range of 0-3600, default 3600. Unit: second. | [optional] 
 **UnknownUnicast** | Pointer to **int32** | Unknown-Unicast | [optional] 
 **UnknownUnicastEnable** | **bool** | Unknown-Unicast enable status | 
 

@@ -19,11 +19,19 @@ var _ MappedNullable = &HotspotTypeDistributionVO{}
 
 // HotspotTypeDistributionVO struct for HotspotTypeDistributionVO
 type HotspotTypeDistributionVO struct {
+	// Number of email authentications.
+	Email *int32 `json:"email,omitempty"`
+	// Number of form authentications.
 	Form *int32 `json:"form,omitempty"`
+	// Number of Hotspot RADIUS authentications.
 	HotspotRadius *int32 `json:"hotspotRadius,omitempty"`
+	// Number of local user authentications.
 	LocalUser *int32 `json:"localUser,omitempty"`
+	// Number of SMS authentications.
 	Sms *int32 `json:"sms,omitempty"`
+	// Total number of hotspot authentications.
 	Total *int32 `json:"total,omitempty"`
+	// Number of Voucher authentications.
 	Voucher *int32 `json:"voucher,omitempty"`
 }
 
@@ -42,6 +50,38 @@ func NewHotspotTypeDistributionVO() *HotspotTypeDistributionVO {
 func NewHotspotTypeDistributionVOWithDefaults() *HotspotTypeDistributionVO {
 	this := HotspotTypeDistributionVO{}
 	return &this
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise.
+func (o *HotspotTypeDistributionVO) GetEmail() int32 {
+	if o == nil || IsNil(o.Email) {
+		var ret int32
+		return ret
+	}
+	return *o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HotspotTypeDistributionVO) GetEmailOk() (*int32, bool) {
+	if o == nil || IsNil(o.Email) {
+		return nil, false
+	}
+	return o.Email, true
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *HotspotTypeDistributionVO) HasEmail() bool {
+	if o != nil && !IsNil(o.Email) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given int32 and assigns it to the Email field.
+func (o *HotspotTypeDistributionVO) SetEmail(v int32) {
+	o.Email = &v
 }
 
 // GetForm returns the Form field value if set, zero value otherwise.
@@ -246,6 +286,9 @@ func (o HotspotTypeDistributionVO) MarshalJSON() ([]byte, error) {
 
 func (o HotspotTypeDistributionVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Email) {
+		toSerialize["email"] = o.Email
+	}
 	if !IsNil(o.Form) {
 		toSerialize["form"] = o.Form
 	}

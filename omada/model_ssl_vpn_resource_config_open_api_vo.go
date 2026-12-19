@@ -23,9 +23,9 @@ var _ MappedNullable = &SslVpnResourceConfigOpenApiVO{}
 type SslVpnResourceConfigOpenApiVO struct {
 	// Domain of the SSL VPN resource, exists when type is 1.
 	Domain *string `json:"domain,omitempty"`
-	// End destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535
+	// End destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535
 	DstPortEnd *int32 `json:"dstPortEnd,omitempty"`
-	// Start destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535
+	// Start destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535
 	DstPortStart *int32 `json:"dstPortStart,omitempty"`
 	// ICMP code of the SSL VPN resource, exists when protocol is ICMP. It should be within the range of 0–255
 	IcmpCode *int32 `json:"icmpCode,omitempty"`
@@ -35,17 +35,17 @@ type SslVpnResourceConfigOpenApiVO struct {
 	Ip *string `json:"ip,omitempty"`
 	// Mask of the SSL VPN resource, exists when type is 0.
 	Mask *string `json:"mask,omitempty"`
-	// Name of the SSL VPN resource should contain 1 to 20 characters.
+	// Name of the SSL VPN resource should contain 1 to 20 characters. Required.
 	Name string `json:"name"`
 	// Other protocol of the SSL VPN resource. It should be within the range of 1–255.
 	OtherProtocol *int32 `json:"otherProtocol,omitempty"`
-	// Protocol of the SSL VPN resource should be a value as follows: 0:All; 1:TCP; 2:UDP; 3:TCP/UDP; 4:ICMP; 5:Other
+	// Protocol of the SSL VPN resource should be a value as follows: 0: All; 1: TCP; 2: UDP; 3: TCP/UDP; 4: ICMP; 5: Other. It is required when parameter [type] is 0.
 	Protocol *int32 `json:"protocol,omitempty"`
-	// End source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535
+	// End source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535
 	SrcPortEnd *int32 `json:"srcPortEnd,omitempty"`
-	// Start source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535
+	// Start source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535
 	SrcPortStart *int32 `json:"srcPortStart,omitempty"`
-	// Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain.
+	// Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain. Required.
 	Type int32 `json:"type"`
 }
 

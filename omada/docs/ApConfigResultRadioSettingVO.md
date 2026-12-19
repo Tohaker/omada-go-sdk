@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApRadioConfigResultSetting** | Pointer to [**ApRadioConfigResultSettingsVO**](ApRadioConfigResultSettingsVO.md) |  | [optional] 
+**ApRadioConfigResultSettings** | Pointer to [**ApRadioConfigResultSettingsVO**](ApRadioConfigResultSettingsVO.md) | ap radio config result detail setting. | [optional] 
 **ErrorCode** | Pointer to **int32** | error code. | [optional] 
 **Msg** | Pointer to **string** | error msg | [optional] 
 
@@ -27,30 +27,30 @@ NewApConfigResultRadioSettingVOWithDefaults instantiates a new ApConfigResultRad
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetApRadioConfigResultSetting
+### GetApRadioConfigResultSettings
 
-`func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSetting() ApRadioConfigResultSettingsVO`
+`func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettings() ApRadioConfigResultSettingsVO`
 
-GetApRadioConfigResultSetting returns the ApRadioConfigResultSetting field if non-nil, zero value otherwise.
+GetApRadioConfigResultSettings returns the ApRadioConfigResultSettings field if non-nil, zero value otherwise.
 
-### GetApRadioConfigResultSettingOk
+### GetApRadioConfigResultSettingsOk
 
-`func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettingOk() (*ApRadioConfigResultSettingsVO, bool)`
+`func (o *ApConfigResultRadioSettingVO) GetApRadioConfigResultSettingsOk() (*ApRadioConfigResultSettingsVO, bool)`
 
-GetApRadioConfigResultSettingOk returns a tuple with the ApRadioConfigResultSetting field if it's non-nil, zero value otherwise
+GetApRadioConfigResultSettingsOk returns a tuple with the ApRadioConfigResultSettings field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetApRadioConfigResultSetting
+### SetApRadioConfigResultSettings
 
-`func (o *ApConfigResultRadioSettingVO) SetApRadioConfigResultSetting(v ApRadioConfigResultSettingsVO)`
+`func (o *ApConfigResultRadioSettingVO) SetApRadioConfigResultSettings(v ApRadioConfigResultSettingsVO)`
 
-SetApRadioConfigResultSetting sets ApRadioConfigResultSetting field to given value.
+SetApRadioConfigResultSettings sets ApRadioConfigResultSettings field to given value.
 
-### HasApRadioConfigResultSetting
+### HasApRadioConfigResultSettings
 
-`func (o *ApConfigResultRadioSettingVO) HasApRadioConfigResultSetting() bool`
+`func (o *ApConfigResultRadioSettingVO) HasApRadioConfigResultSettings() bool`
 
-HasApRadioConfigResultSetting returns a boolean if a field has been set.
+HasApRadioConfigResultSettings returns a boolean if a field has been set.
 
 ### GetErrorCode
 

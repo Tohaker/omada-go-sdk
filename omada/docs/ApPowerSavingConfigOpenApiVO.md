@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Bands** | Pointer to **[]int32** | Select bands list config of trigger by band;It should be a value as follows: 0: 2.4GHz; 1: 5GHz; 2: 5G2Hz; 3: 6GHz. | [optional] 
 **EndTimeH** | Pointer to **int32** | End time of trigger by time(unit: hour); It should be within the range of 0–23. | [optional] 
 **EndTimeM** | Pointer to **int32** | End time of trigger by time(unit: minute); It should be within the range of 0–59. | [optional] 
-**IdleDuration** | Pointer to **int32** | Idle duration config of trigger by band. | [optional] 
+**IdleDuration** | Pointer to **int32** | Idle duration config of trigger by band. Unit: second. | [optional] 
 **Mode** | Pointer to **int32** | Power Saving Mode of device. 0: OFF, 1: Standard( based on the user‑specified time and/or band settings ), 2: Smart, 3: Deep Power‑Saving | [optional] 
 **StartTimeH** | Pointer to **int32** | Start time of trigger by time(unit: hour); It should be within the range of 0–23. | [optional] 
 **StartTimeM** | Pointer to **int32** | Start time of trigger by time(unit: minute); It should be within the range of 0–59. | [optional] 

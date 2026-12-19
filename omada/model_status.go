@@ -21,6 +21,7 @@ var _ MappedNullable = &Status{}
 type Status struct {
 	// To get status information from the router, send a message starting with \"LTE Router Status\", followed by Password/PIN(e.g. LTE Router Status 1234). The password is required for viewing device-related Information via SMS.
 	Command *string `json:"command,omitempty"`
+	// Device and WAN port status information to query via SMS.
 	Content *StatusContent `json:"content,omitempty"`
 }
 

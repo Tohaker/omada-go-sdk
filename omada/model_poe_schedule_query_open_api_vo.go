@@ -29,7 +29,7 @@ type PoeScheduleQueryOpenApiVO struct {
 	NextExecute *int64 `json:"nextExecute,omitempty"`
 	// When notInDst is true, not displayed in DST.
 	NotInDst *bool `json:"notInDst,omitempty"`
-	// Key:Mac(\"String\"), Value:Set of Ports(\"Integer\")
+	// Ports configured in this PoE schedule. The map key is the switch MAC address, and the map value is the set of port IDs.
 	PoePortsMap map[string][]int32 `json:"poePortsMap"`
 	// Site ID
 	SiteId *string `json:"siteId,omitempty"`

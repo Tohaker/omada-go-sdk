@@ -37,6 +37,8 @@ type OswDDMInfoOpenApiVO struct {
 	Temperature *float64 `json:"temperature,omitempty"`
 	// The temperature(Fahrenheit) of the optical module.
 	TemperatureFah *float64 `json:"temperatureFah,omitempty"`
+	// The transceiver model information of the optical module.
+	TransceiverModelInfo *TransceiverStatusVO `json:"transceiverModelInfo,omitempty"`
 	// Whether the optical module is in the Transmission Fault state(0:false, 1:true).
 	TransmitFault *int32 `json:"transmitFault,omitempty"`
 	// The transmitted optical power(mW) of the optical module.
@@ -352,6 +354,38 @@ func (o *OswDDMInfoOpenApiVO) SetTemperatureFah(v float64) {
 	o.TemperatureFah = &v
 }
 
+// GetTransceiverModelInfo returns the TransceiverModelInfo field value if set, zero value otherwise.
+func (o *OswDDMInfoOpenApiVO) GetTransceiverModelInfo() TransceiverStatusVO {
+	if o == nil || IsNil(o.TransceiverModelInfo) {
+		var ret TransceiverStatusVO
+		return ret
+	}
+	return *o.TransceiverModelInfo
+}
+
+// GetTransceiverModelInfoOk returns a tuple with the TransceiverModelInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDDMInfoOpenApiVO) GetTransceiverModelInfoOk() (*TransceiverStatusVO, bool) {
+	if o == nil || IsNil(o.TransceiverModelInfo) {
+		return nil, false
+	}
+	return o.TransceiverModelInfo, true
+}
+
+// HasTransceiverModelInfo returns a boolean if a field has been set.
+func (o *OswDDMInfoOpenApiVO) HasTransceiverModelInfo() bool {
+	if o != nil && !IsNil(o.TransceiverModelInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetTransceiverModelInfo gets a reference to the given TransceiverStatusVO and assigns it to the TransceiverModelInfo field.
+func (o *OswDDMInfoOpenApiVO) SetTransceiverModelInfo(v TransceiverStatusVO) {
+	o.TransceiverModelInfo = &v
+}
+
 // GetTransmitFault returns the TransmitFault field value if set, zero value otherwise.
 func (o *OswDDMInfoOpenApiVO) GetTransmitFault() int32 {
 	if o == nil || IsNil(o.TransmitFault) {
@@ -516,6 +550,9 @@ func (o OswDDMInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TemperatureFah) {
 		toSerialize["temperatureFah"] = o.TemperatureFah
+	}
+	if !IsNil(o.TransceiverModelInfo) {
+		toSerialize["transceiverModelInfo"] = o.TransceiverModelInfo
 	}
 	if !IsNil(o.TransmitFault) {
 		toSerialize["transmitFault"] = o.TransmitFault

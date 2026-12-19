@@ -19,10 +19,12 @@ var _ MappedNullable = &SimplifiedCallBlockingProfile{}
 
 // SimplifiedCallBlockingProfile struct for SimplifiedCallBlockingProfile
 type SimplifiedCallBlockingProfile struct {
-	// Call blocking profile id.
+	// Call blocking profile id. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	CallBlockingProfileId *string `json:"callBlockingProfileId,omitempty"`
 	// Call blocking profile name.
 	CallBlockingProfileName *string `json:"callBlockingProfileName,omitempty"`
+	// Call blocking profile id.
+	Id *string `json:"id,omitempty"`
 }
 
 // NewSimplifiedCallBlockingProfile instantiates a new SimplifiedCallBlockingProfile object
@@ -106,6 +108,38 @@ func (o *SimplifiedCallBlockingProfile) SetCallBlockingProfileName(v string) {
 	o.CallBlockingProfileName = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *SimplifiedCallBlockingProfile) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SimplifiedCallBlockingProfile) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *SimplifiedCallBlockingProfile) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *SimplifiedCallBlockingProfile) SetId(v string) {
+	o.Id = &v
+}
+
 func (o SimplifiedCallBlockingProfile) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o SimplifiedCallBlockingProfile) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CallBlockingProfileName) {
 		toSerialize["callBlockingProfileName"] = o.CallBlockingProfileName
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

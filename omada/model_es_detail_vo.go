@@ -19,26 +19,31 @@ var _ MappedNullable = &ESDetailVO{}
 
 // ESDetailVO struct for ESDetailVO
 type ESDetailVO struct {
-	// Site of the device
-	Site *string `json:"Site,omitempty"`
 	// whether to active the device(cloud base exclusive)
 	Active *bool `json:"active,omitempty"`
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error
+	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
 	// Block information
 	Block *string `json:"block,omitempty"`
 	// Block Num
 	BlockNum *int32 `json:"blockNum,omitempty"`
+	// Whether to enable Bluetooth
+	BluetoothEnable *bool `json:"bluetoothEnable,omitempty"`
 	// Whether the device is bound to device template
 	BoundDeviceTemplate *bool `json:"boundDeviceTemplate,omitempty"`
 	// Whether the site where the device is located is bound to a site template
 	BoundSiteTemplate *bool `json:"boundSiteTemplate,omitempty"`
+	// STP BPDU guard timer.
+	BpduGuardTimer *int32 `json:"bpduGuardTimer,omitempty"`
 	// Category of license
 	Category *string `json:"category,omitempty"`
 	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
 	// Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0
 	CompoundModel *string `json:"compoundModel,omitempty"`
+	// Real-time CPU usage.
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
 	// Customer ID
 	CustomId *string `json:"customId,omitempty"`
@@ -46,7 +51,9 @@ type ESDetailVO struct {
 	CustomName *string `json:"customName,omitempty"`
 	// Description of the device
 	Description *string `json:"description,omitempty"`
+	// Device capability.
 	DevCap *OswDevCapVO `json:"devCap,omitempty"`
+	// Device miscellaneous information.
 	DeviceMisc *OswDeviceMiscVO `json:"deviceMisc,omitempty"`
 	// Device series type.DeviceSeriesType should be a value as follows: 0:advanced;1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
@@ -54,7 +61,9 @@ type ESDetailVO struct {
 	DeviceTemplateAvailable *bool `json:"deviceTemplateAvailable,omitempty"`
 	// Whether to disable hardware reset
 	DisableHwReset *bool `json:"disableHwReset,omitempty"`
+	// Downlink Omada device list.
 	DownlinkList []OswDownlinkVO `json:"downlinkList,omitempty"`
+	// Real-time total downstream traffic (bytes).
 	Download *int64 `json:"download,omitempty"`
 	// Expire timestamp of license(cloud base exclusive)
 	DueTime *int64 `json:"dueTime,omitempty"`
@@ -68,26 +77,37 @@ type ESDetailVO struct {
 	Eost *int64 `json:"eost,omitempty"`
 	// Whether the device is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// Whether the device is factory
+	Factory *bool `json:"factory,omitempty"`
+	// FanStatus should be a value as follows: 0: normal; 1: fault; 2: no fan.
 	FanStatus *int32 `json:"fanStatus,omitempty"`
 	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	// Forget ID of device
 	ForgetId *string `json:"forgetId,omitempty"`
+	// STP forward delay.
 	ForwardDelay *int32 `json:"forwardDelay,omitempty"`
 	// Version of hardware,for example 1.0
 	HwVersion *string `json:"hwVersion,omitempty"`
+	// Switch ID.
 	Id *string `json:"id,omitempty"`
 	// Whether the device is in white list
 	InWhitelist *bool `json:"inWhitelist,omitempty"`
 	// Initial unbind count for license(cloud base exclusive)
 	InitialUnbindingLimit *int32 `json:"initialUnbindingLimit,omitempty"`
+	// IP address, such as 192.168.0.105.
 	Ip *string `json:"ip,omitempty"`
+	// IP setting of the switch.
 	IpSetting *IpSettingVO `json:"ipSetting,omitempty"`
+	// Whether jumbo frame is enabled. Enabled by default.
 	JumboEnable *bool `json:"jumboEnable,omitempty"`
+	// LAG information.
 	Lags []OswLagVO `json:"lags,omitempty"`
+	// Last active time.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Latest firmware version
 	LatestVersion *string `json:"latestVersion,omitempty"`
+	// LED setting should be a value as follows: 0: Off; 1: On; 2: Follow site. Default is follow site.
 	LedSetting *int32 `json:"ledSetting,omitempty"`
 	// License key on detail page of device(cloud base exclusive)
 	LicenseId *string `json:"licenseId,omitempty"`
@@ -95,14 +115,23 @@ type ESDetailVO struct {
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
 	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
+	// Whether locate function is enabled
+	LocateEnable *bool `json:"locateEnable,omitempty"`
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
+	// Loop information.
 	Loop *string `json:"loop,omitempty"`
+	// Whether loopback detection is enabled.
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
+	// Number of loops.
 	LoopbackNum *int32 `json:"loopbackNum,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
+	// Status of the pending switch.
 	ManagerMark *int32 `json:"managerMark,omitempty"`
+	// STP max age.
 	MaxAge *int32 `json:"maxAge,omitempty"`
+	// Real-time memory usage.
 	MemUtil *int32 `json:"memUtil,omitempty"`
 	// Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -110,28 +139,44 @@ type ESDetailVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Record that the device is in a moveSite operation; if it is null, then it is not in the moveSite operation.
 	MoveSiteId *string `json:"moveSiteId,omitempty"`
+	// Multicast configuration of the switch.
 	Multicast *OswLanMulticastVO `json:"multicast,omitempty"`
+	// Bridge VLAN of the management VLAN. Only present when mvlanNetworkId is a bridge VLAN.
 	MvlanBridgeVlan *int32 `json:"mvlanBridgeVlan,omitempty"`
+	// Network ID of the management VLAN.
 	MvlanNetworkId *string `json:"mvlanNetworkId,omitempty"`
 	// Device name,default value is the mac address of device
 	Name *string `json:"name,omitempty"`
+	// Whether the device needs upgrade.
 	NeedUpgrade *bool `json:"needUpgrade,omitempty"`
+	// Whether to show a prompt in the Network section of the detail page. True when a port or LAG uses the All profile, the profile exceeds the network limit of the Easy Managed Switch, and the prompt has not been viewed.
 	NetworkNotify *bool `json:"networkNotify,omitempty"`
 	// OmadacId of the device
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
+	// PoE remaining power (W).
 	PoeRemain *float64 `json:"poeRemain,omitempty"`
+	// PoE remaining power percentage.
 	PoeRemainPercent *float64 `json:"poeRemainPercent,omitempty"`
+	// PoE total power (W).
 	PoeTotalPower *float64 `json:"poeTotalPower,omitempty"`
+	// Ports information, including port configuration and real-time port status.
 	Ports []OswPortVO `json:"ports,omitempty"`
+	// Whether power alert is enabled.
 	PowerAlertEnable *bool `json:"powerAlertEnable,omitempty"`
+	// Status list of the power supplies.
 	PowerStatusList []OswPortAlertStatusVO `json:"powerStatusList,omitempty"`
+	// STP priority.
 	Priority *int32 `json:"priority,omitempty"`
+	// Public IP address.
 	PublicIp *string `json:"publicIp,omitempty"`
 	// Whether to remember the device(deprecated)
 	// Deprecated
 	Remember *bool `json:"remember,omitempty"`
 	// Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// Details of Replace Device.
 	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
 	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
@@ -139,51 +184,73 @@ type ESDetailVO struct {
 	RxRate *int64 `json:"rxRate,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// Site of the device
+	Site *string `json:"site,omitempty"`
 	// Site name of the device
 	SiteName *string `json:"siteName,omitempty"`
 	// Template ID bound to the site
 	SiteTemplateId *string `json:"siteTemplateId,omitempty"`
 	// Template name bound to the site
 	SiteTemplateName *string `json:"siteTemplateName,omitempty"`
+	// SN code of the device.
 	Sn *string `json:"sn,omitempty"`
 	// Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8
 	SpecialModel *string `json:"specialModel,omitempty"`
+	// Supported rate list for all ports. Each item should be a value as follows: 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G; 6: 5G.
 	Speeds []int32 `json:"speeds,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Spanning Tree Protocol should be a value as follows: 0: Off; 1: STP; 2: RSTP; 3: MSTP.
 	Stp *int32 `json:"stp,omitempty"`
 	// Whether the device firmware support intelligent anomaly detection
 	SupportAnomaly *bool `json:"supportAnomaly,omitempty"`
 	// Whether support auto add oui based vlan.
 	SupportAutoAddOuiBasedVlan *bool `json:"supportAutoAddOuiBasedVlan,omitempty"`
+	// Whether the switch supports cable test.
 	SupportCableTest *bool `json:"supportCableTest,omitempty"`
+	// Whether the switch supports getting the OSPF neighbor table.
 	SupportGetOspfNeighborTable *bool `json:"supportGetOspfNeighborTable,omitempty"`
 	// Support health
 	SupportHealth *bool `json:"supportHealth,omitempty"`
 	// Whether the device supports locating port
 	SupportLocatePort *bool `json:"supportLocatePort,omitempty"`
+	// Whether the switch supports port alert.
 	SupportPortAlert *bool `json:"supportPortAlert,omitempty"`
+	// Whether the switch supports power alert.
 	SupportPowerAlert *bool `json:"supportPowerAlert,omitempty"`
+	// Whether the switch supports STP.
 	SupportStp *bool `json:"supportStp,omitempty"`
+	// IDs of the tags bound to the switch.
 	TagIds []string `json:"tagIds,omitempty"`
 	// ID of the template bound to the device
 	TemplateId *string `json:"templateId,omitempty"`
 	// Name of the template bound to the device
 	TemplateName *string `json:"templateName,omitempty"`
+	// Configuration items selected in the switch template.
 	TemplateSettings []int32 `json:"templateSettings,omitempty"`
 	// TerminalPrefix represents the device name within the terminal function, designed to prevent terminal command recognition errors when device name contains illegal characters such as '#'.
 	TerminalPrefix *string `json:"terminalPrefix,omitempty"`
+	// STP transmit hold count.
 	TxHoldCount *int32 `json:"txHoldCount,omitempty"`
 	// Tx Rate
 	TxRate *int64 `json:"txRate,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
+	// Action for unknown multicast groups should be a value as follows: 0: forward; 1: discard. Default is forward.
 	UnknownMulticastRule *int32 `json:"unknownMulticastRule,omitempty"`
+	// Uplink Omada device.
 	Uplink *OswUplinkVO `json:"uplink,omitempty"`
+	// Uplink port
+	UplinkPort *int32 `json:"uplinkPort,omitempty"`
+	// Uplink standard port,unit/slot/port
+	UplinkStPort *string `json:"uplinkStPort,omitempty"`
+	// Real-time total upstream traffic (bytes).
 	Upload *int64 `json:"upload,omitempty"`
+	// Device uptime.
 	Uptime *string `json:"uptime,omitempty"`
+	// Device uptime, in seconds (s).
 	UptimeLong *int64 `json:"uptimeLong,omitempty"`
 	// Simplified version of firmware,for example:2.5.0
 	Version *string `json:"version,omitempty"`
@@ -204,38 +271,6 @@ func NewESDetailVO() *ESDetailVO {
 func NewESDetailVOWithDefaults() *ESDetailVO {
 	this := ESDetailVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *ESDetailVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ESDetailVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *ESDetailVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *ESDetailVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -302,6 +337,38 @@ func (o *ESDetailVO) SetAddedInAdvanced(v bool) {
 	o.AddedInAdvanced = &v
 }
 
+// GetAdoptFailType returns the AdoptFailType field value if set, zero value otherwise.
+func (o *ESDetailVO) GetAdoptFailType() int32 {
+	if o == nil || IsNil(o.AdoptFailType) {
+		var ret int32
+		return ret
+	}
+	return *o.AdoptFailType
+}
+
+// GetAdoptFailTypeOk returns a tuple with the AdoptFailType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetAdoptFailTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.AdoptFailType) {
+		return nil, false
+	}
+	return o.AdoptFailType, true
+}
+
+// HasAdoptFailType returns a boolean if a field has been set.
+func (o *ESDetailVO) HasAdoptFailType() bool {
+	if o != nil && !IsNil(o.AdoptFailType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptFailType gets a reference to the given int32 and assigns it to the AdoptFailType field.
+func (o *ESDetailVO) SetAdoptFailType(v int32) {
+	o.AdoptFailType = &v
+}
+
 // GetBlock returns the Block field value if set, zero value otherwise.
 func (o *ESDetailVO) GetBlock() string {
 	if o == nil || IsNil(o.Block) {
@@ -366,6 +433,38 @@ func (o *ESDetailVO) SetBlockNum(v int32) {
 	o.BlockNum = &v
 }
 
+// GetBluetoothEnable returns the BluetoothEnable field value if set, zero value otherwise.
+func (o *ESDetailVO) GetBluetoothEnable() bool {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.BluetoothEnable
+}
+
+// GetBluetoothEnableOk returns a tuple with the BluetoothEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetBluetoothEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		return nil, false
+	}
+	return o.BluetoothEnable, true
+}
+
+// HasBluetoothEnable returns a boolean if a field has been set.
+func (o *ESDetailVO) HasBluetoothEnable() bool {
+	if o != nil && !IsNil(o.BluetoothEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBluetoothEnable gets a reference to the given bool and assigns it to the BluetoothEnable field.
+func (o *ESDetailVO) SetBluetoothEnable(v bool) {
+	o.BluetoothEnable = &v
+}
+
 // GetBoundDeviceTemplate returns the BoundDeviceTemplate field value if set, zero value otherwise.
 func (o *ESDetailVO) GetBoundDeviceTemplate() bool {
 	if o == nil || IsNil(o.BoundDeviceTemplate) {
@@ -428,6 +527,38 @@ func (o *ESDetailVO) HasBoundSiteTemplate() bool {
 // SetBoundSiteTemplate gets a reference to the given bool and assigns it to the BoundSiteTemplate field.
 func (o *ESDetailVO) SetBoundSiteTemplate(v bool) {
 	o.BoundSiteTemplate = &v
+}
+
+// GetBpduGuardTimer returns the BpduGuardTimer field value if set, zero value otherwise.
+func (o *ESDetailVO) GetBpduGuardTimer() int32 {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		var ret int32
+		return ret
+	}
+	return *o.BpduGuardTimer
+}
+
+// GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetBpduGuardTimerOk() (*int32, bool) {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		return nil, false
+	}
+	return o.BpduGuardTimer, true
+}
+
+// HasBpduGuardTimer returns a boolean if a field has been set.
+func (o *ESDetailVO) HasBpduGuardTimer() bool {
+	if o != nil && !IsNil(o.BpduGuardTimer) {
+		return true
+	}
+
+	return false
+}
+
+// SetBpduGuardTimer gets a reference to the given int32 and assigns it to the BpduGuardTimer field.
+func (o *ESDetailVO) SetBpduGuardTimer(v int32) {
+	o.BpduGuardTimer = &v
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise.
@@ -1070,6 +1201,38 @@ func (o *ESDetailVO) SetEs(v bool) {
 	o.Es = &v
 }
 
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *ESDetailVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *ESDetailVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *ESDetailVO) SetFactory(v bool) {
+	o.Factory = &v
+}
+
 // GetFanStatus returns the FanStatus field value if set, zero value otherwise.
 func (o *ESDetailVO) GetFanStatus() int32 {
 	if o == nil || IsNil(o.FanStatus) {
@@ -1644,6 +1807,38 @@ func (o *ESDetailVO) HasLicenseUnbindingLimit() bool {
 // SetLicenseUnbindingLimit gets a reference to the given int32 and assigns it to the LicenseUnbindingLimit field.
 func (o *ESDetailVO) SetLicenseUnbindingLimit(v int32) {
 	o.LicenseUnbindingLimit = &v
+}
+
+// GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
+func (o *ESDetailVO) GetLocateEnable() bool {
+	if o == nil || IsNil(o.LocateEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.LocateEnable
+}
+
+// GetLocateEnableOk returns a tuple with the LocateEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetLocateEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.LocateEnable) {
+		return nil, false
+	}
+	return o.LocateEnable, true
+}
+
+// HasLocateEnable returns a boolean if a field has been set.
+func (o *ESDetailVO) HasLocateEnable() bool {
+	if o != nil && !IsNil(o.LocateEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
+func (o *ESDetailVO) SetLocateEnable(v bool) {
+	o.LocateEnable = &v
 }
 
 // GetLocation returns the Location field value if set, zero value otherwise.
@@ -2222,6 +2417,38 @@ func (o *ESDetailVO) SetOmadacId(v string) {
 	o.OmadacId = &v
 }
 
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *ESDetailVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *ESDetailVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *ESDetailVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
+}
+
 // GetPoeRemain returns the PoeRemain field value if set, zero value otherwise.
 func (o *ESDetailVO) GetPoeRemain() float64 {
 	if o == nil || IsNil(o.PoeRemain) {
@@ -2671,6 +2898,38 @@ func (o *ESDetailVO) HasShowModel() bool {
 // SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
 func (o *ESDetailVO) SetShowModel(v string) {
 	o.ShowModel = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *ESDetailVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *ESDetailVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *ESDetailVO) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetSiteName returns the SiteName field value if set, zero value otherwise.
@@ -3569,6 +3828,70 @@ func (o *ESDetailVO) SetUplink(v OswUplinkVO) {
 	o.Uplink = &v
 }
 
+// GetUplinkPort returns the UplinkPort field value if set, zero value otherwise.
+func (o *ESDetailVO) GetUplinkPort() int32 {
+	if o == nil || IsNil(o.UplinkPort) {
+		var ret int32
+		return ret
+	}
+	return *o.UplinkPort
+}
+
+// GetUplinkPortOk returns a tuple with the UplinkPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetUplinkPortOk() (*int32, bool) {
+	if o == nil || IsNil(o.UplinkPort) {
+		return nil, false
+	}
+	return o.UplinkPort, true
+}
+
+// HasUplinkPort returns a boolean if a field has been set.
+func (o *ESDetailVO) HasUplinkPort() bool {
+	if o != nil && !IsNil(o.UplinkPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetUplinkPort gets a reference to the given int32 and assigns it to the UplinkPort field.
+func (o *ESDetailVO) SetUplinkPort(v int32) {
+	o.UplinkPort = &v
+}
+
+// GetUplinkStPort returns the UplinkStPort field value if set, zero value otherwise.
+func (o *ESDetailVO) GetUplinkStPort() string {
+	if o == nil || IsNil(o.UplinkStPort) {
+		var ret string
+		return ret
+	}
+	return *o.UplinkStPort
+}
+
+// GetUplinkStPortOk returns a tuple with the UplinkStPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ESDetailVO) GetUplinkStPortOk() (*string, bool) {
+	if o == nil || IsNil(o.UplinkStPort) {
+		return nil, false
+	}
+	return o.UplinkStPort, true
+}
+
+// HasUplinkStPort returns a boolean if a field has been set.
+func (o *ESDetailVO) HasUplinkStPort() bool {
+	if o != nil && !IsNil(o.UplinkStPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetUplinkStPort gets a reference to the given string and assigns it to the UplinkStPort field.
+func (o *ESDetailVO) SetUplinkStPort(v string) {
+	o.UplinkStPort = &v
+}
+
 // GetUpload returns the Upload field value if set, zero value otherwise.
 func (o *ESDetailVO) GetUpload() int64 {
 	if o == nil || IsNil(o.Upload) {
@@ -3707,14 +4030,14 @@ func (o ESDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
 	if !IsNil(o.AddedInAdvanced) {
 		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
+	}
+	if !IsNil(o.AdoptFailType) {
+		toSerialize["adoptFailType"] = o.AdoptFailType
 	}
 	if !IsNil(o.Block) {
 		toSerialize["block"] = o.Block
@@ -3722,11 +4045,17 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BlockNum) {
 		toSerialize["blockNum"] = o.BlockNum
 	}
+	if !IsNil(o.BluetoothEnable) {
+		toSerialize["bluetoothEnable"] = o.BluetoothEnable
+	}
 	if !IsNil(o.BoundDeviceTemplate) {
 		toSerialize["boundDeviceTemplate"] = o.BoundDeviceTemplate
 	}
 	if !IsNil(o.BoundSiteTemplate) {
 		toSerialize["boundSiteTemplate"] = o.BoundSiteTemplate
+	}
+	if !IsNil(o.BpduGuardTimer) {
+		toSerialize["bpduGuardTimer"] = o.BpduGuardTimer
 	}
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
@@ -3788,6 +4117,9 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
 	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
 	if !IsNil(o.FanStatus) {
 		toSerialize["fanStatus"] = o.FanStatus
 	}
@@ -3841,6 +4173,9 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LicenseUnbindingLimit) {
 		toSerialize["licenseUnbindingLimit"] = o.LicenseUnbindingLimit
+	}
+	if !IsNil(o.LocateEnable) {
+		toSerialize["locateEnable"] = o.LocateEnable
 	}
 	if !IsNil(o.Location) {
 		toSerialize["location"] = o.Location
@@ -3896,6 +4231,9 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OmadacId) {
 		toSerialize["omadacId"] = o.OmadacId
 	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
+	}
 	if !IsNil(o.PoeRemain) {
 		toSerialize["poeRemain"] = o.PoeRemain
 	}
@@ -3937,6 +4275,9 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.SiteName) {
 		toSerialize["siteName"] = o.SiteName
@@ -4021,6 +4362,12 @@ func (o ESDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Uplink) {
 		toSerialize["uplink"] = o.Uplink
+	}
+	if !IsNil(o.UplinkPort) {
+		toSerialize["uplinkPort"] = o.UplinkPort
+	}
+	if !IsNil(o.UplinkStPort) {
+		toSerialize["uplinkStPort"] = o.UplinkStPort
 	}
 	if !IsNil(o.Upload) {
 		toSerialize["upload"] = o.Upload

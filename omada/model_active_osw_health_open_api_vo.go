@@ -17,7 +17,7 @@ import (
 // checks if the ActiveOswHealthOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ActiveOswHealthOpenApiVO{}
 
-// ActiveOswHealthOpenApiVO Active switches information list
+// ActiveOswHealthOpenApiVO struct for ActiveOswHealthOpenApiVO
 type ActiveOswHealthOpenApiVO struct {
 	// Device series type should be a value as follows: 0:advanced, 1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`

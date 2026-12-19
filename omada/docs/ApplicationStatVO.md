@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AllowApps** | Pointer to **int32** |  | [optional] 
-**BlockApps** | Pointer to **int32** |  | [optional] 
+**AllowApps** | Pointer to **int32** | Number of allowed applications. | [optional] 
+**BlockApps** | Pointer to **int32** | Number of blocked applications. | [optional] 
 
 ## Methods
 

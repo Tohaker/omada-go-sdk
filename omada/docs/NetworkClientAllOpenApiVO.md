@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mac** | Pointer to **string** | Client MAC Address. | [optional] 
+**Model** | Pointer to **string** | Model of client device. | [optional] 
 **Name** | Pointer to **string** | Client Name, alias. | [optional] 
 **Type** | Pointer to **string** | Device Type: iphone, ipod, android, pc, printer, tv... | [optional] 
 
@@ -51,6 +52,31 @@ SetMac sets Mac field to given value.
 `func (o *NetworkClientAllOpenApiVO) HasMac() bool`
 
 HasMac returns a boolean if a field has been set.
+
+### GetModel
+
+`func (o *NetworkClientAllOpenApiVO) GetModel() string`
+
+GetModel returns the Model field if non-nil, zero value otherwise.
+
+### GetModelOk
+
+`func (o *NetworkClientAllOpenApiVO) GetModelOk() (*string, bool)`
+
+GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModel
+
+`func (o *NetworkClientAllOpenApiVO) SetModel(v string)`
+
+SetModel sets Model field to given value.
+
+### HasModel
+
+`func (o *NetworkClientAllOpenApiVO) HasModel() bool`
+
+HasModel returns a boolean if a field has been set.
 
 ### GetName
 

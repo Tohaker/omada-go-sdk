@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 **ConnectionMode** | **int32** | It should be a value as follows: 0: Connect Automatically; 1: Connect Manually; 2: Time-based. | 
 **EndTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
 **IpFromIsp** | **bool** | Get IP address from ISP. | 
-**Ipv4Connection2** | [**Ipv4Connection2OpenApiVO**](Ipv4Connection2OpenApiVO.md) |  | 
+**Ipv4Connection2** | [**Ipv4Connection2OpenApiVO**](Ipv4Connection2OpenApiVO.md) | The IPv4 connection 2 settings for PPTP. | 
 **MssClampingType** | Pointer to **int32** | 0: Disable, 1: Auto, 2: Custom | [optional] 
 **MssClampingValue** | Pointer to **int32** | (Optional) It is required when [mssClampingType] is 2, which ranges from 532 ~ 1452. | [optional] 
 **Mtu** | **int32** | 576-1500, default:1420 | 
-**Password** | **string** |  | 
+**Password** | **string** | The password for PPTP connection. | 
 **PrimaryDns** | Pointer to **string** | Primary DNS | [optional] 
-**RedialInterval** | Pointer to **int32** | It is required when [linkType] is 0. Unit: Second | [optional] 
+**RedialInterval** | Pointer to **int32** | It is required when [linkType] is 0. Unit: second. Unit: millisecond. | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS | [optional] 
 **StartTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
-**UserName** | **string** |  | 
+**UserName** | **string** | The username for PPTP connection. | 
 
 ## Methods
 

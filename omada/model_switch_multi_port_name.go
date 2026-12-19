@@ -19,9 +19,9 @@ import (
 // checks if the SwitchMultiPortName type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchMultiPortName{}
 
-// SwitchMultiPortName Port name list
+// SwitchMultiPortName struct for SwitchMultiPortName
 type SwitchMultiPortName struct {
-	// Port name should contain 1 to 128 characters.
+	// Port name should contain 1 to 128 characters, without leading or trailing spaces. It cannot contain ? or \", cannot start with +, @, = or -, and cannot contain emoji characters.
 	Name string `json:"name"`
 	// Port ID
 	Port int32 `json:"port"`

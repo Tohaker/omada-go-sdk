@@ -17,7 +17,7 @@ import (
 // checks if the DiskCondition type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DiskCondition{}
 
-// DiskCondition Hardware Storage
+// DiskCondition struct for DiskCondition
 type DiskCondition struct {
 	// Disk condition name
 	Name *string `json:"name,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the AutoEffectDeviceForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AutoEffectDeviceForVlanVO{}
 
-// AutoEffectDeviceForVlanVO Auto effect device list.
+// AutoEffectDeviceForVlanVO struct for AutoEffectDeviceForVlanVO
 type AutoEffectDeviceForVlanVO struct {
 	// It should be a value as follows, 0:None  1:DHCP Server 2:DHCP Relay
 	DhcpMode *int32 `json:"dhcpMode,omitempty"`

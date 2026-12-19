@@ -25,8 +25,9 @@ type UpgradeScheduleOpenApiVO struct {
 	DeviceMacs []string `json:"deviceMacs"`
 	// Upgrade schedule name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Execution timeStamp(ms). Required when type is 0.
+	// Execution timeStamp(ms). Required when type is 0. Unit: millisecond.
 	NextExecuteTime *int64 `json:"nextExecuteTime,omitempty"`
+	// Execution occurrence setting. Required when type is 1. timingType should be between 1 and 3; hour should be between 0 and 23; minute should be between 0 and 59.
 	OccurrenceTime *BaseScheduleTimeOpenApiVO `json:"occurrenceTime,omitempty"`
 	// Upgrade schedule status.
 	Status bool `json:"status"`

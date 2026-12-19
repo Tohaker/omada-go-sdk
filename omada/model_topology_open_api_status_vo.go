@@ -17,7 +17,7 @@ import (
 // checks if the TopologyOpenApiStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyOpenApiStatusVO{}
 
-// TopologyOpenApiStatusVO Topology Related Status
+// TopologyOpenApiStatusVO struct for TopologyOpenApiStatusVO
 type TopologyOpenApiStatusVO struct {
 	// 2g Client Count
 	Client2g *int32 `json:"client2g,omitempty"`
@@ -33,7 +33,7 @@ type TopologyOpenApiStatusVO struct {
 	Disconnected *int32 `json:"disconnected,omitempty"`
 	// Whether Unmanaged Vms Devices Exist
 	ExistUMVmsDev *bool `json:"existUMVmsDev,omitempty"`
-	// Stp Loops
+	// STP loop information. The map key is the device MAC address, and the map value is the set of topology edges involved in the loop.
 	StpLoops *map[string][]TopologyOpenApiEdgeVO `json:"stpLoops,omitempty"`
 	// Wired Client Count
 	WiredClient *int32 `json:"wiredClient,omitempty"`

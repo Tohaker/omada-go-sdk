@@ -21,7 +21,9 @@ var _ MappedNullable = &LteWanPortSettingConfigOpenApiV2VO{}
 
 // LteWanPortSettingConfigOpenApiV2VO struct for LteWanPortSettingConfigOpenApiV2VO
 type LteWanPortSettingConfigOpenApiV2VO struct {
+	// First SIM card's dial-up setting
 	DialupSetting DialupSettingOpenApiV2VO `json:"dialupSetting"`
+	// Second SIM card's dial-up setting
 	DialupSetting2 *DialupSettingOpenApiV2VO `json:"dialupSetting2,omitempty"`
 	// mobile data
 	MobileData bool `json:"mobileData"`

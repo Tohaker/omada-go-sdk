@@ -4,12 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IncomingCallsBlocking** | Pointer to [**IncomingCallsBlockingVO**](IncomingCallsBlockingVO.md) |  | [optional] 
+**Id** | Pointer to **string** | Call blocking profile ID, unified primary ID | [optional] 
+**IncomingCallsBlocking** | Pointer to [**IncomingCallsBlockingVO**](IncomingCallsBlockingVO.md) | Incoming calls blocking rules. | [optional] 
 **IncomingCallsBlockingEnable** | Pointer to **bool** | Enable incoming calls blocking or not. | [optional] 
 **OmadacId** | Pointer to **string** | Omadac ID | [optional] 
-**OutgoingCallsBlocking** | Pointer to [**OutgoingCallsBlockingVO**](OutgoingCallsBlockingVO.md) |  | [optional] 
+**OutgoingCallsBlocking** | Pointer to [**OutgoingCallsBlockingVO**](OutgoingCallsBlockingVO.md) | Outgoing calls blocking rules. | [optional] 
 **OutgoingCallsBlockingEnable** | Pointer to **bool** | Enable outgoing calls blocking or not. | [optional] 
-**ProfileId** | Pointer to **string** | Call blocking profile ID | [optional] 
+**ProfileId** | Pointer to **string** | Call blocking profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **ProfileName** | Pointer to **string** | Call blocking profile name | [optional] 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 
@@ -31,6 +32,31 @@ will change when the set of required properties is changed
 NewCallBlockingProfileEntityWithDefaults instantiates a new CallBlockingProfileEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *CallBlockingProfileEntity) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *CallBlockingProfileEntity) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *CallBlockingProfileEntity) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *CallBlockingProfileEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetIncomingCallsBlocking
 

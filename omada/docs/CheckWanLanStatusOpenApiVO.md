@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **NetworkComptent** | Pointer to **int32** | NetworkComptent | [optional] 
-**PortName** | Pointer to **map[string]string** | The map of port name, key: \&quot;port ID\&quot;, value: \&quot;port name\&quot; | [optional] 
+**PortName** | Pointer to **map[string]string** | Port name mapping. The map key is the port ID, and the map value is the port name. | [optional] 
 **PreOsgModel** | Pointer to **int32** | PreOSGModel | [optional] 
 **SupportIpv6** | Pointer to **int32** | IIndicates whether the gateway support IPv6 | [optional] 
 

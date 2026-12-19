@@ -23,6 +23,7 @@ var _ MappedNullable = &PpskProfileV2{}
 type PpskProfileV2 struct {
 	// Whether to enable auto create psks
 	AutoCreatePsks bool `json:"autoCreatePsks"`
+	// PPSK Profile expiration time config.
 	Expiration *PPSKExpirationVO `json:"expiration,omitempty"`
 	// This field is required when Parameter [autoCreatePsks] is true; PSK Password Length, should be within the range of 8-63.
 	Length *int32 `json:"length,omitempty"`
@@ -34,12 +35,13 @@ type PpskProfileV2 struct {
 	Prefix *string `json:"prefix,omitempty"`
 	// PPSK Profile Name, should contain 1 to 64 characters.
 	ProfileName string `json:"profileName"`
+	// PPSK Profile Rate Limit config.
 	RateLimit *PPSKRateLimitSettingVO `json:"rateLimit,omitempty"`
-	// This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan, should be within the range of 1-4094.
+	// This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan, should be within the range of 1-4094. Parameters [vlan] and [vlanPool] cannot be specified at the same time.
 	Vlan *int32 `json:"vlan,omitempty"`
 	// This field is required when Parameter [autoCreatePsks] is true; The interval of vlan when auto creating psk
 	VlanInterval *int32 `json:"vlanInterval,omitempty"`
-	// This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan range, should be like: 10-1000.
+	// This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan range, should be like: 10-1000. Parameters [vlan] and [vlanPool] cannot be specified at the same time.
 	VlanPool *string `json:"vlanPool,omitempty"`
 }
 

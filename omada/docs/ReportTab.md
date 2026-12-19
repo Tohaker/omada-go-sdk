@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CancelCards** | Pointer to **[]string** | cards be cancelled | [optional] 
-**CardGroupList** | Pointer to [**[]CardGroupVO**](CardGroupVO.md) | list of card group | [optional] 
-**Cards** | Pointer to **[]string** | list of cards in tab | [optional] 
-**DefaultKey** | Pointer to **string** | defaultKey | [optional] 
-**DefaultTab** | Pointer to **string** | defaultTab | [optional] 
-**Name** | Pointer to **string** | tab name | [optional] 
-**Rank** | Pointer to **int32** | tab rank | [optional] 
-**Status** | Pointer to **int32** | tab status, 0: disable, 1: enable | [optional] 
-**TabId** | Pointer to **string** | tab id | [optional] 
-**Type** | Pointer to **int32** | tab type, default 0, customize 1 | [optional] 
+**CancelCards** | Pointer to **[]string** | Cards be cancelled | [optional] 
+**CardGroupList** | Pointer to [**[]CardGroupVO**](CardGroupVO.md) | List of card group | [optional] 
+**Cards** | Pointer to **[]string** | List of cards in tab | [optional] 
+**DefaultKey** | Pointer to **string** | DefaultKey | [optional] 
+**DefaultTab** | Pointer to **string** | DefaultTab | [optional] 
+**Name** | Pointer to **string** | Tab name | [optional] 
+**Rank** | Pointer to **int32** | Tab rank | [optional] 
+**Status** | Pointer to **int32** | Tab status, 0: disable, 1: enable | [optional] 
+**TabId** | Pointer to **string** | Tab id | [optional] 
+**Type** | Pointer to **int32** | Tab type, default 0, customize 1 | [optional] 
 
 ## Methods
 

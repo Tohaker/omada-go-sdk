@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FilePath** | **string** | Saving path of directory for all backup config files, example: /backup. Parameter [filePath] should be 1 - 128 ASCII characters. | 
-**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | 
+**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. | 
 **SiteIds** | **[]string** | Site ID list to backup, up to 300 entries are allowed for the site ID list. | 
 
 ## Methods

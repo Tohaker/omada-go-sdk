@@ -17,7 +17,7 @@ import (
 // checks if the SnAddResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SnAddResultVO{}
 
-// SnAddResultVO Devices add result
+// SnAddResultVO struct for SnAddResultVO
 type SnAddResultVO struct {
 	// If device management records exist when adding devices by SN, you need to forget devices in this customer. Otherwise this field will have no value.
 	CustomerName *string `json:"customerName,omitempty"`
@@ -33,7 +33,7 @@ type SnAddResultVO struct {
 	SiteName *string `json:"siteName,omitempty"`
 	// Serial number
 	Sn *string `json:"sn,omitempty"`
-	// Device add status should be a value as follows: 0: success; 1: waiting to do; 2：importing; -51451：Device ID not found; -52201：Device is offline; -52202：Device is already bounded; -52208：Device is offline during processing; -52200：Device not exit; -53100：Invalid SN code; -53101：SN code already exists; -53102：Incorrect local Username/Password; -53103：Device error; -53113: Too many PRECONFIGURED devices in this account. Available licenses are not enough; -53114: This device has been added by another Controller; -53118: Omada Pro devices can only be added on the Omada Pro Controller; -53119: Omada devices can only be added on the Omada Controller; -39045: Failed to add the device due to duplicate SN codes. Please contact our TP-Link Support.
+	// Device add status should be a value as follows: 0: success; 1: waiting to do; 2：importing; -51451：Device ID not found; -52201：Device is offline; -52202：Device is already bounded; -52208：Device is offline during processing; -52200：Device not exit; -53100：Invalid SN code; -53101：SN code already exists; -53102：Incorrect local Username/Password; -53103：Device error; -53113: Too many PRECONFIGURED devices in this account. Available licenses are not enough; -53114: This device has been added by another Controller; -53119: Omada devices can only be added on the Omada Controller; -39045: Failed to add the device due to duplicate SN codes. Please contact our TP-Link Support.
 	Status *int32 `json:"status,omitempty"`
 	// Support ip pass-through or not。
 	SupportIppt *bool `json:"supportIppt,omitempty"`

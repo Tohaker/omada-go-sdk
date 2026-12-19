@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceType** | Pointer to **string** | Only valid when the device is client. It indicates the device type. | [optional] 
 **Ip** | Pointer to **string** | IP | [optional] 
-**IsClient** | Pointer to **bool** | It indicates whether the device is client. | [optional] 
+**IsClient** | Pointer to **bool** | true: The device is a client; false: The device is not a client; null: The client status is not applicable. | [optional] 
 **Mac** | Pointer to **string** | Mac | [optional] 
 **Model** | Pointer to **string** | Model | [optional] 
 **ModelVersion** | Pointer to **string** | Model version | [optional] 

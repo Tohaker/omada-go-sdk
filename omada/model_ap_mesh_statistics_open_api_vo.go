@@ -31,6 +31,7 @@ type ApMeshStatisticsOpenApiVO struct {
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
 	// whether ap is wireless linked
 	WirelessLinked *bool `json:"wirelessLinked,omitempty"`
+	// ap Uplink info
 	WirelessUplink *ApWirelessUplink `json:"wirelessUplink,omitempty"`
 }
 

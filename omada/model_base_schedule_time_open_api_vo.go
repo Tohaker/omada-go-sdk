@@ -19,7 +19,7 @@ import (
 // checks if the BaseScheduleTimeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BaseScheduleTimeOpenApiVO{}
 
-// BaseScheduleTimeOpenApiVO Execution occurrence setting. Required when type is 1.
+// BaseScheduleTimeOpenApiVO struct for BaseScheduleTimeOpenApiVO
 type BaseScheduleTimeOpenApiVO struct {
 	// It should be within the range of 1~31. Required when parameter [timingType] is 3.
 	DayOfMonth *int32 `json:"dayOfMonth,omitempty"`
